@@ -462,6 +462,7 @@
     max-width: min(100%, 420px);
     margin: 6px auto 8px;
     position: relative;
+    z-index: 6;
     isolation: isolate;
   }
   /* 판 테두리(매트) — 윷가락이 떨어질 수 있는 경계. 낙이면 이 매트 밖으로 튕겨 나간다. */
@@ -1532,10 +1533,10 @@
       <div class="toss-layer" id="toss-layer" hidden aria-hidden="true">
         <div class="toss-shadow"></div>
         <div class="toss-sticks" id="toss-sticks">
-          <div class="tstick marked" id="tstick-0" style="--x:-63px;--y:-4px;--rot:-22deg"><span class="mark"></span></div>
-          <div class="tstick" id="tstick-1" style="--x:-21px;--y:6px;--rot:12deg"><span class="mark"></span></div>
-          <div class="tstick" id="tstick-2" style="--x:21px;--y:-8px;--rot:-8deg"><span class="mark"></span></div>
-          <div class="tstick" id="tstick-3" style="--x:63px;--y:4px;--rot:24deg"><span class="mark"></span></div>
+          <div class="tstick marked" id="tstick-0" style="--x:-92px;--y:-2px;--rot:-24deg"><span class="mark"></span></div>
+          <div class="tstick" id="tstick-1" style="--x:-31px;--y:6px;--rot:-8deg"><span class="mark"></span></div>
+          <div class="tstick" id="tstick-2" style="--x:31px;--y:-6px;--rot:8deg"><span class="mark"></span></div>
+          <div class="tstick" id="tstick-3" style="--x:92px;--y:2px;--rot:24deg"><span class="mark"></span></div>
         </div>
         <span class="nak-stamp" id="nak-stamp" hidden>낙!</span>
       </div>
@@ -3255,8 +3256,16 @@ if (typeof globalThis !== 'undefined') globalThis.YutCore = YutCore;
       if (layer && bw && bw.getBoundingClientRect) {
         var r = bw.getBoundingClientRect();
         if (r && r.width > 0) {
-          layer.style.setProperty('--fx', Math.round(r.width / 2 + 34) + 'px');
-          layer.style.setProperty('--fy', Math.round(-(r.height / 2 + 22)) + 'px');
+          var roomRight = (window.innerWidth || 0) - r.right;
+          if (roomRight > 96) {
+            /* 넓은 화면: 매트 오른쪽 위(사이드 패널 왼쪽 여백) 바깥으로 */
+            layer.style.setProperty('--fx', Math.round(r.width / 2 + 8) + 'px');
+            layer.style.setProperty('--fy', Math.round(-(r.height / 2 + 16)) + 'px');
+          } else {
+            /* 좁은 화면(폰): 매트 위쪽 바깥으로 */
+            layer.style.setProperty('--fx', '30px');
+            layer.style.setProperty('--fy', Math.round(-(r.height / 2 + 40)) + 'px');
+          }
         }
       }
     } catch (e) {}
