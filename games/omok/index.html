@@ -1908,6 +1908,338 @@
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
+
+  /* ======================================================================
+     🥷 오리지널 캐릭터 아바타 8종 · 바둑알 스킨 6종 꾸미기
+     ====================================================================== */
+  .avatar-wrap {
+    position: relative;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+  }
+  .avatar-badge {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    overflow: hidden;
+    position: relative;
+    background: #24190F;
+    border: 2px solid rgba(242, 214, 162, 0.35);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .avatar-badge svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .player-card.active .avatar-badge {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 2px rgba(232, 185, 104, 0.22), 0 0 14px rgba(232, 185, 104, 0.5);
+  }
+  .stone-dot {
+    position: absolute;
+    right: -2px;
+    bottom: -2px;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    border: 1.5px solid #2A2018;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+    pointer-events: none;
+  }
+  .stone-dot.black {
+    background: radial-gradient(circle at 32% 28%, #5B5B5B 0%, #1F1F1F 45%, #060606 100%);
+  }
+  .stone-dot.white {
+    background: radial-gradient(circle at 32% 28%, #FFFFFF 0%, #EDE7DA 58%, #CFC5B2 100%);
+  }
+  @media (max-width: 400px) {
+    .avatar-wrap { width: 37px; height: 37px; }
+    .avatar-badge { width: 37px; height: 37px; }
+    .stone-dot { width: 13px; height: 13px; }
+    .player-card { padding: 8px 9px; gap: 7px; }
+    .player-name { font-size: 13px; }
+    .player-sub { font-size: 11px; }
+  }
+
+  /* ▶ 대기 카드 상대 아바타 */
+  .start-opp-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-width: 0;
+  }
+  .start-avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    background: #24190F;
+    border: 2px solid rgba(232, 185, 104, 0.6);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+  }
+  .start-avatar svg { width: 100%; height: 100%; display: block; }
+  @media (max-width: 480px) {
+    .start-avatar { width: 40px; height: 40px; }
+  }
+
+  /* 💬 캐릭터 한마디 (1줄 톡) */
+  .char-quote {
+    display: none;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 12px;
+    border-radius: 12px;
+    background: rgba(232, 185, 104, 0.1);
+    border: 1px solid rgba(232, 185, 104, 0.32);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--ivory);
+    word-break: keep-all;
+  }
+  .char-quote.show { display: flex; }
+  .char-quote-who {
+    color: var(--gold);
+    font-weight: 800;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .char-quote-msg {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* 결과 모달 아바타 */
+  .modal-avatars {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  .modal-av {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #24190F;
+    border: 2px solid rgba(242, 214, 162, 0.4);
+  }
+  .modal-av.mine { border-color: var(--gold); }
+  .modal-av svg { width: 100%; height: 100%; display: block; }
+  .modal-vs {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+
+  /* 🎨 꾸미기 모달 */
+  .modal-card.style-card {
+    position: relative;
+    max-width: 420px;
+    max-height: 88dvh;
+    overflow-y: auto;
+    text-align: left;
+    gap: 10px;
+    padding-top: 20px;
+  }
+  .style-card .modal-title {
+    font-size: 20px;
+    text-align: center;
+  }
+  .style-section {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .style-section-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--gold);
+    letter-spacing: -0.01em;
+  }
+  .avatar-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .avatar-opt {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    min-height: 44px;
+    padding: 7px 3px 6px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: rgba(0, 0, 0, 0.22);
+    color: var(--ivory);
+    font-family: var(--font-body);
+    cursor: pointer;
+    transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+  .avatar-opt:active { transform: scale(0.96); }
+  .avatar-opt.active {
+    border-color: var(--gold);
+    background: rgba(232, 185, 104, 0.16);
+    box-shadow: 0 0 0 2px rgba(232, 185, 104, 0.18);
+  }
+  .avatar-opt-img {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #24190F;
+    border: 2px solid rgba(242, 214, 162, 0.35);
+  }
+  .avatar-opt.active .avatar-opt-img { border-color: var(--gold); }
+  .avatar-opt-img svg { width: 100%; height: 100%; display: block; }
+  .avatar-opt-name {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--ivory);
+    line-height: 1.2;
+    text-align: center;
+    word-break: keep-all;
+  }
+  .avatar-opt-tag {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--muted);
+    line-height: 1.1;
+  }
+  .skin-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .skin-opt {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 54px;
+    padding: 6px 7px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: rgba(0, 0, 0, 0.22);
+    color: var(--ivory);
+    font-family: var(--font-body);
+    text-align: left;
+    cursor: pointer;
+    min-width: 0;
+    transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+  .skin-opt:active { transform: scale(0.97); }
+  .skin-opt.active {
+    border-color: var(--gold);
+    background: rgba(232, 185, 104, 0.16);
+    box-shadow: 0 0 0 2px rgba(232, 185, 104, 0.18);
+  }
+  .skin-previews {
+    display: flex;
+    gap: 3px;
+    flex-shrink: 0;
+  }
+  .skin-prev {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #E2B267;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.16), 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+  .skin-prev canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .skin-opt-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+  }
+  .skin-opt-name {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--ivory);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .skin-opt-desc {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* 글로벌 랭킹 아바타 · 테스트 결과 · 기보 복기 아바타 */
+  .grank-row {
+    grid-template-columns: 34px 30px minmax(0, 1fr) auto;
+  }
+  .grank-row-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #24190F;
+    border: 1.5px solid rgba(242, 214, 162, 0.3);
+    flex-shrink: 0;
+  }
+  .grank-row-avatar svg { width: 100%; height: 100%; display: block; }
+  .test-game-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  .test-game-avatar {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #24190F;
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .test-game-avatar svg { width: 100%; height: 100%; display: block; }
+  .kifu-replay-opp {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .kifu-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #24190F;
+    border: 1.5px solid var(--border);
+    flex-shrink: 0;
+  }
+  .kifu-avatar svg { width: 100%; height: 100%; display: block; }
+  .kifu-replay-meta {
+    margin-top: 0 !important;
+    min-width: 0;
+  }
+  .avatar-img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    pointer-events: none;
+  }
 </style>
 </head>
 <body>
@@ -1926,14 +2258,20 @@
   <section class="board-zone">
     <div class="players-row" id="playersRow">
       <div class="player-card active" id="cardBlack">
-        <div class="stone-badge black"></div>
+        <div class="avatar-wrap">
+          <div class="avatar-badge" id="avatarBlack" aria-hidden="true"></div>
+          <span class="stone-dot black"></span>
+        </div>
         <div class="player-info">
           <div class="player-name" id="nameBlack">나 (흑)</div>
           <div class="player-sub" id="subBlack">선공 · 먼저 두기</div>
         </div>
       </div>
       <div class="player-card" id="cardWhite">
-        <div class="stone-badge white"></div>
+        <div class="avatar-wrap">
+          <div class="avatar-badge" id="avatarWhite" aria-hidden="true"></div>
+          <span class="stone-dot white"></span>
+        </div>
         <div class="player-info">
           <div class="player-name" id="nameWhite">츄링 (백)</div>
           <div class="player-sub" id="subWhite">AI 중수</div>
@@ -1980,7 +2318,10 @@
       <div class="start-overlay" id="startOverlay" role="region" aria-labelledby="startTitle">
         <div class="start-card">
           <h2 class="start-title" id="startTitle">오목 대국</h2>
-          <div class="start-opponent" id="startOpponent">상대: 츄링 · 8급</div>
+          <div class="start-opp-wrap">
+            <div class="start-avatar" id="startAvatar" aria-hidden="true"></div>
+            <div class="start-opponent" id="startOpponent">상대: 츄링 · 8급</div>
+          </div>
           <div class="start-hint" id="startHint">준비되면 아래 버튼을 눌러 시작하세요. (한 수 20초)</div>
           <div class="test-rule-box" id="startTestRules" style="display:none;">
             <div class="test-rule-title">🎯 테스트 규칙 (총 5판)</div>
@@ -2033,6 +2374,8 @@
       <span class="move-count" id="moveCount">0수</span>
     </div>
 
+    <div class="char-quote" id="charQuote" role="status" aria-live="polite"></div>
+
     <div class="turn-timer" id="turnTimerBox" style="display:none;">
       <span class="turn-timer-text" id="turnTimerText">⏱ 20초</span>
       <div class="turn-timer-track"><div class="turn-timer-fill" id="turnTimerFill"></div></div>
@@ -2063,6 +2406,7 @@
     </div>
     <button class="btn save-code-btn" id="btnSaveCode" type="button">💾 저장 코드</button>
     <button class="btn save-code-btn kifu-open-btn" id="btnKifu" type="button">📜 기보 (0)</button>
+    <button class="btn save-code-btn" id="btnStyle" type="button">🎨 캐릭터 · 바둑알 스킨</button>
 
     <div class="panel settings-panel" id="settingsPanel">
       <h2 class="panel-title">
@@ -2304,6 +2648,7 @@
 <div class="modal-backdrop" id="modalBackdrop">
   <div class="modal-card">
     <div class="modal-emoji" id="modalEmoji">🎉</div>
+    <div class="modal-avatars" id="modalAvatars"></div>
     <h3 class="modal-title" id="modalTitle">대국 종료</h3>
     <p class="modal-desc" id="modalDesc"></p>
     <div class="modal-actions" id="modalActions">
@@ -2311,6 +2656,26 @@
       <button class="btn primary" id="modalPrimary" type="button">한 판 더</button>
     </div>
     <button class="btn kifu-now-btn" id="btnModalKifu" type="button" style="display:none;">📜 이 판 기보 복기</button>
+  </div>
+</div>
+
+<!-- 🎨 꾸미기 모달 (내 캐릭터 8종 · 바둑알 스킨 6종) -->
+<div class="modal-backdrop" id="styleBackdrop">
+  <div class="modal-card style-card">
+    <button class="modal-close" id="btnStyleClose" type="button" aria-label="닫기">✕</button>
+    <h3 class="modal-title">🎨 꾸미기</h3>
+    <div class="style-section">
+      <div class="style-section-title">내 캐릭터 (8종 · 오리지널)</div>
+      <div class="avatar-grid" id="avatarGrid"></div>
+    </div>
+    <div class="style-section">
+      <div class="style-section-title">바둑알 스킨 (6종 · 흑 / 백 미리보기)</div>
+      <div class="skin-grid" id="skinGrid"></div>
+    </div>
+    <div class="skill-disclaimer">고른 캐릭터와 바둑알 스킨은 이 기기에만 저장되고, 오목 판·알까기 판·기보 복기에 모두 적용돼요.</div>
+    <div class="modal-actions single">
+      <button class="btn primary" id="btnStyleDone" type="button">완료</button>
+    </div>
   </div>
 </div>
 
@@ -2480,7 +2845,10 @@
         <button class="btn kifu-back-btn" id="btnKifuBack" type="button">← 목록</button>
         <div class="kifu-replay-title" id="kifuReplayTitle">📜 기보 복기</div>
       </div>
-      <div class="kifu-replay-meta" id="kifuReplayMeta" style="margin-top:6px;"></div>
+      <div class="kifu-replay-opp">
+        <div class="kifu-avatar" id="kifuReplayAvatar" aria-hidden="true"></div>
+        <div class="kifu-replay-meta" id="kifuReplayMeta"></div>
+      </div>
       <div class="kifu-board-frame" style="margin-top:8px;">
         <canvas id="kifuBoard" width="600" height="600" aria-label="기보 복기 오목판 15×15"></canvas>
       </div>
@@ -2600,6 +2968,1038 @@
     }
   }
 
+  // ======================================================================
+  // 🥷 오리지널 애니풍 캐릭터 아바타 8종 (100% 인라인 SVG · 외부 이미지/CDN 없음)
+  //    — 저작권 있는 기존 캐릭터·명칭·로고는 일절 사용하지 않은 완전 오리지널 디자인
+  // ======================================================================
+  const AV_NINJA_SVG = `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="열혈 닌자">
+  <defs>
+    <radialGradient id="avNinjaBg" cx="50%" cy="28%" r="85%">
+      <stop offset="0" stop-color="#FFE9B0"/>
+      <stop offset="0.55" stop-color="#FFB347"/>
+      <stop offset="1" stop-color="#E2661A"/>
+    </radialGradient>
+    <clipPath id="avNinjaClip"><circle cx="50" cy="50" r="48"/></clipPath>
+  </defs>
+  <circle cx="50" cy="50" r="48" fill="url(#avNinjaBg)"/>
+  <g clip-path="url(#avNinjaClip)">
+    <path d="M12 102 Q16 78 50 75 Q84 78 88 102 Z" fill="#FF8A1E"/>
+    <path d="M16 100 Q22 84 50 81 Q78 84 84 100 Z" fill="#FF9E38" opacity="0.65"/>
+    <path d="M41 78 L50 94 L59 78 Z" fill="#17335F"/>
+    <path d="M41 78 L46 84 L50 94 L54 84 L59 78" fill="none" stroke="#C95A12" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M24 50 L16 22 L31 30 L33 10 L45 27 L50 5 L56 27 L68 11 L69 30 L84 22 L76 50 Z" fill="#FFD43F" stroke="#D99E12" stroke-width="1.6" stroke-linejoin="round"/>
+    <circle cx="27" cy="57" r="5" fill="#FFD3AC" stroke="#D99A6C" stroke-width="1.2"/>
+    <circle cx="73" cy="57" r="5" fill="#FFD3AC" stroke="#D99A6C" stroke-width="1.2"/>
+    <path d="M27 48 Q27 33 50 33 Q73 33 73 48 Q73 76 50 80 Q27 76 27 48 Z" fill="#FFD9B5" stroke="#D99A6C" stroke-width="1.2"/>
+    <path d="M29 43 L10 34 L15 46 L8 54 L29 50 Z" fill="#1E6FD9" stroke="#12499A" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="M26 40 Q50 34 74 40 L74 48 Q50 42 26 48 Z" fill="#2B82F0" stroke="#12499A" stroke-width="1.4"/>
+    <rect x="39" y="36.5" width="22" height="11" rx="3.2" fill="#DCE3ED" stroke="#7C89A0" stroke-width="1.4"/>
+    <path d="M50 39 L53.5 42 L50 45 L46.5 42 Z" fill="#5B6B82"/>
+    <ellipse cx="40" cy="58" rx="5.4" ry="6.2" fill="#FFFFFF"/>
+    <ellipse cx="60" cy="58" rx="5.4" ry="6.2" fill="#FFFFFF"/>
+    <circle cx="41" cy="58.4" r="3.4" fill="#16386E"/>
+    <circle cx="59" cy="58.4" r="3.4" fill="#16386E"/>
+    <circle cx="42.2" cy="56.6" r="1.3" fill="#FFFFFF"/>
+    <circle cx="60.2" cy="56.6" r="1.3" fill="#FFFFFF"/>
+    <path d="M33.5 51 L45 54" stroke="#8A5B00" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M66.5 51 L55 54" stroke="#8A5B00" stroke-width="2.4" stroke-linecap="round"/>
+    <ellipse cx="33" cy="66" rx="4.4" ry="2.6" fill="#FF9A8A" opacity="0.7"/>
+    <ellipse cx="67" cy="66" rx="4.4" ry="2.6" fill="#FF9A8A" opacity="0.7"/>
+    <path d="M30.5 64.5 l4 1.4 M30.5 68 l4 1.4" stroke="#B8622E" stroke-width="1.3" stroke-linecap="round" opacity="0.75"/>
+    <path d="M69.5 64.5 l-4 1.4 M69.5 68 l-4 1.4" stroke="#B8622E" stroke-width="1.3" stroke-linecap="round" opacity="0.75"/>
+    <path d="M42 70 Q50 78 58 70 Z" fill="#FFF8EE" stroke="#7A3B22" stroke-width="1.8" stroke-linejoin="round"/>
+  </g>
+  <circle cx="50" cy="50" r="47" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.6"/>
+</svg>`;
+
+  const AV_KID_SVG = `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="장난꾸러기 꼬마">
+  <defs>
+    <radialGradient id="avKidBg" cx="50%" cy="28%" r="85%">
+      <stop offset="0" stop-color="#E8F7FF"/>
+      <stop offset="0.55" stop-color="#8FD4FA"/>
+      <stop offset="1" stop-color="#3FA9E0"/>
+    </radialGradient>
+    <clipPath id="avKidClip"><circle cx="50" cy="50" r="48"/></clipPath>
+  </defs>
+  <circle cx="50" cy="50" r="48" fill="url(#avKidBg)"/>
+  <g clip-path="url(#avKidClip)">
+    <path d="M12 102 Q17 80 50 77 Q83 80 88 102 Z" fill="#EF4B3F"/>
+    <path d="M41 79 Q50 88 59 79" fill="none" stroke="#B83228" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M22 96 Q26 86 34 83" fill="none" stroke="#FF7B70" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+    <circle cx="25" cy="58" r="5.4" fill="#FFE0C2" stroke="#D9A37A" stroke-width="1.2"/>
+    <circle cx="75" cy="58" r="5.4" fill="#FFE0C2" stroke="#D9A37A" stroke-width="1.2"/>
+    <ellipse cx="50" cy="55" rx="24" ry="22" fill="#FFE3C8" stroke="#D9A37A" stroke-width="1.2"/>
+    <path d="M25 55 Q22 27 50 24 Q78 27 75 55 Q72 44 65 46 Q59 35 52 46 Q46 34 39 46 Q33 40 25 55 Z" fill="#201C1A"/>
+    <path d="M35 33 Q45 28 56 31" fill="none" stroke="#5E5852" stroke-width="2.2" stroke-linecap="round" opacity="0.75"/>
+    <path d="M32 50 Q38 46 44 50" fill="none" stroke="#201C1A" stroke-width="4.2" stroke-linecap="round"/>
+    <path d="M56 50 Q62 46 68 50" fill="none" stroke="#201C1A" stroke-width="4.2" stroke-linecap="round"/>
+    <ellipse cx="40" cy="59" rx="4.2" ry="5.2" fill="#231A14"/>
+    <ellipse cx="60" cy="59" rx="4.2" ry="5.2" fill="#231A14"/>
+    <circle cx="41.6" cy="57" r="1.5" fill="#FFFFFF"/>
+    <circle cx="61.6" cy="57" r="1.5" fill="#FFFFFF"/>
+    <ellipse cx="31" cy="66" rx="5.2" ry="3.1" fill="#FF8C8C" opacity="0.68"/>
+    <ellipse cx="69" cy="66" rx="5.2" ry="3.1" fill="#FF8C8C" opacity="0.68"/>
+    <path d="M41 69 Q50 79 59 69 Z" fill="#FFFDF8" stroke="#7A3B22" stroke-width="1.9" stroke-linejoin="round"/>
+  </g>
+  <circle cx="50" cy="50" r="47" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="1.6"/>
+</svg>`;
+
+  const AV_PIRATE_SVG = `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="바다 해적">
+  <defs>
+    <radialGradient id="avPirBg" cx="50%" cy="28%" r="85%">
+      <stop offset="0" stop-color="#D8F6FF"/>
+      <stop offset="0.55" stop-color="#67C8EE"/>
+      <stop offset="1" stop-color="#1F7FB8"/>
+    </radialGradient>
+    <clipPath id="avPirClip"><circle cx="50" cy="50" r="48"/></clipPath>
+  </defs>
+  <circle cx="50" cy="50" r="48" fill="url(#avPirBg)"/>
+  <g clip-path="url(#avPirClip)">
+    <path d="M12 102 Q17 80 50 77 Q83 80 88 102 Z" fill="#F6F0E2"/>
+    <path d="M12 102 Q16 82 37 78 L44 102 Z" fill="#D9362B"/>
+    <path d="M88 102 Q84 82 63 78 L56 102 Z" fill="#D9362B"/>
+    <circle cx="30" cy="92" r="2" fill="#FFD45E"/>
+    <circle cx="70" cy="92" r="2" fill="#FFD45E"/>
+    <path d="M25 52 Q21 70 29 79 L34 70 Q30 62 32 52 Z" fill="#5A3A1E"/>
+    <path d="M75 52 Q79 70 71 79 L66 70 Q70 62 68 52 Z" fill="#5A3A1E"/>
+    <path d="M28 50 Q28 36 50 36 Q72 36 72 50 Q72 76 50 80 Q28 76 28 50 Z" fill="#FFD9B5" stroke="#C98F62" stroke-width="1.2"/>
+    <ellipse cx="50" cy="40" rx="37" ry="10" fill="#EBC873" stroke="#B4842E" stroke-width="1.8"/>
+    <path d="M31 40 Q33 21 50 20 Q67 21 69 40 Z" fill="#F3D583" stroke="#B4842E" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M31.5 36 Q50 42 68.5 36 L69.5 40 Q50 46 30.5 40 Z" fill="#D9362B"/>
+    <rect x="46" y="35" width="8" height="6" rx="1.5" fill="#FFD45E" stroke="#B4842E" stroke-width="1"/>
+    <ellipse cx="39" cy="58" rx="4.2" ry="5.2" fill="#2B1B12"/>
+    <ellipse cx="61" cy="58" rx="4.2" ry="5.2" fill="#2B1B12"/>
+    <circle cx="40.6" cy="56.2" r="1.5" fill="#FFFFFF"/>
+    <circle cx="62.6" cy="56.2" r="1.5" fill="#FFFFFF"/>
+    <path d="M32 51 Q36 48 42 50" fill="none" stroke="#5A3A1E" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M68 51 Q64 48 58 50" fill="none" stroke="#5A3A1E" stroke-width="2.2" stroke-linecap="round"/>
+    <ellipse cx="32" cy="65" rx="4" ry="2.4" fill="#FF9A8A" opacity="0.65"/>
+    <ellipse cx="68" cy="65" rx="4" ry="2.4" fill="#FF9A8A" opacity="0.65"/>
+    <path d="M40 68 Q50 79 60 68 Z" fill="#FFFFFF" stroke="#7A3B22" stroke-width="1.9" stroke-linejoin="round"/>
+    <path d="M45 74 Q50 77 55 74" fill="none" stroke="#7A3B22" stroke-width="1.3" stroke-linecap="round" opacity="0.6"/>
+  </g>
+  <circle cx="50" cy="50" r="47" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="1.6"/>
+</svg>`;
+
+  const AV_SAMURAI_SVG = `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="고독한 검객">
+  <defs>
+    <radialGradient id="avSamBg" cx="50%" cy="30%" r="85%">
+      <stop offset="0" stop-color="#2E4656"/>
+      <stop offset="0.6" stop-color="#172633"/>
+      <stop offset="1" stop-color="#0A121A"/>
+    </radialGradient>
+    <clipPath id="avSamClip"><circle cx="50" cy="50" r="48"/></clipPath>
+  </defs>
+  <circle cx="50" cy="50" r="48" fill="url(#avSamBg)"/>
+  <g clip-path="url(#avSamClip)">
+    <circle cx="80" cy="22" r="15" fill="#F4E6BE" opacity="0.28"/>
+    <circle cx="80" cy="22" r="9" fill="#F4E6BE" opacity="0.5"/>
+    <path d="M12 102 Q18 80 50 77 Q82 80 88 102 Z" fill="#1F4252"/>
+    <path d="M19 100 Q26 86 42 82" fill="none" stroke="#2E5A6E" stroke-width="2.2" stroke-linecap="round" opacity="0.8"/>
+    <path d="M41 79 L50 95 L59 79" fill="none" stroke="#0E2530" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M42 79 L50 93 L58 79" fill="none" stroke="#E9E4D4" stroke-width="2.6" stroke-linejoin="round"/>
+    <circle cx="50" cy="18" r="7" fill="#15151C"/>
+    <rect x="44" y="23" width="12" height="4" rx="2" fill="#8C1D2C"/>
+    <circle cx="28" cy="57" r="4.4" fill="#F0D5BA" stroke="#C79C7A" stroke-width="1.1"/>
+    <circle cx="72" cy="57" r="4.4" fill="#F0D5BA" stroke="#C79C7A" stroke-width="1.1"/>
+    <path d="M30 50 Q30 36 50 35 Q70 36 70 50 Q70 74 50 79 Q30 74 30 50 Z" fill="#F4DCC4" stroke="#C79C7A" stroke-width="1.2"/>
+    <path d="M27 54 Q24 29 50 26 Q76 29 73 54 Q70 40 61 41 L39 41 Q30 40 27 54 Z" fill="#15151C"/>
+    <path d="M30 50 Q29 62 32 70 L37 62 Q34 54 36 46 Z" fill="#15151C"/>
+    <path d="M70 50 Q71 62 68 70 L63 62 Q66 54 64 46 Z" fill="#15151C"/>
+    <path d="M35 56 Q40 53 45 56 Q40 60 35 56 Z" fill="#FFFFFF"/>
+    <path d="M65 56 Q60 53 55 56 Q60 60 65 56 Z" fill="#FFFFFF"/>
+    <circle cx="41" cy="56.4" r="2.3" fill="#101418"/>
+    <circle cx="59" cy="56.4" r="2.3" fill="#101418"/>
+    <path d="M33 50 L46 53" stroke="#15151C" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M67 50 L54 53" stroke="#15151C" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M64 63 l5 4 M68 62 l-1 3" stroke="#B98A72" stroke-width="1.4" stroke-linecap="round" opacity="0.85"/>
+    <path d="M44 70 L56 70" stroke="#6B3F2A" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+  <circle cx="50" cy="50" r="47" fill="none" stroke="rgba(232,185,104,0.35)" stroke-width="1.6"/>
+</svg>`;
+
+  const AV_MAGE_SVG = `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="별빛 마법사">
+  <defs>
+    <radialGradient id="avMageBg" cx="50%" cy="30%" r="85%">
+      <stop offset="0" stop-color="#6A44C9"/>
+      <stop offset="0.55" stop-color="#37207A"/>
+      <stop offset="1" stop-color="#160B36"/>
+    </radialGradient>
+    <clipPath id="avMageClip"><circle cx="50" cy="50" r="48"/></clipPath>
+  </defs>
+  <circle cx="50" cy="50" r="48" fill="url(#avMageBg)"/>
+  <g clip-path="url(#avMageClip)">
+    <circle cx="14" cy="24" r="1.6" fill="#FFE27A"/>
+    <circle cx="86" cy="30" r="1.8" fill="#FFE27A"/>
+    <circle cx="78" cy="62" r="1.4" fill="#FFF2C0"/>
+    <circle cx="18" cy="58" r="1.3" fill="#FFF2C0"/>
+    <path d="M20 14 l1.6 3.4 3.6.5 -2.6 2.5.6 3.6 -3.2-1.7 -3.2 1.7.6-3.6 -2.6-2.5 3.6-.5 Z" fill="#FFE27A" opacity="0.9"/>
+    <path d="M84 48 l1.2 2.6 2.8.4 -2 1.9.5 2.8 -2.5-1.3 -2.5 1.3.5-2.8 -2-1.9 2.8-.4 Z" fill="#FFE27A" opacity="0.9"/>
+    <path d="M10 102 Q16 78 50 75 Q84 78 90 102 Z" fill="#6B3FC4"/>
+    <path d="M16 100 Q23 85 40 81" fill="none" stroke="#8B63E6" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+    <path d="M35 81 Q50 94 65 81" fill="none" stroke="#FFD45E" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M29 45 Q24 60 29 71 L36 63 Q33 53 36 45 Z" fill="#D9C7FF"/>
+    <path d="M71 45 Q76 60 71 71 L64 63 Q67 53 64 45 Z" fill="#D9C7FF"/>
+    <path d="M30 50 Q30 37 50 36 Q70 37 70 50 Q70 74 50 80 Q30 74 30 50 Z" fill="#FFE3CD" stroke="#D6A88A" stroke-width="1.2"/>
+    <ellipse cx="50" cy="41" rx="34" ry="9" fill="#4A2A9E" stroke="#2A1660" stroke-width="1.6"/>
+    <path d="M30 41 Q36 20 55 6 Q63 20 70 41 Z" fill="#7C4BE0" stroke="#2A1660" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M31 38 Q50 45 69 38 L70 42 Q50 49 30 42 Z" fill="#FFD45E"/>
+    <path d="M53 14 l2.3 4.8 5.3.8 -3.8 3.7.9 5.3 -4.7-2.5 -4.7 2.5.9-5.3 -3.8-3.7 5.3-.8 Z" fill="#FFE066" stroke="#C4961E" stroke-width="0.9" stroke-linejoin="round"/>
+    <ellipse cx="40" cy="59" rx="5" ry="6" fill="#2A1B5E"/>
+    <ellipse cx="60" cy="59" rx="5" ry="6" fill="#2A1B5E"/>
+    <circle cx="41.8" cy="56.6" r="1.9" fill="#FFFFFF"/>
+    <circle cx="61.8" cy="56.6" r="1.9" fill="#FFFFFF"/>
+    <circle cx="38.6" cy="61.4" r="1.1" fill="#FFE066"/>
+    <circle cx="58.6" cy="61.4" r="1.1" fill="#FFE066"/>
+    <path d="M44 71 Q50 76 56 71" fill="none" stroke="#7A4A6A" stroke-width="2" stroke-linecap="round"/>
+    <ellipse cx="33" cy="66" rx="3.8" ry="2.2" fill="#FFA8C8" opacity="0.55"/>
+    <ellipse cx="67" cy="66" rx="3.8" ry="2.2" fill="#FFA8C8" opacity="0.55"/>
+  </g>
+  <circle cx="50" cy="50" r="47" fill="none" stroke="rgba(255,226,122,0.4)" stroke-width="1.6"/>
+</svg>`;
+
+  const AV_CAT_SVG = `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="치즈 냥이">
+  <defs>
+    <radialGradient id="avCatBg" cx="50%" cy="28%" r="85%">
+      <stop offset="0" stop-color="#E4FBF3"/>
+      <stop offset="0.6" stop-color="#8CDCC6"/>
+      <stop offset="1" stop-color="#3FA893"/>
+    </radialGradient>
+    <clipPath id="avCatClip"><circle cx="50" cy="50" r="48"/></clipPath>
+  </defs>
+  <circle cx="50" cy="50" r="48" fill="url(#avCatBg)"/>
+  <g clip-path="url(#avCatClip)">
+    <path d="M24 42 L28 10 L51 28 Z" fill="#FFC93C" stroke="#D99A1E" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M31 35 L32.5 18 L45 29 Z" fill="#FFA8B8"/>
+    <path d="M76 42 L72 10 L49 28 Z" fill="#FFC93C" stroke="#D99A1E" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M69 35 L67.5 18 L55 29 Z" fill="#FFA8B8"/>
+    <ellipse cx="50" cy="57" rx="27" ry="22.5" fill="#FFD447" stroke="#D99A1E" stroke-width="1.8"/>
+    <path d="M44 39 l-1 7 M50 37 l0 8 M56 39 l1 7" stroke="#E39A1F" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M25 56 l6 1.5 M25 62 l6 -1.5" stroke="#E39A1F" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M75 56 l-6 1.5 M75 62 l-6 -1.5" stroke="#E39A1F" stroke-width="2.2" stroke-linecap="round"/>
+    <ellipse cx="50" cy="64" rx="11" ry="7.5" fill="#FFF1C2"/>
+    <circle cx="38" cy="55" r="4.8" fill="#3B2A12"/>
+    <circle cx="62" cy="55" r="4.8" fill="#3B2A12"/>
+    <circle cx="39.8" cy="53.2" r="1.7" fill="#FFFFFF"/>
+    <circle cx="63.8" cy="53.2" r="1.7" fill="#FFFFFF"/>
+    <path d="M47.4 61.5 h5.2 l-2.6 3.1 Z" fill="#FF7F9E"/>
+    <path d="M50 64.8 q-3 4 -6.2 1 M50 64.8 q3 4 6.2 1" fill="none" stroke="#7A4A1A" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M16 59 L33 61 M16 67 L33 65" stroke="#7A4A1A" stroke-width="1.6" stroke-linecap="round" opacity="0.75"/>
+    <path d="M84 59 L67 61 M84 67 L67 65" stroke="#7A4A1A" stroke-width="1.6" stroke-linecap="round" opacity="0.75"/>
+    <ellipse cx="29" cy="63" rx="4.6" ry="2.7" fill="#FF8FA8" opacity="0.72"/>
+    <ellipse cx="71" cy="63" rx="4.6" ry="2.7" fill="#FF8FA8" opacity="0.72"/>
+    <ellipse cx="29" cy="95" rx="11" ry="7.5" fill="#FFD447" stroke="#D99A1E" stroke-width="1.6"/>
+    <ellipse cx="71" cy="95" rx="11" ry="7.5" fill="#FFD447" stroke="#D99A1E" stroke-width="1.6"/>
+    <ellipse cx="29" cy="96" rx="4.4" ry="3.4" fill="#FF9FB4"/>
+    <ellipse cx="71" cy="96" rx="4.4" ry="3.4" fill="#FF9FB4"/>
+    <circle cx="22" cy="90" r="1.9" fill="#FF9FB4"/><circle cx="29" cy="88.5" r="1.9" fill="#FF9FB4"/><circle cx="36" cy="90" r="1.9" fill="#FF9FB4"/>
+    <circle cx="64" cy="90" r="1.9" fill="#FF9FB4"/><circle cx="71" cy="88.5" r="1.9" fill="#FF9FB4"/><circle cx="78" cy="90" r="1.9" fill="#FF9FB4"/>
+  </g>
+  <circle cx="50" cy="50" r="47" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="1.6"/>
+</svg>`;
+
+  const AV_ROBOT_SVG = `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="똑똑이 로봇">
+  <defs>
+    <radialGradient id="avRobBg" cx="50%" cy="28%" r="85%">
+      <stop offset="0" stop-color="#DFF8FF"/>
+      <stop offset="0.6" stop-color="#6ECBF0"/>
+      <stop offset="1" stop-color="#2B8FC4"/>
+    </radialGradient>
+    <linearGradient id="avRobMetal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#EEF4FB"/>
+      <stop offset="0.5" stop-color="#C3D0E0"/>
+      <stop offset="1" stop-color="#8C9DB3"/>
+    </linearGradient>
+    <clipPath id="avRobClip"><circle cx="50" cy="50" r="48"/></clipPath>
+  </defs>
+  <circle cx="50" cy="50" r="48" fill="url(#avRobBg)"/>
+  <g clip-path="url(#avRobClip)">
+    <path d="M13 102 Q18 80 50 77 Q82 80 87 102 Z" fill="#7C8CA0"/>
+    <path d="M19 99 Q25 86 41 82" fill="none" stroke="#A9B8C9" stroke-width="2.2" stroke-linecap="round" opacity="0.8"/>
+    <rect x="39" y="85" width="22" height="11" rx="3.5" fill="#142438" stroke="#5E7389" stroke-width="1.3"/>
+    <circle cx="45" cy="90.5" r="2" fill="#4FF2FF"/>
+    <circle cx="51" cy="90.5" r="2" fill="#FFD45E"/>
+    <circle cx="57" cy="90.5" r="2" fill="#4FF2FF" opacity="0.5"/>
+    <rect x="48.5" y="12" width="3" height="16" rx="1.5" fill="#8A9AB0"/>
+    <circle cx="50" cy="10" r="5" fill="#4FF2FF" stroke="#2398C4" stroke-width="1.6"/>
+    <circle cx="48.4" cy="8.4" r="1.4" fill="#FFFFFF"/>
+    <rect x="15" y="42" width="9" height="17" rx="4.5" fill="#8A9AB0" stroke="#5E7389" stroke-width="1.2"/>
+    <rect x="76" y="42" width="9" height="17" rx="4.5" fill="#8A9AB0" stroke="#5E7389" stroke-width="1.2"/>
+    <rect x="22" y="26" width="56" height="49" rx="17" fill="url(#avRobMetal)" stroke="#7C8CA0" stroke-width="2"/>
+    <path d="M33 33 Q50 28 67 33" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" opacity="0.85"/>
+    <rect x="28" y="39" width="44" height="23" rx="11" fill="#142438" stroke="#5E7389" stroke-width="1.5"/>
+    <circle cx="40" cy="51" r="5.2" fill="#4FF2FF"/>
+    <circle cx="60" cy="51" r="5.2" fill="#4FF2FF"/>
+    <circle cx="40" cy="51" r="2.1" fill="#FFFFFF"/>
+    <circle cx="60" cy="51" r="2.1" fill="#FFFFFF"/>
+    <path d="M45 57 Q50 60.5 55 57" fill="none" stroke="#4FF2FF" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="27.5" cy="69" r="2" fill="#8A9AB0"/>
+    <circle cx="72.5" cy="69" r="2" fill="#8A9AB0"/>
+  </g>
+  <circle cx="50" cy="50" r="47" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="1.6"/>
+</svg>`;
+
+  const AV_BOSS_SVG = `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="황금 보스">
+  <defs>
+    <radialGradient id="avBossBg" cx="50%" cy="28%" r="85%">
+      <stop offset="0" stop-color="#9A2440"/>
+      <stop offset="0.6" stop-color="#5A1226"/>
+      <stop offset="1" stop-color="#23060F"/>
+    </radialGradient>
+    <linearGradient id="avBossGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF0A8"/>
+      <stop offset="0.5" stop-color="#FFD45E"/>
+      <stop offset="1" stop-color="#C8901E"/>
+    </linearGradient>
+    <clipPath id="avBossClip"><circle cx="50" cy="50" r="48"/></clipPath>
+  </defs>
+  <circle cx="50" cy="50" r="48" fill="url(#avBossBg)"/>
+  <g clip-path="url(#avBossClip)">
+    <path d="M24 76 L14 46 L36 64 Z" fill="#8E1024" stroke="#FFD45E" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M76 76 L86 46 L64 64 Z" fill="#8E1024" stroke="#FFD45E" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M8 102 Q15 76 50 73 Q85 76 92 102 Z" fill="#B8172E"/>
+    <path d="M16 93 Q50 80 84 93" fill="none" stroke="#FFD45E" stroke-width="3" stroke-linecap="round"/>
+    <path d="M22 101 Q28 88 42 84" fill="none" stroke="#E2384E" stroke-width="2.2" stroke-linecap="round" opacity="0.8"/>
+    <path d="M30 50 Q30 37 50 36 Q70 37 70 50 Q70 75 50 80 Q30 75 30 50 Z" fill="#F9E1CB" stroke="#C99878" stroke-width="1.2"/>
+    <path d="M28 48 Q29 33 50 32 Q71 33 72 48 Q65 40 50 41 Q35 40 28 48 Z" fill="#1E1418"/>
+    <path d="M26 33 L28 12 L38 24 L50 7 L62 24 L72 12 L74 33 Z" fill="url(#avBossGold)" stroke="#A8741A" stroke-width="1.7" stroke-linejoin="round"/>
+    <rect x="26" y="29" width="48" height="9" rx="3.2" fill="url(#avBossGold)" stroke="#A8741A" stroke-width="1.5"/>
+    <circle cx="28" cy="11" r="2.6" fill="#FFF0A8" stroke="#A8741A" stroke-width="0.9"/>
+    <circle cx="50" cy="6" r="2.8" fill="#FFF0A8" stroke="#A8741A" stroke-width="0.9"/>
+    <circle cx="72" cy="11" r="2.6" fill="#FFF0A8" stroke="#A8741A" stroke-width="0.9"/>
+    <circle cx="50" cy="33.5" r="3.3" fill="#E2334A" stroke="#8E1428" stroke-width="0.9"/>
+    <circle cx="37" cy="33.5" r="2.4" fill="#3B7BFF"/>
+    <circle cx="63" cy="33.5" r="2.4" fill="#2FCB7A"/>
+    <path d="M34 56 Q40 52.5 46 56 Q40 60 34 56 Z" fill="#FFFFFF"/>
+    <path d="M66 56 Q60 52.5 54 56 Q60 60 66 56 Z" fill="#FFFFFF"/>
+    <circle cx="41" cy="56.3" r="3" fill="#B8172E"/>
+    <circle cx="59" cy="56.3" r="3" fill="#B8172E"/>
+    <circle cx="42" cy="55.2" r="1" fill="#FFE27A"/>
+    <circle cx="60" cy="55.2" r="1" fill="#FFE27A"/>
+    <path d="M32 49 L46 53" stroke="#1E1418" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M68 49 L54 53" stroke="#1E1418" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M42 69 Q50 76 59 68" fill="none" stroke="#7A3B22" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="30" cy="61" r="1.8" fill="#FFD45E"/>
+    <circle cx="70" cy="61" r="1.8" fill="#FFD45E"/>
+  </g>
+  <circle cx="50" cy="50" r="47" fill="none" stroke="rgba(255,212,94,0.55)" stroke-width="1.8"/>
+</svg>`;
+
+  // 블라인드(5판 실력 테스트 비공개 상대) — 중립 실루엣 + ?
+  const AV_BLIND_SVG = `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="블라인드 상대">
+  <defs>
+    <radialGradient id="avBlindBg" cx="50%" cy="28%" r="85%">
+      <stop offset="0" stop-color="#3A4560"/>
+      <stop offset="0.6" stop-color="#222A3E"/>
+      <stop offset="1" stop-color="#101522"/>
+    </radialGradient>
+    <clipPath id="avBlindClip"><circle cx="50" cy="50" r="48"/></clipPath>
+  </defs>
+  <circle cx="50" cy="50" r="48" fill="url(#avBlindBg)"/>
+  <g clip-path="url(#avBlindClip)">
+    <path d="M14 102 Q20 80 50 76 Q80 80 86 102 Z" fill="#46516C"/>
+    <circle cx="50" cy="52" r="24" fill="#46516C"/>
+    <text x="50" y="64" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="36" font-weight="800" fill="#E8D9BC">?</text>
+  </g>
+  <circle cx="50" cy="50" r="47" fill="none" stroke="rgba(232,185,104,0.45)" stroke-width="1.8" stroke-dasharray="5 5"/>
+</svg>`;
+
+  const AVATARS = {
+    ninja: { id: "ninja", name: "열혈 닌자", short: "열혈 닌자", tag: "닌자", svg: AV_NINJA_SVG,
+      quotes: { start: "오목 인술, 한 수 둔다!", win: "인술 성공! 내 승리다!", lose: "포기하지 않아!", draw: "아직 끝나지 않았어!" } },
+    kid: { id: "kid", name: "장난꾸러기 꼬마", short: "장난꾸러기", tag: "꼬마", svg: AV_KID_SVG,
+      quotes: { start: "히히~ 여긴 어때?", win: "아싸! 완전 재밌다!", lose: "에이~ 한 판 더 하자!", draw: "무승부라니, 더 재밌다!" } },
+    pirate: { id: "pirate", name: "바다 해적", short: "바다 해적", tag: "해적", svg: AV_PIRATE_SVG,
+      quotes: { start: "승부다!", win: "오목왕이 될 거야!", lose: "크윽… 다음엔 내가 오목왕이다!", draw: "보물은 다음에 찾자!" } },
+    samurai: { id: "samurai", name: "고독한 검객", short: "고독한 검객", tag: "검객", svg: AV_SAMURAI_SVG,
+      quotes: { start: "한 수에 베겠다.", win: "빈틈을 보였군.", lose: "아직 검을 놓지 않았다.", draw: "승부는 아직이다." } },
+    mage: { id: "mage", name: "별빛 마법사", short: "별빛 마법사", tag: "마법사", svg: AV_MAGE_SVG,
+      quotes: { start: "별이 이 자리를 가리켰어!", win: "다음 수가 보인다!", lose: "별들이 속삭이네… 다음엔 다르다.", draw: "별의 궤도가 엇갈렸어." } },
+    cat: { id: "cat", name: "치즈 냥이", short: "치즈 냥이", tag: "냥이", svg: AV_CAT_SVG,
+      quotes: { start: "냥! 내 자리다옹~", win: "골골… 좋은 수다냥!", lose: "냥… 다시 한 판이다냥!", draw: "평화롭다냥~" } },
+    robot: { id: "robot", name: "똑똑이 로봇", short: "똑똑이 로봇", tag: "로봇", svg: AV_ROBOT_SVG,
+      quotes: { start: "최적수 탐색 중…", win: "승률 계산 완료.", lose: "오류… 재계산이 필요합니다.", draw: "동률. 동등한 성능입니다." } },
+    boss: { id: "boss", name: "황금 보스", short: "황금 보스", tag: "보스", svg: AV_BOSS_SVG,
+      quotes: { start: "덤벼 보아라.", win: "내 아성을 넘을 수 있을까?", lose: "…흥미로운 결과군.", draw: "팽팽하군. 다시 오너라." } }
+  };
+  const AVATAR_ORDER = ["ninja", "kid", "pirate", "samurai", "mage", "cat", "robot", "boss"];
+  const AVATAR_BLIND = { id: "blind", name: "블라인드 상대", short: "?", tag: "???", svg: AV_BLIND_SVG,
+    quotes: { start: "누구일까? 두고 보자!", win: "…", lose: "…", draw: "…" } };
+  const AVATAR_BY_RANK = {
+    "18k": "kid", "17k": "cat", "16k": "kid", "15k": "cat", "14k": "kid",
+    "13k": "ninja", "12k": "pirate", "11k": "ninja", "10k": "pirate", "9k": "ninja", "8k": "pirate",
+    "7k": "mage", "6k": "samurai", "5k": "mage", "4k": "samurai", "3k": "mage", "2k": "samurai",
+    "1k": "samurai", "1d": "robot", "2d": "samurai", "3d": "robot", "4d": "samurai", "5d": "robot",
+    "6d": "samurai", "7d": "robot", "8d": "samurai", "9d": "robot", "sp": "boss"
+  };
+  function sanitizeAvatar(id) {
+    return (typeof id === "string" && Object.prototype.hasOwnProperty.call(AVATARS, id)) ? id : "kid";
+  }
+  function avatarDef(id) {
+    if (id === "blind") return AVATAR_BLIND;
+    return AVATARS[id] || AVATARS.kid;
+  }
+  function avatarSvg(id) { return avatarDef(id).svg; }
+  function avatarDataUrl(id) {
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(avatarSvg(id));
+  }
+  function avatarForRank(rankKey) {
+    return AVATAR_BY_RANK[rankKey] || "kid";
+  }
+
+  // ======================================================================
+  // 🎨 바둑알 스킨 6종 (순수 Canvas 2D — 외부 이미지 없음, 흑/백 구분 명확)
+  // ======================================================================
+  const STONE_SKINS = {
+    classic: { id: "classic", name: "기본 바둑돌", desc: "유광 흑돌 · 백돌" },
+    neon: { id: "neon", name: "네온 사이버", desc: "시안 · 마젠타 림" },
+    paw: { id: "paw", name: "고양이 발바닥", desc: "민트 · 핑크 젤리" },
+    cosmos: { id: "cosmos", name: "우주 행성", desc: "별빛 블랙 · 달" },
+    gem: { id: "gem", name: "보석 크리스탈", desc: "사파이어 · 로즈쿼츠" },
+    snack: { id: "snack", name: "초코 & 마카롱", desc: "초코 쿠키 · 바닐라" }
+  };
+  const STONE_SKIN_ORDER = ["classic", "neon", "paw", "cosmos", "gem", "snack"];
+  function sanitizeStoneSkin(id) {
+    return (typeof id === "string" && Object.prototype.hasOwnProperty.call(STONE_SKINS, id)) ? id : "classic";
+  }
+
+  function drawClassicStone(c, x, y, r, isBlack, alpha) {
+    c.save();
+    c.globalAlpha = alpha;
+    // Shadow
+    c.beginPath();
+    c.arc(x + r * 0.08, y + r * 0.14, r * 0.99, 0, Math.PI * 2);
+    c.fillStyle = "rgba(28, 16, 6, 0.38)";
+    c.fill();
+    // Stone body
+    const g = c.createRadialGradient(x - r * 0.32, y - r * 0.32, r * 0.08, x, y, r);
+    if (isBlack) {
+      g.addColorStop(0, "#6A6A6A");
+      g.addColorStop(0.32, "#262626");
+      g.addColorStop(0.85, "#0B0B0B");
+      g.addColorStop(1, "#020202");
+    } else {
+      g.addColorStop(0, "#FFFFFF");
+      g.addColorStop(0.55, "#F2ECE0");
+      g.addColorStop(0.88, "#D9CEBA");
+      g.addColorStop(1, "#BFAf95");
+    }
+    c.beginPath();
+    c.arc(x, y, r, 0, Math.PI * 2);
+    c.fillStyle = g;
+    c.fill();
+    // Subtle specular highlight
+    c.beginPath();
+    c.ellipse(x - r * 0.28, y - r * 0.3, r * 0.22, r * 0.13, -0.6, 0, Math.PI * 2);
+    c.fillStyle = isBlack ? "rgba(255,255,255,0.22)" : "rgba(255,255,255,0.75)";
+    c.fill();
+    c.restore();
+  }
+
+  function drawNeonStone(c, x, y, r, isBlack) {
+    const g = c.createRadialGradient(x - r * 0.3, y - r * 0.32, r * 0.08, x, y, r);
+    if (isBlack) {
+      g.addColorStop(0, "#2C4A8C");
+      g.addColorStop(0.45, "#101B3B");
+      g.addColorStop(0.9, "#050814");
+      g.addColorStop(1, "#02040A");
+    } else {
+      g.addColorStop(0, "#FFFFFF");
+      g.addColorStop(0.5, "#EAF4FF");
+      g.addColorStop(0.86, "#C3D5F2");
+      g.addColorStop(1, "#9FB6DC");
+    }
+    c.beginPath();
+    c.arc(x, y, r, 0, Math.PI * 2);
+    c.fillStyle = g;
+    c.fill();
+    // neon rim
+    const rim = isBlack ? "#39F3FF" : "#FF4FD8";
+    c.beginPath();
+    c.arc(x, y, r * 0.94, 0, Math.PI * 2);
+    c.strokeStyle = rim;
+    c.lineWidth = r * 0.13;
+    c.stroke();
+    c.beginPath();
+    c.arc(x, y, r * 0.78, 0, Math.PI * 2);
+    c.strokeStyle = isBlack ? "rgba(57,243,255,0.45)" : "rgba(255,79,216,0.4)";
+    c.lineWidth = r * 0.05;
+    c.stroke();
+    // glossy highlight + spark
+    c.beginPath();
+    c.ellipse(x - r * 0.3, y - r * 0.32, r * 0.26, r * 0.14, -0.6, 0, Math.PI * 2);
+    c.fillStyle = isBlack ? "rgba(120,250,255,0.5)" : "rgba(255,255,255,0.85)";
+    c.fill();
+    c.beginPath();
+    c.arc(x + r * 0.3, y + r * 0.28, r * 0.09, 0, Math.PI * 2);
+    c.fillStyle = isBlack ? "#39F3FF" : "#FF7FE4";
+    c.fill();
+  }
+
+  function drawPawStone(c, x, y, r, isBlack) {
+    const g = c.createRadialGradient(x - r * 0.3, y - r * 0.32, r * 0.08, x, y, r);
+    if (isBlack) {
+      g.addColorStop(0, "#4B4B52");
+      g.addColorStop(0.4, "#232329");
+      g.addColorStop(0.86, "#0C0C10");
+      g.addColorStop(1, "#030305");
+    } else {
+      g.addColorStop(0, "#FFFFFF");
+      g.addColorStop(0.55, "#FBF3E6");
+      g.addColorStop(0.88, "#E3D7C4");
+      g.addColorStop(1, "#C9BBA4");
+    }
+    c.beginPath();
+    c.arc(x, y, r, 0, Math.PI * 2);
+    c.fillStyle = g;
+    c.fill();
+    // soft rim
+    c.beginPath();
+    c.arc(x, y, r * 0.95, 0, Math.PI * 2);
+    c.strokeStyle = isBlack ? "rgba(170,225,208,0.38)" : "rgba(255,150,180,0.5)";
+    c.lineWidth = r * 0.06;
+    c.stroke();
+    // paw print — main pad + 4 toe beans
+    const pad = isBlack ? "rgba(188,236,222,0.66)" : "#FF8FB0";
+    const toe = isBlack ? "rgba(188,236,222,0.72)" : "#FF8FB0";
+    c.beginPath();
+    c.ellipse(x, y + r * 0.17, r * 0.29, r * 0.23, 0, 0, Math.PI * 2);
+    c.fillStyle = pad;
+    c.fill();
+    const toes = [[-0.37, -0.19], [-0.14, -0.37], [0.14, -0.37], [0.37, -0.19]];
+    for (let i = 0; i < toes.length; i++) {
+      c.beginPath();
+      c.ellipse(x + r * toes[i][0], y + r * toes[i][1], r * 0.11, r * 0.14, 0, 0, Math.PI * 2);
+      c.fillStyle = toe;
+      c.fill();
+    }
+    if (!isBlack) {
+      // jelly shine on pink pads
+      c.beginPath();
+      c.ellipse(x - r * 0.06, y + r * 0.12, r * 0.12, r * 0.07, -0.4, 0, Math.PI * 2);
+      c.fillStyle = "rgba(255,220,232,0.85)";
+      c.fill();
+    } else {
+      c.beginPath();
+      c.ellipse(x - r * 0.3, y - r * 0.32, r * 0.24, r * 0.13, -0.6, 0, Math.PI * 2);
+      c.fillStyle = "rgba(255,255,255,0.2)";
+      c.fill();
+    }
+  }
+
+  function drawCosmosStone(c, x, y, r, isBlack) {
+    const g = c.createRadialGradient(x - r * 0.28, y - r * 0.3, r * 0.08, x, y, r);
+    if (isBlack) {
+      g.addColorStop(0, "#3A3F86");
+      g.addColorStop(0.45, "#141845");
+      g.addColorStop(0.88, "#070A22");
+      g.addColorStop(1, "#030416");
+    } else {
+      g.addColorStop(0, "#FFFFFF");
+      g.addColorStop(0.55, "#F2F1F4");
+      g.addColorStop(0.88, "#D3D2DE");
+      g.addColorStop(1, "#B4B4C8");
+    }
+    c.beginPath();
+    c.arc(x, y, r, 0, Math.PI * 2);
+    c.fillStyle = g;
+    c.fill();
+    // rim
+    c.beginPath();
+    c.arc(x, y, r * 0.95, 0, Math.PI * 2);
+    c.strokeStyle = isBlack ? "rgba(140,160,255,0.45)" : "rgba(170,200,255,0.55)";
+    c.lineWidth = r * 0.05;
+    c.stroke();
+    if (isBlack) {
+      // tilted golden orbit ring
+      c.beginPath();
+      c.ellipse(x, y, r * 0.74, r * 0.25, -0.35, 0, Math.PI * 2);
+      c.strokeStyle = "rgba(255,220,130,0.42)";
+      c.lineWidth = r * 0.045;
+      c.stroke();
+      // milky nebula band
+      c.beginPath();
+      c.ellipse(x + r * 0.08, y + r * 0.04, r * 0.56, r * 0.2, 0.5, 0, Math.PI * 2);
+      c.fillStyle = "rgba(140,120,255,0.2)";
+      c.fill();
+      // golden stars
+      const st = [[-0.42, -0.3, 0.075], [0.3, -0.45, 0.06], [0.46, 0.1, 0.07], [-0.2, 0.44, 0.055], [0.18, 0.32, 0.045]];
+      for (let i = 0; i < st.length; i++) {
+        c.beginPath();
+        c.arc(x + r * st[i][0], y + r * st[i][1], r * st[i][2], 0, Math.PI * 2);
+        c.fillStyle = "#FFD86B";
+        c.fill();
+      }
+      // bright 4-point sparkle
+      const sx = x - r * 0.06, sy = y - r * 0.12, ss = r * 0.19;
+      c.beginPath();
+      c.moveTo(sx, sy - ss);
+      c.lineTo(sx + ss * 0.3, sy - ss * 0.3);
+      c.lineTo(sx + ss, sy);
+      c.lineTo(sx + ss * 0.3, sy + ss * 0.3);
+      c.lineTo(sx, sy + ss);
+      c.lineTo(sx - ss * 0.3, sy + ss * 0.3);
+      c.lineTo(sx - ss, sy);
+      c.lineTo(sx - ss * 0.3, sy - ss * 0.3);
+      c.closePath();
+      c.fillStyle = "#FFF3C4";
+      c.fill();
+    } else {
+      // moon craters
+      const cr = [[-0.28, -0.2, 0.16], [0.22, 0.1, 0.12], [-0.05, 0.38, 0.09], [0.36, -0.34, 0.07]];
+      for (let i = 0; i < cr.length; i++) {
+        c.beginPath();
+        c.arc(x + r * cr[i][0], y + r * cr[i][1], r * cr[i][2], 0, Math.PI * 2);
+        c.fillStyle = "rgba(120,124,165,0.3)";
+        c.fill();
+      }
+      c.beginPath();
+      c.arc(x - r * 0.28, y - r * 0.2, r * 0.16, 0, Math.PI * 2);
+      c.strokeStyle = "rgba(90,94,135,0.3)";
+      c.lineWidth = r * 0.035;
+      c.stroke();
+      c.beginPath();
+      c.ellipse(x - r * 0.3, y - r * 0.34, r * 0.22, r * 0.12, -0.6, 0, Math.PI * 2);
+      c.fillStyle = "rgba(255,255,255,0.85)";
+      c.fill();
+    }
+  }
+
+  function drawGemFacets(c, x, y, r, colA, colB, rim) {
+    const out = [], mid = [];
+    for (let i = 0; i < 6; i++) {
+      const a = (-90 + i * 60) * Math.PI / 180;
+      out.push([x + Math.cos(a) * r * 0.9, y + Math.sin(a) * r * 0.9]);
+      const b = (-60 + i * 60) * Math.PI / 180;
+      mid.push([x + Math.cos(b) * r * 0.46, y + Math.sin(b) * r * 0.46]);
+    }
+    const tri = function (p1, p2, p3, fill) {
+      c.beginPath();
+      c.moveTo(p1[0], p1[1]);
+      c.lineTo(p2[0], p2[1]);
+      c.lineTo(p3[0], p3[1]);
+      c.closePath();
+      c.fillStyle = fill;
+      c.fill();
+    };
+    for (let i = 0; i < 6; i++) {
+      const j = (i + 1) % 6;
+      tri(out[i], out[j], mid[i], i % 2 === 0 ? colA : colB);
+      tri(out[i], mid[i], mid[(i + 5) % 6], i % 2 === 0 ? colB : colA);
+      tri(mid[i], mid[j], [x, y], i % 2 === 0 ? colB : colA);
+    }
+    c.beginPath();
+    for (let i = 0; i < 6; i++) {
+      if (i === 0) c.moveTo(out[i][0], out[i][1]); else c.lineTo(out[i][0], out[i][1]);
+    }
+    c.closePath();
+    c.strokeStyle = rim;
+    c.lineWidth = r * 0.07;
+    c.stroke();
+    c.strokeStyle = "rgba(255,255,255,0.35)";
+    c.lineWidth = r * 0.03;
+    for (let i = 0; i < 6; i++) {
+      c.beginPath();
+      c.moveTo(out[i][0], out[i][1]);
+      c.lineTo(mid[i][0], mid[i][1]);
+      c.lineTo(x, y);
+      c.stroke();
+    }
+  }
+
+  function drawGemStone(c, x, y, r, isBlack) {
+    const g = c.createRadialGradient(x - r * 0.3, y - r * 0.34, r * 0.08, x, y, r);
+    if (isBlack) {
+      g.addColorStop(0, "#5C8BFF");
+      g.addColorStop(0.5, "#1B3178");
+      g.addColorStop(0.9, "#0A1238");
+      g.addColorStop(1, "#05081E");
+    } else {
+      g.addColorStop(0, "#FFFFFF");
+      g.addColorStop(0.55, "#FFE3F0");
+      g.addColorStop(0.9, "#F2A9CB");
+      g.addColorStop(1, "#E08CB6");
+    }
+    c.beginPath();
+    c.arc(x, y, r, 0, Math.PI * 2);
+    c.fillStyle = g;
+    c.fill();
+    if (isBlack) drawGemFacets(c, x, y, r, "rgba(140,190,255,0.42)", "rgba(10,20,70,0.42)", "#8CC0FF");
+    else drawGemFacets(c, x, y, r, "rgba(255,255,255,0.62)", "rgba(255,170,205,0.45)", "#FFB6D6");
+    // glint
+    c.beginPath();
+    c.arc(x - r * 0.3, y - r * 0.34, r * 0.1, 0, Math.PI * 2);
+    c.fillStyle = "rgba(255,255,255,0.9)";
+    c.fill();
+    if (isBlack) {
+      c.beginPath();
+      c.arc(x + r * 0.3, y + r * 0.3, r * 0.07, 0, Math.PI * 2);
+      c.fillStyle = "rgba(140,200,255,0.9)";
+      c.fill();
+    }
+  }
+
+  function drawSnackStone(c, x, y, r, isBlack) {
+    const g = c.createRadialGradient(x - r * 0.3, y - r * 0.32, r * 0.08, x, y, r);
+    if (isBlack) {
+      g.addColorStop(0, "#7A4A2A");
+      g.addColorStop(0.45, "#4E2C17");
+      g.addColorStop(0.88, "#2C160A");
+      g.addColorStop(1, "#170A04");
+    } else {
+      g.addColorStop(0, "#FFFEF8");
+      g.addColorStop(0.5, "#FFF4DA");
+      g.addColorStop(0.86, "#F3D9A6");
+      g.addColorStop(1, "#DDBE84");
+    }
+    c.beginPath();
+    c.arc(x, y, r, 0, Math.PI * 2);
+    c.fillStyle = g;
+    c.fill();
+    if (isBlack) {
+      // choco chip cookie
+      c.beginPath();
+      c.arc(x, y, r * 0.95, 0, Math.PI * 2);
+      c.strokeStyle = "rgba(160,110,70,0.55)";
+      c.lineWidth = r * 0.06;
+      c.stroke();
+      const chips = [[-0.3, -0.22, 0.14], [0.26, -0.3, 0.1], [0.34, 0.18, 0.13], [-0.12, 0.34, 0.11], [-0.38, 0.1, 0.075], [0.02, -0.02, 0.085]];
+      for (let i = 0; i < chips.length; i++) {
+        c.beginPath();
+        c.arc(x + r * chips[i][0], y + r * chips[i][1], r * chips[i][2], 0, Math.PI * 2);
+        c.fillStyle = "#1A0C05";
+        c.fill();
+      }
+      // chip shine
+      c.beginPath();
+      c.arc(x - r * 0.33, y - r * 0.26, r * 0.035, 0, Math.PI * 2);
+      c.fillStyle = "rgba(255,200,150,0.5)";
+      c.fill();
+      // crumbs
+      const crumbs = [[0.18, 0.02, 0.035], [-0.2, -0.44, 0.03], [0.42, -0.08, 0.03]];
+      for (let i = 0; i < crumbs.length; i++) {
+        c.beginPath();
+        c.arc(x + r * crumbs[i][0], y + r * crumbs[i][1], r * crumbs[i][2], 0, Math.PI * 2);
+        c.fillStyle = "rgba(230,180,120,0.55)";
+        c.fill();
+      }
+      c.beginPath();
+      c.ellipse(x - r * 0.28, y - r * 0.34, r * 0.22, r * 0.11, -0.6, 0, Math.PI * 2);
+      c.fillStyle = "rgba(255,220,180,0.2)";
+      c.fill();
+    } else {
+      // vanilla macaron: shell rim + cream ring + sprinkles
+      c.beginPath();
+      c.arc(x, y, r * 0.95, 0, Math.PI * 2);
+      c.strokeStyle = "rgba(230,190,130,0.55)";
+      c.lineWidth = r * 0.055;
+      c.stroke();
+      c.beginPath();
+      c.arc(x, y, r * 0.86, 0, Math.PI * 2);
+      c.strokeStyle = "rgba(240,201,140,0.75)";
+      c.lineWidth = r * 0.075;
+      c.stroke();
+      // pink cream ring (filling)
+      c.beginPath();
+      c.arc(x, y, r * 0.52, 0, Math.PI * 2);
+      c.strokeStyle = "#FF9FBB";
+      c.lineWidth = r * 0.15;
+      c.stroke();
+      // center cream dollop
+      c.beginPath();
+      c.arc(x, y, r * 0.34, 0, Math.PI * 2);
+      c.fillStyle = "#FFF1D8";
+      c.fill();
+      c.beginPath();
+      c.arc(x - r * 0.1, y - r * 0.12, r * 0.1, 0, Math.PI * 2);
+      c.fillStyle = "rgba(255,255,255,0.9)";
+      c.fill();
+      // sprinkles
+      const sp = [[-0.42, -0.2, "#FF7FA8"], [0.38, -0.32, "#7FD9C8"], [0.1, -0.56, "#FFD45E"], [0.48, 0.28, "#FF7FA8"], [-0.44, 0.3, "#FFD45E"]];
+      for (let i = 0; i < sp.length; i++) {
+        c.beginPath();
+        c.arc(x + r * sp[i][0], y + r * sp[i][1], r * 0.055, 0, Math.PI * 2);
+        c.fillStyle = sp[i][2];
+        c.fill();
+      }
+      c.beginPath();
+      c.ellipse(x - r * 0.3, y - r * 0.36, r * 0.22, r * 0.11, -0.6, 0, Math.PI * 2);
+      c.fillStyle = "rgba(255,255,255,0.85)";
+      c.fill();
+    }
+  }
+
+  // 모든 스킨 공용 돌 렌더러 — 흑/백(color) · 반지름 r · 알파 alpha
+  function drawStoneShape(c, x, y, r, color, alpha, skinId) {
+    const sid = sanitizeStoneSkin(skinId || stoneSkin);
+    const isBlack = color === BLACK;
+    const a = (alpha === undefined) ? 1 : alpha;
+    if (sid === "classic") { drawClassicStone(c, x, y, r, isBlack, a); return; }
+    c.save();
+    c.globalAlpha = a;
+    c.beginPath();
+    c.arc(x + r * 0.08, y + r * 0.14, r * 0.99, 0, Math.PI * 2);
+    c.fillStyle = "rgba(28, 16, 6, 0.36)";
+    c.fill();
+    if (sid === "neon") drawNeonStone(c, x, y, r, isBlack);
+    else if (sid === "paw") drawPawStone(c, x, y, r, isBlack);
+    else if (sid === "cosmos") drawCosmosStone(c, x, y, r, isBlack);
+    else if (sid === "gem") drawGemStone(c, x, y, r, isBlack);
+    else if (sid === "snack") drawSnackStone(c, x, y, r, isBlack);
+    c.restore();
+  }
+
+  // ---------- 아바타/스킨 HUD · 꾸미기 모달 · 캐릭터 한마디 ----------
+  function setAvatarSvg(el, id) {
+    if (!el) return;
+    const key = (id === "blind") ? "blind" : sanitizeAvatar(id);
+    if (el.__avatarId !== key) {
+      el.__avatarId = key;
+      let img = el.__avatarImg;
+      if (!img) {
+        img = document.createElement("img");
+        img.className = "avatar-img";
+        img.alt = "";
+        img.setAttribute("draggable", "false");
+        el.textContent = "";
+        el.appendChild(img);
+        el.__avatarImg = img;
+      }
+      img.src = avatarDataUrl(key);
+    }
+    el.setAttribute("data-avatar", key);
+  }
+
+  function opponentAvatarId() {
+    if (mode === "test") return testFinished() ? avatarForRank(diff) : "blind";
+    if (mode === "online") {
+      if (rankViewActive()) {
+        const opp = GRANK.opponent;
+        return opp ? sanitizeAvatar(opp.avatar) : "kid";
+      }
+      return "kid";
+    }
+    return avatarForRank(diff);
+  }
+
+  function updateAvatarHud() {
+    let aBlack = avatarPref, aWhite = "kid";
+    if (mode === "online") {
+      if (rankViewActive()) {
+        const room = GRANK.room;
+        const blk = room && room.black ? room.black : null;
+        const wht = room && room.white ? room.white : null;
+        if (blk) aBlack = sanitizeAvatar(blk.avatar);
+        else aBlack = (GRANK.mySide === 2) ? avatarPref : ((GRANK.mySide === 1) ? avatarPref : "kid");
+        if (wht) aWhite = sanitizeAvatar(wht.avatar);
+        else aWhite = (GRANK.mySide === 2) ? avatarPref : "kid";
+      } else if (mySeat === 1) { aBlack = avatarPref; aWhite = "kid"; }
+      else if (mySeat === 2) { aBlack = "kid"; aWhite = avatarPref; }
+      else { aBlack = "kid"; aWhite = "kid"; }
+    } else if (mode === "test") {
+      aBlack = avatarPref;
+      aWhite = testFinished() ? avatarForRank(diff) : "blind";
+    } else if (mySide === WHITE) {
+      aBlack = avatarForRank(diff);
+      aWhite = avatarPref;
+    } else {
+      aBlack = avatarPref;
+      aWhite = avatarForRank(diff);
+    }
+    setAvatarSvg(avatarBlack, aBlack);
+    setAvatarSvg(avatarWhite, aWhite);
+  }
+
+  let charQuoteTimer = null;
+  function showCharQuote(avatarId, event) {
+    if (!charQuoteEl) return;
+    const def = avatarDef(avatarId);
+    const text = (def.quotes && def.quotes[event]) || "";
+    if (!text) return;
+    charQuoteEl.textContent = "";
+    const who = document.createElement("span");
+    who.className = "char-quote-who";
+    who.textContent = def.tag || def.name;
+    const msg = document.createElement("span");
+    msg.className = "char-quote-msg";
+    msg.textContent = "\"" + text + "\"";
+    charQuoteEl.appendChild(who);
+    charQuoteEl.appendChild(msg);
+    charQuoteEl.classList.add("show");
+    if (charQuoteTimer) clearTimeout(charQuoteTimer);
+    charQuoteTimer = setTimeout(function () { charQuoteEl.classList.remove("show"); }, 2600);
+  }
+
+  function announceResultQuote(resWinner) {
+    let ev = "lose";
+    if (resWinner === 3) ev = "draw";
+    else if (mode === "test") ev = (resWinner === mySide) ? "win" : "lose";
+    else if (mode === "online") {
+      const wside = winnerSideCode(resWinner);
+      const mine = onlineSeated() ? mySeat : 0;
+      ev = (wside === 3) ? "draw" : ((mine && wside === mine) ? "win" : "lose");
+    } else ev = (resWinner === mySide) ? "win" : "lose";
+    showCharQuote(avatarPref, ev);
+  }
+
+  function renderModalAvatars(mineId, oppId) {
+    if (!modalAvatars) return;
+    modalAvatars.textContent = "";
+    if (!mineId && !oppId) {
+      modalAvatars.style.display = "none";
+      return;
+    }
+    modalAvatars.style.display = "";
+    const mk = function (id, cls) {
+      const d = document.createElement("div");
+      d.className = "modal-av " + cls;
+      const im = document.createElement("img");
+      im.className = "avatar-img";
+      im.alt = avatarDef(id).name;
+      im.src = avatarDataUrl(id);
+      d.appendChild(im);
+      return d;
+    };
+    if (mineId) modalAvatars.appendChild(mk(mineId, "mine"));
+    if (mineId || oppId) {
+      const vs = document.createElement("span");
+      vs.className = "modal-vs";
+      vs.textContent = "VS";
+      modalAvatars.appendChild(vs);
+    }
+    if (oppId) modalAvatars.appendChild(mk(oppId, "opp"));
+  }
+
+  function avatarForKifuLabel(e) {
+    if (!e) return "kid";
+    if (e.mode === "online") return "kid";
+    if (e.opponentLabel === KIFU_BLIND_LABEL) return "blind";
+    for (let i = 0; i < RANK_ORDER.length; i++) {
+      const k = RANK_ORDER[i];
+      if (RANKS[k] && (RANKS[k].label === e.opponentLabel || rankLabel(k) === e.opponentLabel)) return avatarForRank(k);
+    }
+    return "kid";
+  }
+
+  function renderStyleOptions() {
+    if (!avatarGrid || !skinGrid) return;
+    avatarGrid.textContent = "";
+    for (let i = 0; i < AVATAR_ORDER.length; i++) {
+      const id = AVATAR_ORDER[i];
+      const def = AVATARS[id];
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "avatar-opt" + (id === avatarPref ? " active" : "");
+      b.dataset.val = id;
+      b.setAttribute("aria-label", "내 캐릭터 " + def.name);
+      const img = document.createElement("span");
+      img.className = "avatar-opt-img";
+      const im = document.createElement("img");
+      im.className = "avatar-img";
+      im.alt = def.name;
+      im.src = avatarDataUrl(id);
+      img.appendChild(im);
+      const nm = document.createElement("span");
+      nm.className = "avatar-opt-name";
+      nm.textContent = def.short;
+      const tg = document.createElement("span");
+      tg.className = "avatar-opt-tag";
+      tg.textContent = def.tag;
+      b.appendChild(img);
+      b.appendChild(nm);
+      b.appendChild(tg);
+      avatarGrid.appendChild(b);
+    }
+    skinGrid.textContent = "";
+    for (let i = 0; i < STONE_SKIN_ORDER.length; i++) {
+      const sid = STONE_SKIN_ORDER[i];
+      const skin = STONE_SKINS[sid];
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "skin-opt" + (sid === stoneSkin ? " active" : "");
+      b.dataset.val = sid;
+      b.setAttribute("aria-label", "바둑알 스킨 " + skin.name);
+      const pv = document.createElement("span");
+      pv.className = "skin-previews";
+      const colors = [BLACK, WHITE];
+      for (let ci = 0; ci < colors.length; ci++) {
+        const wrap = document.createElement("span");
+        wrap.className = "skin-prev";
+        const cv = document.createElement("canvas");
+        cv.width = 56;
+        cv.height = 56;
+        cv.className = "skin-prev-canvas";
+        const cc = cv.getContext("2d");
+        if (cc) drawStoneShape(cc, 28, 28, 23, colors[ci], 1, sid);
+        wrap.appendChild(cv);
+        pv.appendChild(wrap);
+      }
+      const meta = document.createElement("span");
+      meta.className = "skin-opt-meta";
+      const nm = document.createElement("span");
+      nm.className = "skin-opt-name";
+      nm.textContent = skin.name;
+      const ds = document.createElement("span");
+      ds.className = "skin-opt-desc";
+      ds.textContent = skin.desc;
+      meta.appendChild(nm);
+      meta.appendChild(ds);
+      b.appendChild(pv);
+      b.appendChild(meta);
+      skinGrid.appendChild(b);
+    }
+  }
+
+  function openStyleModal() {
+    renderStyleOptions();
+    if (styleBackdrop) styleBackdrop.classList.add("show");
+    syncTurnTimer();
+  }
+  function closeStyleModal() {
+    if (styleBackdrop) styleBackdrop.classList.remove("show");
+    syncTurnTimer();
+  }
+
+  function syncGPlayerAvatar() {
+    if (!gPlayer || !gPlayer.id) return;
+    if (gPlayer.avatar === avatarPref) return;
+    gPlayer.avatar = avatarPref;
+    storeSet(GPLAYER_KEY, JSON.stringify({ id: gPlayer.id, nick: gPlayer.nick, avatar: avatarPref, createdAt: gPlayer.createdAt || 0 }));
+  }
+
+  function chooseAvatar(id) {
+    const clean = sanitizeAvatar(id);
+    if (clean === avatarPref) return false;
+    avatarPref = clean;
+    writePref("omok_pref_avatar", clean);
+    syncGPlayerAvatar();
+    renderStyleOptions();
+    updateUI();
+    showCharQuote(clean, "start");
+    return true;
+  }
+
+  function chooseStoneSkin(id) {
+    const clean = sanitizeStoneSkin(id);
+    if (clean === stoneSkin) return false;
+    stoneSkin = clean;
+    writePref("omok_pref_stone_skin", clean);
+    renderStyleOptions();
+    if (alkOn) drawAlk();
+    else drawBoard();
+    if (kifuBackdrop && kifuBackdrop.classList.contains("show")) drawKifuBoard();
+    return true;
+  }
+
   let mode = readPref("omok_pref_mode", "ai"); // 'ai' | 'online' | 'test' (legacy '2p' falls back to 'ai' without writing)
   if (mode !== "ai" && mode !== "online" && mode !== "test") mode = "ai";
   let onlineTab = readPref("omok_pref_online_tab", "friend"); // 'friend' | 'rank' (온라인 서브탭)
@@ -2613,6 +4013,9 @@
   let gameStarted = mode === "online";
   let confirmTap = readPref("omok_pref_tap", "confirm") === "confirm";
   let showNums = readPref("omok_pref_nums", "0") === "1";
+  // 🥷 내 캐릭터(기본 kid) · 🎨 바둑알 스킨(기본 classic) — 앱 로드 시 저장 쓰기 0회, 탭할 때만 저장
+  let avatarPref = sanitizeAvatar(readPref("omok_pref_avatar", "kid"));
+  let stoneSkin = sanitizeStoneSkin(readPref("omok_pref_stone_skin", "classic"));
 
   // Session-only (per device / per person) state — never shared with the other player
   const SESSION_KEYS = {
@@ -2845,18 +4248,19 @@
       if (!p || typeof p !== "object") return null;
       const id = (typeof p.id === "string" && /^[A-Za-z0-9_-]{4,48}$/.test(p.id)) ? p.id : "";
       if (!id) return null;
-      return { id: id, nick: sanitizeNick(p.nick) || grankRandomNick(), createdAt: Number(p.createdAt) || 0 };
+      return { id: id, nick: sanitizeNick(p.nick) || grankRandomNick(), avatar: sanitizeAvatar(p.avatar), createdAt: Number(p.createdAt) || 0 };
     } catch (_) { return null; }
   }
   function ensureGPlayer() {
     let pl = gPlayer;
-    if (!pl || !pl.id) pl = { id: grankNewId(), nick: grankRandomNick(), createdAt: Date.now() };
+    if (!pl || !pl.id) pl = { id: grankNewId(), nick: grankRandomNick(), avatar: avatarPref, createdAt: Date.now() };
     const inputNick = grankNickInput ? sanitizeNick(grankNickInput.value) : "";
     if (inputNick) pl.nick = inputNick;
     if (!pl.nick) pl.nick = grankRandomNick();
-    if (!gPlayer || gPlayer.id !== pl.id || gPlayer.nick !== pl.nick) {
+    pl.avatar = avatarPref;
+    if (!gPlayer || gPlayer.id !== pl.id || gPlayer.nick !== pl.nick || gPlayer.avatar !== pl.avatar) {
       gPlayer = pl;
-      storeSet(GPLAYER_KEY, JSON.stringify({ id: pl.id, nick: pl.nick, createdAt: pl.createdAt || 0 }));
+      storeSet(GPLAYER_KEY, JSON.stringify({ id: pl.id, nick: pl.nick, avatar: sanitizeAvatar(pl.avatar), createdAt: pl.createdAt || 0 }));
     }
     return pl;
   }
@@ -2989,6 +4393,7 @@
       out.push({
         id: id,
         nick: sanitizeNick(e.nick) || "플레이어",
+        avatar: sanitizeAvatar(e.avatar),
         rank: (typeof e.rank === "string" && RANK_ORDER_27.indexOf(e.rank) >= 0) ? e.rank : GRANK_START_RANK,
         points: grankClampPoints(e.points),
         ts: Number(e.ts) || 0,
@@ -3046,8 +4451,8 @@
     if (cur.hb && now - Number(cur.hb) > GRANK_HB_STALE_MS) return false;
     const roomId = "r" + now.toString(36) + Math.random().toString(36).slice(2, 8);
     const iAmBlack = Math.random() < 0.5;
-    const meRec = { id: pl.id, nick: pl.nick, rank: gRank.rank, points: gRank.points };
-    const oppRec = { id: cand.id, nick: cand.nick, rank: cand.rank, points: cand.points };
+    const meRec = { id: pl.id, nick: pl.nick, avatar: sanitizeAvatar(pl.avatar), rank: gRank.rank, points: gRank.points };
+    const oppRec = { id: cand.id, nick: cand.nick, avatar: sanitizeAvatar(cand.avatar), rank: cand.rank, points: cand.points };
     const room = {
       id: roomId, createdAt: now, status: "playing",
       black: iAmBlack ? meRec : oppRec,
@@ -3102,6 +4507,7 @@
     grankStartPoll();
     const opp = GRANK.opponent;
     toast("🎲 매칭 성공! " + ((opp && opp.nick) || "상대") + "님과 " + (side === 1 ? "⚫ 흑(선공)" : "⚪ 백(후공)") + "으로 대국해요.");
+    showCharQuote(opp ? sanitizeAvatar(opp.avatar) : "kid", "start");
     renderRankPane();
     updateUI();
   }
@@ -3199,7 +4605,7 @@
     let ok = false;
     try {
       const res = await fbPut(`${GRANK_QUEUE_PATH}/${pl.id}`, {
-        playerId: pl.id, nick: pl.nick, rank: gRank.rank, points: gRank.points,
+        playerId: pl.id, nick: pl.nick, avatar: sanitizeAvatar(pl.avatar), rank: gRank.rank, points: gRank.points,
         ts: GRANK.queueAt, hb: GRANK.queueAt, status: "waiting", roomId: ""
       });
       ok = res.ok;
@@ -3433,7 +4839,7 @@
     const pl = ensureGPlayer();
     const idx = grankRankIndex(gRank.rank);
     const rec = {
-      id: pl.id, nick: pl.nick, rank: gRank.rank, rankLabel: grankRankLabel(gRank.rank),
+      id: pl.id, nick: pl.nick, avatar: sanitizeAvatar(pl.avatar), rank: gRank.rank, rankLabel: grankRankLabel(gRank.rank),
       points: gRank.points, wins: gRank.wins, losses: gRank.losses, draws: gRank.draws,
       score: idx * 1000 + (gRank.points + 30), updatedAt: Date.now()
     };
@@ -3452,6 +4858,7 @@
     return {
       id: (typeof raw.id === "string" && raw.id) ? raw.id : (keyId || ""),
       nick: sanitizeNick(raw.nick) || "플레이어",
+      avatar: sanitizeAvatar(raw.avatar),
       rank: rank, points: points,
       wins: Math.max(0, Math.floor(Number(raw.wins) || 0)),
       losses: Math.max(0, Math.floor(Number(raw.losses) || 0)),
@@ -3469,6 +4876,13 @@
       const pos = document.createElement("div");
       pos.className = "grank-row-rank";
       pos.textContent = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : String(i + 1);
+      const av = document.createElement("div");
+      av.className = "grank-row-avatar";
+      const avIm = document.createElement("img");
+      avIm.className = "avatar-img";
+      avIm.alt = "";
+      avIm.src = avatarDataUrl(sanitizeAvatar(rec.avatar));
+      av.appendChild(avIm);
       const mid = document.createElement("div");
       const nickEl = document.createElement("div");
       nickEl.className = "grank-row-nick";
@@ -3482,6 +4896,7 @@
       sc.className = "grank-row-score";
       sc.textContent = grankRankLabel(rec.rank) + " " + fmtGRankPts(rec.points);
       row.appendChild(pos);
+      row.appendChild(av);
       row.appendChild(mid);
       row.appendChild(sc);
       grankBoardList.appendChild(row);
@@ -3648,6 +5063,8 @@
       desc += "\n전적: " + gRank.wins + "승 " + gRank.draws + "무 " + gRank.losses + "패";
     }
     setModalSingle(false);
+    renderModalAvatars(avatarPref, opponentAvatarId());
+    showCharQuote(avatarPref, w === 3 ? "draw" : (w === my ? "win" : "lose"));
     modalEmoji.textContent = emoji;
     modalTitle.textContent = title;
     modalDesc.textContent = desc;
@@ -3722,6 +5139,18 @@
   const modalSecondary = document.getElementById("modalSecondary");
   const modalPrimary = document.getElementById("modalPrimary");
   const modalActions = document.getElementById("modalActions");
+  const modalAvatars = document.getElementById("modalAvatars");
+  const charQuoteEl = document.getElementById("charQuote");
+  const avatarBlack = document.getElementById("avatarBlack");
+  const avatarWhite = document.getElementById("avatarWhite");
+  const startAvatar = document.getElementById("startAvatar");
+  const btnStyle = document.getElementById("btnStyle");
+  const styleBackdrop = document.getElementById("styleBackdrop");
+  const btnStyleClose = document.getElementById("btnStyleClose");
+  const btnStyleDone = document.getElementById("btnStyleDone");
+  const avatarGrid = document.getElementById("avatarGrid");
+  const skinGrid = document.getElementById("skinGrid");
+  const kifuReplayAvatar = document.getElementById("kifuReplayAvatar");
 
   // Online mode elements
   const netBanner = document.getElementById("netBanner");
@@ -5351,6 +6780,7 @@
     kifuBackdrop.classList.add("show");
     kifuReplayTitle.textContent = "📜 기보 복기";
     kifuReplayMeta.textContent = kifuModeLabel(e.mode) + " · " + e.opponentLabel + " · " + e.winner + " · " + fmtKifuDate(e.ts);
+    setAvatarSvg(kifuReplayAvatar, avatarForKifuLabel(e));
     kifuSlider.max = String(list.length);
     kifuSlider.value = "0";
     buildKifuChips(list);
@@ -5394,28 +6824,8 @@
     drawKifuBoard();
   }
   function drawKifuStone(g, x, y, r, color) {
-    g.save();
-    g.beginPath();
-    g.arc(x + r * 0.08, y + r * 0.14, r * 0.99, 0, Math.PI * 2);
-    g.fillStyle = "rgba(28, 16, 6, 0.38)";
-    g.fill();
-    const grad = g.createRadialGradient(x - r * 0.32, y - r * 0.32, r * 0.08, x, y, r);
-    if (color === BLACK) {
-      grad.addColorStop(0, "#6A6A6A");
-      grad.addColorStop(0.32, "#262626");
-      grad.addColorStop(0.85, "#0B0B0B");
-      grad.addColorStop(1, "#020202");
-    } else {
-      grad.addColorStop(0, "#FFFFFF");
-      grad.addColorStop(0.55, "#F2ECE0");
-      grad.addColorStop(0.88, "#D9CEBA");
-      grad.addColorStop(1, "#BFAF95");
-    }
-    g.beginPath();
-    g.arc(x, y, r, 0, Math.PI * 2);
-    g.fillStyle = grad;
-    g.fill();
-    g.restore();
+    // 기보 복기 판도 같은 바둑알 스킨을 사용한다.
+    drawStoneShape(g, x, y, r, color, 1, stoneSkin);
   }
   function drawKifuBoard() {
     if (!kifuCanvas) return;
@@ -5833,41 +7243,8 @@
   }
 
   function drawStone(x, y, r, color, alpha) {
-    ctx.save();
-    ctx.globalAlpha = alpha;
-    // Shadow
-    ctx.beginPath();
-    ctx.arc(x + r * 0.08, y + r * 0.14, r * 0.99, 0, Math.PI * 2);
-    ctx.fillStyle = "rgba(28, 16, 6, 0.38)";
-    ctx.fill();
-
-    // Stone body
-    const g = ctx.createRadialGradient(
-      x - r * 0.32, y - r * 0.32, r * 0.08,
-      x, y, r
-    );
-    if (color === BLACK) {
-      g.addColorStop(0, "#6A6A6A");
-      g.addColorStop(0.32, "#262626");
-      g.addColorStop(0.85, "#0B0B0B");
-      g.addColorStop(1, "#020202");
-    } else {
-      g.addColorStop(0, "#FFFFFF");
-      g.addColorStop(0.55, "#F2ECE0");
-      g.addColorStop(0.88, "#D9CEBA");
-      g.addColorStop(1, "#BFAf95");
-    }
-    ctx.beginPath();
-    ctx.arc(x, y, r, 0, Math.PI * 2);
-    ctx.fillStyle = g;
-    ctx.fill();
-
-    // Subtle specular highlight
-    ctx.beginPath();
-    ctx.ellipse(x - r * 0.28, y - r * 0.3, r * 0.22, r * 0.13, -0.6, 0, Math.PI * 2);
-    ctx.fillStyle = color === BLACK ? "rgba(255,255,255,0.22)" : "rgba(255,255,255,0.75)";
-    ctx.fill();
-    ctx.restore();
+    // 🎨 선택한 바둑알 스킨(classic/neon/paw/cosmos/gem/snack)으로 그린다.
+    drawStoneShape(ctx, x, y, r, color, alpha, stoneSkin);
   }
 
   function pointerToCell(ev) {
@@ -6081,6 +7458,7 @@
     drawBoard();
     updateUI();
     toast("새 온라인 대국을 시작했어요.");
+    showCharQuote(avatarPref, "start");
   }
 
   // ---------- 🎯 5판 실력 테스트 UI ----------
@@ -6218,13 +7596,23 @@
     testState.results.forEach((g, i) => {
       const row = document.createElement("div");
       row.className = "test-game-row";
+      const left = document.createElement("span");
+      left.className = "test-game-left";
+      const av = document.createElement("span");
+      av.className = "test-game-avatar";
+      const avIm = document.createElement("img");
+      avIm.className = "avatar-img";
+      avIm.alt = "";
+      avIm.src = avatarDataUrl(avatarForRank(g.diff)); // 5판 종료 후 공개된 실제 캐릭터
+      av.appendChild(avIm);
       const lab = document.createElement("span");
       const rl = (RANKS[g.diff] && RANKS[g.diff].label) || g.diff;
       lab.textContent = `${i + 1}국 · ${rl} AI`;
+      left.appendChild(av); left.appendChild(lab);
       const res = document.createElement("span");
       res.className = "test-game-res " + g.res;
       res.textContent = g.res === "w" ? "승리" : g.res === "l" ? "패배" : "무승부";
-      row.appendChild(lab); row.appendChild(res);
+      row.appendChild(left); row.appendChild(res);
       testResultGames.appendChild(row);
     });
     testResultComment.textContent = an.feedback || f.comment;
@@ -6430,7 +7818,7 @@
   let turnTimerVisible = false;
 
   function anyGameModalOpen() {
-    const ids = ["modalBackdrop", "testBackdrop", "saveBackdrop", "kifuBackdrop", "skillBackdrop", "alkResultBackdrop", "grankBackdrop"];
+    const ids = ["modalBackdrop", "testBackdrop", "saveBackdrop", "kifuBackdrop", "skillBackdrop", "alkResultBackdrop", "grankBackdrop", "styleBackdrop"];
     for (const id of ids) {
       const el = document.getElementById(id);
       if (el && el.classList && el.classList.contains("show")) return true;
@@ -6628,11 +8016,13 @@
       nameWhite.textContent = "나 (백)";
       subWhite.textContent = "후공";
     }
+    updateAvatarHud();
     if (rankDesc) rankDesc.textContent = `${rankLabel(diff)} (${rk.tag}): ${rk.desc}`;
 
     // 대기 화면: AI 대국 및 5판 실력 테스트에서 ▶ 대국 시작 전에는 반투명 시작 카드 표시
     if (mode === "ai" && !gameStarted) {
       startOpponent.textContent = `상대: 츄링 · ${rankLabel(diff)}`;
+      setAvatarSvg(startAvatar, avatarForRank(diff));
       btnStartGame.textContent = "▶ 대국 시작";
       startHint.textContent = "준비되면 아래 버튼을 눌러 시작하세요. (한 수 20초)";
       startHint.style.display = "";
@@ -6643,6 +8033,7 @@
     } else if (mode === "test" && testActive() && !gameStarted) {
       const round = Math.min(TEST_TOTAL, testState.results.length + 1);
       startOpponent.textContent = `${round}국 · AI 상대 (블라인드)`;
+      setAvatarSvg(startAvatar, "blind"); // 블라인드 규칙: 상대 캐릭터도 숨김
       btnStartGame.textContent = `▶ ${round}국 시작`;
       startHint.style.display = "none";
       // 1국 대기 카드에는 전체 테스트 규칙, 2국~5국은 한 줄 요약만 표시
@@ -6986,8 +8377,10 @@
       onTestGameEnd(res);
       recordKifu(byResign);
       updateUI();
-      if (testFinished()) showTestResultModal();
-      else showResultModal(winner, byResign);
+      if (testFinished()) {
+        announceResultQuote(winner);
+        showTestResultModal();
+      } else showResultModal(winner, byResign);
       return;
     }
     recordKifu(byResign);
@@ -7012,6 +8405,8 @@
 
   function showResultModal(resWinner, byResign) {
     setModalSingle(false);
+    renderModalAvatars(avatarPref, opponentAvatarId());
+    announceResultQuote(resWinner);
     let emoji = "🎉", title = "", desc = "";
     const side = winnerSideCode(resWinner);
     if (resWinner === 3) {
@@ -7109,6 +8504,7 @@
 
   function showConfirmModal(emoji, title, desc, confirmLabel, onConfirm) {
     setModalSingle(false);
+    renderModalAvatars(null, null);
     btnModalKifu.style.display = "none";
     btnModalKifu.onclick = null;
     modalEmoji.textContent = emoji;
@@ -7127,6 +8523,7 @@
 
   function showInfoModal(emoji, title, desc, buttonLabel) {
     setModalSingle(true);
+    renderModalAvatars(null, null);
     btnModalKifu.style.display = "none";
     btnModalKifu.onclick = null;
     modalEmoji.textContent = emoji;
@@ -8533,6 +9930,7 @@
       placeBar.classList.remove("show");
       startOverlay.classList.remove("show");
       startOverlay.style.display = "none";
+      if (charQuoteEl) charQuoteEl.classList.remove("show");
       stopTurnTimer(true);
     }
     if (alkPanel) alkPanel.classList.toggle("show", alkOn);
@@ -9623,6 +11021,7 @@
     drawBoard();
     if (isAITurn()) triggerAI();
     toast("▶ 대국 시작! 한 수 20초 안에 착수해 주세요.");
+    showCharQuote(opponentAvatarId(), "start");
   });
   btnCancelAim.addEventListener("click", () => {
     aim = null;
@@ -9708,6 +11107,20 @@
   }
   cardBlack.addEventListener("click", () => { if (mode === "ai" && mySide === WHITE) openRankSettings(); });
   cardWhite.addEventListener("click", () => { if (mode === "ai" && mySide === BLACK) openRankSettings(); });
+
+  btnStyle.addEventListener("click", openStyleModal);
+  btnStyleClose.addEventListener("click", closeStyleModal);
+  btnStyleDone.addEventListener("click", closeStyleModal);
+  avatarGrid.addEventListener("click", (e) => {
+    const b = e.target && e.target.closest ? e.target.closest(".avatar-opt") : null;
+    if (!b) return;
+    chooseAvatar(b.dataset.val);
+  });
+  skinGrid.addEventListener("click", (e) => {
+    const b = e.target && e.target.closest ? e.target.closest(".skin-opt") : null;
+    if (!b) return;
+    chooseStoneSkin(b.dataset.val);
+  });
 
   btnTapMode.addEventListener("click", () => {
     confirmTap = !confirmTap;
@@ -10054,7 +11467,13 @@
         return JSON.parse(JSON.stringify({
           mode, diff, mySide, turn, gameOver, winner, rule, moves, gameStarted,
           mySeat: mySeat === null ? null : mySeat, net: NET, testState, board,
-          target: aim, lastAI: lastSearchInfo, alkOn, onlineTab
+          target: aim, lastAI: lastSearchInfo, alkOn, onlineTab,
+          avatar: avatarPref, stoneSkin: stoneSkin,
+          hudAvatars: {
+            black: avatarBlack ? (avatarBlack.__avatarId || null) : null,
+            white: avatarWhite ? (avatarWhite.__avatarId || null) : null,
+            start: startAvatar ? (startAvatar.__avatarId || null) : null
+          }
         }));
       },
       grank() {
@@ -10214,6 +11633,33 @@
       RANK_TOTAL: RANK_ORDER.length,
       RANKS: JSON.parse(JSON.stringify(RANKS)),
       rankLabel,
+      AVATAR_ORDER: AVATAR_ORDER.slice(),
+      STONE_SKIN_ORDER: STONE_SKIN_ORDER.slice(),
+      AVATARS: JSON.parse(JSON.stringify({
+        ninja: { name: AVATARS.ninja.name, tag: AVATARS.ninja.tag, quotes: AVATARS.ninja.quotes },
+        kid: { name: AVATARS.kid.name, tag: AVATARS.kid.tag, quotes: AVATARS.kid.quotes },
+        pirate: { name: AVATARS.pirate.name, tag: AVATARS.pirate.tag, quotes: AVATARS.pirate.quotes },
+        samurai: { name: AVATARS.samurai.name, tag: AVATARS.samurai.tag, quotes: AVATARS.samurai.quotes },
+        mage: { name: AVATARS.mage.name, tag: AVATARS.mage.tag, quotes: AVATARS.mage.quotes },
+        cat: { name: AVATARS.cat.name, tag: AVATARS.cat.tag, quotes: AVATARS.cat.quotes },
+        robot: { name: AVATARS.robot.name, tag: AVATARS.robot.tag, quotes: AVATARS.robot.quotes },
+        boss: { name: AVATARS.boss.name, tag: AVATARS.boss.tag, quotes: AVATARS.boss.quotes }
+      })),
+      STONE_SKINS: JSON.parse(JSON.stringify(STONE_SKINS)),
+      AVATAR_BY_RANK: JSON.parse(JSON.stringify(AVATAR_BY_RANK)),
+      avatarSvg,
+      avatarDataUrl,
+      avatarForRank,
+      sanitizeAvatar,
+      sanitizeStoneSkin,
+      avatarDef,
+      opponentAvatarId,
+      announceResultQuote,
+      renderModalAvatars,
+      drawStoneShape,
+      chooseAvatar,
+      chooseStoneSkin,
+      showCharQuote,
       encodeSaveCode,
       decodeSaveCode,
       encodeSavePayload,
