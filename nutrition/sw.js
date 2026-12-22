@@ -1,7 +1,7 @@
 /* ==========================================================================
-   어디에 좋을까? — 독립 서비스 워커 (nutrition-v2 · 100종·추천 요리)
+   어디에 좋을까? — 독립 서비스 워커 (nutrition-v3 · 100종·추천 요리)
    - scope: ./nutrition/ 안에서만 동작 (피키 오락실 SW와 캐시·범위 분리)
-   - 모든 캐시 조회는 nutrition-v2 캐시 안에서만 한다.
+   - 모든 캐시 조회는 nutrition-v3 캐시 안에서만 한다.
      (상위 오락실 SW가 같은 출처의 /nutrition/ 파일을 자기 캐시에 넣어 둬도
       그 오래된 사본을 읽지 않도록)
    - 활성화 시 다른 캐시에 남은 /nutrition/ 범위 항목만 정리한다.
@@ -9,7 +9,7 @@
    - 페이지 이동: 네트워크 우선 → 실패 시 캐시 index.html
    - 정적 파일: 캐시 우선 + 뒤에서 최신본 갱신(stale-while-revalidate)
    ========================================================================== */
-const CACHE_NAME = "nutrition-v2";
+const CACHE_NAME = "nutrition-v3";
 const SCOPE = self.registration.scope;
 const SCOPE_PATH = new URL(SCOPE).pathname;
 
@@ -22,7 +22,8 @@ const PRECACHE_URLS = [
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
-  "./icons/icon-maskable-512.png"
+  "./icons/icon-maskable-512.png",
+  "./icons/hero.jpg"
 ];
 
 function inScope(url) {
