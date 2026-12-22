@@ -5,7 +5,7 @@
    - 정적 파일: stale-while-revalidate (캐시 즉시 응답 + 뒤에서 최신본 갱신)
    - 새 CACHE_NAME으로 배포하면 activate에서 구버전 캐시 자동 정리
    ========================================================================== */
-const CACHE_NAME = "piki-arcade-v8";
+const CACHE_NAME = "piki-arcade-v9";
 
 const PRECACHE_URLS = [
   "./",
