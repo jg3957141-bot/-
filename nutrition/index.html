@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>어디에 좋을까? — 식품별 영양성분·효능·부작용 사전</title>
+  <meta name="description" content="60가지 식품의 100g당 영양성분·효능·주의할 부작용·궁합을 한눈에. 검색·효능 태그·즐겨찾기·2개 식품 나란히 비교까지 무료로 쓰는 영양 사전.">
+  <meta name="theme-color" content="#2E6F40">
+  <meta name="color-scheme" content="light">
+
+  <!-- Open Graph (12종+) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="어디에 좋을까?">
+  <meta property="og:title" content="어디에 좋을까? — 식품별 영양성분·효능·부작용 사전">
+  <meta property="og:description" content="60가지 식품의 100g당 영양성분·효능·주의할 부작용·궁합을 한눈에. 검색·효능 태그·즐겨찾기·2개 비교까지 무료!">
+  <meta property="og:url" content="https://jg3957141-bot.github.io/-/nutrition/">
+  <meta property="og:image" content="https://jg3957141-bot.github.io/-/nutrition/icons/icon-512.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta property="og:image:alt" content="어디에 좋을까? — 초록 잎사귀 접시 아이콘">
+  <meta property="og:locale" content="ko_KR">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="어디에 좋을까? — 식품별 영양성분·효능·부작용 사전">
+  <meta name="twitter:description" content="60가지 식품의 영양성분·효능·부작용·궁합을 검색하고 2개를 나란히 비교하는 무료 영양 사전.">
+  <meta name="twitter:image" content="https://jg3957141-bot.github.io/-/nutrition/icons/icon-512.png">
+  <meta name="twitter:image:alt" content="어디에 좋을까? 앱 아이콘">
+
+  <!-- PWA -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="어디에 좋을까?">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <span class="brand-mark" aria-hidden="true">🥦</span>
+      <div class="brand-text">
+        <h1 class="brand-title">어디에 <span class="q">좋을까?</span></h1>
+        <p class="brand-sub">식품별 영양성분·효능·부작용 사전 · 60종</p>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="top-fav-btn" type="button" aria-label="즐겨찾기 보기" data-top-fav>★</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="disclaimer">
+    <div class="disclaimer-inner" role="note">
+      <span class="d-ico" aria-hidden="true">ℹ️</span>
+      <span><strong>건강·영양 참고용 자료이며 의학적 진단·처방을 대신하지 않습니다.</strong> 기저질환이 있거나 약물 복용 중이라면 전문가와 상의하세요.</span>
+    </div>
+  </div>
+
+  <main>
+    <section class="search-wrap" aria-label="검색">
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <label class="sr-only" for="search-input">식품 검색</label>
+        <input id="search-input" type="search" placeholder="식품명·영문명·효능·부작용 키워드로 검색" autocomplete="off" enterkeyhint="search">
+        <button class="clear-btn" id="search-clear" type="button" aria-label="검색어 지우기" hidden>✕</button>
+      </div>
+    </section>
+
+    <section class="filter-block" aria-label="카테고리">
+      <p class="filter-label">📂 카테고리</p>
+      <div class="chip-row" id="category-chips" role="tablist" aria-label="카테고리"></div>
+    </section>
+
+    <section class="filter-block" aria-label="효능 태그">
+      <p class="filter-label">✨ 효능 태그로 찾기</p>
+      <div class="chip-row" id="tag-chips" role="group" aria-label="효능 태그"></div>
+    </section>
+
+    <div class="results-meta">
+      <span id="results-count">불러오는 중…</span>
+      <button class="reset-btn" id="reset-btn" type="button" hidden>↺ 필터 초기화</button>
+    </div>
+
+    <section aria-label="식품 목록">
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="footer-card">
+        <h2>📚 데이터 출처 · 안내</h2>
+        <p>100g당 영양성분은 생것·가식부 기준 대표값이며 <strong>농촌진흥청 국가표준식품성분 DB 10.4</strong>, <strong>USDA FoodData Central</strong>, <strong>식약처 식품영양성분 DB</strong>, 표준수산물성분표(2023), 일본 식품표준성분표를 기준으로 정리했습니다.</p>
+        <p class="footer-src">표본·품종·산지·계절·조리 상태에 따라 실제 값은 달라질 수 있습니다. 효능·부작용·궁합 정보는 일반적인 영양학 정보로, 질환이나 약물 복용 중에는 반드시 의사·약사·영양사와 상의하세요.</p>
+        <p><strong>건강·영양 참고용 자료이며 의학적 진단·처방을 대신하지 않습니다. 기저질환이 있거나 약물 복용 중이라면 전문가와 상의하세요.</strong></p>
+        <p class="footer-src">어디에 좋을까? · 오프라인에서도 열리는 PWA · 즐겨찾기는 이 기기에만 저장됩니다.</p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- 하단 비교 바 -->
+  <div class="compare-bar" id="compare-bar" aria-label="비교 담은 식품">
+    <div class="compare-inner">
+      <div class="compare-inner" style="flex:1 1 auto;min-width:0">
+        <div class="cmp-slot" id="cmp-slots" style="display:contents"></div>
+      </div>
+      <button class="cmp-go" id="cmp-go" type="button" disabled>비교하기</button>
+      <button class="cmp-clear" id="cmp-clear" type="button" aria-label="비교 비우기">🗑</button>
+    </div>
+  </div>
+
+  <!-- 상세 바텀시트 -->
+  <div class="overlay" id="detail-overlay" aria-hidden="true">
+    <div class="sheet" id="detail-content" role="dialog" aria-modal="true" aria-labelledby="detail-title"></div>
+  </div>
+
+  <!-- 비교 시트 -->
+  <div class="overlay" id="compare-overlay" aria-hidden="true">
+    <div class="sheet" id="compare-content" role="dialog" aria-modal="true" aria-labelledby="compare-title"></div>
+  </div>
+
+  <!-- PWA 설치 배너 -->
+  <div class="install-banner" id="install-banner" role="region" aria-label="앱 설치">
+    <span class="i-emoji" aria-hidden="true">🥦</span>
+    <span class="i-text"><strong>어디에 좋을까? 앱으로 설치</strong>홈 화면에 추가하면 오프라인에서도 열려요.</span>
+    <button class="install-yes" id="install-yes" type="button">설치</button>
+    <button class="install-no" id="install-no" type="button" aria-label="설치 배너 닫기">✕</button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,690 @@
+/* ==========================================================================
+   어디에 좋을까? — 앱 로직 (검색 · 필터 · 상세 · 즐겨찾기 · 2개 비교 · PWA)
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  var FOODS = Array.isArray(window.FOODS) ? window.FOODS : [];
+  var CATEGORIES = ["전체", "채소", "과일", "견과·곡류", "단백질·해산물", "발효·건강식품", "★ 즐겨찾기"];
+  var TAGS = ["면역", "피로회복", "눈건강", "장건강", "혈압", "혈당", "항산화", "근육·뼈", "피부", "수면·집중", "간건강", "체중관리"];
+  // 1일 영양성분 기준치(2,000kcal 기준, 식약처 식품 등의 표시기준)
+  var DV = { kcal: 2000, carbs: 324, protein: 55, fat: 54, fiber: 25 };
+  var LS_FAV = "eodigood_favs_v1";
+
+  var state = {
+    q: "",
+    category: "전체",
+    tag: null,
+    favorites: loadFavorites(),
+    compare: []
+  };
+
+  function $(id) { return document.getElementById(id); }
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function loadFavorites() {
+    try {
+      var raw = localStorage.getItem(LS_FAV);
+      var arr = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(arr)) arr = [];
+      return new Set(arr.filter(function (x) { return typeof x === "string"; }));
+    } catch (e) {
+      return new Set();
+    }
+  }
+
+  function saveFavorites() {
+    try {
+      localStorage.setItem(LS_FAV, JSON.stringify(Array.from(state.favorites)));
+    } catch (e) { /* 저장 불가 환경은 조용히 무시 */ }
+  }
+
+  function byId(id) {
+    for (var i = 0; i < FOODS.length; i++) {
+      if (FOODS[i].id === id) return FOODS[i];
+    }
+    return null;
+  }
+
+  function categoryCount(cat) {
+    if (cat === "전체") return FOODS.length;
+    if (cat === "★ 즐겨찾기") return state.favorites.size;
+    var n = 0;
+    for (var i = 0; i < FOODS.length; i++) {
+      if (FOODS[i].category === cat) n++;
+    }
+    return n;
+  }
+
+  /* ---------------- Toast ---------------- */
+  var toastTimer = null;
+  function toast(msg) {
+    var el = $("toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2200);
+  }
+
+  /* ---------------- Filtering ---------------- */
+  function searchText(f) {
+    var parts = [f.name, f.en, f.category, f.summary, f.season, (f.tags || []).join(" "), f.benefits, f.cautions, f.daily];
+    (f.goodPairs || []).forEach(function (p) { parts.push(p.name, p.why); });
+    (f.badPairs || []).forEach(function (p) { parts.push(p.name, p.why); });
+    (f.micros || []).forEach(function (m) { parts.push(m.name); });
+    return parts.join(" ").toLowerCase();
+  }
+
+  function filteredFoods() {
+    var q = state.q.trim().toLowerCase();
+    return FOODS.filter(function (f) {
+      if (state.category === "★ 즐겨찾기") {
+        if (!state.favorites.has(f.id)) return false;
+      } else if (state.category !== "전체" && f.category !== state.category) {
+        return false;
+      }
+      if (state.tag && (f.tags || []).indexOf(state.tag) === -1) return false;
+      if (q && searchText(f).indexOf(q) === -1) return false;
+      return true;
+    });
+  }
+
+  /* ---------------- Render: category + tag chips ---------------- */
+  function renderCategoryChips() {
+    var wrap = $("category-chips");
+    if (!wrap) return;
+    wrap.innerHTML = CATEGORIES.map(function (cat) {
+      var sel = state.category === cat;
+      return '<button class="chip" type="button" role="tab" aria-selected="' + (sel ? "true" : "false") +
+        '" data-cat="' + esc(cat) + '">' + esc(cat === "★ 즐겨찾기" ? "★ 즐겨찾기" : cat) +
+        ' <span class="cnt">' + categoryCount(cat) + '</span></button>';
+    }).join("");
+  }
+
+  function renderTagChips() {
+    var wrap = $("tag-chips");
+    if (!wrap) return;
+    wrap.innerHTML = TAGS.map(function (tag) {
+      var on = state.tag === tag;
+      return '<button class="chip tag-chip" type="button" aria-pressed="' + (on ? "true" : "false") +
+        '" data-tag="' + esc(tag) + '"><span class="hash">#</span>' + esc(tag) + '</button>';
+    }).join("");
+  }
+
+  /* ---------------- Render: cards ---------------- */
+  function cardHTML(f) {
+    var fav = state.favorites.has(f.id);
+    var inCmp = state.compare.indexOf(f.id) !== -1;
+    var tags = (f.tags || []).slice(0, 2).map(function (t) {
+      return '<span class="mini-tag">#' + esc(t) + '</span>';
+    }).join("");
+    return '' +
+      '<article class="food-card" role="button" tabindex="0" data-open="' + esc(f.id) + '" aria-label="' + esc(f.name) + ' 상세 보기">' +
+        '<div class="card-top">' +
+          '<span class="card-emoji" aria-hidden="true">' + esc(f.emoji) + '</span>' +
+          '<button class="fav-btn" type="button" data-fav="' + esc(f.id) + '" aria-pressed="' + (fav ? "true" : "false") +
+            '" aria-label="' + esc(f.name) + ' 즐겨찾기">' + (fav ? "★" : "☆") + '</button>' +
+        '</div>' +
+        '<h3 class="card-name">' + esc(f.name) + '</h3>' +
+        '<p class="card-en">' + esc(f.en) + '</p>' +
+        '<p class="card-summary">' + esc(f.summary) + '</p>' +
+        '<div class="card-foot">' +
+          '<span class="kcal-badge">' + f.per100g.kcal + ' kcal</span>' +
+          tags +
+          '<button class="cmp-btn" type="button" data-cmp="' + esc(f.id) + '" aria-pressed="' + (inCmp ? "true" : "false") +
+            '" aria-label="' + esc(f.name) + ' 비교 담기">' + (inCmp ? "✓ 담김" : "＋ 비교") + '</button>' +
+        '</div>' +
+      '</article>';
+  }
+
+  function renderCards() {
+    var list = filteredFoods();
+    var grid = $("cards");
+    var meta = $("results-count");
+    var resetBtn = $("reset-btn");
+    var active = state.q.trim() !== "" || state.category !== "전체" || state.tag !== null;
+    if (meta) {
+      meta.innerHTML = '<strong>' + list.length + '종</strong>을 찾았어요 <span style="color:var(--text-3)">· 전체 ' + FOODS.length + '종</span>';
+    }
+    if (resetBtn) resetBtn.hidden = !active;
+    if (!grid) return;
+    if (!list.length) {
+      grid.innerHTML = '<div class="empty" style="grid-column:1/-1">' +
+        '<div class="e-ico" aria-hidden="true">🔎</div>' +
+        '<p>조건에 맞는 식품이 없어요.<br>검색어나 필터를 바꿔 보세요.</p>' +
+        '<button type="button" data-action="reset-filters">전체 보기</button></div>';
+      return;
+    }
+    grid.innerHTML = list.map(cardHTML).join("");
+  }
+
+  /* ---------------- Favorites & compare ---------------- */
+  function toggleFavorite(id) {
+    var f = byId(id);
+    if (!f) return;
+    if (state.favorites.has(id)) {
+      state.favorites.delete(id);
+      toast(f.name + " 즐겨찾기 해제");
+    } else {
+      state.favorites.add(id);
+      toast(f.name + " 즐겨찾기 ★");
+    }
+    saveFavorites();
+    renderCategoryChips();
+    renderCards();
+    if (detailId === id) updateDetailButtons();
+  }
+
+  function toggleCompare(id, fromDetail) {
+    var f = byId(id);
+    if (!f) return;
+    var idx = state.compare.indexOf(id);
+    var added = false;
+    if (idx !== -1) {
+      state.compare.splice(idx, 1);
+      toast(f.name + " 비교에서 뺐어요");
+    } else if (state.compare.length >= 2) {
+      toast("비교는 최대 2개까지 담을 수 있어요");
+      return;
+    } else {
+      state.compare.push(id);
+      added = true;
+      toast(f.name + " 비교에 담았어요 (" + state.compare.length + "/2)");
+    }
+    renderCompareBar();
+    renderCards();
+    if (detailId === id) updateDetailButtons();
+    if (added && state.compare.length === 2) {
+      if (fromDetail) closeDetail(true);
+      openCompare();
+    }
+  }
+
+  function renderCompareBar() {
+    var bar = $("compare-bar");
+    if (!bar) return;
+    bar.classList.toggle("show", state.compare.length > 0);
+    var slots = $("cmp-slots");
+    if (slots) {
+      var html = "";
+      for (var i = 0; i < 2; i++) {
+        var f = state.compare[i] ? byId(state.compare[i]) : null;
+        if (f) {
+          html += '<div class="cmp-slot filled"><span aria-hidden="true">' + esc(f.emoji) + '</span><span style="overflow:hidden;text-overflow:ellipsis">' +
+            esc(f.name) + '</span><button class="x" type="button" data-cmp-remove="' + esc(f.id) + '" aria-label="' + esc(f.name) + ' 비교에서 빼기">✕</button></div>';
+        } else {
+          html += '<div class="cmp-slot">' + (i === 0 ? "첫 번째 식품" : "두 번째 식품") + " 선택</div>";
+        }
+      }
+      slots.innerHTML = html;
+    }
+    var go = $("cmp-go");
+    if (go) go.disabled = state.compare.length !== 2;
+  }
+
+  /* ---------------- Detail sheet ---------------- */
+  var detailId = null;
+  var lastFocus = null;
+
+  function barRow(name, value, dvKey, cls) {
+    var dv = DV[dvKey];
+    var pct = Math.min(100, Math.round((value / dv) * 1000) / 10);
+    var pctText = pct < 1 && value > 0 ? "<1%" : pct + "%";
+    var unit = dvKey === "kcal" ? "kcal" : "g";
+    return '' +
+      '<div class="nutri-row">' +
+        '<span class="nutri-name">' + esc(name) + '</span>' +
+        '<span class="nutri-bar" aria-hidden="true"><span class="nutri-fill ' + (cls || "") + '" style="width:' + Math.max(pct, value > 0 ? 2 : 0) + '%"></span></span>' +
+        '<span class="nutri-val">' + value + ' ' + unit + ' <small>· ' + pctText + '</small></span>' +
+      '</div>';
+  }
+
+  function detailHTML(f) {
+    var p = f.per100g;
+    var fav = state.favorites.has(f.id);
+    var inCmp = state.compare.indexOf(f.id) !== -1;
+    var tags = (f.tags || []).map(function (t) { return '<span class="benefit-tag">#' + esc(t) + '</span>'; }).join("");
+    var micros = (f.micros || []).map(function (m) {
+      return '<div class="micro"><span class="m-name">' + esc(m.name) + '</span><span class="m-val">' + esc(m.amount) +
+        (m.unit ? " " + esc(m.unit) : "") + '</span></div>';
+    }).join("");
+    var good = (f.goodPairs || []).map(function (x) {
+      return '<div class="pair good"><span class="pair-ico" aria-hidden="true">👍</span><div><div class="pair-name">' + esc(x.name) +
+        '</div><div class="pair-why">' + esc(x.why) + '</div></div></div>';
+    }).join("");
+    var bad = (f.badPairs || []).map(function (x) {
+      return '<div class="pair bad"><span class="pair-ico" aria-hidden="true">⚠️</span><div><div class="pair-name">' + esc(x.name) +
+        '</div><div class="pair-why">' + esc(x.why) + '</div></div></div>';
+    }).join("");
+
+    return '' +
+      '<div class="sheet-handle" aria-hidden="true"></div>' +
+      '<div class="sheet-head">' +
+        '<span class="sheet-emoji" aria-hidden="true">' + esc(f.emoji) + '</span>' +
+        '<div class="sheet-title-wrap">' +
+          '<h2 class="sheet-title" id="detail-title">' + esc(f.name) + '</h2>' +
+          '<p class="sheet-sub">' + esc(f.en) + ' · ' + esc(f.category) + '</p>' +
+        '</div>' +
+        '<button class="sheet-close" type="button" data-action="close-detail" aria-label="닫기">✕</button>' +
+      '</div>' +
+      '<div class="sheet-body">' +
+        '<p class="detail-summary">' + esc(f.summary) + '</p>' +
+        '<div class="meta-row">' +
+          '<span class="meta-pill">분류 · ' + esc(f.category) + '</span>' +
+          '<span class="meta-pill season">제철 · ' + esc(f.season) + '</span>' +
+          '<span class="meta-pill">100g당 ' + p.kcal + ' kcal</span>' +
+        '</div>' +
+
+        '<section class="sec" aria-label="100g당 영양성분">' +
+          '<h3 class="sec-title"><span class="t-ico" aria-hidden="true">📊</span>100g당 영양성분<span class="t-sub">생것·가식부 기준 · %는 1일 기준치</span></h3>' +
+          '<div class="panel">' +
+            '<div class="kcal-hero"><span class="num">' + p.kcal + '</span><span class="unit">kcal</span>' +
+              '<span class="unit" style="margin-left:auto">탄 ' + p.carbs + 'g · 단 ' + p.protein + 'g · 지 ' + p.fat + 'g</span></div>' +
+            '<div class="nutri-list">' +
+              barRow("열량", p.kcal, "kcal", "kcal") +
+              barRow("탄수화물", p.carbs, "carbs") +
+              barRow("단백질", p.protein, "protein") +
+              barRow("지방", p.fat, "fat") +
+              barRow("식이섬유", p.fiber, "fiber") +
+            '</div>' +
+            (micros ? '<div class="micros">' + micros + '</div>' : "") +
+          '</div>' +
+        '</section>' +
+
+        '<section class="sec" aria-label="효능">' +
+          '<h3 class="sec-title"><span class="t-ico" aria-hidden="true">✨</span>어디에 좋을까?</h3>' +
+          '<div class="panel">' +
+            '<div class="tag-list">' + tags + '</div>' +
+            '<p>' + esc(f.benefits) + '</p>' +
+          '</div>' +
+        '</section>' +
+
+        '<section class="sec" aria-label="주의할 부작용과 섭취 팁">' +
+          '<h3 class="sec-title"><span class="t-ico" aria-hidden="true">⚠️</span>주의할 부작용 · 섭취 팁</h3>' +
+          '<div class="panel caution"><p>' + esc(f.cautions) + '</p></div>' +
+          '<div class="daily-box" style="margin-top:8px"><span class="d-label">하루 참고량</span><span class="d-val">' + esc(f.daily) + '</span></div>' +
+        '</section>' +
+
+        '<section class="sec" aria-label="궁합">' +
+          '<h3 class="sec-title"><span class="t-ico" aria-hidden="true">🍽️</span>궁합</h3>' +
+          '<div class="pairs">' +
+            '<div style="font-size:12px;font-weight:800;color:var(--green-dark);margin:2px 2px -2px">👍 같이 먹으면 좋은 조합</div>' + good +
+            '<div style="font-size:12px;font-weight:800;color:#9A3535;margin:6px 2px -2px">⚠️ 피할 조합</div>' + bad +
+          '</div>' +
+        '</section>' +
+
+        '<section class="sec" aria-label="출처">' +
+          '<h3 class="sec-title"><span class="t-ico" aria-hidden="true">📚</span>출처</h3>' +
+          '<div class="panel tip"><p style="font-size:12.5px">' + esc(f.source) + '</p>' +
+          '<p class="source-note">100g당 생것·가식부 대표값을 소수 첫째 자리 중심으로 반올림했습니다. 품종·산지·계절·조리 상태·가식부 비율에 따라 실제 값은 달라질 수 있습니다.</p></div>' +
+        '</section>' +
+      '</div>' +
+      '<div class="sheet-foot">' +
+        '<button class="btn ' + (fav ? "fav-on" : "") + '" type="button" data-action="fav" data-id="' + esc(f.id) + '" aria-pressed="' + (fav ? "true" : "false") + '">' +
+          (fav ? "★ 즐겨찾기 됨" : "☆ 즐겨찾기") + '</button>' +
+        '<button class="btn primary ' + (inCmp ? "cmp-on" : "") + '" type="button" data-action="cmp" data-id="' + esc(f.id) + '" aria-pressed="' + (inCmp ? "true" : "false") + '">' +
+          (inCmp ? "✓ 비교에 담김" : "＋ 비교 담기") + '</button>' +
+      '</div>';
+  }
+
+  function openDetail(id) {
+    var f = byId(id);
+    if (!f) return;
+    detailId = id;
+    lastFocus = document.activeElement;
+    var overlay = $("detail-overlay");
+    var content = $("detail-content");
+    content.innerHTML = detailHTML(f);
+    overlay.classList.add("show");
+    overlay.setAttribute("aria-hidden", "false");
+    document.body.classList.add("locked");
+    var closeBtn = content.querySelector(".sheet-close");
+    if (closeBtn) closeBtn.focus({ preventScroll: true });
+  }
+
+  function updateDetailButtons() {
+    if (!detailId) return;
+    var f = byId(detailId);
+    if (!f) return;
+    var fav = state.favorites.has(detailId);
+    var inCmp = state.compare.indexOf(detailId) !== -1;
+    var content = $("detail-content");
+    var fb = content.querySelector('[data-action="fav"]');
+    var cb = content.querySelector('[data-action="cmp"]');
+    if (fb) {
+      fb.classList.toggle("fav-on", fav);
+      fb.setAttribute("aria-pressed", fav ? "true" : "false");
+      fb.textContent = fav ? "★ 즐겨찾기 됨" : "☆ 즐겨찾기";
+    }
+    if (cb) {
+      cb.classList.toggle("cmp-on", inCmp);
+      cb.setAttribute("aria-pressed", inCmp ? "true" : "false");
+      cb.textContent = inCmp ? "✓ 비교에 담김" : "＋ 비교 담기";
+    }
+  }
+
+  function closeDetail(skipFocus) {
+    var overlay = $("detail-overlay");
+    if (!overlay || !overlay.classList.contains("show")) return;
+    overlay.classList.remove("show");
+    overlay.setAttribute("aria-hidden", "true");
+    detailId = null;
+    if (!$("compare-overlay").classList.contains("show")) {
+      document.body.classList.remove("locked");
+    }
+    if (!skipFocus && lastFocus && typeof lastFocus.focus === "function") {
+      lastFocus.focus({ preventScroll: true });
+    }
+  }
+
+  /* ---------------- Compare sheet ---------------- */
+  function cmpCell(a, b, key, unit) {
+    var av = a.per100g[key], bv = b.per100g[key];
+    var aWin = av > bv, bWin = bv > av;
+    return '' +
+      '<span class="cmp-row-label">' + (key === "kcal" ? "열량 (kcal)" : key === "carbs" ? "탄수화물" : key === "protein" ? "단백질" : key === "fat" ? "지방" : "식이섬유") + '</span>' +
+      '<span class="cmp-cell' + (aWin ? " win" : "") + '">' + av + (key === "kcal" ? "" : " g") + '</span>' +
+      '<span class="cmp-cell' + (bWin ? " win" : "") + '">' + bv + (key === "kcal" ? "" : " g") + '</span>';
+  }
+
+  function compareHTML(a, b) {
+    var tagCell = function (f) {
+      return '<div class="cmp-cell cmp-note"><div class="tags-wrap">' +
+        (f.tags || []).map(function (t) { return '<span class="mini-tag">#' + esc(t) + '</span>'; }).join("") +
+        '</div></div>';
+    };
+    var dailyCell = function (f) {
+      return '<div class="cmp-cell cmp-note">' + esc(f.daily) + '</div>';
+    };
+    var cautionCell = function (f) {
+      return '<div class="cmp-cell cmp-note caution"><b>주의할 점</b>' + esc(f.cautions) + '</div>';
+    };
+    var benefitCell = function (f) {
+      return '<div class="cmp-cell cmp-note"><b>한 줄 요약</b>' + esc(f.summary) + '</div>';
+    };
+    return '' +
+      '<div class="sheet-handle" aria-hidden="true"></div>' +
+      '<div class="sheet-head">' +
+        '<h2 class="cmp-title" id="compare-title">🥊 2개 식품 나란히 비교</h2>' +
+        '<button class="sheet-close" type="button" data-action="close-compare" aria-label="닫기">✕</button>' +
+      '</div>' +
+      '<div class="sheet-body">' +
+        '<div class="cmp-head-grid">' +
+          '<div></div>' +
+          '<div class="cmp-head"><span class="c-emoji" aria-hidden="true">' + esc(a.emoji) + '</span><span class="c-name">' + esc(a.name) + '</span><span class="c-kcal">' + a.per100g.kcal + ' kcal</span></div>' +
+          '<div class="cmp-head"><span class="c-emoji" aria-hidden="true">' + esc(b.emoji) + '</span><span class="c-name">' + esc(b.name) + '</span><span class="c-kcal">' + b.per100g.kcal + ' kcal</span></div>' +
+        '</div>' +
+        '<div class="cmp-table">' +
+          cmpCell(a, b, "kcal") +
+          cmpCell(a, b, "carbs") +
+          cmpCell(a, b, "protein") +
+          cmpCell(a, b, "fat") +
+          cmpCell(a, b, "fiber") +
+          '<span class="cmp-row-label">효능 태그</span>' + tagCell(a) + tagCell(b) +
+          '<span class="cmp-row-label">요약</span>' + benefitCell(a) + benefitCell(b) +
+          '<span class="cmp-row-label">하루 참고량</span>' + dailyCell(a) + dailyCell(b) +
+          '<span class="cmp-row-label">주의할 점</span>' + cautionCell(a) + cautionCell(b) +
+        '</div>' +
+        '<p class="source-note">▲ 표시는 두 식품 중 함량이 더 높은 쪽이에요(100g당 생것 기준). 높다고 해서 무조건 좋은 것은 아니며, 섭취량과 목적에 맞게 보세요.</p>' +
+        '<div class="cmp-actions">' +
+          '<button class="btn" type="button" data-action="detail-from-cmp" data-id="' + esc(a.id) + '">' + esc(a.name) + ' 상세</button>' +
+          '<button class="btn" type="button" data-action="detail-from-cmp" data-id="' + esc(b.id) + '">' + esc(b.name) + ' 상세</button>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function openCompare() {
+    if (state.compare.length !== 2) {
+      toast("비교할 식품 2개를 담아 주세요");
+      return;
+    }
+    var a = byId(state.compare[0]);
+    var b = byId(state.compare[1]);
+    if (!a || !b) return;
+    lastFocus = document.activeElement;
+    var overlay = $("compare-overlay");
+    $("compare-content").innerHTML = compareHTML(a, b);
+    overlay.classList.add("show");
+    overlay.setAttribute("aria-hidden", "false");
+    document.body.classList.add("locked");
+    var closeBtn = overlay.querySelector(".sheet-close");
+    if (closeBtn) closeBtn.focus({ preventScroll: true });
+  }
+
+  function closeCompare() {
+    var overlay = $("compare-overlay");
+    if (!overlay || !overlay.classList.contains("show")) return;
+    overlay.classList.remove("show");
+    overlay.setAttribute("aria-hidden", "true");
+    if (!$("detail-overlay").classList.contains("show")) {
+      document.body.classList.remove("locked");
+    }
+    if (lastFocus && typeof lastFocus.focus === "function") {
+      lastFocus.focus({ preventScroll: true });
+    }
+  }
+
+  /* ---------------- Events ---------------- */
+  function resetFilters() {
+    state.q = "";
+    state.category = "전체";
+    state.tag = null;
+    var input = $("search-input");
+    if (input) input.value = "";
+    var clear = $("search-clear");
+    if (clear) clear.hidden = true;
+    renderCategoryChips();
+    renderTagChips();
+    renderCards();
+  }
+
+  function bindEvents() {
+    var input = $("search-input");
+    var clearBtn = $("search-clear");
+    if (input) {
+      input.addEventListener("input", function () {
+        state.q = input.value;
+        if (clearBtn) clearBtn.hidden = input.value.length === 0;
+        renderCards();
+      });
+    }
+    if (clearBtn) {
+      clearBtn.addEventListener("click", function () {
+        state.q = "";
+        if (input) { input.value = ""; input.focus(); }
+        clearBtn.hidden = true;
+        renderCards();
+      });
+    }
+
+    $("category-chips").addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-cat]");
+      if (!btn) return;
+      state.category = btn.getAttribute("data-cat");
+      renderCategoryChips();
+      renderCards();
+    });
+
+    $("tag-chips").addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-tag]");
+      if (!btn) return;
+      var t = btn.getAttribute("data-tag");
+      state.tag = state.tag === t ? null : t;
+      renderTagChips();
+      renderCards();
+    });
+
+    $("reset-btn").addEventListener("click", resetFilters);
+
+    var topFav = $("top-fav-btn");
+    if (topFav) {
+      topFav.addEventListener("click", function () {
+        state.category = state.category === "★ 즐겨찾기" ? "전체" : "★ 즐겨찾기";
+        renderCategoryChips();
+        renderCards();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        if (state.category === "★ 즐겨찾기" && state.favorites.size === 0) toast("아직 즐겨찾기가 없어요. 카드의 ☆를 눌러 보세요");
+      });
+    }
+
+    $("cards").addEventListener("click", function (e) {
+      var fav = e.target.closest("[data-fav]");
+      if (fav) { e.stopPropagation(); toggleFavorite(fav.getAttribute("data-fav")); return; }
+      var cmp = e.target.closest("[data-cmp]");
+      if (cmp) { e.stopPropagation(); toggleCompare(cmp.getAttribute("data-cmp"), false); return; }
+      var action = e.target.closest('[data-action="reset-filters"]');
+      if (action) { resetFilters(); return; }
+      var card = e.target.closest("[data-open]");
+      if (card) openDetail(card.getAttribute("data-open"));
+    });
+
+    $("cards").addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      var card = e.target.closest("[data-open]");
+      if (!card || e.target !== card) return;
+      e.preventDefault();
+      openDetail(card.getAttribute("data-open"));
+    });
+
+    $("compare-bar").addEventListener("click", function (e) {
+      var rm = e.target.closest("[data-cmp-remove]");
+      if (rm) { toggleCompare(rm.getAttribute("data-cmp-remove"), false); return; }
+      if (e.target.closest("#cmp-go")) openCompare();
+      if (e.target.closest("#cmp-clear")) {
+        state.compare = [];
+        renderCompareBar();
+        renderCards();
+      }
+    });
+
+    $("detail-overlay").addEventListener("click", function (e) {
+      if (e.target === this) { closeDetail(); return; }
+      var actionBtn = e.target.closest("[data-action]");
+      if (!actionBtn) return;
+      var act = actionBtn.getAttribute("data-action");
+      if (act === "close-detail") closeDetail();
+      if (act === "fav") toggleFavorite(actionBtn.getAttribute("data-id"));
+      if (act === "cmp") toggleCompare(actionBtn.getAttribute("data-id"), true);
+    });
+
+    $("compare-overlay").addEventListener("click", function (e) {
+      if (e.target === this) { closeCompare(); return; }
+      var actionBtn = e.target.closest("[data-action]");
+      if (!actionBtn) return;
+      var act = actionBtn.getAttribute("data-action");
+      if (act === "close-compare") closeCompare();
+      if (act === "detail-from-cmp") {
+        var id = actionBtn.getAttribute("data-id");
+        closeCompare();
+        openDetail(id);
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      if ($("compare-overlay").classList.contains("show")) closeCompare();
+      else if ($("detail-overlay").classList.contains("show")) closeDetail();
+    });
+  }
+
+  /* ---------------- PWA install banner ---------------- */
+  var deferredPrompt = null;
+  var installDismissed = false;
+  try { installDismissed = sessionStorage.getItem("eodigood_install_hide") === "1"; } catch (e) {}
+
+  function isStandalone() {
+    return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+  }
+
+  function showInstallBanner() {
+    var banner = $("install-banner");
+    if (!banner || isStandalone() || installDismissed) return;
+    banner.classList.add("show");
+  }
+  function hideInstallBanner() {
+    var banner = $("install-banner");
+    if (banner) banner.classList.remove("show");
+  }
+
+  function setupPWA() {
+    window.addEventListener("beforeinstallprompt", function (e) {
+      e.preventDefault();
+      deferredPrompt = e;
+      showInstallBanner();
+    });
+    window.addEventListener("appinstalled", function () {
+      deferredPrompt = null;
+      hideInstallBanner();
+      toast("홈 화면에 설치했어요!");
+    });
+    var yes = $("install-yes");
+    if (yes) {
+      yes.addEventListener("click", function () {
+        if (!deferredPrompt) { hideInstallBanner(); return; }
+        deferredPrompt.prompt();
+        var p = deferredPrompt.userChoice;
+        if (p && typeof p.then === "function") {
+          p.then(function () { deferredPrompt = null; hideInstallBanner(); });
+        } else {
+          deferredPrompt = null;
+          hideInstallBanner();
+        }
+      });
+    }
+    var no = $("install-no");
+    if (no) {
+      no.addEventListener("click", function () {
+        installDismissed = true;
+        try { sessionStorage.setItem("eodigood_install_hide", "1"); } catch (e) {}
+        hideInstallBanner();
+      });
+    }
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(function (err) {
+          // 오프라인 캐시를 못 써도 앱은 정상 동작합니다.
+          if (window.console && console.warn) console.warn("[sw] register failed", err);
+        });
+      });
+    }
+  }
+
+  /* ---------------- Boot ---------------- */
+  function boot() {
+    renderCategoryChips();
+    renderTagChips();
+    renderCards();
+    renderCompareBar();
+    bindEvents();
+    setupPWA();
+
+    // 공유 링크(#food=grapefruit) 지원
+    try {
+      var m = /[#&]food=([^&]+)/.exec(window.location.hash || "");
+      if (m) {
+        var f = byId(decodeURIComponent(m[1]));
+        if (f) setTimeout(function () { openDetail(f.id); }, 60);
+      }
+    } catch (e) {}
+
+    if (window.console && console.info) {
+      console.info("[어디에 좋을까?] loaded " + FOODS.length + " foods");
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+})();
