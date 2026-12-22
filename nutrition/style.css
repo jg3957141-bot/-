@@ -659,6 +659,24 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
 .pair.good .pair-name { color: var(--green-dark); }
 .pair.bad .pair-name { color: #9A3535; }
 .pair-why { font-size: 12.5px; color: var(--text-2); line-height: 1.5; margin-top: 1px; }
+.pair-head {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 12.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+  margin: 2px 0 -2px; width: fit-content;
+}
+.pair-head.good { color: var(--green-dark); background: var(--green-soft); border: 1px solid #CFE1CC; }
+.pair-head.bad { color: #9A3535; background: var(--red-soft); border: 1px solid #F1CBCB; }
+
+/* dishes */
+.dishes { display: flex; flex-direction: column; gap: 8px; }
+.dish {
+  display: flex; gap: 9px; align-items: flex-start;
+  background: #FFF9EC; border: 1.5px solid #F0DDB6;
+  border-radius: var(--radius-sm); padding: 10px 11px;
+}
+.dish-ico { flex: 0 0 auto; font-size: 15px; line-height: 1.4; }
+.dish-name { font-size: 13.5px; font-weight: 800; color: #7A4A12; }
+.dish-tip { font-size: 12.5px; color: var(--text-2); line-height: 1.5; margin-top: 1px; }
 
 .daily-box {
   display: flex; gap: 9px; align-items: center;

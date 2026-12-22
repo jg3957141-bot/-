@@ -80,6 +80,10 @@
     var parts = [f.name, f.en, f.category, f.summary, f.season, (f.tags || []).join(" "), f.benefits, f.cautions, f.daily];
     (f.goodPairs || []).forEach(function (p) { parts.push(p.name, p.why); });
     (f.badPairs || []).forEach(function (p) { parts.push(p.name, p.why); });
+    (f.dishes || []).forEach(function (d) {
+      if (d && typeof d === "object") parts.push(d.name, d.tip);
+      else parts.push(d);
+    });
     (f.micros || []).forEach(function (m) { parts.push(m.name); });
     return parts.join(" ").toLowerCase();
   }
@@ -265,6 +269,15 @@
       return '<div class="pair bad"><span class="pair-ico" aria-hidden="true">⚠️</span><div><div class="pair-name">' + esc(x.name) +
         '</div><div class="pair-why">' + esc(x.why) + '</div></div></div>';
     }).join("");
+    var dishes = (f.dishes || []).map(function (d) {
+      var name = typeof d === "object" && d ? d.name : d;
+      var tip = typeof d === "object" && d ? d.tip : "";
+      return '<div class="dish"><span class="dish-ico" aria-hidden="true">🍳</span><div class="dish-body">' +
+        '<div class="dish-name">' + esc(name) + '</div>' +
+        (tip ? '<div class="dish-tip">' + esc(tip) + '</div>' : '') +
+        '</div></div>';
+    }).join("");
+    var dishCount = (f.dishes || []).length;
 
     return '' +
       '<div class="sheet-handle" aria-hidden="true"></div>' +
@@ -317,10 +330,15 @@
         '<section class="sec" aria-label="궁합">' +
           '<h3 class="sec-title"><span class="t-ico" aria-hidden="true">🍽️</span>궁합</h3>' +
           '<div class="pairs">' +
-            '<div style="font-size:12px;font-weight:800;color:var(--green-dark);margin:2px 2px -2px">👍 같이 먹으면 좋은 조합</div>' + good +
-            '<div style="font-size:12px;font-weight:800;color:#9A3535;margin:6px 2px -2px">⚠️ 피할 조합</div>' + bad +
+            '<div class="pair-head good">👍 같이 먹으면 좋은 조합</div>' + good +
+            '<div class="pair-head bad">⚠️ 피할 조합</div>' + bad +
           '</div>' +
         '</section>' +
+
+        (dishes ? '<section class="sec" aria-label="추천 요리">' +
+          '<h3 class="sec-title"><span class="t-ico" aria-hidden="true">🍳</span>추천 요리<span class="t-sub">' + dishCount + '가지</span></h3>' +
+          '<div class="dishes">' + dishes + '</div>' +
+        '</section>' : '') +
 
         '<section class="sec" aria-label="출처">' +
           '<h3 class="sec-title"><span class="t-ico" aria-hidden="true">📚</span>출처</h3>' +
