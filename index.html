@@ -5,7 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#070a12">
   <meta name="description" content="보드게임부터 아케이드, 플래시(.swf)까지 한 곳에서 즐기는 피키 오락실">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="피키 오락실">
   <title>피키 오락실 — 종합 미니게임 아케이드</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1020'/%3E%3Crect x='10' y='22' width='44' height='22' rx='11' fill='%235ee7ff'/%3E%3Ccircle cx='22' cy='33' r='3.5' fill='%230b1020'/%3E%3Ccircle cx='43' cy='30' r='2.6' fill='%230b1020'/%3E%3Ccircle cx='48' cy='36' r='2.6' fill='%230b1020'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="style.css">
@@ -31,6 +37,7 @@
           <div class="hero-kicker"><span class="dot" aria-hidden="true"></span>INSERT COIN · 1UP · ONLINE</div>
           <h1 id="hero-title"><span class="accent">피키</span> 오락실</h1>
           <p class="hero-sub" id="hero-sub">보드게임부터 아케이드, 추억의 플래시(.swf)까지 — 한 곳에서 골라 바로 플레이!</p>
+          <button class="install-btn" id="install-btn" type="button" hidden>📲 앱으로 설치</button>
         </div>
         <div class="hero-stats" aria-label="오락실 현황">
           <div class="stat-pill cyan">
@@ -110,6 +117,57 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script>
+    /* PWA: 서비스 워커 등록 + 홈 화면에 앱으로 설치 배너 */
+    (function () {
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("./sw.js").catch(function (err) {
+            console.warn("서비스 워커 등록 실패:", err);
+          });
+        });
+      }
+
+      var btn = document.getElementById("install-btn");
+      if (!btn) return;
+      var standalone =
+        (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+        window.navigator.standalone === true;
+      var deferred = null;
+
+      if (standalone) {
+        btn.hidden = true;
+        return;
+      }
+
+      window.addEventListener("beforeinstallprompt", function (e) {
+        e.preventDefault();
+        deferred = e;
+        btn.hidden = false;
+      });
+
+      btn.addEventListener("click", function () {
+        if (!deferred) return;
+        var evt = deferred;
+        var p = evt.prompt();
+        if (p && typeof p.catch === "function") p.catch(function () {});
+        Promise.resolve(evt.userChoice)
+          .then(function (choice) {
+            if (choice && choice.outcome === "accepted") btn.hidden = true;
+          })
+          .catch(function () {})
+          .then(function () {
+            deferred = null;
+            btn.hidden = true;
+          });
+      });
+
+      window.addEventListener("appinstalled", function () {
+        deferred = null;
+        btn.hidden = true;
+      });
+    })();
+  </script>
   <script src="app.js"></script>
 </body>
 </html>
