@@ -723,11 +723,26 @@
     }
 
     if ("serviceWorker" in navigator) {
+      var hadController = !!navigator.serviceWorker.controller;
+      var reloadedForNewSw = false;
+      // 새 서비스 워커가 제어를 넘겨받으면(구버전 캐시 → v5) 한 번 새로 불러온다.
+      navigator.serviceWorker.addEventListener("controllerchange", function () {
+        if (!hadController || reloadedForNewSw) return;
+        reloadedForNewSw = true;
+        window.location.reload();
+      });
       window.addEventListener("load", function () {
-        navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(function (err) {
-          // 오프라인 캐시를 못 써도 앱은 정상 동작합니다.
-          if (window.console && console.warn) console.warn("[sw] register failed", err);
-        });
+        navigator.serviceWorker.register("./sw.js", { scope: "./", updateViaCache: "none" })
+          .then(function (reg) {
+            // 열자마자 새 SW 체크 (sw.js HTTP 캐시 우회)
+            if (reg && typeof reg.update === "function") {
+              reg.update().catch(function () {});
+            }
+          })
+          .catch(function (err) {
+            // 오프라인 캐시를 못 써도 앱은 정상 동작합니다.
+            if (window.console && console.warn) console.warn("[sw] register failed", err);
+          });
       });
     }
   }
