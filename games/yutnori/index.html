@@ -1317,6 +1317,101 @@
   }
   .sheet-sub { margin: -4px 0 10px; font-size: 12.5px; font-weight: 700; color: var(--ink-soft); }
 
+  /* ---- 한 번 더 던지기 창 (사람이 윷·모·잡기로 추가 던지기를 얻었을 때) ---- */
+  .extra-sheet {
+    position: relative;
+    max-width: 360px;
+    text-align: center;
+    padding: 10px 16px 16px;
+    border: 2.5px solid #E2B144;
+    background: linear-gradient(180deg, #FFFDF4 0%, #FFF3D8 100%);
+    box-shadow: 0 20px 50px rgba(30, 18, 6, 0.5), 0 0 0 5px rgba(226, 177, 68, 0.28);
+    animation: exPop 0.28s cubic-bezier(0.2, 1.35, 0.4, 1) both;
+  }
+  .extra-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 2px;
+  }
+  .extra-kicker {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: #7A4E00;
+    background: #FFE7A8;
+    border: 1.5px solid #E2B144;
+    border-radius: 999px;
+    padding: 3px 10px;
+    white-space: nowrap;
+  }
+  .extra-close { flex: none; }
+  .extra-emblem {
+    width: 70px;
+    height: 70px;
+    margin: 4px auto 6px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-title);
+    font-size: 36px;
+    line-height: 1;
+    color: var(--team-fg, #FFF9EC);
+    background: var(--team, #C0392B);
+    border: 4px solid #FFF7E6;
+    box-shadow: 0 0 0 3px #E2B144, 0 8px 16px rgba(50, 28, 8, 0.25);
+    animation: exPulse 0.85s ease-in-out infinite alternate;
+  }
+  .extra-title {
+    margin: 4px 0 4px;
+    font-family: var(--font-title);
+    font-weight: 400;
+    font-size: 25px;
+    line-height: 1.2;
+    color: var(--ink);
+    word-break: keep-all;
+  }
+  .extra-sub {
+    margin: 0 0 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    line-height: 1.4;
+    word-break: keep-all;
+  }
+  .extra-actions { display: flex; flex-direction: column; gap: 8px; }
+  .extra-throw {
+    width: 100%;
+    min-height: 56px;
+    border-radius: 16px;
+    font-family: var(--font-title);
+    font-size: 21px;
+    color: #3A2817;
+    background: linear-gradient(180deg, #E2A431 0%, #C68417 100%);
+    box-shadow: 0 4px 0 #8D5C0B, 0 8px 16px rgba(150, 100, 15, 0.28);
+    transition: transform 0.08s, box-shadow 0.08s;
+  }
+  .extra-throw:active { transform: translateY(3px); box-shadow: 0 1px 0 #8D5C0B; }
+  .extra-move {
+    width: 100%;
+    min-height: 48px;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--ink);
+    background: #F1E1C4;
+    border: 1.5px solid var(--card-line);
+    transition: transform 0.08s, background 0.12s;
+  }
+  .extra-move:active { transform: translateY(2px); background: #EAD6B2; }
+  @keyframes exPop {
+    0% { opacity: 0; transform: translateY(14px) scale(0.82); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes exPulse { from { transform: scale(1); } to { transform: scale(1.06); } }
+
   .chgrid {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -1443,6 +1538,7 @@
     .stick.tossing, .tstick.tossing { animation-duration: 0.2s; animation-delay: 0s; }
     .tstick.fly { animation-duration: 0.3s; }
     .ring-pulse, .hl-dest, .goal-ring, .pcard.can-enter, .ghost, .result-badge, .turn-halo, .nak-stamp, .board-wrap.shake { animation: none; }
+    .extra-sheet, .extra-emblem { animation: none; }
     .result-badge .rb-bar i { animation-duration: inherit; }
   }
 </style>
@@ -1624,6 +1720,23 @@
       <li><b>완주</b> — <b>참먹이를 지나면</b> 말 한 마리가 완주! 내 말을 모두 먼저 내보내면 승리입니다.</li>
     </ul>
     <p class="rules-note">낙 규칙을 켜면 가끔 윷가락이 판(매트) 밖으로 튕겨져 나갑니다(낙). <b>낙이 나오면 이번 차례는 바로 종료되고, 다음 차례가 돌아오면 그 플레이어는 한 턴 휴식(💤 1턴 휴식)하고 자동으로 다음 사람에게 넘어갑니다.</b> 기본은 꺼져 있습니다.</p>
+  </div>
+</div>
+
+<!-- ============ 한 번 더 던지기 창 (사람 윷·모·잡기) ============ -->
+<div class="modal extra-modal" id="modal-extra" role="dialog" aria-modal="true" aria-labelledby="extra-title" hidden>
+  <div class="sheet extra-sheet" id="extra-sheet">
+    <div class="extra-top">
+      <span class="extra-kicker">한 번 더 기회!</span>
+      <button type="button" class="sheet-close extra-close" id="extra-close" aria-label="한 번 더 던지기 창 닫기">닫기</button>
+    </div>
+    <div class="extra-emblem" id="extra-emblem" aria-hidden="true">윷</div>
+    <h2 class="extra-title" id="extra-title">윷! 한 번 더 던지세요!</h2>
+    <p class="extra-sub" id="extra-sub">한 번 더 던지거나, 먼저 말을 움직여도 좋아요.</p>
+    <div class="extra-actions">
+      <button type="button" class="extra-throw" id="extra-throw">🎲 한 번 더 던지기</button>
+      <button type="button" class="extra-move" id="extra-move">말 먼저 움직이기</button>
+    </div>
   </div>
 </div>
 
@@ -2483,12 +2596,12 @@ if (typeof globalThis !== 'undefined') globalThis.YutCore = YutCore;
 
   /* ====================== 진행 템포 (ms) ======================
      기본(보통)이 위 기준. slow/fast는 배율만 달라진다.
-     - toss: 윷가락 던지기 애니메이션 (CSS stickToss 0.92s + 시차 0.12s ≈ 1.04s)
-     - resultHold: 윷가락이 멈춘 뒤 결과 배지(도! 개! …)를 보여 주는 시간
-     - aiTurnStart: AI 차례 시작 후 첫 던지기 전 여운
-     - aiHighlight: AI가 고른 말·도착 칸을 비춰 주는 시간
-     - step / backStep: 한 칸씩 이동하는 간격, goalPause: 완주 여운
-     - turnGap: AI가 이동/추가 던지를 마친 뒤 다음 동작 전 여운
+     - toss: (사람) 윷가락 던지기 애니메이션 (CSS stickToss 0.92s + 시차 0.12s ≈ 1.04s)
+     - resultHold: (사람) 윷가락이 멈춘 뒤 결과 배지(도! 개! …)를 보여 주는 시간 — 정확히 5초
+     - extraHold: (사람) 윷·모가 나왔을 때 결과 배지를 잠깐 보여 준 뒤 바로 '한 번 더 던지기' 창을 띄우는 여운
+     - restNotice: (사람) 낙 휴식 안내 배지
+     - ai*: AI 차례는 5초를 기다리지 않고 짧고 경쾌하게 지나간다 (AI 차례 전용 고속 템포)
+     - step / backStep: (사람) 한 칸씩 이동하는 간격, goalPause: 완주 여운
   ------------------------------------------------------------ */
   var SPEED_PRESETS = {
     slow:   { key: 'slow',   name: '느리게', mult: 1.35 },
@@ -2497,14 +2610,22 @@ if (typeof globalThis !== 'undefined') globalThis.YutCore = YutCore;
   };
   var TEMPO = {
     toss: 1050,
-    resultHold: 5000, /* 윷 던진 결과를 보여 주는 시간 — 기본(보통) 정확히 5초 */
-    restNotice: 1100, /* 낙 휴식 안내 배지 (약 1.0~1.2초) */
-    aiTurnStart: 650,
-    aiHighlight: 450,
+    resultHold: 5000, /* 사람 윷 던진 결과를 보여 주는 시간 — 기본(보통) 정확히 5초 (절대 줄이지 않음) */
+    extraHold: 550,   /* 사람 윷·모: 결과 배지 잠깐 → '한 번 더 던지기' 창 */
+    restNotice: 1100, /* 사람 낙 휴식 안내 배지 (약 1.0~1.2초) */
     step: 300,
     backStep: 340,
     goalPause: 260,
-    turnGap: 600
+    /* ---- AI 차례 고속 템포 ---- */
+    aiTurnStart: 180,   /* AI 차례 시작 → 첫 던지기 전 */
+    aiToss: 420,        /* AI 윷가락 던지기 애니메이션 */
+    aiResultHold: 550,  /* AI 결과 홀드 — 한눈에 스쳐 보이고 바로 넘어감 */
+    aiHighlight: 180,   /* AI가 고른 말·도착 칸 비춰 주기 */
+    aiStep: 140,        /* AI 한 칸 이동 */
+    aiBackStep: 180,    /* AI 빽도 한 칸 */
+    aiGoalPause: 160,   /* AI 완주 여운 */
+    aiRestNotice: 550,  /* AI 낙 휴식 안내 배지 */
+    aiTurnGap: 180      /* AI 턴 종료/추가 던지기 전/다음 차례 전환 */
   };
   function speedMult() {
     var p = SPEED_PRESETS[settings && settings.speed] || SPEED_PRESETS.normal;
@@ -2517,13 +2638,20 @@ if (typeof globalThis !== 'undefined') globalThis.YutCore = YutCore;
       speed: (settings && settings.speed) || 'normal', mult: m,
       tossWait: Math.round(TEMPO.toss * m),
       resultHold: Math.round(TEMPO.resultHold * m),
+      extraHold: Math.round(TEMPO.extraHold * m),
       restNotice: Math.round(TEMPO.restNotice * m),
-      aiTurnStart: Math.round(TEMPO.aiTurnStart * m),
-      aiHighlight: Math.round(TEMPO.aiHighlight * m),
       step: Math.round(TEMPO.step * m),
       backStep: Math.round(TEMPO.backStep * m),
       goalPause: Math.round(TEMPO.goalPause * m),
-      turnGap: Math.round(TEMPO.turnGap * m)
+      aiTurnStart: Math.round(TEMPO.aiTurnStart * m),
+      aiToss: Math.round(TEMPO.aiToss * m),
+      aiResultHold: Math.round(TEMPO.aiResultHold * m),
+      aiHighlight: Math.round(TEMPO.aiHighlight * m),
+      aiStep: Math.round(TEMPO.aiStep * m),
+      aiBackStep: Math.round(TEMPO.aiBackStep * m),
+      aiGoalPause: Math.round(TEMPO.aiGoalPause * m),
+      aiRestNotice: Math.round(TEMPO.aiRestNotice * m),
+      aiTurnGap: Math.round(TEMPO.aiTurnGap * m)
     };
   }
   function applySpeedVar() {
@@ -2664,6 +2792,7 @@ if (typeof globalThis !== 'undefined') globalThis.YutCore = YutCore;
     },
     rest: function () { tone(392, 0.12, { type: 'sine', vol: 0.06 }); tone(294, 0.16, { type: 'sine', vol: 0.06, delay: 0.12 }); },
     capture: function () { tone(700, 0.08, { type: 'square', vol: 0.06 }); tone(300, 0.14, { vol: 0.1, delay: 0.08 }); tone(560, 0.16, { vol: 0.09, delay: 0.2 }); },
+    extra: function () { tone(660, 0.08, { vol: 0.085 }); tone(880, 0.1, { vol: 0.085, delay: 0.07 }); tone(1100, 0.15, { vol: 0.075, delay: 0.14 }); },
     stack: function () { tone(440, 0.08, { vol: 0.08 }); tone(660, 0.12, { vol: 0.08, delay: 0.07 }); },
     finish: function () { tone(660, 0.1, { vol: 0.09 }); tone(880, 0.14, { vol: 0.09, delay: 0.09 }); tone(1100, 0.18, { vol: 0.08, delay: 0.19 }); },
     win: function () {
@@ -2685,6 +2814,7 @@ if (typeof globalThis !== 'undefined') globalThis.YutCore = YutCore;
   var animToken = null;
   var hideGroupId = null;
   var resultBadge = null; /* { main, sub, extra, hold, color, nak?, rest? } — 판 위에 뜨는 결과 배지 */
+  var extraPrompt = null; /* { kind: 'yut'|'mo'|'capture', mark, title, sub, color, fg } — 사람 '한 번 더 던지기' 창 */
   var aiPreview = null; /* { chipId, groupId } — AI가 고른 말을 이동 전에 비춰 주는 표시 */
   var msg = null; /* { playerIdx, html } */
   var pickerSlot = 0;
@@ -3141,8 +3271,10 @@ if (typeof globalThis !== 'undefined') globalThis.YutCore = YutCore;
     holdTicker = setInterval(function () {
       var btn = $('btn-throw');
       if (!btn) return;
-      if (throwPhase === 'rest') btn.textContent = '잠시만…';
-      else if (throwPhase === 'holding') btn.textContent = '결과 확인 중 (' + holdSecondsLeft() + 's)';
+      var aiNow = !!(state && Core.currentPlayer(state).isAI);
+      if (throwPhase === 'rest') btn.textContent = aiNow ? 'AI 차례…' : '잠시만…';
+      else if (throwPhase === 'holding') btn.textContent = aiNow ? 'AI 차례 · 결과' : '결과 확인 중 (' + holdSecondsLeft() + 's)';
+      else if (throwPhase === 'extra') btn.textContent = '한 번 더!';
     }, 200);
   }
 
@@ -3154,10 +3286,16 @@ if (typeof globalThis !== 'undefined') globalThis.YutCore = YutCore;
       var p = Core.currentPlayer(state);
       if (busy) {
         disabled = true;
-        if (throwPhase === 'rolling') { labelTxt = '던지는 중…'; waitCls = 'is-rolling'; }
+        if (p.isAI) {
+          /* AI 차례는 '결과 확인 중 (5s)' 같은 카운트다운 대신 짧고 깔끔하게 */
+          if (throwPhase === 'holding') labelTxt = 'AI 차례 · 결과';
+          else labelTxt = 'AI 차례…';
+          if (throwPhase === 'rolling' || throwPhase === 'holding') waitCls = 'is-holding';
+        }
+        else if (throwPhase === 'rolling') { labelTxt = '던지는 중…'; waitCls = 'is-rolling'; }
         else if (throwPhase === 'holding') { labelTxt = '결과 확인 중 (' + holdSecondsLeft() + 's)'; waitCls = 'is-holding'; }
+        else if (throwPhase === 'extra') { labelTxt = '한 번 더!'; waitCls = 'is-holding'; }
         else if (throwPhase === 'rest') { labelTxt = '잠시만…'; waitCls = 'is-rest'; }
-        else if (p.isAI) { labelTxt = 'AI 차례…'; }
         else { labelTxt = '이동 중…'; }
       }
       else if (p.isAI) { labelTxt = 'AI 차례…'; disabled = true; }
@@ -3342,6 +3480,77 @@ if (typeof globalThis !== 'undefined') globalThis.YutCore = YutCore;
     el.hidden = false;
   }
 
+  /* ---------- '한 번 더 던지기' 창 (사람 윷·모·잡기) ----------
+     사람이 윷·모를 던져 추가 던지기가 생기면, 결과 배지를 0.55초만 보여 준 뒤
+     바로 이 창을 띄운다. ' 한 번 더 던지기' → performThrow(), '말 먼저 움직이기' → 말 선택 패널.
+     닫아도 throwsLeft와 상단 윷 던지기 버튼은 그대로 살아 있다. */
+  function renderExtraPrompt() {
+    var el = $('modal-extra');
+    if (!el) return;
+    if (!extraPrompt) { el.hidden = true; return; }
+    var sheet = $('extra-sheet');
+    if (sheet && sheet.style && sheet.style.setProperty) {
+      sheet.style.setProperty('--team', extraPrompt.color || '#B93B29');
+      sheet.style.setProperty('--team-fg', extraPrompt.fg || '#FFFFFF');
+    }
+    var mark = $('extra-emblem'); if (mark) mark.textContent = extraPrompt.mark;
+    var title = $('extra-title'); if (title) title.textContent = extraPrompt.title;
+    var sub = $('extra-sub'); if (sub) sub.textContent = extraPrompt.sub;
+    var mv = $('extra-move'); if (mv) mv.hidden = !extraPrompt.canMove;
+    el.hidden = false;
+  }
+  function openExtraPrompt(kind, info, flats, team) {
+    var t = team || TEAMS[0];
+    if (kind === 'capture') {
+      extraPrompt = {
+        kind: 'capture', mark: '잡기',
+        title: '잡았다! 한 번 더 던지세요!',
+        sub: '상대 말을 잡았다! 한 번 더 던지거나 결과를 쓰세요.',
+        color: t.color, fg: t.fg,
+        canMove: !!(state && state.pending.length > 0)
+      };
+    } else {
+      var nm = info && info.name ? info.name : (kind === 'mo' ? '모' : '윷');
+      var sub = (flats ? Core.facesText(flats, kind) + ' = ' + nm + ' · ' : '') +
+        ((info && info.desc) || (kind === 'mo' ? '5칸' : '4칸'));
+      extraPrompt = {
+        kind: kind, mark: nm,
+        title: nm + '! 한 번 더 던지세요!',
+        sub: sub,
+        color: t.color, fg: t.fg,
+        canMove: true
+      };
+    }
+    renderExtraPrompt();
+    sfx.extra();
+  }
+  function closeExtraPrompt() {
+    if (!extraPrompt) return;
+    extraPrompt = null;
+    renderExtraPrompt();
+  }
+  function chooseExtraThrow() {
+    if (!extraPrompt) return;
+    closeExtraPrompt();
+    sfx.click();
+    if (!state || busy || state.winner !== null) return;
+    if (Core.currentPlayer(state).isAI) return;
+    if (state.throwsLeft <= 0) return;
+    performThrow().catch(reportErr);
+  }
+  function chooseExtraMove() {
+    if (!extraPrompt) return;
+    closeExtraPrompt();
+    sfx.click();
+    /* 새로 나온 결과 칩을 선택한 채로 말 선택 패널을 보여 준다 */
+    autoSelectChip();
+    render();
+    try {
+      var pp = $('piece-pick');
+      if (pp && typeof pp.scrollIntoView === 'function') pp.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } catch (e) {}
+  }
+
   function render() {
     if (!state) return;
     renderStrip();
@@ -3394,7 +3603,14 @@ if (typeof globalThis !== 'undefined') globalThis.YutCore = YutCore;
     else summary.textContent = Core.stickCaption(flats);
   }
 
-  function animateSticks() {
+  function animateSticks(fast) {
+    /* AI 차례는 윷가락이 도는 시간도 짧고 경쾌하게 (aiToss / toss 비율) */
+    try {
+      var sroot = document.documentElement;
+      if (sroot && sroot.style && sroot.style.setProperty) {
+        sroot.style.setProperty('--sp', String(speedMult() * (fast ? TEMPO.aiToss / TEMPO.toss : 1)));
+      }
+    } catch (e) {}
     var layer = $('toss-layer');
     if (layer) {
       layer.hidden = false;
@@ -3506,6 +3722,8 @@ if (typeof globalThis !== 'undefined') globalThis.YutCore = YutCore;
     forcedRoll = null;
     holdState = null;
     throwPhase = null;
+    extraPrompt = null;
+    renderExtraPrompt();
     holdDeadline = 0;
     stopHoldTicker();
     lastRollFlats = null;
@@ -3517,6 +3735,7 @@ if (typeof globalThis !== 'undefined') globalThis.YutCore = YutCore;
     $('modal-result').hidden = true;
     $('modal-char').hidden = true;
     $('modal-rules').hidden = true;
+    $('modal-extra').hidden = true;
 
     hideTossLayer();
     renderYutSticks(null, 'idle');
@@ -3532,12 +3751,14 @@ if (typeof globalThis !== 'undefined') globalThis.YutCore = YutCore;
   async function performThrow() {
     if (!state || busy || state.winner !== null) return;
     if (state.throwsLeft <= 0) return;
+    if (extraPrompt) closeExtraPrompt();
     busy = true;
     throwPhase = 'rolling'; /* 버튼: 던지는 중… */
     selectedChipId = null;
     resultBadge = null;
     var throwerIdx = state.turn;
     var p = state.players[throwerIdx];
+    var isAI = !!p.isAI;
     var team = TEAMS[throwerIdx];
     var charName = CHARACTERS[p.charId].name;
     setMsg(throwerIdx, '<b>' + esc(p.isAI ? charName : label(throwerIdx)) + '</b> 윷을 던지는 중…');
@@ -3553,19 +3774,20 @@ if (typeof globalThis !== 'undefined') globalThis.YutCore = YutCore;
       nak = settings.nak && Math.random() < 0.085;
     }
     sfx.roll();
-    animateSticks();
-    await sleep(ms(TEMPO.toss)); /* 윷가락이 빙글 돌아 통통 튄 뒤 안착할 때까지 */
+    animateSticks(isAI);
+    await sleep(ms(isAI ? TEMPO.aiToss : TEMPO.toss)); /* 사람 1050ms · AI 420ms — 윷가락이 돌아 안착할 때까지 */
     stopStickAnim();
+    applySpeedVar();
 
     if (nak) {
-      /* 낙: 판 밖으로 튕겨 떨어지는 연출 → 이번 차례 종료 + 다음 1턴 휴식 → 5초 결과 배지 */
+      /* 낙: 판 밖으로 튕겨 떨어지는 연출 → 이번 차례 종료 + 다음 1턴 휴식 → 결과 배지 */
       lastRollFlats = roll.flats.slice();
       landTossSticks(roll.flats, true);
       Core.applyNak(state);
-      var nakHold = ms(TEMPO.resultHold);
+      var nakHold = ms(isAI ? TEMPO.aiResultHold : TEMPO.resultHold); /* 사람 5초 · AI 0.55초 */
       resultBadge = {
         main: '낙!', sub: '판 밖으로 이탈! · 다음 1턴 휴식', extra: false, nak: true,
-        hold: nakHold, color: '#C0392B'
+        hold: isAI ? 0 : nakHold, color: '#C0392B'
       };
       setMsg(throwerIdx, '<b>낙!</b> 윷가락이 판 밖으로 떨어졌어요. 이번 차례는 종료 — 다음 차례에 <b>1턴 휴식</b>합니다.');
       throwPhase = 'holding';
@@ -3596,12 +3818,15 @@ if (typeof globalThis !== 'undefined') globalThis.YutCore = YutCore;
     var res = Core.throwYut(state, roll);
     var info = res.info;
     selectedChipId = res.pruned ? null : res.chip.id;
-    var holdMs = ms(TEMPO.resultHold);
+    /* 사람 윷·모는 5초를 기다리지 않고, 짧은 여운(0.55초) 뒤 바로 '한 번 더 던지기' 창을 띄운다.
+       사람의 도·개·걸·빽도는 정확히 5000ms 그대로. AI는 어떤 결과든 0.55초만 스쳐 보이고 넘어간다. */
+    var humanExtra = !isAI && !!info.extra && state.winner === null;
+    var holdMs = ms(humanExtra ? TEMPO.extraHold : (isAI ? TEMPO.aiResultHold : TEMPO.resultHold));
     resultBadge = {
       main: info.name + '!',
       sub: Core.facesText(roll.flats, roll.key) + ' · ' + info.desc,
       extra: !!info.extra,
-      hold: holdMs,
+      hold: (isAI || humanExtra) ? 0 : holdMs,
       color: team.color
     };
 
@@ -3637,8 +3862,9 @@ if (typeof globalThis !== 'undefined') globalThis.YutCore = YutCore;
       }
     }
 
-    /* 결과 배지 홀드: 윷가락이 멈춘 결과를 5초 동안 보여 준다. 이 동안 입력은 잠기고, 탭하면 바로 계속. */
-    throwPhase = 'holding'; /* 버튼: 결과 확인 중 (Ns) */
+    /* 결과 배지 홀드: 사람은 윷가락이 멈춘 결과를 보여 준다(보통 결과 5초 · 윷·모는 0.55초 뒤 창).
+       AI는 0.55초 스쳐 보이고 바로 넘어간다. 이 동안 입력은 잠기고, 탭하면 바로 계속. */
+    throwPhase = humanExtra ? 'extra' : 'holding'; /* 버튼: 사람 '결과 확인 중 (Ns)' · 윷·모 '한 번 더!' · AI 'AI 차례 · 결과' */
     holdDeadline = Date.now() + holdMs;
     render();
     await holdResult(holdMs);
@@ -3651,12 +3877,17 @@ if (typeof globalThis !== 'undefined') globalThis.YutCore = YutCore;
     render();
 
     if (state.winner !== null) { finishGame(); return; }
+    if (humanExtra) {
+      openExtraPrompt(roll.key, info, roll.flats, team);
+      return; /* 사람 차례 유지 — 창 안에서 바로 던지거나 말을 먼저 고른다 */
+    }
     await advanceToCurrentTurn();
   }
 
   /* ---------- 말 이동 ---------- */
   async function performMove(chipId, groupId, option) {
     if (!state || busy || state.winner !== null) return;
+    if (extraPrompt) closeExtraPrompt();
     var p = Core.currentPlayer(state);
     var chip = null, g = null;
     state.pending.forEach(function (c) { if (c.id === chipId) chip = c; });
@@ -3666,6 +3897,7 @@ if (typeof globalThis !== 'undefined') globalThis.YutCore = YutCore;
     if (!mv.ok || mv.needChoice) return; /* 선택이 필요한 수(도→빽도)는 선택지 버튼으로만 */
 
     var moverIdx = state.turn;
+    var moverAI = !!p.isAI;
     var charId = p.charId;
     var charName = CHARACTERS[charId].name;
 
@@ -3682,9 +3914,9 @@ if (typeof globalThis !== 'undefined') globalThis.YutCore = YutCore;
       animToken = { ownerIdx: moverIdx, charId: charId, count: g.count, pos: animPath[i] };
       if (mv.back) sfx.back(); else sfx.step(i);
       renderBoard();
-      await sleep(ms(mv.back ? TEMPO.backStep : TEMPO.step));
+      await sleep(ms(mv.back ? (moverAI ? TEMPO.aiBackStep : TEMPO.backStep) : (moverAI ? TEMPO.aiStep : TEMPO.step)));
     }
-    if (mv.goal) { sfx.finish(); await sleep(ms(TEMPO.goalPause)); }
+    if (mv.goal) { sfx.finish(); await sleep(ms(moverAI ? TEMPO.aiGoalPause : TEMPO.goalPause)); }
     animToken = null;
     hideGroupId = null;
 
@@ -3742,6 +3974,11 @@ if (typeof globalThis !== 'undefined') globalThis.YutCore = YutCore;
     autoSelectChip();
     render();
 
+    /* 사람이 잡아서 추가 던지기를 얻었으면 '한 번 더 던지기' 창을 띄운다 */
+    if (!moverAI && ev.extraThrow && state.winner === null) {
+      openExtraPrompt('capture', null, null, TEAMS[moverIdx]);
+      return;
+    }
     await advanceToCurrentTurn();
   }
 
@@ -3758,12 +3995,12 @@ if (typeof globalThis !== 'undefined') globalThis.YutCore = YutCore;
       var rp = Core.currentPlayer(state);
       var rt = TEAMS[idx];
       var rname = rp.isAI ? ((idx + 1) + '번 ' + CHARACTERS[rp.charId].name + ' (AI)') : label(idx);
-      var restHold = ms(TEMPO.restNotice);
+      var restHold = ms(rp.isAI ? TEMPO.aiRestNotice : TEMPO.restNotice); /* AI 0.55초 · 사람 1.1초 */
       selectedChipId = null;
       busy = true;
       resultBadge = {
         main: '💤 ' + (rp.isAI ? CHARACTERS[rp.charId].name : label(idx)) + ' · 낙 휴식!',
-        sub: '한 턴 쉽니다', extra: false, rest: true, hold: restHold, color: rt.color
+        sub: '한 턴 쉽니다', extra: false, rest: true, hold: rp.isAI ? 0 : restHold, color: rt.color
       };
       setMsg(idx, '<b>' + esc(rname) + '</b> 낙 휴식! 한 턴 쉽니다.');
       sfx.rest();
@@ -3800,7 +4037,7 @@ if (typeof globalThis !== 'undefined') globalThis.YutCore = YutCore;
 
         if (pacedTurnCount !== state.turnCount) {
           pacedTurnCount = state.turnCount;
-          await sleep(ms(TEMPO.aiTurnStart)); /* AI 차례 시작 후 던지기 전 ~0.65초 */
+          await sleep(ms(TEMPO.aiTurnStart)); /* AI 차례 시작 후 던지기 전 (~0.18초) */
           if (!state || state.winner !== null || !state.players[state.turn].isAI) break;
         }
 
@@ -3808,7 +4045,7 @@ if (typeof globalThis !== 'undefined') globalThis.YutCore = YutCore;
           await performThrow(); /* 던지기 애니메이션 + 결과 홀드 포함 */
           if (state && state.winner === null && state.players[state.turn].isAI &&
               state.turnCount === pacedTurnCount && state.throwsLeft > 0) {
-            await sleep(ms(TEMPO.turnGap)); /* 윷·모 추가 던지기 전 여운 */
+            await sleep(ms(TEMPO.aiTurnGap)); /* 윷·모 추가 던지기 전 여운 (~0.18초) */
           }
         } else {
           var act = Core.aiChooseAction(state);
@@ -3822,14 +4059,14 @@ if (typeof globalThis !== 'undefined') globalThis.YutCore = YutCore;
             render();
             continue;
           }
-          /* 이동할 말·도착 칸을 먼저 비춰 주고(~0.45초) 칸칸 이동(~0.3초/칸) */
+          /* 이동할 말·도착 칸을 먼저 비추고(~0.18초) 칸칸 이동(~0.14초/칸) */
           aiPreview = { chipId: act.chipId, groupId: act.groupId, option: act.option || null };
           renderBoard();
           await sleep(ms(TEMPO.aiHighlight));
           aiPreview = null;
           await performMove(act.chipId, act.groupId, act.option);
           if (state && state.winner === null && state.players[state.turn].isAI) {
-            await sleep(ms(TEMPO.turnGap)); /* 턴 종료/남은 결과 이어 가기 전 여운 */
+            await sleep(ms(TEMPO.aiTurnGap)); /* 턴 종료/남은 결과 이어 가기 전 여운 (~0.18초) */
           }
         }
       }
@@ -3898,6 +4135,8 @@ if (typeof globalThis !== 'undefined') globalThis.YutCore = YutCore;
     state = null;
     busy = false;
     throwPhase = null;
+    extraPrompt = null;
+    renderExtraPrompt();
     holdDeadline = 0;
     stopHoldTicker();
     selectedChipId = null;
@@ -4013,6 +4252,12 @@ if (typeof globalThis !== 'undefined') globalThis.YutCore = YutCore;
       performThrow().catch(reportErr);
     });
     $('chips').addEventListener('click', onActionClick);
+
+    /* '한 번 더 던지기' 창(사람 윷·모·잡기) */
+    if ($('extra-throw')) $('extra-throw').addEventListener('click', chooseExtraThrow);
+    if ($('extra-move')) $('extra-move').addEventListener('click', chooseExtraMove);
+    if ($('extra-close')) $('extra-close').addEventListener('click', function () { sfx.click(); closeExtraPrompt(); });
+    if ($('modal-extra')) $('modal-extra').addEventListener('click', function (e) { if (e.target === $('modal-extra')) closeExtraPrompt(); });
 
     /* 이동할 말 선택 버튼(판 위의 말 탭과 똑같이 동작): 한 번 탭하면 그 말로 바로 이동 */
     $('piece-pick').addEventListener('click', function (e) {
@@ -4130,10 +4375,11 @@ if (typeof globalThis !== 'undefined') globalThis.YutCore = YutCore;
 
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
+        if ($('modal-extra') && !$('modal-extra').hidden) closeExtraPrompt();
         if (!$('modal-char').hidden) closePicker();
         if (!$('modal-rules').hidden) $('modal-rules').hidden = true;
       }
-      if ((e.key === ' ' || e.key === 'Enter') && !$('game-screen').hidden && $('modal-rules').hidden && $('modal-result').hidden) {
+      if ((e.key === ' ' || e.key === 'Enter') && !$('game-screen').hidden && $('modal-rules').hidden && $('modal-result').hidden && (!$('modal-extra') || $('modal-extra').hidden)) {
         var ae = document.activeElement;
         if (ae && ae.tagName === 'BUTTON') return;
         e.preventDefault();
@@ -4176,7 +4422,13 @@ if (typeof globalThis !== 'undefined') globalThis.YutCore = YutCore;
     skipResultHold: skipResultHold,
     advanceTurn: function () { return advanceToCurrentTurn(); },
     isHolding: function () { return !!holdState; },
-    getThrowPhase: function () { return throwPhase; }
+    getThrowPhase: function () { return throwPhase; },
+    /* '한 번 더 던지기' 창(사람 윷·모·잡기) 확인·조작용 */
+    hasExtraPrompt: function () { return !!extraPrompt; },
+    getExtraPrompt: function () { return extraPrompt; },
+    chooseExtraThrow: chooseExtraThrow,
+    chooseExtraMove: chooseExtraMove,
+    closeExtraPrompt: closeExtraPrompt
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
