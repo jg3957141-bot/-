@@ -48,7 +48,7 @@
        players     : 인원/모드 표시
        tags        : 검색에 쓰이는 태그
        url         : 사이트 루트 기준 게임 파일 경로
-       cover       : 커버 그림 종류 ("omok" | "snake" | "2048" | "flash" | "generic")
+       cover       : 커버 그림 종류 ("omok" | "snake" | "2048" | "yutnori" | "flash" | "generic")
        accent      : 카드 대표 색상
        accent2     : 카드 보조 색상
      ------------------------------------------------------------------------ */
@@ -100,6 +100,22 @@
       cover: "2048",
       accent: "#ffd166",
       accent2: "#ff8a5b",
+    },
+    {
+      id: "yutnori",
+      title: "윷놀이 한판",
+      category: "board",
+      badge: "🎲 보드",
+      desc: "도개걸윷모! 오리지널 캐릭터 10명과 2~4인 윷놀이. 지름길·잡기·업기·빽도까지 정통 규칙 그대로.",
+      details:
+        "바깥 20칸과 대각선 지름길 9칸, 모두 29칸 윷판을 정통 규칙 그대로 담았습니다. 모(5번)·뒷모(10번)·방에서 멈추면 다음 이동은 지름길로! 윷·모와 잡기는 한 번 더 던지고, 업힌 말은 함께 완주·함께 잡힙니다. 시작 화면에서 인원(2~4인), 말 개수(2~4개), 캐릭터 10종 중 하나를 고르고 각 자리를 사람/AI로 바꿀 수 있어요. 전적은 이 브라우저에 자동 저장됩니다.",
+      howto: "시작 화면에서 인원·말 개수·캐릭터·사람/AI를 고르고 '게임 시작'을 누르세요. 차례가 되면 '윷 던지기'를 누르고, 결과 칩을 고른 뒤 반짝이는 말을 탭하면 이동합니다. 윷·모가 나오면 한 번 더 던지거나 남은 결과 칩을 써도 됩니다.",
+      players: "2~4인 · AI 대전",
+      tags: ["윷놀이", "보드", "전통", "주사위", "AI", "2~4인", "캐릭터", "오락실"],
+      url: "games/yutnori/index.html",
+      cover: "yutnori",
+      accent: "#f2c14e",
+      accent2: "#c0392b",
     },
 
     /* ▼ 새 플래시(.swf) 게임 예시 — 파일을 flash/swf/ 에 넣고 아래 주석을 지우세요
@@ -350,6 +366,41 @@
           '<path d="M62 196 l2.5 6 l6 2.5 l-6 2.5 l-2.5 6 l-2.5 -6 l-6 -2.5 l6 -2.5 z" fill="#5ee7ff"/>' +
         '</g>' +
         '<text x="330" y="152" font-family="Galmuri11, sans-serif" font-size="12" fill="#ffd166" opacity=".8" text-anchor="end">MERGE!</text>';
+    } else if (kind === "yutnori") {
+      inner =
+        '<defs>' +
+          '<radialGradient id="yutGlow" cx="50%" cy="50%" r="60%">' +
+            '<stop offset="0" stop-color="#F2C14E" stop-opacity=".36"/><stop offset="1" stop-color="#F2C14E" stop-opacity="0"/>' +
+          '</radialGradient>' +
+          '<linearGradient id="yutWood" x1="0" y1="0" x2="1" y2="1">' +
+            '<stop offset="0" stop-color="#F0CD95"/><stop offset="1" stop-color="#B9803F"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="yutStick" x1="0" y1="0" x2="1" y2="0">' +
+            '<stop offset="0" stop-color="#FBF0D8"/><stop offset="1" stop-color="#DDBE87"/>' +
+          '</linearGradient>' +
+        '</defs>' +
+        '<rect width="400" height="250" fill="#1C130A"/>' +
+        '<rect width="400" height="250" fill="url(#yutGlow)"/>' +
+        '<g transform="rotate(-6 200 125)">' +
+          '<rect x="130" y="56" width="148" height="148" rx="14" fill="#3a2513" opacity=".55" transform="translate(5 7)"/>' +
+          '<rect x="126" y="52" width="148" height="148" rx="14" fill="url(#yutWood)" stroke="#6B431D" stroke-width="4"/>' +
+          '<rect x="150" y="76" width="100" height="100" rx="6" fill="none" stroke="#5A3714" stroke-width="5" opacity=".85"/>' +
+          '<line x1="250" y1="76" x2="150" y2="176" stroke="#5A3714" stroke-width="3.5" opacity=".8"/>' +
+          '<line x1="150" y1="76" x2="250" y2="176" stroke="#5A3714" stroke-width="3.5" opacity=".8"/>' +
+          '<circle cx="150" cy="76" r="7" fill="#FCEBCB" stroke="#6B431D" stroke-width="2.5"/>' +
+          '<circle cx="250" cy="76" r="7" fill="#FCEBCB" stroke="#6B431D" stroke-width="2.5"/>' +
+          '<circle cx="150" cy="176" r="7" fill="#FCEBCB" stroke="#6B431D" stroke-width="2.5"/>' +
+          '<circle cx="250" cy="176" r="7" fill="#FCEBCB" stroke="#6B431D" stroke-width="2.5"/>' +
+          '<circle cx="200" cy="126" r="8" fill="#FCEBCB" stroke="#6B431D" stroke-width="2.5"/>' +
+          '<circle cx="250" cy="76" r="9" fill="#CC3F33" stroke="#FFF9EC" stroke-width="2.5"/>' +
+          '<circle cx="200" cy="126" r="9" fill="#355FC4" stroke="#FFF9EC" stroke-width="2.5"/>' +
+          '<circle cx="164" cy="162" r="9" fill="#278750" stroke="#FFF9EC" stroke-width="2.5"/>' +
+        '</g>' +
+        '<g transform="rotate(-32 60 196)"><rect x="52" y="152" width="16" height="86" rx="8" fill="url(#yutStick)" stroke="#8A5A2B" stroke-width="2.5"/><path d="M56 170 L64 178 M64 170 L56 178" stroke="#C0392B" stroke-width="2.6" stroke-linecap="round"/></g>' +
+        '<g transform="rotate(-14 96 204)"><rect x="88" y="162" width="16" height="84" rx="8" fill="url(#yutStick)" stroke="#8A5A2B" stroke-width="2.5"/></g>' +
+        '<g transform="rotate(24 306 56)"><rect x="298" y="10" width="16" height="86" rx="8" fill="#8F5F2E" stroke="#4E2F12" stroke-width="2.5"/><rect x="301.5" y="10" width="6" height="86" rx="3" fill="#D7A96C" opacity=".65"/></g>' +
+        '<g transform="rotate(46 344 74)"><rect x="336" y="30" width="16" height="84" rx="8" fill="url(#yutStick)" stroke="#8A5A2B" stroke-width="2.5"/></g>' +
+        '<text x="200" y="238" text-anchor="middle" font-family="Jua, Hakmlet, sans-serif" font-size="17" letter-spacing="4" fill="#F2C14E">YUTNORI</text>';
     } else if (kind === "flash") {
       inner =
         '<defs>' +
