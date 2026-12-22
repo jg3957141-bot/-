@@ -1,12 +1,17 @@
 /* ==========================================================================
    어디에 좋을까? — 독립 서비스 워커 (nutrition-v1)
    - scope: ./nutrition/ 안에서만 동작 (피키 오락실 SW와 캐시·범위 분리)
+   - 모든 캐시 조회는 nutrition-v1 캐시 안에서만 한다.
+     (상위 오락실 SW가 같은 출처의 /nutrition/ 파일을 자기 캐시에 넣어 둬도
+      그 오래된 사본을 읽지 않도록)
+   - 활성화 시 다른 캐시에 남은 /nutrition/ 범위 항목만 정리한다.
    - 설치 시 핵심 파일 프리캐시 → 오프라인에서도 앱 열림
    - 페이지 이동: 네트워크 우선 → 실패 시 캐시 index.html
    - 정적 파일: 캐시 우선 + 뒤에서 최신본 갱신(stale-while-revalidate)
    ========================================================================== */
 const CACHE_NAME = "nutrition-v1";
 const SCOPE = self.registration.scope;
+const SCOPE_PATH = new URL(SCOPE).pathname;
 
 const PRECACHE_URLS = [
   "./",
@@ -19,6 +24,20 @@ const PRECACHE_URLS = [
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png"
 ];
+
+function inScope(url) {
+  return new URL(url).pathname.startsWith(SCOPE_PATH);
+}
+
+function cacheMatch(req) {
+  return caches
+    .open(CACHE_NAME)
+    .then((cache) => cache.match(req, { ignoreSearch: true }));
+}
+
+function cachePut(req, res) {
+  return caches.open(CACHE_NAME).then((cache) => cache.put(req, res));
+}
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -35,9 +54,23 @@ self.addEventListener("activate", (event) => {
       .keys()
       .then((keys) =>
         Promise.all(
-          keys
-            .filter((key) => key.startsWith("nutrition-") && key !== CACHE_NAME)
-            .map((key) => caches.delete(key))
+          keys.map((key) => {
+            if (key === CACHE_NAME) return null;
+            if (key.startsWith("nutrition-")) {
+              // 같은 앱의 구버전 캐시는 통째로 정리
+              return caches.delete(key);
+            }
+            // 다른 앱(오락실) 캐시에 섞여 들어간 이 앱 범위 항목만 골라 정리
+            return caches.open(key).then((cache) =>
+              cache.keys().then((reqs) =>
+                Promise.all(
+                  reqs
+                    .filter((req) => inScope(req.url))
+                    .map((req) => cache.delete(req))
+                )
+              )
+            );
+          })
         )
       )
       .then(() => self.clients.claim())
@@ -51,24 +84,21 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
   // 이 앱의 범위(/nutrition/) 밖 요청은 건드리지 않는다.
-  if (!url.pathname.startsWith(new URL(SCOPE).pathname)) return;
+  if (!url.pathname.startsWith(SCOPE_PATH)) return;
 
   if (req.mode === "navigate") {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
-          }
+          if (res && res.ok) cachePut(req, res.clone());
           return res;
         })
         .catch(() =>
-          caches.match(req, { ignoreSearch: true }).then((cached) => {
+          cacheMatch(req).then((cached) => {
             if (cached) return cached;
-            return caches
-              .match("./index.html")
-              .then((home) => home || Response.error());
+            return cacheMatch("./index.html").then(
+              (home) => home || Response.error()
+            );
           })
         )
     );
@@ -76,12 +106,11 @@ self.addEventListener("fetch", (event) => {
   }
 
   event.respondWith(
-    caches.match(req, { ignoreSearch: true }).then((cached) => {
+    cacheMatch(req).then((cached) => {
       const network = fetch(req)
         .then((res) => {
           if (res && res.ok && res.type === "basic") {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+            cachePut(req, res.clone());
           }
           return res;
         })
