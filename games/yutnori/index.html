@@ -527,11 +527,11 @@
   }
   .ghost { pointer-events: none; animation: ghostPulse 0.95s ease-in-out infinite; }
   @keyframes ghostPulse { 0%, 100% { opacity: 0.78; } 50% { opacity: 0.45; } }
-  .anim-hop { animation: hop 0.23s ease-out; }
+  .anim-hop .tok { animation: hop 0.23s ease-out; }
   @keyframes hop {
-    0% { transform: translateY(0) scale(1); }
-    45% { transform: translateY(-7px) scale(1.08); }
-    100% { transform: translateY(0) scale(1); }
+    0% { transform: translateY(0); }
+    45% { transform: translateY(-6px); }
+    100% { transform: translateY(0); }
   }
   .goal-ring {
     animation: goalGlow 0.8s ease-in-out infinite;
@@ -777,6 +777,7 @@
     gap: 4px;
     padding: 2px 1px 0;
     flex: none;
+    perspective: 260px;
   }
   /* 윷가락 한 자루: 밝은 면 = 배(평평한 안쪽), 어두운 면 = 등(둥근 겉면).
      아래에 배/등 글자를 붙여 누구나 한눈에 확인할 수 있다. */
@@ -837,28 +838,33 @@
   }
   .stick .mark::before { transform: translate(-50%, -50%) rotate(45deg); }
   .stick .mark::after { transform: translate(-50%, -50%) rotate(-45deg); }
-  /* 윷 던지기: 약 0.92초(+가락별 0.04초 시차) 공중에서 빙글돌고 두 번 통통 튄 뒤 하나씩 안착.
-     던지는 동안에는 이전 결과의 면을 보여 주지 않고 '구르는 무늬'만 보여 준다.
-     JS 대기(TEMPO.toss=1050ms)와 맞물려 있고, --sp(진행 속도)로 같이 늘고 준다. */
-  .stick.tossing {
-    background: repeating-linear-gradient(0deg, #F6E7C8 0 5px, #7A4A20 5px 10px);
-    border: 1.5px solid #6B431D;
+  /* 윷 던지기: 약 0.92초(+가락별 0.04초 시차) 공중에서 3D로 빙글빙글 뒤집히며(rotateY) 튀어 오르고
+     두 번 통통 튄 뒤 하나씩 안착.
+     굴러가는 동안에는 줄무늬 대신 자연스러운 나무 윷 색 + 앞뒤 플립만 보여 주고,
+     이전 결과의 면·×표시(data-face, .mark)는 숨긴다. */
+  .stick.rolling, .stick.tossing {
+    background: linear-gradient(100deg, #FFF9EA 0%, #F4E4C2 55%, #E0C48D 100%);
+    border: 1.5px solid #7A4B1E;
     opacity: 1;
+    box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.55), inset 0 -4px 6px rgba(122, 75, 30, 0.26), 0 4px 7px rgba(45, 24, 6, 0.3);
+  }
+  .stick.rolling .mark, .stick.tossing .mark { display: none !important; }
+  .stick.rolling::after, .stick.tossing::after { content: ""; }
+  .stick.tossing {
     animation: stickToss calc(0.92s * var(--sp, 1)) cubic-bezier(0.28, 0.08, 0.36, 1) both;
   }
-  .stick.tossing::after { content: ""; }
   .stick.tossing:nth-child(2) { animation-delay: calc(0.04s * var(--sp, 1)); }
   .stick.tossing:nth-child(3) { animation-delay: calc(0.08s * var(--sp, 1)); }
   .stick.tossing:nth-child(4) { animation-delay: calc(0.12s * var(--sp, 1)); }
   @keyframes stickToss {
-    0%   { transform: translateY(0) rotate(0deg) scale(1); }
-    14%  { transform: translateY(-46px) rotate(80deg) scale(1.06); }
-    34%  { transform: translateY(-60px) rotate(210deg) scale(1.08); }
-    56%  { transform: translateY(-28px) rotate(320deg) scale(1.03); }
-    70%  { transform: translateY(0) rotate(360deg) scale(0.96, 1.05); }
-    80%  { transform: translateY(-17px) rotate(380deg) scale(1.02); }
-    90%  { transform: translateY(0) rotate(366deg) scale(0.98, 1.03); }
-    100% { transform: translateY(0) rotate(360deg) scale(1); }
+    0%   { transform: translateY(0) rotateY(0deg) rotate(0deg) scale(1); }
+    10%  { transform: translateY(-42px) rotateY(200deg) rotate(70deg) scale(1.04); }
+    26%  { transform: translateY(-58px) rotateY(560deg) rotate(190deg) scale(1.06); }
+    44%  { transform: translateY(-34px) rotateY(900deg) rotate(310deg) scale(1.03); }
+    60%  { transform: translateY(0) rotateY(1080deg) rotate(360deg) scale(0.96, 1.05); }
+    73%  { transform: translateY(-16px) rotateY(1260deg) rotate(378deg) scale(1.02); }
+    86%  { transform: translateY(0) rotateY(1400deg) rotate(366deg) scale(0.98, 1.03); }
+    100% { transform: translateY(0) rotateY(1440deg) rotate(360deg) scale(1); }
   }
   .stick.nak {
     transform: rotate(62deg) translate(10px, 10px);
@@ -886,7 +892,7 @@
     border-radius: 50%;
     background: radial-gradient(ellipse at center, rgba(60, 32, 8, 0.26), rgba(60, 32, 8, 0) 70%);
   }
-  .toss-sticks { position: absolute; inset: 0; }
+  .toss-sticks { position: absolute; inset: 0; perspective: 620px; }
   .tstick {
     position: absolute;
     left: 50%;
@@ -901,14 +907,14 @@
     will-change: transform;
   }
   .tstick.up {
-    background: linear-gradient(100deg, #FFF9EA 0%, #F4E4C2 58%, #E3C995 100%);
-    border: 2px solid #8A5A2B;
-    box-shadow: inset 0 5px 0 rgba(255, 255, 255, 0.65), inset 0 -6px 9px rgba(138, 90, 43, 0.22), 0 5px 10px rgba(60, 32, 8, 0.32);
+    background: linear-gradient(100deg, #FFFDF3 0%, #F8E9C9 56%, #E3C994 100%);
+    border: 2.2px solid #7A4B1E;
+    box-shadow: inset 0 6px 0 rgba(255, 255, 255, 0.72), inset 0 -8px 11px rgba(122, 75, 30, 0.34), 0 8px 15px rgba(45, 24, 6, 0.42);
   }
   .tstick.down {
     background: linear-gradient(90deg, #5E3614 0%, #8A5226 34%, #A96C36 50%, #8A5226 66%, #5E3614 100%);
-    border: 2px solid #3E2510;
-    box-shadow: 0 5px 10px rgba(60, 32, 8, 0.32);
+    border: 2.2px solid #2E1B0A;
+    box-shadow: 0 8px 15px rgba(45, 24, 6, 0.42);
   }
   .tstick .mark { position: absolute; inset: 0; display: none; }
   .tstick.marked.up .mark { display: block; }
@@ -924,23 +930,25 @@
   }
   .tstick .mark::before { transform: translate(-50%, -50%) rotate(45deg); }
   .tstick .mark::after { transform: translate(-50%, -50%) rotate(-45deg); }
-  .tstick.rolling {
-    background: repeating-linear-gradient(0deg, #F6E7C8 0 6px, #7A4A20 6px 12px);
-    border: 2px solid #6B431D;
+  .tstick.rolling, .tstick.tossing {
+    background: linear-gradient(100deg, #FFF9EA 0%, #F4E4C2 55%, #E0C48D 100%);
+    border: 2.2px solid #7A4B1E;
+    box-shadow: inset 0 6px 0 rgba(255, 255, 255, 0.6), inset 0 -8px 11px rgba(122, 75, 30, 0.3), 0 8px 15px rgba(45, 24, 6, 0.4);
   }
+  .tstick.rolling .mark, .tstick.tossing .mark { display: none !important; }
   .tstick.tossing { animation: tstickToss calc(0.92s * var(--sp, 1)) cubic-bezier(0.28, 0.08, 0.36, 1) both; }
   .tstick.tossing:nth-child(2) { animation-delay: calc(0.04s * var(--sp, 1)); }
   .tstick.tossing:nth-child(3) { animation-delay: calc(0.08s * var(--sp, 1)); }
   .tstick.tossing:nth-child(4) { animation-delay: calc(0.12s * var(--sp, 1)); }
   @keyframes tstickToss {
-    0%   { transform: translate(var(--x), calc(var(--y) + 16px)) rotate(var(--rot)) scale(0.94); }
-    16%  { transform: translate(calc(var(--x) * -0.4), calc(var(--y) - 86px)) rotate(calc(var(--rot) + 140deg)) scale(1.05); }
-    36%  { transform: translate(calc(var(--x) * 0.3), calc(var(--y) - 118px)) rotate(calc(var(--rot) + 300deg)) scale(1.07); }
-    56%  { transform: translate(calc(var(--x) * 0.8), calc(var(--y) - 48px)) rotate(calc(var(--rot) + 388deg)) scale(1.02); }
-    70%  { transform: translate(var(--x), calc(var(--y) + 12px)) rotate(calc(var(--rot) + 360deg)) scale(0.96, 1.05); }
-    82%  { transform: translate(var(--x), calc(var(--y) - 22px)) rotate(calc(var(--rot) + 380deg)) scale(1.02); }
-    92%  { transform: translate(var(--x), calc(var(--y) + 12px)) rotate(calc(var(--rot) + 364deg)) scale(0.98, 1.03); }
-    100% { transform: translate(var(--x), var(--y)) rotate(calc(var(--rot) + 360deg)) scale(1); }
+    0%   { transform: translate(var(--x), calc(var(--y) + 16px)) rotate(var(--rot)) rotateY(0deg) scale(0.94); }
+    14%  { transform: translate(calc(var(--x) * -0.4), calc(var(--y) - 76px)) rotate(calc(var(--rot) + 100deg)) rotateY(300deg) scale(1.04); }
+    34%  { transform: translate(calc(var(--x) * 0.3), calc(var(--y) - 108px)) rotate(calc(var(--rot) + 220deg)) rotateY(700deg) scale(1.06); }
+    54%  { transform: translate(calc(var(--x) * 0.75), calc(var(--y) - 46px)) rotate(calc(var(--rot) + 320deg)) rotateY(1080deg) scale(1.02); }
+    70%  { transform: translate(var(--x), calc(var(--y) + 12px)) rotate(calc(var(--rot) + 360deg)) rotateY(1260deg) scale(0.96, 1.05); }
+    82%  { transform: translate(var(--x), calc(var(--y) - 20px)) rotate(calc(var(--rot) + 378deg)) rotateY(1400deg) scale(1.02); }
+    92%  { transform: translate(var(--x), calc(var(--y) + 12px)) rotate(calc(var(--rot) + 366deg)) rotateY(1410deg) scale(0.98, 1.03); }
+    100% { transform: translate(var(--x), var(--y)) rotate(calc(var(--rot) + 360deg)) rotateY(1440deg) scale(1); }
   }
   /* 낙: 윷가락 한 자루가 매트 밖(모서리 바깥)으로 튕겨 떨어지며 기울고, 그림자·붉은 낙 표식 */
   .tstick.fly {
@@ -1013,6 +1021,10 @@
     box-shadow: 0 3px 0 #AE9A7C;
   }
   .btn-throw.is-more { background: linear-gradient(180deg, #E2A431 0%, #C68417 100%); box-shadow: 0 4px 0 #8D5C0B, 0 8px 16px rgba(150, 100, 15, 0.28); color: #3A2817; }
+  .btn-throw.is-wait { font-size: 18px; letter-spacing: 0; }
+  .btn-throw.is-rolling { background: linear-gradient(180deg, #C98B45 0%, #A96C2B 100%); box-shadow: 0 3px 0 #7A4B1E; color: #FFF9EC; }
+  .btn-throw.is-wait:disabled { background: linear-gradient(180deg, #E0D1B6 0%, #CDBB9B 100%); color: #7B6649; box-shadow: 0 3px 0 #AE9A7C; }
+  .btn-throw.is-rolling:disabled { background: linear-gradient(180deg, #C98B45 0%, #A96C2B 100%); color: #FFF9EC; box-shadow: 0 3px 0 #7A4B1E; }
 
   .chips {
     display: flex;
@@ -1050,21 +1062,21 @@
   .chip.back { border-color: #9C7B5B; }
   .chip:active { transform: translateY(1px); }
 
-  /* 판 위에 뜨는 결과 배지 (도!, 개!, 걸!, 윷!, 모!, 빽도!, 낙!) — 판을 가리지 않게 위쪽에 선명하게,
-     5초 카운트다운 진행 바로 멈추지 않았음을 보여 준다. 탭하면 바로 계속. */
+  /* 판 위에 뜨는 결과 배지 (도!, 개!, 걸!, 윷!, 모!, 빽도!, 낙!) — 뒷모·모 모서리 글자와
+     방 위쪽을 가리지 않도록 상단 중앙에 아담하게. 5초 카운트다운 진행 바로 멈추지 않았음을 보여 준다. 탭하면 바로 계속. */
   .result-badge {
     position: absolute;
     left: 50%;
-    top: 10px;
+    top: 5px;
     transform: translateX(-50%);
     z-index: 5;
-    min-width: 172px;
-    max-width: 92%;
-    padding: 8px 18px 9px;
-    border-radius: 22px;
+    min-width: 0;
+    max-width: 44%;
+    padding: 4px 10px 5px;
+    border-radius: 15px;
     background: #FFF9EC;
-    border: 3px solid var(--team, #B93B29);
-    box-shadow: 0 0 0 4px rgba(255, 249, 236, 0.78), 0 10px 22px rgba(50, 28, 8, 0.34);
+    border: 2.5px solid var(--team, #B93B29);
+    box-shadow: 0 0 0 2.5px rgba(255, 249, 236, 0.8), 0 6px 14px rgba(50, 28, 8, 0.32);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1073,30 +1085,29 @@
     cursor: pointer;
     animation: resultPop 0.3s cubic-bezier(0.2, 1.35, 0.4, 1) both;
   }
-  .result-badge.extra { border-color: #D99A1C; box-shadow: 0 0 0 4px rgba(255, 249, 236, 0.78), 0 0 0 9px rgba(226, 177, 68, 0.35), 0 10px 22px rgba(50, 28, 8, 0.34); }
-  .result-badge.nak { border-color: #C0392B; background: #FFF1EC; box-shadow: 0 0 0 4px rgba(255, 240, 234, 0.85), 0 0 0 9px rgba(192, 57, 43, 0.25), 0 10px 22px rgba(50, 28, 8, 0.34); }
-  .result-badge.rest { border-color: #4B3A7A; background: #F4F0FF; }
+  .result-badge.extra { border-color: #D99A1C; box-shadow: 0 0 0 2.5px rgba(255, 249, 236, 0.8), 0 0 0 6px rgba(226, 177, 68, 0.32), 0 6px 14px rgba(50, 28, 8, 0.32); }
+  .result-badge.nak { border-color: #C0392B; background: #FFF1EC; box-shadow: 0 0 0 2.5px rgba(255, 240, 234, 0.85), 0 0 0 6px rgba(192, 57, 43, 0.24), 0 6px 14px rgba(50, 28, 8, 0.32); }
+  .result-badge.rest { border-color: #4B3A7A; background: #F4F0FF; max-width: 92%; padding: 6px 14px 7px; }
   .result-badge b {
     font-family: var(--font-title);
     font-weight: 400;
-    font-size: 34px;
+    font-size: 24px;
     line-height: 1.02;
     letter-spacing: 0.01em;
     color: var(--team, #B93B29);
-    text-shadow: 0 2px 0 rgba(255, 250, 235, 0.9);
+    text-shadow: 0 1.5px 0 rgba(255, 250, 235, 0.9);
     white-space: nowrap;
   }
   .result-badge.nak b { color: #C0392B; }
-  .result-badge.rest b { font-size: 19px; line-height: 1.2; white-space: normal; text-align: center; padding: 0 4px; }
-  .result-badge.rest { max-width: 94%; }
-  .result-badge small { margin-top: 2px; font-size: 12px; font-weight: 800; color: var(--ink-soft); white-space: nowrap; }
+  .result-badge.rest b { font-size: 17px; line-height: 1.2; white-space: normal; text-align: center; padding: 0 4px; }
+  .result-badge small { margin-top: 1px; font-size: 10px; font-weight: 800; color: var(--ink-soft); white-space: normal; text-align: center; line-height: 1.15; }
   .result-badge .rb-count {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 4px;
     width: 100%;
-    margin-top: 5px;
-    font-size: 10.5px;
+    margin-top: 3px;
+    font-size: 9px;
     font-weight: 800;
     color: var(--ink-soft);
     white-space: nowrap;
@@ -1104,8 +1115,8 @@
   .result-badge .rb-count em { font-style: normal; }
   .result-badge .rb-bar {
     flex: 1;
-    height: 6px;
-    min-width: 60px;
+    height: 4px;
+    min-width: 40px;
     border-radius: 999px;
     background: #EAD8B4;
     overflow: hidden;
@@ -1122,7 +1133,7 @@
   }
   .result-badge.nak .rb-bar i { background: #C0392B; }
   @keyframes rbDrain { from { width: 100%; } to { width: 0%; } }
-  .result-badge .rb-skip { margin-top: 3px; font-size: 9.5px; font-weight: 700; color: var(--ink-faint); white-space: nowrap; }
+  .result-badge .rb-skip { margin-top: 1.5px; font-size: 8.5px; font-weight: 700; color: var(--ink-faint); white-space: nowrap; }
   @keyframes resultPop {
     0% { opacity: 0; transform: translateX(-50%) scale(0.55) translateY(-10px); }
     100% { opacity: 1; transform: translateX(-50%) scale(1) translateY(0); }
@@ -1242,6 +1253,21 @@
   .pk-badge.b-start { background: #FFFDF6; color: var(--team); border: 1.5px solid var(--team); }
   .pk-badge.b-plain { background: transparent; color: var(--ink-soft); border: 1.5px dashed var(--card-line); }
   .pick-btn.pick-new { border-style: dashed; background: var(--paper-2); }
+  /* 도(1번)에서 빽도 — 선택지 2개 버튼(참먹이 20번 / 대기석 복귀) */
+  .piece-pick-list.has-choice { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pick-btn.pick-choice { min-height: 86px; padding: 6px 5px 6px; gap: 2px; }
+  .pick-btn .pk-choice-title {
+    font-family: var(--font-title);
+    font-size: 13.5px;
+    line-height: 1.15;
+    color: var(--ink);
+    text-align: center;
+    word-break: keep-all;
+    white-space: normal;
+  }
+  .pick-btn.pick-cham { border-color: #D99A1C; background: #FFF7E0; box-shadow: 0 3px 0 #B98412; }
+  .pick-btn.pick-cham .pk-choice-title { color: #8A6412; }
+  .pick-btn.pick-wait { border-color: #9C7B5B; background: #FBF3E3; box-shadow: 0 3px 0 rgba(90, 60, 20, 0.28); }
 
   /* ====================== 모달 ====================== */
   .modal {
@@ -1533,10 +1559,10 @@
       <div class="toss-layer" id="toss-layer" hidden aria-hidden="true">
         <div class="toss-shadow"></div>
         <div class="toss-sticks" id="toss-sticks">
-          <div class="tstick marked" id="tstick-0" style="--x:-92px;--y:-2px;--rot:-24deg"><span class="mark"></span></div>
-          <div class="tstick" id="tstick-1" style="--x:-31px;--y:6px;--rot:-8deg"><span class="mark"></span></div>
-          <div class="tstick" id="tstick-2" style="--x:31px;--y:-6px;--rot:8deg"><span class="mark"></span></div>
-          <div class="tstick" id="tstick-3" style="--x:92px;--y:2px;--rot:24deg"><span class="mark"></span></div>
+          <div class="tstick marked" id="tstick-0" style="--x:-72px;--y:-2px;--rot:-15deg"><span class="mark"></span></div>
+          <div class="tstick" id="tstick-1" style="--x:-24px;--y:6px;--rot:-5deg"><span class="mark"></span></div>
+          <div class="tstick" id="tstick-2" style="--x:24px;--y:-6px;--rot:5deg"><span class="mark"></span></div>
+          <div class="tstick" id="tstick-3" style="--x:72px;--y:2px;--rot:15deg"><span class="mark"></span></div>
         </div>
         <span class="nak-stamp" id="nak-stamp" hidden>낙!</span>
       </div>
@@ -1594,7 +1620,7 @@
       <li><b>업기</b> — 내 말이 있는 칸에 멈추면 자동으로 합쳐져(×2, ×3) 함께 움직이고 함께 완주·함께 잡힙니다.</li>
       <li><b>지름길</b> — <b>모(5번)</b>·<b>뒷모(10번)</b>·<b>방(가운데)</b>에 정확히 멈추면 다음 이동은 대각선 지름길로! 지나치기만 하면 바깥 길 그대로. 방에 멈추면 가장 빠른 <b>참먹이</b> 쪽 출구로 갑니다.</li>
       <li><b>말 고르기</b> — 결과가 나오면 윷판 아래 <b>이동할 말 선택</b> 버튼이나 판 위의 말(번호 배지)을 탭해 움직입니다. 대기 중인 말은 <b>새 말</b> 버튼으로 출발! 이동할 말이 여럿이면 저절로 움직이지 않습니다.</li>
-      <li><b>빽도</b> — 판 위의 내 말을 지나온 길로 한 칸 뒤로. 1번 칸에서 빽도가 나오면 참먹이(20번)로 갑니다. 판 위에 내 말이 없으면 그냥 차례가 넘어갑니다.</li>
+      <li><b>빽도</b> — 판 위의 내 말을 지나온 길로 한 칸 뒤로. <b>도(1번 칸)에서 빽도</b>가 나오면 <b>참먹이(20번)로 건너뛰기</b>(다음 도·개·걸·윷·모면 바로 완주!)와 <b>대기석(출발 전)으로 돌아가기</b> 중 직접 고릅니다. <b>참먹이(20번)에서 빽도</b>가 나오면 처음 1번으로 돌아가지 않고 바깥길 <b>19번</b>으로 한 칸 뒤로 갑니다(그다음 빽도는 18번 → 17번…). 판 위에 내 말이 없으면 그냥 차례가 넘어갑니다.</li>
       <li><b>완주</b> — <b>참먹이를 지나면</b> 말 한 마리가 완주! 내 말을 모두 먼저 내보내면 승리입니다.</li>
     </ul>
     <p class="rules-note">낙 규칙을 켜면 가끔 윷가락이 판(매트) 밖으로 튕겨져 나갑니다(낙). <b>낙이 나오면 이번 차례는 바로 종료되고, 다음 차례가 돌아오면 그 플레이어는 한 턴 휴식(💤 1턴 휴식)하고 자동으로 다음 사람에게 넘어갑니다.</b> 기본은 꺼져 있습니다.</p>
@@ -2013,26 +2039,44 @@ var YutCore = (function () {
   function waitingCount(player) { var n = 0; player.groups.forEach(function (g) { if (g.pos === -1) n++; }); return n; }
   function onBoardGroups(player) { return player.groups.filter(function (g) { return g.pos >= 1; }); }
 
+  /* 1..n 바깥길 정상 경로 history */
+  function outerHist(n) { var a = []; for (var i = 1; i <= n; i++) a.push(i); return a; }
+
   /* ---------- 한 수 계산 ----------
      group: { pos: -1(대기) | 1..29, hist: [...] }
      chip : { steps: 1..5 | -1 }
+     option: 빽도 선택지 ('cham' = 참먹이 20번으로 / 'wait' = 대기석 복귀) — 선택이 필요할 때만
      반환 : { ok, path:[방문 칸...], hist(도착 후 history), dest, goal }
+            도(1번)에서 빽도처럼 선택이 필요한 수는 { ok:true, needChoice:true, options:['cham','wait'] }
   ------------------------------------ */
-  function computeMove(group, chip) {
+  function computeMove(group, chip, option) {
     if (!group || !chip) return { ok: false };
     var steps = chip.steps;
 
     if (steps === -1) { /* 빽도: history 스택을 되짚는다 */
       if (group.pos < 1) return { ok: false };
       var hist = group.hist || [];
+      /* 도(1번)에서 내 말을 막 내보낸 직후 빽도 → 사용자가 직접 고르는 선택지 2개
+         ① 참먹이(20번)로 건너뛰기 ② 대기석(출발 전)으로 돌아가기 */
+      if (group.pos === 1 && hist.length === 1 && hist[0] === 1) {
+        if (option === 'cham') {
+          /* 바깥길 정상 경로 history [1..20] — 이후 빽도는 19 → 18 → 17… 로 자연스럽게 이어진다 */
+          return { ok: true, back: true, choice: 'cham', path: [20], hist: outerHist(20), dest: 20, goal: false };
+        }
+        if (option === 'wait') {
+          return { ok: true, back: true, choice: 'wait', toWaiting: true, path: [], hist: [], dest: -1, goal: false };
+        }
+        return { ok: true, back: true, needChoice: true, choice: 'start-back', options: ['cham', 'wait'], path: [], hist: hist.slice(), dest: 1, goal: false };
+      }
       if (hist.length >= 2) {
         var nh = hist.slice(0, -1);
         var dest = nh[nh.length - 1];
+        /* 예전 규칙의 도→빽도 참먹이 건너뛰기 history([1,20])가 남아 있어도
+           1번으로 되돌아가지 않고 바깥길 바로 앞 칸 19번으로 안전하게 정리 */
+        if (group.pos === 20 && hist.length === 2 && hist[0] === 1 && hist[1] === 20) {
+          return { ok: true, back: true, path: [19], hist: outerHist(19), dest: 19, goal: false };
+        }
         return { ok: true, back: true, path: [dest], hist: nh, dest: dest, goal: false };
-      }
-      if (group.pos === 1 && hist.length === 1 && hist[0] === 1) {
-        /* 출발 직후 1번 칸에서 빽도 → 참먹이(20)로 */
-        return { ok: true, back: true, path: [20], hist: [1, 20], dest: 20, goal: false };
       }
       return { ok: false };
     }
@@ -2142,14 +2186,14 @@ var YutCore = (function () {
           if (seenWaiting) return;
           seenWaiting = true;
         }
-        out.push({ chipId: chip.id, groupId: g.id, waiting: g.pos === -1 });
+        out.push({ chipId: chip.id, groupId: g.id, waiting: g.pos === -1, needChoice: !!mv.needChoice });
       });
     });
     return out;
   }
 
   /* ---------- 한 수 적용 ---------- */
-  function applyMove(state, chipId, groupId) {
+  function applyMove(state, chipId, groupId, option) {
     var p = currentPlayer(state);
     var chipIdx = -1;
     for (var i = 0; i < state.pending.length; i++) if (state.pending[i].id === chipId) { chipIdx = i; break; }
@@ -2158,8 +2202,14 @@ var YutCore = (function () {
     var g = null;
     p.groups.forEach(function (x) { if (x.id === groupId) g = x; });
     if (!g) return { ok: false };
-    var mv = computeMove(g, chip);
+    var mv = computeMove(g, chip, option);
     if (!mv.ok) return { ok: false };
+    if (mv.needChoice) {
+      /* 선택지를 주지 않으면(AI·기존 호출 호환) 전략상 유리한 참먹이(20번)로 */
+      option = 'cham';
+      mv = computeMove(g, chip, option);
+      if (!mv.ok || mv.needChoice) return { ok: false };
+    }
 
     state.pending.splice(chipIdx, 1);
     var ev = {
@@ -2173,6 +2223,14 @@ var YutCore = (function () {
       p.groups = p.groups.filter(function (x) { return x !== g; });
       p.home += g.count;
       p.stats.finished += g.count;
+    } else if (mv.toWaiting) {
+      /* 대기석(출발 전) 복귀: 업힌 묶음이면 낱개 말로 풀어서 대기석으로 */
+      var extraWait = g.count - 1;
+      g.count = 1;
+      for (var w = 0; w < extraWait; w++) p.groups.push({ id: ++state.groupSeq, pos: -1, hist: [], count: 1 });
+      g.pos = -1;
+      g.hist = [];
+      ev.toWaiting = true;
     } else {
       var dest = mv.dest;
       /* 상대 말 잡기 (업힌 묶음 포함 전부 대기석으로) */
@@ -2279,10 +2337,11 @@ var YutCore = (function () {
     return n;
   }
 
-  function scoreAction(state, chip, g) {
+  function scoreAction(state, chip, g, option) {
     var p = currentPlayer(state);
-    var mv = computeMove(g, chip);
-    if (!mv.ok) return -1e9;
+    var mv = computeMove(g, chip, option);
+    if (!mv.ok || mv.needChoice) return -1e9;
+    if (mv.toWaiting) return -500000 + g.count * 100; /* 대기석 복귀는 최후의 수단 */
     var base = g.count, s = 0;
 
     if (mv.goal) return 100000 + base * 4000;
@@ -2350,8 +2409,16 @@ var YutCore = (function () {
       state.pending.forEach(function (c) { if (c.id === a.chipId) chip = c; });
       p.groups.forEach(function (x) { if (x.id === a.groupId) g = x; });
       if (!chip || !g) return;
-      var sc = scoreAction(state, chip, g) + rand() * 40;
-      if (sc > bestScore) { bestScore = sc; best = a; }
+      var mv0 = computeMove(g, chip);
+      var opts = mv0.needChoice ? mv0.options : [undefined];
+      opts.forEach(function (op) {
+        var sc = scoreAction(state, chip, g, op) + rand() * 40;
+        if (sc > bestScore) {
+          bestScore = sc;
+          best = { chipId: a.chipId, groupId: a.groupId, waiting: a.waiting };
+          if (op) best.option = op;
+        }
+      });
     });
     return best;
   }
@@ -2374,6 +2441,7 @@ var YutCore = (function () {
     waitingCount: waitingCount,
     onBoardGroups: onBoardGroups,
     computeMove: computeMove,
+    outerHist: outerHist,
     throwYut: throwYut,
     prunePending: prunePending,
     turnIsOver: turnIsOver,
@@ -2624,6 +2692,9 @@ if (typeof globalThis !== 'undefined') globalThis.YutCore = YutCore;
   var homeArmedAt = 0;
   var forcedRoll = null; /* 테스트·스크린샷용 1회성 예약: { flats:[...], nak:bool } */
   var holdState = null; /* 결과 배지 홀드(탭하면 바로 계속) 제어용 */
+  var throwPhase = null; /* null | 'rolling' | 'holding' | 'rest' — 윷 던지기 버튼 문구용 */
+  var holdDeadline = 0; /* 결과 홀드가 끝나는 시각(ms) — 버튼에 남은 초 표시 */
+  var holdTicker = null; /* 홀드 중 1초 카운트다운 갱신용 setInterval 핸들 */
 
   /* ====================== 공용 렌더 ====================== */
   function charNameOf(idx) { return CHARACTERS[state.players[idx].charId].name; }
@@ -2733,7 +2804,7 @@ if (typeof globalThis !== 'undefined') globalThis.YutCore = YutCore;
   /* ---------- 윷판 정적 레이어 ---------- */
   function buildBoardStatic() {
     var s = '';
-    s += '<clipPath id="pcToken"><circle r="12.8"/></clipPath>';
+    s += '<clipPath id="pcToken"><circle r="9.8"/></clipPath>';
     s += '<rect x="6" y="10" width="388" height="388" rx="28" fill="#6B431D" opacity=".32"/>';
     s += '<rect x="4" y="4" width="392" height="392" rx="28" fill="url(#woodGrad)" stroke="#6B431D" stroke-width="4"/>';
     s += '<rect x="12" y="12" width="376" height="376" rx="21" fill="url(#woodShine)"/>';
@@ -2769,36 +2840,48 @@ if (typeof globalThis !== 'undefined') globalThis.YutCore = YutCore;
     $('board-static').innerHTML = s;
   }
 
-  /* ---------- 토큰/하이라이트 ---------- */
+  /* ---------- 토큰/하이라이트 ----------
+     판 위의 말은 납작한 코인이 아니라 밭 위에 똑바로 서 있는 스탠드형 피규어다.
+     기준점(원형 받침대 중앙)이 밭 좌표(cx, cy)에 닿고, 그림자 타원 → 팀 컬러 받침대 →
+     몸통(원통/핀) → 캐릭터 원형 머리 순으로 위로 솟는다. 번호·업힘 배지는 받침대에 단다. */
   function tokenHTML(o) {
     var c = Core.COORD[o.pos];
     var t = TEAMS[o.ownerIdx];
     var ch = CHARACTERS[o.charId];
     var s = '<g class="piece' + (o.anim ? ' anim-hop' : '') + (o.mine ? ' is-mine' : '') + (o.turnNow ? ' is-turn' : '') + '"' + (o.gid !== null && o.gid !== undefined ? ' data-gid="' + o.gid + '"' : '') +
       ' transform="translate(' + c[0] + ' ' + c[1] + ')">';
-    /* 터치 영역 r=30 (viewBox 400 기준). 이웃한 밭 간격이 63.2라 서로 겹치지 않으면서
-       폰에서도 지름 44px 이상의 손가락 감도를 낸다. */
+    /* 터치 영역: 받침대 둘레 r=30(이웃 밭 간격 63.2보다 작아 겹치지 않음) + 머리까지 덮는 투명 영역 */
     s += '<circle class="hit" r="30"/>';
+    s += '<rect class="hit" x="-13" y="-40" width="26" height="16" rx="8"/>';
     if (o.mine) {
-      /* 내 말: 상시 은은한 팀 컬러 발광 + 링으로 나무판 위에서도 확실히 구분 */
-      s += '<circle class="my-glow" r="26" fill="' + t.color + '" fill-opacity=".2"/>';
-      s += '<circle class="my-ring" r="22.5" fill="none" stroke="' + t.color + '" stroke-width="2.4" stroke-dasharray="4.5 3.5" opacity=".8"/>';
+      /* 내 말: 받침대 둘레에 은은한 팀 컬러 발광 + 점선 링 */
+      s += '<ellipse class="my-glow" cx="0" cy="1.5" rx="23" ry="11" fill="' + t.color + '" fill-opacity=".2"/>';
+      s += '<ellipse class="my-ring" cx="0" cy="1.5" rx="19.5" ry="9.3" fill="none" stroke="' + t.color + '" stroke-width="2.2" stroke-dasharray="4.5 3.5" opacity=".85"/>';
     }
-    if (o.turnNow) s += '<circle class="turn-halo" r="25" fill="none" stroke="' + t.color + '" stroke-width="2.6" opacity=".6"/>';
-    if (o.movable) s += '<circle class="ring ring-pulse" r="22.5" fill="none" stroke="' + t.color + '" stroke-width="3.6"/>';
-    /* 토큰 본체: 흰 외곽선 + 굵은 팀 컬러 테두리 + 그림자(크기 확대) */
+    if (o.turnNow) s += '<ellipse class="turn-halo" cx="0" cy="1.5" rx="22" ry="10.4" fill="none" stroke="' + t.color + '" stroke-width="2.4" opacity=".6"/>';
+    if (o.movable) s += '<ellipse class="ring ring-pulse" cx="0" cy="1.5" rx="19.5" ry="9.3" fill="none" stroke="' + t.color + '" stroke-width="3.2"/>';
+    /* 바닥 그림자(납작한 타원) */
+    s += '<ellipse class="tok-shadow" cx="0" cy="4.8" rx="14.5" ry="5.2" fill="#2E1907" opacity=".28"/>';
     s += '<g class="tok">';
-    s += '<circle r="18" fill="#FFF7E6" stroke="#FFFDF7" stroke-width="7.5"/>';
-    s += '<circle r="18" fill="#FFF7E6" stroke="' + t.color + '" stroke-width="4.6"/>';
-    s += '<g clip-path="url(#pcToken)"><svg x="-12.8" y="-12.8" width="25.6" height="25.6" viewBox="0 0 100 100">' + ch.svg + '</svg></g>';
+    /* 원형 받침대: 밑면 두께(짙은 팀 컬러) + 윗면 */
+    s += '<ellipse cx="0" cy="2.4" rx="13.6" ry="6.4" fill="' + t.color + '" stroke="#FFFDF7" stroke-width="2.4"/>';
+    s += '<ellipse cx="0" cy="0.4" rx="13.6" ry="6.2" fill="' + t.color + '" stroke="#FFF7E6" stroke-width="1.6"/>';
+    s += '<ellipse cx="0" cy="0.4" rx="8.6" ry="3.4" fill="#FFFFFF" opacity=".24"/>';
+    /* 받침대 위에 똑바로 선 몸통(원통/핀) */
+    s += '<path class="tok-body" d="M-7.8,-0.2 C-7,-6 -5.6,-13.5 -4.8,-19 L4.8,-19 C5.6,-13.5 7,-6 7.8,-0.2 Z" fill="' + t.color + '" stroke="#FFFDF7" stroke-width="3" stroke-linejoin="round"/>';
+    s += '<path d="M-2.6,-3 C-2.2,-8 -1.5,-13.5 -1.2,-17.5" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity=".45"/>';
+    /* 캐릭터 원형 머리 */
+    s += '<circle class="tok-head" cx="0" cy="-26" r="11.2" fill="#FFF7E6" stroke="#FFFDF7" stroke-width="3"/>';
+    s += '<circle cx="0" cy="-26" r="11.2" fill="none" stroke="' + t.color + '" stroke-width="2.2"/>';
+    s += '<g transform="translate(0 -26)"><g clip-path="url(#pcToken)"><svg x="-9.4" y="-9.4" width="18.8" height="18.8" viewBox="0 0 100 100">' + ch.svg + '</svg></g></g>';
     s += '</g>';
     if (o.num !== null && o.num !== undefined) {
-      s += '<circle cx="-13.5" cy="-13.5" r="10.4" fill="' + t.color + '" stroke="#FFFDF7" stroke-width="2.4"/>';
-      s += '<text x="-13.5" y="-9.2" text-anchor="middle" font-size="12.8" font-weight="700" fill="' + t.fg + '" font-family="Jua, Pretendard, sans-serif">' + o.num + '</text>';
+      s += '<circle cx="-12.5" cy="2.8" r="8.4" fill="' + t.color + '" stroke="#FFFDF7" stroke-width="2.2"/>';
+      s += '<text x="-12.5" y="6.4" text-anchor="middle" font-size="11" font-weight="700" fill="' + t.fg + '" font-family="Jua, Pretendard, sans-serif">' + o.num + '</text>';
     }
     if (o.count > 1) {
-      s += '<circle cx="13" cy="-13" r="9.8" fill="' + t.color + '" stroke="#FFFDF7" stroke-width="2.2"/>';
-      s += '<text x="13" y="-9.4" text-anchor="middle" font-size="10.5" font-weight="700" fill="' + t.fg + '" font-family="Pretendard, sans-serif">×' + o.count + '</text>';
+      s += '<circle cx="12.5" cy="2.8" r="8.4" fill="' + t.color + '" stroke="#FFFDF7" stroke-width="2.2"/>';
+      s += '<text x="12.5" y="6.1" text-anchor="middle" font-size="8.8" font-weight="700" fill="' + t.fg + '" font-family="Pretendard, sans-serif">×' + o.count + '</text>';
     }
     s += '</g>';
     return s;
@@ -2826,7 +2909,7 @@ if (typeof globalThis !== 'undefined') globalThis.YutCore = YutCore;
 
   /* 한 결과 칩(chip)으로 움직일 수 있는 말과 도착 칸을 계산.
      onlyGid를 주면 그 말 하나만(AI가 고른 말을 미리 비춰 줄 때). */
-  function buildHighlights(p, chip, onlyGid) {
+  function buildHighlights(p, chip, onlyGid, onlyOption) {
     var out = emptyHighlights();
     if (!chip) return out;
     out.selChipId = chip.id;
@@ -2837,8 +2920,18 @@ if (typeof globalThis !== 'undefined') globalThis.YutCore = YutCore;
       var g = null;
       p.groups.forEach(function (x) { if (x.id === a.groupId) g = x; });
       if (!g) return;
-      var mv = Core.computeMove(g, chip);
+      var mv = Core.computeMove(g, chip, onlyOption || undefined);
       if (!mv.ok) return;
+      if (mv.needChoice) {
+        /* 선택지 2개(참먹이 20 / 대기석): 판 위엔 참먹이 쪽 도착만 살짝 보여 준다 */
+        if (g.pos >= 1) out.srcGids[g.id] = true;
+        mv = Core.computeMove(g, chip, 'cham');
+        if (!mv.ok) return;
+      }
+      if (mv.toWaiting) {
+        if (g.pos >= 1) out.srcGids[g.id] = true;
+        return;
+      }
       if (g.pos >= 1) out.srcGids[g.id] = true; else if (onlyGid === null || onlyGid === undefined) out.enterable = true;
       var node = mv.goal ? 20 : mv.dest;
       var key = node + (mv.goal ? ':g' : '');
@@ -2873,7 +2966,7 @@ if (typeof globalThis !== 'undefined') globalThis.YutCore = YutCore;
       if (aiPreview) {
         var pchip = null;
         state.pending.forEach(function (c) { if (c.id === aiPreview.chipId) pchip = c; });
-        if (pchip) return buildHighlights(p, pchip, aiPreview.groupId);
+        if (pchip) return buildHighlights(p, pchip, aiPreview.groupId, aiPreview.option || null);
       }
       return emptyHighlights();
     }
@@ -2897,7 +2990,12 @@ if (typeof globalThis !== 'undefined') globalThis.YutCore = YutCore;
         list.push({ pl: pl, g: g, movable: !!hl.srcGids[g.id], num: showNo ? gi + 1 : null, mine: !pl.isAI, turnNow: turnNow });
       });
     });
-    list.sort(function (a, b) { return (a.movable ? 1 : 0) - (b.movable ? 1 : 0); });
+    list.sort(function (a, b) {
+      /* 서 있는 말끼리 자연스럽게 겹치도록: 아래쪽(큰 y) 말이 앞(나중에 그림)에 오게 y 오름차순 */
+      var ya = Core.COORD[a.g.pos][1], yb = Core.COORD[b.g.pos][1];
+      if (ya !== yb) return ya - yb;
+      return (a.movable ? 1 : 0) - (b.movable ? 1 : 0);
+    });
     var html = '';
     list.forEach(function (it) {
       html += tokenHTML({
@@ -3028,21 +3126,49 @@ if (typeof globalThis !== 'undefined') globalThis.YutCore = YutCore;
     $('chips').innerHTML = html;
   }
 
+  /* 결과 홀드 중 버튼에 남은 시간(초). 최소 1초로 표시 */
+  function holdSecondsLeft() {
+    if (!holdDeadline) return 0;
+    return Math.max(1, Math.ceil((holdDeadline - Date.now()) / 1000));
+  }
+  function stopHoldTicker() {
+    if (holdTicker !== null && typeof clearInterval === 'function') { try { clearInterval(holdTicker); } catch (e) {} }
+    holdTicker = null;
+  }
+  function startHoldTicker() {
+    stopHoldTicker();
+    if (typeof setInterval !== 'function') return; /* 테스트 스텁처럼 타이머가 없는 환경은 정적 문구만 */
+    holdTicker = setInterval(function () {
+      var btn = $('btn-throw');
+      if (!btn) return;
+      if (throwPhase === 'rest') btn.textContent = '잠시만…';
+      else if (throwPhase === 'holding') btn.textContent = '결과 확인 중 (' + holdSecondsLeft() + 's)';
+    }, 200);
+  }
+
   function renderThrowBtn() {
     var btn = $('btn-throw');
-    var labelTxt = '윷 던지기', disabled = false, more = false;
+    var labelTxt = '윷 던지기', disabled = false, more = false, waitCls = '';
     if (!state || state.winner !== null) { labelTxt = '한 판 끝'; disabled = true; }
     else {
       var p = Core.currentPlayer(state);
-      if (busy) { labelTxt = '두구두구…'; disabled = true; }
+      if (busy) {
+        disabled = true;
+        if (throwPhase === 'rolling') { labelTxt = '던지는 중…'; waitCls = 'is-rolling'; }
+        else if (throwPhase === 'holding') { labelTxt = '결과 확인 중 (' + holdSecondsLeft() + 's)'; waitCls = 'is-holding'; }
+        else if (throwPhase === 'rest') { labelTxt = '잠시만…'; waitCls = 'is-rest'; }
+        else if (p.isAI) { labelTxt = 'AI 차례…'; }
+        else { labelTxt = '이동 중…'; }
+      }
       else if (p.isAI) { labelTxt = 'AI 차례…'; disabled = true; }
       else if (state.throwsLeft <= 0) { labelTxt = '결과를 고르세요'; disabled = true; }
-      else if (state.throwsLeft > 1) { labelTxt = '윷 던지기 ×' + state.throwsLeft; more = true; }
-      else if (state.pending.length > 0) { labelTxt = '윷 한 번 더!'; more = true; }
+      else { labelTxt = '윷 던지기'; more = state.throwsLeft > 1 || state.pending.length > 0; }
     }
     btn.textContent = labelTxt;
     btn.disabled = disabled;
     btn.classList.toggle('is-more', more && !disabled);
+    btn.classList.toggle('is-wait', !!waitCls);
+    btn.classList.toggle('is-rolling', waitCls === 'is-rolling');
   }
 
   function renderBubble() {
@@ -3120,6 +3246,21 @@ if (typeof globalThis !== 'undefined') globalThis.YutCore = YutCore;
       var g = p.groups[i];
       var mv = Core.computeMove(g, chip);
       if (!mv.ok) continue;
+      if (mv.needChoice) {
+        /* 도(1번)에서 빽도: 이 말에 대한 선택지 2개를 나란히 보여 주고 직접 고르게 한다 */
+        var baseState = (i + 1) + '번 말 · ' + pieceStateText(g) + ' · 빽도';
+        out.push({
+          gid: g.id, chipId: chip.id, waiting: false, choice: 'cham', num: String(i + 1), name: (i + 1) + '번',
+          state: baseState, title: '참먹이(20번)으로 가기', badge: { text: '완주 찬스!', cls: 'b-goal' }, goal: false, dest: 20,
+          aria: (i + 1) + '번 말, 1번 칸에서 빽도 → 참먹이(20번)으로 가기 (완주 찬스! 다음 한 번이면 완주)'
+        });
+        out.push({
+          gid: g.id, chipId: chip.id, waiting: false, choice: 'wait', num: String(i + 1), name: (i + 1) + '번',
+          state: baseState, title: '대기석(출발 전) 복귀', badge: { text: '처음부터', cls: 'b-plain' }, goal: false, dest: -1,
+          aria: (i + 1) + '번 말, 1번 칸에서 빽도 → 대기석(출발 전) 복귀 (처음부터)'
+        });
+        continue;
+      }
       var waiting = g.pos === -1;
       if (waiting) {
         if (waitingShown) continue;
@@ -3149,11 +3290,21 @@ if (typeof globalThis !== 'undefined') globalThis.YutCore = YutCore;
     state.pending.forEach(function (c) { if (c.id === selectedChipId) chip = c; });
     if (!chip) { el.hidden = true; el.innerHTML = ''; return; }
     var info = Core.RESULTS[chip.key];
+    var hasChoice = opts.some(function (o) { return !!o.choice; });
     var html = '<div class="piece-pick-head">' +
       '<span class="piece-pick-title">이동할 말 선택 <span class="piece-pick-chip">' + esc(info.name) + ' · ' + esc(info.desc) + '</span></span>' +
-      '<span class="piece-pick-sub">탭하면 바로 이동</span></div>' +
-      '<div class="piece-pick-list">';
+      '<span class="piece-pick-sub">' + (hasChoice ? '둘 중 하나를 고르세요' : '탭하면 바로 이동') + '</span></div>' +
+      '<div class="piece-pick-list' + (hasChoice ? ' has-choice' : '') + '">';
     opts.forEach(function (o) {
+      if (o.choice) {
+        html += '<button type="button" class="pick-btn pick-choice pick-' + o.choice + '" data-pick-gid="' + o.gid + '" data-pick-chip="' + o.chipId + '" data-pick-opt="' + o.choice + '"' +
+          ' style="--team:' + t.color + ';--team-fg:' + t.fg + '" aria-label="' + esc(o.aria) + '">' +
+          '<span class="pk-tok"><span class="mtok" style="--team:' + t.color + ';--team-fg:' + t.fg + '">' + charSVG(p.charId) + '<i class="mn">' + esc(o.num) + '</i></span></span>' +
+          '<span class="pk-choice-title">' + esc(o.title) + '</span>' +
+          '<span class="pk-state">' + esc(o.state) + '</span>' +
+          '<span class="pk-badge ' + o.badge.cls + '">' + esc(o.badge.text) + '</span></button>';
+        return;
+      }
       html += '<button type="button" class="pick-btn' + (o.waiting ? ' pick-new' : '') + '" data-pick-gid="' + o.gid + '" data-pick-chip="' + o.chipId + '"' +
         ' style="--team:' + t.color + ';--team-fg:' + t.fg + '" aria-label="' + esc(o.aria) + '">' +
         '<span class="pk-tok"><span class="mtok" style="--team:' + t.color + ';--team-fg:' + t.fg + '">' + charSVG(p.charId) + '<i class="mn">' + esc(o.num) + '</i></span></span>' +
@@ -3311,10 +3462,14 @@ if (typeof globalThis !== 'undefined') globalThis.YutCore = YutCore;
   function holdResult(totalMs) {
     return new Promise(function (resolve) {
       var done = false;
+      holdDeadline = Date.now() + totalMs;
+      startHoldTicker();
       var tid = setTimeout(function () { finish(); }, totalMs);
       function finish() {
         if (done) return;
         done = true;
+        stopHoldTicker();
+        holdDeadline = 0;
         holdState = null;
         try { clearTimeout(tid); } catch (e) {}
         resolve();
@@ -3350,6 +3505,9 @@ if (typeof globalThis !== 'undefined') globalThis.YutCore = YutCore;
     aiPreview = null;
     forcedRoll = null;
     holdState = null;
+    throwPhase = null;
+    holdDeadline = 0;
+    stopHoldTicker();
     lastRollFlats = null;
     msg = null;
     applySpeedVar();
@@ -3375,6 +3533,7 @@ if (typeof globalThis !== 'undefined') globalThis.YutCore = YutCore;
     if (!state || busy || state.winner !== null) return;
     if (state.throwsLeft <= 0) return;
     busy = true;
+    throwPhase = 'rolling'; /* 버튼: 던지는 중… */
     selectedChipId = null;
     resultBadge = null;
     var throwerIdx = state.turn;
@@ -3409,8 +3568,11 @@ if (typeof globalThis !== 'undefined') globalThis.YutCore = YutCore;
         hold: nakHold, color: '#C0392B'
       };
       setMsg(throwerIdx, '<b>낙!</b> 윷가락이 판 밖으로 떨어졌어요. 이번 차례는 종료 — 다음 차례에 <b>1턴 휴식</b>합니다.');
+      throwPhase = 'holding';
+      holdDeadline = Date.now() + nakHold;
       render();
       await holdResult(nakHold);
+      throwPhase = null;
       resultBadge = null;
       hideTossLayer();
       busy = false;
@@ -3447,8 +3609,15 @@ if (typeof globalThis !== 'undefined') globalThis.YutCore = YutCore;
       setMsg(throwerIdx, '<b>' + esc(charName) + ' ' + info.name + '!</b> ' + esc(pick(p.charId, 'big')) +
         (p.isAI ? ' 한 번 더 던집니다…' : ' 한 번 더 던지거나 결과를 쓰세요.'));
     } else if (roll.key === 'back') {
+      var startChoice = false;
+      if (!res.pruned) {
+        state.players[throwerIdx].groups.forEach(function (gg) {
+          if (gg.pos === 1 && gg.hist && gg.hist.length === 1 && gg.hist[0] === 1) startChoice = true;
+        });
+      }
       setMsg(throwerIdx, '<b>' + esc(charName) + ' 빽도!</b> ' +
-        (res.pruned ? '판 위에 말이 없어 무효 — 차례가 넘어갑니다.' : '뒤로 한 칸 움직이세요.'));
+        (res.pruned ? '판 위에 말이 없어 무효 — 차례가 넘어갑니다.' :
+          (startChoice ? '1번 칸 빽도 — 아래에서 <b>참먹이(20번)</b>으로 갈지 <b>대기석</b>으로 돌아갈지 고르세요.' : '뒤로 한 칸 움직이세요.')));
     } else {
       setMsg(throwerIdx, '<b>' + esc(charName) + ' ' + info.name + '!</b> (' + info.desc + ') ' +
         (p.isAI ? '움직일 말을 고르는 중…' : '아래에서 이동할 말을 고르세요.'));
@@ -3469,9 +3638,12 @@ if (typeof globalThis !== 'undefined') globalThis.YutCore = YutCore;
     }
 
     /* 결과 배지 홀드: 윷가락이 멈춘 결과를 5초 동안 보여 준다. 이 동안 입력은 잠기고, 탭하면 바로 계속. */
+    throwPhase = 'holding'; /* 버튼: 결과 확인 중 (Ns) */
+    holdDeadline = Date.now() + holdMs;
     render();
     await holdResult(holdMs);
 
+    throwPhase = null;
     resultBadge = null;
     hideTossLayer();
     busy = false;
@@ -3483,15 +3655,15 @@ if (typeof globalThis !== 'undefined') globalThis.YutCore = YutCore;
   }
 
   /* ---------- 말 이동 ---------- */
-  async function performMove(chipId, groupId) {
+  async function performMove(chipId, groupId, option) {
     if (!state || busy || state.winner !== null) return;
     var p = Core.currentPlayer(state);
     var chip = null, g = null;
     state.pending.forEach(function (c) { if (c.id === chipId) chip = c; });
     p.groups.forEach(function (x) { if (x.id === groupId) g = x; });
     if (!chip || !g) return;
-    var mv = Core.computeMove(g, chip);
-    if (!mv.ok) return;
+    var mv = Core.computeMove(g, chip, option);
+    if (!mv.ok || mv.needChoice) return; /* 선택이 필요한 수(도→빽도)는 선택지 버튼으로만 */
 
     var moverIdx = state.turn;
     var charId = p.charId;
@@ -3516,12 +3688,14 @@ if (typeof globalThis !== 'undefined') globalThis.YutCore = YutCore;
     animToken = null;
     hideGroupId = null;
 
-    var ev = Core.applyMove(state, chipId, groupId);
+    var ev = Core.applyMove(state, chipId, groupId, option);
     if (!ev.ok) { busy = false; render(); return; }
 
     var text = null;
     if (ev.goal) {
       text = '<b>' + esc(charName) + '</b> 말 ' + ev.count + '개 완주! ' + esc(pick(charId, 'stack'));
+    } else if (ev.toWaiting) {
+      text = '<b>' + esc(charName) + ' 빽도!</b> 말을 대기석(출발 전)으로 되돌렸다. ' + esc(pick(charId, 'back'));
     } else if (ev.capturedCount > 0) {
       var seen = {}, names = [];
       ev.captured.forEach(function (c) {
@@ -3536,7 +3710,8 @@ if (typeof globalThis !== 'undefined') globalThis.YutCore = YutCore;
       text = '업기! <b>' + esc(charName) + '</b> 말 ' + (ev.count + ev.stackedCount) + '개가 함께 간다. ' + esc(pick(charId, 'stack'));
       sfx.stack();
     } else if (mv.back) {
-      text = '<b>' + esc(charName) + ' 빽도!</b> ' + esc(pick(charId, 'back'));
+      if (mv.choice === 'cham') text = '<b>' + esc(charName) + ' 빽도!</b> 참먹이(20번)로! 다음 한 번이면 완주! ' + esc(pick(charId, 'big'));
+      else text = '<b>' + esc(charName) + ' 빽도!</b> ' + esc(pick(charId, 'back'));
     }
 
     if (ev.winner !== null) {
@@ -3592,8 +3767,11 @@ if (typeof globalThis !== 'undefined') globalThis.YutCore = YutCore;
       };
       setMsg(idx, '<b>' + esc(rname) + '</b> 낙 휴식! 한 턴 쉽니다.');
       sfx.rest();
+      throwPhase = 'rest';
+      holdDeadline = Date.now() + restHold;
       render();
       await holdResult(restHold);
+      throwPhase = null;
       resultBadge = null;
       Core.takeRestTurn(state);
       busy = false;
@@ -3645,11 +3823,11 @@ if (typeof globalThis !== 'undefined') globalThis.YutCore = YutCore;
             continue;
           }
           /* 이동할 말·도착 칸을 먼저 비춰 주고(~0.45초) 칸칸 이동(~0.3초/칸) */
-          aiPreview = { chipId: act.chipId, groupId: act.groupId };
+          aiPreview = { chipId: act.chipId, groupId: act.groupId, option: act.option || null };
           renderBoard();
           await sleep(ms(TEMPO.aiHighlight));
           aiPreview = null;
-          await performMove(act.chipId, act.groupId);
+          await performMove(act.chipId, act.groupId, act.option);
           if (state && state.winner === null && state.players[state.turn].isAI) {
             await sleep(ms(TEMPO.turnGap)); /* 턴 종료/남은 결과 이어 가기 전 여운 */
           }
@@ -3719,6 +3897,9 @@ if (typeof globalThis !== 'undefined') globalThis.YutCore = YutCore;
     $('setup-screen').hidden = false;
     state = null;
     busy = false;
+    throwPhase = null;
+    holdDeadline = 0;
+    stopHoldTicker();
     selectedChipId = null;
     msg = null;
     renderSetup();
@@ -3842,13 +4023,16 @@ if (typeof globalThis !== 'undefined') globalThis.YutCore = YutCore;
       if (!b) return;
       var chipId = parseInt(b.getAttribute('data-pick-chip'), 10);
       var gid = parseInt(b.getAttribute('data-pick-gid'), 10);
+      var opt = b.getAttribute('data-pick-opt') || undefined;
       var chip = null, g = null;
       state.pending.forEach(function (c) { if (c.id === chipId) chip = c; });
       p.groups.forEach(function (x) { if (x.id === gid) g = x; });
-      if (!chip || !g || !Core.computeMove(g, chip).ok) return;
+      if (!chip || !g) return;
+      var mv = Core.computeMove(g, chip, opt);
+      if (!mv.ok || mv.needChoice) return;
       selectedChipId = chipId;
       sfx.click();
-      performMove(chipId, gid).catch(reportErr);
+      performMove(chipId, gid, opt).catch(reportErr);
     });
 
     $('board').addEventListener('click', function (e) {
@@ -3866,15 +4050,22 @@ if (typeof globalThis !== 'undefined') globalThis.YutCore = YutCore;
       if (!g || g.pos < 1) return;
       if (state.pending.length === 0) return;
       // 선택된 칩으로 움직일 수 있으면 바로, 아니면 이 말로 움직일 수 있는 첫 결과 칩 사용
+      // (단 도→빽도처럼 선택지가 있는 수는 바로 움직이지 않고 선택 패널을 보여 준다)
       var chipId = null;
       if (selectedChipId !== null) {
         var sc = null;
         state.pending.forEach(function (c) { if (c.id === selectedChipId) sc = c; });
-        if (sc && Core.computeMove(g, sc).ok) chipId = sc.id;
+        if (sc) {
+          var smv = Core.computeMove(g, sc);
+          if (smv.needChoice) { render(); return; }
+          if (smv.ok) chipId = sc.id;
+        }
       }
       if (chipId === null) {
         for (var i = 0; i < state.pending.length; i++) {
-          if (Core.computeMove(g, state.pending[i]).ok) { chipId = state.pending[i].id; break; }
+          var mv2 = Core.computeMove(g, state.pending[i]);
+          if (mv2.needChoice) { selectedChipId = state.pending[i].id; render(); return; }
+          if (mv2.ok) { chipId = state.pending[i].id; break; }
         }
       }
       if (chipId === null) return;
@@ -3984,7 +4175,8 @@ if (typeof globalThis !== 'undefined') globalThis.YutCore = YutCore;
     },
     skipResultHold: skipResultHold,
     advanceTurn: function () { return advanceToCurrentTurn(); },
-    isHolding: function () { return !!holdState; }
+    isHolding: function () { return !!holdState; },
+    getThrowPhase: function () { return throwPhase; }
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
