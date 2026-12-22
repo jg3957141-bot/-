@@ -3,7 +3,6 @@
    1) 사이트 설정 / 게임 목록 (여기만 고치면 사이트가 바뀝니다!)
    2) 홈 화면: 검색 · 카테고리 · 즐겨찾기 · 최근 플레이 · 상세 모달
    3) 플레이 화면(play.html): iframe 래퍼 + 최근 플레이 기록
-   4) 플래시 화면(flash/index.html): 등록된 .swf 목록 표시
    ========================================================================== */
 (function () {
   "use strict";
@@ -13,7 +12,7 @@
      ------------------------------------------------------------------------ */
   const SITE_CONFIG = {
     siteName: "피키 오락실",
-    tagline: "보드게임부터 아케이드, 추억의 플래시(.swf)까지 — 한 곳에서 골라 바로 플레이!",
+    tagline: "오목 조목(알까기 포함)과 윷놀이 한판 — 한 곳에서 골라 바로 플레이!",
   };
 
   /* ------------------------------------------------------------------------
@@ -22,8 +21,6 @@
   const CATEGORIES = [
     { id: "all", label: "전체", icon: "🎮" },
     { id: "board", label: "보드/두뇌", icon: "🧠" },
-    { id: "arcade", label: "아케이드", icon: "👾" },
-    { id: "flash", label: "플래시(.swf)", icon: "⚡" },
   ];
 
   /* ------------------------------------------------------------------------
@@ -33,22 +30,17 @@
        1) my-arcade/games/내게임/index.html 파일을 만든다 (게임 하나에 한 파일)
        2) 아래 배열에 객체를 복사해서 붙여넣고 id/title/desc/url만 바꾼다.
 
-     새 플래시(.swf) 게임을 추가하는 법:
-       1) my-arcade/flash/swf/내게임.swf 파일을 넣는다
-       2) 아래 예시처럼 category: "flash", url: "flash/swf/내게임.swf" 로 추가한다.
-          (flash/index.html 화면에서도 자동으로 목록에 나타납니다)
-
      주요 필드
        id          : 고유 영문 ID (URL의 ?g= 값)
        title       : 게임 이름
-       category    : "board" | "arcade" | "flash"
+       category    : "board"
        badge       : 카드 커버 왼쪽 위 짧은 배지 문구
        desc        : 카드에 보이는 짧은 설명
        howto       : 상세 창의 조작 방법 안내
        players     : 인원/모드 표시
        tags        : 검색에 쓰이는 태그
        url         : 사이트 루트 기준 게임 파일 경로
-       cover       : 커버 그림 종류 ("omok" | "snake" | "2048" | "yutnori" | "flash" | "generic")
+       cover       : 커버 그림 종류 ("omok" | "yutnori" | "generic")
        accent      : 카드 대표 색상
        accent2     : 카드 보조 색상
      ------------------------------------------------------------------------ */
@@ -70,38 +62,6 @@
       accent2: "#ff5ea8",
     },
     {
-      id: "snake",
-      title: "스네이크",
-      category: "arcade",
-      badge: "👾 아케이드",
-      desc: "사과를 먹고 점점 길어지는 뱀! 속도가 빨라지는 클래식 아케이드. 최고 점수 저장 지원.",
-      details:
-        "키보드 방향키·WASD, 모바일 스와이프와 화면 방향 버튼을 모두 지원합니다. 사과를 먹을수록 점수가 오르고 이동 속도가 조금씩 빨라집니다. 최고 점수는 이 브라우저에 자동 저장돼요.",
-      howto: "PC: 방향키 / WASD, Space 일시정지 · 모바일: 화면 스와이프 또는 방향 버튼. 벽과 자기 몸에 부딪히면 게임 오버!",
-      players: "1인 · 최고점 저장",
-      tags: ["스네이크", "뱀", "아케이드", "클래식", "순발력"],
-      url: "games/snake/index.html",
-      cover: "snake",
-      accent: "#7dffb2",
-      accent2: "#5ee7ff",
-    },
-    {
-      id: "2048",
-      title: "2048",
-      category: "board",
-      badge: "🧠 퍼즐",
-      desc: "같은 숫자 타일을 밀어 합쳐 2048 타일을 만드는 중독성 퍼즐. 최고 점수·되돌리기 지원.",
-      details:
-        "4×4 보드에서 타일을 상하좌우로 밀어 같은 숫자끼리 합칩니다. 2048 타일을 만들면 승리! 최고 점수와 최고 타일은 자동 저장되고, 한 수 되돌리기와 이어하기를 지원합니다.",
-      howto: "PC: 방향키 / WASD · 모바일: 보드 위에서 스와이프 또는 아래 방향 버튼. 시작할 때마다 새 타일이 하나씩 생깁니다.",
-      players: "1인 · 두뇌",
-      tags: ["2048", "퍼즐", "숫자", "두뇌", "보드"],
-      url: "games/2048/index.html",
-      cover: "2048",
-      accent: "#ffd166",
-      accent2: "#ff8a5b",
-    },
-    {
       id: "yutnori",
       title: "윷놀이 한판",
       category: "board",
@@ -118,44 +78,7 @@
       accent2: "#c0392b",
     },
 
-    /* ▼ 새 플래시(.swf) 게임 예시 — 파일을 flash/swf/ 에 넣고 아래 주석을 지우세요
-    {
-      id: "my-flash-game",
-      title: "내가 만든 플래시 게임",
-      category: "flash",
-      badge: "⚡ 플래시",
-      desc: "직접 만든 .swf 게임 소개 한 줄.",
-      details: "자세한 설명을 적어 주세요.",
-      howto: "조작 방법을 적어 주세요.",
-      players: "1인",
-      tags: ["플래시", ".swf", "자작"],
-      url: "flash/swf/my-flash-game.swf",
-      cover: "flash",
-      accent: "#ff5ea8",
-      accent2: "#b388ff",
-    },
-    */
   ];
-
-  /* 플래시 필터에서 항상 보이는 내장 실행기 카드 */
-  const FLASH_PLAYER = {
-    id: "flash-player",
-    title: "플래시 플레이어",
-    category: "flash",
-    badge: "⚡ 실행기",
-    desc: "합법적·자작 .swf 파일을 끌어다 놓거나 골라서 바로 실행하는 Ruffle 기반 플레이어.",
-    details:
-      "Ruffle(공식 CDN)을 이용해 브라우저에서 .swf 파일을 재생합니다. 파일은 서버로 업로드되지 않고 내 브라우저 안에서만 실행돼요. 저작권이 있는 상업용 게임 대신 직접 만들었거나 배포가 허용된 .swf를 사용해 주세요.",
-    howto: ".swf 파일을 화면에 끌어다 놓거나 '파일 선택' 버튼으로 고르세요. 폴더에 넣어 등록한 게임은 목록에서 바로 실행할 수 있습니다.",
-    players: "로컬 파일 · Ruffle",
-    tags: ["플래시", "swf", "ruffle", "플레이어"],
-    url: "flash/index.html",
-    cover: "flash",
-    accent: "#ff5ea8",
-    accent2: "#b388ff",
-    launcher: true,
-    needsNetwork: true,
-  };
 
   const STORAGE_KEYS = {
     favorites: "arcade.favorites.v1",
@@ -164,7 +87,7 @@
   const MAX_RECENT = 8;
 
   function getAllGames() {
-    return GAMES.concat([FLASH_PLAYER]);
+    return GAMES.slice();
   }
 
   function findGame(id) {
@@ -177,7 +100,6 @@
     SITE_CONFIG: SITE_CONFIG,
     CATEGORIES: CATEGORIES,
     GAMES: GAMES,
-    FLASH_PLAYER: FLASH_PLAYER,
     getAllGames: getAllGames,
   };
 
@@ -225,13 +147,13 @@
     const arr = loadJSON(STORAGE_KEYS.recent, []);
     if (!Array.isArray(arr)) return [];
     return arr.filter(function (r) {
-      return r && typeof r.id === "string" && typeof r.at === "number" && findGame(r.id) && !findGame(r.id).launcher;
+      return r && typeof r.id === "string" && typeof r.at === "number" && findGame(r.id);
     });
   }
 
   function recordRecent(id) {
     const game = findGame(id);
-    if (!game || game.launcher) return;
+    if (!game) return;
     const list = loadRecent().filter(function (r) { return r.id !== id; });
     list.unshift({ id: id, at: Date.now() });
     saveJSON(STORAGE_KEYS.recent, list.slice(0, MAX_RECENT));
@@ -306,66 +228,6 @@
         '<circle cx="' + (x0 + 4 * gap) + '" cy="' + (y0 + 4 * gap) + '" r="15" fill="none" stroke="#5ee7ff" stroke-width="2" opacity=".85"/>' +
         '<circle cx="' + (x0 + 4 * gap) + '" cy="' + (y0 + 4 * gap) + '" r="21" fill="none" stroke="#5ee7ff" stroke-width="1" opacity=".4"/>' +
         '<text x="330" y="226" font-family="Galmuri11, sans-serif" font-size="12" fill="#5ee7ff" opacity=".8" text-anchor="middle">5 IN A ROW</text>';
-    } else if (kind === "snake") {
-      const cells = [[70, 164], [94, 164], [118, 164], [142, 164], [166, 164], [166, 140], [166, 116], [190, 116], [214, 116], [238, 116], [262, 116]];
-      let body = "";
-      cells.forEach(function (c, i) {
-        const isHead = i === cells.length - 1;
-        const fill = isHead ? "#c8ffdc" : (i % 2 === 0 ? "#4be08f" : "#63f0a4");
-        body += '<rect x="' + (c[0] - 10) + '" y="' + (c[1] - 10) + '" width="20" height="20" rx="6" fill="' + fill + '"' + (isHead ? ' stroke="#ffffff" stroke-width="1.5"' : "") + '/>';
-      });
-      const head = cells[cells.length - 1];
-      inner =
-        '<defs>' +
-          '<pattern id="pxgrid" width="24" height="24" patternUnits="userSpaceOnUse">' +
-            '<circle cx="12" cy="12" r="1" fill="#7dffb2" opacity=".14"/>' +
-          '</pattern>' +
-          '<radialGradient id="snakeGlow" cx="55%" cy="55%" r="55%">' +
-            '<stop offset="0" stop-color="#7dffb2" stop-opacity=".3"/><stop offset="1" stop-color="#7dffb2" stop-opacity="0"/>' +
-          '</radialGradient>' +
-        '</defs>' +
-        '<rect width="400" height="250" fill="url(#pxgrid)"/>' +
-        '<rect width="400" height="250" fill="url(#snakeGlow)"/>' +
-        '<rect x="46" y="40" width="308" height="176" rx="18" fill="none" stroke="#7dffb2" stroke-opacity=".35" stroke-width="2"/>' +
-        body +
-        '<circle cx="' + (head[0] + 4) + '" cy="' + (head[1] - 4) + '" r="2.6" fill="#07131d"/>' +
-        '<circle cx="' + (head[0] + 4) + '" cy="' + (head[1] + 4) + '" r="2.6" fill="#07131d"/>' +
-        '<rect x="' + (head[0] + 12) + '" y="' + (head[1] - 1.5) + '" width="8" height="2.5" rx="1.2" fill="#ff5ea8"/>' +
-        '<circle cx="300" cy="166" r="13" fill="#ff5a6e"/>' +
-        '<circle cx="296" cy="162" r="4" fill="#ff9aa8" opacity=".85"/>' +
-        '<path d="M300 153 q5 -8 12 -7 q-4 7 -12 7z" fill="#7dffb2"/>' +
-        '<rect x="298" y="149" width="3" height="6" rx="1" fill="#8a5a2b"/>' +
-        '<text x="58" y="228" font-family="Galmuri11, sans-serif" font-size="12" fill="#7dffb2" opacity=".75">SCORE +10</text>';
-    } else if (kind === "2048") {
-      const tiles = [
-        [70, 48, "2", "#3d4c70", "#dfe8ff"],
-        [148, 48, "4", "#465a86", "#eef4ff"],
-        [226, 48, "8", "#f0a15a", "#2a1600"],
-        [70, 126, "16", "#ee8748", "#2a1600"],
-        [148, 126, "32", "#ef6a3f", "#fff4ee"],
-        [226, 126, "2048", "#ffd166", "#3a2500"],
-      ];
-      let ts = "";
-      tiles.forEach(function (t, i) {
-        const highlight = t[2] === "2048";
-        ts += '<rect x="' + t[0] + '" y="' + t[1] + '" width="66" height="66" rx="12" fill="' + t[3] + '"' +
-          (highlight ? ' stroke="#fff3c4" stroke-width="2.5"' : "") + '/>' +
-          '<text x="' + (t[0] + 33) + '" y="' + (t[1] + (t[2].length > 2 ? 40 : 43)) + '" text-anchor="middle" font-family="Galmuri11, Pretendard, sans-serif" font-weight="700" font-size="' + (t[2].length > 2 ? 17 : 25) + '" fill="' + t[4] + '">' + t[2] + '</text>';
-      });
-      inner =
-        '<defs>' +
-          '<radialGradient id="tileGlow" cx="70%" cy="70%" r="55%">' +
-            '<stop offset="0" stop-color="#ffd166" stop-opacity=".35"/><stop offset="1" stop-color="#ffd166" stop-opacity="0"/>' +
-          '</radialGradient>' +
-        '</defs>' +
-        '<rect width="400" height="250" fill="url(#tileGlow)"/>' +
-        '<rect x="52" y="30" width="296" height="190" rx="20" fill="#0c1428" fill-opacity=".72" stroke="#ffd166" stroke-opacity=".3" stroke-width="2"/>' +
-        ts +
-        '<g opacity=".9">' +
-          '<path d="M330 44 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 z" fill="#ffd166"/>' +
-          '<path d="M62 196 l2.5 6 l6 2.5 l-6 2.5 l-2.5 6 l-2.5 -6 l-6 -2.5 l6 -2.5 z" fill="#5ee7ff"/>' +
-        '</g>' +
-        '<text x="330" y="152" font-family="Galmuri11, sans-serif" font-size="12" fill="#ffd166" opacity=".8" text-anchor="end">MERGE!</text>';
     } else if (kind === "yutnori") {
       inner =
         '<defs>' +
@@ -401,23 +263,6 @@
         '<g transform="rotate(24 306 56)"><rect x="298" y="10" width="16" height="86" rx="8" fill="#8F5F2E" stroke="#4E2F12" stroke-width="2.5"/><rect x="301.5" y="10" width="6" height="86" rx="3" fill="#D7A96C" opacity=".65"/></g>' +
         '<g transform="rotate(46 344 74)"><rect x="336" y="30" width="16" height="84" rx="8" fill="url(#yutStick)" stroke="#8A5A2B" stroke-width="2.5"/></g>' +
         '<text x="200" y="238" text-anchor="middle" font-family="Jua, Hakmlet, sans-serif" font-size="17" letter-spacing="4" fill="#F2C14E">YUTNORI</text>';
-    } else if (kind === "flash") {
-      inner =
-        '<defs>' +
-          '<radialGradient id="flashGlow" cx="50%" cy="45%" r="50%">' +
-            '<stop offset="0" stop-color="#ff5ea8" stop-opacity=".4"/><stop offset="1" stop-color="#b388ff" stop-opacity="0"/>' +
-          '</radialGradient>' +
-          '<linearGradient id="boltGrad" x1="0" y1="0" x2="1" y2="1">' +
-            '<stop offset="0" stop-color="#fff3b0"/><stop offset="1" stop-color="#ffb347"/>' +
-          '</linearGradient>' +
-        '</defs>' +
-        '<rect width="400" height="250" fill="url(#flashGlow)"/>' +
-        '<circle cx="200" cy="112" r="62" fill="#0b1020" fill-opacity=".7" stroke="#5ee7ff" stroke-width="3"/>' +
-        '<circle cx="200" cy="112" r="74" fill="none" stroke="#5ee7ff" stroke-width="1" stroke-dasharray="4 8" opacity=".55"/>' +
-        '<polygon points="212,68 170,122 196,122 184,160 232,100 204,100" fill="url(#boltGrad)" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"/>' +
-        '<text x="200" y="218" text-anchor="middle" font-family="Galmuri11, sans-serif" font-size="20" letter-spacing="5" fill="#ff5ea8">.SWF</text>' +
-        '<text x="86" y="80" text-anchor="middle" font-family="Galmuri11, sans-serif" font-size="11" fill="#5ee7ff" opacity=".7">RUFFLE</text>' +
-        '<text x="316" y="152" text-anchor="middle" font-family="Galmuri11, sans-serif" font-size="11" fill="#b388ff" opacity=".8">PLAY</text>';
     } else {
       inner =
         '<rect x="112" y="76" width="176" height="96" rx="44" fill="#22304f" stroke="#5ee7ff" stroke-opacity=".55" stroke-width="3"/>' +
@@ -469,7 +314,7 @@
     const words = siteName.trim().split(/\s+/);
     const firstWord = words.length > 1 ? words[0] : "";
     const restName = words.length > 1 ? words.slice(1).join(" ") : siteName;
-    document.title = siteName + " — 종합 미니게임 아케이드";
+    document.title = siteName + " — 오목 조목 · 윷놀이 한판";
     el.siteName.textContent = siteName;
     el.heroTitle.innerHTML = (firstWord ? '<span class="accent">' + esc(firstWord) + "</span> " : "") + esc(restName);
     el.heroSub.textContent = SITE_CONFIG.tagline;
@@ -550,7 +395,7 @@
             '<p class="card-desc">' + esc(game.desc) + "</p>" +
             '<div class="card-tags">' + tags + "</div>" +
             '<div class="card-footer">' +
-              '<button class="btn btn-play" type="button" data-action="play">' + (game.launcher ? "▶ 플레이어 열기" : "▶ 바로 플레이") + "</button>" +
+              '<button class="btn btn-play" type="button" data-action="play">' + "▶ 바로 플레이" + "</button>" +
               '<button class="btn btn-ghost" type="button" data-action="detail" aria-label="' + esc(game.title) + ' 상세 보기">ℹ 상세</button>' +
             "</div>" +
           "</div>" +
@@ -645,14 +490,10 @@
 
     /* --- 게임 실행 --- */
     function gamePlayURL(game) {
-      if (game.launcher) return game.url;
       return "play.html?g=" + encodeURIComponent(game.id);
     }
 
     function gameDirectURL(game) {
-      if (game.category === "flash" && !game.launcher) {
-        return "flash/index.html?file=" + encodeURIComponent(game.url);
-      }
       return game.url;
     }
 
@@ -694,7 +535,7 @@
       el.modalTags.innerHTML = (game.tags || []).map(function (t) {
         return '<span class="tag">#' + esc(t) + "</span>";
       }).join("");
-      el.modalPlay.textContent = game.launcher ? "▶ 플레이어 열기" : "▶ 바로 플레이";
+      el.modalPlay.textContent = "▶ 바로 플레이";
       el.modalOpen.href = gameDirectURL(game);
       syncModalFav();
       el.modalBackdrop.hidden = false;
@@ -833,7 +674,7 @@
     const reloadEl = document.getElementById("btn-reload");
     const fullEl = document.getElementById("btn-full");
 
-    if (!game || game.launcher) {
+    if (!game) {
       if (frame) frame.style.display = "none";
       if (stage) stage.style.display = "none";
       if (errEl) errEl.hidden = false;
@@ -847,16 +688,13 @@
       return;
     }
 
-    const src = game.category === "flash" && !game.launcher
-      ? "flash/index.html?file=" + encodeURIComponent(game.url)
-      : game.url;
+    const src = game.url;
 
     document.title = game.title + " — " + (SITE_CONFIG.siteName || "피키 오락실");
     titleEl.textContent = "🕹️ " + game.title;
     frame.title = game.title + " 플레이";
     frame.src = src;
     openEl.href = src;
-    if (game.category === "flash") openEl.title = "새 창에서 열기 (인터넷 필요)";
 
     recordRecent(game.id);
 
