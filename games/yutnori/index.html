@@ -3258,9 +3258,9 @@ if (typeof globalThis !== 'undefined') globalThis.YutCore = YutCore;
         if (r && r.width > 0) {
           var roomRight = (window.innerWidth || 0) - r.right;
           if (roomRight > 96) {
-            /* 넓은 화면: 매트 오른쪽 위(사이드 패널 왼쪽 여백) 바깥으로 */
-            layer.style.setProperty('--fx', Math.round(r.width / 2 + 8) + 'px');
-            layer.style.setProperty('--fy', Math.round(-(r.height / 2 + 16)) + 'px');
+            /* 넓은 화면: 매트 오른쪽 위 모서리 위 빈 공간으로 (사이드 패널 비⬍게) */
+            layer.style.setProperty('--fx', Math.round(r.width / 2 - 55) + 'px');
+            layer.style.setProperty('--fy', Math.round(-(r.height / 2 + 30)) + 'px');
           } else {
             /* 좁은 화면(폰): 매트 위쪽 바깥으로 */
             layer.style.setProperty('--fx', '30px');
