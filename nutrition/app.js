@@ -16,7 +16,8 @@
     category: "전체",
     tag: null,
     favorites: loadFavorites(),
-    compare: []
+    compare: [],
+    showMore: false
   };
 
   function $(id) { return document.getElementById(id); }
@@ -88,18 +89,41 @@
     return parts.join(" ").toLowerCase();
   }
 
-  function filteredFoods() {
+  function matchesFilters(f) {
+    if (state.category === "★ 즐겨찾기") {
+      if (!state.favorites.has(f.id)) return false;
+    } else if (state.category !== "전체" && f.category !== state.category) {
+      return false;
+    }
+    if (state.tag && (f.tags || []).indexOf(state.tag) === -1) return false;
+    return true;
+  }
+
+  // 1단계: 이름·영문명 직접 일치 (완전 일치 → 앞부분 일치 → 포함 순)
+  function nameMatchRank(f, q) {
+    var n = String(f.name || "").toLowerCase();
+    var e = String(f.en || "").toLowerCase();
+    if (n === q || e === q) return 0;
+    if (n.indexOf(q) === 0 || e.indexOf(q) === 0) return 1;
+    if (n.indexOf(q) !== -1 || e.indexOf(q) !== -1) return 2;
+    return -1;
+  }
+
+  function searchResults() {
     var q = state.q.trim().toLowerCase();
-    return FOODS.filter(function (f) {
-      if (state.category === "★ 즐겨찾기") {
-        if (!state.favorites.has(f.id)) return false;
-      } else if (state.category !== "전체" && f.category !== state.category) {
-        return false;
-      }
-      if (state.tag && (f.tags || []).indexOf(state.tag) === -1) return false;
-      if (q && searchText(f).indexOf(q) === -1) return false;
-      return true;
-    });
+    var base = FOODS.filter(matchesFilters);
+    if (!q) return { q: "", mode: "all", direct: base, related: [] };
+    var direct = base.filter(function (f) { return nameMatchRank(f, q) !== -1; });
+    direct.sort(function (a, b) { return nameMatchRank(a, q) - nameMatchRank(b, q); });
+    if (direct.length) {
+      var related = base.filter(function (f) {
+        return nameMatchRank(f, q) === -1 && searchText(f).indexOf(q) !== -1;
+      });
+      return { q: q, mode: "name", direct: direct, related: related };
+    }
+    // 2단계: 이름 일치가 없을 때만 효능·부작용·궁합·요리·요약까지 확장 검색
+    var expanded = base.filter(function (f) { return searchText(f).indexOf(q) !== -1; });
+    return { q: q, mode: "related", direct: [], related: expanded };
   }
 
   /* ---------------- Render: category + tag chips ---------------- */
@@ -151,13 +175,21 @@
   }
 
   function renderCards() {
-    var list = filteredFoods();
+    var res = searchResults();
     var grid = $("cards");
     var meta = $("results-count");
     var resetBtn = $("reset-btn");
     var active = state.q.trim() !== "" || state.category !== "전체" || state.tag !== null;
+    var list = res.mode === "name" ? res.direct : (res.mode === "related" ? res.related : res.direct);
     if (meta) {
-      meta.innerHTML = '<strong>' + list.length + '종</strong>을 찾았어요 <span style="color:var(--text-3)">· 전체 ' + FOODS.length + '종</span>';
+      if (res.mode === "name") {
+        var more = res.related.length ? ' · 관련 검색 <strong>' + res.related.length + '개</strong> 더 있음' : '';
+        meta.innerHTML = '<strong>' + res.direct.length + '종</strong>을 찾았어요 <span style="color:var(--text-3)">· 이름 일치' + more + '</span>';
+      } else if (res.mode === "related") {
+        meta.innerHTML = '<strong>' + res.related.length + '종</strong>을 찾았어요 <span style="color:var(--text-3)">· 이름 일치 없음 → 효능·부작용·궁합·요리까지 검색</span>';
+      } else {
+        meta.innerHTML = '<strong>' + list.length + '종</strong>을 찾았어요 <span style="color:var(--text-3)">· 전체 ' + FOODS.length + '종</span>';
+      }
     }
     if (resetBtn) resetBtn.hidden = !active;
     if (!grid) return;
@@ -168,7 +200,17 @@
         '<button type="button" data-action="reset-filters">전체 보기</button></div>';
       return;
     }
-    grid.innerHTML = list.map(cardHTML).join("");
+    var html = list.map(cardHTML).join("");
+    if (res.mode === "name" && res.related.length) {
+      var open = state.showMore;
+      html += '<button class="related-toggle" type="button" data-action="toggle-related" aria-expanded="' + (open ? "true" : "false") + '">' +
+        (open ? '관련 궁합·효능·요리 식품 접기 ▴' : '관련 궁합·효능·요리 식품 ' + res.related.length + '개 더 보기 ▾') + '</button>';
+      if (open) {
+        html += '<div class="related-head" style="grid-column:1/-1">이름은 다르지만 궁합·효능·부작용·요리에 <strong>“' + esc(res.q) + '”</strong>가 들어 있는 식품</div>';
+        html += res.related.map(cardHTML).join("");
+      }
+    }
+    grid.innerHTML = html;
   }
 
   /* ---------------- Favorites & compare ---------------- */
@@ -496,6 +538,7 @@
     state.q = "";
     state.category = "전체";
     state.tag = null;
+    state.showMore = false;
     var input = $("search-input");
     if (input) input.value = "";
     var clear = $("search-clear");
@@ -511,6 +554,7 @@
     if (input) {
       input.addEventListener("input", function () {
         state.q = input.value;
+        state.showMore = false;
         if (clearBtn) clearBtn.hidden = input.value.length === 0;
         renderCards();
       });
@@ -518,6 +562,7 @@
     if (clearBtn) {
       clearBtn.addEventListener("click", function () {
         state.q = "";
+        state.showMore = false;
         if (input) { input.value = ""; input.focus(); }
         clearBtn.hidden = true;
         renderCards();
@@ -528,6 +573,7 @@
       var btn = e.target.closest("[data-cat]");
       if (!btn) return;
       state.category = btn.getAttribute("data-cat");
+      state.showMore = false;
       renderCategoryChips();
       renderCards();
     });
@@ -537,6 +583,7 @@
       if (!btn) return;
       var t = btn.getAttribute("data-tag");
       state.tag = state.tag === t ? null : t;
+      state.showMore = false;
       renderTagChips();
       renderCards();
     });
@@ -559,6 +606,14 @@
       if (fav) { e.stopPropagation(); toggleFavorite(fav.getAttribute("data-fav")); return; }
       var cmp = e.target.closest("[data-cmp]");
       if (cmp) { e.stopPropagation(); toggleCompare(cmp.getAttribute("data-cmp"), false); return; }
+      var toggle = e.target.closest('[data-action="toggle-related"]');
+      if (toggle) {
+        state.showMore = !state.showMore;
+        renderCards();
+        var again = $("cards").querySelector('[data-action="toggle-related"]');
+        if (again) again.focus({ preventScroll: true });
+        return;
+      }
       var action = e.target.closest('[data-action="reset-filters"]');
       if (action) { resetFilters(); return; }
       var card = e.target.closest("[data-open]");

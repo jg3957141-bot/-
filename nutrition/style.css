@@ -708,6 +708,22 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
 .pair-head.good { color: var(--green-dark); background: var(--green-soft); border: 1px solid #CFE1CC; }
 .pair-head.bad { color: #9A3535; background: var(--red-soft); border: 1px solid #F1CBCB; }
 
+
+/* smart search: related toggle */
+.related-toggle {
+  grid-column: 1 / -1; width: 100%; margin: 4px 0 2px;
+  padding: 12px 14px; border-radius: var(--radius-sm);
+  border: 1.5px dashed #C9DCC4; background: var(--surface-2);
+  color: var(--green-dark); font-size: 13px; font-weight: 800;
+  min-height: var(--touch);
+}
+.related-toggle:hover { background: var(--green-soft); }
+.related-head {
+  font-size: 11.5px; font-weight: 700; color: var(--text-3);
+  text-align: center; padding: 4px 2px 0;
+}
+.related-head strong { color: var(--green-dark); }
+
 /* dishes */
 .dishes { display: flex; flex-direction: column; gap: 8px; }
 .dish {
