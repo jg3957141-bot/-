@@ -3437,7 +3437,7 @@ if (typeof globalThis !== 'undefined') globalThis.YutCore = YutCore;
     var holdMs = ms(TEMPO.resultHold);
     resultBadge = {
       main: info.name + '!',
-      sub: Core.facesText(roll.flats, roll.key) + ' · ' + info.desc + (info.extra ? ' · 한 번 더' : ''),
+      sub: Core.facesText(roll.flats, roll.key) + ' · ' + info.desc,
       extra: !!info.extra,
       hold: holdMs,
       color: team.color
