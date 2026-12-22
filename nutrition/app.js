@@ -1,5 +1,5 @@
 /* ==========================================================================
-   어디에 좋을까? — 앱 로직 (검색 · 필터 · 상세 · 즐겨찾기 · 2개 비교 · PWA)
+   식탁 백과 — 앱 로직 (검색 · 필터 · 상세 · 즐겨찾기 · 2개 비교 · PWA)
    ========================================================================== */
 (function () {
   "use strict";
@@ -356,7 +356,7 @@
         '</section>' +
 
         '<section class="sec" aria-label="효능">' +
-          '<h3 class="sec-title"><span class="t-ico" aria-hidden="true">✨</span>어디에 좋을까?</h3>' +
+          '<h3 class="sec-title"><span class="t-ico" aria-hidden="true">✨</span>어디에 좋은 식품인가요?</h3>' +
           '<div class="panel">' +
             '<div class="tag-list">' + tags + '</div>' +
             '<p>' + esc(f.benefits) + '</p>' +
@@ -766,7 +766,7 @@
     } catch (e) {}
 
     if (window.console && console.info) {
-      console.info("[어디에 좋을까?] loaded " + FOODS.length + " foods");
+      console.info("[식탁 백과] loaded " + FOODS.length + " foods");
     }
   }
 
