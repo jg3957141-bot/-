@@ -386,7 +386,7 @@
       var photo = img
         ? '<div class="dish-photo"><span class="dish-photo-fb" aria-hidden="true">🍳</span><img src="' + esc(img) + '" alt="' + esc(name) + ' 사진" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.classList.add(\'is-fail\')"></div>' +
           '<p class="dish-credit">사진: ' + esc(credit || "Wikimedia Commons") + '</p>'
-        : '';
+        : '<div class="dish-photo no-img"><span class="dish-photo-fb" aria-hidden="true">🍳</span></div>';
       var ytHref = "https://www.youtube.com/results?search_query=" + encodeURIComponent(name + " 레시피");
       var ings = (rec.ingredients || []).map(function (g) {
         return '<li>' + esc(g) + '</li>';
