@@ -340,7 +340,7 @@
     .rv-burst { position: fixed; inset: 0; z-index: 8; display: flex; align-items: center; justify-content: center; pointer-events: none; overflow: hidden; }
     .rv-burst[hidden] { display: none; }
     .rv-burst::before { content: ""; position: absolute; inset: -22%; opacity: 0;
-      background: conic-gradient(from 0deg, var(--burst, #3ee6ff) 0 7deg, transparent 7deg 30deg, var(--burst, #3ee6ff) 30deg 37deg, transparent 37deg 60deg);
+      background: conic-gradient(from 0deg, var(--burst, #3ee6ff) 0 7deg, transparent 7deg 30deg, var(--burst2, var(--burst, #3ee6ff)) 30deg 37deg, transparent 37deg 60deg, var(--burst, #3ee6ff) 60deg 67deg, transparent 67deg 90deg, var(--burst2, var(--burst, #3ee6ff)) 90deg 97deg, transparent 97deg 120deg);
       -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, .95) 0 16%, rgba(0, 0, 0, .55) 40%, transparent 70%);
       mask-image: radial-gradient(circle, rgba(0, 0, 0, .95) 0 16%, rgba(0, 0, 0, .55) 40%, transparent 70%); }
     .rv-burst.show::before { animation: burstRays 0.85s cubic-bezier(.1, .8, .2, 1) both; }
@@ -355,6 +355,20 @@
     @keyframes burstLabel { 0% { opacity: 0; transform: scale(.3) rotate(-8deg); } 35% { opacity: 1; transform: scale(1.18) rotate(2deg); } 70% { transform: scale(1); } 100% { opacity: 1; transform: scale(1.06); } }
     .reveal.tier-ultra .rv-burst::before { background: conic-gradient(from 0deg, #ff6ad5 0 7deg, transparent 7deg 30deg, #ffd166 30deg 37deg, transparent 37deg 60deg, #3dffa8 60deg 67deg, transparent 67deg 90deg, #3ee6ff 90deg 97deg, transparent 97deg 120deg, #b985ff 120deg 127deg, transparent 127deg 150deg); }
     .reveal.tier-ultra .rv-burst-core { background: radial-gradient(circle, #fff 0%, #ffd166 28%, #ff6ad5 52%, transparent 74%); }
+    /* 시즌(클래스) 고유 컬러 스포트라이트 — 1.7~2.5s 티저 · 2.5~3.0s 카드 공개 */
+    .reveal[data-season]:not(.tier-big):not(.tier-ultra) { --burst: var(--sc1); --burst2: var(--sc3); }
+    .reveal[data-season]:not(.tier-big):not(.tier-ultra) .rv-bg {
+      background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .04) 0 2px, transparent 2px 60px), radial-gradient(62% 42% at 50% 36%, var(--sc-glow), transparent 72%);
+    }
+    .reveal[data-season].tier-big .rv-bg {
+      background: repeating-linear-gradient(90deg, rgba(90, 160, 255, .05) 0 2px, transparent 2px 60px), radial-gradient(62% 42% at 50% 36%, rgba(255, 196, 77, .30), transparent 72%), radial-gradient(44% 32% at 50% 36%, var(--sc-glow), transparent 70%);
+    }
+    .reveal[data-season].tier-ultra .rv-bg {
+      background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .05) 0 2px, transparent 2px 60px), conic-gradient(from 180deg at 50% 40%, rgba(255, 95, 210, .28), rgba(255, 196, 77, .26), rgba(61, 255, 168, .24), rgba(62, 230, 255, .28), rgba(185, 133, 255, .26), rgba(255, 95, 210, .28)), radial-gradient(44% 32% at 50% 36%, var(--sc-glow), transparent 70%);
+      animation: ultraBg 3s linear infinite;
+    }
+    .reveal[data-season] .rv-flash { background: radial-gradient(circle at 50% 44%, #fff, var(--sc-glow) 34%, transparent 72%); }
+    .reveal[data-season].tier-ultra .rv-flash { background: radial-gradient(circle at 50% 44%, #fff, #b6f1ff 32%, rgba(62, 230, 255, .25) 55%, transparent 75%); }
 
     /* 1.7~2.5s: 티저 워크아웃 (시즌 배지·포지션·OVR·+11 먼저 팡팡) */
     .rv-teaser { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
@@ -367,6 +381,11 @@
       animation: teaserPop 0.4s cubic-bezier(.2, 1.55, .35, 1) both; animation-delay: var(--d, 0ms); }
     .t-chip .s-badge { height: 28px; }
     .t-chip .season { font-size: 16px; padding: 3px 9px; border-radius: 7px; }
+    .rv-teaser[data-season] { background: radial-gradient(58% 42% at 50% 46%, var(--sc-glow), transparent 72%); border-radius: 18px; }
+    .rv-teaser[data-season] .teaser-cap { color: var(--sc-soft); text-shadow: 0 0 14px var(--sc-glow); }
+    .rv-teaser[data-season] .t-chip { border-color: var(--sc-line); box-shadow: 0 0 22px var(--sc-glow), inset 0 0 18px var(--sc-glow); }
+    .rv-teaser[data-season] .t-chip.tc-lv { box-shadow: 0 0 22px var(--sc-glow), 0 0 18px rgba(255, 190, 80, .55); }
+    .rv-teaser[data-season] .tc-season .s-badge { height: 34px; filter: drop-shadow(0 0 8px var(--sc-glow)) drop-shadow(0 0 2px rgba(255, 255, 255, .6)); }
     .t-chip.tc-pos { color: #ffe08a; border-color: rgba(255, 224, 138, 0.55); font-size: 24px; }
     .t-chip.tc-ovr { color: #7df0ff; border-color: rgba(62, 230, 255, 0.65); font-size: 28px; text-shadow: 0 0 16px rgba(62, 230, 255, .55); }
     .t-chip.tc-ovr small { font-size: 12px; font-weight: 800; color: #a9c1ee; letter-spacing: 0; }
@@ -401,6 +420,14 @@
     .rv-banner.t-ultra { color: #24002a; background: linear-gradient(90deg, #ff8ae0, #ffd166 35%, #7dffcf 65%, #7ad7ff); box-shadow: 0 0 30px rgba(255, 106, 213, 0.8); animation: bannerPulse 0.9s ease-in-out infinite; }
     @keyframes bannerPulse { 50% { transform: scale(1.035); } }
     .rv-hero { display: flex; justify-content: center; width: 100%; }
+    .rv-hero[data-season] { background: radial-gradient(46% 54% at 50% 50%, var(--sc-glow), transparent 72%); }
+    .rv-hero[data-season] .flipback {
+      border-color: var(--sc-line);
+      box-shadow: 0 0 42px var(--sc-glow), inset 0 0 40px var(--sc-glow);
+      background: repeating-linear-gradient(45deg, var(--sc-ray) 0 8px, transparent 8px 16px), linear-gradient(150deg, var(--sc-bg1) 0%, var(--sc-bg2) 55%, var(--sc-bg3) 100%);
+    }
+    .rv-hero[data-season] .flipback .fb-band { color: var(--sc3); text-shadow: 0 0 12px var(--sc-glow); }
+    .rv-hero[data-season] .flipback .fb-ball { filter: drop-shadow(0 0 14px var(--sc-glow)); }
     .rv-hero:empty { display: none; }
     .rv-extra { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; width: 100%; }
     .rv-extra:empty { display: none; }
@@ -459,6 +486,61 @@
       background: linear-gradient(165deg, #3a1754 0%, #1c0f3c 45%, #0b1230 100%);
     }
     .card.t-ultra::after { border-color: rgba(255, 255, 255, 0.28); }
+    /* ---------- 시즌(클래스)별 카드 테마 — 배경 그라디언트·광선·워터마크·광채 ---------- */
+    .card[data-season] {
+      background: linear-gradient(170deg, var(--sc-bg1) 0%, var(--sc-bg2) 56%, var(--sc-bg3) 100%);
+      border-color: var(--sc-line);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, .5), 0 0 16px var(--sc-glow);
+    }
+    .card[data-season]::before {
+      background: radial-gradient(90% 55% at 50% 0%, var(--sc-glow), transparent 70%), radial-gradient(75% 42% at 50% 100%, var(--sc-glow), transparent 74%);
+      opacity: .58;
+    }
+    .card[data-season]::after { border-color: var(--sc-line); opacity: .5; }
+    .card[data-season].t-rare { box-shadow: 0 8px 20px rgba(0, 0, 0, .5), 0 0 16px var(--sc-glow), 0 0 24px var(--tier-glow); }
+    .card[data-season].t-big {
+      border-color: #ffd77a;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, .5), 0 0 24px var(--tier-glow), 0 0 46px rgba(255, 196, 77, .38), inset 0 0 18px var(--sc-glow);
+    }
+    .card[data-season].t-big::before {
+      background: radial-gradient(90% 55% at 50% 0%, var(--tier-glow), transparent 70%), radial-gradient(75% 42% at 50% 100%, var(--sc-glow), transparent 72%);
+      opacity: .85;
+    }
+    .card[data-season].t-ultra {
+      border: 2px solid #ff8ae0;
+      box-shadow: 0 0 28px rgba(255, 106, 213, .72), 0 0 58px rgba(255, 196, 77, .34), inset 0 0 24px rgba(255, 106, 213, .22), 0 0 20px var(--sc-glow);
+    }
+    .card[data-season].t-ultra::before {
+      background: conic-gradient(from 0deg at 50% 42%, rgba(255, 95, 210, .30), rgba(255, 196, 77, .28), rgba(61, 255, 168, .24), rgba(62, 230, 255, .28), rgba(185, 133, 255, .28), rgba(255, 95, 210, .30));
+      opacity: .8;
+      animation: ultraBg 2.8s linear infinite;
+    }
+    .card[data-season].t-ultra::after { border-color: rgba(255, 255, 255, .28); }
+    .c-wm { position: absolute; inset: 0; z-index: -1; pointer-events: none; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: inherit; }
+    .c-wm::before { content: ""; position: absolute; inset: -40%;
+      background: repeating-conic-gradient(from 0deg at 50% 50%, var(--sc-ray) 0 2.2deg, transparent 2.2deg 13deg);
+      -webkit-mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, .95) 0 14%, rgba(0, 0, 0, .45) 42%, transparent 70%);
+      mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, .95) 0 14%, rgba(0, 0, 0, .45) 42%, transparent 70%); }
+    .c-wm b { position: relative; font-size: 40px; line-height: 1; font-weight: 900; font-style: italic; letter-spacing: -1.5px; white-space: nowrap; color: var(--sc3); opacity: .11; transform: rotate(-14deg) translateY(6%); text-shadow: 0 0 16px var(--sc-glow); }
+    .card.hero .c-wm b { font-size: 86px; letter-spacing: -4px; opacity: .12; }
+    .rv-grid .card .c-wm b, .rv-extra .card .c-wm b { font-size: 30px; letter-spacing: -.5px; }
+    .card[data-season] .s-badge { filter: drop-shadow(0 0 5px var(--sc-glow)) drop-shadow(0 0 2px rgba(255, 255, 255, .5)); }
+    .card[data-season] .c-ovr b { text-shadow: 0 2px 6px rgba(0, 0, 0, .65), 0 0 14px var(--sc-glow); }
+    .card[data-season] .c-emblem { background: radial-gradient(circle at 34% 30%, #ffffff22, #00000055), linear-gradient(150deg, var(--sc1), var(--sc2)); box-shadow: inset 0 0 12px rgba(0, 0, 0, .45), 0 0 14px var(--sc-glow); }
+    .card[data-season] .c-rank { color: var(--sc-soft); }
+    .card[data-season] .c-name { text-shadow: 0 1px 6px var(--sc-glow); }
+    .card[data-season] .c-pay { border-color: var(--sc-line); color: var(--sc-soft); }
+    .card[data-season]:not(.t-big):not(.t-ultra) .c-price { color: var(--sc-soft); }
+    .card[data-season] .c-tier { border-color: var(--sc1); color: var(--sc1); }
+    .card[data-season].t-big .c-tier, .card[data-season].t-ultra .c-tier { border-color: var(--tier); color: var(--tier); }
+    /* TOP 10 · 최근 기록 · 전체 확률표 행에도 클래스 색 일관되게 */
+    .top-row[data-season] { box-shadow: inset 3px 0 0 var(--sc1), inset 0 0 22px -12px var(--sc-glow); }
+    .hist-row[data-season] { box-shadow: inset 3px 0 0 var(--sc1); }
+    .plist-row[data-season] { box-shadow: inset 2px 0 0 var(--sc1); }
+    .top-row[data-season] .top-face, .hist-row[data-season] .hist-face { border-color: var(--sc-line); background: radial-gradient(circle at 35% 30%, var(--sc1), var(--sc-bg2)); }
+    .top-row[data-season] .top-sub, .hist-row[data-season] .hist-line2 { color: var(--sc-soft); }
+    .top-row .s-badge.top-badge, .hist-row .s-badge.hist-badge { filter: drop-shadow(0 0 4px var(--sc-glow, rgba(255, 255, 255, .4))); }
+    .plist-row[data-season] .p-meta { color: var(--sc-soft); opacity: .9; }
     .c-top { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 3px; }
     .season {
       font-size: 8px; font-weight: 900; letter-spacing: -0.2px; padding: 1px 4px; border-radius: 4px;
@@ -482,6 +564,26 @@
     .s-ch { background: linear-gradient(90deg, #b8f7ff, #1d8bb3); color: #032430; }
     .s-fac { background: linear-gradient(90deg, #d3e8a1, #799b2a); color: #1d2900; }
     .s-no7 { background: linear-gradient(90deg, #ffd0f0, #c23a96); color: #fff; }
+    /* ---------- 18개 클래스(시즌) 고유 카드 테마 토큰 ---------- */
+    [data-season="dr"] { --sc1: #ff4d63; --sc2: #8e0f26; --sc3: #e8c56a; --sc-bg1: #5b0d20; --sc-bg2: #280710; --sc-bg3: #13050a; --sc-glow: rgba(255, 77, 99, .58); --sc-line: rgba(255, 120, 135, .85); --sc-soft: #ffd5db; --sc-ray: rgba(232, 197, 106, .15); }
+    [data-season="uc"] { --sc1: #8fb4ff; --sc2: #1b2440; --sc3: #e6d7a3; --sc-bg1: #1c2748; --sc-bg2: #0c1122; --sc-bg3: #070a14; --sc-glow: rgba(143, 180, 255, .48); --sc-line: rgba(230, 215, 163, .78); --sc-soft: #e9efff; --sc-ray: rgba(230, 215, 163, .13); }
+    [data-season="26up"] { --sc1: #25e0a4; --sc2: #0a5148; --sc3: #c9f5c0; --sc-bg1: #0d4a42; --sc-bg2: #062421; --sc-bg3: #041413; --sc-glow: rgba(37, 224, 164, .50); --sc-line: rgba(120, 255, 210, .80); --sc-soft: #c9ffee; --sc-ray: rgba(201, 245, 192, .13); }
+    [data-season="26kb"] { --sc1: #4b8bff; --sc2: #14317a; --sc3: #eef4ff; --sc-bg1: #16377f; --sc-bg2: #0a1a42; --sc-bg3: #060f26; --sc-glow: rgba(75, 139, 255, .55); --sc-line: rgba(190, 215, 255, .85); --sc-soft: #dce9ff; --sc-ray: rgba(255, 255, 255, .13); }
+    [data-season="spt"] { --sc1: #ff9a3c; --sc2: #5a3a1c; --sc3: #ffcf8a; --sc-bg1: #3a2a1c; --sc-bg2: #1c1612; --sc-bg3: #100c09; --sc-glow: rgba(255, 154, 60, .50); --sc-line: rgba(255, 180, 110, .82); --sc-soft: #ffe2c2; --sc-ray: rgba(255, 207, 138, .14); }
+    [data-season="26fsl"] { --sc1: #ffd83a; --sc2: #6a5210; --sc3: #fff3a8; --sc-bg1: #2a2408; --sc-bg2: #12100a; --sc-bg3: #080705; --sc-glow: rgba(255, 216, 58, .50); --sc-line: rgba(255, 225, 110, .85); --sc-soft: #fff5c4; --sc-ray: rgba(255, 243, 168, .15); }
+    [data-season="ptg"] { --sc1: #b46bff; --sc2: #6a1e7a; --sc3: #f4b6a6; --sc-bg1: #3d1460; --sc-bg2: #1d0a38; --sc-bg3: #10061f; --sc-glow: rgba(180, 107, 255, .55); --sc-line: rgba(240, 170, 220, .82); --sc-soft: #f3dcff; --sc-ray: rgba(244, 182, 166, .14); }
+    [data-season="tk"] { --sc1: #2f6fe8; --sc2: #b51d38; --sc3: #ffffff; --sc-bg1: #1b3a86; --sc-bg2: #3a1226; --sc-bg3: #120a16; --sc-glow: rgba(90, 140, 255, .52); --sc-line: rgba(255, 255, 255, .78); --sc-soft: #eef2ff; --sc-ray: rgba(255, 255, 255, .14); }
+    [data-season="wg"] { --sc1: #b9c6dc; --sc2: #3a4558; --sc3: #e0bd6e; --sc-bg1: #39445a; --sc-bg2: #1a2030; --sc-bg3: #0d111a; --sc-glow: rgba(185, 198, 220, .45); --sc-line: rgba(224, 189, 110, .78); --sc-soft: #eef2fa; --sc-ray: rgba(224, 189, 110, .13); }
+    [data-season="25ucl"] { --sc1: #49b6ff; --sc2: #0d2a7a; --sc3: #d8e8ff; --sc-bg1: #0e2a72; --sc-bg2: #06143c; --sc-bg3: #030a20; --sc-glow: rgba(73, 182, 255, .55); --sc-line: rgba(160, 220, 255, .82); --sc-soft: #d6efff; --sc-ray: rgba(216, 232, 255, .15); }
+    [data-season="26hr"] { --sc1: #ff7a45; --sc2: #8a2a1c; --sc3: #ffc98f; --sc-bg1: #5a1f22; --sc-bg2: #1a1630; --sc-bg3: #0c0a1a; --sc-glow: rgba(255, 122, 69, .55); --sc-line: rgba(255, 160, 110, .82); --sc-soft: #ffe0cc; --sc-ray: rgba(255, 201, 143, .14); }
+    [data-season="26pla"] { --sc1: #d6e0ee; --sc2: #4a5364; --sc3: #ffffff; --sc-bg1: #3d4658; --sc-bg2: #1b2029; --sc-bg3: #0b0d12; --sc-glow: rgba(214, 224, 238, .42); --sc-line: rgba(230, 238, 250, .80); --sc-soft: #f2f6fc; --sc-ray: rgba(255, 255, 255, .13); }
+    [data-season="ws"] { --sc1: #ff9d3c; --sc2: #5a3a8a; --sc3: #ffd98a; --sc-bg1: #3a1f5e; --sc-bg2: #1d1236; --sc-bg3: #0c0818; --sc-glow: rgba(255, 157, 60, .52); --sc-line: rgba(255, 190, 120, .82); --sc-soft: #ffe6c8; --sc-ray: rgba(255, 217, 138, .14); }
+    [data-season="25dp"] { --sc1: #8a7bff; --sc2: #392a8f; --sc3: #d0d0ff; --sc-bg1: #2a2266; --sc-bg2: #131038; --sc-bg3: #08061c; --sc-glow: rgba(138, 123, 255, .55); --sc-line: rgba(200, 195, 255, .82); --sc-soft: #e4e2ff; --sc-ray: rgba(208, 208, 255, .14); }
+    [data-season="dcb"] { --sc1: #ff5a6e; --sc2: #7a1c2e; --sc3: #8fd6ff; --sc-bg1: #4a1524; --sc-bg2: #13203a; --sc-bg3: #080d1c; --sc-glow: rgba(255, 90, 110, .52); --sc-line: rgba(255, 140, 155, .82); --sc-soft: #ffe0e6; --sc-ray: rgba(143, 214, 255, .15); }
+    [data-season="ch"] { --sc1: #2fc4e0; --sc2: #0b4d63; --sc3: #ffd77a; --sc-bg1: #0c4258; --sc-bg2: #06222e; --sc-bg3: #031018; --sc-glow: rgba(47, 196, 224, .52); --sc-line: rgba(120, 225, 245, .82); --sc-soft: #cdfffa; --sc-ray: rgba(255, 215, 122, .14); }
+    [data-season="fac"] { --sc1: #a8c83a; --sc2: #4a5a14; --sc3: #f7f0c4; --sc-bg1: #2f3a10; --sc-bg2: #161c08; --sc-bg3: #0a0d05; --sc-glow: rgba(168, 200, 58, .50); --sc-line: rgba(200, 225, 120, .82); --sc-soft: #f4f8d6; --sc-ray: rgba(247, 240, 196, .13); }
+    [data-season="no7"] { --sc1: #ff5cb8; --sc2: #8a1a68; --sc3: #ffd0ee; --sc-bg1: #4a1040; --sc-bg2: #240a26; --sc-bg3: #100512; --sc-glow: rgba(255, 92, 184, .55); --sc-line: rgba(255, 150, 220, .82); --sc-soft: #ffe1f4; --sc-ray: rgba(255, 208, 238, .14); }
+    .season[hidden] { display: none !important; }
     .lv {
       font-size: 8.5px; font-weight: 900; padding: 2px 5px; border-radius: 5px; white-space: nowrap;
       background: linear-gradient(90deg, #ffeaa8, #ffb347); color: #3a2100;
@@ -494,7 +596,7 @@
     .c-ovr b { font-size: 27px; font-weight: 900; letter-spacing: -1px; color: #fff; text-shadow: 0 2px 6px rgba(0, 0, 0, .65), 0 0 12px var(--tier-glow); }
     .c-ovr i { font-size: 11px; font-weight: 900; font-style: normal; color: #ffe08a; letter-spacing: .1px; }
     .c-season { display: inline-flex; align-items: center; gap: 3px; max-width: 100%; }
-    .s-badge { height: 15px; width: auto; object-fit: contain; flex: 0 0 auto; filter: drop-shadow(0 0 4px rgba(255, 255, 255, .4)); }
+    .s-badge { height: 16px; width: auto; max-width: 100%; object-fit: contain; flex: 0 0 auto; filter: drop-shadow(0 0 4px rgba(255, 255, 255, .4)); }
     .s-badge.hide { display: none; }
     .c-badges { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; flex: 0 0 auto; }
     .c-pay { font-size: 7.5px; font-weight: 800; padding: 1px 4px; border-radius: 4px; background: rgba(6, 12, 28, .72); border: 1px solid rgba(116, 170, 255, .35); color: #bcd4ff; white-space: nowrap; }
@@ -533,7 +635,7 @@
     .card.hero .c-head { padding: 0 2px; }
     .card.hero .c-ovr b { font-size: 44px; letter-spacing: -1.5px; }
     .card.hero .c-ovr i { font-size: 17px; }
-    .card.hero .s-badge { height: 23px; }
+    .card.hero .s-badge { height: 24px; }
     .card.hero .season { font-size: 11px; padding: 2px 7px; border-radius: 6px; }
     .card.hero .lv { font-size: 12px; padding: 3px 8px; border-radius: 7px; }
     .card.hero .c-pay { font-size: 10px; padding: 2px 7px; border-radius: 6px; }
@@ -551,7 +653,7 @@
     .rv-extra .card { width: 104px; aspect-ratio: 3 / 4; padding: 5px 4px 4px; border-radius: 12px; }
     .rv-extra .card .c-ovr b { font-size: 16px; }
     .rv-extra .card .c-ovr i { font-size: 8px; }
-    .rv-extra .card .s-badge { height: 10px; }
+    .rv-extra .card .s-badge { height: 14px; }
     .rv-extra .card .season { font-size: 6.5px; padding: 1px 3px; }
     .rv-extra .card .lv { font-size: 7.5px; padding: 1px 4px; }
     .rv-extra .card .c-pay { font-size: 6px; padding: 0 3px; }
@@ -567,7 +669,7 @@
     .rv-grid .card { aspect-ratio: 3 / 4; padding: 5px 3px 4px; border-radius: 12px; }
     .rv-grid .card .c-ovr b { font-size: 17px; }
     .rv-grid .card .c-ovr i { font-size: 8px; }
-    .rv-grid .card .s-badge { height: 10px; }
+    .rv-grid .card .s-badge { height: 15px; }
     .rv-grid .card .season { font-size: 6.5px; padding: 1px 3px; }
     .rv-grid .card .lv { font-size: 7.5px; padding: 1px 4px; }
     .rv-grid .card .c-pay { font-size: 6px; padding: 0 3px; }
@@ -854,8 +956,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js?v=2"></script>
-  <script src="engine.js?v=2"></script>
+  <script src="data.js?v=3"></script>
+  <script src="engine.js?v=3"></script>
   <script>
   (function () {
     "use strict";
@@ -907,16 +1009,23 @@
       var sm = seasonMetaFor(code);
       var img = c.seasonImg || (sm && sm.img) || "";
       var label = c.seasonLabel || (sm && DATA.seasons && DATA.seasons[code]) || code;
+      /* 공식 클래스 배지 이미지 1개만 표시 — 이미지 로딩 실패 시에만 텍스트 배지 폴백 */
+      var fb = '<span class="season' + (code ? " s-" + esc(code) : "") + ' s-fb"' + (img ? " hidden" : "") + '>' + esc(label) + '</span>';
       return '<span class="c-season">' +
         (img ? '<img class="s-badge" src="' + esc(img) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">' : '') +
-        '<span class="season' + (code ? " s-" + esc(code) : "") + '">' + esc(label) + '</span></span>';
+        fb + '</span>';
     }
     /* 이미지 폴백: playersAction/p{spid}.png → players/p{spid}.png → players/p{pid}.png → 이니셜 엠블럼 */
     (function attachImgFallbacks() {
       document.addEventListener("error", function (ev) {
         var img = ev.target;
         if (!img || img.tagName !== "IMG") return;
-        if (img.classList.contains("s-badge")) { img.classList.add("hide"); return; }
+        if (img.classList.contains("s-badge")) {
+          img.classList.add("hide");
+          var fb = img.nextElementSibling;
+          if (fb && fb.classList.contains("s-fb")) fb.hidden = false;
+          return;
+        }
         if (!img.classList.contains("c-face-img")) return;
         var step = Number(img.getAttribute("data-step") || 0) + 1;
         var spid = img.getAttribute("data-spid"), pid = img.getAttribute("data-pid");
@@ -1175,16 +1284,19 @@
         var sub = "", badge = "";
         var packShort = c.packId ? (packById[c.packId] ? packById[c.packId].short : c.packId) : "";
         if (c.kind === "player") {
+          var sn = c.seasonCode || "";
           var sm = seasonMetaFor(c.seasonCode);
           var badgeImg = c.seasonImg || (sm && sm.img) || "";
           var seasonTxt = c.seasonLabel || c.season || "";
-          if (badgeImg) badge = '<img class="s-badge top-badge" src="' + esc(badgeImg) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">';
+          var fbSpan = '<span class="season' + (sn ? " s-" + esc(sn) : "") + ' s-fb"' + (badgeImg ? " hidden" : "") + '>' + esc(seasonTxt) + '</span>';
+          badge = (badgeImg ? '<img class="s-badge top-badge" src="' + esc(badgeImg) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">' : '') + fbSpan;
           sub = [seasonTxt, c.lv || "11강", c.pay ? "급여 " + c.pay : "", packShort].filter(Boolean).join(" · ");
         } else if (c.kind === "bp") sub = "BP 카드 · " + packShort;
         else if (c.kind === "sugar") sub = "눈꽃 설탕 환산 · " + packShort;
         var tierKey = eng.tierOf(c.value).key;
         var ovrTxt = (c.kind === "player" && c.ovr) ? ' <span class="top-ovr">OVR ' + esc(c.ovr) + (c.pos ? " " + esc(c.pos) : "") + '</span>' : "";
-        return '<div class="top-row r' + (i + 1) + '">' +
+        var rowSeason = (c.kind === "player" && c.seasonCode) ? ' data-season="' + esc(c.seasonCode) + '"' : "";
+        return '<div class="top-row r' + (i + 1) + '"' + rowSeason + '>' +
           '<span class="top-rank">' + (i + 1) + '</span>' +
           miniFaceHTML(c, "top-face") +
           '<span class="top-info"><span class="top-name"><span class="tier-dot t-' + tierKey + '"></span>' + esc(c.name) + ovrTxt + '</span><span class="top-sub">' + badge + '<span>' + esc(sub) + '</span></span></span>' +
@@ -1205,9 +1317,12 @@
         var best = h.best || { name: "?", value: 0, kind: "player" };
         var bestTxt = best.name + " " + fmtBP(best.value);
         var sm = seasonMetaFor(best.season);
+        var bsn = best.season || "";
         var badgeImg = best.seasonImg || (sm && sm.img) || "";
-        var badge = badgeImg ? '<img class="s-badge hist-badge" src="' + esc(badgeImg) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">' : "";
-        return '<div class="hist-row">' +
+        var hLabel = best.seasonLabel || (DATA.seasons && DATA.seasons[bsn]) || bsn;
+        var badge = (badgeImg ? '<img class="s-badge hist-badge" src="' + esc(badgeImg) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">' : '') +
+          (bsn || hLabel ? '<span class="season s-' + esc(bsn) + ' s-fb"' + (badgeImg ? " hidden" : "") + '>' + esc(hLabel) + '</span>' : "");
+        return '<div class="hist-row"' + (bsn ? ' data-season="' + esc(bsn) + '"' : "") + '>' +
           '<div class="hist-main">' +
             '<div class="hist-line1"><span class="hist-pack">' + esc(p ? p.short : h.packId) + ' ×' + h.n + '</span><span class="hist-time">' + fmtTime(h.at) + '</span></div>' +
             '<div class="hist-line2">최고 카드 ' + miniFaceHTML(best, "hist-face") + badge + '<span class="tier-dot t-' + eng.tierOf(best.value).key + '"></span><span>' + esc(bestTxt) + (best.kind === "player" && best.ovr ? " · OVR " + best.ovr + (best.pos ? " " + best.pos : "") : "") + '</span></div>' +
@@ -1266,7 +1381,8 @@
           '<div class="c-sub">환산 ' + fmtBP(c.value) + ' BP' + (partsTxt ? '<br>' + partsTxt : '') + '</div>' +
           '<div class="c-tier">' + esc(c.tierLabel || "") + '</div>';
       }
-      return '<div class="' + cls + animCls + '"' + style + '>' + inner + '</div>';
+      return '<div class="' + cls + animCls + '"' + (c.kind === "player" && c.season ? ' data-season="' + esc(c.season) + '"' : "") + style + '>' + inner +
+        (c.kind === "player" && c.season ? '<span class="c-wm" aria-hidden="true"><b>' + esc(c.seasonLabel || (DATA.seasons && DATA.seasons[c.season]) || c.season) + '</b></span>' : "") + '</div>';
     }
 
     /* ---------- 개봉 ---------- */
@@ -1291,6 +1407,13 @@
       el.reveal.classList.remove("tier-common", "tier-rare", "tier-big", "tier-ultra");
       if (tier) el.reveal.classList.add("tier-" + tier);
     }
+    /* 뽑힌 선수의 클래스(시즌) 고유 컬러를 개봉 연출(스포트라이트·티저·플립 오라)에 동기화 */
+    function setRevealSeason(code) {
+      [el.reveal, el.rvTeaser, el.rvHero].forEach(function (n) {
+        if (!n) return;
+        if (code) n.setAttribute("data-season", code); else n.removeAttribute("data-season");
+      });
+    }
 
     function startDraw(count) {
       if (rv.active) return;
@@ -1310,7 +1433,9 @@
 
       el.reveal.classList.remove("flashing", "faded");
       setRevealTierClass(null);
-      el.reveal.style.setProperty("--burst", TIER_COLOR[rv.tier] || "#3ee6ff");
+      setRevealSeason(rv.best.kind === "player" ? (rv.best.season || "") : "");
+      if (rv.tier === "big" || rv.tier === "ultra") el.reveal.style.setProperty("--burst", TIER_COLOR[rv.tier] || "#3ee6ff");
+      else el.reveal.style.removeProperty("--burst");
       el.rvFx.innerHTML = "";
       el.rvPack.hidden = false;
       el.rvPack.classList.remove("charging");
@@ -1371,7 +1496,7 @@
         var lvTxt = b.lv === "11강" ? "+11" : (b.lv || "+11");
         html += '<span class="t-chip tc-season" style="--d:0ms">' +
           (badgeImg ? '<img class="s-badge" src="' + esc(badgeImg) + '" alt="" referrerpolicy="no-referrer">' : '') +
-          '<span class="season s-' + esc(b.season) + '">' + esc(b.seasonLabel || b.season || "") + '</span></span>';
+          '<span class="season s-' + esc(b.season) + ' s-fb"' + (badgeImg ? " hidden" : "") + '>' + esc(b.seasonLabel || b.season || "") + '</span></span>';
         if (b.pos) html += '<span class="t-chip tc-pos" style="--d:130ms">' + esc(b.pos) + '</span>';
         if (b.ovr) html += '<span class="t-chip tc-ovr" style="--d:260ms"><small>OVR</small>' + esc(b.ovr) + '</span>';
         html += '<span class="t-chip tc-lv" style="--d:390ms">' + esc(lvTxt) + '</span>';
@@ -1440,12 +1565,13 @@
       applyBanner(rv.tier);
       if (rv.count === 1) {
         var extras = rv.cards.filter(function (c) { return c !== best; }).sort(function (a, b) { return b.value - a.value; });
+        if (best.kind === "player" && best.season) el.rvHero.setAttribute("data-season", best.season); else el.rvHero.removeAttribute("data-season");
         el.rvExtra.innerHTML = extras.map(function (c, i) {
           return cardHTML(c, { anim: "pop", delay: 60 + i * 90 });
         }).join("");
         el.rvGrid.innerHTML = "";
       } else {
-        el.rvHero.innerHTML = "";
+        el.rvHero.innerHTML = ""; el.rvHero.removeAttribute("data-season");
         el.rvExtra.innerHTML = "";
         var sorted = rv.cards.slice().sort(function (a, b) { return a.value - b.value || (a.kind === "bp" ? -1 : 1); });
         var step = sorted.length > 25 ? 45 : (sorted.length > 12 ? 65 : 95);
@@ -1481,12 +1607,13 @@
       if (rv.count === 1) {
         var hero = best;
         var extras = rv.cards.filter(function (c) { return c !== hero; }).sort(function (a, b) { return b.value - a.value; });
+        if (hero.kind === "player" && hero.season) el.rvHero.setAttribute("data-season", hero.season); else el.rvHero.removeAttribute("data-season");
         el.rvHero.innerHTML = cardHTML(hero, { hero: true, eager: true });
         el.rvExtra.innerHTML = extras.map(function (c) { return cardHTML(c, {}); }).join("");
         el.rvGrid.innerHTML = "";
       } else {
         var sorted = rv.cards.slice().sort(function (a, b) { return a.value - b.value || (a.kind === "bp" ? -1 : 1); });
-        el.rvHero.innerHTML = ""; el.rvExtra.innerHTML = "";
+        el.rvHero.innerHTML = ""; el.rvHero.removeAttribute("data-season"); el.rvExtra.innerHTML = "";
         el.rvGrid.innerHTML = sorted.map(function (c) {
           var isBest = c === best && rv.count >= 5;
           return cardHTML(c, { best: isBest });
@@ -1533,6 +1660,8 @@
       rv.active = false; rv.phase = "idle";
       el.reveal.hidden = true;
       el.reveal.classList.remove("tier-common", "tier-rare", "tier-big", "tier-ultra", "flashing", "faded");
+      setRevealSeason("");
+      el.reveal.style.removeProperty("--burst");
       el.rvPack.classList.remove("charging");
       el.rvBurst.classList.remove("show"); el.rvBurst.hidden = true;
       el.rvTeaser.hidden = true;
@@ -1661,10 +1790,11 @@
 
     function probPoolRowHTML(r) {
       var isLt = r.probLabel.indexOf("<") === 0;
-      return '<div class="plist-row">' +
+      return '<div class="plist-row"' + (r.season ? ' data-season="' + esc(r.season) + '"' : "") + '>' +
         '<span class="p-rk">' + r.rank + '</span>' +
         '<span class="p-who">' +
           '<span class="p-line1">' + (r.seasonImg ? '<img class="s-badge" src="' + esc(r.seasonImg) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">' : "") +
+            '<span class="season s-' + esc(r.season) + ' s-fb"' + (r.seasonImg ? " hidden" : "") + '>' + esc(r.seasonLabel) + '</span>' +
             '<span class="p-name">' + esc(r.name) + '</span></span>' +
           '<span class="p-meta">' + esc([r.seasonLabel, r.pos, r.ovr ? "OVR " + r.ovr : "", r.pay ? "급여 " + r.pay : ""].filter(Boolean).join(" · ")) + '</span>' +
         '</span>' +
