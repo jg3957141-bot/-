@@ -12,7 +12,7 @@
      ------------------------------------------------------------------------ */
   const SITE_CONFIG = {
     siteName: "피키 오락실",
-    tagline: "오목 조목(알까기 포함)과 윷놀이 한판 — 한 곳에서 골라 바로 플레이!",
+    tagline: "오목 조목(알까기 포함) · 윷놀이 한판 · FC 카드팩 시뮬 — 한 곳에서 골라 바로 플레이!",
   };
 
   /* ------------------------------------------------------------------------
@@ -21,6 +21,7 @@
   const CATEGORIES = [
     { id: "all", label: "전체", icon: "🎮" },
     { id: "board", label: "보드/두뇌", icon: "🧠" },
+    { id: "sports", label: "스포츠/시뮬", icon: "⚽" },
   ];
 
   /* ------------------------------------------------------------------------
@@ -40,7 +41,7 @@
        players     : 인원/모드 표시
        tags        : 검색에 쓰이는 태그
        url         : 사이트 루트 기준 게임 파일 경로
-       cover       : 커버 그림 종류 ("omok" | "yutnori" | "generic")
+       cover       : 커버 그림 종류 ("omok" | "yutnori" | "fcpacks" | "generic")
        accent      : 카드 대표 색상
        accent2     : 카드 보조 색상
      ------------------------------------------------------------------------ */
@@ -76,6 +77,22 @@
       cover: "yutnori",
       accent: "#f2c14e",
       accent2: "#c0392b",
+    },
+    {
+      id: "fc-pack-sim",
+      title: "FC 카드팩 시뮬",
+      category: "sports",
+      badge: "⚽ 스포츠",
+      desc: "12/23 신규 패키지 4종(반반 BP 포함)과 인기 기존 패키지 가상 개봉! 1·5·10연, 본전 계산기, 인생 카드 TOP 10.",
+      details:
+        "FC 온라인 2026-12-23 판매 중인 신규 패키지 — [9~11월] DR, 26KB, 26UP, UC Top Price 210 (11강, 117+), [5~7월] SPT, 26FSL, PTG, TK Top Price 140 (11강, 112+), [2~4월] WG, 25UCL, 26HEROES Top Price 135 (11강, 109+), 행운의 반반 BP 카드 (1억 or 3억 각 50%) + 미니 보너스팩 — 과 인기 기존 패키지(눈꽃 설탕 단지, [11강 20%] 11강팩 or BP 상자 패키지)를 가상 FC로 개봉해 보는 비공식 팬 시뮬레이터입니다. 확률·시세는 2026-12-23 공개 공시(넥슨 확률형 아이템 공시 · 피온랩 12.23 12:07 시세)를 참고했고, 실제 결제·게임 재화·계정 연결은 없습니다. 1회·5연·10연 개봉 연출(티어별 블루/퍼플/골드/무지개), 효과음, 수수료(40% · 쿠폰) 토글 본전 계산기, 인생 카드 TOP 10, 최근 개봉 기록을 지원하며 데이터는 이 브라우저에만 저장됩니다. 단독 PWA(홈 화면 설치)로도 열 수 있어요.",
+      howto: "패키지를 고르고 1회·5연·10연 까기를 누르세요. 개봉 연출 중 화면을 탭하면 바로 결과로 넘어갑니다. 확률표 보기로 패키지별 공시 확률을 확인하고, 본전 계산기에서 수수료·쿠폰을 바꿔 실제 회수 BP와 회수율을 볼 수 있습니다.",
+      players: "1인 · 가상 개봉",
+      tags: ["FC온라인", "카드팩", "시뮬레이터", "패키지", "개봉", "월드클래스", "PWA", "오락실"],
+      url: "games/fc-pack-sim/index.html",
+      cover: "fcpacks",
+      accent: "#ffc44d",
+      accent2: "#3ee6ff",
     },
 
   ];
@@ -263,6 +280,41 @@
         '<g transform="rotate(24 306 56)"><rect x="298" y="10" width="16" height="86" rx="8" fill="#8F5F2E" stroke="#4E2F12" stroke-width="2.5"/><rect x="301.5" y="10" width="6" height="86" rx="3" fill="#D7A96C" opacity=".65"/></g>' +
         '<g transform="rotate(46 344 74)"><rect x="336" y="30" width="16" height="84" rx="8" fill="url(#yutStick)" stroke="#8A5A2B" stroke-width="2.5"/></g>' +
         '<text x="200" y="238" text-anchor="middle" font-family="Jua, Hakmlet, sans-serif" font-size="17" letter-spacing="4" fill="#F2C14E">YUTNORI</text>';
+    } else if (kind === "fcpacks") {
+      let stripes = "";
+      for (let sx = 20; sx < 400; sx += 40) {
+        stripes += '<line x1="' + sx + '" y1="0" x2="' + sx + '" y2="250" stroke="#6ebeff" stroke-opacity=".07" stroke-width="2"/>';
+      }
+      inner =
+        '<defs>' +
+          '<radialGradient id="fcGlow" cx="50%" cy="42%" r="62%">' +
+            '<stop offset="0" stop-color="#3ee6ff" stop-opacity=".34"/><stop offset="1" stop-color="#3ee6ff" stop-opacity="0"/>' +
+          '</radialGradient>' +
+          '<linearGradient id="fcGold" x1="0" y1="0" x2="1" y2="1">' +
+            '<stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#dd861c"/>' +
+          '</linearGradient>' +
+        '</defs>' +
+        '<rect width="400" height="250" fill="#081022"/>' +
+        '<rect width="400" height="250" fill="url(#fcGlow)"/>' +
+        stripes +
+        '<g transform="rotate(10 196 128)">' +
+          '<rect x="150" y="40" width="116" height="160" rx="14" fill="#132a5e" stroke="#3ee6ff" stroke-width="2.5" opacity=".88"/>' +
+        '</g>' +
+        '<g transform="rotate(-6 196 128)">' +
+          '<rect x="132" y="42" width="128" height="172" rx="16" fill="url(#fcGold)" stroke="#fff3cf" stroke-width="3"/>' +
+          '<rect x="137" y="47" width="118" height="38" rx="11" fill="#121c42"/>' +
+          '<text x="196" y="74" font-family="Liberation Sans, Arial, sans-serif" font-weight="900" font-size="24" fill="#ffd166" text-anchor="middle">FC</text>' +
+          '<circle cx="196" cy="130" r="27" fill="#f7faff" stroke="#0f1930" stroke-width="3"/>' +
+          '<polygon points="196,116 209,125 204,141 188,141 183,125" fill="#0f1930"/>' +
+          '<line x1="196" y1="130" x2="163" y2="120" stroke="#0f1930" stroke-width="2.5"/>' +
+          '<line x1="196" y1="130" x2="229" y2="120" stroke="#0f1930" stroke-width="2.5"/>' +
+          '<line x1="196" y1="130" x2="175" y2="156" stroke="#0f1930" stroke-width="2.5"/>' +
+          '<line x1="196" y1="130" x2="217" y2="156" stroke="#0f1930" stroke-width="2.5"/>' +
+          '<circle cx="238" cy="96" r="15" fill="#fff4d0" stroke="#b46e14" stroke-width="2"/>' +
+          '<text x="238" y="101" font-family="Liberation Sans, Arial, sans-serif" font-weight="900" font-size="11" fill="#462600" text-anchor="middle">+11</text>' +
+          '<text x="196" y="187" font-family="Liberation Sans, Arial, sans-serif" font-weight="900" font-size="21" fill="#3c1c00" text-anchor="middle">PACK</text>' +
+        '</g>' +
+        '<text x="340" y="226" font-family="Liberation Sans, Arial, sans-serif" font-size="12" font-weight="800" fill="#3ee6ff" opacity=".9" text-anchor="middle">NEW 12.23</text>';
     } else {
       inner =
         '<rect x="112" y="76" width="176" height="96" rx="44" fill="#22304f" stroke="#5ee7ff" stroke-opacity=".55" stroke-width="3"/>' +
@@ -314,7 +366,7 @@
     const words = siteName.trim().split(/\s+/);
     const firstWord = words.length > 1 ? words[0] : "";
     const restName = words.length > 1 ? words.slice(1).join(" ") : siteName;
-    document.title = siteName + " — 오목 조목 · 윷놀이 한판";
+    document.title = siteName + " — 오목 조목 · 윷놀이 한판 · FC 카드팩 시뮬";
     el.siteName.textContent = siteName;
     el.heroTitle.innerHTML = (firstWord ? '<span class="accent">' + esc(firstWord) + "</span> " : "") + esc(restName);
     el.heroSub.textContent = SITE_CONFIG.tagline;

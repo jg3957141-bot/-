@@ -5,7 +5,7 @@
    - 정적 파일: stale-while-revalidate (캐시 즉시 응답 + 뒤에서 최신본 갱신)
    - 새 CACHE_NAME으로 배포하면 activate에서 구버전 캐시 자동 정리
    ========================================================================== */
-const CACHE_NAME = "piki-arcade-v17";
+const CACHE_NAME = "piki-arcade-v18";
 
 const PRECACHE_URLS = [
   "./",
@@ -53,11 +53,12 @@ self.addEventListener("fetch", (event) => {
   // 외부 CDN(폰트·Ruffle 등)은 서비스 워커가 가로채지 않고 브라우저 기본 처리
   if (url.origin !== self.location.origin) return;
 
-  // 하위 단독 PWA(식탁 백과 /nutrition/, 오목 조목 /games/omok/)는 전용 SW가 맡는다 — 가로채지 않는다.
+  // 하위 단독 PWA(식탁 백과 /nutrition/, 오목 조목 /games/omok/, FC 카드팩 시뮬 /games/fc-pack-sim/)는 전용 SW가 맡는다 — 가로채지 않는다.
   const scopePath = new URL(self.registration.scope).pathname;
   if (
     url.pathname.startsWith(scopePath + "nutrition/") ||
-    url.pathname.startsWith(scopePath + "games/omok/")
+    url.pathname.startsWith(scopePath + "games/omok/") ||
+    url.pathname.startsWith(scopePath + "games/fc-pack-sim/")
   ) {
     return;
   }

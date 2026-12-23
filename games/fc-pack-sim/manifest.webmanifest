@@ -1,0 +1,35 @@
+{
+  "id": "/-/games/fc-pack-sim/",
+  "name": "FC 카드팩 시뮬 — 12/23 신규 패키지 개봉",
+  "short_name": "FC 카드팩",
+  "description": "FC 온라인 2026-12-23 신규 패키지(DR·26KB·26UP·UC Top 210 등)와 인기 기존 패키지를 가상으로 까 보는 비공식 팬 카드팩 시뮬레이터 · 실제 결제/재화 없음",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#060a16",
+  "theme_color": "#060a16",
+  "categories": ["games", "entertainment", "sports"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
