@@ -307,12 +307,12 @@
     .reveal.tier-common .rv-bg { background: repeating-linear-gradient(90deg, rgba(90, 160, 255, 0.05) 0 2px, transparent 2px 60px), radial-gradient(62% 42% at 50% 36%, rgba(74, 168, 255, 0.30), transparent 72%); }
     .reveal.tier-rare .rv-bg { background: repeating-linear-gradient(90deg, rgba(180, 140, 255, 0.06) 0 2px, transparent 2px 60px), radial-gradient(62% 42% at 50% 36%, rgba(185, 133, 255, 0.32), transparent 72%); }
 
-    /* 0.0~1.0s: 팩 흔들림 + 빛이 새어 나옴 */
+    /* 0.0~1.2s: 팩 흔들림 + 빛이 새어 나옴 */
     .rv-phase-pack { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; position: relative; }
     .rv-phase-pack[hidden] { display: none; }
     .rv-charge { position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; opacity: 0; z-index: 0;
       background: radial-gradient(circle, rgba(255, 255, 255, 0.95), var(--burst, #3ee6ff) 32%, transparent 70%); filter: blur(2px); }
-    .rv-phase-pack.charging .rv-charge { animation: chargeGlow 1.0s ease-in forwards; }
+    .rv-phase-pack.charging .rv-charge { animation: chargeGlow 1.2s ease-in forwards; }
     @keyframes chargeGlow { 0% { width: 60px; height: 60px; opacity: .12; } 55% { width: 300px; height: 300px; opacity: .5; } 100% { width: 560px; height: 560px; opacity: .95; } }
     .pack3d {
       width: 186px; height: 232px; border-radius: 16px; position: relative; z-index: 1;
@@ -320,10 +320,10 @@
       filter: drop-shadow(0 0 24px rgba(62, 230, 255, 0.5)) drop-shadow(0 12px 20px rgba(0, 0, 0, 0.55));
       animation: packShake 0.32s ease-in-out infinite;
     }
-    .rv-phase-pack.charging .pack3d { animation: packCharge 1.0s cubic-bezier(.3, .55, .4, 1) forwards; }
+    .rv-phase-pack.charging .pack3d { animation: packCharge 1.2s cubic-bezier(.3, .55, .4, 1) forwards; }
     .pack3d-art { width: 100%; height: 100%; display: block; object-fit: contain; }
     .pack3d::after { content: ""; position: absolute; inset: -14px; border-radius: 40px; background: radial-gradient(circle, var(--burst, rgba(62,230,255,.4)), transparent 66%); opacity: .65; z-index: -1; animation: packPulse 0.8s ease-in-out infinite; }
-    .rv-phase-pack.charging .pack3d::after { animation: packGrow 1.0s ease-in forwards; }
+    .rv-phase-pack.charging .pack3d::after { animation: packGrow 1.2s ease-in forwards; }
     @keyframes packPulse { 50% { transform: scale(1.14); opacity: .8; } }
     @keyframes packGrow { 0% { transform: scale(.9); opacity: .45; } 70% { transform: scale(1.45); opacity: .95; } 100% { transform: scale(1.9); opacity: 1; } }
     @keyframes packShake { 0%, 100% { transform: rotate(-6deg) scale(1); } 50% { transform: rotate(6deg) scale(1.05); } }
@@ -341,7 +341,7 @@
     .rv-tip { margin: 0; font-size: 12px; color: #a9c1ee; text-align: center; line-height: 1.6; position: relative; z-index: 1; }
     .rv-tip span { display: inline-block; margin-top: 4px; font-size: 10.5px; color: var(--dim); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; }
 
-    /* 0.9~1.7s: 팩 터짐 + 티어 색상 빛 폭발 */
+    /* 1.2~2.0s: 팩 터짐 + 티어 색상 빛 폭발 */
     .rv-burst { position: fixed; inset: 0; z-index: 8; display: flex; align-items: center; justify-content: center; pointer-events: none; overflow: hidden; }
     .rv-burst[hidden] { display: none; }
     .rv-burst::before { content: ""; position: absolute; inset: -22%; opacity: 0;
@@ -360,7 +360,7 @@
     @keyframes burstLabel { 0% { opacity: 0; transform: scale(.3) rotate(-8deg); } 35% { opacity: 1; transform: scale(1.18) rotate(2deg); } 70% { transform: scale(1); } 100% { opacity: 1; transform: scale(1.06); } }
     .reveal.tier-ultra .rv-burst::before { background: conic-gradient(from 0deg, #ff6ad5 0 7deg, transparent 7deg 30deg, #ffd166 30deg 37deg, transparent 37deg 60deg, #3dffa8 60deg 67deg, transparent 67deg 90deg, #3ee6ff 90deg 97deg, transparent 97deg 120deg, #b985ff 120deg 127deg, transparent 127deg 150deg); }
     .reveal.tier-ultra .rv-burst-core { background: radial-gradient(circle, #fff 0%, #ffd166 28%, #ff6ad5 52%, transparent 74%); }
-    /* 시즌(클래스) 고유 컬러 스포트라이트 — 1.0~1.6s 터널 점등 · 4.0~5.5s 착지 공개 */
+    /* 시즌(클래스) 고유 컬러 스포트라이트 — 1.4~2.0s 터널 점등 · 8.0~10.0s 착지 공개 */
     .reveal[data-season]:not(.tier-big):not(.tier-ultra) { --burst: var(--sc1); --burst2: var(--sc3); }
     .reveal[data-season]:not(.tier-big):not(.tier-ultra) .rv-bg {
       background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .04) 0 2px, transparent 2px 60px), radial-gradient(62% 42% at 50% 36%, var(--sc-glow), transparent 72%);
@@ -377,7 +377,7 @@
 
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
-    /* ---------- 3D 스타디움 터널 워크아웃 (v5 · 1.0~1.6s 터널 열림 → 1.6~4.0s 질주 → 4.0~5.5s 착지 공개 · 총 5.5초) ---------- */
+    /* ---------- 3D 스타디움 터널 워크아웃 (v7 · 1.2~2.0s 터널 열림 → 2.0~8.0s 6초 전신 질주 → 8.0~10.0s 착지·팝아웃 · 총 10.0초) ---------- */
     .rv-walkout { width: min(100%, calc((100vh - 150px) * 1.7778)); max-width: 1320px; margin: 0 auto; }
     .rv-walkout[hidden] { display: none; }
     .tn-scene {
@@ -392,7 +392,7 @@
     .rv-walkout[data-kind="bp"] .tn-scene { --tn1: #ffd166; --tn2: #62b8ff; --tn-glow: rgba(255, 209, 102, .55); }
     .rv-walkout[data-kind="sugar"] .tn-scene { --tn1: #9fe6ff; --tn2: #ffb3e2; --tn-glow: rgba(159, 230, 255, .55); }
     .rv-walkout[data-kind="box11"] .tn-scene { --tn1: #ffcf5c; --tn2: #c07bff; --tn-glow: rgba(255, 207, 92, .55); }
-    .rv-walkout.on .tn-scene { animation: tnPowerOn .62s ease-out both; }
+    .rv-walkout.on .tn-scene { animation: tnPowerOn .6s ease-out both; }
     @keyframes tnPowerOn {
       0% { filter: brightness(.12) saturate(.35); opacity: .25; }
       14% { opacity: .85; filter: brightness(.55); }
@@ -522,7 +522,7 @@
       content: ""; position: absolute; left: -4%; right: -4%; bottom: -1.6%; height: .34cqw; border-radius: 1cqw;
       background: var(--tn1); box-shadow: 0 0 1.4cqw var(--tn1), 0 0 3cqw var(--tn-glow);
     }
-    .rv-walkout.on .tn-arch { animation: tnArchOpen .78s cubic-bezier(.2, .75, .2, 1) both; }
+    .rv-walkout.on .tn-arch { animation: tnArchOpen .6s cubic-bezier(.2, .75, .2, 1) both; }
     @keyframes tnArchOpen {
       0% { filter: brightness(.15) saturate(.4); transform: scale(1.4); opacity: 0; }
       18% { opacity: 1; filter: brightness(.4); }
@@ -545,34 +545,127 @@
     .rv-walkout.landed .tn-card::before { animation: tnHalo 1.8s ease-in-out infinite; }
     @keyframes tnHalo { 50% { opacity: 1; transform: scale(1.08); } }
 
-    /* 선수 컷아웃 — 질주 등장(역광 실루엣) → 착지 후 선명 + 카드 상단 밖으로 팝아웃 */
+    /* 전신 질주 실루엣(오리지널 SVG) → 착지 후 실제 선수 컷아웃이 카드 상단 밖으로 팝아웃 */
     .tn-runner {
       position: absolute; left: 50%; top: var(--top-pop); width: var(--pw); height: var(--pw); margin-left: calc(var(--pw) / -2);
       z-index: 7; pointer-events: none; opacity: 0; transform-origin: 50% 100%; will-change: transform, filter;
     }
     .tn-runner[hidden] { display: none; }
-    .tn-runner img { width: 100%; height: 100%; display: block; object-fit: contain; object-position: bottom center; }
+    .tn-runner .tn-face { width: 100%; height: 100%; display: block; object-fit: contain; object-position: bottom center; opacity: 0; }
     .tn-runner::after {
-      content: ""; position: absolute; left: 50%; bottom: -3%; width: 84%; height: 11%; transform: translateX(-50%); border-radius: 50%; z-index: -1;
+      content: ""; position: absolute; left: 50%; bottom: -3%; width: 68%; height: 10%; transform: translateX(-50%); border-radius: 50%; z-index: -1;
       background: radial-gradient(ellipse, rgba(0, 0, 0, .62), transparent 70%); filter: blur(.35cqw);
     }
     .tn-runner.no-face { display: none; }
-    .rv-walkout.on .tn-runner { animation: tnRunOut 2.4s cubic-bezier(.3, .42, .42, 1) .5s both; }
-    .rv-walkout.on .tn-runner img { filter: brightness(0) drop-shadow(0 0 .28cqw var(--tn1)) drop-shadow(0 0 .85cqw var(--tn1)) drop-shadow(0 0 2.1cqw var(--tn-glow)); transition: filter .26s ease-out; }
+    /* 전신 질주 실루엣 — 팔·다리 다관절 CSS 키프레임(1보 0.48s · 양팔·양다리 교차 0.96s 사이클) */
+    .tn-sprint {
+      position: absolute; left: 50%; bottom: 0; width: 132%; height: 132%; transform: translateX(-50%);
+      overflow: visible; pointer-events: none;
+      filter: drop-shadow(0 0 .3cqw var(--tn1)) drop-shadow(0 0 1.05cqw var(--tn-glow));
+    }
+    .tn-sprint path, .tn-sprint circle { fill: #03080d; stroke: var(--tn1); stroke-width: 2.2; stroke-linejoin: round; }
+    .tn-sprint .sp-far { opacity: .72; }
+    .tn-sprint g, .tn-sprint circle { transform-box: view-box; }
+    .sp-body { transform-origin: 118px 172px; }
+    .sp-leg { transform-origin: 118px 172px; }
+    .sp-arm { transform-origin: 148px 92px; }
+    .sp-shin { transform-origin: 120px 236px; }
+    .sp-boot { transform-origin: 124px 292px; }
+    .sp-fore { transform-origin: 147px 138px; }
+    .sp-head { transform-origin: 160px 76px; }
+    .rv-walkout.on .tn-sprint .sp-body { animation: spBob .48s ease-in-out .04s infinite alternate; }
+    .rv-walkout.on .tn-sprint .sp-head { animation: spHeadBob .48s ease-in-out .04s infinite alternate; }
+    .rv-walkout.on .tn-sprint .sp-leg { animation: spLegSwing .96s linear .04s infinite; }
+    .rv-walkout.on .tn-sprint .sp-shin { animation: spShinSwing .96s linear .04s infinite; }
+    .rv-walkout.on .tn-sprint .sp-boot { animation: spBootSwing .96s linear .04s infinite; }
+    .rv-walkout.on .tn-sprint .sp-arm { animation: spArmSwing .96s linear .04s infinite; }
+    .rv-walkout.on .tn-sprint .sp-fore { animation: spForeSwing .96s linear .04s infinite; }
+    .rv-walkout.on .tn-sprint .sp-leg-far, .rv-walkout.on .tn-sprint .sp-leg-far .sp-shin, .rv-walkout.on .tn-sprint .sp-leg-far .sp-boot,
+    .rv-walkout.on .tn-sprint .sp-arm-far, .rv-walkout.on .tn-sprint .sp-arm-far .sp-fore { animation-delay: -.44s; }
+    @keyframes spLegSwing {
+      0% { transform: rotate(-38deg); }
+      25% { transform: rotate(4deg); }
+      50% { transform: rotate(36deg); }
+      75% { transform: rotate(-16deg); }
+      100% { transform: rotate(-38deg); }
+    }
+    @keyframes spShinSwing {
+      0% { transform: rotate(20deg); }
+      25% { transform: rotate(26deg); }
+      50% { transform: rotate(80deg); }
+      75% { transform: rotate(105deg); }
+      100% { transform: rotate(20deg); }
+    }
+    @keyframes spBootSwing {
+      0% { transform: rotate(-14deg); }
+      25% { transform: rotate(6deg); }
+      50% { transform: rotate(22deg); }
+      75% { transform: rotate(10deg); }
+      100% { transform: rotate(-14deg); }
+    }
+    @keyframes spArmSwing {
+      0% { transform: rotate(42deg); }
+      25% { transform: rotate(20deg); }
+      50% { transform: rotate(-48deg); }
+      75% { transform: rotate(-18deg); }
+      100% { transform: rotate(42deg); }
+    }
+    @keyframes spForeSwing {
+      0% { transform: rotate(-68deg); }
+      25% { transform: rotate(-88deg); }
+      50% { transform: rotate(-108deg); }
+      75% { transform: rotate(-86deg); }
+      100% { transform: rotate(-68deg); }
+    }
+    @keyframes spBob { from { transform: translateY(2px); } to { transform: translateY(-7px); } }
+    @keyframes spHeadBob { from { transform: rotate(-2deg); } to { transform: rotate(2.5deg); } }
+    /* 발밑 네온 먼지·스파크(질주 중에만) */
+    .tn-dust { position: absolute; left: 50%; bottom: 0; width: 70%; height: 16%; transform: translateX(-50%); z-index: -1; pointer-events: none; opacity: 0; }
+    .rv-walkout.on .tn-dust { opacity: 1; }
+    .tn-dust i { position: absolute; bottom: 3%; left: 64%; width: .8cqw; height: .8cqw; border-radius: 50%;
+      background: radial-gradient(circle, #ffffff, var(--tn1) 58%, transparent 72%);
+      box-shadow: 0 0 .7cqw var(--tn-glow), 0 0 1.6cqw var(--tn1);
+      animation: tnDustSpray .48s linear infinite; }
+    .tn-dust i:nth-child(1) { --dx: -7cqw; --dy: -1.4cqw; animation-delay: 0s; }
+    .tn-dust i:nth-child(2) { --dx: -5cqw; --dy: -2.8cqw; animation-delay: .08s; }
+    .tn-dust i:nth-child(3) { --dx: -3cqw; --dy: -.9cqw; animation-delay: .16s; }
+    .tn-dust i:nth-child(4) { --dx: -8cqw; --dy: -2.2cqw; animation-delay: .24s; }
+    .tn-dust i:nth-child(5) { --dx: -4cqw; --dy: -3.4cqw; animation-delay: .32s; }
+    .tn-dust i:nth-child(6) { --dx: -6cqw; --dy: -.5cqw; animation-delay: .40s; }
+    @keyframes tnDustSpray { 0% { opacity: 0; transform: translate(0, 0) scale(.4); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.5); } }
+    .rv-walkout.on .tn-runner { animation: tnRunOut 6.0s cubic-bezier(.3, .42, .42, 1) .6s both; }
+    /* 6초 질주: 멀리서(scale .18) 12스텝 발걸음 바운스 + 좌우 틸트(±2.8deg)로 1.04~1.12까지 다가온다 */
     @keyframes tnRunOut {
-      0% { opacity: 0; transform: translateY(calc(var(--run-dy) * -1)) scale(.30) rotate(0deg); }
-      8% { opacity: 1; }
-      20% { transform: translateY(calc(var(--run-dy) * -.80)) scale(.42) rotate(-2.2deg); }
-      34% { transform: translateY(calc(var(--run-dy) * -.62)) scale(.58) rotate(2.2deg); }
-      48% { transform: translateY(calc(var(--run-dy) * -.44)) scale(.74) rotate(-2.2deg); }
-      62% { transform: translateY(calc(var(--run-dy) * -.26)) scale(.90) rotate(2.2deg); }
-      76% { transform: translateY(calc(var(--run-dy) * -.11)) scale(1.05) rotate(-1.6deg); }
-      90% { transform: translateY(calc(var(--run-dy) * -.02)) scale(1.12) rotate(0deg); }
+      0% { opacity: 0; transform: translateY(calc(var(--run-dy) * -1)) scale(.18) rotate(0deg); }
+      4% { opacity: 1; }
+      8.33% { transform: translateY(calc(var(--run-dy) * -.91)) scale(.23) rotate(-2.8deg); }
+      16.67% { transform: translateY(calc(var(--run-dy) * -.97)) scale(.27) rotate(2.8deg); }
+      25% { transform: translateY(calc(var(--run-dy) * -.80)) scale(.33) rotate(-2.8deg); }
+      33.33% { transform: translateY(calc(var(--run-dy) * -.86)) scale(.40) rotate(2.8deg); }
+      41.67% { transform: translateY(calc(var(--run-dy) * -.68)) scale(.48) rotate(-2.8deg); }
+      50% { transform: translateY(calc(var(--run-dy) * -.73)) scale(.57) rotate(2.8deg); }
+      58.33% { transform: translateY(calc(var(--run-dy) * -.54)) scale(.67) rotate(-2.8deg); }
+      66.67% { transform: translateY(calc(var(--run-dy) * -.59)) scale(.78) rotate(2.8deg); }
+      75% { transform: translateY(calc(var(--run-dy) * -.39)) scale(.89) rotate(-2.8deg); }
+      83.33% { transform: translateY(calc(var(--run-dy) * -.43)) scale(1.00) rotate(2.8deg); }
+      91.67% { transform: translateY(calc(var(--run-dy) * -.16)) scale(1.12) rotate(-2.4deg); }
       100% { opacity: 1; transform: translateY(0) scale(1.04) rotate(0deg); }
     }
+    /* 착지: 전신 실루엣은 사라지고 실제 선수 컷아웃이 카드 상단 밖으로 선명하게 팝아웃 */
     .rv-walkout.landed .tn-runner { animation: none; opacity: 1; transform: none; }
-    .rv-walkout.landed .tn-runner img { filter: brightness(1) drop-shadow(0 .55cqw .95cqw rgba(0, 0, 0, .55)) drop-shadow(0 0 1.5cqw var(--tn-glow)); }
+    .rv-walkout.landed .tn-sprint, .rv-walkout.landed .tn-dust { display: none; }
+    .rv-walkout.landed .tn-runner .tn-face {
+      opacity: 1; filter: brightness(1) drop-shadow(0 .55cqw .95cqw rgba(0, 0, 0, .55)) drop-shadow(0 0 1.5cqw var(--tn-glow));
+      animation: tnFacePop .55s cubic-bezier(.16, 1.25, .3, 1) both;
+    }
+    @keyframes tnFacePop {
+      0% { opacity: 0; transform: translateY(1.8cqw) scale(.68) rotate(-2deg); }
+      62% { opacity: 1; transform: translateY(-.4cqw) scale(1.06) rotate(.6deg); }
+      100% { opacity: 1; transform: none; }
+    }
     .rv-walkout.instant .tn-runner { animation: none !important; opacity: 1; transform: none; }
+    .rv-walkout.instant .tn-runner .tn-face { opacity: 1; animation: none; }
+    .rv-walkout.instant .tn-sprint, .rv-walkout.instant .tn-dust { display: none; }
 
     /* 질주 속도 스트릭 · 착지 충격파 링 · 착지 플래시 */
     .tn-speed {
@@ -583,7 +676,7 @@
       -webkit-mask-image: radial-gradient(circle at 50% 46%, transparent 0 26%, #000 55%, transparent 88%);
       mask-image: radial-gradient(circle at 50% 46%, transparent 0 26%, #000 55%, transparent 88%);
     }
-    .rv-walkout.on .tn-speed { animation: tnSpeedRun 2.4s linear .5s both; }
+    .rv-walkout.on .tn-speed { animation: tnSpeedRun 6.0s linear .6s both; }
     @keyframes tnSpeedRun { 0% { opacity: 0; transform: scale(.3) rotate(0deg); } 8% { opacity: .95; } 30% { opacity: .7; } 62% { opacity: .9; } 88% { opacity: .5; } 100% { opacity: 0; transform: scale(1.55) rotate(5deg); } }
     .tn-ring {
       position: absolute; left: 50%; top: calc(var(--top-pop) + var(--pw)); width: 9cqw; height: 2.6cqw; margin: -1.3cqw 0 0 -4.5cqw;
@@ -1164,7 +1257,7 @@
       <div class="rv-phase-pack" id="rv-pack">
         <div class="rv-charge" aria-hidden="true"></div>
         <div class="pack3d">
-          <img class="pack3d-art" id="rv-pack-art" src="packs/p210.png?v=6" alt="" decoding="async">
+          <img class="pack3d-art" id="rv-pack-art" src="packs/p210.png?v=7" alt="" decoding="async">
         </div>
         <div class="pack-title" id="rv-pack-name">OPENING</div>
         <p class="rv-tip">패키지를 여는 중…<br><span>화면을 탭하거나 우측 상단 ⏭ 스킵으로 바로 결과 보기 ▶</span></p>
@@ -1174,7 +1267,7 @@
         <div class="rv-burst-label" id="rv-burst-label"></div>
       </div>
       <div class="rv-results" id="rv-results" hidden>
-        <!-- 1.0~1.6s 터널 열림 → 1.6~4.0s 질주 등장 → 4.0~5.5s 착지 공개 (3D 스타디움 터널 워크아웃 · 총 5.5초) -->
+        <!-- 1.2~2.0s 터널 열림 → 2.0~8.0s 6초 전신 전력 질주 → 8.0~10.0s 착지·실제 선수 팝아웃 (3D 스타디움 터널 워크아웃 · 총 10.0초) -->
         <div class="rv-walkout" id="rv-walkout" hidden>
           <div class="tn-scene" id="tn-scene">
             <div class="tn-ceil"></div>
@@ -1228,6 +1321,42 @@
             </div>
             <div class="tn-speed" aria-hidden="true"></div>
             <div class="tn-runner" id="tn-runner" hidden>
+              <svg class="tn-sprint" id="tn-sprint" viewBox="0 0 260 320" aria-hidden="true">
+                <g class="sp-body">
+                  <g class="sp-arm sp-arm-far sp-far">
+                    <path class="sp-upper" d="M 140 92 C 138 106 138 122 140 138 L 154 138 C 154 122 154 106 156 92 Z"/>
+                    <g class="sp-fore">
+                      <path d="M 140 136 C 138 150 138 164 140 178 L 154 178 C 154 164 154 150 154 136 Z"/>
+                      <circle class="sp-hand" cx="147" cy="185" r="7.5"/>
+                    </g>
+                  </g>
+                  <g class="sp-leg sp-leg-far sp-far">
+                    <path class="sp-thigh" d="M 106 170 C 104 190 106 212 112 236 L 128 236 C 128 212 126 190 128 172 Z"/>
+                    <g class="sp-shin">
+                      <path d="M 112 234 C 112 254 114 274 118 292 L 132 292 C 130 274 128 254 128 234 Z"/>
+                      <path class="sp-boot" d="M 116 286 C 114 296 118 306 128 308 L 164 308 C 170 306 168 298 160 294 L 134 286 Z"/>
+                    </g>
+                  </g>
+                  <path class="sp-torso" d="M 106 170 C 108 144 118 116 134 96 C 142 86 156 86 162 98 C 164 112 162 126 156 140 C 148 156 140 166 136 174 Z"/>
+                  <path class="sp-neck" d="M 146 92 L 160 74 L 172 82 L 160 100 Z"/>
+                  <circle class="sp-head" cx="166" cy="60" r="16.5"/>
+                  <g class="sp-leg sp-leg-near">
+                    <path class="sp-thigh" d="M 106 170 C 104 190 106 212 112 236 L 128 236 C 128 212 126 190 128 172 Z"/>
+                    <g class="sp-shin">
+                      <path d="M 112 234 C 112 254 114 274 118 292 L 132 292 C 130 274 128 254 128 234 Z"/>
+                      <path class="sp-boot" d="M 116 286 C 114 296 118 306 128 308 L 164 308 C 170 306 168 298 160 294 L 134 286 Z"/>
+                    </g>
+                  </g>
+                  <g class="sp-arm sp-arm-near">
+                    <path class="sp-upper" d="M 140 92 C 138 106 138 122 140 138 L 154 138 C 154 122 154 106 156 92 Z"/>
+                    <g class="sp-fore">
+                      <path d="M 140 136 C 138 150 138 164 140 178 L 154 178 C 154 164 154 150 154 136 Z"/>
+                      <circle class="sp-hand" cx="147" cy="185" r="7.5"/>
+                    </g>
+                  </g>
+                </g>
+              </svg>
+              <div class="tn-dust" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
               <img class="tn-face" id="tn-runner-img" alt="" decoding="async" referrerpolicy="no-referrer">
             </div>
             <div class="tn-ring" aria-hidden="true"></div>
@@ -1290,7 +1419,7 @@
           <li><b>저장</b> 기록은 이 브라우저(localStorage)에만 저장됩니다. 초기화 버튼으로 언제든 지울 수 있습니다.</li>
           <li><b>선수 정보</b> 포지션·OVR·급여·국적은 피온랩 공개 데이터와 넥슨 메타데이터를 사용했습니다. OVR은 실제 강화 등급을 반영합니다(11강 = 1강 기준 OVR + 21, 26KB 1~7강 팩은 7강 기준 OVR + 11). 같은 선수·시즌이라도 강화 등급에 따라 OVR이 달라질 수 있습니다.</li>
           <li><b>이미지</b> 선수 사진(액션샷 → 미니페이스온 순서로 자동 폴백)과 시즌 배지는 넥슨 공식 CDN(<code>fco.dn.nexoncdn.co.kr</code> · <code>ssl.nexon.com</code>) URL을 직접 참조합니다. 이미지가 없거나 불러오지 못하면 오리지널 이니셜 엠블럼으로 자동 대체됩니다. 패키지 팩 그림 8종은 이 시뮬레이터를 위해 직접 그린 오리지널 팬 아트입니다.</li>
-          <li><b>3D 터널 워크아웃</b> 개봉 연출은 실제 게임 화면을 참고해 직접 만든 오리지널 CSS 연출입니다. 3D 전신 모델 대신 넥슨 공식 CDN의 <b>선수 상반신 컷아웃(playersAction)</b>을 활용한 <b>오리지널 질주 연출</b>(역광 실루엣 질주 → 착지 플래시 → 카드 상단 밖으로 팝아웃)이며, 게임 원본 모션이나 3D 모델이 아닙니다. 좌·우 전광판의 6대 스탯(스피드·슛·패스·드리블·수비·피지컬)은 공개 메타데이터에 없는 항목이라 
+          <li><b>3D 터널 워크아웃</b> 개봉 연출은 실제 게임 화면을 참고해 직접 만든 오리지널 CSS 연출입니다. 약 10초 동안 팩 흔들림 → 터널 열림 → 6초 질주 → 착지 순으로 진행되며, 질주 구간은 특정 선수의 모델이 아닌 다관절 CSS 애니메이션으로 직접 만든 <b>오리지널 전신 축구 선수 실루엣</b>이 터널을 전력 질주하고, 착지 순간 넥슨 공식 CDN의 <b>선수 상반신 컷아웃(playersAction)</b>이 카드 상단 밖으로 팝아웃하는 <b>오리지널 질주 연출</b>입니다. 게임 원본 모션이나 3D 모델이 아닙니다. 좌·우 전광판의 6대 스탯(스피드·슛·패스·드리블·수비·피지컬)은 공개 메타데이터에 없는 항목이라 
             포지션·OVR을 바탕으로 생성한 <b>시뮬 참고 스탯</b>이며(화면에도 표기), OVR·선수가치·클래스명·카드는 실제 공시·시세 데이터를 그대로 사용합니다.</li>
           <li><b>저작권 · 출처</b> Data based on NEXON Open API. 선수 사진·시즌 배지의 권리는 넥슨 및 각 권리자에게 있으며, 복사·재배포하지 않고 공식 CDN URL을 그대로 참조합니다. 카드 프레임은 오리지널로 제작한 비공식 팬 시뮬레이터입니다.</li>
         </ul>
@@ -1301,8 +1430,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js?v=6"></script>
-  <script src="engine.js?v=6"></script>
+  <script src="data.js?v=7"></script>
+  <script src="engine.js?v=7"></script>
   <script>
   (function () {
     "use strict";
@@ -1623,7 +1752,7 @@
       p140: ["spt", "26fsl", "ptg", "tk"],
       p135: ["wg", "25ucl", "26hr"]
     };
-    function packArtSrc(p) { return "packs/" + encodeURIComponent(p.id) + ".png?v=6"; }
+    function packArtSrc(p) { return "packs/" + encodeURIComponent(p.id) + ".png?v=7"; }
     function packSeasonHTML(p) {
       var codes = PACK_SEASONS[p.id] || [];
       if (!codes.length) return "";
@@ -1885,7 +2014,7 @@
 
     var TIER_COLOR = { common: "#4aa8ff", rare: "#b985ff", big: "#ffc44d", ultra: "#ff8ae0" };
     var TIER_BURST = { common: "⚽ 일반 카드", rare: "✨ 희귀!", big: "🎉 대박!", ultra: "🌈 초대박!!" };
-    /* 기기의 모션 줄이기 설정과 관계없이 5.5초 워크아웃(팩 흔들림 → 터널 → 질주 → 착지)을 항상 재생한다.
+    /* 기기의 모션 줄이기 설정과 관계없이 10초 워크아웃(팩 흔들림 → 터널 → 전신 질주 → 착지 팝아웃)을 항상 재생한다.
        (안드로이드 '애니메이션 삭제' 등이 켜진 폰에서도 질주 모션이 보이도록 — 건너뛰기는 우측 상단 ⏭ 스킵 버튼으로만) */
 
     function setRevealTierClass(tier) {
@@ -1944,14 +2073,14 @@
       /* 0.0s: 팩 흔들림 시작과 동시에 선수 얼굴 이미지를 미리 불러 둔다 */
       preloadFace(rv.best);
       sfx.charge();
-      /* 총 5.5초 워크아웃: 0.0~1.0 팩 흔들림+폭발 / 1.0~1.6 터널 문 열림+네온 점등 / 1.6~4.0 질주 / 4.0~5.5 착지·공개 */
-      rvTimer(function () { if (rv.active && rv.phase === "charge") enterBurst(); }, 1000);
-      rvTimer(function () { if (rv.active && rv.phase === "burst") enterTunnel(); }, 1120);
-      rvTimer(function () { if (rv.active && rv.phase === "tunnel") landHero(); }, 4000);
-      rvTimer(function () { if (rv.active && (rv.phase === "landed" || rv.phase === "tunnel")) revealDone(); }, 5500);
+      /* 총 10.0초 워크아웃: 0.0~1.2 팩 흔들림+폭발 / 1.2~2.0 터널 문 열림+네온 점등 / 2.0~8.0 6초 전신 전력 질주 / 8.0~10.0 착지·팝아웃 */
+      rvTimer(function () { if (rv.active && rv.phase === "charge") enterBurst(); }, 1200);
+      rvTimer(function () { if (rv.active && rv.phase === "burst") enterTunnel(); }, 1400);
+      rvTimer(function () { if (rv.active && rv.phase === "tunnel") landHero(); }, 8000);
+      rvTimer(function () { if (rv.active && (rv.phase === "landed" || rv.phase === "tunnel")) revealDone(); }, 10000);
     }
 
-    /* 1.0s: 팩 터짐 + 터널 문 열리며 클래스 컬러 네온 광선 순차 점등 */
+    /* 1.2s: 팩 터짐 + 터널 문 열리며 클래스 컬러 네온 광선 순차 점등 */
     function enterBurst() {
       rv.phase = "burst";
       var tier = rv.tier;
@@ -2084,7 +2213,7 @@
       requestAnimationFrame(step);
     }
 
-    /* 1.0~4.0s: 3D 스타디움 터널 — 문 열림·네온 점등 → 1.6~4.0s 질주(역광 실루엣) */
+    /* 1.4~8.0s: 3D 스타디움 터널 — 문 열림·네온 점등(1.4~2.0s) → 2.0~8.0s 6초 전신 전력 질주(오리지널 실루엣) */
     function enterTunnel() {
       rv.phase = "tunnel";
       el.rvBurst.hidden = true; el.rvBurst.classList.remove("show"); el.rvBurstLabel.textContent = "";
@@ -2104,7 +2233,7 @@
       rvTimer(function () { if (rv.active && rv.phase === "tunnel") sfx.tick(2); }, 520);
     }
 
-    /* 4.0s: 질주 착지 — 충격파 링·플래시 + 실제 선수 사진 선명 + 카드/아치/전광판 카운트업 */
+    /* 8.0s: 질주 착지 — 전신 실루엣 퇴장 + 충격파 링·플래시 + 실제 선수 사진 팝아웃 + 카드/아치/전광판 카운트업 */
     function landHero() {
       if (!rv.active || rv.phase !== "tunnel") return;
       rv.phase = "landed";
@@ -2148,7 +2277,7 @@
       el.rvAgain.textContent = "🔄 " + (rv.count === 1 ? "한 번 더" : rv.count + "연 한 번 더");
     }
 
-    /* 5.5s: 최종 결과 — 터널 히어로 유지 + 동봉 카드/그리드 순차 등장 */
+    /* 10.0s: 최종 결과 — 터널 히어로 유지 + 동봉 카드/그리드 순차 등장 */
     function revealDone() {
       if (!rv.active) return;
       rv.phase = "done";
