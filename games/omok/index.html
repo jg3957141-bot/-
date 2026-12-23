@@ -885,6 +885,94 @@
   .net-banner.wait .net-turn {
     color: var(--muted);
   }
+  /* 랭크전 매칭 대기(queueing): 상단 배너를 빨간 톤으로 강조하고 취소 버튼을 크게 노출 */
+  .grank-banner.queueing {
+    flex-wrap: nowrap;
+    border-color: rgba(224, 83, 71, 0.6);
+    background: rgba(224, 83, 71, 0.12);
+  }
+  .grank-banner.queueing .net-banner-main {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+  }
+  .grank-banner.queueing .net-turn {
+    color: var(--ivory);
+    font-size: 13px;
+    max-width: 100%;
+  }
+  .grank-banner.queueing .net-seat-badge {
+    color: #FFB4AA;
+    background: rgba(224, 83, 71, 0.18);
+    border-color: rgba(224, 83, 71, 0.55);
+  }
+  .grank-cancel-btn {
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 11px;
+    border: 1.5px solid rgba(255, 156, 146, 0.95);
+    background: linear-gradient(180deg, #E05347 0%, #B93A31 100%);
+    color: #FFF7F4;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(224, 83, 71, 0.35);
+  }
+  .grank-cancel-btn:active {
+    transform: scale(0.97);
+    filter: brightness(1.06);
+  }
+  /* 바둑판 바로 아래(상태 바 아래) 매칭 대기 바: 경과 시간 + ✖ 매칭 취소 */
+  .grank-queue-bar {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px 8px 12px;
+    border-radius: 12px;
+    border: 1.5px solid rgba(224, 83, 71, 0.6);
+    background: rgba(224, 83, 71, 0.12);
+    min-width: 0;
+  }
+  .grank-queue-bar.show { display: flex; }
+  .grank-queue-text {
+    min-width: 0;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--ivory);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-variant-numeric: tabular-nums;
+  }
+  .grank-queue-cancel {
+    flex-shrink: 0;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 11px;
+    border: 1.5px solid rgba(255, 156, 146, 0.95);
+    background: linear-gradient(180deg, #E05347 0%, #B93A31 100%);
+    color: #FFF7F4;
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    font-weight: 800;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(224, 83, 71, 0.35);
+  }
+  .grank-queue-cancel:active {
+    transform: scale(0.97);
+    filter: brightness(1.06);
+  }
+  #btnGRankMatch.danger {
+    background: linear-gradient(180deg, #E05347 0%, #B93A31 100%);
+    color: #FFF7F4;
+    border-color: rgba(255, 156, 146, 0.95);
+    box-shadow: 0 4px 12px rgba(224, 83, 71, 0.35);
+  }
   .net-mini-btn {
     min-height: 44px;
     padding: 0 12px;
@@ -2302,6 +2390,7 @@
         <span class="net-seat-badge" id="grankBannerBadge">🌐 랭크전</span>
         <span class="net-turn" id="grankBannerMsg">실시간 서버 연결 대기 중</span>
       </div>
+      <button class="net-mini-btn grank-cancel-btn" id="btnGRankBannerCancel" type="button" style="display:none;">✖ 매칭 취소</button>
       <button class="net-mini-btn" id="btnGRankRefresh" type="button">↻ 동기화</button>
     </div>
 
@@ -2372,6 +2461,11 @@
     <div class="status-bar">
       <span class="status-text" id="statusText">흑 차례예요. 원하는 교차점을 눌러 주세요.</span>
       <span class="move-count" id="moveCount">0수</span>
+    </div>
+
+    <div class="grank-queue-bar" id="grankQueueBar" role="status" aria-live="polite">
+      <span class="grank-queue-text" id="grankQueueText">🔍 상대를 찾는 중… 0:00</span>
+      <button class="grank-queue-cancel" id="btnGRankQueueCancel" type="button">✖ 매칭 취소</button>
     </div>
 
     <div class="char-quote" id="charQuote" role="status" aria-live="polite"></div>
@@ -4370,7 +4464,10 @@
     GRANK.pollBusy = true;
     GRANK.lastPollAt = Date.now();
     try {
-      if (GRANK.status === "queueing") await grankPollQueueOnce();
+      if (GRANK.status === "queueing") {
+        await grankPollQueueOnce();
+        if (GRANK.status === "queueing") renderRankPane(); // 경과 시간(0:05…) 갱신
+      }
       else if (GRANK.status === "playing" && GRANK.roomId) await grankPollRoomOnce();
       return true;
     } catch (_) {
@@ -4624,7 +4721,7 @@
       return false;
     }
     grankStartPoll();
-    toast("🎲 전 세계 랜덤 매칭을 시작했어요. 상대를 찾는 중…");
+    toast("🎲 전 세계 랜덤 매칭을 시작했어요. 상대를 찾는 중… 언제든 상단 ✖ 매칭 취소로 취소할 수 있어요.");
     grankPollTick();
     return true;
   }
@@ -4946,8 +5043,20 @@
     return arr;
   }
 
+  // 매칭 대기 경과 시간 (0:05, 0:12 …) — 멈춘 게 아니라 탐색 중임을 보여 준다
+  function grankQueueElapsedText(nowMs) {
+    const start = Number(GRANK.queueAt) || 0;
+    if (!start) return "0:00";
+    const sec = Math.max(0, Math.floor(((nowMs || Date.now()) - start) / 1000));
+    const mm = Math.floor(sec / 60);
+    const ss = sec % 60;
+    return mm + ":" + (ss < 10 ? "0" + ss : String(ss));
+  }
+
   function renderRankPane() {
     if (!grankBadge) return;
+    const qElapsed = grankQueueElapsedText();
+    const qShowing = GRANK.status === "queueing" && rankViewActive();
     grankBadge.textContent = grankRankLabel(gRank.rank);
     grankPoints.textContent = fmtGRankPts(gRank.points);
     grankPoints.classList.toggle("pos", gRank.points > 0);
@@ -4977,7 +5086,7 @@
     if (!grankServerConfigured()) {
       status = "실시간 서버 연결 대기 중 · Firebase URL을 설정하면 전 세계 랜덤 매칭이 바로 켜져요.";
     } else if (GRANK.status === "queueing") {
-      status = "🎲 전 세계 상대를 찾는 중… (잠시만 기다려 주세요)";
+      status = "🎲 전 세계 상대를 찾는 중… (" + qElapsed + ") 잠시만 기다려 주세요";
       live = true;
     } else if (GRANK.status === "playing" && GRANK.room) {
       const opp = GRANK.opponent;
@@ -4995,9 +5104,11 @@
     grankStatus.textContent = status;
     grankStatus.classList.toggle("live", live);
 
+    btnGRankMatch.classList.remove("danger");
     if (GRANK.status === "queueing") {
       btnGRankMatch.textContent = "✖ 매칭 취소";
       btnGRankMatch.classList.remove("primary");
+      btnGRankMatch.classList.add("danger");
     } else if (GRANK.status === "playing" && !gameOver) {
       btnGRankMatch.textContent = "⚔️ 대국 중";
       btnGRankMatch.classList.add("primary");
@@ -5015,7 +5126,7 @@
       let msg = "🎲 랜덤 매칭을 시작해 보세요";
       let cls = "";
       if (!grankServerConfigured()) { badge = "🌐 서버 대기 중"; msg = "실시간 서버 연결 대기 중"; cls = "choose"; }
-      else if (GRANK.status === "queueing") { badge = "🔍 매칭 중"; msg = "상대를 찾는 중…"; cls = "wait"; }
+      else if (GRANK.status === "queueing") { badge = "🔍 매칭 중"; msg = "상대를 찾는 중… " + qElapsed; cls = "wait"; }
       else if (GRANK.status === "playing" && GRANK.room) {
         badge = GRANK.mySide === 1 ? "내 돌 ⚫ 흑" : "내 돌 ⚪ 백";
         if (gameOver) {
@@ -5027,9 +5138,15 @@
       } else if (GRANK.serverOk === false) { badge = "⚠️ 연결 오류"; msg = "잠시 후 다시 시도해 주세요"; cls = "choose"; }
       grankBannerBadge.textContent = badge;
       grankBannerMsg.textContent = msg;
-      grankBanner.classList.remove("mine", "wait", "over", "watch", "choose");
+      grankBanner.classList.remove("mine", "wait", "over", "watch", "choose", "queueing");
       if (cls) grankBanner.classList.add(cls);
+      if (grankServerConfigured() && GRANK.status === "queueing") grankBanner.classList.add("queueing");
     }
+    // 매칭 대기 중에만: 상단 배너의 ✖ 매칭 취소 노출(↻ 동기화 대신) + 바둑판 아래 대기 바 노출
+    if (btnGRankBannerCancel) btnGRankBannerCancel.style.display = qShowing ? "inline-flex" : "none";
+    if (btnGRankRefresh) btnGRankRefresh.style.display = qShowing ? "none" : "";
+    if (grankQueueBar) grankQueueBar.classList.toggle("show", qShowing);
+    if (grankQueueText) grankQueueText.textContent = "🔍 상대를 찾는 중… " + qElapsed;
     if (document.activeElement !== grankNickInput) {
       grankNickInput.value = gPlayer ? gPlayer.nick : "";
     }
@@ -5185,6 +5302,10 @@
   const grankBannerBadge = document.getElementById("grankBannerBadge");
   const grankBannerMsg = document.getElementById("grankBannerMsg");
   const btnGRankRefresh = document.getElementById("btnGRankRefresh");
+  const btnGRankBannerCancel = document.getElementById("btnGRankBannerCancel");
+  const grankQueueBar = document.getElementById("grankQueueBar");
+  const grankQueueText = document.getElementById("grankQueueText");
+  const btnGRankQueueCancel = document.getElementById("btnGRankQueueCancel");
   const grankBackdrop = document.getElementById("grankBackdrop");
   const grankBoardList = document.getElementById("grankBoardList");
   const grankBoardNote = document.getElementById("grankBoardNote");
@@ -7978,6 +8099,7 @@
     testPanel.classList.toggle("show", mode === "test");
     netBanner.classList.toggle("show", mode === "online" && !rankView);
     grankBanner.classList.toggle("show", mode === "online" && rankView);
+    if (grankQueueBar) grankQueueBar.classList.toggle("show", rankView && GRANK.status === "queueing");
     testBanner.classList.toggle("show", mode === "test");
     if (onlineFriendPane) onlineFriendPane.style.display = onlineTab === "friend" ? "" : "none";
     if (onlineRankPane) onlineRankPane.style.display = onlineTab === "rank" ? "" : "none";
@@ -11310,6 +11432,12 @@
     syncTurnTimer();
   });
   btnGRankBoardRefresh.addEventListener("click", () => { refreshGRankBoard(); });
+  btnGRankBannerCancel.addEventListener("click", () => {
+    if (GRANK.status === "queueing") cancelRankQueue();
+  });
+  btnGRankQueueCancel.addEventListener("click", () => {
+    if (GRANK.status === "queueing") cancelRankQueue();
+  });
   btnGRankRefresh.addEventListener("click", () => {
     if (!grankServerConfigured()) { toast("실시간 서버 연결 대기 중이에요. (Firebase URL 설정 필요)"); return; }
     if (GRANK.status === "idle") { toast("먼저 🎲 랜덤 매칭을 시작해 주세요."); return; }
