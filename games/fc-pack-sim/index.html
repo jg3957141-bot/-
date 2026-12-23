@@ -1048,16 +1048,7 @@
       .tn-ring { width: 16cqw; height: 4.6cqw; margin: -2.3cqw 0 0 -8cqw; border-width: .5cqw; }
       .tn-runner::after { height: 10%; }
     }
-    @media (prefers-reduced-motion: reduce) {
-      .pack3d, .pack3d::after, .rv-charge, .rv-burst::before, .rv-burst-core, .rv-burst-label, .card.hero.walkout, .card.pop, .rv-banner.t-ultra, .reveal.tier-ultra .rv-bg, .tn-scene, .tn-arch, .tn-card, .tn-lines .tn-laser, .tn-lines .tn-edge, .tn-ticker, .tn-side, .tn-runner, .tn-speed, .tn-flash, .tn-ring { animation-duration: 0.01s !important; animation-iteration-count: 1 !important; }
-      .tn-card { opacity: 1 !important; transform: none !important; filter: none !important; }
-      .tn-runner { opacity: 1 !important; transform: none !important; }
-      .tn-runner img { filter: none !important; }
-      .tn-side, .tn-ticker { opacity: 1 !important; }
-      .tn-ticker-track { animation: none !important; }
-      .tn-speed, .tn-flash, .tn-ring { display: none !important; }
-      .confetti, .ember { display: none; }
-    }
+    /* 기기의 모션 줄이기 설정과 관계없이 워크아웃(질주·터널) 연출을 그대로 재생한다 — 차단용 미디어 쿼리 없음 */
   </style>
 </head>
 <body>
@@ -1173,7 +1164,7 @@
       <div class="rv-phase-pack" id="rv-pack">
         <div class="rv-charge" aria-hidden="true"></div>
         <div class="pack3d">
-          <img class="pack3d-art" id="rv-pack-art" src="packs/p210.png?v=5" alt="" decoding="async">
+          <img class="pack3d-art" id="rv-pack-art" src="packs/p210.png?v=6" alt="" decoding="async">
         </div>
         <div class="pack-title" id="rv-pack-name">OPENING</div>
         <p class="rv-tip">패키지를 여는 중…<br><span>화면을 탭하거나 우측 상단 ⏭ 스킵으로 바로 결과 보기 ▶</span></p>
@@ -1310,8 +1301,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js?v=5"></script>
-  <script src="engine.js?v=5"></script>
+  <script src="data.js?v=6"></script>
+  <script src="engine.js?v=6"></script>
   <script>
   (function () {
     "use strict";
@@ -1356,6 +1347,19 @@
       var pid = c.spid % 1000000;
       return emblem +
         '<img class="c-face-img" src="' + faceSrc(c.spid) + '" data-step="0" data-spid="' + c.spid + '" data-pid="' + pid + '" loading="' + (opts.eager ? "eager" : "lazy") + '" decoding="async" referrerpolicy="no-referrer" alt="">';
+    }
+    /* 개봉 시작(0.0s)과 동시에 최고 카드 선수의 얼굴을 미리 받아 둔다 — playersAction/p{spid} → players/p{spid} → players/p{pid}
+       (1.6s 질주 시작 순간에 이미지가 비어 보이지 않고 바로 달려 나오게) */
+    function preloadFace(c) {
+      if (!c || c.kind !== "player" || !c.spid) return;
+      var pid = c.spid % 1000000;
+      var urls = [faceSrc(c.spid), IMG_BASE + "players/p" + c.spid + ".png", IMG_BASE + "players/p" + pid + ".png"];
+      var i = 0;
+      var img = new Image();
+      img.referrerPolicy = "no-referrer";
+      img.onerror = function () { i += 1; if (i < urls.length) img.src = urls[i]; else img.onerror = null; };
+      img.src = urls[0];
+      rv.preloadImg = img;
     }
     function seasonMetaFor(code) { return (code && DATA.seasonMeta && DATA.seasonMeta[code]) || null; }
     function seasonBadgeHTML(c) {
@@ -1619,7 +1623,7 @@
       p140: ["spt", "26fsl", "ptg", "tk"],
       p135: ["wg", "25ucl", "26hr"]
     };
-    function packArtSrc(p) { return "packs/" + encodeURIComponent(p.id) + ".png?v=5"; }
+    function packArtSrc(p) { return "packs/" + encodeURIComponent(p.id) + ".png?v=6"; }
     function packSeasonHTML(p) {
       var codes = PACK_SEASONS[p.id] || [];
       if (!codes.length) return "";
@@ -1881,8 +1885,8 @@
 
     var TIER_COLOR = { common: "#4aa8ff", rare: "#b985ff", big: "#ffc44d", ultra: "#ff8ae0" };
     var TIER_BURST = { common: "⚽ 일반 카드", rare: "✨ 희귀!", big: "🎉 대박!", ultra: "🌈 초대박!!" };
-    var REDUCED = false;
-    try { REDUCED = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) {}
+    /* 기기의 모션 줄이기 설정과 관계없이 5.5초 워크아웃(팩 흔들림 → 터널 → 질주 → 착지)을 항상 재생한다.
+       (안드로이드 '애니메이션 삭제' 등이 켜진 폰에서도 질주 모션이 보이도록 — 건너뛰기는 우측 상단 ⏭ 스킵 버튼으로만) */
 
     function setRevealTierClass(tier) {
       el.reveal.classList.remove("tier-common", "tier-rare", "tier-big", "tier-ultra");
@@ -1937,12 +1941,8 @@
       el.reveal.hidden = false;
       document.body.style.overflow = "hidden";
 
-      if (REDUCED) {
-        // prefers-reduced-motion: 짧고 깔끔한 페이드로만 전환
-        el.reveal.classList.add("faded");
-        rvTimer(function () { if (rv.active && rv.phase === "charge") showResults(true, true); }, 200);
-        return;
-      }
+      /* 0.0s: 팩 흔들림 시작과 동시에 선수 얼굴 이미지를 미리 불러 둔다 */
+      preloadFace(rv.best);
       sfx.charge();
       /* 총 5.5초 워크아웃: 0.0~1.0 팩 흔들림+폭발 / 1.0~1.6 터널 문 열림+네온 점등 / 1.6~4.0 질주 / 4.0~5.5 착지·공개 */
       rvTimer(function () { if (rv.active && rv.phase === "charge") enterBurst(); }, 1000);
@@ -2072,7 +2072,7 @@
       return { isPlayer: isPlayer, ovrNum: isPlayer ? (Number(c.ovr) || 0) : 0, valNum: isPlayer ? c.value : 0 };
     }
     function countUp(node, to, fmtFn, dur) {
-      if (!node || !to || REDUCED) return;
+      if (!node || !to) return;
       var t0 = null;
       function step(ts) {
         if (t0 === null) t0 = ts;
