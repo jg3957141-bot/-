@@ -803,6 +803,32 @@
         ".sp-log-row .sl-l{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}",
         ".sp-empty{padding:8px;border-radius:9px;border:1px dashed rgba(116,170,255,.25);color:#7d8fb8;font-size:10.5px;text-align:center;line-height:1.45;}",
         ".sp-warn{padding:8px 10px;border-radius:10px;background:rgba(120,20,30,.38);border:1px solid rgba(255,110,110,.5);color:#ffd0d0;font-size:11px;font-weight:800;line-height:1.45;}",
+        "/* ---------- v9: 열쇠 교환 보상 선택 — 화면 중앙 고정 모달 ---------- */",
+        ".ks-modal{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(3,6,14,.76);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);animation:ksFadeIn .16s ease-out;}",
+        ".ks-modal[hidden]{display:none;}",
+        ".ks-modal-card{width:100%;max-width:430px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;-webkit-overflow-scrolling:touch;border-radius:18px;padding:16px 15px 15px;background:linear-gradient(160deg,rgba(44,32,12,.98),rgba(10,14,30,.99) 60%);border:1.5px solid rgba(255,196,77,.72);box-shadow:0 18px 60px rgba(0,0,0,.68),0 0 34px rgba(255,180,70,.22),inset 0 1px 0 rgba(255,255,255,.08);animation:ksPop .22s cubic-bezier(.2,1.25,.3,1);}",
+        ".ks-modal h3{margin:0 0 6px;font-size:15px;line-height:1.35;color:#ffe2a6;letter-spacing:-.2px;word-break:keep-all;}",
+        ".ks-modal .km-sub{margin:0 0 9px;font-size:11px;color:#d9c69c;line-height:1.5;word-break:keep-all;}",
+        ".ks-modal .km-sub b{color:#ffe08a;}",
+        ".ks-modal .pend-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;}",
+        ".ks-modal .pend-opt{padding:10px 9px;border-radius:13px;background:rgba(5,10,24,.82);border:1px solid rgba(255,196,77,.36);min-width:0;display:flex;flex-direction:column;}",
+        ".ks-modal .pend-opt .po-n{font-size:11.5px;min-height:34px;}",
+        ".ks-modal .pend-opt .po-e{font-size:12.5px;}",
+        ".ks-modal .pend-opt .sp-btn{width:100%;margin-top:8px;min-height:42px;font-size:12.5px;border-radius:11px;}",
+        ".ks-modal .km-copier{width:100%;min-height:44px;margin-top:10px;padding:8px 10px;border-radius:12px;font-size:11.5px;font-weight:900;line-height:1.35;border:1px solid rgba(62,230,255,.42);background:rgba(62,230,255,.1);color:#c8f4ff;cursor:pointer;word-break:keep-all;}",
+        ".ks-modal .km-copier:active{transform:translateY(1px);}",
+        ".ks-modal .km-copier:disabled{opacity:.6;cursor:default;}",
+        ".ks-modal .km-result{margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(62,230,255,.12);border:1px solid rgba(62,230,255,.4);color:#d8fbff;font-size:11.5px;font-weight:800;text-align:center;line-height:1.4;}",
+        ".ks-modal .km-actions{display:flex;flex-direction:column;gap:8px;margin-top:9px;}",
+        ".ks-modal .km-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;min-height:52px;padding:9px 10px;border:0;border-radius:13px;font-size:13.5px;font-weight:900;line-height:1.3;letter-spacing:-.2px;color:#04141f;background:linear-gradient(180deg,#7df0ff,#25c9ef);box-shadow:0 3px 0 #0b6d86;cursor:pointer;white-space:normal;word-break:keep-all;}",
+        ".ks-modal .km-btn small{font-size:10.5px;font-weight:800;opacity:.82;}",
+        ".ks-modal .km-btn:active{transform:translateY(1px);box-shadow:0 2px 0 #0b6d86;}",
+        ".ks-modal .km-btn.pk{background:linear-gradient(180deg,#ffd27a,#ff9c3e);box-shadow:0 3px 0 #a05a12;color:#2a1200;}",
+        ".ks-modal .km-btn.gr{background:linear-gradient(180deg,#8dffd0,#25e0a0);box-shadow:0 3px 0 #0d7a58;color:#03251b;}",
+        ".ks-modal .km-btn:disabled{opacity:.42;filter:grayscale(.35);cursor:not-allowed;box-shadow:none;}",
+        "@keyframes ksFadeIn{from{opacity:0}to{opacity:1}}",
+        "@keyframes ksPop{from{opacity:0;transform:translateY(12px) scale(.93)}to{opacity:1;transform:none}}",
+        "@media (max-width:380px){.ks-modal{padding:12px}.ks-modal-card{padding:14px 12px 13px}.ks-modal .pend-opt .po-n{font-size:10.5px}.ks-modal .km-btn{font-size:12.5px}}",
         "@media (max-width:380px){.special-tabs button .st-txt{font-size:9px}.l15-cell{height:70px}}"
       ].join("");
       var st = document.createElement("style");
@@ -886,40 +912,6 @@
           '</div>';
       }).join("");
 
-      var pendingHTML = "";
-      if (ks.pendingDouble) {
-        var pdEx = findExchange(ks.pendingDouble.exId);
-        var opts = ks.pendingDouble.options.map(function (rid, idx) {
-          var row = null;
-          for (var i = 0; i < pdEx.rewards.length; i++) if (pdEx.rewards[i].id === rid) row = pdEx.rewards[i];
-          return '<div class="pend-opt"><div class="po-k">추첨 ' + (idx + 1) + ' · ' + esc(row.pct) + '%</div>' +
-            '<div class="po-n">' + esc(row.name) + '</div>' +
-            '<div class="po-p">보상 기대 BP</div><div class="po-e">' + fmtBP(row.ev) + ' BP</div>' +
-            '<button class="sp-btn sm" type="button" data-action="choose-double" data-index="' + idx + '">이 보상 선택</button></div>';
-        }).join("");
-        var copierTxt = ks.pendingDouble.copierUsed
-          ? '🖨 열쇠 복사기 사용 완료 · ×' + ks.pendingDouble.copierMult + ' → +' + ks.pendingDouble.copierRefund + '열쇠 환급'
-          : '🖨 열쇠 복사기 1회 (1.1~4배 · 사용 열쇠의 1.8%×배율 환급)';
-        pendingHTML += '<div class="pending"><h3>🎲 ' + esc(pdEx.name) + ' — 2회 추첨 완료! 1개를 선택하세요</h3>' +
-          '<div class="sp-btns"><button class="sp-btn sm ghost" type="button" data-action="key-copier"' + (ks.pendingDouble.copierUsed ? ' disabled' : '') + '>' + copierTxt + '</button></div>' +
-          '<div class="pend-opts">' + opts + '</div></div>';
-      }
-      if (ks.pendingSecond) {
-        var psEx = findExchange(ks.pendingSecond.exId);
-        var crow = null, brow = null;
-        for (var pi = 0; pi < psEx.rewards.length; pi++) {
-          if (psEx.rewards[pi].id === ks.pendingSecond.rowId) crow = psEx.rewards[pi];
-          if (psEx.rewards[pi].slot === "B") brow = psEx.rewards[pi];
-        }
-        pendingHTML += '<div class="pending"><h3>💵 ' + esc(psEx.name) + ' — C(BP 카드) 당첨!</h3>' +
-          '<div class="ex-row"><span>' + esc(crow.name) + '</span><b>기대 ' + fmtBP(crow.ev) + ' BP · 이번 추첨 ' + fmtBP(ks.pendingSecond.baseBp) + ' BP</b></div>' +
-          '<div class="sp-btns">' +
-          '<button class="sp-btn sm" type="button" data-action="second" data-choice="keep">그대로 ' + fmtBP(ks.pendingSecond.baseBp) + ' BP</button>' +
-          '<button class="sp-btn sm pk" type="button" data-action="second" data-choice="cheer"' + (ks.cheerUsed >= 2 ? ' disabled' : '') + '>치얼업 2회 추첨 (' + ks.cheerUsed + '/2 사용)</button>' +
-          '<button class="sp-btn sm gr" type="button" data-action="second" data-choice="upgrade"' + (ks.keys < ks.pendingSecond.extraCost ? ' disabled' : '') + '>+' + ks.pendingSecond.extraCost + '열쇠 → ' + esc(brow.name) + '</button>' +
-          '</div></div>';
-      }
-
       var exLogHTML = ks.exLog.length ? ks.exLog.slice(0, 5).map(function (e) {
         return '<div class="sp-log-row"><span class="sl-l">' + esc(e.rewardName) + '</span><b>' + fmtBP(e.bp) + ' BP</b></div>';
       }).join("") : '<div class="sp-empty">아직 교환 기록이 없어요.</div>';
@@ -949,8 +941,6 @@
         '<p class="sp-note">상자 1개 열 때마다 게이지 1칸 · 10칸 충전 시 다음 상자에 X2→X3→X2→X3→X2→X3→X2→X5 순환 적용.<br>부스트 상태로 노멀 당첨 시 다음 게이지 4칸 시작 · 레어/에픽/레전더리 당첨 시 1칸 시작.<br>기본 공시 확률: 레전더리 ×800 0.02% · 에픽 ×20 2.50% · 레어 ×3 50.00% · 노멀 ×1 47.48% (평균 ' + KEY_AVG + '개).</p>' +
         '<div class="key-res">' + resHTML + '</div></section>' +
 
-        pendingHTML +
-
         '<section class="sp-sec"><div class="sp-sec-h"><h3>🔁 열쇠 교환소</h3><span class="sp-pill">보유 ' + fmtNum(ks.keys) + '열쇠</span></div>' +
         '<div class="ex-rows" style="margin-bottom:8px"><div class="ex-row"><span>치얼업 사용</span><b>' + ks.cheerUsed + ' / 2회</b></div></div>' +
         exHTML + '</section>' +
@@ -960,6 +950,72 @@
         '<div class="sp-btns"><button class="sp-btn sm danger" type="button" data-action="reset-keyshop">🧹 열쇠 상점 통계·보유 열쇠 초기화</button></div></section>' +
 
         '<p class="sp-note">출처: ' + esc(SOURCES.keyshop) + '.<br>열쇠 교환 기대 BP는 2026-12-23 시세 기준 · 수수료 전 · 실제 결과와 다를 수 있습니다. ' + esc(DISCLAIMER) + '.</p>';
+      renderKeyshopModal();
+    }
+
+    /* ---------- v9: 열쇠 교환 보상 선택 — 화면 중앙 고정 모달 ----------
+       ks.pendingDouble(더블 드로우 2회 추첨 중 1개 선택 + 열쇠 복사기) ·
+       ks.pendingSecond(세컨드 찬스 C 당첨 → 그대로 / 치얼업 / +열쇠 업그레이드) 를
+       인라인 대신 화면 정중앙 모달로 띄워, 아래쪽 교환 버튼을 눌러도 즉시 보이고 바로 터치 선택할 수 있게 한다. */
+    function pendingModalHTML(ks) {
+      if (!ks.pendingDouble && !ks.pendingSecond) return "";
+      var html = "";
+      if (ks.pendingDouble) {
+        var pd = ks.pendingDouble;
+        var pdEx = findExchange(pd.exId);
+        var opts = pd.options.map(function (rid, idx) {
+          var row = null;
+          for (var i = 0; i < pdEx.rewards.length; i++) if (pdEx.rewards[i].id === rid) row = pdEx.rewards[i];
+          return '<div class="pend-opt"><div class="po-k">추첨 ' + (idx + 1) + ' · ' + esc(row.pct) + '%</div>' +
+            '<div class="po-n">' + esc(row.name) + '</div>' +
+            '<div class="po-p">보상 기대 BP</div><div class="po-e">' + fmtBP(row.ev) + ' BP</div>' +
+            '<button class="sp-btn sm" type="button" data-action="choose-double" data-index="' + idx + '">이 보상 선택</button></div>';
+        }).join("");
+        var copierTxt = pd.copierUsed
+          ? '🖨 열쇠 복사기 사용 완료 · ×' + pd.copierMult + ' → +' + pd.copierRefund + '열쇠 환급'
+          : '🖨 열쇠 복사기 1회 사용 (1.1~4배 · 사용 열쇠의 1.8%×배율 환급 · 선택 전 1회)';
+        html += '<h3>🎲 ' + esc(pdEx.name) + ' — 2회 추첨 완료! 1개를 선택하세요</h3>' +
+          '<p class="km-sub">두 후보 중 받을 보상을 하나 고르면 바로 지급됩니다.</p>' +
+          '<div class="pend-opts">' + opts + '</div>' +
+          '<button class="km-copier" type="button" data-action="key-copier"' + (pd.copierUsed ? ' disabled' : '') + '>' + copierTxt + '</button>' +
+          (pd.copierUsed ? '<div class="km-result">🖨 열쇠 복사기 결과 · ×' + pd.copierMult + ' → +' + pd.copierRefund + '열쇠 환급 완료</div>' : '');
+      }
+      if (ks.pendingSecond) {
+        var ps = ks.pendingSecond;
+        var psEx = findExchange(ps.exId);
+        var crow = null, brow = null;
+        for (var pi = 0; pi < psEx.rewards.length; pi++) {
+          if (psEx.rewards[pi].id === ps.rowId) crow = psEx.rewards[pi];
+          if (psEx.rewards[pi].slot === "B") brow = psEx.rewards[pi];
+        }
+        var remainCheer = Math.max(0, 2 - ks.cheerUsed);
+        html += '<h3>💵 ' + esc(psEx.name) + ' — C(BP 카드) 당첨!</h3>' +
+          '<div class="ex-row" style="font-size:12px;font-weight:900;margin:2px 0 4px"><span>' + esc(crow.name) + '</span><b>기대 ' + fmtBP(crow.ev) + ' BP</b></div>' +
+          '<p class="km-sub">이번 추첨 <b>' + fmtBP(ps.baseBp) + ' BP</b> · 아래에서 받을 방법을 선택하세요.</p>' +
+          '<div class="km-actions">' +
+          '<button class="km-btn" type="button" data-action="second" data-choice="keep">그대로 ' + fmtBP(ps.baseBp) + ' BP 받기<small>추가 열쇠 없이 이번 추첨 금액 확정</small></button>' +
+          '<button class="km-btn pk" type="button" data-action="second" data-choice="cheer"' + (ks.cheerUsed >= 2 ? ' disabled' : '') + '>🎉 치얼업 2회 추첨 (' + remainCheer + '회 남음)<small>두 번 뽑아 높은 금액으로 · 계정당 2회</small></button>' +
+          '<button class="km-btn gr" type="button" data-action="second" data-choice="upgrade"' + (ks.keys < ps.extraCost ? ' disabled' : '') + '>+' + ps.extraCost + '열쇠 → ' + esc(brow.name) + '<small>기대 ' + fmtBP(brow.ev) + ' BP 선수팩 상자로 업그레이드</small></button>' +
+          '</div>';
+      }
+      return html;
+    }
+
+    function renderKeyshopModal() {
+      var m = ui.modalEl;
+      if (!m) return;
+      var ks = ui.state && ui.state.keyshop;
+      var html = (ks && isActive("keyshop")) ? pendingModalHTML(ks) : "";
+      if (!html) {
+        if (!m.hidden) { m.hidden = true; m.innerHTML = ""; }
+        document.documentElement.classList.remove("ks-modal-open");
+        return;
+      }
+      m.innerHTML = '<div class="ks-modal-card">' + html + '</div>';
+      m.hidden = false;
+      document.documentElement.classList.add("ks-modal-open");
+      var act = m.querySelector("[data-action]");
+      if (act && typeof act.focus === "function") { try { act.focus({ preventScroll: true }); } catch (e) {} }
     }
 
     /* ---------- 🎰 루돌프 49칸 렌더 ---------- */
@@ -1267,7 +1323,21 @@
       if (ksHost) ksHost.addEventListener("click", handleKeyshopClick);
       if (ruHost) ruHost.addEventListener("click", handleRudolphClick);
       if (l15Host) l15Host.addEventListener("click", handleLucky15Click);
+      /* v9: 열쇠 교환 보상 선택 모달 (body 직속 고정 모달) */
+      if (!ui.modalEl) {
+        var md = document.createElement("div");
+        md.className = "ks-modal";
+        md.id = "fcps-ks-modal";
+        md.hidden = true;
+        md.setAttribute("role", "dialog");
+        md.setAttribute("aria-modal", "true");
+        md.setAttribute("aria-label", "열쇠 상점 보상 선택");
+        md.addEventListener("click", handleKeyshopClick);
+        document.body.appendChild(md);
+        ui.modalEl = md;
+      }
       syncTabs();
+      renderKeyshopModal();
       setInterval(function () {
         var before = ui.activeTab;
         syncTabs();
@@ -1275,6 +1345,7 @@
         else if (before === "keyshop") renderKeyshop();
         else if (before === "rudolph") renderRudolph();
         else if (before === "lucky15") renderLucky15();
+        if (before !== "keyshop") renderKeyshopModal();
       }, 60000);
     };
 

@@ -139,6 +139,88 @@
       unitValue: 0.6722,
       note: "5개 묶음은 단지당 환산 가치가 더 높게 계산됨 (1개당 약 6,722만 BP, 피온랩 집계)",
     },
+    /* ---------- v9: 웹상점 기존 패키지 6종 (2026-12-23 넥슨 공지 12/23 갱신 · 판매 11.26 08:00 ~ 12.30 23:59) ---------- */
+    {
+      id: "edition",
+      kind: "edition",
+      isNew: false,
+      name: "[확정 에디션] DR, 26KB, 26UP 10~11강 확정 패키지",
+      short: "확정 에디션 DR·26KB·26UP 10~11강",
+      line: "확정 상자 1개 + DR Top ALL ×3 + 26KB Top ALL ×3 + 쓸돌 코인 ×30",
+      fc: 14900,
+      tags: ["10~11강 확정", "DR·26KB·26UP", "기존"],
+      limit: "기존 · 계정당 3회 · 11.26 08:00 ~ 12.30 23:59",
+      refAvg: 16.5,
+      note: "[DR, 26KB, 26UP 100%] 10~11강 확정 상자 구성: 0.745% DR Top 30(11강, 121+) · 13.4054% 26KB 11강 + 10억 BP · 20.432% 26UP Top 100(11강, 116+) · 65.4176% DR·26KB·26UP Top 60(10강, 116+). 확정 동봉: DR Top Price ALL (1~7강) ×3 + [동일확률] 26KB Top Price ALL (1~7강) ×3 + 쓸돌 코인 ×30(가치 미산정).",
+    },
+    {
+      id: "star3",
+      kind: "star3",
+      isNew: false,
+      name: "[DR, 26KB 11강 기회] 3스타 선수팩 맛집 찾기 패키지",
+      short: "3스타 선수팩 맛집 찾기 패키지",
+      line: "3스타 상자 1개 + DR Top ALL ×3 + 26KB Top ALL ×3 + 쓸돌 코인 ×30",
+      fc: 14900,
+      tags: ["3스타", "DR·26KB 11강", "기존"],
+      limit: "기존 · 11.26 08:00 ~ 12.30 23:59",
+      refAvg: 13.5,
+      note: "[DR, 26KB 11강 기회] 3스타 선수팩 맛집 찾기 구성: 2.72% [★★★] DR, 26KB, 26UP, UC Top 180(11강, 118+) · 16.5% [★★] DR 포함 Top 120(10강, 118+) · 30.78% [★★] DR 포함 Top 100(8~9강, 118+) · 50% [★] BP 카드 6억. 확정 동봉: DR Top Price ALL (1~7강) ×3 + [동일확률] 26KB Top Price ALL (1~7강) ×3 + 쓸돌 코인 ×30(가치 미산정).",
+    },
+    {
+      id: "dblbox",
+      kind: "dblbox",
+      isNew: false,
+      name: "[DR, 26KB 8~9강팩 확정] 더블 선수팩 상자",
+      short: "더블 선수팩 상자 (8~9강 확정)",
+      line: "UC 포함 Top 1000 (10~11강, 115+) + DR, 26KB Top 165 (8~9강) 확정 2종",
+      fc: 7900,
+      tags: ["2종 확정", "8~9강팩", "기존"],
+      limit: "기존 · 계정당 1회 · 11.26 08:00 ~ 12.30 23:59",
+      refAvg: 7.83,
+      note: "UC 포함 Top Price 1000 (10~11강, 115+) 100% + DR, 26KB Top Price 165 (8~9강) 100% 2종 확정 지급 + 쓸돌 코인 ×16(가치 미산정).",
+    },
+    {
+      id: "heung1",
+      kind: "heung",
+      count: 1,
+      isNew: false,
+      name: "[박씨 2개 = 대박] 흥부네 DR 하우스",
+      short: "흥부네 DR 하우스 (단품)",
+      line: "단품 1개 · 선수팩 40% + 박씨 60% (2개 모아 흥부의 대박 교환)",
+      fc: 1900,
+      tags: ["박씨 2개 교환", "단품", "기존"],
+      limit: "기존 · 11.26 08:00 ~ 12.30 23:59",
+      refAvg: 0.8343,
+      note: "0.25% DR, 26KB Top 80(11강) · 0.428% 26UP·UC Top 290(11강, 118+) · 1.9191% SPT 포함 Top 1200(11강, 109+) · 2.4101% 26UP 포함 Top 810(10강, 109+) · 3.65% 26UP 포함 Top 540(8~9강, 109+) · 31.3428% 26UP 포함 Top 150(1~7강, 109+) ×3 · 60% [26.11] 제비가 물어다준 박씨(값 미산정 · 2개 모아 [박씨 2개] 흥부의 대박 교환) + 쓸돌 코인 ×4.",
+    },
+    {
+      id: "heung3",
+      kind: "heung",
+      count: 3,
+      isNew: false,
+      name: "[박씨 2개 = 대박] 흥부네 DR 하우스 X3",
+      short: "흥부네 DR 하우스 X3 (3개 묶음)",
+      line: "흥부네 DR 하우스 ×3 · 선수팩 40% + 박씨 60% ×3회 독립 추첨",
+      fc: 5500,
+      tags: ["×3 묶음", "박씨 2개 교환", "기존"],
+      limit: "기존 · 11.26 08:00 ~ 12.30 23:59",
+      refAvg: 2.5,
+      note: "흥부네 DR 하우스 1개입 ×3 독립 추첨 · 쓸돌 코인 ×11(가치 미산정). 3개에서 평균 박씨 1.8개(교환 시 값 +54%).",
+    },
+    {
+      id: "spt1400",
+      kind: "pool",
+      pool: "spt1400",
+      isNew: false,
+      name: "SPT 포함 Top Price 1400 (5~10강, 106+)",
+      short: "SPT 포함 Top Price 1400",
+      line: "5~10강 · TOP 1400 · 1강 OVR 106+ · 13클래스",
+      fc: 990,
+      tags: ["5~10강", "TOP 1400", "106+", "기존"],
+      limit: "기존 · 계정당 1회 · 11.26 08:00 ~ 12.30 23:59",
+      refAvg: 0.3833,
+      note: "SPT, WG, 26FSL, TK, 26HEROES, FAC, WS, CH, PTG, 25UCL, NO.7, 25DP, DCB 13개 클래스 · 1강 OVR 106+ · 5~10강 기준가 순위 상위 1400명(피온랩 집계 1,450행 · 행마다 강화 등급) + 쓸돌 코인 ×2(가치 미산정).",
+    },
   ];
 
   /* 강화 등급별 OVR 보정표 — fconlab players.js와 동일 (1강 기준 OVR + C[lv] - C[1]) */
@@ -157,6 +239,7 @@
       if (poolCache[key]) return poolCache[key];
       const raw = DATA.pools[key];
       if (!raw) throw new Error("unknown pool: " + key);
+      const rawLv = raw.lvRef || 11;
       const items = [];
       let acc = 0;
       for (let i = 0; i < raw.players.length; i++) {
@@ -167,9 +250,11 @@
           rank: i + 1, name: p[0], season: p[1], price: p[2], prob: prob, cum: acc,
           spid: p[4] || null, pos: p[5] || "", ovr1: p[6] || 0, pay: p[7] || 0, nation: p[8] || "",
           probLabel: p[9] || ((Math.round(prob * 10000) / 10000) + "%"),
+          lv: p[10] || rawLv,
         });
       }
-      const pool = { key: key, items: items, total: acc, bands: raw.bands, ev: raw.ev };
+      const pool = { key: key, items: items, total: acc, bands: raw.bands, ev: raw.ev,
+        lvRef: rawLv, lvLabel: raw.lvLabel || "", mixedLv: !!raw.mixedLv };
       poolCache[key] = pool;
       return pool;
     }
@@ -185,7 +270,8 @@
         else hi = mid;
       }
       const it = pool.items[lo];
-      const lvRef = key === "all26kb" ? 7 : 11; // all26kb 표시·기준가는 7강 기준
+      /* 강화 등급: 행별 lv(혼합 풀) → 풀 lvRef(11강/10강/7강) */
+      const lvRef = it.lv || pool.lvRef || 11;
       const sm = DATA.seasonMeta && DATA.seasonMeta[it.season];
       return {
         kind: "player",
@@ -202,7 +288,7 @@
         ovr1: it.ovr1,
         ovrRef: lvRef,
         ovr: ovrAt(it.ovr1, lvRef),
-        lv: key === "all26kb" ? "1~7강" : "11강",
+        lv: pool.lvLabel || (lvRef + "강"),
         rank: it.rank,
         rankMax: pool.items.length,
         value: it.price,
@@ -302,6 +388,42 @@
           b.fromLabel = "[동일확률] 26KB Top Price ALL (1~7강)";
           out.push(b);
         }
+      } else if (pack.kind === "edition" || pack.kind === "star3") {
+        /* v9: 확정 에디션 · 3스타 선수팩 맛집 찾기 — 메인 상자 1회 + 확정 보너스(DR Top ALL ×3 · 26KB Top ALL ×3) */
+        const spec = DATA.misc[pack.kind];
+        const hit = drawWeighted(spec.rows, rnd);
+        if (hit.kind === "pool") {
+          out.push(drawFromPool(hit.pool, rnd));
+        } else if (hit.kind === "kb11bp") {
+          out.push(drawFromPool(hit.pool, rnd));
+          out.push({ kind: "bp", name: "BP 카드", amountText: "10억 BP", value: 10, feeable: false, bonus: false });
+        } else if (hit.kind === "bp") {
+          out.push({ kind: "bp", name: "BP 카드", amountText: hit.amount + "억 BP", value: hit.amount, feeable: false, bonus: false });
+        }
+        (spec.bonus || []).forEach(function (b) {
+          for (let i = 0; i < b.count; i++) {
+            const bc = drawFromPool(b.pool, rnd);
+            bc.bonus = true;
+            bc.fromLabel = String(b.label).replace(/\s*×\d+$/, "");
+            out.push(bc);
+          }
+        });
+      } else if (pack.kind === "dblbox") {
+        /* v9: 더블 선수팩 상자 — 확정 2종 (UC 포함 Top 1000 + DR·26KB Top 165) */
+        DATA.misc.dblbox.pools.forEach(function (k) { out.push(drawFromPool(k, rnd)); });
+      } else if (pack.kind === "heung") {
+        /* v9: 흥부네 DR 하우스 — 선수팩 40% + 박씨 60% (count 1 / 3회 독립 추첨) */
+        const spec = DATA.misc.heung;
+        const n = pack.count || 1;
+        for (let d = 0; d < n; d++) {
+          const hit = drawWeighted(spec.rows, rnd);
+          if (hit.kind === "pool") {
+            const cnt = hit.count || 1;
+            for (let i = 0; i < cnt; i++) out.push(drawFromPool(hit.pool, rnd));
+          } else if (hit.kind === "seed") {
+            out.push({ kind: "seed", name: "제비가 물어다준 박씨", amountText: "×1", value: 0, feeable: false, bonus: false, seedCount: 1 });
+          }
+        }
       }
 
       for (let i = 0; i < out.length; i++) {
@@ -354,6 +476,37 @@
         gross += 3 * sub; player += 3 * sub;
         return { gross: gross, player: player };
       }
+      if (pack.kind === "edition" || pack.kind === "star3") {
+        const spec = DATA.misc[pack.kind];
+        let gross = 0, player = 0;
+        spec.rows.forEach(function (r) {
+          const w = r.p / 100;
+          if (r.kind === "pool") { const e = poolEv(r.pool); gross += w * e; player += w * e; }
+          else if (r.kind === "kb11bp") { const e = poolEv(r.pool); gross += w * (e + 10); player += w * e; }
+          else if (r.kind === "bp") { gross += w * r.amount; }
+        });
+        (spec.bonus || []).forEach(function (b) {
+          const e = poolEv(b.pool) * b.count;
+          gross += e; player += e;
+        });
+        return { gross: gross, player: player };
+      }
+      if (pack.kind === "dblbox") {
+        let gross = 0, player = 0;
+        DATA.misc.dblbox.pools.forEach(function (k) { const e = poolEv(k); gross += e; player += e; });
+        return { gross: gross, player: player };
+      }
+      if (pack.kind === "heung") {
+        let gross = 0, player = 0;
+        DATA.misc.heung.rows.forEach(function (r) {
+          if (r.kind !== "pool") return;
+          const w = r.p / 100 * (r.count || 1);
+          const e = poolEv(r.pool);
+          gross += w * e; player += w * e;
+        });
+        const n = pack.count || 1;
+        return { gross: gross * n, player: player * n };
+      }
       return { gross: 0, player: 0 };
     }
 
@@ -397,6 +550,20 @@
           rows.push({ chance: r.label, name: r.desc, desc: r.kind === "bp55" ? "행운의 BP 카드 900만(55%)·1200만(30%)·1500만(15%) ×55장" : "수수료 30% 차감 기준 기대값 참고" });
         });
         rows.push({ chance: "확정", name: "[동일확률] 26KB Top Price ALL (1~7강) ×3", desc: "보너스 선수팩 3개 · 350명 균등확률(각 0.29%)" });
+      } else if (pack.kind === "edition" || pack.kind === "star3") {
+        const spec = DATA.misc[pack.kind];
+        spec.rows.forEach(function (r) { rows.push({ chance: r.label, name: r.desc, desc: "넥슨 공시 확률 원문 기준" }); });
+        (spec.bonus || []).forEach(function (b) { rows.push({ chance: "확정", name: b.label, desc: "보너스 선수팩 " + b.count + "개" }); });
+        rows.push({ chance: "확정", name: "쓸돌 코인 ×" + spec.coins, desc: "가치 미산정 (블랙페스타 이벤트 코인)" });
+      } else if (pack.kind === "dblbox") {
+        rows.push({ chance: "확정 100%", name: "UC 포함 Top Price 1000 (10~11강, 115+)", desc: "1,000명 중 1명 · 공시 확률 원문 기준" });
+        rows.push({ chance: "확정 100%", name: "DR, 26KB Top Price 165 (8~9강)", desc: "165명 중 1명 · 공시 확률 원문 기준" });
+        rows.push({ chance: "확정", name: "쓸돌 코인 ×16", desc: "가치 미산정" });
+      } else if (pack.kind === "heung") {
+        DATA.misc.heung.rows.forEach(function (r) {
+          rows.push({ chance: r.label, name: r.desc, desc: r.kind === "seed" ? "가치 미산정 · 2개 모아 [박씨 2개] 흥부의 대박 교환" : "넥슨 공시 확률 원문 기준" });
+        });
+        rows.push({ chance: "확정", name: "쓸돌 코인 ×" + (pack.count > 1 ? DATA.misc.heung.coinsTriple : DATA.misc.heung.coinsSingle), desc: "가치 미산정" });
       }
       return rows;
     }
