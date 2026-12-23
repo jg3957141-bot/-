@@ -623,6 +623,7 @@
     .prob-summary { font-size: 10.5px; line-height: 1.5; color: #a9c1ee; background: rgba(5, 10, 24, 0.6); border: 1px solid rgba(116, 170, 255, 0.14); border-radius: 10px; padding: 7px 9px; margin-bottom: 8px; }
     .prob-summary b { color: #ffe2a6; }
     .prob-tools { display: flex; gap: 5px; align-items: center; margin-bottom: 6px; }
+    .prob-tools[hidden] { display: none; }
     .prob-search { flex: 1; min-width: 0; height: 34px; border-radius: 10px; border: 1px solid rgba(116, 170, 255, 0.32); background: rgba(5, 10, 24, 0.85); color: var(--txt); padding: 0 10px; font-size: 12px; outline: none; }
     .prob-search:focus { border-color: var(--neon); }
     .prob-search::placeholder { color: #7d8fb8; }
@@ -1702,17 +1703,18 @@
         var rows = poolTableRows(comp.pool);
         var filtered = filterPoolRows(rows);
         var shown = filtered.slice(0, probState.shown);
-        var sumNorm = 0, nlt = 0, ltProb = 0;
+        var sumNorm = 0, nlt = 0, ltProb = 0, sumLabel = 0;
         rows.forEach(function (r) {
           sumNorm += r.probNorm;
           if (r.probLabel.indexOf("<") === 0) { nlt++; ltProb = r.probNorm; }
+          else { var pv = parseFloat(r.probLabel); if (isFinite(pv)) sumLabel += pv; }
         });
         var topPrice = rows.length ? rows[0].price : 0;
         var minPrice = rows.length ? rows[rows.length - 1].price : 0;
         el.probSummary.innerHTML =
           "전체 <b>" + rows.length + "명</b> · 공시 기준일 <b>2026-12-23</b> (iteminfo.nexon.com/probability/fco)<br>" +
-          "확률 합 <b>" + (Math.round(sumNorm * 100) / 100).toLocaleString("ko-KR") + "%</b>" +
-          (nlt ? " · 〈0.01% 구간 " + nlt + "명은 공시 표기 그대로, 정규화 값(각 " + fmtProbNorm(ltProb) + "%) 병기" : "") +
+          "확률 합 <b>" + (Math.round(sumNorm * 100) / 100) + "%</b>(정규화 후) · 공시 표기값 합 " + (Math.round(sumLabel * 100) / 100) + "%" + (nlt ? " + 〈0.01% " + nlt + "명" : "") +
+          (nlt ? " — 〈0.01% 구간은 공시 표기 그대로, 정규화 값(각 " + fmtProbNorm(ltProb) + "%) 병기" : "") +
           "<br>기준가 범위 " + fmtBP(topPrice) + " ~ " + fmtBP(minPrice) + " · 검색 결과 <b>" + filtered.length + "명</b>";
         el.probRows.innerHTML = shown.map(probPoolRowHTML).join("") || '<div class="empty">검색 결과가 없어요.</div>';
         el.probMore.hidden = filtered.length <= probState.shown;
