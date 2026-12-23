@@ -413,9 +413,9 @@
     .tn-floor {
       clip-path: polygon(0 var(--wb), var(--dl) var(--db), var(--dr) var(--db), 100% var(--wb), 100% 100%, 0 100%);
       background:
-        radial-gradient(56% 46% at 50% 0%, color-mix(in srgb, var(--tn1) 36%, transparent), transparent 72%),
-        repeating-linear-gradient(180deg, rgba(255, 255, 255, .035) 0 .1cqw, transparent .1cqw 5.5cqw),
-        linear-gradient(180deg, #39434f 0%, #58636f 15%, #6f7a86 42%, #586371 70%, #3a424d 100%);
+        radial-gradient(56% 44% at 50% 0%, color-mix(in srgb, var(--tn1) 26%, transparent), transparent 72%),
+        repeating-linear-gradient(180deg, rgba(255, 255, 255, .03) 0 .1cqw, transparent .1cqw 5.5cqw),
+        linear-gradient(180deg, #2f3742 0%, #48525e 15%, #5c6773 42%, #4a5461 70%, #313942 100%);
     }
     .tn-wall-l {
       clip-path: polygon(0 var(--wt), var(--dl) var(--dt), var(--dl) var(--db), 0 var(--wb));
@@ -555,7 +555,7 @@
     }
     .tn-runner.no-face { display: none; }
     .rv-walkout.on .tn-runner { animation: tnRunOut .74s cubic-bezier(.32, .55, .4, 1) .12s both; }
-    .rv-walkout.on .tn-runner img { filter: brightness(0) drop-shadow(0 0 .45cqw var(--tn1)) drop-shadow(0 0 1.7cqw var(--tn-glow)); transition: filter .26s ease-out; }
+    .rv-walkout.on .tn-runner img { filter: brightness(0) drop-shadow(0 0 .28cqw var(--tn1)) drop-shadow(0 0 .85cqw var(--tn1)) drop-shadow(0 0 2.1cqw var(--tn-glow)); transition: filter .26s ease-out; }
     @keyframes tnRunOut {
       0% { opacity: 0; transform: translateY(calc(var(--run-dy) * -1)) scale(.30) rotate(0deg); }
       8% { opacity: 1; }
@@ -961,6 +961,28 @@
     .info-list li { margin-bottom: 5px; }
     .info-list code { font-size: 10px; background: rgba(62, 230, 255, 0.1); padding: 1px 4px; border-radius: 4px; color: #bfeaff; }
 
+    /* ---------- 판매기한 / D-day ---------- */
+    .sale-stamp { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; margin: 0 0 7px; font-size: 10.5px; color: #93a7cf; line-height: 1.45; }
+    .sale-stamp b { color: #cfe6ff; font-weight: 800; }
+    .sale-stamp .st-ended { color: #ff9a9a; font-weight: 800; }
+    .sale-banner { display: none; margin: 0 0 9px; padding: 9px 11px; border-radius: 12px; font-size: 11.5px; font-weight: 800; line-height: 1.5;
+      color: #ffd9d9; background: rgba(120, 20, 30, .45); border: 1px solid rgba(255, 110, 110, .55); box-shadow: 0 0 14px rgba(255, 80, 80, .18); }
+    .sale-banner.show { display: block; }
+    .pack-sale { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; margin: 5px 0 0; font-size: 10.5px; font-weight: 700; color: #c4d4f5; line-height: 1.4; }
+    .pack-sale .sale-end { color: #e2ecff; }
+    .pack-sale .sale-badge { font-size: 10px; font-weight: 900; padding: 2px 7px; border-radius: 999px; line-height: 1.3; letter-spacing: .2px; white-space: nowrap; }
+    .pack-sale.green .sale-badge { color: #04241a; background: linear-gradient(90deg, #7dffc4, #25e0a0); }
+    .pack-sale.amber .sale-badge { color: #2a1a00; background: linear-gradient(90deg, #ffe08a, #ffb547); }
+    .pack-sale.red .sale-badge { color: #2a0505; background: linear-gradient(90deg, #ff9a9a, #ff5f5f); animation: salePulse 1.1s ease-in-out infinite; }
+    .pack-sale .sale-left { color: #93a7cf; font-weight: 700; }
+    .pack-sale.ended { color: #8a97b2; }
+    .pack-sale.ended .sale-end { color: #8a97b2; text-decoration: line-through; }
+    .pack-sale.ended .sale-badge { color: #d5dbe6; background: #4a5568; }
+    .pack-sale.ended .sale-left { color: #7f8ca6; }
+    .pack.ended-pack .pack-art { filter: grayscale(.85) brightness(.72) drop-shadow(0 4px 8px rgba(0, 0, 0, .55)); }
+    .pack.ended-pack .pack-short { color: #9aa7c0; }
+    @keyframes salePulse { 50% { filter: brightness(1.22); } }
+
     .toast {
       position: fixed; left: 50%; bottom: calc(104px + var(--safe-b)); transform: translateX(-50%) translateY(10px);
       z-index: 200; background: rgba(8, 16, 36, 0.96); border: 1px solid var(--neon); color: #d9f7ff;
@@ -979,14 +1001,14 @@
       .rv-walkout { width: 100%; max-width: none; }
       .tn-scene {
         aspect-ratio: 16 / 28.5; border-radius: 0;
-        --dl: 22%; --dr: 78%; --dt: 22%; --db: 54%; --wt: 4%; --wb: 63%;
+        --dl: 24%; --dr: 76%; --dt: 22%; --db: 54%; --wt: 4%; --wb: 63%;
         --run-dy: 17.4cqw; --pw: 40cqw; --top-pop: 20%;
       }
       .tn-lines .tn-geo-d { display: none; }
       .tn-lines .tn-geo-m { display: inline; }
-      .tn-side { top: calc(var(--wt) + 4%); bottom: calc(100% - var(--wb) + 10.5%); width: 20cqw; }
-      .tn-side-l { left: 2.2cqw; transform: perspective(54cqw) rotateY(8deg); }
-      .tn-side-r { right: 2.2cqw; transform: perspective(54cqw) rotateY(-8deg); }
+      .tn-side { top: calc(var(--wt) + 4%); bottom: calc(100% - var(--wb) + 10.5%); width: 19.5cqw; }
+      .tn-side-l { left: 1.6cqw; transform: perspective(54cqw) rotateY(8deg); }
+      .tn-side-r { right: 1.6cqw; transform: perspective(54cqw) rotateY(-8deg); }
       .tn-board { padding: 0 .2cqw; }
       .tn-top { gap: .8cqw; }
       .tn-crest { height: 8.2cqw; max-width: 14cqw; }
@@ -1006,7 +1028,7 @@
       .tn-ticker-r { width: calc(100% - var(--dr) + 2%); transform: perspective(60cqw) rotateY(-14deg) skewY(4deg); }
       .tn-seq span { padding: 0 1.5cqw; }
       .tn-card { width: 27cqw; }
-      .tn-arch { border-width: .7cqw; box-shadow: 0 0 0 .65cqw #04121a, 0 0 0 1.3cqw var(--tn2), 0 0 0 1.8cqw #04121a, 0 0 0 2.5cqw var(--tn1), 0 0 3cqw var(--tn-glow), 0 0 7cqw var(--tn-glow), inset 0 0 3cqw rgba(0, 0, 0, .88), inset 0 0 .4cqw rgba(255, 255, 255, .22); }
+      .tn-arch { border-width: .6cqw; box-shadow: 0 0 0 .4cqw #04121a, 0 0 0 .85cqw var(--tn2), 0 0 0 1.2cqw #04121a, 0 0 0 1.7cqw var(--tn1), 0 0 2.4cqw var(--tn-glow), 0 0 6cqw var(--tn-glow), inset 0 0 3cqw rgba(0, 0, 0, .88), inset 0 0 .4cqw rgba(255, 255, 255, .22); }
       .tn-arch::before { border-width: .45cqw; }
       .tn-arch::after { height: .6cqw; }
       .tn-note { font-size: 2.1cqw; }
@@ -1045,6 +1067,9 @@
       <b>비공식 팬 시뮬레이터</b> · 2026-12-23 공개 시세/확률 참고 · 실제 결제·재화 없음 · Data based on NEXON Open API
       <br><span style="color:#7d8fb8">선수 사진·시즌 배지는 넥슨 공식 CDN 이미지를 직접 불러옵니다 (레포에 저장 안 함)</span>
     </div>
+
+    <div class="sale-stamp" id="sale-stamp">📅 <b>기준일: 2026-12-23</b> · 판매기한은 패키지별 표기 · 기한 지남 시 재업데이트 가능</div>
+    <div class="sale-banner" id="sale-banner" role="status">⚠️ 일부 패키지 판매 종료 · 새 패키지 확인 필요 (갱신 요청 가능)</div>
 
     <main>
       <div class="sec-head">
@@ -1162,12 +1187,12 @@
                 <line class="tn-laser" x1="650" y1="390" x2="930" y2="600"/>
               </g>
               <g class="tn-geo-m">
-                <polyline class="tn-edge" points="0,24 220,132"/>
-                <polyline class="tn-edge" points="1000,24 780,132"/>
-                <polyline class="tn-edge" points="0,378 220,324"/>
-                <polyline class="tn-edge" points="1000,378 780,324"/>
-                <line class="tn-laser" x1="220" y1="324" x2="30" y2="600"/>
-                <line class="tn-laser" x1="780" y1="324" x2="970" y2="600"/>
+                <polyline class="tn-edge" points="0,24 240,132"/>
+                <polyline class="tn-edge" points="1000,24 760,132"/>
+                <polyline class="tn-edge" points="0,378 240,324"/>
+                <polyline class="tn-edge" points="1000,378 760,324"/>
+                <line class="tn-laser" x1="240" y1="324" x2="30" y2="600"/>
+                <line class="tn-laser" x1="760" y1="324" x2="970" y2="600"/>
               </g>
             </svg>
             <div class="tn-side tn-side-l">
@@ -1367,6 +1392,73 @@
       return pad2(d.getMonth() + 1) + "/" + pad2(d.getDate()) + " " + hm;
     }
 
+    /* ---------- 판매기한 · D-day (KST 기준) ---------- */
+    var SALE_WD = ["일", "월", "화", "수", "목", "금", "토"];
+    function kstParts(dt) {
+      var k = new Date(dt.getTime() + 9 * 3600 * 1000);
+      return { m: k.getUTCMonth() + 1, d: k.getUTCDate(), h: k.getUTCHours(), mi: k.getUTCMinutes(), w: k.getUTCDay(), y: k.getUTCFullYear() };
+    }
+    function packSaleInfo(p) {
+      var ps = DATA.packSale && DATA.packSale.packs && DATA.packSale.packs[p.id];
+      if (!ps || !ps.saleEnd) return null;
+      var end = new Date(ps.saleEnd);
+      if (isNaN(end.getTime())) return null;
+      var now = new Date();
+      var kp = kstParts(end);
+      var out = {
+        endIso: ps.saleEnd, startIso: ps.saleStart || "", label: ps.saleLabel || "",
+        endTxt: "~ " + pad2(kp.m) + "." + pad2(kp.d) + "(" + SALE_WD[kp.w] + ") " + pad2(kp.h) + ":" + pad2(kp.mi),
+        ended: now.getTime() >= end.getTime()
+      };
+      if (out.ended) { out.dday = "판매 종료"; out.leftTxt = "판매 종료"; return out; }
+      var ms = end.getTime() - now.getTime();
+      var days = Math.floor(ms / 86400000);
+      var hours = Math.floor((ms % 86400000) / 3600000);
+      var mins = Math.floor((ms % 3600000) / 60000);
+      out.dday = days >= 1 ? "D-" + days : "오늘 종료";
+      out.leftTxt = days >= 1 ? (days + "일 " + hours + "시간 남음") : (hours + "시간 " + mins + "분 남음");
+      out.tone = days < 1 ? "red" : (days <= 3 ? "amber" : "green");
+      return out;
+    }
+    function packSaleHTML(p) {
+      var s = packSaleInfo(p);
+      if (!s) return "";
+      if (s.ended) {
+        return '<div class="pack-sale ended" data-sale="' + esc(p.id) + '"><span class="sale-end">' + esc(s.endTxt) + '</span>' +
+          '<span class="sale-badge">판매 종료</span><span class="sale-left">기록·재미용 시뮬은 계속 가능</span></div>';
+      }
+      return '<div class="pack-sale ' + s.tone + '" data-sale="' + esc(p.id) + '"><span class="sale-end">' + esc(s.endTxt) + '</span>' +
+        '<span class="sale-badge">' + esc(s.dday) + '</span><span class="sale-left">' + esc(s.leftTxt) + '</span></div>';
+    }
+    /* 시간이 지나면(60초마다) 판매기한·종료 배지·안내 배너 자동 갱신 */
+    function refreshSaleUI() {
+      var endedCount = 0, endedNames = [];
+      eng.PACKS.forEach(function (p) {
+        var info = packSaleInfo(p);
+        var ended = !!(info && info.ended);
+        if (ended) { endedCount++; endedNames.push(p.short); }
+        var card = el.packList.querySelector('.pack[data-pack="' + p.id + '"]');
+        if (card) {
+          card.classList.toggle("ended-pack", ended);
+          var row = card.querySelector(".pack-sale[data-sale]");
+          if (row) row.outerHTML = packSaleHTML(p);
+        }
+      });
+      var ban = document.getElementById("sale-banner");
+      if (ban) {
+        ban.classList.toggle("show", endedCount > 0);
+        if (endedCount > 0) ban.textContent = "⚠️ 일부 패키지 판매 종료 (" + endedCount + "종: " + endedNames.join(", ") + ") · 새 패키지 확인 필요 (갱신 요청 가능)";
+      }
+      var stamp = document.getElementById("sale-stamp");
+      if (stamp) {
+        var asOf = (DATA.packSale && DATA.packSale.asOf) || "2026-12-23";
+        var nowK = kstParts(new Date());
+        stamp.innerHTML = "📅 <b>기준일: " + esc(asOf) + "</b> · 오늘 " + nowK.y + "-" + pad2(nowK.m) + "-" + pad2(nowK.d) +
+          " · 기한 지남 시 재업데이트 가능" +
+          (endedCount > 0 ? ' · <span class="st-ended">판매 종료 ' + endedCount + '종</span>' : "");
+      }
+    }
+
     /* ---------- 상태 ---------- */
     var defaultState = {
       selected: "p210",
@@ -1527,8 +1619,11 @@
         var e = eng.packExpectation(p);
         var krw = p.fc * 10;
         var per100 = (e.gross / (p.fc * 10 / 100000));
+        var sInfo = packSaleInfo(p);
+        var sEnded = !!(sInfo && sInfo.ended);
+        var limitTxt = String(p.limit || "").replace(/ · \d+\.\d+ [0-9:]+ ~ \d+\.\d+ [0-9:]+/, "");
         html +=
-          '<article class="pack' + (state.selected === p.id ? " selected" : "") + '" data-pack="' + esc(p.id) + '" tabindex="0" role="button" aria-pressed="' + (state.selected === p.id) + '">' +
+          '<article class="pack' + (state.selected === p.id ? " selected" : "") + (sEnded ? " ended-pack" : "") + '" data-pack="' + esc(p.id) + '" tabindex="0" role="button" aria-pressed="' + (state.selected === p.id) + '">' +
             '<div class="pack-aside">' +
               '<img class="pack-art" src="' + esc(packArtSrc(p)) + '" alt="' + esc(p.short) + ' 팩 그림" loading="lazy" decoding="async">' +
               packSeasonHTML(p) +
@@ -1536,19 +1631,21 @@
             '<div class="pack-main">' +
               '<div class="pack-top">' + (p.isNew ? '<span class="new-badge">NEW</span>' : "") + '<span class="pack-short">' + esc(p.short) + '</span></div>' +
               '<h3 class="pack-name">' + esc(p.name) + '</h3>' +
+              packSaleHTML(p) +
               '<div class="pack-meta">' +
                 '<div class="pm"><b class="fc">' + fmtFC(p.fc) + ' FC</b><span>' + fmtWon(krw) + '</span></div>' +
                 '<div class="pm"><b class="avg">평균 ' + fmtBP(e.gross) + '</b><span>기대 BP (시세)</span></div>' +
                 '<div class="pm"><b class="eff">' + (Math.round(per100 * 10) / 10) + '억</b><span>10만원당 BP</span></div>' +
               '</div>' +
               '<div class="pack-foot">' +
-                '<span class="pack-limit">' + esc(p.limit) + (p.refAvg ? " · 피온랩 참고 " + p.refAvg + "억" : "") + '</span>' +
+                '<span class="pack-limit">' + esc(limitTxt) + (p.refAvg ? " · 피온랩 참고 " + p.refAvg + "억" : "") + '</span>' +
                 '<button class="btn-prob" type="button" data-prob="' + esc(p.id) + '">확률표 보기</button>' +
               '</div>' +
             '</div>' +
           '</article>';
       });
       el.packList.innerHTML = html;
+      refreshSaleUI();
       el.packList.querySelectorAll("[data-prob]").forEach(function (btn) {
         btn.addEventListener("click", function (ev) {
           ev.stopPropagation();
@@ -2485,6 +2582,7 @@
       syncSettingsUI();
     }
     renderAll();
+    setInterval(function () { refreshSaleUI(); }, 60000);
 
     /* ---------- PWA 서비스 워커 ---------- */
     if ("serviceWorker" in navigator) {
