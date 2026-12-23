@@ -1,7 +1,7 @@
 /* ==========================================================================
-   오목 조목 — 단독 서비스 워커 (omok-jomok-v3 · 네트워크 우선)
+   오목 조목 — 단독 서비스 워커 (omok-jomok-v5 · 네트워크 우선)
    - scope: ./games/omok/ 안에서만 동작 (피키 오락실 SW와 캐시·범위 분리)
-   - 모든 캐시 조회는 omok-jomok-v3 캐시 안에서만 한다.
+   - 모든 캐시 조회는 omok-jomok-v5 캐시 안에서만 한다.
      (상위 오락실 SW가 같은 출처의 /games/omok/ 파일을 자기 캐시에 넣어 둬도
       그 오래된 사본을 읽지 않도록)
    - 활성화 시 같은 앱의 구버전 캐시(omok-jomok-*)는 통째로 삭제하고,
@@ -13,7 +13,7 @@
    - Firebase Realtime Database 등 외부 API(firebasedatabase.app·firebaseio.com 등)는
      서비스 워커가 절대 가로채거나 캐시하지 않고 브라우저 기본 네트워크로 바로 보낸다.
    ========================================================================== */
-const CACHE_NAME = "omok-jomok-v4";
+const CACHE_NAME = "omok-jomok-v5";
 const SCOPE = self.registration.scope;
 const SCOPE_PATH = new URL(SCOPE).pathname;
 

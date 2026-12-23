@@ -158,6 +158,7 @@
     display: flex;
     align-items: center;
     gap: 6px;
+    flex-shrink: 0;
   }
 
   .icon-btn {
@@ -176,11 +177,39 @@
     align-items: center;
     justify-content: center;
     gap: 5px;
-    transition: transform 0.08s ease, background 0.15s ease;
+    white-space: nowrap;
+    transition: transform 0.08s ease, background 0.15s ease, opacity 0.15s ease;
   }
-  .icon-btn:active {
+  .icon-btn:active:not(:disabled) {
     transform: scale(0.95);
     background: var(--panel-strong);
+  }
+  .icon-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  /* 상단 기권 버튼: 설정 옆에 작게 두어 실수로 누를 일을 줄인다 (은은한 빨간 포인트) */
+  .icon-btn.danger-ghost {
+    color: #FF9C92;
+    border-color: rgba(224, 83, 71, 0.42);
+    background: rgba(224, 83, 71, 0.12);
+  }
+  .icon-btn.danger-ghost:active:not(:disabled) {
+    background: rgba(224, 83, 71, 0.26);
+  }
+  /* 좁은 폰(360px 포함)에서도 제목·규칙 배지·헤더 버튼 3개가 한 줄에 안전하게 들어가도록 */
+  @media (max-width: 480px) {
+    .header { gap: 6px; }
+    .title-wrap { gap: 5px; }
+    h1 { font-size: 20px; }
+    .rule-pill { font-size: 10.5px; padding: 2px 6px; }
+    .header-actions { gap: 4px; }
+    .icon-btn { min-height: 40px; min-width: 40px; padding: 0 7px; font-size: 12px; border-radius: 10px; gap: 3px; }
+  }
+  @media (max-width: 374px) {
+    h1 { font-size: 18px; }
+    .rule-pill { font-size: 10px; padding: 2px 5px; }
+    .icon-btn { min-width: 36px; padding: 0 6px; font-size: 11.5px; }
   }
 
   /* Board zone */
@@ -528,7 +557,7 @@
     gap: 10px;
   }
 
-  /* 바둑판 안쪽 하단 통합 액션 바: ↶ 무르기 · ＋ 새 대국 · 🏳 기권 */
+  /* 바둑판 안쪽 하단 통합 액션 바: ↶ 무르기 · ＋ 새 대국 (기권은 상단 헤더 설정 옆) */
   .board-inner-actions {
     display: flex;
     align-items: stretch;
@@ -555,12 +584,6 @@
     letter-spacing: -0.02em;
     white-space: nowrap;
     gap: 4px;
-  }
-
-  .board-inner-actions .btn.danger {
-    color: #FF9C92;
-    border-color: rgba(224, 83, 71, 0.4);
-    background: linear-gradient(180deg, rgba(224, 83, 71, 0.22) 0%, rgba(120, 36, 30, 0.3) 100%);
   }
 
   @media (max-width: 360px) {
@@ -2695,8 +2718,9 @@
       <h1>오목 대국</h1>
       <span class="rule-pill" id="ruleBadge">렌주룰 · 흑 금수</span>
     </div>
-    <div class="header-actions">
+    <div class="header-actions" role="group" aria-label="상단 조작">
       <button class="icon-btn" id="btnToggleNums" type="button" aria-label="수순 표시">수순</button>
+      <button class="icon-btn danger-ghost" id="btnResign" type="button" aria-label="기권" disabled>🏳 기권</button>
       <button class="icon-btn" id="btnSettings" type="button" aria-label="설정 열기">설정</button>
     </div>
   </header>
@@ -2822,7 +2846,6 @@
       <div class="board-inner-actions" id="boardInnerActions" role="group" aria-label="대국 조작">
         <button class="btn" id="btnUndo" type="button" disabled>↶ 무르기</button>
         <button class="btn" id="btnNewGame" type="button">＋ 새 대국</button>
-        <button class="btn danger" id="btnResign" type="button" disabled>🏳 기권</button>
       </div>
     </div>
 
@@ -10753,6 +10776,7 @@
     disp(btnKifu, omok);
     disp(settingsPanel, omok);
     disp(btnToggleNums, omok);
+    disp(btnResign, omok);
     disp(btnSettings, omok);
     disp(moveCount, omok);
     disp(onlinePanel, omok);
