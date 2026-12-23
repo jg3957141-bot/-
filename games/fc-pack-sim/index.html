@@ -236,6 +236,15 @@
     .top-name { display: block; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .top-sub { display: block; font-size: 10px; color: var(--dim); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .top-val { flex: 0 0 auto; font-weight: 900; font-size: 12.5px; color: var(--gold); }
+    .top-face { position: relative; flex: 0 0 36px; width: 36px; height: 36px; border-radius: 9px; display: grid; place-items: center; overflow: hidden; background: radial-gradient(circle at 35% 30%, #2a3f7c, #0d1838); border: 1px solid rgba(116, 170, 255, 0.28); }
+    .top-face .em { font-weight: 900; font-size: 14px; color: #fff; }
+    .top-face .c-face-img { bottom: -1px; height: 104%; max-width: 106%; }
+    .top-ovr { font-weight: 800; font-size: 10px; color: #ffe08a; }
+    .top-badge { height: 13px; vertical-align: -2px; margin-right: 3px; }
+    .hist-face { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; overflow: hidden; vertical-align: middle; margin-right: 3px; position: relative; background: radial-gradient(circle at 35% 30%, #2a3f7c, #0d1838); }
+    .hist-face .em { font-size: 9px; font-weight: 900; color: #fff; }
+    .hist-face .c-face-img { height: 106%; bottom: -1px; }
+    .hist-badge { height: 12px; vertical-align: -2px; margin-right: 2px; }
     .tier-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 3px; vertical-align: 1px; }
     .tier-dot.t-common { background: var(--common); }
     .tier-dot.t-rare { background: var(--rare); }
@@ -245,7 +254,8 @@
     .hist-line1 { display: flex; align-items: center; gap: 6px; }
     .hist-pack { font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; min-width: 0; }
     .hist-time { font-size: 10px; color: var(--dim); flex: 0 0 auto; }
-    .hist-line2 { font-size: 10.5px; color: #a9bde6; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hist-line2 { font-size: 10.5px; color: #a9bde6; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 0; min-width: 0; }
+    .hist-line2 > span:last-child { overflow: hidden; text-overflow: ellipsis; }
     .hist-val { flex: 0 0 auto; text-align: right; font-weight: 900; font-size: 12px; color: var(--neon); }
     .hist-val small { display: block; font-size: 9.5px; color: var(--dim); font-weight: 600; }
     .btn-reset {
@@ -280,27 +290,107 @@
     @keyframes ultraBg { to { filter: hue-rotate(360deg); } }
 
     .rv-stage { position: relative; z-index: 4; flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 12px 12px 8px; }
-    .rv-phase-pack { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; }
+    .reveal { --burst: #3ee6ff; }
+    .reveal.tier-common { --burst: #4aa8ff; }
+    .reveal.tier-rare { --burst: #b985ff; }
+    .reveal.tier-big { --burst: #ffc44d; }
+    .reveal.tier-ultra { --burst: #ff8ae0; }
+    .reveal.tier-common .rv-bg { background: repeating-linear-gradient(90deg, rgba(90, 160, 255, 0.05) 0 2px, transparent 2px 60px), radial-gradient(62% 42% at 50% 36%, rgba(74, 168, 255, 0.30), transparent 72%); }
+    .reveal.tier-rare .rv-bg { background: repeating-linear-gradient(90deg, rgba(180, 140, 255, 0.06) 0 2px, transparent 2px 60px), radial-gradient(62% 42% at 50% 36%, rgba(185, 133, 255, 0.32), transparent 72%); }
+
+    /* 0.0~0.9s: 팩 흔들림 + 빛이 새어 나옴 */
+    .rv-phase-pack { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; position: relative; }
     .rv-phase-pack[hidden] { display: none; }
+    .rv-charge { position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; opacity: 0; z-index: 0;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.95), var(--burst, #3ee6ff) 32%, transparent 70%); filter: blur(2px); }
+    .rv-phase-pack.charging .rv-charge { animation: chargeGlow 0.9s ease-in forwards; }
+    @keyframes chargeGlow { 0% { width: 60px; height: 60px; opacity: .12; } 55% { width: 300px; height: 300px; opacity: .5; } 100% { width: 560px; height: 560px; opacity: .95; } }
     .pack3d {
-      width: 178px; height: 246px; border-radius: 20px; position: relative;
+      width: 178px; height: 246px; border-radius: 20px; position: relative; z-index: 1;
       background: linear-gradient(150deg, #223a7c 0%, #0d1840 55%, #341b66 100%);
       border: 2px solid rgba(125, 215, 255, 0.75);
       box-shadow: 0 0 46px rgba(62, 230, 255, 0.55), inset 0 0 40px rgba(120, 160, 255, 0.35);
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
       animation: packShake 0.32s ease-in-out infinite;
     }
+    .rv-phase-pack.charging .pack3d { animation: packCharge 0.9s cubic-bezier(.3, .55, .4, 1) forwards; }
     .pack3d::before { content: ""; position: absolute; inset: 9px; border-radius: 13px; border: 1px dashed rgba(160, 220, 255, 0.4); }
-    .pack3d::after { content: ""; position: absolute; inset: -18px; border-radius: 30px; background: radial-gradient(circle, rgba(62,230,255,.35), transparent 65%); z-index: -1; animation: packPulse 0.8s ease-in-out infinite; }
+    .pack3d::after { content: ""; position: absolute; inset: -18px; border-radius: 30px; background: radial-gradient(circle, var(--burst, rgba(62,230,255,.35)), transparent 65%); opacity: .6; z-index: -1; animation: packPulse 0.8s ease-in-out infinite; }
+    .rv-phase-pack.charging .pack3d::after { animation: packGrow 0.9s ease-in forwards; }
     @keyframes packPulse { 50% { transform: scale(1.14); opacity: .75; } }
+    @keyframes packGrow { 0% { transform: scale(.9); opacity: .45; } 70% { transform: scale(1.45); opacity: .9; } 100% { transform: scale(1.9); opacity: 1; } }
     @keyframes packShake { 0%, 100% { transform: rotate(-6deg) scale(1); } 50% { transform: rotate(6deg) scale(1.05); } }
+    @keyframes packCharge {
+      0% { transform: rotate(0deg) scale(.86); filter: brightness(.85); }
+      12% { transform: rotate(-7deg) scale(.93); }
+      24% { transform: rotate(7deg) scale(.97); filter: brightness(1.02); }
+      38% { transform: rotate(-9deg) scale(1.01); }
+      52% { transform: rotate(9deg) scale(1.05); filter: brightness(1.16); }
+      66% { transform: rotate(-11deg) scale(1.09); }
+      80% { transform: rotate(11deg) scale(1.13); filter: brightness(1.4); }
+      100% { transform: rotate(0deg) scale(1.22); filter: brightness(2.1); }
+    }
     .pack-band { font-size: 12px; font-weight: 900; letter-spacing: 4px; color: var(--gold); text-shadow: 0 0 12px rgba(255, 196, 77, 0.7); }
     .pack-ball { font-size: 66px; line-height: 1; filter: drop-shadow(0 0 14px rgba(160, 230, 255, 0.8)); }
     .pack-title { font-size: 12px; font-weight: 800; color: #cfe8ff; letter-spacing: 1px; }
-    .rv-tip { margin: 0; font-size: 12px; color: #a9c1ee; text-align: center; line-height: 1.6; }
+    .rv-tip { margin: 0; font-size: 12px; color: #a9c1ee; text-align: center; line-height: 1.6; position: relative; z-index: 1; }
     .rv-tip span { display: inline-block; margin-top: 4px; font-size: 10.5px; color: var(--dim); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; }
 
-    .rv-results { display: flex; flex-direction: column; align-items: center; gap: 10px; min-height: 100%; justify-content: center; padding-bottom: 8px; width: 100%; max-width: 460px; margin: 0 auto; }
+    /* 0.9~1.7s: 팩 터짐 + 티어 색상 빛 폭발 */
+    .rv-burst { position: fixed; inset: 0; z-index: 8; display: flex; align-items: center; justify-content: center; pointer-events: none; overflow: hidden; }
+    .rv-burst[hidden] { display: none; }
+    .rv-burst::before { content: ""; position: absolute; inset: -22%; opacity: 0;
+      background: conic-gradient(from 0deg, var(--burst, #3ee6ff) 0 7deg, transparent 7deg 30deg, var(--burst, #3ee6ff) 30deg 37deg, transparent 37deg 60deg);
+      -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, .95) 0 16%, rgba(0, 0, 0, .55) 40%, transparent 70%);
+      mask-image: radial-gradient(circle, rgba(0, 0, 0, .95) 0 16%, rgba(0, 0, 0, .55) 40%, transparent 70%); }
+    .rv-burst.show::before { animation: burstRays 0.85s cubic-bezier(.1, .8, .2, 1) both; }
+    @keyframes burstRays { 0% { opacity: 0; transform: scale(.2) rotate(0deg); } 22% { opacity: .95; } 100% { opacity: .5; transform: scale(1.55) rotate(40deg); } }
+    .rv-burst-core { position: absolute; left: 50%; top: 50%; width: 60px; height: 60px; border-radius: 50%; transform: translate(-50%, -50%);
+      background: radial-gradient(circle, #fff 0%, var(--burst, #3ee6ff) 45%, transparent 72%); filter: blur(1px); }
+    .rv-burst.show .rv-burst-core { animation: burstCore 0.8s cubic-bezier(.1, .9, .2, 1) both; }
+    @keyframes burstCore { 0% { transform: translate(-50%, -50%) scale(.2); opacity: 1; } 45% { transform: translate(-50%, -50%) scale(7); opacity: .95; } 100% { transform: translate(-50%, -50%) scale(14); opacity: 0; } }
+    .rv-burst-label { position: relative; z-index: 2; font-size: 38px; font-weight: 900; letter-spacing: -1px; color: #fff; opacity: 0; text-align: center;
+      text-shadow: 0 0 18px var(--burst, #3ee6ff), 0 0 46px var(--burst, #3ee6ff), 0 3px 0 rgba(0, 0, 0, .5); }
+    .rv-burst.show .rv-burst-label { animation: burstLabel 0.8s cubic-bezier(.2, 1.4, .3, 1) both; }
+    @keyframes burstLabel { 0% { opacity: 0; transform: scale(.3) rotate(-8deg); } 35% { opacity: 1; transform: scale(1.18) rotate(2deg); } 70% { transform: scale(1); } 100% { opacity: 1; transform: scale(1.06); } }
+    .reveal.tier-ultra .rv-burst::before { background: conic-gradient(from 0deg, #ff6ad5 0 7deg, transparent 7deg 30deg, #ffd166 30deg 37deg, transparent 37deg 60deg, #3dffa8 60deg 67deg, transparent 67deg 90deg, #3ee6ff 90deg 97deg, transparent 97deg 120deg, #b985ff 120deg 127deg, transparent 127deg 150deg); }
+    .reveal.tier-ultra .rv-burst-core { background: radial-gradient(circle, #fff 0%, #ffd166 28%, #ff6ad5 52%, transparent 74%); }
+
+    /* 1.7~2.5s: 티저 워크아웃 (시즌 배지·포지션·OVR·+11 먼저 팡팡) */
+    .rv-teaser { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+    .rv-teaser[hidden] { display: none; }
+    .teaser-cap { font-size: 12px; font-weight: 900; letter-spacing: 5px; color: #b7c8ee; text-transform: uppercase; animation: fadeIn .3s ease both; }
+    .teaser-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 9px; max-width: 320px; }
+    .t-chip { display: inline-flex; align-items: center; gap: 6px; padding: 9px 15px; border-radius: 15px; font-size: 20px; font-weight: 900; letter-spacing: -0.4px; color: #fff;
+      background: rgba(8, 18, 42, 0.9); border: 1.5px solid rgba(116, 170, 255, 0.45);
+      box-shadow: 0 0 20px rgba(62, 230, 255, 0.22), inset 0 0 18px rgba(62, 230, 255, 0.06);
+      animation: teaserPop 0.4s cubic-bezier(.2, 1.55, .35, 1) both; animation-delay: var(--d, 0ms); }
+    .t-chip .s-badge { height: 28px; }
+    .t-chip .season { font-size: 16px; padding: 3px 9px; border-radius: 7px; }
+    .t-chip.tc-pos { color: #ffe08a; border-color: rgba(255, 224, 138, 0.55); font-size: 24px; }
+    .t-chip.tc-ovr { color: #7df0ff; border-color: rgba(62, 230, 255, 0.65); font-size: 28px; text-shadow: 0 0 16px rgba(62, 230, 255, .55); }
+    .t-chip.tc-ovr small { font-size: 12px; font-weight: 800; color: #a9c1ee; letter-spacing: 0; }
+    .t-chip.tc-lv { background: linear-gradient(90deg, #ffeaa8, #ffb347); color: #3a2100; border-color: #ffe6a0; box-shadow: 0 0 22px rgba(255, 190, 80, .65); font-size: 24px; }
+    @keyframes teaserPop { 0% { opacity: 0; transform: scale(.25) translateY(18px); } 62% { opacity: 1; transform: scale(1.16) translateY(-3px); } 100% { opacity: 1; transform: scale(1); } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    /* 2.5~3.0s: 카드 회전/플립 */
+    .flipwrap { perspective: 1100px; width: min(66vw, 250px); }
+    .flipinner { position: relative; width: 100%; aspect-ratio: 3 / 4; transform-style: preserve-3d; animation: flipIn 0.62s cubic-bezier(.2, .72, .25, 1) both; }
+    @keyframes flipIn { 0% { transform: rotateY(0deg) scale(.82); } 45% { transform: rotateY(86deg) scale(1.05); } 100% { transform: rotateY(180deg) scale(1); } }
+    .flipback, .flipfront { position: absolute; inset: 0; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+    .flipback { border-radius: 20px; border: 2px solid rgba(125, 215, 255, 0.75); box-shadow: 0 0 40px rgba(62, 230, 255, 0.45), inset 0 0 40px rgba(120, 160, 255, 0.25);
+      background: repeating-linear-gradient(45deg, rgba(120, 160, 255, .10) 0 8px, transparent 8px 16px), linear-gradient(150deg, #223a7c 0%, #0d1840 55%, #341b66 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; padding: 10px; }
+    .flipback .fb-ball { font-size: 64px; line-height: 1; filter: drop-shadow(0 0 14px rgba(160, 230, 255, 0.8)); }
+    .flipback .fb-band { font-size: 11px; font-weight: 900; letter-spacing: 3px; color: var(--gold); text-shadow: 0 0 12px rgba(255, 196, 77, 0.7); }
+    .flipfront { transform: rotateY(180deg); display: flex; align-items: center; justify-content: center; }
+    .flipfront .card { width: 100%; }
+    .rv-skip { position: absolute; right: 12px; top: calc(10px + env(safe-area-inset-top, 0px)); z-index: 20; font-size: 11.5px; font-weight: 800; padding: 7px 11px; border-radius: 999px; border: 1px solid rgba(116, 170, 255, 0.45); background: rgba(8, 16, 36, 0.82); color: #cfe1ff; backdrop-filter: blur(6px); }
+    .rv-skip[hidden] { display: none; }
+    .reveal.faded .rv-results { animation: fadeIn 0.25s ease both; }
+
+    .rv-results {  display: flex; flex-direction: column; align-items: center; gap: 10px; min-height: 100%; justify-content: center; padding-bottom: 8px; width: 100%; max-width: 460px; margin: 0 auto; }
     .rv-results[hidden] { display: none; }
     .rv-banner {
       display: none; text-align: center; font-weight: 900; letter-spacing: -0.4px; line-height: 1.3;
@@ -371,7 +461,7 @@
     .card.t-ultra::after { border-color: rgba(255, 255, 255, 0.28); }
     .c-top { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 3px; }
     .season {
-      font-size: 8.5px; font-weight: 900; letter-spacing: -0.2px; padding: 2px 5px; border-radius: 5px;
+      font-size: 8px; font-weight: 900; letter-spacing: -0.2px; padding: 1px 4px; border-radius: 4px;
       color: #06101f; background: #9fd8ff; white-space: nowrap;
     }
     .s-dr { background: linear-gradient(90deg, #ff7a7a, #d5323f); color: #fff; }
@@ -397,6 +487,18 @@
       background: linear-gradient(90deg, #ffeaa8, #ffb347); color: #3a2100;
       box-shadow: 0 0 8px rgba(255, 190, 80, 0.55);
     }
+    /* 선수 카드 상단: 좌측 OVR·포지션·시즌 공식 배지 / 우측 +11·급여 */
+    .c-head { width: 100%; display: flex; align-items: flex-start; justify-content: space-between; gap: 2px; }
+    .c-id { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-width: 0; text-align: left; }
+    .c-ovr { display: flex; align-items: baseline; gap: 3px; line-height: .92; }
+    .c-ovr b { font-size: 27px; font-weight: 900; letter-spacing: -1px; color: #fff; text-shadow: 0 2px 6px rgba(0, 0, 0, .65), 0 0 12px var(--tier-glow); }
+    .c-ovr i { font-size: 11px; font-weight: 900; font-style: normal; color: #ffe08a; letter-spacing: .1px; }
+    .c-season { display: inline-flex; align-items: center; gap: 3px; max-width: 100%; }
+    .s-badge { height: 15px; width: auto; object-fit: contain; flex: 0 0 auto; filter: drop-shadow(0 0 4px rgba(255, 255, 255, .4)); }
+    .s-badge.hide { display: none; }
+    .c-badges { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; flex: 0 0 auto; }
+    .c-pay { font-size: 7.5px; font-weight: 800; padding: 1px 4px; border-radius: 4px; background: rgba(6, 12, 28, .72); border: 1px solid rgba(116, 170, 255, .35); color: #bcd4ff; white-space: nowrap; }
+    .c-photo { position: relative; flex: 1 1 auto; width: 100%; min-height: 0; display: flex; align-items: flex-end; justify-content: center; }
     .c-emblem {
       width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; flex: 0 0 auto;
       background: radial-gradient(circle at 34% 30%, #ffffff22, #00000055), linear-gradient(150deg, var(--tier), #1a2550);
@@ -404,10 +506,14 @@
       box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.45), 0 0 14px var(--tier-glow);
       font-weight: 900; font-size: 18px; color: #fff; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
     }
-    .c-rank { font-size: 7.5px; color: #a9c1ee; letter-spacing: .3px; margin-top: 1px; }
-    .c-name { font-size: 10.5px; font-weight: 900; letter-spacing: -0.25px; line-height: 1.22; word-break: keep-all; margin: 1px 0; max-width: 100%; }
-    .c-price { font-size: 10px; font-weight: 900; color: var(--tier); letter-spacing: -0.2px; white-space: nowrap; }
-    .c-price small { font-size: 7.5px; color: #9fb2d9; font-weight: 700; }
+    .c-photo .c-emblem { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+    .c-face-img { position: absolute; left: 50%; bottom: -1px; transform: translateX(-50%); height: 100%; width: auto; max-width: 118%; max-height: 100%; object-fit: contain; object-position: bottom center; opacity: 0; transition: opacity .22s ease; pointer-events: none; filter: drop-shadow(0 5px 8px rgba(0, 0, 0, .55)); }
+    .c-face-img.ok { opacity: 1; }
+    .c-bottom { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 0; min-width: 0; }
+    .c-rank { font-size: 7px; color: #a9c1ee; letter-spacing: .2px; margin-top: 0; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    .c-name { font-size: 10px; font-weight: 900; letter-spacing: -0.25px; line-height: 1.2; word-break: keep-all; margin: 0; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .c-price { font-size: 9.5px; font-weight: 900; color: var(--tier); letter-spacing: -0.2px; white-space: nowrap; line-height: 1.25; }
+    .c-price small { font-size: 7px; color: #9fb2d9; font-weight: 700; }
     .c-tier {
       position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-14deg);
       font-size: 9px; font-weight: 900; letter-spacing: 2px; padding: 2px 7px; border-radius: 6px;
@@ -422,12 +528,19 @@
     .c-amount { font-size: 11.5px; font-weight: 900; color: var(--tier); letter-spacing: -0.2px; line-height: 1.2; }
     .c-sub { font-size: 8px; color: #9fb2d9; line-height: 1.25; }
 
-    .card.hero { width: min(64vw, 236px); aspect-ratio: 3 / 4; padding: 13px 11px 11px; border-radius: 20px; }
+    .card.hero { width: min(66vw, 250px); aspect-ratio: 3 / 4; padding: 11px 10px 10px; border-radius: 20px; }
     .card.hero .c-top { padding: 0 2px; }
-    .card.hero .season, .card.hero .lv { font-size: 12px; padding: 3px 8px; border-radius: 7px; }
+    .card.hero .c-head { padding: 0 2px; }
+    .card.hero .c-ovr b { font-size: 44px; letter-spacing: -1.5px; }
+    .card.hero .c-ovr i { font-size: 17px; }
+    .card.hero .s-badge { height: 23px; }
+    .card.hero .season { font-size: 11px; padding: 2px 7px; border-radius: 6px; }
+    .card.hero .lv { font-size: 12px; padding: 3px 8px; border-radius: 7px; }
+    .card.hero .c-pay { font-size: 10px; padding: 2px 7px; border-radius: 6px; }
     .card.hero .c-emblem { width: 92px; height: 92px; font-size: 40px; border-width: 2px; }
+    .card.hero .c-face-img { bottom: -2px; max-width: 114%; }
     .card.hero .c-rank { font-size: 10.5px; }
-    .card.hero .c-name { font-size: 20px; letter-spacing: -0.5px; }
+    .card.hero .c-name { font-size: 20px; letter-spacing: -0.5px; white-space: normal; }
     .card.hero .c-price { font-size: 17px; }
     .card.hero .c-price small { font-size: 11px; }
     .card.hero .c-tier { font-size: 11px; padding: 3px 9px; }
@@ -435,18 +548,38 @@
     .card.hero .c-amount { font-size: 24px; }
     .card.hero .c-sub { font-size: 11px; }
     .card.bonus { opacity: .94; }
-    .rv-extra .card { width: 96px; aspect-ratio: 3 / 4; padding: 5px 4px; border-radius: 11px; }
-    .rv-extra .card .c-emblem { width: 30px; height: 30px; font-size: 13px; }
-    .rv-extra .card .c-name { font-size: 9px; }
-    .rv-extra .card .c-price { font-size: 8.5px; }
+    .rv-extra .card { width: 104px; aspect-ratio: 3 / 4; padding: 5px 4px 4px; border-radius: 12px; }
+    .rv-extra .card .c-ovr b { font-size: 16px; }
+    .rv-extra .card .c-ovr i { font-size: 8px; }
+    .rv-extra .card .s-badge { height: 10px; }
+    .rv-extra .card .season { font-size: 6.5px; padding: 1px 3px; }
+    .rv-extra .card .lv { font-size: 7.5px; padding: 1px 4px; }
+    .rv-extra .card .c-pay { font-size: 6px; padding: 0 3px; }
+    .rv-extra .card .c-emblem { width: 26px; height: 26px; font-size: 11px; }
+    .rv-extra .card .c-rank { font-size: 6px; }
+    .rv-extra .card .c-name { font-size: 8.5px; }
+    .rv-extra .card .c-price { font-size: 8px; }
+    .rv-extra .card .c-price small { font-size: 5.5px; }
     .rv-extra .card .c-tier { display: none; }
-    .rv-grid .card { aspect-ratio: 3 / 4; padding: 5px 4px 4px; border-radius: 12px; }
-    .rv-grid .card .c-emblem { width: 30px; height: 30px; font-size: 13px; }
-    .rv-grid .card .c-name { font-size: 9.5px; }
-    .rv-grid .card .c-price { font-size: 8.5px; }
-    .rv-grid .card .c-tier { font-size: 7.5px; padding: 1px 4px; }
+    .rv-extra .card .c-ico { font-size: 22px; }
+    .rv-extra .card .c-amount { font-size: 9px; }
+    .rv-extra .card .c-sub { font-size: 6.5px; }
+    .rv-grid .card { aspect-ratio: 3 / 4; padding: 5px 3px 4px; border-radius: 12px; }
+    .rv-grid .card .c-ovr b { font-size: 17px; }
+    .rv-grid .card .c-ovr i { font-size: 8px; }
+    .rv-grid .card .s-badge { height: 10px; }
+    .rv-grid .card .season { font-size: 6.5px; padding: 1px 3px; }
+    .rv-grid .card .lv { font-size: 7.5px; padding: 1px 4px; }
+    .rv-grid .card .c-pay { font-size: 6px; padding: 0 3px; }
+    .rv-grid .card .c-emblem { width: 26px; height: 26px; font-size: 11px; }
+    .rv-grid .card .c-rank { font-size: 6px; }
+    .rv-grid .card .c-name { font-size: 8.5px; }
+    .rv-grid .card .c-price { font-size: 8px; }
+    .rv-grid .card .c-price small { font-size: 5.5px; }
+    .rv-grid .card .c-tier { font-size: 7px; padding: 1px 4px; }
     .rv-grid .card .c-ico { font-size: 20px; }
-    .rv-grid .card .c-amount { font-size: 9.5px; }
+    .rv-grid .card .c-amount { font-size: 9px; }
+    .rv-grid .card .c-sub { font-size: 6.5px; }
     .card.best { outline: 2px solid var(--tier); outline-offset: 2px; }
 
     .card.hero.walkout { animation: walkout 0.85s cubic-bezier(.2, .9, .25, 1) both; }
@@ -481,6 +614,38 @@
     .pbody { flex: 1; min-width: 0; }
     .pbody b { display: block; font-size: 11.5px; line-height: 1.35; }
     .pbody small { display: block; font-size: 10px; color: #9fb2d9; line-height: 1.4; margin-top: 1px; }
+    /* 전체 확률표 */
+    .prob-tabs { display: flex; gap: 5px; overflow-x: auto; padding: 2px 0 8px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .prob-tabs::-webkit-scrollbar { display: none; }
+    .prob-tabs[hidden] { display: none; }
+    .prob-tab { flex: 0 0 auto; font-size: 10.5px; font-weight: 800; padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(116, 170, 255, 0.28); background: rgba(8, 16, 36, 0.8); color: #a9bde6; white-space: nowrap; }
+    .prob-tab.on { background: rgba(62, 230, 255, 0.18); border-color: var(--neon); color: #d6f6ff; box-shadow: 0 0 12px rgba(62, 230, 255, 0.22); }
+    .prob-summary { font-size: 10.5px; line-height: 1.5; color: #a9c1ee; background: rgba(5, 10, 24, 0.6); border: 1px solid rgba(116, 170, 255, 0.14); border-radius: 10px; padding: 7px 9px; margin-bottom: 8px; }
+    .prob-summary b { color: #ffe2a6; }
+    .prob-tools { display: flex; gap: 5px; align-items: center; margin-bottom: 6px; }
+    .prob-search { flex: 1; min-width: 0; height: 34px; border-radius: 10px; border: 1px solid rgba(116, 170, 255, 0.32); background: rgba(5, 10, 24, 0.85); color: var(--txt); padding: 0 10px; font-size: 12px; outline: none; }
+    .prob-search:focus { border-color: var(--neon); }
+    .prob-search::placeholder { color: #7d8fb8; }
+    .prob-sort { display: flex; gap: 3px; flex: 0 0 auto; }
+    .prob-sort button { font-size: 10px; font-weight: 800; padding: 6px 7px; border-radius: 8px; border: 1px solid rgba(116, 170, 255, 0.25); background: rgba(8, 16, 36, 0.8); color: #a9bde6; white-space: nowrap; }
+    .prob-sort button.on { background: rgba(62, 230, 255, 0.18); border-color: var(--neon); color: #d6f6ff; }
+    .plist-head, .plist-row { display: grid; grid-template-columns: 26px minmax(0, 1fr) 58px 50px; gap: 4px; align-items: center; }
+    .plist-head { font-size: 9.5px; color: var(--dim); padding: 0 4px 4px; }
+    .plist-head span:nth-child(3), .plist-head span:nth-child(4) { text-align: right; }
+    .plist-row { padding: 5px 4px; border-radius: 9px; background: rgba(5, 10, 24, 0.55); border: 1px solid rgba(116, 170, 255, 0.10); margin-bottom: 4px; font-size: 10.5px; }
+    .p-rk { text-align: center; font-size: 9.5px; font-weight: 800; color: #9fb2d9; }
+    .p-who { min-width: 0; }
+    .p-line1 { display: flex; align-items: center; gap: 3px; min-width: 0; }
+    .p-line1 .s-badge { height: 12px; }
+    .p-name { font-weight: 800; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+    .p-meta { display: block; font-size: 8.5px; color: #9fb2d9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+    .p-price { text-align: right; font-size: 9.5px; font-weight: 800; color: var(--gold); white-space: nowrap; }
+    .p-prob { text-align: right; font-weight: 900; font-size: 10.5px; color: var(--neon); white-space: nowrap; line-height: 1.15; }
+    .p-prob small { display: block; font-size: 7.5px; font-weight: 700; color: #8ea2cc; letter-spacing: -0.2px; }
+    .prob-more { width: 100%; margin-top: 4px; padding: 9px; border-radius: 10px; border: 1px solid rgba(62, 230, 255, 0.4); background: rgba(62, 230, 255, 0.1); color: #bfeaff; font-size: 11.5px; font-weight: 800; }
+    .prob-more[hidden] { display: none; }
+    .prob-status { text-align: center; font-size: 9.5px; color: #7d8fb8; margin-top: 6px; }
+    .prow-extra { margin-bottom: 5px; }
     .info-list { margin: 0; padding: 0 0 0 16px; font-size: 11.5px; line-height: 1.65; color: #c6d6f5; }
     .info-list li { margin-bottom: 5px; }
     .info-list code { font-size: 10px; background: rgba(62, 230, 255, 0.1); padding: 1px 4px; border-radius: 4px; color: #bfeaff; }
@@ -497,7 +662,7 @@
       .rv-grid { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
     }
     @media (prefers-reduced-motion: reduce) {
-      .pack3d, .pack3d::after, .card.hero.walkout, .card.pop, .rv-banner.t-ultra, .reveal.tier-ultra .rv-bg { animation-duration: 0.01s !important; animation-iteration-count: 1 !important; }
+      .pack3d, .pack3d::after, .rv-charge, .rv-burst::before, .rv-burst-core, .rv-burst-label, .t-chip, .flipinner, .card.hero.walkout, .card.pop, .rv-banner.t-ultra, .reveal.tier-ultra .rv-bg { animation-duration: 0.01s !important; animation-iteration-count: 1 !important; }
       .confetti, .ember { display: none; }
     }
   </style>
@@ -519,7 +684,8 @@
     </header>
 
     <div class="notice">
-      <b>비공식 팬 시뮬레이터</b> · 2026-12-23 공개 시세/확률 참고 · 실제 결제·재화 없음 · 공식 이미지/로고 미사용
+      <b>비공식 팬 시뮬레이터</b> · 2026-12-23 공개 시세/확률 참고 · 실제 결제·재화 없음 · Data based on NEXON Open API
+      <br><span style="color:#7d8fb8">선수 사진·시즌 배지는 넥슨 공식 CDN 이미지를 직접 불러옵니다 (레포에 저장 안 함)</span>
     </div>
 
     <main>
@@ -595,8 +761,8 @@
       </section>
 
       <p class="footer">
-        <b>출처</b> · 넥슨 공지 「[12/23(수) 갱신] 12월 유료화 상품 판매 안내」 · 넥슨 확률형 아이템 공시 · 피온랩(fconlab.com) 비공식 시세 집계(2026-12-23 12:07 시세 / 12:04 확률 공시).<br>
-        <b>안내</b> · Top Price 선수팩은 개봉 시점 기준가 순위로 선수가 정해지며, 개별 확률은 공시 반올림값을 정규화해 반영했습니다. 일부 수치는 참고가이며 실제 결과·시세와 다를 수 있습니다. 선수 사진·구단 로고 없이 오리지널 카드 프레임으로 제작한 비공식 팬 시뮬레이터이고, 실제 결제나 게임 재화와는 무관합니다.
+        <b>출처</b> · 넥슨 공지 「[12/23(수) 갱신] 12월 유료화 상품 판매 안내」 · 넥슨 확률형 아이템 공시 · 피온랩(fconlab.com) 비공식 시세 집계(2026-12-23 12:07 시세 / 12:04 확률 공시) · NEXON Open API 메타데이터(시즌 배지·선수 메타).<br>
+        <b>안내</b> · Data based on NEXON Open API. Top Price 선수팩은 개봉 시점 기준가 순위로 선수가 정해지며, 개별 확률은 공시 반올림값을 정규화해 반영했습니다. 일부 수치는 참고가이며 실제 결과·시세와 다를 수 있습니다. 선수 사진·시즌 배지는 넥슨 공식 CDN URL을 그대로 참조하고(이미지 복사·재호스팅 없음), 카드 프레임은 오리지널로 제작한 비공식 팬 시뮬레이터입니다. 실제 결제나 게임 재화와는 무관합니다.
       </p>
     </main>
   </div>
@@ -606,15 +772,22 @@
     <div class="rv-bg"></div>
     <div class="rv-flash"></div>
     <div class="rv-fx" id="rv-fx"></div>
+    <button class="rv-skip" id="rv-skip" type="button" hidden>건너뛰기 ⏭</button>
     <div class="rv-stage" id="rv-stage">
       <div class="rv-phase-pack" id="rv-pack">
+        <div class="rv-charge" aria-hidden="true"></div>
         <div class="pack3d">
           <div class="pack-band">FC PACK</div>
           <div class="pack-ball">⚽</div>
           <div class="pack-title" id="rv-pack-name">OPENING</div>
         </div>
-        <p class="rv-tip">패키지를 여는 중…<br><span>화면을 탭하면 바로 결과 보기 ▶</span></p>
+        <p class="rv-tip">패키지를 여는 중…<br><span>화면을 탭하거나 건너뛰기로 바로 결과 보기 ▶</span></p>
       </div>
+      <div class="rv-burst" id="rv-burst" hidden aria-hidden="true">
+        <div class="rv-burst-core"></div>
+        <div class="rv-burst-label" id="rv-burst-label"></div>
+      </div>
+      <div class="rv-teaser" id="rv-teaser" hidden></div>
       <div class="rv-results" id="rv-results" hidden>
         <div class="rv-banner" id="rv-banner"></div>
         <div class="rv-hero" id="rv-hero"></div>
@@ -636,7 +809,20 @@
         <button class="modal-x" id="prob-close" type="button" aria-label="닫기">✕</button>
         <h3 id="prob-title"></h3>
         <p class="modal-sub" id="prob-sub"></p>
-        <div id="prob-rows"></div>
+        <div class="prob-tabs" id="prob-tabs" role="tablist" aria-label="구성품 선택" hidden></div>
+        <div class="prob-summary" id="prob-summary"></div>
+        <div class="prob-tools" id="prob-tools">
+          <input type="search" id="prob-search" class="prob-search" placeholder="선수명 · 시즌 · 포지션 검색" aria-label="선수 검색" autocomplete="off" spellcheck="false">
+          <div class="prob-sort" role="group" aria-label="정렬">
+            <button type="button" data-psort="rank" class="on">순위순</button>
+            <button type="button" data-psort="price">가격순</button>
+            <button type="button" data-psort="prob">확률순</button>
+          </div>
+        </div>
+        <div class="plist-head" id="prob-head"><span>순위</span><span>선수 · 포지션/OVR</span><span>기준가 BP</span><span>확률</span></div>
+        <div id="prob-rows" class="prob-list"></div>
+        <button type="button" id="prob-more" class="prob-more" hidden>더 보기 (+50명)</button>
+        <div class="prob-status" id="prob-status"></div>
         <p class="fine" id="prob-foot"></p>
       </div>
     </div>
@@ -650,13 +836,15 @@
         <h3 id="info-title">ℹ️ FC 카드팩 시뮬레이터 정보</h3>
         <p class="modal-sub">비공식 팬 시뮬레이터 · 2026-12-23 12:07 KST 시세 기준</p>
         <ul class="info-list">
-          <li><b>무엇인가요?</b> FC 온인 2026-12-23 판매 중인 신규 패키지 4종(반반 BP 3개 묶음 포함 5종 카드)과 인기 기존 패키지를 <b>가상 FC</b>로 개봉해 보는 팬 시뮬레이터입니다. 실제 결제·게임 재화·계정 연결은 없습니다.</li>
+          <li><b>무엇인가요?</b> FC 온라인 2026-12-23 판매 중인 신규 패키지 4종(반반 BP 3개 묶음 포함 5종 카드)과 인기 기존 패키지를 <b>가상 FC</b>로 개봉해 보는 팬 시뮬레이터입니다. 실제 결제·게임 재화·계정 연결은 없습니다.</li>
           <li><b>확률·시세</b> 넥슨 공지 「[12/23(수) 갱신] 12월 유료화 상품 판매 안내」의 판매 목록, 넥슨 확률형 아이템 공시, 피온랩(fconlab.com)의 12.23 12:07 시세·12:04 확률 공시 집계를 사용했습니다. 공시의 반올림(<code>&lt;0.01%</code> 등) 구간은 합이 100%가 되도록 정규화했습니다.</li>
           <li><b>Top Price 선수팩</b> 개봉 순간의 기준가 순위로 선수가 정해지는 방식이라, 각 순위의 선수·기준가는 12.23 시세 스냅샷입니다. 실제 개봉 시점에 따라 달라질 수 있습니다.</li>
           <li><b>수수료</b> 기본 40%, 쿠폰 -30%면 28%, -50%면 20%, -100%면 0%. BP 카드와 눈꽃 설탕 환산은 수수료를 떼지 않습니다.</li>
           <li><b>회수율</b> 내 획득 BP ÷ 같은 금액으로 샀을 때의 기대 평균 BP(동일 수수료 기준) × 100%. 100%면 평균, 200%면 기대의 두 배!</li>
           <li><b>저장</b> 기록은 이 브라우저(localStorage)에만 저장됩니다. 초기화 버튼으로 언제든 지울 수 있습니다.</li>
-          <li><b>저작권</b> 공식 선수 사진·시즌 아이콘·구단 로고를 쓰지 않고 오리지널 카드 프레임(시즌 배지·강화 배지·선수명·기준가)만 사용했습니다.</li>
+          <li><b>선수 정보</b> 포지션·OVR·급여·국적은 피온랩 공개 데이터와 넥슨 메타데이터를 사용했습니다. OVR은 실제 강화 등급을 반영합니다(11강 = 1강 기준 OVR + 21, 26KB 1~7강 팩은 7강 기준 OVR + 11). 같은 선수·시즌이라도 강화 등급에 따라 OVR이 달라질 수 있습니다.</li>
+          <li><b>이미지</b> 선수 사진(액션샷 → 미니페이스온 순서로 자동 폴백)과 시즌 배지는 넥슨 공식 CDN(<code>fco.dn.nexoncdn.co.kr</code> · <code>ssl.nexon.com</code>) URL을 직접 참조합니다. 이미지가 없거나 불러오지 못하면 오리지널 이니셜 엠블럼으로 자동 대체됩니다.</li>
+          <li><b>저작권 · 출처</b> Data based on NEXON Open API. 선수 사진·시즌 배지의 권리는 넥슨 및 각 권리자에게 있으며, 복사·재배포하지 않고 공식 CDN URL을 그대로 참조합니다. 카드 프레임은 오리지널로 제작한 비공식 팬 시뮬레이터입니다.</li>
         </ul>
         <p class="fine" id="info-sources"></p>
       </div>
@@ -665,8 +853,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js"></script>
-  <script src="engine.js"></script>
+  <script src="data.js?v=2"></script>
+  <script src="engine.js?v=2"></script>
   <script>
   (function () {
     "use strict";
@@ -702,6 +890,44 @@
       var last = parts[parts.length - 1] || name;
       return last.charAt(0);
     }
+    var IMG_BASE = (DATA.meta && DATA.meta.imgBase) || "https://fco.dn.nexoncdn.co.kr/live/externalAssets/common/";
+    function faceSrc(spid) { return IMG_BASE + "playersAction/p" + spid + ".png"; }
+    function faceImgHTML(c, opts) {
+      opts = opts || {};
+      var emblem = '<span class="c-emblem"><span>' + esc(initials(c.name || "?")) + '</span></span>';
+      if (!c.spid) return emblem;
+      var pid = c.spid % 1000000;
+      return emblem +
+        '<img class="c-face-img" src="' + faceSrc(c.spid) + '" data-step="0" data-spid="' + c.spid + '" data-pid="' + pid + '" loading="' + (opts.eager ? "eager" : "lazy") + '" decoding="async" referrerpolicy="no-referrer" alt="">';
+    }
+    function seasonMetaFor(code) { return (code && DATA.seasonMeta && DATA.seasonMeta[code]) || null; }
+    function seasonBadgeHTML(c) {
+      var code = c.season || "";
+      var sm = seasonMetaFor(code);
+      var img = c.seasonImg || (sm && sm.img) || "";
+      var label = c.seasonLabel || (sm && DATA.seasons && DATA.seasons[code]) || code;
+      return '<span class="c-season">' +
+        (img ? '<img class="s-badge" src="' + esc(img) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">' : '') +
+        '<span class="season' + (code ? " s-" + esc(code) : "") + '">' + esc(label) + '</span></span>';
+    }
+    /* 이미지 폴백: playersAction/p{spid}.png → players/p{spid}.png → players/p{pid}.png → 이니셜 엠블럼 */
+    (function attachImgFallbacks() {
+      document.addEventListener("error", function (ev) {
+        var img = ev.target;
+        if (!img || img.tagName !== "IMG") return;
+        if (img.classList.contains("s-badge")) { img.classList.add("hide"); return; }
+        if (!img.classList.contains("c-face-img")) return;
+        var step = Number(img.getAttribute("data-step") || 0) + 1;
+        var spid = img.getAttribute("data-spid"), pid = img.getAttribute("data-pid");
+        if (step === 1) { img.setAttribute("data-step", "1"); img.src = IMG_BASE + "players/p" + spid + ".png"; }
+        else if (step === 2 && pid) { img.setAttribute("data-step", "2"); img.src = IMG_BASE + "players/p" + pid + ".png"; }
+        else { img.classList.remove("ok"); img.style.display = "none"; if (img.parentNode) img.parentNode.classList.add("no-face"); }
+      }, true);
+      document.addEventListener("load", function (ev) {
+        var img = ev.target;
+        if (img && img.tagName === "IMG" && img.classList.contains("c-face-img")) img.classList.add("ok");
+      }, true);
+    })();
     function pad2(n) { return n < 10 ? "0" + n : "" + n; }
     function fmtTime(ts) {
       var d = new Date(ts), now = new Date();
@@ -785,6 +1011,17 @@
           for (var i = 0; i < 5; i++) tone(110 + i * 14, i * 0.15, 0.09, "sawtooth", 0.045);
           tone(260, 0.78, 0.34, "triangle", 0.05, 980);
         },
+        charge: function () {
+          tone(110, 0, 0.42, "sawtooth", 0.03, 220);
+          for (var i = 0; i < 6; i++) tone(170 + i * 24, i * 0.13, 0.11, "triangle", 0.032);
+          tone(300, 0.76, 0.14, "square", 0.04, 620);
+        },
+        burst: function (tier) {
+          tone(95, 0, 0.45, "sine", 0.08, 42);
+          tone(640, 0, 0.2, "sawtooth", 0.05, 1320);
+          if (tier === "big" || tier === "ultra") [523, 784, 1047].forEach(function (f, i) { tone(f, i * 0.08, 0.22, "triangle", 0.05); });
+        },
+        tick: function (i) { tone(620 + i * 150, 0, 0.09, "triangle", 0.042); }, 
         reveal: function (tier) {
           if (tier === "ultra") {
             [523, 659, 784, 1047, 1319, 1568, 2093, 2637].forEach(function (f, i) { tone(f, i * 0.065, 0.28, "triangle", 0.065); });
@@ -814,8 +1051,10 @@
       btnSound: $("btn-sound"), btnInfo: $("btn-info"),
       reveal: $("reveal"), rvPack: $("rv-pack"), rvPackName: $("rv-pack-name"), rvResults: $("rv-results"),
       rvBanner: $("rv-banner"), rvHero: $("rv-hero"), rvExtra: $("rv-extra"), rvGrid: $("rv-grid"), rvSummary: $("rv-summary"),
+      rvBurst: $("rv-burst"), rvBurstLabel: $("rv-burst-label"), rvTeaser: $("rv-teaser"), rvSkip: $("rv-skip"),
       rvFx: $("rv-fx"), rvActions: $("rv-actions"), rvAgain: $("rv-again"), rvClose: $("rv-close"),
       probModal: $("prob-modal"), probTitle: $("prob-title"), probSub: $("prob-sub"), probRows: $("prob-rows"), probFoot: $("prob-foot"), probClose: $("prob-close"),
+      probTabs: $("prob-tabs"), probSummary: $("prob-summary"), probSearch: $("prob-search"), probMore: $("prob-more"), probStatus: $("prob-status"), probHead: $("prob-head"), probTools: $("prob-tools"), probSort: document.querySelector(".prob-sort"),
       infoModal: $("info-modal"), infoClose: $("info-close"), infoSources: $("info-sources"),
       toast: $("toast")
     };
@@ -915,6 +1154,15 @@
       el.stBp.className = "gd";
     }
 
+    function miniFaceHTML(c, cls) {
+      var em = '<span class="em">' + esc(initials(c.name || "?")) + '</span>';
+      if (!c.spid) return '<span class="' + cls + '">' + em + '</span>';
+      var pid = c.spid % 1000000;
+      return '<span class="' + cls + '">' + em +
+        '<img class="c-face-img" src="' + faceSrc(c.spid) + '" data-step="0" data-spid="' + c.spid + '" data-pid="' + pid + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="">' +
+      '</span>';
+    }
+
     function renderTop() {
       if (!state.top.length) {
         el.topList.innerHTML = '<div class="empty">아직 개봉 기록이 없어요. 패키지를 골라 첫 카드를 뽑아 보세요!</div>';
@@ -923,14 +1171,22 @@
       }
       el.topCount.textContent = state.top.length + "장";
       el.topList.innerHTML = state.top.map(function (c, i) {
-        var sub = "";
-        if (c.kind === "player") sub = (c.season ? c.season + " · " : "") + (c.lv || "11강") + (c.packId ? " · " + (packById[c.packId] ? packById[c.packId].short : c.packId) : "");
-        else if (c.kind === "bp") sub = "BP 카드 · " + (c.packId ? (packById[c.packId] ? packById[c.packId].short : "") : "");
-        else if (c.kind === "sugar") sub = "눈꽃 설탕 환산 · " + (packById[c.packId] ? packById[c.packId].short : "");
+        var sub = "", badge = "";
+        var packShort = c.packId ? (packById[c.packId] ? packById[c.packId].short : c.packId) : "";
+        if (c.kind === "player") {
+          var sm = seasonMetaFor(c.seasonCode);
+          var badgeImg = c.seasonImg || (sm && sm.img) || "";
+          var seasonTxt = c.seasonLabel || c.season || "";
+          if (badgeImg) badge = '<img class="s-badge top-badge" src="' + esc(badgeImg) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">';
+          sub = [seasonTxt, c.lv || "11강", c.pay ? "급여 " + c.pay : "", packShort].filter(Boolean).join(" · ");
+        } else if (c.kind === "bp") sub = "BP 카드 · " + packShort;
+        else if (c.kind === "sugar") sub = "눈꽃 설탕 환산 · " + packShort;
         var tierKey = eng.tierOf(c.value).key;
+        var ovrTxt = (c.kind === "player" && c.ovr) ? ' <span class="top-ovr">OVR ' + esc(c.ovr) + (c.pos ? " " + esc(c.pos) : "") + '</span>' : "";
         return '<div class="top-row r' + (i + 1) + '">' +
           '<span class="top-rank">' + (i + 1) + '</span>' +
-          '<span class="top-info"><span class="top-name"><span class="tier-dot t-' + tierKey + '"></span>' + esc(c.name) + '</span><span class="top-sub">' + esc(sub) + '</span></span>' +
+          miniFaceHTML(c, "top-face") +
+          '<span class="top-info"><span class="top-name"><span class="tier-dot t-' + tierKey + '"></span>' + esc(c.name) + ovrTxt + '</span><span class="top-sub">' + badge + '<span>' + esc(sub) + '</span></span></span>' +
           '<span class="top-val">' + fmtBP(c.value) + '</span>' +
         '</div>';
       }).join("");
@@ -947,10 +1203,13 @@
         var p = packById[h.packId];
         var best = h.best || { name: "?", value: 0, kind: "player" };
         var bestTxt = best.name + " " + fmtBP(best.value);
+        var sm = seasonMetaFor(best.season);
+        var badgeImg = best.seasonImg || (sm && sm.img) || "";
+        var badge = badgeImg ? '<img class="s-badge hist-badge" src="' + esc(badgeImg) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">' : "";
         return '<div class="hist-row">' +
           '<div class="hist-main">' +
             '<div class="hist-line1"><span class="hist-pack">' + esc(p ? p.short : h.packId) + ' ×' + h.n + '</span><span class="hist-time">' + fmtTime(h.at) + '</span></div>' +
-            '<div class="hist-line2">최고 카드 <span class="tier-dot t-' + eng.tierOf(best.value).key + '"></span>' + esc(bestTxt) + '</div>' +
+            '<div class="hist-line2">최고 카드 ' + miniFaceHTML(best, "hist-face") + badge + '<span class="tier-dot t-' + eng.tierOf(best.value).key + '"></span><span>' + esc(bestTxt) + (best.kind === "player" && best.ovr ? " · OVR " + best.ovr + (best.pos ? " " + best.pos : "") : "") + '</span></div>' +
           '</div>' +
           '<div class="hist-val">' + fmtBP(h.gross) + '<small>' + fmtFC((p ? p.fc : 0) * h.n) + ' FC</small></div>' +
         '</div>';
@@ -968,12 +1227,25 @@
       var style = opts.delay != null ? ' style="--d:' + opts.delay + 'ms"' : "";
       var inner = "";
       if (c.kind === "player") {
+        var lvTxt = c.lv === "11강" ? "+11" : (c.lv || "+11");
+        var ovrTitle = c.ovr ? ("OVR " + c.ovr + " · " + (c.ovrRef || 11) + "강 기준 (1강 " + (c.ovr1 || 0) + ")") : "";
         inner =
-          '<div class="c-top"><span class="season s-' + esc(c.season) + '">' + esc(c.seasonLabel || c.season) + '</span><span class="lv">' + (c.lv === "11강" ? "+11" : esc(c.lv || "+11")) + '</span></div>' +
-          '<div class="c-emblem"><span>' + esc(initials(c.name)) + '</span></div>' +
-          '<div class="c-rank">' + (c.rank ? "TOP #" + c.rank : "") + (c.bonus && c.fromLabel ? " · 보너스" : "") + '</div>' +
-          '<div class="c-name">' + esc(c.name) + '</div>' +
-          '<div class="c-price">' + fmtBP(c.value) + (c.value >= 1 ? ' <small>BP</small>' : ' <small>BP</small>') + '</div>' +
+          '<div class="c-head">' +
+            '<div class="c-id">' +
+              '<div class="c-ovr" title="' + esc(ovrTitle) + '"><b>' + (c.ovr ? esc(c.ovr) : "—") + '</b>' + (c.pos ? '<i>' + esc(c.pos) + '</i>' : '') + '</div>' +
+              seasonBadgeHTML(c) +
+            '</div>' +
+            '<div class="c-badges">' +
+              '<span class="lv">' + esc(lvTxt) + '</span>' +
+              (c.pay ? '<span class="c-pay">급여 ' + esc(c.pay) + '</span>' : '') +
+            '</div>' +
+          '</div>' +
+          '<div class="c-photo">' + faceImgHTML(c, opts) + '</div>' +
+          '<div class="c-bottom">' +
+            '<div class="c-rank">' + (c.rank ? "TOP #" + c.rank : "") + (c.bonus && c.fromLabel ? " · 보너스" : "") + '</div>' +
+            '<div class="c-name">' + esc(c.name) + '</div>' +
+            '<div class="c-price">' + fmtBP(c.value) + ' <small>BP</small></div>' +
+          '</div>' +
           '<div class="c-tier">' + esc(c.tierLabel || "") + '</div>';
       } else if (c.kind === "bp") {
         inner =
@@ -1009,6 +1281,16 @@
       return t;
     }
 
+    var TIER_COLOR = { common: "#4aa8ff", rare: "#b985ff", big: "#ffc44d", ultra: "#ff8ae0" };
+    var TIER_BURST = { common: "⚽ 일반 카드", rare: "✨ 희귀!", big: "🎉 대박!", ultra: "🌈 초대박!!" };
+    var REDUCED = false;
+    try { REDUCED = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) {}
+
+    function setRevealTierClass(tier) {
+      el.reveal.classList.remove("tier-common", "tier-rare", "tier-big", "tier-ultra");
+      if (tier) el.reveal.classList.add("tier-" + tier);
+    }
+
     function startDraw(count) {
       if (rv.active) return;
       var pack = packById[state.selected];
@@ -1020,35 +1302,109 @@
         for (var j = 0; j < cs.length; j++) cards.push(cs[j]);
       }
       recordPull(pack, count, cards);
-      rv.active = true; rv.phase = "pack"; rv.skipped = false;
+      rv.active = true; rv.phase = "charge"; rv.skipped = false;
       rv.cards = cards; rv.perPull = perPull; rv.pack = pack; rv.count = count;
       rv.best = cards.reduce(function (a, c) { return c.value > a.value ? c : a; }, cards[0]);
+      rv.tier = rv.best.tierKey || eng.tierOf(rv.best.value).key;
 
-      el.reveal.classList.remove("tier-big", "tier-ultra", "flashing");
+      el.reveal.classList.remove("flashing", "faded");
+      setRevealTierClass(null);
+      el.reveal.style.setProperty("--burst", TIER_COLOR[rv.tier] || "#3ee6ff");
       el.rvFx.innerHTML = "";
-      el.rvResults.hidden = true;
       el.rvPack.hidden = false;
+      el.rvPack.classList.remove("charging");
+      void el.rvPack.offsetWidth;
+      el.rvPack.classList.add("charging");
+      el.rvBurst.hidden = true; el.rvBurst.classList.remove("show"); el.rvBurstLabel.textContent = "";
+      el.rvTeaser.hidden = true; el.rvTeaser.innerHTML = "";
+      el.rvResults.hidden = true; el.rvResults.classList.remove("instant");
       el.rvActions.hidden = true;
-      el.rvBanner.className = "rv-banner";
-      el.rvBanner.textContent = "";
+      el.rvSkip.hidden = false;
+      el.rvBanner.className = "rv-banner"; el.rvBanner.textContent = ""; el.rvBanner.style.background = ""; el.rvBanner.style.color = "";
       el.rvHero.innerHTML = ""; el.rvExtra.innerHTML = ""; el.rvGrid.innerHTML = ""; el.rvSummary.innerHTML = "";
       el.rvPackName.textContent = pack.short.length > 14 ? pack.short.slice(0, 14) + "…" : pack.short;
       el.reveal.hidden = false;
       document.body.style.overflow = "hidden";
-      sfx.shake();
-      rvTimer(function () { if (rv.active && rv.phase === "pack") showResults(false); }, 1150);
+
+      if (REDUCED) {
+        // prefers-reduced-motion: 짧고 깔끔한 페이드로만 전환
+        el.reveal.classList.add("faded");
+        rvTimer(function () { if (rv.active && rv.phase === "charge") showResults(true, true); }, 200);
+        return;
+      }
+      sfx.charge();
+      rvTimer(function () { if (rv.active && rv.phase === "charge") enterBurst(); }, 900);
+      rvTimer(function () { if (rv.active && rv.phase === "burst") enterTeaser(); }, 1700);
+      rvTimer(function () { if (rv.active && rv.phase === "teaser") enterFlip(); }, 2500);
+      rvTimer(function () { if (rv.active && rv.phase === "flip") revealDone(); }, 3000);
     }
 
-    function showResults(skip) {
-      clearRvTimers();
-      rv.phase = skip ? "done" : "seq";
-      rv.skipped = skip;
-      el.rvPack.hidden = true;
-      el.rvResults.hidden = false;
-      var best = rv.best;
-      var tier = best.tierKey;
+    /* 0.9~1.7s: 팩 터짐 + 티어 색상 빛 폭발 */
+    function enterBurst() {
+      rv.phase = "burst";
+      var tier = rv.tier;
+      el.rvPack.hidden = true; el.rvPack.classList.remove("charging");
+      setRevealTierClass(tier);
+      el.rvBurst.hidden = false;
+      el.rvBurstLabel.textContent = TIER_BURST[tier] || "";
+      el.rvBurst.classList.remove("show");
+      void el.rvBurst.offsetWidth;
+      el.rvBurst.classList.add("show");
+      el.reveal.classList.remove("flashing");
+      void el.reveal.offsetWidth;
+      el.reveal.classList.add("flashing");
+      spawnFx(tier, false);
+      sfx.burst(tier);
+    }
 
-      // 배너
+    /* 1.7~2.5s: 티저 워크아웃 — 시즌 배지 · 포지션 · OVR · +11 */
+    function enterTeaser() {
+      rv.phase = "teaser";
+      var b = rv.best;
+      el.rvBurst.hidden = true; el.rvBurst.classList.remove("show"); el.rvBurstLabel.textContent = "";
+      el.reveal.classList.remove("flashing");
+      var html = '<div class="teaser-cap">선수 공개</div><div class="teaser-row">';
+      if (b.kind === "player") {
+        var sm = seasonMetaFor(b.season);
+        var badgeImg = b.seasonImg || (sm && sm.img) || "";
+        var lvTxt = b.lv === "11강" ? "+11" : (b.lv || "+11");
+        html += '<span class="t-chip tc-season" style="--d:0ms">' +
+          (badgeImg ? '<img class="s-badge" src="' + esc(badgeImg) + '" alt="" referrerpolicy="no-referrer">' : '') +
+          '<span class="season s-' + esc(b.season) + '">' + esc(b.seasonLabel || b.season || "") + '</span></span>';
+        if (b.pos) html += '<span class="t-chip tc-pos" style="--d:130ms">' + esc(b.pos) + '</span>';
+        if (b.ovr) html += '<span class="t-chip tc-ovr" style="--d:260ms"><small>OVR</small>' + esc(b.ovr) + '</span>';
+        html += '<span class="t-chip tc-lv" style="--d:390ms">' + esc(lvTxt) + '</span>';
+      } else if (b.kind === "bp") {
+        html += '<span class="t-chip tc-pos" style="--d:0ms">💵 BP 카드</span><span class="t-chip tc-ovr" style="--d:200ms">' + esc(b.amountText || fmtBP(b.value) + " BP") + '</span>';
+      } else {
+        html += '<span class="t-chip tc-pos" style="--d:0ms">❄️ 눈꽃 설탕</span><span class="t-chip tc-ovr" style="--d:200ms">×' + esc(b.units) + '개</span>';
+      }
+      html += '</div>';
+      el.rvTeaser.innerHTML = html;
+      el.rvTeaser.hidden = false;
+      [0, 130, 260, 390].forEach(function (d, i) {
+        rvTimer(function () { if (rv.active && rv.phase === "teaser") sfx.tick(i); }, d);
+      });
+    }
+
+    /* 2.5~3.0s: 카드 회전/플립 → 선수 사진 + 이름 + TOP #순위 + BP 공개 */
+    function enterFlip() {
+      rv.phase = "flip";
+      el.rvTeaser.hidden = true; el.rvTeaser.innerHTML = "";
+      el.rvResults.hidden = false;
+      el.rvResults.classList.remove("instant");
+      el.rvHero.innerHTML =
+        '<div class="flipwrap"><div class="flipinner">' +
+          '<div class="flipback"><span class="fb-band">FC PACK</span><span class="fb-ball">⚽</span><span class="fb-band">' + esc(rv.pack.short) + '</span></div>' +
+          '<div class="flipfront">' + cardHTML(rv.best, { hero: true, eager: true }) + '</div>' +
+        '</div></div>';
+      sfx.reveal(rv.tier);
+      if (rv.tier === "big" || rv.tier === "ultra") spawnFx(rv.tier, false);
+    }
+
+    function applyBanner(tier) {
+      var best = rv.best;
+      el.rvBanner.style.background = ""; el.rvBanner.style.color = "";
       if (tier === "ultra") {
         el.rvBanner.className = "rv-banner show t-ultra";
         el.rvBanner.textContent = "🌈 초대박!! " + best.name + " " + fmtBP(best.value);
@@ -1062,70 +1418,80 @@
         el.rvBanner.textContent = "✨ 희귀 카드 등장! " + best.name + " " + fmtBP(best.value);
       } else {
         el.rvBanner.className = "rv-banner";
-        el.rvBanner.style.background = ""; el.rvBanner.style.color = "";
         el.rvBanner.textContent = "";
       }
-      if (tier === "big" || tier === "ultra") el.rvBanner.style.background = "";
+    }
 
-      // 티어 분위기
-      if (!skip) {
-        if (tier === "big") el.reveal.classList.add("tier-big");
-        if (tier === "ultra") el.reveal.classList.add("tier-ultra");
-        el.reveal.classList.remove("flashing");
-        void el.reveal.offsetWidth;
-        el.reveal.classList.add("flashing");
-        spawnFx(tier, skip);
-      }
-
-      var totalMs = 0;
-      if (rv.count === 1) {
-        // 1회: 최고 카드를 히어로로, 나머지는 함께 획득
-        var hero = best;
-        var extras = rv.cards.filter(function (c) { return c !== hero; }).sort(function (a, b) { return b.value - a.value; });
-        el.rvHero.innerHTML = cardHTML(hero, { hero: true, anim: skip ? null : "walkout" });
-        el.rvExtra.innerHTML = extras.map(function (c, i) {
-          return cardHTML(c, { anim: skip ? null : "pop", delay: skip ? null : 520 + i * 90 });
-        }).join("");
-        el.rvGrid.innerHTML = "";
-        totalMs = skip ? 0 : 950;
-      } else {
-        // 5연/10연: 그리드 (값 오름차순 → 마지막에 최고 카드)
-        var sorted = rv.cards.slice().sort(function (a, b) { return a.value - b.value || (a.kind === "bp" ? -1 : 1); });
-        var step = sorted.length > 25 ? 45 : (sorted.length > 12 ? 65 : 95);
-        el.rvHero.innerHTML = "";
-        el.rvExtra.innerHTML = "";
-        el.rvGrid.innerHTML = sorted.map(function (c, i) {
-          var isBest = c === best && rv.count >= 5;
-          return cardHTML(c, { best: isBest, anim: skip ? null : "pop", delay: skip ? null : i * step });
-        }).join("");
-        totalMs = skip ? 0 : Math.min(sorted.length * step, 1900) + 420;
-      }
-      if (skip) {
-        el.reveal.classList.remove("flashing");
-        el.rvResults.classList.add("instant");
-      } else {
-        el.rvResults.classList.remove("instant");
-      }
-
+    function finishSummary() {
       var gross = 0;
       rv.cards.forEach(function (c) { gross += c.value; });
-      el.rvSummary.innerHTML = "이번 개봉 <b>" + rv.cards.length + "장</b> · 시세 합계 <b>" + fmtBP(gross) + " BP</b><br>사용 <b>" + fmtFC(rv.pack.fc * rv.count) + " FC</b> (" + fmtWon(rv.pack.fc * rv.count * 10) + ") · 최고 <b>" + esc(best.name) + " " + fmtBP(best.value) + "</b>";
+      el.rvSummary.innerHTML = "이번 개봉 <b>" + rv.cards.length + "장</b> · 시세 합계 <b>" + fmtBP(gross) + " BP</b><br>사용 <b>" + fmtFC(rv.pack.fc * rv.count) + " FC</b> (" + fmtWon(rv.pack.fc * rv.count * 10) + ") · 최고 <b>" + esc(rv.best.name) + " " + fmtBP(rv.best.value) + "</b>";
       el.rvActions.hidden = false;
+      el.rvSkip.hidden = true;
       el.rvAgain.textContent = "🔄 " + (rv.count === 1 ? "한 번 더" : rv.count + "연 한 번 더");
+    }
 
-      if (skip) {
-        rv.phase = "done";
-        return;
+    /* 3.0s: 최종 결과 — 1회는 히어로 유지 + 동봉 카드, 5/10연은 그리드 순차 등장 */
+    function revealDone() {
+      if (!rv.active) return;
+      rv.phase = "done";
+      var best = rv.best;
+      applyBanner(rv.tier);
+      if (rv.count === 1) {
+        var extras = rv.cards.filter(function (c) { return c !== best; }).sort(function (a, b) { return b.value - a.value; });
+        el.rvExtra.innerHTML = extras.map(function (c, i) {
+          return cardHTML(c, { anim: "pop", delay: 60 + i * 90 });
+        }).join("");
+        el.rvGrid.innerHTML = "";
+      } else {
+        el.rvHero.innerHTML = "";
+        el.rvExtra.innerHTML = "";
+        var sorted = rv.cards.slice().sort(function (a, b) { return a.value - b.value || (a.kind === "bp" ? -1 : 1); });
+        var step = sorted.length > 25 ? 45 : (sorted.length > 12 ? 65 : 95);
+        el.rvGrid.innerHTML = sorted.map(function (c, i) {
+          var isBest = c === best && rv.count >= 5;
+          return cardHTML(c, { best: isBest, anim: "pop", delay: i * step });
+        }).join("");
       }
-      // 사운드 타이밍
-      var soundAt = rv.count === 1 ? 220 : Math.min(Math.max(0, (rv.cards.length - 1)) * (rv.cards.length > 25 ? 45 : (rv.cards.length > 12 ? 65 : 95)), 1500);
-      rv.timers.push(setTimeout(function () { sfx.reveal(tier); }, soundAt));
-      if (tier === "big" || tier === "ultra") rvTimer(function () { spawnFx(tier, false); }, soundAt);
-      rvTimer(function () {
-        if (!rv.active) return;
-        el.reveal.classList.remove("flashing");
-        rv.phase = "done";
-      }, totalMs);
+      finishSummary();
+      if (rv.tier === "big" || rv.tier === "ultra") rvTimer(function () { if (rv.active) spawnFx(rv.tier, false); }, 40);
+    }
+
+    /* 스킵 · reduced-motion · 이전 흐름 호환: 최종 결과를 바로 표시 */
+    function showResults(skip, reduced) {
+      clearRvTimers();
+      rv.phase = "done";
+      rv.skipped = !!skip;
+      var best = rv.best;
+      var tier = rv.tier || best.tierKey;
+      el.rvPack.hidden = true; el.rvPack.classList.remove("charging");
+      el.rvBurst.hidden = true; el.rvBurst.classList.remove("show"); el.rvBurstLabel.textContent = "";
+      el.rvTeaser.hidden = true; el.rvTeaser.innerHTML = "";
+      el.rvResults.hidden = false;
+      el.rvSkip.hidden = true;
+      el.reveal.classList.remove("flashing");
+      el.rvResults.classList.add("instant");
+      if (reduced) el.reveal.classList.add("faded");
+      applyBanner(tier);
+      if (!skip && !reduced) {
+        el.reveal.classList.add("tier-" + tier);
+        spawnFx(tier, false);
+      }
+      if (rv.count === 1) {
+        var hero = best;
+        var extras = rv.cards.filter(function (c) { return c !== hero; }).sort(function (a, b) { return b.value - a.value; });
+        el.rvHero.innerHTML = cardHTML(hero, { hero: true, eager: true });
+        el.rvExtra.innerHTML = extras.map(function (c) { return cardHTML(c, {}); }).join("");
+        el.rvGrid.innerHTML = "";
+      } else {
+        var sorted = rv.cards.slice().sort(function (a, b) { return a.value - b.value || (a.kind === "bp" ? -1 : 1); });
+        el.rvHero.innerHTML = ""; el.rvExtra.innerHTML = "";
+        el.rvGrid.innerHTML = sorted.map(function (c) {
+          var isBest = c === best && rv.count >= 5;
+          return cardHTML(c, { best: isBest });
+        }).join("");
+      }
+      finishSummary();
     }
 
     function spawnFx(tier, instant) {
@@ -1152,11 +1518,11 @@
 
     function skipReveal() {
       if (!rv.active) return;
-      if (rv.phase === "pack" || rv.phase === "seq") {
+      if (rv.phase !== "done") {
         rv.skipped = true;
         clearRvTimers();
         el.reveal.classList.remove("flashing");
-        showResults(true);
+        showResults(true, false);
       }
     }
 
@@ -1165,7 +1531,11 @@
       clearRvTimers();
       rv.active = false; rv.phase = "idle";
       el.reveal.hidden = true;
-      el.reveal.classList.remove("tier-big", "tier-ultra", "flashing");
+      el.reveal.classList.remove("tier-common", "tier-rare", "tier-big", "tier-ultra", "flashing", "faded");
+      el.rvPack.classList.remove("charging");
+      el.rvBurst.classList.remove("show"); el.rvBurst.hidden = true;
+      el.rvTeaser.hidden = true;
+      el.rvSkip.hidden = true;
       el.rvFx.innerHTML = "";
       document.body.style.overflow = "";
       renderStats();
@@ -1188,8 +1558,9 @@
         if (c.value > best.value) best = c;
         if (c.kind === "player" && (c.value <= 0.01 && c.bonus)) continue; // 100만 BP 미만 보너스 잡카드는 TOP10 저장 생략
         state.top.push({
-          name: c.name, season: c.seasonLabel || "", lv: c.lv || "", kind: c.kind,
-          value: c.value, packId: pack.id, at: now
+          name: c.name, season: c.seasonLabel || "", seasonCode: c.season || "", seasonImg: c.seasonImg || "",
+          lv: c.lv || "", kind: c.kind, value: c.value, packId: pack.id, at: now,
+          spid: c.spid || null, pos: c.pos || "", ovr: c.ovr || 0, pay: c.pay || 0, nation: c.nation || "", rank: c.rank || 0
         });
       }
       state.gross += gross;
@@ -1198,7 +1569,7 @@
       state.top = state.top.slice(0, 10);
       state.hist.unshift({
         at: now, packId: pack.id, n: count, gross: gross, player: player,
-        best: { name: best.name, value: best.value, kind: best.kind }
+        best: { name: best.name, value: best.value, kind: best.kind, spid: best.spid || null, season: best.season || "", seasonLabel: best.seasonLabel || "", seasonImg: best.seasonImg || "", pos: best.pos || "", ovr: best.ovr || 0, lv: best.lv || "" }
       });
       state.hist = state.hist.slice(0, 20);
       saveState();
@@ -1207,20 +1578,231 @@
       renderHist();
     }
 
-    /* ---------- 확률표 모달 ---------- */
+    /* ---------- 확률표 모달 (전체 선수 확률) ---------- */
+    var PROB_PAGE = 50;
+    var probState = { packId: null, comp: 0, q: "", sort: "rank", shown: PROB_PAGE };
+
+    function ovrRefForPool(key) { return key === "all26kb" ? 7 : 11; }
+
+    function fmtProbNorm(v) {
+      if (v >= 0.01) return String(Math.round(v * 10000) / 10000);
+      if (v >= 0.001) return String(Math.round(v * 100000) / 100000);
+      return String(Math.round(v * 1e8) / 1e8);
+    }
+
+    function poolTableRows(key) {
+      var pool = eng.getPool(key);
+      var refLv = ovrRefForPool(key);
+      return pool.items.map(function (it) {
+        var sm = seasonMetaFor(it.season);
+        return {
+          rank: it.rank,
+          name: it.name,
+          season: it.season,
+          seasonLabel: (DATA.seasons && DATA.seasons[it.season]) || String(it.season).toUpperCase(),
+          seasonImg: sm ? sm.img : "",
+          pos: it.pos || "",
+          ovr: eng.ovrAt(it.ovr1, refLv),
+          pay: it.pay || 0,
+          nation: it.nation || "",
+          price: it.price,
+          probNorm: it.prob,
+          probLabel: it.probLabel || ""
+        };
+      });
+    }
+
+    function probComponents(pack) {
+      if (pack.kind === "pool") {
+        var n = eng.getPool(pack.pool).items.length;
+        return [{ id: pack.pool, label: "선수팩 전체 (" + n + "명)", type: "pool", pool: pack.pool }];
+      }
+      if (pack.kind === "banban") {
+        var miniN = eng.getPool("mini").items.length;
+        return [
+          { id: "mini", label: "미니 보너스팩 (" + miniN + "명)", type: "pool", pool: "mini" },
+          { id: "bp", label: "반반 BP 카드 확률", type: "split" }
+        ];
+      }
+      if (pack.kind === "box11") {
+        return [
+          { id: "box", label: "상자 구성 확률", type: "box" },
+          { id: "drkb50", label: "DR·26KB Top 50 (" + eng.getPool("drkb50").items.length + "명)", type: "pool", pool: "drkb50" },
+          { id: "up120", label: "26UP Top 120 (" + eng.getPool("up120").items.length + "명)", type: "pool", pool: "up120" },
+          { id: "uc105", label: "UC Top 105 (" + eng.getPool("uc105").items.length + "명)", type: "pool", pool: "uc105" },
+          { id: "spt600", label: "SPT Top 600 (" + eng.getPool("spt600").items.length + "명)", type: "pool", pool: "spt600" },
+          { id: "all26kb", label: "26KB Top Price ALL (" + eng.getPool("all26kb").items.length + "명)", type: "pool", pool: "all26kb" }
+        ];
+      }
+      if (pack.kind === "sugar") {
+        return [{ id: "sugar", label: "눈꽃 설탕 개수 확률", type: "sugar" }];
+      }
+      return [];
+    }
+
+    function filterPoolRows(rows) {
+      var q = probState.q.trim().toLowerCase();
+      var out = rows;
+      if (q) {
+        out = rows.filter(function (r) {
+          return (r.name || "").toLowerCase().indexOf(q) >= 0 ||
+            (r.seasonLabel || "").toLowerCase().indexOf(q) >= 0 ||
+            (r.season || "").toLowerCase().indexOf(q) >= 0 ||
+            (r.pos || "").toLowerCase().indexOf(q) >= 0 ||
+            (r.nation || "").toLowerCase().indexOf(q) >= 0 ||
+            String(r.ovr) === q;
+        });
+      }
+      if (probState.sort === "price") return out.slice().sort(function (a, b) { return b.price - a.price || a.rank - b.rank; });
+      if (probState.sort === "prob") return out.slice().sort(function (a, b) { return b.probNorm - a.probNorm || a.rank - b.rank; });
+      return out.slice().sort(function (a, b) { return a.rank - b.rank; });
+    }
+
+    function probPoolRowHTML(r) {
+      var isLt = r.probLabel.indexOf("<") === 0;
+      return '<div class="plist-row">' +
+        '<span class="p-rk">' + r.rank + '</span>' +
+        '<span class="p-who">' +
+          '<span class="p-line1">' + (r.seasonImg ? '<img class="s-badge" src="' + esc(r.seasonImg) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">' : "") +
+            '<span class="p-name">' + esc(r.name) + '</span></span>' +
+          '<span class="p-meta">' + esc([r.seasonLabel, r.pos, r.ovr ? "OVR " + r.ovr : "", r.pay ? "급여 " + r.pay : ""].filter(Boolean).join(" · ")) + '</span>' +
+        '</span>' +
+        '<span class="p-price">' + fmtBP(r.price) + '</span>' +
+        '<span class="p-prob">' + esc(r.probLabel || (fmtProbNorm(r.probNorm) + "%")) + (isLt ? '<small>정규화 ' + fmtProbNorm(r.probNorm) + '%</small>' : '') + '</span>' +
+      '</div>';
+    }
+
+    function syncProbSortUI() {
+      if (!el.probSort) return;
+      el.probSort.querySelectorAll("button").forEach(function (b) {
+        b.classList.toggle("on", b.getAttribute("data-psort") === probState.sort);
+      });
+    }
+
+    function renderProb() {
+      var pack = packById[probState.packId];
+      if (!pack) return;
+      var comps = probComponents(pack);
+      if (probState.comp >= comps.length) probState.comp = 0;
+      var comp = comps[probState.comp];
+
+      if (comps.length > 1) {
+        el.probTabs.hidden = false;
+        el.probTabs.innerHTML = comps.map(function (c, i) {
+          return '<button type="button" class="prob-tab' + (i === probState.comp ? " on" : "") + '" role="tab" aria-selected="' + (i === probState.comp) + '" data-pcomp="' + i + '">' + esc(c.label) + '</button>';
+        }).join("");
+      } else {
+        el.probTabs.hidden = true;
+        el.probTabs.innerHTML = "";
+      }
+
+      if (comp.type === "pool") {
+        el.probTools.hidden = false;
+        el.probHead.style.display = "";
+        var rows = poolTableRows(comp.pool);
+        var filtered = filterPoolRows(rows);
+        var shown = filtered.slice(0, probState.shown);
+        var sumNorm = 0, nlt = 0, ltProb = 0;
+        rows.forEach(function (r) {
+          sumNorm += r.probNorm;
+          if (r.probLabel.indexOf("<") === 0) { nlt++; ltProb = r.probNorm; }
+        });
+        var topPrice = rows.length ? rows[0].price : 0;
+        var minPrice = rows.length ? rows[rows.length - 1].price : 0;
+        el.probSummary.innerHTML =
+          "전체 <b>" + rows.length + "명</b> · 공시 기준일 <b>2026-12-23</b> (iteminfo.nexon.com/probability/fco)<br>" +
+          "확률 합 <b>" + (Math.round(sumNorm * 100) / 100).toLocaleString("ko-KR") + "%</b>" +
+          (nlt ? " · 〈0.01% 구간 " + nlt + "명은 공시 표기 그대로, 정규화 값(각 " + fmtProbNorm(ltProb) + "%) 병기" : "") +
+          "<br>기준가 범위 " + fmtBP(topPrice) + " ~ " + fmtBP(minPrice) + " · 검색 결과 <b>" + filtered.length + "명</b>";
+        el.probRows.innerHTML = shown.map(probPoolRowHTML).join("") || '<div class="empty">검색 결과가 없어요.</div>';
+        el.probMore.hidden = filtered.length <= probState.shown;
+        el.probMore.textContent = "더 보기 (+" + PROB_PAGE + "명) · 남은 " + Math.max(0, filtered.length - probState.shown) + "명";
+        el.probStatus.textContent = filtered.length ? (shown.length + " / " + filtered.length + "명 표시 중") : "";
+      } else {
+        el.probTools.hidden = true;
+        el.probHead.style.display = "none";
+        el.probMore.hidden = true;
+        el.probStatus.textContent = "";
+        var html = "";
+        if (comp.type === "sugar") {
+          var sr = DATA.misc.sugar.rows.slice().sort(function (a, b) { return b.units - a.units; });
+          el.probSummary.innerHTML = "단지 1개 기준 · 눈꽃 설탕 개수 확률 · 확률 합 <b>100%</b><br>" +
+            (pack.count > 1 ? pack.count + "개 묶음 = 각 단지 독립 시행 · " : "") +
+            "1개당 환산 참고가 <b>" + fmtBP(pack.unitValue) + " BP</b> (피온랩 12.23 집계)";
+          html = sr.map(function (r) {
+            return '<div class="prow"><span class="pchance">' + esc(r.label || (r.p + "%")) + '</span><div class="pbody"><b>눈꽃 설탕 ×' + esc(r.units) + '개</b><small>단지 1개 기준 · 환산 약 ' + fmtBP(r.units * pack.unitValue) + ' BP</small></div></div>';
+          }).join("");
+        } else if (comp.type === "split") {
+          el.probSummary.innerHTML = "행운의 반반 BP 카드 — <b>3억 BP 50% / 1억 BP 50%</b> · 확률 합 100% · 수수료 없음" +
+            (pack.count > 1 ? "<br>" + pack.count + "개 묶음 = 각 " + pack.count + "회 독립 지급" : "") +
+            "<br>미니 보너스팩(" + eng.getPool("mini").items.length + "명) 전체 확률은 옆 탭에서 확인하세요.";
+          html =
+            '<div class="prow"><span class="pchance">50%</span><div class="pbody"><b>3억 BP</b><small>행운의 반반 BP 카드 — 수수료 없음</small></div></div>' +
+            '<div class="prow"><span class="pchance">50%</span><div class="pbody"><b>1억 BP</b><small>행운의 반반 BP 카드 — 수수료 없음</small></div></div>';
+        } else if (comp.type === "box") {
+          el.probSummary.innerHTML = "상자 1개: 11강 선수팩 <b>20%</b> + 행운의 BP 카드 ×55 <b>80%</b> · 보너스 [동일확률] 26KB 선수팩 3장은 확정 지급<br>구성품별 전체 확률은 아래 탭에서 확인하세요.";
+          html = DATA.misc.box11.rows.map(function (r) {
+            var desc = r.kind === "bp55" ? "행운의 BP 카드 900만(55%) · 1200만(30%) · 1500만(15%) ×55장"
+              : r.kind === "drkbBox" ? "DR·26KB Top Price 50에서 1명 + 3억 BP (아래 탭)"
+              : "해당 Top Price 선수팩 전체 확률은 아래 탭에서 확인";
+            return '<div class="prow"><span class="pchance">' + esc(r.label) + '</span><div class="pbody"><b>' + esc(r.desc) + '</b><small>' + esc(desc) + '</small></div></div>';
+          }).join("") +
+          '<div class="prow"><span class="pchance">확정</span><div class="pbody"><b>[동일확률] 26KB Top Price ALL (1~7강) ×3</b><small>보너스 선수팩 3개 · 350명 균등확률 (각 0.29%) · 아래 26KB 탭</small></div></div>';
+        }
+        el.probRows.innerHTML = html;
+      }
+    }
+
     function openProb(id) {
       var p = packById[id];
       if (!p) return;
       var e = eng.packExpectation(p);
+      probState = { packId: id, comp: 0, q: "", sort: "rank", shown: PROB_PAGE };
       el.probTitle.textContent = p.name;
       el.probSub.innerHTML = fmtFC(p.fc) + " FC · " + fmtWon(p.fc * 10) + " · 시세 기준 기대 <b style='color:#ffc44d'>약 " + fmtBP(e.gross) + " BP</b> (수수료 전) · " + esc(p.line);
-      var rows = eng.probRows(id);
-      el.probRows.innerHTML = rows.map(function (r) {
-        return '<div class="prow"><span class="pchance">' + esc(r.chance) + '</span><div class="pbody"><b>' + esc(r.name) + '</b><small>' + esc(r.desc) + '</small></div></div>';
-      }).join("");
-      el.probFoot.innerHTML = "넥슨 확률형 아이템 공시(2026-12-23 12:04) · 피온랩 12.23 12:07 시세 기준. 공시 반올림 구간(&lt;0.01% 등)은 합 100%에 맞게 정규화했고, 개별 선수·기준가는 개봉 시점에 달라질 수 있습니다." + (p.note ? "<br>" + esc(p.note) : "");
+      el.probSearch.value = "";
+      syncProbSortUI();
+      renderProb();
+      el.probFoot.innerHTML = "공시 출처: 넥슨 확률형 아이템 공시 <b>iteminfo.nexon.com/probability/fco</b> (기준일 2026-12-23 · 12:04 집계) · 시세: 피온랩 fconlab.com 12.23 12:07.<br>공시 반올림 구간(&lt;0.01% 등)은 표기 그대로 두고, 확률 합이 100%가 되도록 정규화한 값을 함께 병기했습니다. 개별 선수·기준가는 개봉 시점에 따라 달라질 수 있습니다." + (p.note ? "<br>" + esc(p.note) : "");
       el.probModal.hidden = false;
+      var card = el.probModal.querySelector(".modal-card");
+      if (card) card.scrollTop = 0;
     }
+
+    el.probTabs.addEventListener("click", function (ev) {
+      var b = ev.target.closest("[data-pcomp]");
+      if (!b) return;
+      sfx.click();
+      probState.comp = Number(b.getAttribute("data-pcomp"));
+      probState.q = ""; probState.shown = PROB_PAGE;
+      el.probSearch.value = "";
+      renderProb();
+      var card = el.probModal.querySelector(".modal-card");
+      if (card) card.scrollTop = 0;
+    });
+    el.probSort.querySelectorAll("button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        probState.sort = b.getAttribute("data-psort");
+        probState.shown = PROB_PAGE;
+        syncProbSortUI();
+        renderProb();
+        sfx.click();
+      });
+    });
+    var probSearchTimer = null;
+    el.probSearch.addEventListener("input", function () {
+      clearTimeout(probSearchTimer);
+      probSearchTimer = setTimeout(function () {
+        probState.q = el.probSearch.value || "";
+        probState.shown = PROB_PAGE;
+        renderProb();
+      }, 120);
+    });
+    el.probMore.addEventListener("click", function () {
+      probState.shown += PROB_PAGE;
+      renderProb();
+      sfx.click();
+    });
 
     /* ---------- 이벤트 ---------- */
     document.querySelectorAll("[data-draw]").forEach(function (btn) {
@@ -1231,8 +1813,9 @@
     });
     el.reveal.addEventListener("click", function (ev) {
       if (ev.target.closest(".rv-actions")) return;
-      if (rv.active && (rv.phase === "pack" || rv.phase === "seq")) skipReveal();
+      if (rv.active && rv.phase !== "done") skipReveal();
     });
+    el.rvSkip.addEventListener("click", function (ev) { ev.stopPropagation(); sfx.click(); skipReveal(); });
     el.rvClose.addEventListener("click", function (ev) { ev.stopPropagation(); sfx.click(); closeReveal(); });
     el.rvAgain.addEventListener("click", function (ev) {
       ev.stopPropagation();
@@ -1284,7 +1867,7 @@
       if (ev.key === "Escape") {
         if (!el.probModal.hidden) el.probModal.hidden = true;
         else if (!el.infoModal.hidden) el.infoModal.hidden = true;
-        else if (rv.active) { if (rv.phase === "pack" || rv.phase === "seq") skipReveal(); else closeReveal(); }
+        else if (rv.active) { if (rv.phase !== "done") skipReveal(); else closeReveal(); }
       }
     });
 

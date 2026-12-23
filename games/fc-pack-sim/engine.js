@@ -141,6 +141,13 @@
     },
   ];
 
+  /* 강화 등급별 OVR 보정표 — fconlab players.js와 동일 (1강 기준 OVR + C[lv] - C[1]) */
+  const OVR_TABLE = [0, 3, 4, 5, 7, 9, 11, 14, 18, 20, 22, 24, 27, 30];
+  function ovrAt(ovr1, lv) {
+    if (!ovr1 || !OVR_TABLE[lv]) return ovr1 || 0;
+    return ovr1 + OVR_TABLE[lv] - OVR_TABLE[1];
+  }
+
   function createEngine(DATA) {
     if (!DATA || !DATA.pools || !DATA.misc) throw new Error("FCPS_DATA missing");
 
@@ -156,7 +163,11 @@
         const p = raw.players[i];
         const prob = p[3];
         acc += prob;
-        items.push({ rank: i + 1, name: p[0], season: p[1], price: p[2], prob: prob, cum: acc });
+        items.push({
+          rank: i + 1, name: p[0], season: p[1], price: p[2], prob: prob, cum: acc,
+          spid: p[4] || null, pos: p[5] || "", ovr1: p[6] || 0, pay: p[7] || 0, nation: p[8] || "",
+          probLabel: p[9] || ((Math.round(prob * 10000) / 10000) + "%"),
+        });
       }
       const pool = { key: key, items: items, total: acc, bands: raw.bands, ev: raw.ev };
       poolCache[key] = pool;
@@ -174,11 +185,23 @@
         else hi = mid;
       }
       const it = pool.items[lo];
+      const lvRef = key === "all26kb" ? 7 : 11; // all26kb 표시·기준가는 7강 기준
+      const sm = DATA.seasonMeta && DATA.seasonMeta[it.season];
       return {
         kind: "player",
         name: it.name,
         season: it.season,
         seasonLabel: (DATA.seasons && DATA.seasons[it.season]) || String(it.season).toUpperCase(),
+        seasonId: sm ? sm.id : null,
+        seasonImg: sm ? sm.img : "",
+        spid: it.spid,
+        pid: it.spid ? it.spid % 1000000 : null,
+        pos: it.pos,
+        pay: it.pay,
+        nation: it.nation,
+        ovr1: it.ovr1,
+        ovrRef: lvRef,
+        ovr: ovrAt(it.ovr1, lvRef),
         lv: key === "all26kb" ? "1~7강" : "11강",
         rank: it.rank,
         rankMax: pool.items.length,
@@ -388,11 +411,13 @@
       probRows: probRows,
       tierOf: tierOf,
       tierByKey: tierByKey,
+      ovrAt: ovrAt,
+      OVR_TABLE: OVR_TABLE,
       TIER_DEFS: TIER_DEFS,
     };
   }
 
-  const api = { createEngine: createEngine, tierOf: tierOf, TIER_DEFS: TIER_DEFS, PACK_DEFS: PACK_DEFS };
+  const api = { createEngine: createEngine, tierOf: tierOf, ovrAt: ovrAt, OVR_TABLE: OVR_TABLE, TIER_DEFS: TIER_DEFS, PACK_DEFS: PACK_DEFS };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.FCPSEngine = api;
 })(typeof window !== "undefined" ? window : globalThis);
