@@ -438,11 +438,11 @@
     .rv-walkout.on .tn-lines .tn-laser { animation: tnLaserOn .6s .25s ease-out both; }
     @keyframes tnLaserOn { 0% { opacity: 0; } 40% { opacity: .35; } 55% { opacity: 1; } 70% { opacity: .5; } 100% { opacity: 1; } }
     .tn-side {
-      position: absolute; top: 4cqw; width: 26cqw; height: 47cqw; z-index: 2;
+      position: absolute; top: 4cqw; width: 25cqw; height: 47cqw; z-index: 2;
       display: flex; flex-direction: column; align-items: center; justify-content: flex-start; pointer-events: none;
     }
-    .tn-side-l { left: 4.8cqw; transform-origin: 100% 50%; transform: perspective(50cqw) rotateY(20deg); }
-    .tn-side-r { right: 4.8cqw; transform-origin: 0% 50%; transform: perspective(50cqw) rotateY(-20deg); }
+    .tn-side-l { left: 6cqw; transform-origin: 100% 50%; transform: perspective(50cqw) rotateY(20deg); }
+    .tn-side-r { right: 6cqw; transform-origin: 0% 50%; transform: perspective(50cqw) rotateY(-20deg); }
     .tn-board { width: 100%; display: flex; flex-direction: column; align-items: center; gap: .7cqw; padding: 1.2cqw 1.2cqw 1.6cqw; position: relative;
       background: linear-gradient(180deg, rgba(4, 16, 22, .42), rgba(3, 10, 16, .26)); border-radius: 1.8cqw; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .05); }
     .tn-crest { height: 5.4cqw; width: auto; max-width: 11cqw; object-fit: contain; filter: drop-shadow(0 0 1.2cqw var(--tn-glow)); }
@@ -455,6 +455,8 @@
     .tn-stat { text-align: center; }
     .tn-stat span { display: block; font-size: 1.8cqw; font-weight: 800; color: rgba(222, 242, 255, .8); letter-spacing: .02cqw; line-height: 1.15; }
     .tn-stat b { display: block; font-size: 4.1cqw; font-weight: 900; color: #fff; line-height: 1.05; text-shadow: 0 0 .8cqw var(--tn-glow); }
+    .tn-stats.compact .tn-stat span { font-size: 1.6cqw; }
+    .tn-stats.compact .tn-stat b { font-size: 3.1cqw; }
     .tn-ticker {
       position: absolute; z-index: 4; height: 4.4cqw; overflow: hidden;
       display: flex; align-items: center; white-space: nowrap; padding: 0 1cqw;
@@ -872,14 +874,16 @@
     }
     @media (max-width: 640px) {
       .tn-scene { aspect-ratio: 16 / 12.2; --dl: 31%; --dr: 69%; --dt: 10%; --db: 67%; --wb: 71%; }
-      .tn-side { top: 2cqw; width: 26cqw; height: 45cqw; }
-      .tn-side-l { left: 4.5cqw; transform: perspective(46cqw) rotateY(18deg); }
-      .tn-side-r { right: 4.5cqw; transform: perspective(46cqw) rotateY(-18deg); }
+      .tn-side { top: 2cqw; width: 24.5cqw; height: 45cqw; }
+      .tn-side-l { left: 5.5cqw; transform: perspective(46cqw) rotateY(18deg); }
+      .tn-side-r { right: 5.5cqw; transform: perspective(46cqw) rotateY(-18deg); }
       .tn-ovr { font-size: 11.4cqw; }
       .tn-val { font-size: 5.4cqw; }
       .tn-lbl { font-size: 2.6cqw; }
       .tn-stat span { font-size: 2.2cqw; }
       .tn-stat b { font-size: 4.4cqw; }
+      .tn-stats.compact .tn-stat span { font-size: 2cqw; }
+      .tn-stats.compact .tn-stat b { font-size: 3.8cqw; }
       .tn-ticker { font-size: 3cqw; height: 5.4cqw; }
       .tn-ticker-l, .tn-ticker-r { top: calc(var(--db) - 9%); }
       .tn-card { width: 28cqw; }
@@ -1741,6 +1745,7 @@
       el.tnLblL.textContent = isPlayer ? "선수가치" : "환산 가치";
       /* 우측 전광판: 6대 스탯(선수) 또는 구성 정보 */
       var rows = isPlayer ? simStats(c) : infoStats(c);
+      el.tnStats.classList.toggle("compact", !isPlayer);
       el.tnStats.innerHTML = rows.map(function (r) {
         return '<div class="tn-stat"><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></div>';
       }).join("");
