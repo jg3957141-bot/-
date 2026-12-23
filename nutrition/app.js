@@ -55,6 +55,46 @@
     return null;
   }
 
+  /* ---------------- Pair -> food link ---------------- */
+  var nameIndex = null;
+  function byName(name) {
+    if (!nameIndex) {
+      nameIndex = {};
+      for (var i = 0; i < FOODS.length; i++) nameIndex[FOODS[i].name] = FOODS[i];
+    }
+    return nameIndex[name] || null;
+  }
+  // "·", 줄표·공백·괄호로 나눈 낱말이 사전에 있는 식품명과 같으면 그 식품으로 연결
+  var PAIR_SUFFIXES = ["버터", "밥", "차", "즙", "가루", "분말"];
+  function linkTargetForToken(tk, selfId) {
+    var hit = byName(tk);
+    if (hit && hit.id !== selfId) return hit;
+    for (var i = 0; i < PAIR_SUFFIXES.length; i++) {
+      var suf = PAIR_SUFFIXES[i];
+      if (tk.length > suf.length && tk.slice(-suf.length) === suf) {
+        var base = byName(tk.slice(0, -suf.length));
+        if (base && base.id !== selfId) return base;
+      }
+    }
+    return null;
+  }
+  function pairNameHTML(name, selfId) {
+    var tokens = String(name == null ? "" : name).split(/([·,\s/()]+)/);
+    var out = "";
+    for (var i = 0; i < tokens.length; i++) {
+      var tk = tokens[i];
+      if (!tk) continue;
+      var hit = linkTargetForToken(tk, selfId);
+      if (hit) {
+        out += '<button class="pair-link" type="button" data-open-food="' + esc(hit.id) +
+          '" aria-label="' + esc(hit.name) + ' 상세 보기" title="' + esc(hit.name) + ' 상세 보기">' + esc(tk) + '</button>';
+      } else {
+        out += esc(tk);
+      }
+    }
+    return out;
+  }
+
   function categoryCount(cat) {
     if (cat === "전체") return FOODS.length;
     if (cat === "★ 즐겨찾기") return state.favorites.size;
@@ -136,6 +176,8 @@
         '" data-cat="' + esc(cat) + '">' + esc(cat === "★ 즐겨찾기" ? "★ 즐겨찾기" : cat) +
         ' <span class="cnt">' + categoryCount(cat) + '</span></button>';
     }).join("");
+    var topFav = $("top-fav-btn");
+    if (topFav) topFav.setAttribute("aria-pressed", state.category === "★ 즐겨찾기" ? "true" : "false");
   }
 
   function renderTagChips() {
@@ -188,16 +230,25 @@
       } else if (res.mode === "related") {
         meta.innerHTML = '<strong>' + res.related.length + '종</strong>을 찾았어요 <span style="color:var(--text-3)">· 이름 일치 없음 → 효능·부작용·궁합·요리까지 검색</span>';
       } else {
-        meta.innerHTML = '<strong>' + list.length + '종</strong>을 찾았어요 <span style="color:var(--text-3)">· 전체 ' + FOODS.length + '종</span>';
+        meta.innerHTML = active
+          ? '<strong>' + list.length + '종</strong>을 찾았어요 <span style="color:var(--text-3)">· 전체 ' + FOODS.length + '종 중</span>'
+          : '<strong>전체 ' + FOODS.length + '종</strong> <span style="color:var(--text-3)">· 카드를 눌러 영양성분·궁합 보기</span>';
       }
     }
     if (resetBtn) resetBtn.hidden = !active;
     if (!grid) return;
     if (!list.length) {
-      grid.innerHTML = '<div class="empty" style="grid-column:1/-1">' +
-        '<div class="e-ico" aria-hidden="true">🔎</div>' +
-        '<p>조건에 맞는 식품이 없어요.<br>검색어나 필터를 바꿔 보세요.</p>' +
-        '<button type="button" data-action="reset-filters">전체 보기</button></div>';
+      if (state.category === "★ 즐겨찾기" && state.favorites.size === 0 && !state.q.trim() && !state.tag) {
+        grid.innerHTML = '<div class="empty" style="grid-column:1/-1">' +
+          '<div class="e-ico" aria-hidden="true">☆</div>' +
+          '<p>아직 즐겨찾기한 식품이 없어요.<br>카드나 상세 화면의 ☆를 누르면 여기에 모여요.</p>' +
+          '<button type="button" data-action="reset-filters">전체 식품 보기</button></div>';
+      } else {
+        grid.innerHTML = '<div class="empty" style="grid-column:1/-1">' +
+          '<div class="e-ico" aria-hidden="true">🔎</div>' +
+          '<p>조건에 맞는 식품이 없어요.<br>검색어나 필터를 바꿔 보세요.</p>' +
+          '<button type="button" data-action="reset-filters">전체 보기</button></div>';
+      }
       return;
     }
     var html = list.map(cardHTML).join("");
@@ -250,8 +301,8 @@
     renderCards();
     if (detailId === id) updateDetailButtons();
     if (added && state.compare.length === 2) {
-      if (fromDetail) closeDetail(true);
-      openCompare();
+      if (fromDetail) { closeDetail(true); openCompare(true); }
+      else openCompare();
     }
   }
 
@@ -304,11 +355,11 @@
         (m.unit ? " " + esc(m.unit) : "") + '</span></div>';
     }).join("");
     var good = (f.goodPairs || []).map(function (x) {
-      return '<div class="pair good"><span class="pair-ico" aria-hidden="true">👍</span><div><div class="pair-name">' + esc(x.name) +
+      return '<div class="pair good"><span class="pair-ico" aria-hidden="true">👍</span><div><div class="pair-name">' + pairNameHTML(x.name, f.id) +
         '</div><div class="pair-why">' + esc(x.why) + '</div></div></div>';
     }).join("");
     var bad = (f.badPairs || []).map(function (x) {
-      return '<div class="pair bad"><span class="pair-ico" aria-hidden="true">⚠️</span><div><div class="pair-name">' + esc(x.name) +
+      return '<div class="pair bad"><span class="pair-ico" aria-hidden="true">⚠️</span><div><div class="pair-name">' + pairNameHTML(x.name, f.id) +
         '</div><div class="pair-why">' + esc(x.why) + '</div></div></div>';
     }).join("");
     var dishes = (f.dishes || []).map(function (d) {
@@ -396,14 +447,16 @@
       '</div>';
   }
 
-  function openDetail(id) {
+  function openDetail(id, keepFocus) {
     var f = byId(id);
     if (!f) return;
     detailId = id;
-    lastFocus = document.activeElement;
+    if (!keepFocus) lastFocus = document.activeElement;
     var overlay = $("detail-overlay");
     var content = $("detail-content");
     content.innerHTML = detailHTML(f);
+    var body = content.querySelector(".sheet-body");
+    if (body) body.scrollTop = 0;
     overlay.classList.add("show");
     overlay.setAttribute("aria-hidden", "false");
     document.body.classList.add("locked");
@@ -502,7 +555,7 @@
       '</div>';
   }
 
-  function openCompare() {
+  function openCompare(keepFocus) {
     if (state.compare.length !== 2) {
       toast("비교할 식품 2개를 담아 주세요");
       return;
@@ -510,7 +563,7 @@
     var a = byId(state.compare[0]);
     var b = byId(state.compare[1]);
     if (!a || !b) return;
-    lastFocus = document.activeElement;
+    if (!keepFocus) lastFocus = document.activeElement;
     var overlay = $("compare-overlay");
     $("compare-content").innerHTML = compareHTML(a, b);
     overlay.classList.add("show");
@@ -636,11 +689,14 @@
         state.compare = [];
         renderCompareBar();
         renderCards();
+        toast("비교 목록을 비웠어요");
       }
     });
 
     $("detail-overlay").addEventListener("click", function (e) {
       if (e.target === this) { closeDetail(); return; }
+      var pairLink = e.target.closest("[data-open-food]");
+      if (pairLink) { e.stopPropagation(); openDetail(pairLink.getAttribute("data-open-food"), true); return; }
       var actionBtn = e.target.closest("[data-action]");
       if (!actionBtn) return;
       var act = actionBtn.getAttribute("data-action");
