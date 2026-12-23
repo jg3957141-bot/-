@@ -377,16 +377,17 @@
 
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
-    /* ---------- 3D 스타디움 터널 워크아웃 (1.4~3.0s) ---------- */
-    .rv-walkout { width: min(100%, calc((100vh - 170px) * 1.702)); max-width: 1180px; margin: 0 auto; }
+    /* ---------- 3D 스타디움 터널 워크아웃 (v5 · 0.8~1.7s 질주 등장 → 1.7~3.0s 착지 공개) ---------- */
+    .rv-walkout { width: min(100%, calc((100vh - 150px) * 1.7778)); max-width: 1320px; margin: 0 auto; }
     .rv-walkout[hidden] { display: none; }
     .tn-scene {
-      position: relative; width: 100%; aspect-ratio: 16 / 9.4; container-type: inline-size;
-      overflow: hidden; border-radius: 18px; background: #020a10; isolation: isolate;
-      --dl: 35%; --dr: 65%; --dt: 12%; --db: 72%; --wb: 76%;
+      position: relative; width: 100%; aspect-ratio: 16 / 9; container-type: inline-size;
+      overflow: hidden; border-radius: 14px; background: #04090d; isolation: isolate;
+      --dl: 35%; --dr: 65%; --dt: 19%; --db: 65%; --wt: 8%; --wb: 68%;
+      --run-dy: 8.5cqw; --pw: 19cqw; --top-pop: 16%;
       --tn1: var(--sc1, #2ee6c5); --tn2: var(--sc3, var(--sc1, #2ee6c5));
       --tn-glow: var(--sc-glow, rgba(46, 230, 197, .55));
-      box-shadow: 0 0 0 1px rgba(120, 220, 255, .16), 0 18px 44px rgba(0, 0, 0, .55);
+      box-shadow: 0 0 0 1px rgba(120, 220, 255, .14), 0 18px 44px rgba(0, 0, 0, .55);
     }
     .rv-walkout[data-kind="bp"] .tn-scene { --tn1: #ffd166; --tn2: #62b8ff; --tn-glow: rgba(255, 209, 102, .55); }
     .rv-walkout[data-kind="sugar"] .tn-scene { --tn1: #9fe6ff; --tn2: #ffb3e2; --tn-glow: rgba(159, 230, 255, .55); }
@@ -403,101 +404,197 @@
     }
     .tn-ceil, .tn-floor, .tn-wall { position: absolute; inset: 0; pointer-events: none; }
     .tn-ceil {
-      clip-path: polygon(0 0, 100% 0, var(--dr) var(--dt), var(--dl) var(--dt));
+      clip-path: polygon(0 0, 100% 0, 100% var(--wt), var(--dr) var(--dt), var(--dl) var(--dt), 0 var(--wt));
       background:
-        radial-gradient(64% 92% at 50% 0%, var(--tn-glow), transparent 72%),
-        repeating-linear-gradient(90deg, rgba(255, 255, 255, .045) 0 1px, transparent 1px 2.4cqw),
-        linear-gradient(180deg, #0c2c33 0%, #082028 55%, #04141c 100%);
+        radial-gradient(64% 80% at 50% 100%, color-mix(in srgb, var(--tn1) 24%, transparent), transparent 72%),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, .035) 0 .12cqw, transparent .12cqw 2.4cqw),
+        linear-gradient(180deg, #0a1116 0%, #0f1b21 46%, #13232b 100%);
     }
     .tn-floor {
       clip-path: polygon(0 var(--wb), var(--dl) var(--db), var(--dr) var(--db), 100% var(--wb), 100% 100%, 0 100%);
       background:
-        radial-gradient(46% 60% at 50% 10%, rgba(190, 220, 255, .32), transparent 70%),
-        radial-gradient(1px 1px at 50% 50%, rgba(255, 255, 255, .22) .5px, transparent 1.1px),
-        linear-gradient(180deg, #2a3a55 0%, #3f5170 32%, #5b6d8d 68%, #43536f 100%);
-      background-size: auto, 1.8cqw 1.8cqw, auto;
+        radial-gradient(56% 46% at 50% 0%, color-mix(in srgb, var(--tn1) 36%, transparent), transparent 72%),
+        repeating-linear-gradient(180deg, rgba(255, 255, 255, .035) 0 .1cqw, transparent .1cqw 5.5cqw),
+        linear-gradient(180deg, #39434f 0%, #58636f 15%, #6f7a86 42%, #586371 70%, #3a424d 100%);
     }
     .tn-wall-l {
-      clip-path: polygon(0 0, var(--dl) var(--dt), var(--dl) var(--db), 0 var(--wb));
+      clip-path: polygon(0 var(--wt), var(--dl) var(--dt), var(--dl) var(--db), 0 var(--wb));
       background:
-        repeating-linear-gradient(0deg, rgba(255, 255, 255, .05) 0 1px, transparent 1px 1.8cqw),
-        repeating-linear-gradient(90deg, rgba(255, 255, 255, .05) 0 1px, transparent 1px 1.8cqw),
-        linear-gradient(90deg, var(--tn1) 0%, #12525c 6%, #0a2b36 15%, #061a22 26%, #041016 37%);
+        radial-gradient(92% 70% at 4% 48%, rgba(255, 255, 255, .20), transparent 62%),
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, .15) 0 .09cqw, transparent .13cqw),
+        linear-gradient(90deg, color-mix(in srgb, var(--tn1) 92%, #08222a) 0%, color-mix(in srgb, var(--tn1) 72%, #06202a) 34%, color-mix(in srgb, var(--tn1) 34%, #051720) 74%, #04101a 100%);
+      background-size: auto, 1.05cqw 1.05cqw, auto;
     }
     .tn-wall-r {
-      clip-path: polygon(100% 0, var(--dr) var(--dt), var(--dr) var(--db), 100% var(--wb));
+      clip-path: polygon(100% var(--wt), var(--dr) var(--dt), var(--dr) var(--db), 100% var(--wb));
       background:
-        repeating-linear-gradient(0deg, rgba(255, 255, 255, .05) 0 1px, transparent 1px 1.8cqw),
-        repeating-linear-gradient(90deg, rgba(255, 255, 255, .05) 0 1px, transparent 1px 1.8cqw),
-        linear-gradient(270deg, var(--tn1) 0%, #12525c 6%, #0a2b36 15%, #061a22 26%, #041016 37%);
+        radial-gradient(92% 70% at 96% 48%, rgba(255, 255, 255, .20), transparent 62%),
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, .15) 0 .09cqw, transparent .13cqw),
+        linear-gradient(270deg, color-mix(in srgb, var(--tn1) 92%, #08222a) 0%, color-mix(in srgb, var(--tn1) 72%, #06202a) 34%, color-mix(in srgb, var(--tn1) 34%, #051720) 74%, #04101a 100%);
+      background-size: auto, 1.05cqw 1.05cqw, auto;
     }
-    .tn-lines { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; overflow: visible; }
-    .tn-lines .tn-edge { fill: none; stroke: var(--tn1); stroke-width: 3.2px; vector-effect: non-scaling-stroke; opacity: .75; filter: drop-shadow(0 0 4px var(--tn1)); }
-    .tn-lines .tn-rail { stroke: var(--tn1); stroke-width: 5px; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 6px var(--tn1)) drop-shadow(0 0 14px var(--tn-glow)); }
-    .tn-lines .tn-laser { stroke: var(--tn2); stroke-width: 4.5px; vector-effect: non-scaling-stroke; stroke-linecap: round; filter: drop-shadow(0 0 5px var(--tn1)) drop-shadow(0 0 11px var(--tn-glow)); }
-    .rv-walkout.on .tn-lines .tn-laser { animation: tnLaserOn .6s .25s ease-out both; }
+    .tn-lines { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; overflow: visible; }
+    .tn-lines .tn-geo-m { display: none; }
+    .tn-lines .tn-edge { fill: none; stroke: var(--tn1); stroke-width: 1.6px; vector-effect: non-scaling-stroke; opacity: .55; filter: drop-shadow(0 0 3px var(--tn1)); }
+    .tn-lines .tn-rail { stroke: var(--tn1); stroke-width: 3px; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 5px var(--tn1)) drop-shadow(0 0 12px var(--tn-glow)); }
+    .tn-lines .tn-laser { stroke: var(--tn2); stroke-width: 3.4px; vector-effect: non-scaling-stroke; stroke-linecap: round; filter: drop-shadow(0 0 4px var(--tn1)) drop-shadow(0 0 10px var(--tn-glow)); }
+    .rv-walkout.on .tn-lines .tn-laser { animation: tnLaserOn .6s .2s ease-out both; }
     @keyframes tnLaserOn { 0% { opacity: 0; } 40% { opacity: .35; } 55% { opacity: 1; } 70% { opacity: .5; } 100% { opacity: 1; } }
+
+    /* 좌우 LED 전광판 (벽면 위 — 상단 배지·OVR / 좌: 선수가치+화살표 / 우: 6대 스탯 2×3) */
     .tn-side {
-      position: absolute; top: 2.4cqw; width: 25cqw; height: 46cqw; z-index: 2;
-      display: flex; flex-direction: column; align-items: center; justify-content: flex-start; pointer-events: none;
+      position: absolute; top: calc(var(--wt) + 4.5%); bottom: calc(100% - var(--wb) + 10.5%); width: 25cqw; z-index: 3;
+      display: flex; flex-direction: column; align-items: center; pointer-events: none; opacity: 0;
     }
-    .tn-side-l { left: 6cqw; transform-origin: 100% 50%; transform: perspective(50cqw) rotateY(20deg); }
-    .tn-side-r { right: 6cqw; transform-origin: 0% 50%; transform: perspective(50cqw) rotateY(-20deg); }
-    .tn-board { width: 100%; display: flex; flex-direction: column; align-items: center; gap: .5cqw; padding: 1cqw 1.2cqw 1.4cqw; position: relative;
-      background: linear-gradient(180deg, rgba(4, 16, 22, .42), rgba(3, 10, 16, .26)); border-radius: 1.8cqw; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .05); }
-    .tn-crest { height: 5cqw; width: auto; max-width: 11cqw; object-fit: contain; filter: drop-shadow(0 0 1.2cqw var(--tn-glow)); }
+    .tn-side-l { left: 3.4cqw; transform-origin: 100% 50%; transform: perspective(64cqw) rotateY(14deg); }
+    .tn-side-r { right: 3.4cqw; transform-origin: 0% 50%; transform: perspective(64cqw) rotateY(-14deg); }
+    .tn-board { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 0 .5cqw; }
+    .tn-top { display: flex; flex-direction: column; align-items: center; gap: .6cqw; }
+    .tn-crest { height: 5.4cqw; width: auto; max-width: 12cqw; object-fit: contain; filter: drop-shadow(0 0 1cqw var(--tn-glow)) drop-shadow(0 .2cqw .3cqw rgba(0, 0, 0, .45)); }
     .tn-crest[hidden] { display: none; }
-    .tn-ovr { font-size: 9.6cqw; line-height: 1; font-weight: 900; letter-spacing: -.15cqw; color: #ffffff; text-shadow: 0 0 .8cqw var(--tn-glow), 0 0 2.4cqw var(--tn-glow), 0 .25cqw 0 rgba(0, 20, 24, .65); }
-    .tn-lbl { font-size: 2.15cqw; font-weight: 800; color: rgba(226, 246, 255, .82); letter-spacing: .1cqw; }
-    .tn-val { font-size: 4.9cqw; font-weight: 900; color: #ffffff; line-height: 1.1; text-shadow: 0 0 1cqw var(--tn-glow); }
-    .tn-chev { margin-top: .4cqw; font-size: 2.6cqw; font-weight: 900; color: var(--tn2); letter-spacing: .5cqw; opacity: .85; text-shadow: 0 0 .8cqw var(--tn-glow); }
-    .tn-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7cqw .8cqw; width: 100%; margin-top: .6cqw; }
+    .tn-ovr { font-size: 8.8cqw; line-height: .95; font-weight: 900; letter-spacing: -.15cqw; color: #ffffff;
+      text-shadow: 0 .18cqw .5cqw rgba(0, 20, 24, .55), 0 0 1cqw var(--tn-glow), 0 0 2.4cqw var(--tn-glow); }
+    .tn-mid { display: flex; flex-direction: column; align-items: center; gap: .3cqw; }
+    .tn-lbl { font-size: 1.9cqw; font-weight: 800; color: rgba(238, 251, 255, .94); letter-spacing: .08cqw; text-shadow: 0 .14cqw .4cqw rgba(0, 20, 24, .6); }
+    .tn-val { font-size: 4.4cqw; font-weight: 900; color: #ffffff; line-height: 1.05; white-space: nowrap;
+      text-shadow: 0 .18cqw .45cqw rgba(0, 20, 24, .55), 0 0 1cqw var(--tn-glow); }
+    .tn-arrow { position: relative; width: 62%; height: .22cqw; margin: .2cqw 0 .35cqw; border-radius: 1cqw;
+      background: linear-gradient(90deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .85)); box-shadow: 0 0 .9cqw var(--tn-glow); }
+    .tn-arrow::after { content: ""; position: absolute; right: -.1cqw; top: 50%; width: 1.5cqw; height: 1.5cqw;
+      border-top: .24cqw solid rgba(255, 255, 255, .9); border-right: .24cqw solid rgba(255, 255, 255, .9);
+      transform: translateY(-50%) rotate(45deg); }
+    .tn-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1cqw .5cqw; width: 100%; }
     .tn-stat { text-align: center; min-width: 0; }
-    .tn-stat span { display: block; font-size: 1.8cqw; font-weight: 800; color: rgba(222, 242, 255, .8); letter-spacing: .02cqw; line-height: 1.15; }
-    .tn-stat b { display: block; font-size: 4.1cqw; font-weight: 900; color: #fff; line-height: 1.05; text-shadow: 0 0 .8cqw var(--tn-glow); }
-    .tn-stats.compact .tn-stat span { font-size: 1.6cqw; }
-    .tn-stats.compact .tn-stat b { font-size: 3.1cqw; }
+    .tn-stat span { display: block; font-size: 1.55cqw; font-weight: 800; color: rgba(238, 251, 255, .94); letter-spacing: -.02cqw; line-height: 1.25; white-space: nowrap; text-shadow: 0 .12cqw .35cqw rgba(0, 20, 24, .55); }
+    .tn-stat b { display: block; font-size: 3.35cqw; font-weight: 900; color: #ffffff; line-height: 1.05; letter-spacing: -.04cqw;
+      text-shadow: 0 .18cqw .45cqw rgba(0, 20, 24, .55), 0 0 1cqw var(--tn-glow); }
+    .tn-stats.compact .tn-stat span { font-size: 1.45cqw; }
+    .tn-stats.compact .tn-stat b { font-size: 2.6cqw; }
+    .rv-walkout.landed .tn-side { animation: tnBoardIn .5s cubic-bezier(.2, 1.15, .3, 1) both; }
+    .rv-walkout.landed .tn-side-r { animation-delay: .07s; }
+    @keyframes tnBoardIn { 0% { opacity: 0; filter: brightness(2.4); } 55% { opacity: 1; filter: brightness(1.25); } 100% { opacity: 1; filter: brightness(1); } }
+
+    /* 벽 하단 LED 티커 (균일 간격 마퀴 — 양끝 잘림 없음) */
     .tn-ticker {
-      position: absolute; z-index: 4; height: 4.4cqw; overflow: hidden;
-      display: flex; align-items: center; white-space: nowrap; padding: 0 1cqw;
-      background: linear-gradient(90deg, var(--tn2), var(--tn1));
-      box-shadow: 0 0 1.2cqw var(--tn-glow), inset 0 0 .4cqw rgba(255, 255, 255, .45);
-      color: #031c1a; font-weight: 900; font-size: 2.4cqw; letter-spacing: .2cqw;
+      position: absolute; z-index: 4; height: 5.4%; overflow: hidden; opacity: 0;
+      display: flex; align-items: center; white-space: nowrap;
+      background: linear-gradient(180deg, color-mix(in srgb, var(--tn1) 72%, #ffffff) 0%, var(--tn1) 46%, color-mix(in srgb, var(--tn1) 66%, #062026) 100%);
+      box-shadow: 0 0 1.2cqw var(--tn-glow), inset 0 .12cqw 0 rgba(255, 255, 255, .55), inset 0 -.2cqw .35cqw rgba(0, 0, 0, .45);
+      color: #04211f; font-weight: 900; font-size: 2.05cqw; letter-spacing: .04cqw;
     }
-    .tn-ticker-l { left: 0; top: calc(var(--wb) - 7.5%); width: var(--dl); border-radius: 0 1cqw 1cqw 0;
-      transform-origin: left bottom; transform: perspective(46cqw) rotateY(20deg) skewY(-3.5deg); }
-    .tn-ticker-r { right: 0; top: calc(var(--db) - 7.5%); width: calc(100% - var(--dr)); border-radius: 1cqw 0 0 1cqw;
-      transform-origin: right bottom; transform: perspective(46cqw) rotateY(-20deg) skewY(3.5deg); }
+    .tn-ticker-l { left: 0; top: calc(var(--wb) - 5.9%); width: calc(var(--dl) + 1.4%); transform-origin: 0% 50%; transform: perspective(72cqw) rotateY(16deg) skewY(-4deg); border-radius: 0 .35cqw .35cqw 0; }
+    .tn-ticker-r { right: 0; top: calc(var(--wb) - 5.9%); width: calc(100% - var(--dr) + 1.4%); transform-origin: 100% 50%; transform: perspective(72cqw) rotateY(-16deg) skewY(4deg); border-radius: .35cqw 0 0 .35cqw; }
+    .tn-ticker-track { display: flex; width: max-content; animation: tnTickerScroll 8s linear infinite; will-change: transform; }
+    .tn-seq { display: inline-flex; flex: 0 0 auto; align-items: center; }
+    .tn-seq span { display: inline-block; padding: 0 1.15cqw; }
+    @keyframes tnTickerScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .rv-walkout.landed .tn-ticker { animation: tnBoardIn .5s .1s cubic-bezier(.2, 1.15, .3, 1) both; }
+
+    /* 중앙 네온 아치 문틀 (겹겹이 뻗은 직사각 프레임) */
     .tn-arch {
       position: absolute; left: var(--dl); top: var(--dt); width: calc(var(--dr) - var(--dl)); height: calc(var(--db) - var(--dt));
       z-index: 5; display: flex; align-items: center; justify-content: center;
-      border: .85cqw solid var(--tn1); border-radius: 1.2cqw;
-      background: radial-gradient(70% 62% at 50% 50%, rgba(20, 60, 70, .55), rgba(2, 8, 12, .96) 78%);
-      box-shadow: 0 0 1.4cqw var(--tn1), 0 0 4cqw var(--tn-glow), inset 0 0 1.6cqw var(--tn-glow), inset 0 0 0 .3cqw rgba(255, 255, 255, .25);
+      border: .38cqw solid var(--tn1); border-radius: .5cqw;
+      background:
+        linear-gradient(180deg, rgba(4, 14, 18, .05), rgba(2, 8, 11, .62)),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, .045) 0 .1cqw, transparent .1cqw 1.8cqw),
+        radial-gradient(75% 62% at 50% 46%, rgba(28, 80, 88, .42), rgba(3, 10, 13, .97) 80%);
+      box-shadow:
+        0 0 0 .36cqw #04121a,
+        0 0 0 .74cqw var(--tn2),
+        0 0 0 1.04cqw #04121a,
+        0 0 0 1.46cqw var(--tn1),
+        0 0 2cqw var(--tn-glow), 0 0 5.5cqw var(--tn-glow),
+        inset 0 0 2cqw rgba(0, 0, 0, .88), inset 0 0 .28cqw rgba(255, 255, 255, .22);
     }
     .tn-arch::before {
-      content: ""; position: absolute; inset: -1.5cqw; border: .3cqw solid var(--tn2); border-radius: 2cqw; opacity: .7;
-      box-shadow: 0 0 1.6cqw var(--tn-glow);
+      content: ""; position: absolute; inset: 8% 9.5%; border: .26cqw solid var(--tn2); border-radius: .3cqw; opacity: .7;
+      box-shadow: 0 0 1.2cqw var(--tn-glow), 0 0 0 .26cqw rgba(0, 0, 0, .55), inset 0 0 1.6cqw rgba(0, 0, 0, .8);
+      background: radial-gradient(70% 60% at 50% 48%, rgba(16, 44, 50, .5), rgba(2, 8, 11, .92) 84%);
     }
     .tn-arch::after {
-      content: ""; position: absolute; left: 4%; right: 4%; bottom: 100%; height: .5cqw; margin-bottom: .2cqw; border-radius: 1cqw;
+      content: ""; position: absolute; left: -4%; right: -4%; bottom: -1.6%; height: .34cqw; border-radius: 1cqw;
       background: var(--tn1); box-shadow: 0 0 1.4cqw var(--tn1), 0 0 3cqw var(--tn-glow);
     }
-    .rv-walkout.on .tn-arch { animation: tnArchOn .5s .2s ease-out both; }
-    @keyframes tnArchOn { 0% { filter: brightness(.2); opacity: .25; } 25% { opacity: .9; filter: brightness(1.6); } 40% { opacity: .45; } 60% { filter: brightness(1.3); } 100% { filter: brightness(1); opacity: 1; } }
-    .tn-card { position: relative; width: 21.5cqw; aspect-ratio: 3 / 4; container-type: inline-size; z-index: 2; opacity: 0; transform: scale(.12); isolation: isolate; }
-    .tn-card::before { content: ""; position: absolute; inset: -32%; border-radius: 50%; background: radial-gradient(circle, var(--tn-glow), transparent 66%); z-index: -1; opacity: .8; }
-    .rv-walkout.on .tn-card { animation: tnCardZoom 1s cubic-bezier(.16, .9, .2, 1) .62s both; }
-    .rv-walkout.instant .tn-card { opacity: 1; transform: none; animation: none; }
-    @keyframes tnCardZoom {
-      0% { opacity: 0; transform: translateY(1.5cqw) scale(.08) rotate(-5deg); filter: brightness(.45) blur(2px); }
-      56% { opacity: 1; transform: translateY(-.7cqw) scale(1.14) rotate(1.2deg); filter: brightness(1.45); }
-      76% { transform: translateY(0) scale(.97) rotate(0deg); filter: brightness(1.05); }
+    .rv-walkout.on .tn-arch { animation: tnArchOpen .78s cubic-bezier(.2, .75, .2, 1) both; }
+    @keyframes tnArchOpen {
+      0% { filter: brightness(.15) saturate(.4); transform: scale(1.4); opacity: 0; }
+      18% { opacity: 1; filter: brightness(.4); }
+      32% { filter: brightness(1.6); }
+      44% { filter: brightness(.55); }
+      58% { filter: brightness(1.28); }
+      100% { filter: brightness(1); transform: scale(1); opacity: 1; }
+    }
+    .rv-walkout.landed .tn-arch { animation: tnArchLand .5s ease-out both; }
+    @keyframes tnArchLand { 0% { filter: brightness(2.2); transform: scale(1.035); } 100% { filter: brightness(1); transform: scale(1); } }
+    .tn-card { position: relative; width: 15cqw; aspect-ratio: 3 / 4; container-type: inline-size; z-index: 2; opacity: 0; transform: scale(.82); isolation: isolate; }
+    .tn-card::before { content: ""; position: absolute; inset: -30%; border-radius: 50%; background: radial-gradient(circle, var(--tn-glow), transparent 66%); z-index: -1; opacity: .85; }
+    .rv-walkout.landed .tn-card { animation: tnCardIn .55s cubic-bezier(.18, 1.2, .3, 1) both; }
+    .rv-walkout.instant .tn-card { opacity: 1; transform: none; animation: none; filter: none; }
+    @keyframes tnCardIn {
+      0% { opacity: 0; transform: translateY(1.2cqw) scale(.72) rotate(-2deg); filter: brightness(.55) blur(1px); }
+      60% { opacity: 1; transform: scale(1.06) rotate(0deg); filter: brightness(1.28); }
       100% { opacity: 1; transform: none; filter: brightness(1); }
     }
     .rv-walkout.landed .tn-card::before { animation: tnHalo 1.8s ease-in-out infinite; }
     @keyframes tnHalo { 50% { opacity: 1; transform: scale(1.08); } }
-    .rv-walkout.instant .tn-scene, .rv-walkout.instant .tn-arch, .rv-walkout.instant .tn-lines .tn-laser { animation: none !important; opacity: 1; filter: none; }
+
+    /* 선수 컷아웃 — 질주 등장(역광 실루엣) → 착지 후 선명 + 카드 상단 밖으로 팝아웃 */
+    .tn-runner {
+      position: absolute; left: 50%; top: var(--top-pop); width: var(--pw); height: var(--pw); margin-left: calc(var(--pw) / -2);
+      z-index: 7; pointer-events: none; opacity: 0; transform-origin: 50% 100%; will-change: transform, filter;
+    }
+    .tn-runner[hidden] { display: none; }
+    .tn-runner img { width: 100%; height: 100%; display: block; object-fit: contain; object-position: bottom center; }
+    .tn-runner::after {
+      content: ""; position: absolute; left: 50%; bottom: -3%; width: 84%; height: 11%; transform: translateX(-50%); border-radius: 50%; z-index: -1;
+      background: radial-gradient(ellipse, rgba(0, 0, 0, .62), transparent 70%); filter: blur(.35cqw);
+    }
+    .tn-runner.no-face { display: none; }
+    .rv-walkout.on .tn-runner { animation: tnRunOut .74s cubic-bezier(.32, .55, .4, 1) .12s both; }
+    .rv-walkout.on .tn-runner img { filter: brightness(0) drop-shadow(0 0 .45cqw var(--tn1)) drop-shadow(0 0 1.7cqw var(--tn-glow)); transition: filter .26s ease-out; }
+    @keyframes tnRunOut {
+      0% { opacity: 0; transform: translateY(calc(var(--run-dy) * -1)) scale(.30) rotate(0deg); }
+      8% { opacity: 1; }
+      20% { transform: translateY(calc(var(--run-dy) * -.80)) scale(.42) rotate(-2.2deg); }
+      34% { transform: translateY(calc(var(--run-dy) * -.62)) scale(.58) rotate(2.2deg); }
+      48% { transform: translateY(calc(var(--run-dy) * -.44)) scale(.74) rotate(-2.2deg); }
+      62% { transform: translateY(calc(var(--run-dy) * -.26)) scale(.90) rotate(2.2deg); }
+      76% { transform: translateY(calc(var(--run-dy) * -.11)) scale(1.05) rotate(-1.6deg); }
+      90% { transform: translateY(calc(var(--run-dy) * -.02)) scale(1.12) rotate(0deg); }
+      100% { opacity: 1; transform: translateY(0) scale(1.04) rotate(0deg); }
+    }
+    .rv-walkout.landed .tn-runner { animation: none; opacity: 1; transform: none; }
+    .rv-walkout.landed .tn-runner img { filter: brightness(1) drop-shadow(0 .55cqw .95cqw rgba(0, 0, 0, .55)) drop-shadow(0 0 1.5cqw var(--tn-glow)); }
+    .rv-walkout.instant .tn-runner { animation: none !important; opacity: 1; transform: none; }
+
+    /* 질주 속도 스트릭 · 착지 충격파 링 · 착지 플래시 */
+    .tn-speed {
+      position: absolute; inset: -14%; z-index: 6; pointer-events: none; opacity: 0; mix-blend-mode: screen;
+      background: repeating-conic-gradient(from 0deg at 50% 46%,
+        rgba(255, 255, 255, 0) 0 2.6deg, rgba(255, 255, 255, .85) 2.6deg 2.9deg,
+        rgba(255, 255, 255, 0) 2.9deg 5.4deg, var(--tn1) 5.4deg 5.9deg, rgba(255, 255, 255, 0) 5.9deg 9deg);
+      -webkit-mask-image: radial-gradient(circle at 50% 46%, transparent 0 26%, #000 55%, transparent 88%);
+      mask-image: radial-gradient(circle at 50% 46%, transparent 0 26%, #000 55%, transparent 88%);
+    }
+    .rv-walkout.on .tn-speed { animation: tnSpeedRun .72s cubic-bezier(.4, 0, .7, 1) .12s both; }
+    @keyframes tnSpeedRun { 0% { opacity: 0; transform: scale(.3) rotate(0deg); } 22% { opacity: .9; } 70% { opacity: .55; } 100% { opacity: 0; transform: scale(1.55) rotate(5deg); } }
+    .tn-ring {
+      position: absolute; left: 50%; top: calc(var(--top-pop) + var(--pw)); width: 9cqw; height: 2.6cqw; margin: -1.3cqw 0 0 -4.5cqw;
+      z-index: 6; border-radius: 50%; pointer-events: none; opacity: 0;
+      border: .26cqw solid var(--tn1); box-shadow: 0 0 1.4cqw var(--tn1), 0 0 3cqw var(--tn-glow), inset 0 0 1cqw var(--tn-glow);
+    }
+    .rv-walkout.landed .tn-ring { animation: tnLandRing .66s ease-out both; }
+    @keyframes tnLandRing { 0% { opacity: 0; transform: scale(.15); } 16% { opacity: 1; } 100% { opacity: 0; transform: scale(3.6); } }
+    .tn-flash { position: absolute; inset: 0; z-index: 8; pointer-events: none; opacity: 0;
+      background: radial-gradient(58% 54% at 50% 44%, #ffffff, var(--tn-glow) 36%, transparent 74%); }
+    .rv-walkout.landed .tn-flash { animation: tnLandFlash .5s ease-out both; }
+    @keyframes tnLandFlash { 0% { opacity: 0; } 12% { opacity: .95; } 100% { opacity: 0; } }
+
+    .rv-walkout.instant .tn-scene, .rv-walkout.instant .tn-arch, .rv-walkout.instant .tn-lines .tn-laser,
+    .rv-walkout.instant .tn-side, .rv-walkout.instant .tn-ticker { animation: none !important; opacity: 1; filter: none; }
+    .rv-walkout.instant .tn-arch { transform: none; }
+    .rv-walkout.instant .tn-speed, .rv-walkout.instant .tn-flash, .rv-walkout.instant .tn-ring { display: none; }
     /* 터널 안 히어로 카드: 카드 폭(cqw) 기준으로 비율 확대 */
     .tn-card .card.hero { width: 100%; aspect-ratio: 3 / 4; padding: 4.2cqw 3.8cqw 3.8cqw; border-radius: 7.4cqw; border-width: .55cqw; }
     .tn-card .card.hero::after { inset: 1.4cqw; border-radius: 5.4cqw; }
@@ -517,9 +614,9 @@
     .tn-card .card.hero .c-amount { font-size: 9.2cqw; }
     .tn-card .card.hero .c-sub { font-size: 4.2cqw; }
     .tn-card .card.hero .c-wm b { font-size: 33cqw; letter-spacing: -1.5cqw; }
-    .tn-note { position: absolute; right: 1.6cqw; bottom: 1.2cqw; z-index: 7; font-size: 1.75cqw; font-weight: 700; color: rgba(210, 232, 255, .62); letter-spacing: .02cqw; text-shadow: 0 1px 3px rgba(0, 0, 0, .7); }
+    .tn-note { position: absolute; right: 1.8cqw; bottom: 1.4cqw; z-index: 10; font-size: 1.7cqw; font-weight: 700; color: rgba(220, 236, 255, .68); letter-spacing: .02cqw; text-shadow: 0 1px 3px rgba(0, 0, 0, .7); }
     .tn-note[hidden] { display: none; }
-    .tn-vignette { position: absolute; inset: 0; z-index: 6; pointer-events: none; background: radial-gradient(125% 95% at 50% 45%, transparent 52%, rgba(0, 0, 0, .5) 100%); }
+    .tn-vignette { position: absolute; inset: 0; z-index: 9; pointer-events: none; background: radial-gradient(125% 95% at 50% 45%, transparent 54%, rgba(0, 0, 0, .46) 100%); }
     .rv-skip { position: absolute; right: 12px; top: calc(10px + env(safe-area-inset-top, 0px)); z-index: 20; font-size: 11.5px; font-weight: 800; padding: 7px 11px; border-radius: 999px; border: 1px solid rgba(116, 170, 255, 0.45); background: rgba(8, 16, 36, 0.82); color: #cfe1ff; backdrop-filter: blur(6px); }
     .rv-skip[hidden] { display: none; }
     .reveal.faded .rv-results { animation: fadeIn 0.25s ease both; }
@@ -873,29 +970,54 @@
       .rv-grid { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
     }
     @media (max-width: 640px) {
-      .tn-scene { aspect-ratio: 16 / 12.2; --dl: 31%; --dr: 69%; --dt: 10%; --db: 67%; --wb: 71%; }
-      .tn-side { top: 1.2cqw; width: 24.5cqw; height: 44cqw; }
-      .tn-side-l { left: 5.5cqw; transform: perspective(46cqw) rotateY(18deg); }
-      .tn-side-r { right: 5.5cqw; transform: perspective(46cqw) rotateY(-18deg); }
-      .tn-ovr { font-size: 10.8cqw; }
+      .rv-stage { padding: 0 0 8px; }
+      .rv-results { gap: 9px; }
+      .rv-results > .rv-banner, .rv-results > .rv-extra, .rv-results > .rv-grid, .rv-results > .rv-summary { width: calc(100% - 20px); }
+      .rv-walkout { width: 100%; max-width: none; }
+      .tn-scene {
+        aspect-ratio: 16 / 27; border-radius: 0;
+        --dl: 22%; --dr: 78%; --dt: 22%; --db: 54%; --wt: 4%; --wb: 63%;
+        --run-dy: 17.4cqw; --pw: 40cqw; --top-pop: 20%;
+      }
+      .tn-lines .tn-geo-d { display: none; }
+      .tn-lines .tn-geo-m { display: inline; }
+      .tn-side { top: calc(var(--wt) + 4%); bottom: calc(100% - var(--wb) + 11%); width: 21.5cqw; }
+      .tn-side-l { left: 1cqw; transform: perspective(52cqw) rotateY(12deg); }
+      .tn-side-r { right: 1cqw; transform: perspective(52cqw) rotateY(-12deg); }
+      .tn-board { padding: 0 .3cqw; }
+      .tn-top { gap: .8cqw; }
+      .tn-crest { height: 8.6cqw; max-width: 15cqw; }
+      .tn-ovr { font-size: 8.4cqw; }
+      .tn-lbl { font-size: 2.5cqw; }
       .tn-val { font-size: 5.4cqw; }
-      .tn-lbl { font-size: 2.6cqw; }
-      .tn-board { gap: .4cqw; padding: 1cqw .8cqw 1.2cqw; }
-      .tn-stats { margin-top: .4cqw; }
-      .tn-stat span { font-size: 2cqw; }
-      .tn-stat b { font-size: 3.8cqw; }
-      .tn-stats.compact .tn-stat span { font-size: 1.9cqw; }
-      .tn-stats.compact .tn-stat b { font-size: 3.4cqw; }
-      .tn-ticker { font-size: 3cqw; height: 5.4cqw; }
-      .tn-ticker-l, .tn-ticker-r { top: calc(var(--db) - 9%); }
-      .tn-card { width: 28cqw; }
-      .tn-note { font-size: 2.2cqw; }
-      .tn-arch { border-width: 1cqw; }
-      .rv-walkout { width: 100%; }
+      .tn-arrow { width: 66%; height: .4cqw; margin: .4cqw 0 .6cqw; }
+      .tn-arrow::after { width: 2.6cqw; height: 2.6cqw; border-top-width: .5cqw; border-right-width: .5cqw; }
+      .tn-stats { gap: 1.6cqw .2cqw; }
+      .tn-stat span { font-size: 2.25cqw; }
+      .tn-stat b { font-size: 3.7cqw; }
+      .tn-stats.compact .tn-stat span { font-size: 2.1cqw; }
+      .tn-stats.compact .tn-stat b { font-size: 3.1cqw; }
+      .tn-ticker { height: 4.4%; font-size: 3.1cqw; }
+      .tn-ticker-l, .tn-ticker-r { top: calc(var(--wb) - 4.9%); }
+      .tn-ticker-l { width: calc(var(--dl) + 2%); transform: perspective(60cqw) rotateY(14deg) skewY(-4deg); }
+      .tn-ticker-r { width: calc(100% - var(--dr) + 2%); transform: perspective(60cqw) rotateY(-14deg) skewY(4deg); }
+      .tn-seq span { padding: 0 1.5cqw; }
+      .tn-card { width: 27cqw; }
+      .tn-arch { border-width: .7cqw; box-shadow: 0 0 0 .65cqw #04121a, 0 0 0 1.3cqw var(--tn2), 0 0 0 1.8cqw #04121a, 0 0 0 2.5cqw var(--tn1), 0 0 3cqw var(--tn-glow), 0 0 7cqw var(--tn-glow), inset 0 0 3cqw rgba(0, 0, 0, .88), inset 0 0 .4cqw rgba(255, 255, 255, .22); }
+      .tn-arch::before { border-width: .45cqw; }
+      .tn-arch::after { height: .6cqw; }
+      .tn-note { font-size: 2.1cqw; }
+      .tn-ring { width: 16cqw; height: 4.6cqw; margin: -2.3cqw 0 0 -8cqw; border-width: .5cqw; }
+      .tn-runner::after { height: 10%; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .pack3d, .pack3d::after, .rv-charge, .rv-burst::before, .rv-burst-core, .rv-burst-label, .card.hero.walkout, .card.pop, .rv-banner.t-ultra, .reveal.tier-ultra .rv-bg, .tn-scene, .tn-arch, .tn-card, .tn-lines .tn-laser, .tn-ticker { animation-duration: 0.01s !important; animation-iteration-count: 1 !important; }
+      .pack3d, .pack3d::after, .rv-charge, .rv-burst::before, .rv-burst-core, .rv-burst-label, .card.hero.walkout, .card.pop, .rv-banner.t-ultra, .reveal.tier-ultra .rv-bg, .tn-scene, .tn-arch, .tn-card, .tn-lines .tn-laser, .tn-ticker, .tn-side, .tn-runner, .tn-speed, .tn-flash, .tn-ring { animation-duration: 0.01s !important; animation-iteration-count: 1 !important; }
       .tn-card { opacity: 1 !important; transform: none !important; filter: none !important; }
+      .tn-runner { opacity: 1 !important; transform: none !important; }
+      .tn-runner img { filter: none !important; }
+      .tn-side, .tn-ticker { opacity: 1 !important; }
+      .tn-ticker-track { animation: none !important; }
+      .tn-speed, .tn-flash, .tn-ring { display: none !important; }
       .confetti, .ember { display: none; }
     }
   </style>
@@ -1010,7 +1132,7 @@
       <div class="rv-phase-pack" id="rv-pack">
         <div class="rv-charge" aria-hidden="true"></div>
         <div class="pack3d">
-          <img class="pack3d-art" id="rv-pack-art" src="packs/p210.png" alt="" decoding="async">
+          <img class="pack3d-art" id="rv-pack-art" src="packs/p210.png?v=5" alt="" decoding="async">
         </div>
         <div class="pack-title" id="rv-pack-name">OPENING</div>
         <p class="rv-tip">패키지를 여는 중…<br><span>화면을 탭하거나 건너뛰기로 바로 결과 보기 ▶</span></p>
@@ -1020,7 +1142,7 @@
         <div class="rv-burst-label" id="rv-burst-label"></div>
       </div>
       <div class="rv-results" id="rv-results" hidden>
-        <!-- 1.4~3.0s: 3D 스타디움 터널 워크아웃 -->
+        <!-- 0.8~1.7s: 질주 등장 → 1.7~3.0s 착지 공개 (3D 스타디움 터널 워크아웃) -->
         <div class="rv-walkout" id="rv-walkout" hidden>
           <div class="tn-scene" id="tn-scene">
             <div class="tn-ceil"></div>
@@ -1028,27 +1150,42 @@
             <div class="tn-wall tn-wall-l"></div>
             <div class="tn-wall tn-wall-r"></div>
             <svg class="tn-lines" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
-              <line class="tn-rail" x1="0" y1="4" x2="1000" y2="4"/>
-              <polyline class="tn-edge" points="0,6 350,72"/>
-              <polyline class="tn-edge" points="1000,6 650,72"/>
-              <polyline class="tn-edge" points="0,456 350,432"/>
-              <polyline class="tn-edge" points="1000,456 650,432"/>
-              <line class="tn-laser" x1="50" y1="598" x2="352" y2="430"/>
-              <line class="tn-laser" x1="950" y1="598" x2="648" y2="430"/>
+              <g class="tn-geo-d">
+                <polyline class="tn-edge" points="0,48 350,114"/>
+                <polyline class="tn-edge" points="1000,48 650,114"/>
+                <polyline class="tn-edge" points="0,408 350,390"/>
+                <polyline class="tn-edge" points="1000,408 650,390"/>
+                <line class="tn-laser" x1="350" y1="390" x2="70" y2="600"/>
+                <line class="tn-laser" x1="650" y1="390" x2="930" y2="600"/>
+              </g>
+              <g class="tn-geo-m">
+                <polyline class="tn-edge" points="0,24 220,132"/>
+                <polyline class="tn-edge" points="1000,24 780,132"/>
+                <polyline class="tn-edge" points="0,378 220,324"/>
+                <polyline class="tn-edge" points="1000,378 780,324"/>
+                <line class="tn-laser" x1="220" y1="324" x2="30" y2="600"/>
+                <line class="tn-laser" x1="780" y1="324" x2="970" y2="600"/>
+              </g>
             </svg>
             <div class="tn-side tn-side-l">
               <div class="tn-board">
-                <img class="tn-crest" id="tn-crest-l" alt="" referrerpolicy="no-referrer">
-                <div class="tn-ovr" id="tn-ovr-l">0</div>
-                <div class="tn-lbl" id="tn-lbl-l">선수가치</div>
-                <div class="tn-val" id="tn-val-l">0억</div>
-                <div class="tn-chev" aria-hidden="true">› › ›</div>
+                <div class="tn-top">
+                  <img class="tn-crest" id="tn-crest-l" alt="" referrerpolicy="no-referrer">
+                  <div class="tn-ovr" id="tn-ovr-l">0</div>
+                </div>
+                <div class="tn-mid">
+                  <div class="tn-lbl" id="tn-lbl-l">선수가치</div>
+                  <div class="tn-val" id="tn-val-l">0억</div>
+                </div>
+                <div class="tn-arrow" aria-hidden="true"></div>
               </div>
             </div>
             <div class="tn-side tn-side-r">
               <div class="tn-board">
-                <img class="tn-crest" id="tn-crest-r" alt="" referrerpolicy="no-referrer">
-                <div class="tn-ovr" id="tn-ovr-r">0</div>
+                <div class="tn-top">
+                  <img class="tn-crest" id="tn-crest-r" alt="" referrerpolicy="no-referrer">
+                  <div class="tn-ovr" id="tn-ovr-r">0</div>
+                </div>
                 <div class="tn-stats" id="tn-stats"></div>
               </div>
             </div>
@@ -1057,6 +1194,12 @@
             <div class="tn-arch">
               <div class="tn-card" id="tn-card"></div>
             </div>
+            <div class="tn-speed" aria-hidden="true"></div>
+            <div class="tn-runner" id="tn-runner" hidden>
+              <img class="tn-face" id="tn-runner-img" alt="" decoding="async" referrerpolicy="no-referrer">
+            </div>
+            <div class="tn-ring" aria-hidden="true"></div>
+            <div class="tn-flash" aria-hidden="true"></div>
             <div class="tn-vignette" aria-hidden="true"></div>
             <div class="tn-note" id="tn-note">시뮬 참고 스탯</div>
           </div>
@@ -1115,7 +1258,7 @@
           <li><b>저장</b> 기록은 이 브라우저(localStorage)에만 저장됩니다. 초기화 버튼으로 언제든 지울 수 있습니다.</li>
           <li><b>선수 정보</b> 포지션·OVR·급여·국적은 피온랩 공개 데이터와 넥슨 메타데이터를 사용했습니다. OVR은 실제 강화 등급을 반영합니다(11강 = 1강 기준 OVR + 21, 26KB 1~7강 팩은 7강 기준 OVR + 11). 같은 선수·시즌이라도 강화 등급에 따라 OVR이 달라질 수 있습니다.</li>
           <li><b>이미지</b> 선수 사진(액션샷 → 미니페이스온 순서로 자동 폴백)과 시즌 배지는 넥슨 공식 CDN(<code>fco.dn.nexoncdn.co.kr</code> · <code>ssl.nexon.com</code>) URL을 직접 참조합니다. 이미지가 없거나 불러오지 못하면 오리지널 이니셜 엠블럼으로 자동 대체됩니다. 패키지 팩 그림 8종은 이 시뮬레이터를 위해 직접 그린 오리지널 팬 아트입니다.</li>
-          <li><b>3D 터널 워크아웃</b> 개봉 연출은 실제 게임 화면을 참고한 오리지널 CSS 연출입니다. 좌·우 전광판의 6대 스탯(스피드·슛·패스·드리블·수비·피지컬)은 공개 메타데이터에 없는 항목이라 
+          <li><b>3D 터널 워크아웃</b> 개봉 연출은 실제 게임 화면을 참고해 직접 만든 오리지널 CSS 연출입니다. 3D 전신 모델 대신 넥슨 공식 CDN의 <b>선수 상반신 컷아웃(playersAction)</b>을 활용한 <b>오리지널 질주 연출</b>(역광 실루엣 질주 → 착지 플래시 → 카드 상단 밖으로 팝아웃)이며, 게임 원본 모션이나 3D 모델이 아닙니다. 좌·우 전광판의 6대 스탯(스피드·슛·패스·드리블·수비·피지컬)은 공개 메타데이터에 없는 항목이라 
             포지션·OVR을 바탕으로 생성한 <b>시뮬 참고 스탯</b>이며(화면에도 표기), OVR·선수가치·클래스명·카드는 실제 공시·시세 데이터를 그대로 사용합니다.</li>
           <li><b>저작권 · 출처</b> Data based on NEXON Open API. 선수 사진·시즌 배지의 권리는 넥슨 및 각 권리자에게 있으며, 복사·재배포하지 않고 공식 CDN URL을 그대로 참조합니다. 카드 프레임은 오리지널로 제작한 비공식 팬 시뮬레이터입니다.</li>
         </ul>
@@ -1126,8 +1269,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js?v=4"></script>
-  <script src="engine.js?v=4"></script>
+  <script src="data.js?v=5"></script>
+  <script src="engine.js?v=5"></script>
   <script>
   (function () {
     "use strict";
@@ -1196,16 +1339,21 @@
           if (fb && fb.classList.contains("s-fb")) fb.hidden = false;
           return;
         }
-        if (!img.classList.contains("c-face-img")) return;
+        var isFace = img.classList.contains("c-face-img");
+        var isRunner = img.classList.contains("tn-face");
+        if (!isFace && !isRunner) return;
         var step = Number(img.getAttribute("data-step") || 0) + 1;
         var spid = img.getAttribute("data-spid"), pid = img.getAttribute("data-pid");
         if (step === 1) { img.setAttribute("data-step", "1"); img.src = IMG_BASE + "players/p" + spid + ".png"; }
         else if (step === 2 && pid) { img.setAttribute("data-step", "2"); img.src = IMG_BASE + "players/p" + pid + ".png"; }
-        else { img.classList.remove("ok"); img.style.display = "none"; if (img.parentNode) img.parentNode.classList.add("no-face"); }
+        else {
+          img.classList.remove("ok"); img.style.display = "none";
+          if (img.parentNode) img.parentNode.classList.add(isRunner ? "no-face" : "no-face");
+        }
       }, true);
       document.addEventListener("load", function (ev) {
         var img = ev.target;
-        if (img && img.tagName === "IMG" && img.classList.contains("c-face-img")) img.classList.add("ok");
+        if (img && img.tagName === "IMG" && (img.classList.contains("c-face-img") || img.classList.contains("tn-face"))) img.classList.add("ok");
       }, true);
     })();
     function pad2(n) { return n < 10 ? "0" + n : "" + n; }
@@ -1335,6 +1483,7 @@
       rvWalkout: $("rv-walkout"), tnOvrL: $("tn-ovr-l"), tnOvrR: $("tn-ovr-r"), tnValL: $("tn-val-l"), tnLblL: $("tn-lbl-l"),
       tnStats: $("tn-stats"), tnTickerL: $("tn-ticker-l"), tnTickerR: $("tn-ticker-r"), tnCard: $("tn-card"),
       tnCrestL: $("tn-crest-l"), tnCrestR: $("tn-crest-r"), tnNote: $("tn-note"),
+      tnRunner: $("tn-runner"), tnRunnerImg: $("tn-runner-img"),
       rvFx: $("rv-fx"), rvActions: $("rv-actions"), rvAgain: $("rv-again"), rvClose: $("rv-close"),
       probModal: $("prob-modal"), probTitle: $("prob-title"), probSub: $("prob-sub"), probRows: $("prob-rows"), probFoot: $("prob-foot"), probClose: $("prob-close"),
       probTabs: $("prob-tabs"), probSummary: $("prob-summary"), probSearch: $("prob-search"), probMore: $("prob-more"), probStatus: $("prob-status"), probHead: $("prob-head"), probTools: $("prob-tools"), probSort: document.querySelector(".prob-sort"),
@@ -1357,7 +1506,7 @@
       p140: ["spt", "26fsl", "ptg", "tk"],
       p135: ["wg", "25ucl", "26hr"]
     };
-    function packArtSrc(p) { return "packs/" + encodeURIComponent(p.id) + ".png"; }
+    function packArtSrc(p) { return "packs/" + encodeURIComponent(p.id) + ".png?v=5"; }
     function packSeasonHTML(p) {
       var codes = PACK_SEASONS[p.id] || [];
       if (!codes.length) return "";
@@ -1657,9 +1806,10 @@
         return;
       }
       sfx.charge();
-      rvTimer(function () { if (rv.active && rv.phase === "charge") enterBurst(); }, 900);
-      rvTimer(function () { if (rv.active && rv.phase === "burst") enterTunnel(); }, 1400);
-      rvTimer(function () { if (rv.active && rv.phase === "tunnel") revealDone(); }, 3000);
+      rvTimer(function () { if (rv.active && rv.phase === "charge") enterBurst(); }, 800);
+      rvTimer(function () { if (rv.active && rv.phase === "burst") enterTunnel(); }, 1000);
+      rvTimer(function () { if (rv.active && rv.phase === "tunnel") landHero(); }, 1700);
+      rvTimer(function () { if (rv.active && (rv.phase === "landed" || rv.phase === "tunnel")) revealDone(); }, 3000);
     }
 
     /* 0.9~1.4s: 팩 터짐 + 터널 문 열리며 클래스 컬러 네온 광선 점등 */
@@ -1723,6 +1873,11 @@
       if (c.kind === "sugar") return "SNOW";
       return "BOX11";
     }
+    function tickerHTML(code) {
+      var half = "";
+      for (var i = 0; i < 8; i++) half += "<span>" + esc(code) + "</span>";
+      return '<div class="tn-ticker-track"><div class="tn-seq">' + half + '</div><div class="tn-seq">' + half + '</div></div>';
+    }
     function fillWalkout(c) {
       var isPlayer = c.kind === "player";
       var kindKey = isPlayer ? "player" : (c.kind === "bp" ? "bp" : (c.kind === "sugar" ? "sugar" : "box11"));
@@ -1752,11 +1907,27 @@
         return '<div class="tn-stat"><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></div>';
       }).join("");
       el.tnNote.hidden = !isPlayer;
-      /* 하단 LED 티커: 뽑힌 클래스명 반복 */
+      /* 하단 LED 티커: 뽑힌 클래스명을 균일 간격 마퀴(2벌 반복)로 — 양끝 잘림 없음 */
       var code = tickerCodeFor(c);
-      var line = "";
-      for (var i = 0; i < 14; i++) line += code + "    ";
-      el.tnTickerL.textContent = line; el.tnTickerR.textContent = line;
+      el.tnTickerL.innerHTML = tickerHTML(code);
+      el.tnTickerR.innerHTML = tickerHTML(code);
+      /* 질주 등장·팝아웃용 실제 선수 상반신 컷아웃 (선수 카드만) */
+      if (isPlayer && c.spid) {
+        var pid = c.spid % 1000000;
+        el.tnRunner.hidden = false;
+        el.tnRunner.classList.remove("no-face");
+        el.tnRunnerImg.style.display = "";
+        el.tnRunnerImg.classList.remove("ok");
+        el.tnRunnerImg.setAttribute("data-step", "0");
+        el.tnRunnerImg.setAttribute("data-spid", c.spid);
+        el.tnRunnerImg.setAttribute("data-pid", pid);
+        el.tnRunnerImg.src = faceSrc(c.spid);
+        el.tnRunnerImg.alt = "";
+      } else {
+        el.tnRunner.hidden = true;
+        el.tnRunner.classList.add("no-face");
+        el.tnRunnerImg.removeAttribute("src");
+      }
       /* 중앙 아치 문 속 선수 카드 */
       el.tnCard.innerHTML = cardHTML(c, { hero: true, eager: true });
       return { isPlayer: isPlayer, ovrNum: isPlayer ? (Number(c.ovr) || 0) : 0, valNum: isPlayer ? c.value : 0 };
@@ -1788,15 +1959,24 @@
       el.rvWalkout.classList.remove("on", "instant", "landed");
       void el.rvWalkout.offsetWidth;
       el.rvWalkout.classList.add("on");
-      if (info.isPlayer) {
-        countUp(el.tnOvrL, info.ovrNum, function (v) { return String(Math.round(v)); }, 700);
-        countUp(el.tnOvrR, info.ovrNum, function (v) { return String(Math.round(v)); }, 700);
-        countUp(el.tnValL, info.valNum, fmtBP, 900);
-      }
       sfx.tick(0);
-      rvTimer(function () { if (rv.active && rv.phase === "tunnel") sfx.tick(1); }, 300);
-      rvTimer(function () { if (rv.active && rv.phase === "tunnel") sfx.tick(2); }, 620);
-      if (rv.tier === "big" || rv.tier === "ultra") rvTimer(function () { if (rv.active && rv.phase === "tunnel") spawnFx(rv.tier, false); }, 700);
+      rvTimer(function () { if (rv.active && rv.phase === "tunnel") sfx.tick(1); }, 260);
+      rvTimer(function () { if (rv.active && rv.phase === "tunnel") sfx.tick(2); }, 520);
+    }
+
+    /* 1.7s: 질주 착지 — 플래시 + 실제 선수 사진 선명 + 카드/아치/전광판 점등 */
+    function landHero() {
+      if (!rv.active || rv.phase !== "tunnel") return;
+      rv.phase = "landed";
+      var best = rv.best, isPlayer = best.kind === "player";
+      el.rvWalkout.classList.add("landed");
+      sfx.reveal(rv.tier);
+      if (isPlayer) {
+        countUp(el.tnOvrL, Number(best.ovr) || 0, function (v) { return String(Math.round(v)); }, 700);
+        countUp(el.tnOvrR, Number(best.ovr) || 0, function (v) { return String(Math.round(v)); }, 700);
+        countUp(el.tnValL, best.value, fmtBP, 900);
+      }
+      if (rv.tier === "big" || rv.tier === "ultra") rvTimer(function () { if (rv.active) spawnFx(rv.tier, false); }, 240);
     }
 
     function applyBanner(tier) {
@@ -1940,6 +2120,8 @@
       el.rvWalkout.removeAttribute("data-kind"); el.rvWalkout.removeAttribute("data-season");
       el.rvResults.classList.remove("done", "instant");
       el.tnCard.innerHTML = "";
+      el.tnRunner.hidden = true; el.tnRunner.classList.add("no-face");
+      el.tnRunnerImg.removeAttribute("src"); el.tnTickerL.innerHTML = ""; el.tnTickerR.innerHTML = "";
       el.rvSkip.hidden = true;
       el.rvFx.innerHTML = "";
       document.body.style.overflow = "";
