@@ -5,6 +5,9 @@
   "use strict";
 
   var FOODS = Array.isArray(window.FOODS) ? window.FOODS : [];
+  // 추천 요리 레시피: 별도 파일 recipes.js의 window.NUTRITION_RECIPES
+  // 키는 "${foodId}::${dishName}" (data.js의 모든 dish와 1:1)
+  var RECIPES = window.NUTRITION_RECIPES && typeof window.NUTRITION_RECIPES === "object" ? window.NUTRITION_RECIPES : {};
   var CATEGORIES = ["전체", "채소", "과일", "견과·곡류", "단백질·해산물", "발효·건강식품", "★ 즐겨찾기"];
   var TAGS = ["면역", "피로회복", "눈건강", "장건강", "혈압", "혈당", "항산화", "근육·뼈", "피부", "수면·집중", "간건강", "체중관리"];
   // 1일 영양성분 기준치(2,000kcal 기준, 식약처 식품 등의 표시기준)
@@ -362,13 +365,50 @@
       return '<div class="pair bad"><span class="pair-ico" aria-hidden="true">⚠️</span><div><div class="pair-name">' + pairNameHTML(x.name, f.id) +
         '</div><div class="pair-why">' + esc(x.why) + '</div></div></div>';
     }).join("");
-    var dishes = (f.dishes || []).map(function (d) {
+    var dishes = (f.dishes || []).map(function (d, i) {
       var name = typeof d === "object" && d ? d.name : d;
       var tip = typeof d === "object" && d ? d.tip : "";
-      return '<div class="dish"><span class="dish-ico" aria-hidden="true">🍳</span><div class="dish-body">' +
-        '<div class="dish-name">' + esc(name) + '</div>' +
-        (tip ? '<div class="dish-tip">' + esc(tip) + '</div>' : '') +
-        '</div></div>';
+      var rec = RECIPES[f.id + "::" + name];
+      if (!rec || !Array.isArray(rec.steps) || !rec.steps.length) {
+        // 레시피 데이터가 없을 때도 기존 카드로 안전하게 표시
+        return '<div class="dish"><span class="dish-ico" aria-hidden="true">🍳</span><div class="dish-body">' +
+          '<div class="dish-name">' + esc(name) + '</div>' +
+          (tip ? '<div class="dish-tip">' + esc(tip) + '</div>' : '') +
+          '</div></div>';
+      }
+      var panelId = "recipe-" + f.id + "-" + i;
+      var ings = (rec.ingredients || []).map(function (g) {
+        return '<li>' + esc(g) + '</li>';
+      }).join("");
+      var steps = rec.steps.map(function (s, n) {
+        return '<li><span class="step-num" aria-hidden="true">' + (n + 1) + '</span>' +
+          '<span class="step-text">' + esc(s) + '</span></li>';
+      }).join("");
+      var meta = [rec.time, rec.level].filter(function (x) { return !!x; }).map(esc).join(" · ");
+      return '<div class="dish">' +
+        '<button class="dish-toggle" type="button" aria-expanded="false" aria-controls="' + esc(panelId) + '">' +
+          '<span class="dish-ico" aria-hidden="true">🍳</span>' +
+          '<span class="dish-head">' +
+            '<span class="dish-name">' + esc(name) + '</span>' +
+            (tip ? '<span class="dish-tip">' + esc(tip) + '</span>' : '') +
+            '<span class="dish-meta">' +
+              '<span class="dish-badge">' + meta + '</span>' +
+              '<span class="dish-cue">▸ 레시피</span>' +
+            '</span>' +
+          '</span>' +
+        '</button>' +
+        '<div class="dish-panel" id="' + esc(panelId) + '" hidden>' +
+          '<div class="recipe-block">' +
+            '<p class="recipe-label">재료</p>' +
+            '<ul class="ing-list">' + ings + '</ul>' +
+          '</div>' +
+          '<div class="recipe-block">' +
+            '<p class="recipe-label">요리 방법</p>' +
+            '<ol class="step-list">' + steps + '</ol>' +
+          '</div>' +
+          (tip ? '<p class="recipe-tip"><span aria-hidden="true">💡</span> 팁 · ' + esc(tip) + '</p>' : '') +
+        '</div>' +
+      '</div>';
     }).join("");
     var dishCount = (f.dishes || []).length;
 
@@ -695,6 +735,19 @@
 
     $("detail-overlay").addEventListener("click", function (e) {
       if (e.target === this) { closeDetail(); return; }
+      // 추천 요리 아코디언: 누르면 재료·요리 방법·팁이 펼쳐진다 (여러 개 동시에 펼침 가능)
+      var dishToggle = e.target.closest(".dish-toggle");
+      if (dishToggle) {
+        var isOpen = dishToggle.getAttribute("aria-expanded") === "true";
+        dishToggle.setAttribute("aria-expanded", isOpen ? "false" : "true");
+        var panel = document.getElementById(dishToggle.getAttribute("aria-controls"));
+        if (panel) panel.hidden = isOpen;
+        var dishWrap = dishToggle.closest(".dish");
+        if (dishWrap) dishWrap.classList.toggle("open", !isOpen);
+        var cue = dishToggle.querySelector(".dish-cue");
+        if (cue) cue.textContent = isOpen ? "▸ 레시피" : "▾ 접기";
+        return;
+      }
       var pairLink = e.target.closest("[data-open-food]");
       if (pairLink) { e.stopPropagation(); openDetail(pairLink.getAttribute("data-open-food"), true); return; }
       var actionBtn = e.target.closest("[data-action]");

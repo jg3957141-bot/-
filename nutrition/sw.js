@@ -1,18 +1,18 @@
 /* ==========================================================================
-   식탁 백과 — 독립 서비스 워커 (nutrition-v10 · 네트워크 우선)
+   식탁 백과 — 독립 서비스 워커 (nutrition-v11 · 네트워크 우선)
    - scope: ./nutrition/ 안에서만 동작 (피키 오락실 SW와 캐시·범위 분리)
-   - 모든 캐시 조회는 nutrition-v10 캐시 안에서만 한다.
+   - 모든 캐시 조회는 nutrition-v11 캐시 안에서만 한다.
      (상위 오락실 SW가 같은 출처의 /nutrition/ 파일을 자기 캐시에 넣어 둬도
       그 오래된 사본을 읽지 않도록)
    - 활성화 시 같은 앱의 구버전 캐시(nutrition-*)는 통째로 삭제하고,
      다른 앱 캐시에 섞여 들어간 /nutrition/ 범위 항목만 골라 정리한다.
    - 설치 시 핵심 파일 프리캐시 → 오프라인에서도 앱 열림
-   - 페이지 이동·앱 코드(index.html, style.css, app.js, data.js, manifest):
+   - 페이지 이동·앱 코드(index.html, style.css, app.js, data.js, recipes.js, manifest):
      네트워크 우선 — 온라인이면 항상 최신본을 받아 쓰고 성공 시 캐시 갱신,
      오프라인/실패 시에만 캐시 폴백
    - 이미지(icons/*): 캐시 우선
    ========================================================================== */
-const CACHE_NAME = "nutrition-v10";
+const CACHE_NAME = "nutrition-v11";
 const SCOPE = self.registration.scope;
 const SCOPE_PATH = new URL(SCOPE).pathname;
 
@@ -22,6 +22,7 @@ const PRECACHE_URLS = [
   "./style.css",
   "./app.js",
   "./data.js",
+  "./recipes.js",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
@@ -37,7 +38,7 @@ function isImage(url) {
   return url.pathname.startsWith(SCOPE_PATH + "icons/");
 }
 
-// ?v=10 같은 버전 쿼리스트링은 떼고 경로만으로 캐시에 저장한다.
+// ?v=11 같은 버전 쿼리스트링은 떼고 경로만으로 캐시에 저장한다.
 function cacheKeyFor(url) {
   const u = new URL(url, self.location.href);
   return u.origin + u.pathname;
@@ -155,7 +156,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // 앱 코드(index.html·style.css·app.js·data.js·manifest 등): 네트워크 우선
+  // 앱 코드(index.html·style.css·app.js·data.js·recipes.js·manifest 등): 네트워크 우선
   event.respondWith(networkFirst(req));
 });
 
