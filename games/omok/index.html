@@ -2559,6 +2559,7 @@
           <button class="btn" id="btnGRankBoard" type="button">🏆 랭킹 보기</button>
         </div>
         <div class="hint-line" style="text-align:left;">렌주룰(흑 금수) · 한 수 20초 · 무르기 없음 · 기권/시간패/접속 끊김 반영. 승리 +10P / 패배 -10P / 무승부 0P · +30P 승급 · 17급 이상 -30P 강등(18급은 -30P 바닥) · 최고 9단 +30P 상한.</div>
+        <div class="hint-line" id="grankEnvNote" style="text-align:left;">💡 랜덤 매칭·랭킹은 인터넷이 열린 웹(피키 오락실 GitHub Pages: jg3957141-bot.github.io/-/games/omok/)에서 실시간으로 작동해요. 피클 앱 안에서는 외부 서버 연결이 막혀 있어 연결 오류가 날 수 있어요.</div>
       </div>
     </div>
 
@@ -4105,8 +4106,8 @@
   // ---------- 🌐 글로벌 랭크전 (온라인 서브탭 · 전 세계 랜덤 매칭 · 18급 → 9단) ----------
   // Firebase Realtime Database REST만 사용한다(외부 SDK·CDN 불필요).
   // 아래 한 줄에 https://...firebaseio.com 또는 https://...firebasedatabase.app 주소를 넣으면 즉시 켜진다.
-  const RANK_FIREBASE_URL = "";
-  let grankUrlOverride = ""; // 테스트 전용(__OMOK_DEBUG__) · 실서비스에서는 항상 빈 값
+  const RANK_FIREBASE_URL = "https://fire-34a2c-default-rtdb.asia-southeast1.firebasedatabase.app";
+  let grankUrlOverride = null; // 테스트 전용(__OMOK_DEBUG__) · null이면 위 상수를 쓰고, ""면 서버 미설정 상태를 흉내 낸다
   const GRANK_KEY = "omok_global_rank";
   const GPLAYER_KEY = "omok_global_player";
   const GSESSION_KEY = "omok_sess_grank";
@@ -4129,7 +4130,7 @@
   const GRANK_RANKS_PATH = "ranks";
 
   function grankBaseUrl() {
-    const raw = String(grankUrlOverride || RANK_FIREBASE_URL || "").trim();
+    const raw = String(grankUrlOverride !== null ? grankUrlOverride : (RANK_FIREBASE_URL || "")).trim();
     return raw.replace(/\/+$/, "");
   }
   function grankServerConfigured() { return grankBaseUrl().length > 0; }
@@ -4314,7 +4315,7 @@
     return { ok: !!res.ok, status: res.status, data: data, etag: etag };
   }
   function fbGet(path, opts) { return grankFbReq("GET", path, undefined, opts); }
-  function fbPut(path, body) { return grankFbReq("PUT", path, body); }
+  function fbPut(path, body, opts) { return grankFbReq("PUT", path, body, opts); }
   function fbPatch(path, body, opts) { return grankFbReq("PATCH", path, body, opts); }
   function fbDelete(path) { return grankFbReq("DELETE", path); }
 
@@ -4465,8 +4466,11 @@
     room.hb[cand.id] = now;
     const created = await fbPut(`${GRANK_ROOM_PATH}/${roomId}`, room);
     if (!created.ok) { GRANK.serverOk = false; return false; }
+    // Firebase RTDB REST는 If-Match 조건부 쓰기를 PUT·DELETE에서만 지원한다(PATCH는 400).
+    // 대기 항목 전체를 합쳐 조건부 PUT으로 선점해 동시 매칭 경쟁에서 한 명만 성공하게 한다.
     const claimOpts = got.etag ? { ifMatch: got.etag } : undefined;
-    const claim = await fbPatch(`${GRANK_QUEUE_PATH}/${cand.id}`, { roomId: roomId, status: "matched", matchedBy: pl.id, matchedAt: now }, claimOpts);
+    const claimBody = Object.assign({}, cur, { roomId: roomId, status: "matched", matchedBy: pl.id, matchedAt: now });
+    const claim = await fbPut(`${GRANK_QUEUE_PATH}/${cand.id}`, claimBody, claimOpts);
     if (!claim.ok) {
       await fbDelete(`${GRANK_ROOM_PATH}/${roomId}`).catch(function () {});
       return false;
@@ -4675,7 +4679,7 @@
     const now = Date.now();
     if (pl && pl.id && now - GRANK.lastHbAt >= GRANK_HB_MS) {
       GRANK.lastHbAt = now;
-      fbPatch(`${GRANK_ROOM_PATH}/${roomId}/hb/${pl.id}`, now).catch(function () {});
+      fbPut(`${GRANK_ROOM_PATH}/${roomId}/hb/${pl.id}`, now).catch(function () {});
     }
     const sig = grankRoomSig(room);
     if (sig !== GRANK.roomSig) {
@@ -4828,7 +4832,7 @@
     else if (out.demoted) toast("⬇️ 강등… " + grankRankLabel(out.prevRank) + " → " + grankRankLabel(gRank.rank) + " 0P");
     const pl = gPlayer;
     if (pl && pl.id && GRANK.roomId) {
-      fbPatch(`${GRANK_ROOM_PATH}/${GRANK.roomId}/settled/${pl.id}`, true).catch(function () {});
+      fbPut(`${GRANK_ROOM_PATH}/${GRANK.roomId}/settled/${pl.id}`, true).catch(function () {});
     }
     syncMyRankRecord().catch(function () {});
     renderRankPane();
