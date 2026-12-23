@@ -1579,6 +1579,159 @@
     transition: width 0.25s ease;
   }
 
+  /* 🏆 도전(도장 깨기) — 18급→9단 27단계 + 👑 스페셜 보스 3단계 */
+  .panel.challenge-panel { display: none; }
+  .panel.challenge-panel.show { display: flex; }
+  .challenge-panel .panel-title #challengeProgressText {
+    font-size: 11.5px;
+    font-family: var(--font-body);
+    font-weight: 800;
+    color: var(--gold);
+  }
+  .challenge-progress {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    background: rgba(0, 0, 0, 0.22);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 8px 10px;
+  }
+  .challenge-progress-top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ivory);
+  }
+  .challenge-progress-top #challengeProgressPct {
+    margin-left: auto;
+    color: var(--gold);
+  }
+  .challenge-section-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    padding-left: 2px;
+  }
+  .challenge-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .ch-btn {
+    min-height: 40px;
+    padding: 0 2px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    border-radius: 8px;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--ivory);
+    font-family: var(--font-body);
+    cursor: pointer;
+  }
+  .ch-btn.is-cleared:not(.active) {
+    color: var(--gold);
+    background: rgba(232, 185, 104, 0.14);
+    box-shadow: inset 0 0 0 1px rgba(232, 185, 104, 0.45);
+  }
+  .ch-btn.is-current {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 1.5px var(--gold), 0 0 12px rgba(232, 185, 104, 0.35);
+    background: rgba(232, 185, 104, 0.2);
+  }
+  .ch-btn.active {
+    background: var(--ivory);
+    color: #24190F;
+    box-shadow: 0 0 0 2px var(--gold), 0 2px 6px rgba(0, 0, 0, 0.28);
+  }
+  .ch-btn.locked {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .challenge-boss-section {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 8px;
+    border-radius: 12px;
+    border: 1px solid rgba(232, 185, 104, 0.4);
+    background: linear-gradient(160deg, rgba(90, 50, 140, 0.24), rgba(40, 20, 8, 0.35));
+  }
+  .challenge-boss-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: #FFE6B0;
+    letter-spacing: 0.01em;
+  }
+  .challenge-boss-hint {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .challenge-boss-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+  .ch-btn.boss-ch {
+    min-height: 46px;
+    font-size: 13px;
+    font-weight: 800;
+    color: #FFE6B0;
+    background: linear-gradient(135deg, rgba(232, 185, 104, 0.26), rgba(92, 54, 18, 0.55));
+    box-shadow: inset 0 0 0 1.5px rgba(232, 185, 104, 0.7), 0 0 14px rgba(232, 185, 104, 0.2);
+  }
+  .ch-btn.boss-ch.is-cleared:not(.active) {
+    color: var(--gold);
+    background: linear-gradient(135deg, rgba(232, 185, 104, 0.34), rgba(92, 54, 18, 0.5));
+  }
+  .ch-btn.boss-ch.is-current {
+    box-shadow: 0 0 0 2px var(--gold), 0 0 16px rgba(232, 185, 104, 0.5);
+  }
+  .ch-btn.boss-ch.active {
+    background: linear-gradient(135deg, #FFF3D6, var(--ivory));
+    color: #2A1B0C;
+  }
+  .ch-btn.boss-ch.gold-crown {
+    background: linear-gradient(135deg, #FFE680, #D9A43A 55%, #8A5A12);
+    color: #2A1400;
+    box-shadow: 0 0 0 2px #FFE680, 0 0 18px rgba(255, 214, 90, 0.65);
+  }
+  .seg-group.rank-chips.rank-chips-freeboss {
+    grid-template-columns: 1fr;
+  }
+  .rank-chips .seg-btn.boss-chip.free-boss {
+    min-height: 42px;
+    font-size: 12.5px;
+  }
+  /* 🏆 도전 탭: 모드 2열 그리드 맨 아래 한 줄 전체 차지 */
+  .seg-group.mode-group .seg-btn.mode-challenge {
+    grid-column: 1 / -1;
+    min-height: 44px;
+    font-weight: 800;
+    color: #FFE6B0;
+    background: linear-gradient(135deg, rgba(232, 185, 104, 0.28), rgba(92, 54, 18, 0.55));
+    box-shadow: inset 0 0 0 1.5px rgba(232, 185, 104, 0.65);
+  }
+  .seg-group.mode-group .seg-btn.mode-challenge.active {
+    background: linear-gradient(135deg, #FFF3D6, var(--ivory));
+    color: #24190F;
+    box-shadow: 0 0 0 2px var(--gold);
+  }
+  @media (max-width: 360px) {
+    .challenge-grid { gap: 3px; }
+    .ch-btn { font-size: 10.5px; min-height: 38px; padding: 0 1px; }
+    .ch-btn.boss-ch { font-size: 12px; min-height: 44px; }
+  }
+
   /* 📜 기보 목록 · 복기 */
   .kifu-open-btn {
     border-color: rgba(232, 185, 104, 0.4);
@@ -2642,8 +2795,30 @@
           <button class="seg-btn" data-val="online" type="button">온라인 (함께 쓰기)</button>
           <button class="seg-btn" data-val="test" type="button">🎯 5판 실력 테스트</button>
           <button class="seg-btn" data-val="alkkagi" type="button">알까기</button>
+          <button class="seg-btn mode-challenge" data-val="challenge" type="button">🏆 도전</button>
         </div>
       </div>
+    </div>
+    <div class="panel challenge-panel" id="challengePanel">
+      <h2 class="panel-title">
+        <span>🏆 도장 깨기 도전</span>
+        <span id="challengeProgressText">0 / 30단계 클리어</span>
+      </h2>
+      <div class="challenge-progress">
+        <div class="challenge-progress-top">
+          <span id="challengeCurrentText">현재 도전: 18급</span>
+          <span id="challengeProgressPct">0%</span>
+        </div>
+        <div class="rank-progress-track"><div class="rank-progress-fill" id="challengeProgressFill"></div></div>
+      </div>
+      <div class="challenge-section-label">18급 → 9단 · 27단계</div>
+      <div class="challenge-grid" id="challengeGrid" aria-label="18급부터 9단까지 27단계 도장 깨기"></div>
+      <div class="challenge-boss-section">
+        <div class="challenge-boss-title">👑 스페셜 보스 단계</div>
+        <div class="challenge-boss-hint" id="challengeBossHint">🔒 9단을 제패하면 열려요!</div>
+        <div class="challenge-boss-grid" id="challengeBossGrid" aria-label="스페셜 보스 3단계"></div>
+      </div>
+      <div class="hint-line" style="text-align:left;">한 단계를 이기면 다음 단계가 열려요! 클리어한 단계는 ✅ 언제든 재도전 · 잠긴 단계는 이전 단계를 먼저 이겨 주세요. 렌주룰(흑 금수) · 한 수 20초(⚡ 10초 / 🌟 15초) · 무르기 1회.</div>
     </div>
     <div class="controls-grid" id="controlsGrid">
       <button class="btn" id="btnUndo" type="button" disabled>↩ 무르기</button>
@@ -2719,6 +2894,14 @@
             <div class="seg-group rank-chips rank-chips-boss">
               <button class="seg-btn boss-chip" data-val="sp" type="button">👑 스페셜</button>
             </div>
+          </div>
+        </div>
+        <div class="rank-group free-boss-group">
+          <div class="rank-group-label">🏆 도전 전용 스페셜 보스 · 자유 대국에서도 체험 가능</div>
+          <div class="seg-group rank-chips rank-chips-freeboss" id="freeBossGroup">
+            <button class="seg-btn boss-chip free-boss" data-val="sp1" type="button">👑 전설의 마스터</button>
+            <button class="seg-btn boss-chip free-boss" data-val="sp2" type="button">⚡ 블리츠 마왕</button>
+            <button class="seg-btn boss-chip free-boss" data-val="sp3" type="button">🌟 신의 한 수</button>
           </div>
         </div>
         <div class="rank-progress">
@@ -3167,7 +3350,10 @@
     "7d":  { label: "7단",  tag: "고단", desc: "프로급 직전의 냉정한 수읽기예요.", defWeight: 1.154, noise: 1, pool: 1, depth: 2, width: 11, replyLimit: 5, timeMs: 180, maxNodes: 22000 },
     "8d":  { label: "8단",  tag: "고단", desc: "거의 완벽에 가까운 방어와 반격을 펼쳐요.", defWeight: 1.156, noise: 0.5, pool: 1, depth: 2, width: 12, replyLimit: 6, timeMs: 200, maxNodes: 25000 },
     "9d":  { label: "9단",  tag: "고단", desc: "최고 난이도 · 실수 없는 최선의 수만 둬요.", defWeight: 1.16, noise: 0, pool: 1, depth: 2, width: 14, replyLimit: 7, timeMs: 220, maxNodes: 30000 },
-    "sp":  { label: "스페셜", tag: "보스", crown: true, desc: "최고 난이도 초월 · 9단을 뛰어넘는 수읽기로 두는 AI 끝판왕이에요.", defWeight: 1.28, noise: 0, pool: 1, depth: 6, width: 22, replyLimit: 12, timeMs: 1150, maxNodes: 180000 }
+    "sp":  { label: "스페셜", tag: "보스", crown: true, desc: "최고 난이도 초월 · 9단을 뛰어넘는 수읽기로 두는 AI 끝판왕이에요.", defWeight: 1.28, noise: 0, pool: 1, depth: 6, width: 22, replyLimit: 12, timeMs: 1150, maxNodes: 180000 },
+    "sp1": { label: "전설의 마스터", tag: "스페셜 보스", boss: true, icon: "👑", desc: "9단을 넘어선 전설의 보스 · 최고 수읽기로 정통 승부를 펼쳐요.", defWeight: 1.3, noise: 0, pool: 1, depth: 6, width: 24, replyLimit: 12, timeMs: 1200, maxNodes: 200000 },
+    "sp2": { label: "블리츠 마왕", tag: "스페셜 보스", boss: true, icon: "⚡", blitz: true, turnTimeMs: 10000, desc: "강한 AI와 한 수 10초 제한 승부! 시간 초과는 곧 패배예요.", defWeight: 1.32, noise: 0, pool: 1, depth: 6, width: 24, replyLimit: 12, timeMs: 1200, maxNodes: 200000 },
+    "sp3": { label: "신의 한 수", tag: "스페셜 보스", boss: true, icon: "🌟", finalBoss: true, goldCrown: true, turnTimeMs: 15000, desc: "최강 AI와 한 수 15초 제한 최종 보스전! 전 단계를 제패하고 황금 왕관을 얻으세요.", defWeight: 1.34, noise: 0, pool: 1, depth: 6, width: 26, replyLimit: 14, timeMs: 1300, maxNodes: 240000 }
   };
   const DEFAULT_RANK = "8k";
 
@@ -3586,7 +3772,8 @@
     "13k": "ninja", "12k": "pirate", "11k": "ninja", "10k": "pirate", "9k": "ninja", "8k": "pirate",
     "7k": "mage", "6k": "samurai", "5k": "mage", "4k": "samurai", "3k": "mage", "2k": "samurai",
     "1k": "samurai", "1d": "robot", "2d": "samurai", "3d": "robot", "4d": "samurai", "5d": "robot",
-    "6d": "samurai", "7d": "robot", "8d": "samurai", "9d": "robot", "sp": "boss"
+    "6d": "samurai", "7d": "robot", "8d": "samurai", "9d": "robot", "sp": "boss",
+    "sp1": "boss", "sp2": "boss", "sp3": "boss"
   };
   function sanitizeAvatar(id) {
     return (typeof id === "string" && Object.prototype.hasOwnProperty.call(AVATARS, id)) ? id : "kid";
@@ -4130,8 +4317,7 @@
     if (!e) return "kid";
     if (e.mode === "online") return "kid";
     if (e.opponentLabel === KIFU_BLIND_LABEL) return "blind";
-    for (let i = 0; i < RANK_ORDER.length; i++) {
-      const k = RANK_ORDER[i];
+    for (const k of ALL_RANK_KEYS) {
       if (RANKS[k] && (RANKS[k].label === e.opponentLabel || rankLabel(k) === e.opponentLabel)) return avatarForRank(k);
     }
     return "kid";
@@ -4247,8 +4433,8 @@
     return true;
   }
 
-  let mode = readPref("omok_pref_mode", "ai"); // 'ai' | 'online' | 'test' (legacy '2p' falls back to 'ai' without writing)
-  if (mode !== "ai" && mode !== "online" && mode !== "test") mode = "ai";
+  let mode = readPref("omok_pref_mode", "ai"); // 'ai' | 'challenge' | 'online' | 'test' (legacy '2p' falls back to 'ai' without writing)
+  if (mode !== "ai" && mode !== "challenge" && mode !== "online" && mode !== "test") mode = "ai";
   let onlineTab = readPref("omok_pref_online_tab", "friend"); // 'friend' | 'rank' (온라인 서브탭)
   if (onlineTab !== "friend" && onlineTab !== "rank") onlineTab = "friend";
   let rankPref = readPref("omok_pref_rank", DEFAULT_RANK);
@@ -4314,13 +4500,20 @@
     "1d", "2d", "3d", "4d", "5d", "6d", "7d", "8d", "9d"
   ];
   const RANK_ORDER = RANK_ORDER_27.concat(["sp"]);
+  // 🏆 도전(도장 깨기) 전용 스페셜 보스 3단계 — 9단 클리어 후 순서대로 해금된다.
+  // (기존 RANK_ORDER · 28단계 자유 대국 저장 데이터는 그대로 두고, 도전은 27 + 3 = 30단계 체계를 쓴다)
+  const BOSS_ORDER = ["sp1", "sp2", "sp3"];
+  const CHALLENGE_ORDER = RANK_ORDER_27.concat(BOSS_ORDER);
+  const ALL_RANK_KEYS = RANK_ORDER.concat(BOSS_ORDER);
   function isTestRank(k) {
     return typeof k === "string" && RANK_ORDER_27.indexOf(k) >= 0;
   }
   function rankLabel(k) {
     const rk = RANKS[k];
     if (!rk) return k;
-    return (rk.crown ? "👑 " : "") + rk.label;
+    if (rk.crown) return "👑 " + rk.label;
+    if (rk.icon) return rk.icon + " " + rk.label;
+    return rk.label;
   }
   // RANK_BASE is the 27-stage ladder rating scale only (👑 스페셜 is outside the rating formula).
   const RANK_BASE = {
@@ -5420,6 +5613,8 @@
   const diffRow = document.getElementById("diffRow");
   const rankDesc = document.getElementById("rankDesc");
   const sideRow = document.getElementById("sideRow");
+  const challengePanel = document.getElementById("challengePanel");
+  const freeBossGroup = document.getElementById("freeBossGroup");
   const statsTitle = document.getElementById("statsTitle");
   const winRate = document.getElementById("winRate");
   const statWin = document.getElementById("statWin");
@@ -5610,6 +5805,7 @@
     if (mode === "test") return; // test results live in session state only
     const st = loadStats();
     const side = winnerSideCode(resWinner);
+    if (mode === "challenge") lastChallengeWinInfo = null;
     if (side === 3) {
       st.d += 1;
     } else if (mode === "online") {
@@ -5619,6 +5815,7 @@
       if (side === mySide) {
         st.w += 1;
         markRankCleared(diff);
+        if (mode === "challenge") lastChallengeWinInfo = unlockChallengeNext(diff);
       } else st.l += 1;
     }
     saveStats(st);
@@ -5652,6 +5849,7 @@
 
   // ---------- 급수 칩(✓ 클리어 표시 + 진행도 28단계: 27단계 + 👑 스페셜) ----------
   const CLEARED_RANKS_KEY = "omok_cleared_ranks";
+  const UNLOCKED_RANK_IDX_KEY = "omok_unlocked_rank_idx";
   function loadClearedRanks() {
     const out = new Set();
     try {
@@ -5661,13 +5859,13 @@
         if (Array.isArray(arr)) arr.forEach((k) => { if (typeof k === "string" && RANKS[k]) out.add(k); });
       }
     } catch (_) {}
-    for (const k of RANK_ORDER) {
+    for (const k of ALL_RANK_KEYS) {
       if (readRankStats(k).w >= 1) out.add(k);
     }
     return out;
   }
   function saveClearedRanks(set) {
-    const arr = RANK_ORDER.filter((k) => set.has(k));
+    const arr = ALL_RANK_KEYS.filter((k) => set.has(k));
     storeSet(CLEARED_RANKS_KEY, JSON.stringify(arr));
   }
   function markRankCleared(key) {
@@ -5682,18 +5880,27 @@
     return loadClearedRanks().has(key);
   }
   function renderRankChips() {
+    const clearedSet = loadClearedRanks();
     const chips = document.querySelectorAll("#diffGroup .seg-btn");
     chips.forEach((b) => {
       const k = b.dataset.val;
       const label = RANKS[k] ? rankLabel(k) : k;
-      const cleared = rankCleared(k);
+      const cleared = clearedSet.has(k);
       b.textContent = (cleared ? "✓" : "") + label;
+      b.classList.toggle("cleared", cleared);
+      b.classList.toggle("active", k === diff);
+    });
+    const freeBossChips = document.querySelectorAll("#freeBossGroup .seg-btn");
+    freeBossChips.forEach((b) => {
+      const k = b.dataset.val;
+      const cleared = clearedSet.has(k);
+      b.textContent = (cleared ? "✓" : "") + rankLabel(k);
       b.classList.toggle("cleared", cleared);
       b.classList.toggle("active", k === diff);
     });
     let clearedCount = 0, highest = -1;
     RANK_ORDER.forEach((k, i) => {
-      if (rankCleared(k)) { clearedCount++; if (i > highest) highest = i; }
+      if (clearedSet.has(k)) { clearedCount++; if (i > highest) highest = i; }
     });
     const topCleared = highest === RANK_ORDER.length - 1;
     rankHigh.textContent = highest >= 0 ? `최고 달성: ${rankLabel(RANK_ORDER[highest])}${topCleared ? " 🏆" : ""}` : "최고 달성: 아직 없음";
@@ -5701,6 +5908,166 @@
     rankNext.textContent = nextKey ? `다음 단계: ${rankLabel(nextKey)}` : "🏆 최고단(👑 스페셜) 달성!";
     rankClearedCount.textContent = `클리어 ${clearedCount} / ${RANK_ORDER.length}`;
     rankProgressFill.style.width = Math.round((clearedCount / RANK_ORDER.length) * 100) + "%";
+    renderChallengePanel();
+  }
+
+  // ---------- 🏆 도전(도장 깨기): 18급→9단 27단계 + 👑 스페셜 보스 3단계 ----------
+  // 해금 상태: localStorage omok_unlocked_rank_idx (0 = 18급만 열림, 최고 도달 도전 인덱스)
+  // 클리어 상태: omok_cleared_ranks (기존 키와 공유, 자유 대국 승리도 ✓ 로 반영)
+  let challengeRenderSig = "";
+  let lastChallengeWinInfo = null;
+  function readStoredUnlockedIdx() {
+    try {
+      const raw = storeGet(UNLOCKED_RANK_IDX_KEY);
+      if (raw === null || raw === "") return 0;
+      const n = parseInt(raw, 10);
+      if (!Number.isFinite(n)) return 0;
+      return Math.max(0, Math.min(CHALLENGE_ORDER.length - 1, n));
+    } catch (_) { return 0; }
+  }
+  function loadUnlockedIdx() {
+    let idx = readStoredUnlockedIdx();
+    const cleared = loadClearedRanks();
+    while (idx < CHALLENGE_ORDER.length - 1 && cleared.has(CHALLENGE_ORDER[idx])) idx++;
+    return idx;
+  }
+  function saveUnlockedIdx(n) {
+    const v = Math.max(0, Math.min(CHALLENGE_ORDER.length - 1, parseInt(n, 10) || 0));
+    storeSet(UNLOCKED_RANK_IDX_KEY, String(v));
+    return v;
+  }
+  function challengeStageIndex(key) {
+    return CHALLENGE_ORDER.indexOf(key);
+  }
+  function challengeCurrentIdx() {
+    const unlocked = loadUnlockedIdx();
+    const cleared = loadClearedRanks();
+    for (let i = 0; i <= unlocked && i < CHALLENGE_ORDER.length; i++) {
+      if (!cleared.has(CHALLENGE_ORDER[i])) return i;
+    }
+    return unlocked;
+  }
+  function challengeCurrentKey() {
+    return CHALLENGE_ORDER[challengeCurrentIdx()];
+  }
+  function challengeClearedCount() {
+    const unlocked = loadUnlockedIdx();
+    const cleared = loadClearedRanks();
+    let n = 0;
+    for (let i = 0; i <= unlocked; i++) if (cleared.has(CHALLENGE_ORDER[i])) n++;
+    return n;
+  }
+  // 도전 승리 → 다음 단계 해금 (이미 클리어한 단계 재도전은 진행도 후퇴·중복 없음)
+  function unlockChallengeNext(key) {
+    const idx = CHALLENGE_ORDER.indexOf(key);
+    if (idx < 0) return null;
+    const before = readStoredUnlockedIdx();
+    const afterCleared = loadUnlockedIdx(); // 방금 markRankCleared 된 클리어를 반영해 자동 전진
+    const target = Math.min(CHALLENGE_ORDER.length - 1, Math.max(afterCleared, idx + 1));
+    let unlockedNext = false;
+    if (target > before) {
+      saveUnlockedIdx(target);
+      unlockedNext = true;
+    }
+    return {
+      idx,
+      prevUnlocked: before,
+      unlocked: Math.max(before, target),
+      unlockedNext,
+      nextKey: idx + 1 < CHALLENGE_ORDER.length ? CHALLENGE_ORDER[idx + 1] : null,
+      isFinal: idx === CHALLENGE_ORDER.length - 1
+    };
+  }
+  function buildChallengeButton(k, idx, cleared, unlocked, curIdx, isBoss) {
+    const rk = RANKS[k];
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "ch-btn" + (isBoss ? " boss-ch" : "");
+    b.dataset.val = k;
+    const isLocked = idx > unlocked;
+    const isCleared = cleared.has(k) && !isLocked;
+    const isCurrent = idx === curIdx && !isLocked;
+    if (isLocked) { b.classList.add("locked"); b.setAttribute("aria-disabled", "true"); }
+    if (isCleared) b.classList.add("is-cleared");
+    if (isCurrent) b.classList.add("is-current");
+    if (k === diff) b.classList.add("active");
+    if (k === "sp3" && isCleared) b.classList.add("gold-crown");
+    let label = rankLabel(k);
+    if (rk && rk.turnTimeMs) label += " · " + Math.round(rk.turnTimeMs / 1000) + "초";
+    const mark = isLocked ? "🔒 " : isCleared ? "✅ " : isCurrent ? "⚔️ " : "";
+    b.textContent = mark + label + (k === "sp3" && isCleared ? " 👑" : "");
+    return b;
+  }
+  function renderChallengePanel() {
+    const panel = document.getElementById("challengePanel");
+    const grid = document.getElementById("challengeGrid");
+    const bossGrid = document.getElementById("challengeBossGrid");
+    if (!panel || !grid || !bossGrid) return;
+    const cleared = loadClearedRanks();
+    const unlocked = loadUnlockedIdx();
+    const curIdx = challengeCurrentIdx();
+    const total = CHALLENGE_ORDER.length;
+    let clearedCount = 0;
+    for (let i = 0; i <= unlocked; i++) if (cleared.has(CHALLENGE_ORDER[i])) clearedCount++;
+    const allDone = clearedCount >= total;
+    const sig = [unlocked, curIdx, clearedCount, diff, mode, CHALLENGE_ORDER.filter((k) => cleared.has(k)).join(",")].join("|");
+    if (sig === challengeRenderSig) return;
+    challengeRenderSig = sig;
+    const progText = document.getElementById("challengeProgressText");
+    const curText = document.getElementById("challengeCurrentText");
+    const pctText = document.getElementById("challengeProgressPct");
+    const fillEl = document.getElementById("challengeProgressFill");
+    const bossHint = document.getElementById("challengeBossHint");
+    if (progText) progText.textContent = `${clearedCount} / ${total}단계 클리어`;
+    if (curText) curText.textContent = allDone ? "🏆 전 단계·스페셜 보스 완전 제패!" : `현재 도전: ${rankLabel(CHALLENGE_ORDER[curIdx])}`;
+    const pct = Math.round((clearedCount / total) * 100);
+    if (pctText) pctText.textContent = pct + "%";
+    if (fillEl) fillEl.style.width = pct + "%";
+    if (bossHint) {
+      if (allDone) bossHint.textContent = "🏆 오목 조목 전 단계·스페셜 보스 완전 제패!";
+      else if (unlocked >= 27) bossHint.textContent = "👑 스페셜 보스 단계 개방! 순서대로 도전해 보세요.";
+      else bossHint.textContent = "🔒 9단을 제패하면 열려요!";
+    }
+    grid.textContent = "";
+    for (let i = 0; i < RANK_ORDER_27.length; i++) grid.appendChild(buildChallengeButton(CHALLENGE_ORDER[i], i, cleared, unlocked, curIdx, false));
+    bossGrid.textContent = "";
+    for (let i = RANK_ORDER_27.length; i < total; i++) bossGrid.appendChild(buildChallengeButton(CHALLENGE_ORDER[i], i, cleared, unlocked, curIdx, true));
+  }
+  function challengeSelectStage(key, startNow) {
+    const idx = CHALLENGE_ORDER.indexOf(key);
+    if (idx < 0) return false;
+    if (idx > loadUnlockedIdx()) return false;
+    diff = key;
+    rankPref = key;
+    writePref("omok_pref_rank", key);
+    aim = null;
+    gameStarted = false;
+    resetLocalBoard();
+    if (startNow) {
+      gameStarted = true;
+      updateUI();
+      drawBoard();
+      if (isAITurn()) triggerAI();
+    }
+    return true;
+  }
+  function challengeStageLockedToast(key) {
+    const idx = CHALLENGE_ORDER.indexOf(key);
+    if (idx <= 0) return;
+    toast(`이전 단계(${rankLabel(CHALLENGE_ORDER[idx - 1])})를 먼저 이기면 열려요!`);
+  }
+  function onChallengeStageClick(ev) {
+    const b = ev && ev.target && ev.target.closest ? ev.target.closest(".ch-btn") : null;
+    if (!b) return;
+    const key = b.dataset.val;
+    if (!RANKS[key]) return;
+    const idx = CHALLENGE_ORDER.indexOf(key);
+    if (idx < 0) return;
+    if (idx > loadUnlockedIdx()) { challengeStageLockedToast(key); return; }
+    if (mode !== "challenge") return;
+    if (key === diff && gameStarted && !gameOver && moves.length > 0) { toast("이미 그 단계에 도전 중이에요."); return; }
+    challengeSelectStage(key, false);
+    toast(`🏆 ${rankLabel(key)} 도전 준비 완료! ▶ 대국 시작을 눌러 주세요.`);
   }
 
   // ---------- Toast ----------
@@ -6431,7 +6798,7 @@
     const ranks = {};
     const clearedSet = loadClearedRanks();
     const cleared = [];
-    for (const k of RANK_ORDER) {
+    for (const k of ALL_RANK_KEYS) {
       const st = readRankStats(k);
       if (st.w || st.l || st.d) ranks[k] = [st.w, st.l, st.d];
       if (clearedSet.has(k)) cleared.push(k);
@@ -6440,6 +6807,7 @@
       v: 1,
       ranks,
       cleared,
+      unlocked: loadUnlockedIdx(),
       pref: { rank: RANKS[rankPref] ? rankPref : DEFAULT_RANK, side: sidePref === 2 ? 2 : 1 }
     };
     if (testInProgress() || testFinished()) {
@@ -6470,10 +6838,10 @@
     return encodeSavePayload(buildSavePayload());
   }
   function sanitizeSavePayload(obj) {
-    const clean = { v: 1, ranks: {}, cleared: [], pref: null, test: null };
+    const clean = { v: 1, ranks: {}, cleared: [], unlocked: 0, pref: null, test: null };
     const ranks = obj.ranks && typeof obj.ranks === "object" && !Array.isArray(obj.ranks) ? obj.ranks : null;
     if (!ranks) throw new Error("저장 코드의 전적 정보가 올바르지 않아요.");
-    for (const k of RANK_ORDER) {
+    for (const k of ALL_RANK_KEYS) {
       if (!Object.prototype.hasOwnProperty.call(ranks, k)) continue;
       const a = ranks[k];
       if (!Array.isArray(a) || a.length !== 3) throw new Error("저장 코드의 전적 정보가 올바르지 않아요.");
@@ -6490,8 +6858,12 @@
         clearedSet.add(k);
       }
     }
-    for (const k of RANK_ORDER) {
+    for (const k of ALL_RANK_KEYS) {
       if ((clean.ranks[k] && clean.ranks[k][0] >= 1) || clearedSet.has(k)) clean.cleared.push(k);
+    }
+    if (obj.unlocked !== undefined && obj.unlocked !== null) {
+      const u = Math.floor(Number(obj.unlocked));
+      if (Number.isFinite(u) && u >= 0 && u <= CHALLENGE_ORDER.length - 1) clean.unlocked = u;
     }
     if (obj.pref && typeof obj.pref === "object") {
       const p = {};
@@ -6576,15 +6948,18 @@
   }
   function applySavePayload(payload) {
     // AI 대국 급수별 전적/클리어 단계를 코드의 내용으로 되돌린다 (온라인 공유 상태는 건드리지 않음)
-    for (const k of RANK_ORDER) {
+    for (const k of ALL_RANK_KEYS) {
       const a = payload.ranks[k];
       if (a) storeSet("omok_stats_rank_" + k, JSON.stringify({ w: a[0], l: a[1], d: a[2] }));
       else storeRemove("omok_stats_rank_" + k);
     }
     const restoredCleared = new Set(Array.isArray(payload.cleared) ? payload.cleared : []);
-    for (const k of RANK_ORDER) if (payload.ranks[k] && payload.ranks[k][0] >= 1) restoredCleared.add(k);
+    for (const k of ALL_RANK_KEYS) if (payload.ranks[k] && payload.ranks[k][0] >= 1) restoredCleared.add(k);
     if (restoredCleared.size > 0) saveClearedRanks(restoredCleared);
     else storeRemove(CLEARED_RANKS_KEY);
+    // 🏆 도전 해금 인덱스 (옛 저장 코드에는 없으므로 없으면 클리어 목록에서 자동 계산)
+    const unlockedRaw = (payload.unlocked !== undefined && payload.unlocked !== null) ? payload.unlocked : loadUnlockedIdx();
+    saveUnlockedIdx(unlockedRaw);
     if (payload.pref) {
       if (payload.pref.rank && RANKS[payload.pref.rank]) {
         rankPref = payload.pref.rank;
@@ -6620,6 +6995,10 @@
     if (mode === "ai") {
       mySide = sidePref;
       diff = rankPref;
+    } else if (mode === "challenge") {
+      mySide = sidePref;
+      rankPref = challengeCurrentKey();
+      diff = rankPref;
     } else if (mode === "test") {
       mySide = BLACK;
       diff = testActive() ? testDiffForResults(testState.results, testState.opponents) : (testState.final ? testState.final.rankKey : TEST_START_RANK);
@@ -6641,7 +7020,7 @@
   function resetAllRecords() {
     const keptCleared = loadClearedRanks();
     if (keptCleared.size > 0) saveClearedRanks(keptCleared);
-    for (const k of RANK_ORDER) storeRemove("omok_stats_rank_" + k);
+    for (const k of ALL_RANK_KEYS) storeRemove("omok_stats_rank_" + k);
     testState = defaultTestState();
     try { sessionStorage.removeItem(SESSION_KEYS.test); } catch (_) {}
     storeRemove(TEST_SAVE_KEY);
@@ -6670,7 +7049,7 @@
   const KIFU_KEY = "omok_kifu_list";
   const KIFU_MAX = 30;
   const KIFU_BLIND_LABEL = "AI 상대 (블라인드)";
-  const KIFU_MODES = ["ai", "test", "online"];
+  const KIFU_MODES = ["ai", "challenge", "test", "online"];
   const KIFU_RESULTS = ["승", "패", "무", "기권"];
   const KIFU_PLAY_MS = 650;
   const kifuBackdrop = document.getElementById("kifuBackdrop");
@@ -6886,7 +7265,7 @@
   // 게임이 실제로 끝났을 때만 호출한다 (페이지 로드/타이머에서는 호출 금지).
   function recordKifu(byResign) {
     if (!moves || moves.length === 0) return null;
-    if (mode !== "ai" && mode !== "test" && mode !== "online") return null;
+    if (mode !== "ai" && mode !== "challenge" && mode !== "test" && mode !== "online") return null;
     const kifuGid = mode === "online" ? (rankViewActive() ? (GRANK.roomId || "") : (NET.gameId || "")) : "";
     let list = loadKifuList();
     if (mode === "online" && kifuGid) {
@@ -6940,7 +7319,7 @@
     return d.getFullYear() + "." + p2(d.getMonth() + 1) + "." + p2(d.getDate()) + " " + p2(d.getHours()) + ":" + p2(d.getMinutes());
   }
   function kifuModeLabel(m) {
-    return m === "test" ? "5판 테스트" : m === "online" ? "온라인 대국" : "AI 대국";
+    return m === "test" ? "5판 테스트" : m === "online" ? "온라인 대국" : m === "challenge" ? "🏆 도전" : "AI 대국";
   }
   function kifuResultClass(w) {
     if (w === "승") return "win";
@@ -7563,12 +7942,12 @@
   }
 
   function isAiWaiting() {
-    return (mode === "ai" || mode === "test") && !gameStarted;
+    return (mode === "ai" || mode === "challenge" || mode === "test") && !gameStarted;
   }
 
   function isAITurn() {
     if (isAiWaiting()) return false;
-    return (mode === "ai" || mode === "test") && !gameOver && turn !== mySide;
+    return (mode === "ai" || mode === "challenge" || mode === "test") && !gameOver && turn !== mySide;
   }
 
   // ---------- 🌐 온라인 공유 상태 읽기/쓰기 ----------
@@ -7939,7 +8318,9 @@
     saveMsg.className = "save-msg" + (kind ? " " + kind : "");
   }
   function saveSummaryText() {
-    const cleared = loadClearedRanks().size;
+    const clearedSet = loadClearedRanks();
+    let cleared = 0;
+    for (const k of RANK_ORDER) if (clearedSet.has(k)) cleared++;
     let games = 0;
     for (const k of RANK_ORDER) {
       const st = readRankStats(k);
@@ -7948,7 +8329,10 @@
     let ts = "5판 테스트 기록 없음";
     if (testFinished() && testState.final) ts = `5판 테스트 완료 (${testState.final.w}승 ${testState.final.d}무 ${testState.final.l}패 · ${testState.final.estRankLabel})`;
     else if (testInProgress()) ts = `5판 테스트 진행 중 (${testState.results.length}/${TEST_TOTAL}판)`;
-    return `AI 대국 클리어 ${cleared}/${RANK_ORDER.length} · 총 ${games}판 · ${ts}`;
+    let out = `AI 대국 클리어 ${cleared}/${RANK_ORDER.length} · 총 ${games}판 · ${ts}`;
+    const chCleared = challengeClearedCount();
+    if (chCleared > 0 || readStoredUnlockedIdx() > 0) out += `\n🏆 도전 ${chCleared}/${CHALLENGE_ORDER.length}단계 클리어`;
+    return out;
   }
   function refreshSaveExport() {
     saveSummary.textContent = saveSummaryText();
@@ -8113,6 +8497,16 @@
   const TURN_TIME_MS = 20000;
   const TURN_WARN_MS = 5000;
   const TURN_TICK_MS = 250;
+  // ⚡ 블리츠 마왕(10초) · 🌟 신의 한 수(15초): 스페셜 보스전의 한 수 제한시간
+  function turnTimeLimitMs() {
+    if (mode === "online" || mode === "test") return TURN_TIME_MS;
+    const rk = RANKS[diff];
+    const lim = rk && rk.turnTimeMs;
+    return (typeof lim === "number" && lim > 0) ? lim : TURN_TIME_MS;
+  }
+  function turnLimitText() {
+    return Math.round(turnTimeLimitMs() / 1000) + "초";
+  }
   let turnTimerId = null;
   let turnTimerDeadline = 0;
   let turnTimerPausedAt = null;
@@ -8162,13 +8556,15 @@
       box.classList.remove("warn");
       return;
     }
-    const rem = Math.max(0, Math.min(TURN_TIME_MS, remainingMs));
+    const limit = turnTimeLimitMs();
+    const rem = Math.max(0, Math.min(limit, remainingMs));
     const secs = Math.ceil(rem / 1000);
     box.style.display = "";
     turnTimerVisible = true;
     txt.textContent = `⏱ ${secs}초`;
-    fill.style.width = Math.round((rem / TURN_TIME_MS) * 100) + "%";
-    box.classList.toggle("warn", rem <= TURN_WARN_MS);
+    fill.style.width = Math.round((rem / limit) * 100) + "%";
+    const warnMs = Math.min(TURN_WARN_MS, Math.round(limit * 0.5));
+    box.classList.toggle("warn", rem <= warnMs);
   }
 
   function stopTurnTimer(clearKey) {
@@ -8183,8 +8579,9 @@
     if (turnTimerId !== null) { clearInterval(turnTimerId); turnTimerId = null; }
     turnTimerKeyCache = key;
     turnTimerPausedAt = null;
-    turnTimerDeadline = Date.now() + TURN_TIME_MS;
-    renderTurnTimer(TURN_TIME_MS, true);
+    const limit = turnTimeLimitMs();
+    turnTimerDeadline = Date.now() + limit;
+    renderTurnTimer(limit, true);
     turnTimerId = setInterval(turnTimerTick, TURN_TICK_MS);
   }
 
@@ -8274,6 +8671,7 @@
     const rankView = rankViewActive();
     onlinePanel.classList.toggle("show", mode === "online");
     testPanel.classList.toggle("show", mode === "test");
+    if (challengePanel) challengePanel.classList.toggle("show", mode === "challenge");
     netBanner.classList.toggle("show", mode === "online" && !rankView);
     grankBanner.classList.toggle("show", mode === "online" && rankView);
     if (grankQueueBar) grankQueueBar.classList.toggle("show", rankView && GRANK.status === "queueing");
@@ -8324,12 +8722,18 @@
     updateAvatarHud();
     if (rankDesc) rankDesc.textContent = `${rankLabel(diff)} (${rk.tag}): ${rk.desc}`;
 
-    // 대기 화면: AI 대국 및 5판 실력 테스트에서 ▶ 대국 시작 전에는 반투명 시작 카드 표시
-    if (mode === "ai" && !gameStarted) {
+    // 대기 화면: AI 대국 · 도전 및 5판 실력 테스트에서 ▶ 대국 시작 전에는 반투명 시작 카드 표시
+    if ((mode === "ai" || mode === "challenge") && !gameStarted) {
       startOpponent.textContent = `상대: 츄링 · ${rankLabel(diff)}`;
       setAvatarSvg(startAvatar, avatarForRank(diff));
       btnStartGame.textContent = "▶ 대국 시작";
-      startHint.textContent = "준비되면 아래 버튼을 눌러 시작하세요. (한 수 20초)";
+      if (turnTimeLimitMs() < TURN_TIME_MS) {
+        startHint.textContent = `⏱ 한 수 ${turnLimitText()} 제한! 시간 초과는 패배예요. 준비되면 아래 버튼을 눌러 시작하세요.`;
+      } else if (mode === "challenge") {
+        startHint.textContent = "준비되면 아래 버튼을 눌러 시작하세요. (한 수 20초) · 이기면 다음 단계 해금!";
+      } else {
+        startHint.textContent = "준비되면 아래 버튼을 눌러 시작하세요. (한 수 20초)";
+      }
       startHint.style.display = "";
       startTestRules.style.display = "none";
       startTestRulesBrief.style.display = "none";
@@ -8354,8 +8758,8 @@
       startOverlay.style.display = "none";
     }
 
-    cardBlack.classList.toggle("clickable", mode === "ai" && mySide === WHITE);
-    cardWhite.classList.toggle("clickable", mode === "ai" && mySide === BLACK);
+    cardBlack.classList.toggle("clickable", (mode === "ai" || mode === "challenge") && mySide === WHITE);
+    cardWhite.classList.toggle("clickable", (mode === "ai" || mode === "challenge") && mySide === BLACK);
     cardBlack.classList.toggle("active", !gameOver && turn === BLACK);
     cardWhite.classList.toggle("active", !gameOver && turn === WHITE);
 
@@ -8387,13 +8791,14 @@
     btnToggleNums.style.borderColor = showNums ? "var(--gold)" : "";
 
     diffRow.style.display = mode === "ai" ? "flex" : "none";
-    sideRow.style.display = mode === "ai" ? "flex" : "none";
+    sideRow.style.display = (mode === "ai" || mode === "challenge") ? "flex" : "none";
     btnTapMode.textContent = confirmTap ? "확인 후 착수 (정밀)" : "원터치 즉시 착수";
     btnTapMode.classList.toggle("on", confirmTap);
 
     setSegActive("modeGroup", mode);
     setSegActive("diffGroup", diff);
     setSegActive("sideGroup", String(mySide));
+    if (challengePanel && mode === "challenge") renderChallengePanel();
     if (mode === "online") {
       if (rankView) {
         renderRankPane();
@@ -8420,7 +8825,7 @@
     if (gameOver) {
       if (endedByTimeout) {
         statusText.classList.add("warn");
-        statusText.textContent = "20초 제한시간이 지나 시간패 했어요.";
+        statusText.textContent = `${turnLimitText()} 제한시간이 지나 시간패 했어요.`;
       } else {
       statusText.classList.add("win");
       if (mode === "online") {
@@ -8437,6 +8842,9 @@
       } else if (mode === "test") {
         if (winner === 3) statusText.textContent = moves.length >= SIZE * SIZE ? "무승부! 5판 결과를 확인하세요." : "무승부! 더 놓아도 오목이 안 돼요.";
         else statusText.textContent = (winner === mySide ? "승리! 🎉" : "테스트 AI의 승리!") + (testFinished() ? " 5판 테스트 완료!" : "");
+      } else if (mode === "challenge") {
+        if (winner === 3) statusText.textContent = moves.length >= SIZE * SIZE ? "무승부! 판이 꽉 찼어요." : "무승부! 더 놓아도 오목이 안 돼요.";
+        else statusText.textContent = winner === mySide ? `승리! 🎉 ${rankLabel(diff)} 돌파!` : "츄링의 승리! 다시 도전해 볼까요?";
       } else {
         if (winner === 3) statusText.textContent = moves.length >= SIZE * SIZE ? "무승부! 판이 꽉 찼어요." : "무승부! 더 놓아도 오목이 안 돼요.";
         else statusText.textContent = winner === mySide ? "승리! 대단한 한 수였어요 🎉" : "츄링의 승리! 다시 도전해 볼까요?";
@@ -8692,10 +9100,18 @@
     showResultModal(winner, byResign);
   }
 
+  // 자유 대국(AI) 단계 순서: 18급→9단→👑 스페셜 까지는 기존 그대로, 그 뒤에 🏆 스페셜 보스 3단계가 이어진다.
+  function aiFreeNextRankKey(key) {
+    const idx = RANK_ORDER.indexOf(key);
+    if (idx >= 0) return idx < RANK_ORDER.length - 1 ? RANK_ORDER[idx + 1] : null;
+    const bi = BOSS_ORDER.indexOf(key);
+    if (bi >= 0 && bi < BOSS_ORDER.length - 1) return BOSS_ORDER[bi + 1];
+    return null;
+  }
+
   function challengeNextRank() {
-    const idx = RANK_ORDER.indexOf(diff);
-    if (idx < 0 || idx >= RANK_ORDER.length - 1) return;
-    const nextKey = RANK_ORDER[idx + 1];
+    const nextKey = aiFreeNextRankKey(diff);
+    if (!nextKey) return;
     diff = nextKey;
     rankPref = nextKey;
     writePref("omok_pref_rank", nextKey);
@@ -8720,6 +9136,7 @@
       desc = moves.length >= SIZE * SIZE
         ? "225칸이 모두 찼어요. 팽팽한 명승부였어요."
         : "더 이상 놓아도 5목이 완성될 수 없어 자동으로 무승부 처리됐어요.";
+      if (mode === "challenge") desc += " 잠금은 그대로예요. ↺ 다시 도전해 보세요!";
     } else if (mode === "online") {
       if (endedByTimeout) {
         emoji = "⏰";
@@ -8751,19 +9168,47 @@
       if (testActive()) {
         desc += ` 다음 ${testState.results.length + 1}/5판도 AI 상대와 둬요.`;
       }
-    } else {
-      const rk = RANKS[diff] || RANKS[DEFAULT_RANK];
-      const idx = RANK_ORDER.indexOf(diff);
+    } else if (mode === "challenge") {
+      const chIdx = CHALLENGE_ORDER.indexOf(diff);
+      const info = lastChallengeWinInfo && lastChallengeWinInfo.idx === chIdx ? lastChallengeWinInfo : null;
       if (endedByTimeout) {
         emoji = "⏰";
         title = "시간 초과 — 시간패!";
-        desc = "20초 제한시간이 지나 시간패 했어요.";
+        desc = `${turnLimitText()} 제한시간이 지나 시간패 했어요. 잠금은 그대로예요. ↺ 다시 도전해 보세요!`;
+      } else if (resWinner === mySide) {
+        if (chIdx === CHALLENGE_ORDER.length - 1) {
+          emoji = "🏆";
+          title = "🌟 신의 한 수 제패!";
+          desc = `${moves.length}수 만에 ${rankLabel(diff)}를 이겼어요! 🏆 오목 조목 전 단계·스페셜 보스 완전 제패!`;
+        } else if (info && info.unlockedNext) {
+          emoji = "🎉";
+          title = `${rankLabel(diff)} 돌파!`;
+          desc = `${moves.length}수 만에 ${rankLabel(diff)} AI를 이겼어요. 🎉 ${rankLabel(diff)} 돌파! 이제 ${rankLabel(info.nextKey)}에 도전할 수 있어요!`;
+          if (info.nextKey === "sp1") desc += " 👑 스페셜 보스 단계 개방!";
+        } else {
+          emoji = "🎉";
+          title = "승리하셨어요!";
+          desc = `${moves.length}수 만에 ${rankLabel(diff)} AI를 이겼어요. 이미 클리어한 단계예요 — 현재 도전: ${rankLabel(CHALLENGE_ORDER[challengeCurrentIdx()])}`;
+        }
+      } else {
+        emoji = "😅";
+        title = byResign ? "기권하셨어요" : `${rankLabel(diff)} AI의 승리!`;
+        desc = byResign ? "잠금은 그대로예요. ↺ 다시 도전해 보세요!" : `${moves.length}수 만에 5목이 완성됐어요. 잠금은 그대로예요. ↺ 다시 도전해 볼까요?`;
+      }
+    } else {
+      const idx = RANK_ORDER.indexOf(diff);
+      const freeNext = aiFreeNextRankKey(diff);
+      if (endedByTimeout) {
+        emoji = "⏰";
+        title = "시간 초과 — 시간패!";
+        desc = `${turnLimitText()} 제한시간이 지나 시간패 했어요.`;
       } else if (resWinner === mySide) {
         emoji = "🏆";
         title = "승리하셨어요!";
         desc = `${moves.length}수 만에 ${rankLabel(diff)} AI를 이겼어요.`;
         if (idx === RANK_ORDER.length - 1) desc += " 최고 난이도 보스 👑 스페셜을 클리어했어요! 🎉";
-        else if (idx >= 0 && idx < RANK_ORDER.length - 1) desc += ` 다음 단계는 ${rankLabel(RANK_ORDER[idx + 1])}이에요.`;
+        else if (freeNext) desc += ` 다음 단계는 ${rankLabel(freeNext)}이에요.`;
+        else if (diff === "sp3") desc += " 최종 보스 🌟 신의 한 수까지 클리어했어요! 🎉";
       } else {
         emoji = "😅";
         title = byResign ? "기권하셨어요" : `${rankLabel(diff)} AI의 승리!`;
@@ -8777,12 +9222,30 @@
     modalSecondary.onclick = () => modalBackdrop.classList.remove("show");
 
     const diffIdx = RANK_ORDER.indexOf(diff);
+    const freeNextKey = mode === "ai" && resWinner === mySide ? aiFreeNextRankKey(diff) : null;
     if (mode === "online" && !onlineSeated()) {
       modalPrimary.textContent = "새로고침";
       modalPrimary.onclick = () => { modalBackdrop.classList.remove("show"); resyncOnline(true); };
-    } else if (mode === "ai" && resWinner === mySide && diffIdx >= 0 && diffIdx < RANK_ORDER.length - 1) {
-      const nextKey = RANK_ORDER[diffIdx + 1];
-      modalPrimary.textContent = `다음 단계(${rankLabel(nextKey)}) 도전하기 ▶`;
+    } else if (mode === "challenge") {
+      const chIdx = CHALLENGE_ORDER.indexOf(diff);
+      const chInfo = lastChallengeWinInfo && lastChallengeWinInfo.idx === chIdx ? lastChallengeWinInfo : null;
+      if (resWinner === mySide) {
+        const isLast = chIdx === CHALLENGE_ORDER.length - 1;
+        if (!isLast && chInfo && chInfo.nextKey && (chIdx + 1) <= loadUnlockedIdx()) {
+          modalPrimary.textContent = `⚔️ 다음 단계(${rankLabel(chInfo.nextKey)}) 도전`;
+          modalPrimary.onclick = () => { modalBackdrop.classList.remove("show"); challengeSelectStage(chInfo.nextKey, false); };
+          modalSecondary.textContent = "↺ 한 번 더";
+          modalSecondary.onclick = () => { modalBackdrop.classList.remove("show"); resetGame(); };
+        } else {
+          modalPrimary.textContent = "한 판 더";
+          modalPrimary.onclick = () => { modalBackdrop.classList.remove("show"); resetGame(); };
+        }
+      } else {
+        modalPrimary.textContent = "↺ 다시 도전";
+        modalPrimary.onclick = () => { modalBackdrop.classList.remove("show"); resetGame(); };
+      }
+    } else if (mode === "ai" && freeNextKey) {
+      modalPrimary.textContent = `다음 단계(${rankLabel(freeNextKey)}) 도전하기 ▶`;
       modalPrimary.onclick = () => { modalBackdrop.classList.remove("show"); challengeNextRank(); };
     } else if (mode === "test" && testActive()) {
       modalPrimary.textContent = "다음 판";
@@ -8918,7 +9381,7 @@
     }
     undoUsed = true;
     aim = null;
-    const steps = ((mode === "ai" || mode === "test") && moves.length >= 2 && turn === mySide) ? 2 : 1;
+    const steps = ((mode === "ai" || mode === "challenge" || mode === "test") && moves.length >= 2 && turn === mySide) ? 2 : 1;
     let poppedMine = 0;
     const popOne = () => {
       const m = moves.pop();
@@ -8928,9 +9391,9 @@
       return m;
     };
     for (let i = 0; i < steps && moves.length > 0; i++) popOne();
-    // AI 대국 · 5판 테스트: 무르기 뒤에는 항상 내 차례(turn === mySide)로 돌아온다.
+    // AI 대국 · 도전 · 5판 테스트: 무르기 뒤에는 항상 내 차례(turn === mySide)로 돌아온다.
     // (AI가 이긴 수 직후처럼 turn이 AI로 남은 경우 한 수 더 되돌려 내 차례로 맞춘다)
-    if (mode === "ai" || mode === "test") {
+    if (mode === "ai" || mode === "challenge" || mode === "test") {
       let guard = 0;
       while (moves.length > 0 && turn !== mySide && guard++ < 3) popOne();
       if (moves.length === 0) turn = BLACK; // 빈 판은 언제나 흑(선공) 차례
@@ -8943,7 +9406,7 @@
     }
     drawBoard();
     updateUI();
-    if ((mode === "ai" || mode === "test") && isAITurn()) triggerAI();
+    if ((mode === "ai" || mode === "challenge" || mode === "test") && isAITurn()) triggerAI();
     toast("이번 대국 무르기(1회)를 사용했어요.");
   }
 
@@ -10228,6 +10691,7 @@
     disp(moveCount, omok);
     disp(onlinePanel, omok);
     disp(testPanel, omok);
+    disp(challengePanel, omok);
     disp(statsPanel, omok);
     if (alkOn) {
       netBanner.classList.remove("show");
@@ -11319,13 +11783,13 @@
     if (aim) placeStone(aim.r, aim.c);
   });
   btnStartGame.addEventListener("click", () => {
-    if ((mode !== "ai" && mode !== "test") || gameStarted) return;
+    if ((mode !== "ai" && mode !== "challenge" && mode !== "test") || gameStarted) return;
     gameStarted = true;
     aim = null;
     updateUI();
     drawBoard();
     if (isAITurn()) triggerAI();
-    toast("▶ 대국 시작! 한 수 20초 안에 착수해 주세요.");
+    toast(`▶ 대국 시작! 한 수 ${turnLimitText()} 안에 착수해 주세요.`);
     showCharQuote(opponentAvatarId(), "start");
   });
   btnCancelAim.addEventListener("click", () => {
@@ -11457,14 +11921,14 @@
   }
 
   function enterMode(nextMode) {
-    if (nextMode !== "ai" && nextMode !== "online" && nextMode !== "test") nextMode = "ai";
+    if (nextMode !== "ai" && nextMode !== "challenge" && nextMode !== "online" && nextMode !== "test") nextMode = "ai";
     if (rankViewActive() && nextMode !== "online") {
       grankStopPoll();
       leaveRankRoomLocal("idle");
     }
     alkOn = false;
     mode = nextMode;
-    // 온라인 동시 쓰기만 바로 시작 — AI 대국·5판 테스트는 반드시 ▶ 대국 시작 / ▶ N국 시작 대기 카드를 거친다
+    // 온라인 동시 쓰기만 바로 시작 — AI 대국·도전·5판 테스트는 반드시 ▶ 대국 시작 / ▶ N국 시작 대기 카드를 거친다
     gameStarted = mode === "online";
     writePref("omok_pref_mode", mode); // tap-driven only
     rule = RULE;
@@ -11481,6 +11945,12 @@
     } else if (mode === "test") {
       mySide = BLACK;
       diff = testActive() ? testDiffForResults(testState.results) : (testState.final ? testState.final.rankKey : TEST_START_RANK);
+      resetLocalBoard();
+    } else if (mode === "challenge") {
+      // 🏆 도전: 현재 도전 단계(⚔️)를 자동 선택해 ▶ 대국 시작 대기 카드로 연다
+      rankPref = challengeCurrentKey();
+      mySide = sidePref;
+      diff = rankPref;
       resetLocalBoard();
     } else {
       resetLocalBoard();
@@ -11528,6 +11998,27 @@
     aim = null;
     updateUI();
   });
+
+  // 자유 대국(AI)에서도 🏆 스페셜 보스 3단계를 체험할 수 있게 — 해금과 무관하게 선택 가능
+  if (freeBossGroup) {
+    freeBossGroup.addEventListener("click", (e) => {
+      const b = e.target.closest(".seg-btn");
+      if (!b) return;
+      const val = b.dataset.val;
+      if (!RANKS[val] || val === diff) return;
+      diff = val;
+      rankPref = val;
+      writePref("omok_pref_rank", diff);
+      aim = null;
+      updateUI();
+    });
+  }
+
+  // 🏆 도전 도장 깨기 그리드(27단계 + 스페셜 보스 3단계) — 위임 클릭 처리
+  const challengeGridEl = document.getElementById("challengeGrid");
+  const challengeBossGridEl = document.getElementById("challengeBossGrid");
+  if (challengeGridEl) challengeGridEl.addEventListener("click", onChallengeStageClick);
+  if (challengeBossGridEl) challengeBossGridEl.addEventListener("click", onChallengeStageClick);
 
   document.getElementById("sideGroup").addEventListener("click", (e) => {
     const b = e.target.closest(".seg-btn");
@@ -11760,6 +12251,11 @@
   } else if (mode === "test") {
     mySide = BLACK;
     diff = testActive() ? testDiffForResults(testState.results) : (testState.final ? testState.final.rankKey : TEST_START_RANK);
+  } else if (mode === "challenge") {
+    // 🏆 도전: 불러올 때 현재 도전 단계를 자동 선택하고 ▶ 대국 시작 대기 상태로 연다 (저장 쓰기 0회)
+    rankPref = challengeCurrentKey();
+    mySide = sidePref;
+    diff = rankPref;
   } else {
     mySide = sidePref;
     diff = rankPref;
@@ -11943,6 +12439,25 @@
       },
       RANK_ORDER: RANK_ORDER.slice(),
       RANK_ORDER_27: RANK_ORDER_27.slice(),
+      BOSS_ORDER: BOSS_ORDER.slice(),
+      CHALLENGE_ORDER: CHALLENGE_ORDER.slice(),
+      UNLOCKED_RANK_IDX_KEY,
+      challenge() {
+        return JSON.parse(JSON.stringify({
+          order: CHALLENGE_ORDER.slice(),
+          bossOrder: BOSS_ORDER.slice(),
+          unlocked: loadUnlockedIdx(),
+          storedUnlocked: readStoredUnlockedIdx(),
+          currentIdx: challengeCurrentIdx(),
+          currentKey: challengeCurrentKey(),
+          cleared: CHALLENGE_ORDER.filter((k) => loadClearedRanks().has(k)),
+          clearedCount: challengeClearedCount(),
+          total: CHALLENGE_ORDER.length,
+          turnTimeMs: turnTimeLimitMs()
+        }));
+      },
+      challengeSelectStage,
+      turnLimitMs: turnTimeLimitMs,
       RANK_BASE: Object.assign({}, RANK_BASE),
       RANK_TOTAL: RANK_ORDER.length,
       RANKS: JSON.parse(JSON.stringify(RANKS)),
