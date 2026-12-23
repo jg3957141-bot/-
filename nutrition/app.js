@@ -377,6 +377,17 @@
           '</div></div>';
       }
       var panelId = "recipe-" + f.id + "-" + i;
+      // 무료 실제 요리 사진(Wikimedia Commons) — 없거나 로딩 실패하면 🍳 아이콘으로 폴백
+      var img = typeof rec.img === "string" ? rec.img : "";
+      var credit = typeof rec.imgCredit === "string" ? rec.imgCredit : "";
+      var thumb = img
+        ? '<span class="dish-thumb"><span class="dish-thumb-fb" aria-hidden="true">🍳</span><img src="' + esc(img) + '" alt="" width="52" height="52" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.classList.add(\'is-fail\')"></span>'
+        : '<span class="dish-thumb no-img"><span class="dish-thumb-fb" aria-hidden="true">🍳</span></span>';
+      var photo = img
+        ? '<div class="dish-photo"><span class="dish-photo-fb" aria-hidden="true">🍳</span><img src="' + esc(img) + '" alt="' + esc(name) + ' 사진" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.classList.add(\'is-fail\')"></div>' +
+          '<p class="dish-credit">사진: ' + esc(credit || "Wikimedia Commons") + '</p>'
+        : '';
+      var ytHref = "https://www.youtube.com/results?search_query=" + encodeURIComponent(name + " 레시피");
       var ings = (rec.ingredients || []).map(function (g) {
         return '<li>' + esc(g) + '</li>';
       }).join("");
@@ -387,7 +398,7 @@
       var meta = [rec.time, rec.level].filter(function (x) { return !!x; }).map(esc).join(" · ");
       return '<div class="dish">' +
         '<button class="dish-toggle" type="button" aria-expanded="false" aria-controls="' + esc(panelId) + '">' +
-          '<span class="dish-ico" aria-hidden="true">🍳</span>' +
+          thumb +
           '<span class="dish-head">' +
             '<span class="dish-name">' + esc(name) + '</span>' +
             (tip ? '<span class="dish-tip">' + esc(tip) + '</span>' : '') +
@@ -398,6 +409,7 @@
           '</span>' +
         '</button>' +
         '<div class="dish-panel" id="' + esc(panelId) + '" hidden>' +
+          photo +
           '<div class="recipe-block">' +
             '<p class="recipe-label">재료</p>' +
             '<ul class="ing-list">' + ings + '</ul>' +
@@ -407,6 +419,7 @@
             '<ol class="step-list">' + steps + '</ol>' +
           '</div>' +
           (tip ? '<p class="recipe-tip"><span aria-hidden="true">💡</span> 팁 · ' + esc(tip) + '</p>' : '') +
+          '<a class="recipe-yt-btn" href="' + ytHref + '" target="_blank" rel="noopener noreferrer"><span class="yt-ico" aria-hidden="true">▶</span>유튜브 레시피 영상 보기</a>' +
         '</div>' +
       '</div>';
     }).join("");

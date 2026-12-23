@@ -1,7 +1,7 @@
 /* ==========================================================================
-   식탁 백과 — 독립 서비스 워커 (nutrition-v11 · 네트워크 우선)
+   식탁 백과 — 독립 서비스 워커 (nutrition-v12 · 네트워크 우선)
    - scope: ./nutrition/ 안에서만 동작 (피키 오락실 SW와 캐시·범위 분리)
-   - 모든 캐시 조회는 nutrition-v11 캐시 안에서만 한다.
+   - 모든 캐시 조회는 nutrition-v12 캐시 안에서만 한다.
      (상위 오락실 SW가 같은 출처의 /nutrition/ 파일을 자기 캐시에 넣어 둬도
       그 오래된 사본을 읽지 않도록)
    - 활성화 시 같은 앱의 구버전 캐시(nutrition-*)는 통째로 삭제하고,
@@ -12,7 +12,7 @@
      오프라인/실패 시에만 캐시 폴백
    - 이미지(icons/*): 캐시 우선
    ========================================================================== */
-const CACHE_NAME = "nutrition-v11";
+const CACHE_NAME = "nutrition-v12";
 const SCOPE = self.registration.scope;
 const SCOPE_PATH = new URL(SCOPE).pathname;
 
@@ -38,7 +38,7 @@ function isImage(url) {
   return url.pathname.startsWith(SCOPE_PATH + "icons/");
 }
 
-// ?v=11 같은 버전 쿼리스트링은 떼고 경로만으로 캐시에 저장한다.
+// ?v=12 같은 버전 쿼리스트링은 떼고 경로만으로 캐시에 저장한다.
 function cacheKeyFor(url) {
   const u = new URL(url, self.location.href);
   return u.origin + u.pathname;
@@ -140,6 +140,8 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
 
   const url = new URL(req.url);
+  // 외부 출처(추천 요리 사진 upload.wikimedia.org 등)는 프리캐시·캐시에 넣지 않고
+  // 네트워크 패스스루 — 오프라인이면 <img> onerror로 🍳 아이콘 폴백.
   if (url.origin !== self.location.origin) return;
   // 이 앱의 범위(/nutrition/) 밖 요청은 건드리지 않는다.
   if (!url.pathname.startsWith(SCOPE_PATH)) return;
