@@ -383,7 +383,7 @@
     .tn-scene {
       position: relative; width: 100%; aspect-ratio: 16 / 9.4; container-type: inline-size;
       overflow: hidden; border-radius: 18px; background: #020a10; isolation: isolate;
-      --dl: 35%; --dr: 65%; --dt: 12%; --db: 72%;
+      --dl: 35%; --dr: 65%; --dt: 12%; --db: 72%; --wb: 76%;
       --tn1: var(--sc1, #2ee6c5); --tn2: var(--sc3, var(--sc1, #2ee6c5));
       --tn-glow: var(--sc-glow, rgba(46, 230, 197, .55));
       box-shadow: 0 0 0 1px rgba(120, 220, 255, .16), 0 18px 44px rgba(0, 0, 0, .55);
@@ -410,26 +410,26 @@
         linear-gradient(180deg, #0c2c33 0%, #082028 55%, #04141c 100%);
     }
     .tn-floor {
-      clip-path: polygon(0 100%, 100% 100%, var(--dr) var(--db), var(--dl) var(--db));
+      clip-path: polygon(0 var(--wb), var(--dl) var(--db), var(--dr) var(--db), 100% var(--wb), 100% 100%, 0 100%);
       background:
-        radial-gradient(58% 74% at 50% 20%, rgba(190, 220, 255, .30), transparent 70%),
+        radial-gradient(46% 60% at 50% 10%, rgba(190, 220, 255, .32), transparent 70%),
         radial-gradient(1px 1px at 50% 50%, rgba(255, 255, 255, .22) .5px, transparent 1.1px),
-        linear-gradient(180deg, #263650 0%, #3f5170 30%, #5d6f8f 68%, #4a5a78 100%);
+        linear-gradient(180deg, #2a3a55 0%, #3f5170 32%, #5b6d8d 68%, #43536f 100%);
       background-size: auto, 1.8cqw 1.8cqw, auto;
     }
     .tn-wall-l {
-      clip-path: polygon(0 0, var(--dl) var(--dt), var(--dl) var(--db), 0 100%);
+      clip-path: polygon(0 0, var(--dl) var(--dt), var(--dl) var(--db), 0 var(--wb));
       background:
         repeating-linear-gradient(0deg, rgba(255, 255, 255, .05) 0 1px, transparent 1px 1.8cqw),
         repeating-linear-gradient(90deg, rgba(255, 255, 255, .05) 0 1px, transparent 1px 1.8cqw),
-        linear-gradient(90deg, var(--tn1) -24%, #0e3c48 16%, #0a2530 42%, #081a24 68%, #050e14 100%);
+        linear-gradient(90deg, var(--tn1) 0%, #12525c 6%, #0a2b36 15%, #061a22 26%, #041016 37%);
     }
     .tn-wall-r {
-      clip-path: polygon(100% 0, var(--dr) var(--dt), var(--dr) var(--db), 100% 100%);
+      clip-path: polygon(100% 0, var(--dr) var(--dt), var(--dr) var(--db), 100% var(--wb));
       background:
         repeating-linear-gradient(0deg, rgba(255, 255, 255, .05) 0 1px, transparent 1px 1.8cqw),
         repeating-linear-gradient(90deg, rgba(255, 255, 255, .05) 0 1px, transparent 1px 1.8cqw),
-        linear-gradient(270deg, var(--tn1) -24%, #0e3c48 16%, #0a2530 42%, #081a24 68%, #050e14 100%);
+        linear-gradient(270deg, var(--tn1) 0%, #12525c 6%, #0a2b36 15%, #061a22 26%, #041016 37%);
     }
     .tn-lines { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; overflow: visible; }
     .tn-lines .tn-edge { fill: none; stroke: var(--tn1); stroke-width: 3.2px; vector-effect: non-scaling-stroke; opacity: .75; filter: drop-shadow(0 0 4px var(--tn1)); }
@@ -438,12 +438,13 @@
     .rv-walkout.on .tn-lines .tn-laser { animation: tnLaserOn .6s .25s ease-out both; }
     @keyframes tnLaserOn { 0% { opacity: 0; } 40% { opacity: .35; } 55% { opacity: 1; } 70% { opacity: .5; } 100% { opacity: 1; } }
     .tn-side {
-      position: absolute; top: 4.5cqw; width: 33cqw; height: 48cqw; z-index: 2;
+      position: absolute; top: 4cqw; width: 31cqw; height: 47cqw; z-index: 2;
       display: flex; flex-direction: column; align-items: center; justify-content: flex-start; pointer-events: none;
     }
-    .tn-side-l { left: -1.5cqw; transform-origin: 100% 50%; transform: perspective(52cqw) rotateY(27deg); }
-    .tn-side-r { right: -1.5cqw; transform-origin: 0% 50%; transform: perspective(52cqw) rotateY(-27deg); }
-    .tn-board { width: 100%; display: flex; flex-direction: column; align-items: center; gap: .7cqw; padding: 0 1.5cqw; position: relative; }
+    .tn-side-l { left: 2.4cqw; transform-origin: 100% 50%; transform: perspective(50cqw) rotateY(26deg); }
+    .tn-side-r { right: 2.4cqw; transform-origin: 0% 50%; transform: perspective(50cqw) rotateY(-26deg); }
+    .tn-board { width: 100%; display: flex; flex-direction: column; align-items: center; gap: .7cqw; padding: 1.2cqw 1.2cqw 1.6cqw; position: relative;
+      background: linear-gradient(180deg, rgba(4, 16, 22, .42), rgba(3, 10, 16, .26)); border-radius: 1.8cqw; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .05); }
     .tn-crest { height: 5.4cqw; width: auto; max-width: 11cqw; object-fit: contain; filter: drop-shadow(0 0 1.2cqw var(--tn-glow)); }
     .tn-crest[hidden] { display: none; }
     .tn-ovr { font-size: 10.4cqw; line-height: 1; font-weight: 900; letter-spacing: -.15cqw; color: #ffffff; text-shadow: 0 0 .8cqw var(--tn-glow), 0 0 2.4cqw var(--tn-glow), 0 .25cqw 0 rgba(0, 20, 24, .65); }
@@ -455,14 +456,16 @@
     .tn-stat span { display: block; font-size: 1.8cqw; font-weight: 800; color: rgba(222, 242, 255, .8); letter-spacing: .02cqw; line-height: 1.15; }
     .tn-stat b { display: block; font-size: 4.1cqw; font-weight: 900; color: #fff; line-height: 1.05; text-shadow: 0 0 .8cqw var(--tn-glow); }
     .tn-ticker {
-      position: absolute; left: 0; right: 0; bottom: 1.6cqw; height: 4.9cqw; overflow: hidden;
-      display: flex; align-items: center; white-space: nowrap; padding: 0 1.2cqw;
+      position: absolute; z-index: 4; height: 4.4cqw; overflow: hidden;
+      display: flex; align-items: center; white-space: nowrap; padding: 0 1cqw;
       background: linear-gradient(90deg, var(--tn2), var(--tn1));
-      box-shadow: 0 0 1.4cqw var(--tn-glow), inset 0 0 .5cqw rgba(255, 255, 255, .45);
-      color: #031c1a; font-weight: 900; font-size: 2.7cqw; letter-spacing: .25cqw;
+      box-shadow: 0 0 1.2cqw var(--tn-glow), inset 0 0 .4cqw rgba(255, 255, 255, .45);
+      color: #031c1a; font-weight: 900; font-size: 2.4cqw; letter-spacing: .2cqw;
     }
-    .tn-ticker-l { transform: skewY(-5.5deg); }
-    .tn-ticker-r { transform: skewY(5.5deg); }
+    .tn-ticker-l { left: 0; top: calc(var(--wb) - 7.5%); width: var(--dl); border-radius: 0 1cqw 1cqw 0;
+      transform-origin: left bottom; transform: perspective(46cqw) rotateY(20deg) skewY(-3.5deg); }
+    .tn-ticker-r { right: 0; top: calc(var(--db) - 7.5%); width: calc(100% - var(--dr)); border-radius: 1cqw 0 0 1cqw;
+      transform-origin: right bottom; transform: perspective(46cqw) rotateY(-20deg) skewY(3.5deg); }
     .tn-arch {
       position: absolute; left: var(--dl); top: var(--dt); width: calc(var(--dr) - var(--dl)); height: calc(var(--db) - var(--dt));
       z-index: 5; display: flex; align-items: center; justify-content: center;
@@ -868,16 +871,17 @@
       .rv-grid { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
     }
     @media (max-width: 640px) {
-      .tn-scene { aspect-ratio: 16 / 12.2; --dl: 31%; --dr: 69%; --dt: 10%; --db: 67%; }
-      .tn-side { top: 2.5cqw; width: 30.5cqw; height: 46cqw; }
-      .tn-side-l { left: -1cqw; transform: perspective(46cqw) rotateY(30deg); }
-      .tn-side-r { right: -1cqw; transform: perspective(46cqw) rotateY(-30deg); }
+      .tn-scene { aspect-ratio: 16 / 12.2; --dl: 31%; --dr: 69%; --dt: 10%; --db: 67%; --wb: 71%; }
+      .tn-side { top: 2cqw; width: 29cqw; height: 45cqw; }
+      .tn-side-l { left: 1.2cqw; transform: perspective(44cqw) rotateY(27deg); }
+      .tn-side-r { right: 1.2cqw; transform: perspective(44cqw) rotateY(-27deg); }
       .tn-ovr { font-size: 11.4cqw; }
       .tn-val { font-size: 5.4cqw; }
       .tn-lbl { font-size: 2.6cqw; }
       .tn-stat span { font-size: 2.3cqw; }
       .tn-stat b { font-size: 4.9cqw; }
-      .tn-ticker { font-size: 3cqw; height: 5.4cqw; bottom: 1cqw; }
+      .tn-ticker { font-size: 3cqw; height: 5.4cqw; }
+      .tn-ticker-l, .tn-ticker-r { top: calc(var(--db) - 9%); }
       .tn-card { width: 26cqw; }
       .tn-note { font-size: 2.2cqw; }
       .tn-arch { border-width: 1cqw; }
@@ -1021,8 +1025,8 @@
               <line class="tn-rail" x1="0" y1="4" x2="1000" y2="4"/>
               <polyline class="tn-edge" points="0,6 350,72"/>
               <polyline class="tn-edge" points="1000,6 650,72"/>
-              <polyline class="tn-edge" points="0,596 350,432"/>
-              <polyline class="tn-edge" points="1000,596 650,432"/>
+              <polyline class="tn-edge" points="0,456 350,432"/>
+              <polyline class="tn-edge" points="1000,456 650,432"/>
               <line class="tn-laser" x1="50" y1="598" x2="352" y2="430"/>
               <line class="tn-laser" x1="950" y1="598" x2="648" y2="430"/>
             </svg>
@@ -1034,7 +1038,6 @@
                 <div class="tn-val" id="tn-val-l">0억</div>
                 <div class="tn-chev" aria-hidden="true">› › ›</div>
               </div>
-              <div class="tn-ticker tn-ticker-l" id="tn-ticker-l" aria-hidden="true"></div>
             </div>
             <div class="tn-side tn-side-r">
               <div class="tn-board">
@@ -1042,8 +1045,9 @@
                 <div class="tn-ovr" id="tn-ovr-r">0</div>
                 <div class="tn-stats" id="tn-stats"></div>
               </div>
-              <div class="tn-ticker tn-ticker-r" id="tn-ticker-r" aria-hidden="true"></div>
             </div>
+            <div class="tn-ticker tn-ticker-l" id="tn-ticker-l" aria-hidden="true"></div>
+            <div class="tn-ticker tn-ticker-r" id="tn-ticker-r" aria-hidden="true"></div>
             <div class="tn-arch">
               <div class="tn-card" id="tn-card"></div>
             </div>
