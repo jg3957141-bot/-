@@ -1168,7 +1168,16 @@
     <div class="sale-stamp" id="sale-stamp">📅 <b>기준일: 2026-12-23</b> · 기한 지난 패키지는 자동 제외</div>
     <div class="sale-banner" id="sale-banner" role="status">⚠️ 판매 기한이 지난 패키지는 목록에서 자동 제외됩니다 · 새 패키지 확인 필요 (갱신 요청 가능)</div>
 
+    <!-- v8 스페셜 모드 탭 (열쇠 상점 · 49칸 루돌프 · 15칸 뽑기) -->
+    <nav class="special-tabs" id="special-tabs" role="tablist" aria-label="시뮬레이터 모드">
+      <button type="button" role="tab" data-tab="pack" class="on" aria-selected="true"><span class="st-ico">📦</span><span class="st-txt">카드팩</span></button>
+      <button type="button" role="tab" data-tab="keyshop" aria-selected="false" data-special="keyshop"><span class="st-ico">🔑</span><span class="st-txt">열쇠 상점</span></button>
+      <button type="button" role="tab" data-tab="rudolph" aria-selected="false" data-special="rudolph"><span class="st-ico">🎰</span><span class="st-txt">49칸 루돌프</span></button>
+      <button type="button" role="tab" data-tab="lucky15" aria-selected="false" data-special="lucky15"><span class="st-ico">🎯</span><span class="st-txt">15칸 뽑기</span></button>
+    </nav>
+
     <main>
+     <div id="tab-pack" class="tab-panel" data-tab-panel="pack">
       <div class="sec-head">
         <h2>📦 패키지 선택</h2>
         <span class="hint">카드를 누르면 선택 · <span id="pack-count"></span></span>
@@ -1244,6 +1253,12 @@
         <b>출처</b> · 넥슨 공지 「[12/23(수) 갱신] 12월 유료화 상품 판매 안내」 · 넥슨 확률형 아이템 공시 · 피온랩(fconlab.com) 비공식 시세 집계(2026-12-23 12:07 시세 / 12:04 확률 공시) · NEXON Open API 메타데이터(시즌 배지·선수 메타).<br>
         <b>안내</b> · Data based on NEXON Open API. Top Price 선수팩은 개봉 시점 기준가 순위로 선수가 정해지며, 개별 확률은 공시 반올림값을 정규화해 반영했습니다. 일부 수치는 참고가이며 실제 결과·시세와 다를 수 있습니다. 선수 사진·시즌 배지는 넥슨 공식 CDN URL을 그대로 참조하고(이미지 복사·재호스팅 없음), 카드 프레임은 오리지널로 제작한 비공식 팬 시뮬레이터입니다. 실제 결제나 게임 재화와는 무관합니다.
       </p>
+     </div><!-- /tab-pack -->
+
+     <!-- v8 스페셜 모드 패널 (special.js가 렌더) -->
+     <section id="tab-keyshop" class="tab-panel" data-tab-panel="keyshop" aria-label="DERBY 프리미엄 열쇠 상점" hidden></section>
+     <section id="tab-rudolph" class="tab-panel" data-tab-panel="rudolph" aria-label="루돌프의 비밀 상점 49칸" hidden></section>
+     <section id="tab-lucky15" class="tab-panel" data-tab-panel="lucky15" aria-label="행운의 15칸 뽑기" hidden></section>
     </main>
   </div>
 
@@ -1257,7 +1272,7 @@
       <div class="rv-phase-pack" id="rv-pack">
         <div class="rv-charge" aria-hidden="true"></div>
         <div class="pack3d">
-          <img class="pack3d-art" id="rv-pack-art" src="packs/p210.png?v=7" alt="" decoding="async">
+          <img class="pack3d-art" id="rv-pack-art" src="packs/p210.png?v=8" alt="" decoding="async">
         </div>
         <div class="pack-title" id="rv-pack-name">OPENING</div>
         <p class="rv-tip">패키지를 여는 중…<br><span>화면을 탭하거나 우측 상단 ⏭ 스킵으로 바로 결과 보기 ▶</span></p>
@@ -1430,8 +1445,9 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js?v=7"></script>
-  <script src="engine.js?v=7"></script>
+  <script src="data.js?v=8"></script>
+  <script src="engine.js?v=8"></script>
+  <script src="special.js?v=8"></script>
   <script>
   (function () {
     "use strict";
@@ -1752,7 +1768,7 @@
       p140: ["spt", "26fsl", "ptg", "tk"],
       p135: ["wg", "25ucl", "26hr"]
     };
-    function packArtSrc(p) { return "packs/" + encodeURIComponent(p.id) + ".png?v=7"; }
+    function packArtSrc(p) { return "packs/" + encodeURIComponent(p.id) + ".png?v=8"; }
     function packSeasonHTML(p) {
       var codes = PACK_SEASONS[p.id] || [];
       if (!codes.length) return "";
@@ -2751,6 +2767,13 @@
     }
     renderAll();
     setInterval(function () { refreshSaleUI(); }, 60000);
+
+    /* ---------- v8 스페셜 모드 (열쇠 상점 · 49칸 루돌프 · 15칸 뽑기) ---------- */
+    if (window.FCPSSpecial && window.FCPSSpecial.createUI) {
+      var spUI = window.FCPSSpecial.createUI();
+      spUI.init({ toast: toast, sfx: sfx, fmtBP: fmtBP, fmtFC: fmtFC });
+      window.FCPS_SPECIAL_UI = spUI;
+    }
 
     /* ---------- PWA 서비스 워커 ---------- */
     if ("serviceWorker" in navigator) {
