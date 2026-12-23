@@ -1,17 +1,17 @@
 /* ==========================================================================
-   FC 카드팩 시뮬레이터 — 단독 서비스 워커 (fc-pack-sim-v3 · 네트워크 우선)
+   FC 카드팩 시뮬레이터 — 단독 서비스 워커 (fc-pack-sim-v4 · 네트워크 우선)
    - scope: ./games/fc-pack-sim/ 안에서만 동작 (피키 오락실 SW와 캐시·범위 분리)
-   - 모든 캐시 조회는 fc-pack-sim-v3 캐시 안에서만 한다.
+   - 모든 캐시 조회는 fc-pack-sim-v4 캐시 안에서만 한다.
      (상위 오락실 SW가 같은 출처의 /games/fc-pack-sim/ 파일을 자기 캐시에 넣어 둬도
       그 오래된 사본을 읽지 않도록)
    - 활성화 시 같은 앱의 구버전 캐시(fc-pack-sim-*)는 통째로 삭제하고,
      다른 앱 캐시에 섞여 들어간 /games/fc-pack-sim/ 범위 항목만 골라 정리한다.
-   - 설치 시 핵심 파일(data.js·engine.js·아이콘 포함) 프리캐시 → 오프라인에서도 앱 열림
+   - 설치 시 핵심 파일(data.js·engine.js·아이콘·패키지 팩 그림 8종 포함) 프리캐시 → 오프라인에서도 앱 열림
    - 페이지 이동·앱 코드(index.html, data.js, engine.js, manifest): 네트워크 우선
      — 온라인이면 항상 최신본을 받아 쓰고 성공 시 캐시 갱신, 실패 시에만 캐시 폴백
-   - 이미지(icons/*): 캐시 우선
+   - 이미지(icons/*, packs/*): 캐시 우선
    ========================================================================== */
-const CACHE_NAME = "fc-pack-sim-v3";
+const CACHE_NAME = "fc-pack-sim-v4";
 const SCOPE = self.registration.scope;
 const SCOPE_PATH = new URL(SCOPE).pathname;
 
@@ -23,7 +23,15 @@ const PRECACHE_URLS = [
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
-  "./icons/icon-maskable-512.png"
+  "./icons/icon-maskable-512.png",
+  "./packs/p210.png",
+  "./packs/p140.png",
+  "./packs/p135.png",
+  "./packs/banban1.png",
+  "./packs/banban3.png",
+  "./packs/box11.png",
+  "./packs/sugar1.png",
+  "./packs/sugar5.png"
 ];
 
 function inScope(url) {
@@ -31,7 +39,7 @@ function inScope(url) {
 }
 
 function isImage(url) {
-  return url.pathname.startsWith(SCOPE_PATH + "icons/");
+  return url.pathname.startsWith(SCOPE_PATH + "icons/") || url.pathname.startsWith(SCOPE_PATH + "packs/");
 }
 
 // ?v=1 같은 버전 쿼리스트링은 떼고 경로만으로 캐시에 저장한다.
