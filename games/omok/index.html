@@ -274,6 +274,7 @@
       inset 0 2px 3px rgba(255, 224, 178, 0.28),
       inset 0 -3px 6px rgba(0, 0, 0, 0.35);
     touch-action: manipulation;
+    overscroll-behavior-x: none;
   }
 
   /* 오목판 캔버스 + 오버레이 영역 (액션 바는 이 영역 밖·아래라 절대 가리지 않는다) */
@@ -497,13 +498,27 @@
   }
 
   /* Aim confirm button */
+  /* 바둑판 안쪽 하단 착수 확인 바: 취소 | 여기에 착수 ⚫ (aim 겨냥 중에만 표시) */
   .place-bar {
     display: none;
+    width: 100%;
     gap: 8px;
+    padding: 2px 12px 0;
+    touch-action: manipulation;
+    overscroll-behavior-x: none;
   }
   .place-bar.show {
     display: grid;
-    grid-template-columns: 1fr 2fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: stretch;
+  }
+  .place-bar .btn {
+    min-width: 0;
+    min-height: 44px;
+    padding: 0 8px;
+    white-space: nowrap;
+    touch-action: manipulation;
+    overscroll-behavior-x: none;
   }
 
   /* Side / controls */
@@ -551,6 +566,10 @@
   @media (max-width: 360px) {
     .board-inner-actions { gap: 4px; padding: 4px 4px 5px; }
     .board-inner-actions .btn { min-height: 40px; padding: 0 4px; font-size: 12px; gap: 3px; }
+  }
+  @media (max-width: 360px) {
+    .place-bar { padding: 2px 10px 0; gap: 6px; }
+    .place-bar .btn { font-size: 13px; padding: 0 6px; }
   }
 
   .btn {
@@ -2796,6 +2815,10 @@
         </div>
       </div>
       </div>
+      <div class="place-bar" id="placeBar" role="group" aria-label="착수 확인">
+        <button class="btn" id="btnCancelAim" type="button">취소</button>
+        <button class="btn primary" id="btnConfirmAim" type="button">여기에 착수 ⚫</button>
+      </div>
       <div class="board-inner-actions" id="boardInnerActions" role="group" aria-label="대국 조작">
         <button class="btn" id="btnUndo" type="button" disabled>↶ 무르기</button>
         <button class="btn" id="btnNewGame" type="button">＋ 새 대국</button>
@@ -2832,10 +2855,6 @@
       <div class="turn-timer-track"><div class="turn-timer-fill" id="turnTimerFill"></div></div>
     </div>
 
-    <div class="place-bar" id="placeBar">
-      <button class="btn" id="btnCancelAim" type="button">취소</button>
-      <button class="btn primary" id="btnConfirmAim" type="button">여기에 착수 ⚫</button>
-    </div>
   </section>
 
   <aside class="side-zone">

@@ -13,7 +13,7 @@
    - Firebase Realtime Database 등 외부 API(firebasedatabase.app·firebaseio.com 등)는
      서비스 워커가 절대 가로채거나 캐시하지 않고 브라우저 기본 네트워크로 바로 보낸다.
    ========================================================================== */
-const CACHE_NAME = "omok-jomok-v3";
+const CACHE_NAME = "omok-jomok-v4";
 const SCOPE = self.registration.scope;
 const SCOPE_PATH = new URL(SCOPE).pathname;
 
