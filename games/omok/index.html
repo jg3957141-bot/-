@@ -257,13 +257,15 @@
     white-space: nowrap;
   }
 
-  /* Board frame */
+  /* Board frame — 바둑판(정사각 캔버스) + 안쪽 하단 액션 바(무르기·새 대국·기권) */
   .board-frame {
     position: relative;
     width: 100%;
     max-width: 600px;
     margin: 0 auto;
-    aspect-ratio: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
     padding: 8px;
     border-radius: 16px;
     background: linear-gradient(145deg, #8B5D33 0%, #5B391C 100%);
@@ -272,6 +274,15 @@
       inset 0 2px 3px rgba(255, 224, 178, 0.28),
       inset 0 -3px 6px rgba(0, 0, 0, 0.35);
     touch-action: manipulation;
+  }
+
+  /* 오목판 캔버스 + 오버레이 영역 (액션 바는 이 영역 밖·아래라 절대 가리지 않는다) */
+  .canvas-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 9px;
+    overflow: hidden;
   }
 
   canvas#board {
@@ -286,7 +297,7 @@
   /* ▶ 대국 시작 전 대기 오버레이 (호두나무·한지 다크 톤) */
   .start-overlay {
     position: absolute;
-    inset: 8px;
+    inset: 0;
     z-index: 3;
     display: none;
     align-items: flex-start;
@@ -502,10 +513,44 @@
     gap: 10px;
   }
 
-  .controls-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
+  /* 바둑판 안쪽 하단 통합 액션 바: ↶ 무르기 · ＋ 새 대국 · 🏳 기권 */
+  .board-inner-actions {
+    display: flex;
+    align-items: stretch;
+    gap: 6px;
+    width: 100%;
+    padding: 5px 6px 6px;
+    border-radius: 10px;
+    background: rgba(24, 16, 10, 0.3);
+    border: 1px solid rgba(242, 214, 162, 0.24);
+    box-shadow: inset 0 1px 0 rgba(255, 232, 190, 0.12);
+  }
+
+  .board-inner-actions .btn {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 42px;
+    padding: 0 6px;
+    border-radius: 10px;
+    border-color: rgba(242, 214, 162, 0.32);
+    background: linear-gradient(180deg, rgba(255, 232, 190, 0.14) 0%, rgba(24, 16, 10, 0.32) 100%);
+    color: var(--ivory);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    gap: 4px;
+  }
+
+  .board-inner-actions .btn.danger {
+    color: #FF9C92;
+    border-color: rgba(224, 83, 71, 0.4);
+    background: linear-gradient(180deg, rgba(224, 83, 71, 0.22) 0%, rgba(120, 36, 30, 0.3) 100%);
+  }
+
+  @media (max-width: 360px) {
+    .board-inner-actions { gap: 4px; padding: 4px 4px 5px; }
+    .board-inner-actions .btn { min-height: 40px; padding: 0 4px; font-size: 12px; gap: 3px; }
   }
 
   .btn {
@@ -1000,7 +1045,7 @@
   /* 바둑판 정중앙 매칭 대기 카드(queueing): 반투명 블러 + 경과 시간 + 큼직한 ✖ 매칭 취소 */
   .grank-queue-overlay {
     position: absolute;
-    inset: 8px;
+    inset: 0;
     z-index: 4;
     display: none;
     align-items: center;
@@ -2697,6 +2742,7 @@
     </div>
 
     <div class="board-frame">
+      <div class="canvas-wrap">
       <canvas id="board" width="900" height="900" aria-label="15×15 오목판"></canvas>
       <div class="start-overlay" id="startOverlay" role="region" aria-labelledby="startTitle">
         <div class="start-card">
@@ -2748,6 +2794,12 @@
           </div>
           <button class="grank-overlay-cancel" id="btnGRankOverlayCancel" type="button">✖ 매칭 취소</button>
         </div>
+      </div>
+      </div>
+      <div class="board-inner-actions" id="boardInnerActions" role="group" aria-label="대국 조작">
+        <button class="btn" id="btnUndo" type="button" disabled>↶ 무르기</button>
+        <button class="btn" id="btnNewGame" type="button">＋ 새 대국</button>
+        <button class="btn danger" id="btnResign" type="button" disabled>🏳 기권</button>
       </div>
     </div>
 
@@ -2819,11 +2871,6 @@
         <div class="challenge-boss-grid" id="challengeBossGrid" aria-label="스페셜 보스 3단계"></div>
       </div>
       <div class="hint-line" style="text-align:left;">한 단계를 이기면 다음 단계가 열려요! 클리어한 단계는 ✅ 언제든 재도전 · 잠긴 단계는 이전 단계를 먼저 이겨 주세요. 렌주룰(흑 금수) · 한 수 20초(⚡ 10초 / 🌟 15초) · 무르기 1회.</div>
-    </div>
-    <div class="controls-grid" id="controlsGrid">
-      <button class="btn" id="btnUndo" type="button" disabled>↩ 무르기</button>
-      <button class="btn" id="btnNewGame" type="button">🔄 새 대국</button>
-      <button class="btn danger" id="btnResign" type="button" disabled>기권</button>
     </div>
     <button class="btn save-code-btn" id="btnSaveCode" type="button">💾 저장 코드</button>
     <button class="btn save-code-btn kifu-open-btn" id="btnKifu" type="button">📜 기보 (0)</button>
@@ -8766,20 +8813,20 @@
     moveCount.textContent = `${moves.length}수`;
     if (mode === "online") {
       if (rankView) {
-        btnUndo.textContent = "↩ 무르기";
+        btnUndo.textContent = "↶ 무르기";
         btnUndo.disabled = true;
         btnResign.disabled = !rankCanResign();
         btnNewGame.disabled = true;
       } else {
         const onlineUsed = !!(onlineUndoGameId && onlineUndoGameId === NET.gameId);
-        btnUndo.textContent = onlineUsed ? "↩ 무르기 (0/1)" : "↩ 무르기";
+        btnUndo.textContent = onlineUsed ? "↶ 무르기 (0/1)" : "↶ 무르기";
         btnUndo.disabled = !onlineCanUndo();
         btnResign.disabled = !onlineCanResign();
         btnNewGame.disabled = !onlineSeated() || !gameOver;
       }
     } else {
       btnNewGame.disabled = !gameOver;
-      btnUndo.textContent = undoUsed ? "↩ 무르기 (0/1)" : "↩ 무르기";
+      btnUndo.textContent = undoUsed ? "↶ 무르기 (0/1)" : "↶ 무르기";
       if (mode === "test") {
         btnUndo.disabled = undoUsed || aiThinking || moves.length === 0 || gameOver;
       } else {
@@ -10166,7 +10213,7 @@
 
   // DOM
   const playersRow = document.getElementById("playersRow");
-  const controlsGrid = document.getElementById("controlsGrid");
+  const boardInnerActions = document.getElementById("boardInnerActions");
   const alkPanel = document.getElementById("alkPanel");
   const alkInfoBar = document.getElementById("alkInfoBar");
   const alkStoneCount = document.getElementById("alkStoneCount");
@@ -10682,7 +10729,7 @@
     const omok = !alkOn;
     const disp = function (el, show) { if (el) el.style.display = show ? "" : "none"; };
     disp(playersRow, omok);
-    disp(controlsGrid, omok);
+    disp(boardInnerActions, omok);
     disp(btnSaveCode, omok);
     disp(btnKifu, omok);
     disp(settingsPanel, omok);
