@@ -4,6 +4,36 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>오목 대국</title>
+<meta name="description" content="AI 28단계 오목 대국, 전 세계 실시간 랜덤 매칭 18급 랭크전, 9 vs 9 알까기 아이템전!">
+<meta name="theme-color" content="#2A2018">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="오목 조목">
+<meta property="og:title" content="오목 조목 — 오목 · 9v9 알까기">
+<meta property="og:description" content="AI 28단계, 전 세계 실시간 랜덤 매칭 18급 랭크전, 9 vs 9 알까기 아이템전!">
+<meta property="og:url" content="https://jg3957141-bot.github.io/-/games/omok/">
+<meta property="og:image" content="https://jg3957141-bot.github.io/-/games/omok/icons/icon-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="나무 바둑판 위의 오목 조목 로고">
+<meta property="og:locale" content="ko_KR">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="오목 조목 — 오목 · 9v9 알까기">
+<meta name="twitter:description" content="AI 28단계, 전 세계 실시간 랜덤 매칭 18급 랭크전, 9 vs 9 알까기 아이템전!">
+<meta name="twitter:image" content="https://jg3957141-bot.github.io/-/games/omok/icons/icon-512.png">
+<meta name="twitter:image:alt" content="나무 바둑판 위의 오목 조목 로고">
+
+<!-- PWA (오목 조목 단독 설치) -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="오목 조목">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<link rel="icon" type="image/png" href="./icons/icon-192.png">
 <style>
   /*
    * Look direction (own-look):
@@ -11971,6 +12001,33 @@
       undoMove
     };
   }
+})();
+
+/* PWA: 오목 조목 단독 서비스 워커 — GitHub Pages(https)에서만 등록한다.
+   피클 미니앱 내부(외부 호스트 아님)에서는 serviceWorker 등록을 조용히 건너뛰어 오류가 나지 않는다. */
+(() => {
+  try {
+    if (
+      typeof navigator !== "undefined" &&
+      "serviceWorker" in navigator &&
+      typeof location !== "undefined" &&
+      location.protocol === "https:" &&
+      /github\.io$/i.test(location.hostname || "")
+    ) {
+      const register = () => {
+        try {
+          navigator.serviceWorker
+            .register("./sw.js", { scope: "./", updateViaCache: "none" })
+            .catch(() => {});
+        } catch (e) {}
+      };
+      if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+        window.addEventListener("load", register);
+      } else {
+        register();
+      }
+    }
+  } catch (e) {}
 })();
 </script>
 </body>
