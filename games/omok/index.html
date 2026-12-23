@@ -2845,6 +2845,7 @@
       </div>
       <div class="board-inner-actions" id="boardInnerActions" role="group" aria-label="대국 조작">
         <button class="btn" id="btnUndo" type="button" disabled>↶ 무르기</button>
+        <button class="btn" id="btnDraw" type="button" style="display:none;" disabled>🤝 무승부 (0/120)</button>
         <button class="btn" id="btnNewGame" type="button">＋ 새 대국</button>
       </div>
     </div>
@@ -3050,6 +3051,7 @@
         <div><b>1.</b> 오른쪽 위 <b>⋯ → 공유 → 함께 쓰기</b>로 피클을 함께 쓰는 친구를 초대하세요.</div>
         <div><b>2.</b> 친구가 수락해 열면 각자 <b>흑(선공)</b> / <b>백(후공)</b>을 고르세요.</div>
         <div><b>3.</b> 한 수 두고 나면 상대가 화면을 열거나 <b>새로고침</b>을 눌러 이어서 대국해요.</div>
+        <div><b>4.</b> 사람끼리의 대국은 <b>무르기 없음</b> · 🤝 <b>무승부</b>는 <b>120수 이상</b>에서 서로 요청·수락하면 성립해요.</div>
         <div class="warn-line">⚠️ 보기 전용 링크만으로는 상대가 돌을 놔도 저장·동기화되지 않아요.</div>
       </div>
       </div>
@@ -3076,7 +3078,7 @@
           <button class="btn primary" id="btnGRankMatch" type="button">🎲 랜덤 매칭 시작</button>
           <button class="btn" id="btnGRankBoard" type="button">🏆 랭킹 보기</button>
         </div>
-        <div class="hint-line" style="text-align:left;">렌주룰(흑 금수) · 한 수 20초 · 무르기 없음 · 기권/시간패/접속 끊김 반영. 승리 +10P / 패배 -10P / 무승부 0P · +30P 승급 · 17급 이상 -30P 강등(18급은 -30P 바닥) · 최고 9단 +30P 상한.</div>
+        <div class="hint-line" style="text-align:left;">렌주룰(흑 금수) · 한 수 20초 · 무르기 없음 · 🤝 무승부는 120수 이상 상호 동의(0P) · 기권/시간패/접속 끊김 반영. 승리 +10P / 패배 -10P / 무승부 0P · +30P 승급 · 17급 이상 -30P 강등(18급은 -30P 바닥) · 최고 9단 +30P 상한.</div>
         <div class="hint-line" id="grankEnvNote" style="text-align:left;">💡 랜덤 매칭·랭킹은 인터넷이 열린 웹(피키 오락실 GitHub Pages: jg3957141-bot.github.io/-/games/omok/)에서 실시간으로 작동해요. 피클 앱 안에서는 외부 서버 연결이 막혀 있어 연결 오류가 날 수 있어요.</div>
       </div>
     </div>
@@ -3392,6 +3394,7 @@
 <script>
 (() => {
   const SIZE = 15;
+  const DRAW_MIN_MOVES = 120; // 🤝 무승부 요청은 120수 이상부터 (사람끼리 대국 상호 동의)
   const EMPTY = 0, BLACK = 1, WHITE = 2;
   const DIRS = [[1,0],[0,1],[1,1],[1,-1]];
   const COLS = "ABCDEFGHIJKLMNO".split("");
@@ -3405,8 +3408,7 @@
   let winLine = []; // [[r,c], ...]
   let aiThinking = false;
   let aim = null; // {r, c}
-  let undoUsed = false; // 대국당 1회 무르기 (AI · 테스트)
-  let onlineUndoGameId = null; // 온라인 대국당 1회 무르기
+  let undoUsed = false; // 대국당 1회 무르기 (AI · 도전 · 테스트)
   let endedByTimeout = false; // 이번 판이 20초 시간 초과(시간패)로 끝났는지
 
   // Rank definitions — 28단계: 18급 → 17급 → … → 1급 → 1단 → 2단 → … → 9단 (27단계) + 👑 스페셜 보스(9단 초과)
@@ -4571,11 +4573,14 @@
     blackLabel: "omok_net_black_label",
     whiteLabel: "omok_net_white_label",
     lastAt: "omok_net_last_at",
-    moves: "omok_net_moves"
+    moves: "omok_net_moves",
+    drawBlack: "omok_net_draw_black",
+    drawWhite: "omok_net_draw_white"
   };
   const NET = {
     gameId: "", rule: "renju", turn: BLACK, winner: 0,
-    blackLabel: "", whiteLabel: "", lastAt: 0, moves: []
+    blackLabel: "", whiteLabel: "", lastAt: 0, moves: [],
+    drawBlack: "", drawWhite: ""
   };
   let appliedNetSig = "";
 
@@ -4821,6 +4826,71 @@
   function rankMyTurn() { return rankViewActive() && rankInRoom() && !gameOver && GRANK.mySide === turn; }
   function rankCanPlace() { return rankMyTurn() && !aiThinking; }
   function rankCanResign() { return rankViewActive() && rankInRoom() && !gameOver; }
+  // 🤝 무승부 요청 상태 (글로벌 랭크전): 'none' | 'mine' | 'opp' | 'both'
+  function grankDrawState() {
+    const room = GRANK.room;
+    const pl = gPlayer;
+    if (!room || !pl || !pl.id) return "none";
+    const draw = (room.draw && typeof room.draw === "object") ? room.draw : {};
+    const mine = !!draw[pl.id];
+    let oppId = (GRANK.opponent && GRANK.opponent.id) ? GRANK.opponent.id : "";
+    if (!oppId) {
+      const bId = room.black && room.black.id ? room.black.id : "";
+      const wId = room.white && room.white.id ? room.white.id : "";
+      oppId = (bId === pl.id) ? wId : bId;
+    }
+    const opp = !!(oppId && draw[oppId]);
+    if (mine && opp) return "both";
+    if (mine) return "mine";
+    if (opp) return "opp";
+    return "none";
+  }
+  function rankCanRequestDraw() {
+    return rankViewActive() && rankInRoom() && !gameOver && (GRANK.mySide === 1 || GRANK.mySide === 2) && moves.length >= DRAW_MIN_MOVES;
+  }
+  function rankFinalizeAgreedDraw() {
+    if (!rankViewActive() || !rankInRoom() || gameOver) return false;
+    if (grankDrawState() !== "both") return false;
+    gameOver = true;
+    winner = 3;
+    winLine = [];
+    aim = null;
+    endedByTimeout = false;
+    pushRankResult(3, "draw");
+    drawBoard();
+    updateUI();
+    finishRankGame(false);
+    return true;
+  }
+  function rankRequestDraw() {
+    if (!rankViewActive() || !rankInRoom() || gameOver) return false;
+    if (moves.length < DRAW_MIN_MOVES) {
+      toast(`🤝 무승부 요청은 ${DRAW_MIN_MOVES}수 이상부터 가능해요. (현재 ${moves.length}수)`);
+      updateUI();
+      return false;
+    }
+    if (!(GRANK.mySide === 1 || GRANK.mySide === 2)) return false;
+    const st = grankDrawState();
+    if (st === "mine") {
+      toast("이미 무승부를 요청했어요. 상대가 수락하면 무승부로 끝나요.");
+      updateUI();
+      return false;
+    }
+    const pl = ensureGPlayer();
+    const now = Date.now();
+    const room = GRANK.room || {};
+    if (!room.draw || typeof room.draw !== "object") room.draw = {};
+    room.draw[pl.id] = now;
+    GRANK.room = room;
+    GRANK.roomSig = grankRoomSig(room);
+    fbPatch(`${GRANK_ROOM_PATH}/${GRANK.roomId}`, { draw: { [pl.id]: now } }).catch(function () {});
+    if (grankDrawState() === "both") return rankFinalizeAgreedDraw();
+    drawBoard();
+    updateUI();
+    renderRankPane();
+    toast("🤝 무승부를 요청했어요. 상대가 수락하면 무승부로 끝나요. (변동 0P)");
+    return true;
+  }
   function rankBusy() { return rankViewActive() && (GRANK.status === "queueing" || (GRANK.status === "playing" && !gameOver)); }
   function curOnlineSide() { return mode === "online" ? (rankViewActive() ? GRANK.mySide : mySeat) : mySide; }
 
@@ -4883,7 +4953,9 @@
     if (!room) return "";
     const rem = (room.rematch && typeof room.rematch === "object")
       ? Object.keys(room.rematch).filter(function (k) { return room.rematch[k]; }).sort().join(",") : "";
-    return [grankRoomWinner(room), room.resultReason || "", JSON.stringify(grankNormalizeMoves(room.moves)), rem].join("|");
+    const dr = (room.draw && typeof room.draw === "object")
+      ? Object.keys(room.draw).filter(function (k) { return room.draw[k]; }).sort().join(",") : "";
+    return [grankRoomWinner(room), room.resultReason || "", JSON.stringify(grankNormalizeMoves(room.moves)), rem, dr].join("|");
   }
 
   function grankStartPoll() {
@@ -5004,7 +5076,7 @@
       white: iAmBlack ? oppRec : meRec,
       turn: BLACK, moves: [], winner: 0, resultReason: "",
       lastMoveAt: now, turnDeadline: now + TURN_TIME_MS,
-      hb: {}, settled: {}, rematch: {}
+      hb: {}, settled: {}, rematch: {}, draw: {}
     };
     room.hb[pl.id] = now;
     room.hb[cand.id] = now;
@@ -5238,6 +5310,8 @@
       updateUI();
     }
     if (gameOver) return;
+    // 🤝 양쪽 모두 무승부 요청 → 상호 동의 무승부 (변동 0P · 기록 저장)
+    if (grankDrawState() === "both") { rankFinalizeAgreedDraw(); return; }
     // 상대 접속 끊김(하트비트 타임아웃) → 내 승리
     const opp = GRANK.opponent;
     const oppId = opp && opp.id ? opp.id : "";
@@ -5693,6 +5767,7 @@
   const btnConfirmAim = document.getElementById("btnConfirmAim");
   const btnCancelAim = document.getElementById("btnCancelAim");
   const btnUndo = document.getElementById("btnUndo");
+  const btnDraw = document.getElementById("btnDraw");
   const btnNewGame = document.getElementById("btnNewGame");
   const btnResign = document.getElementById("btnResign");
   const btnToggleNums = document.getElementById("btnToggleNums");
@@ -7792,13 +7867,71 @@
     return mode === "online" && onlineSeated() && !gameOver && NET.turn === mySeat && turn === mySeat;
   }
   function onlineCanUndo() {
-    if (mode !== "online" || !onlineSeated() || gameOver || aiThinking || moves.length === 0) return false;
-    if (onlineUndoGameId && onlineUndoGameId === NET.gameId) return false;
-    const last = moves[moves.length - 1];
-    return last.p === mySeat && NET.turn !== mySeat; // 상대가 아직 두지 않은, 내 마지막 수만
+    return false; // 사람끼리의 대국(친구 함께하기·글로벌 랭크전)은 무르기 없음
   }
   function onlineCanResign() {
     return mode === "online" && onlineSeated() && !gameOver && !aiThinking && moves.length > 0;
+  }
+  // 🤝 무승부 요청 상태 (친구 함께하기): 'none' | 'mine' | 'opp' | 'both'
+  function onlineDrawState() {
+    const gid = NET.gameId;
+    if (!gid) return "none";
+    const b = NET.drawBlack === gid;
+    const w = NET.drawWhite === gid;
+    const mine = mySeat === 1 ? b : mySeat === 2 ? w : false;
+    const opp = mySeat === 1 ? w : mySeat === 2 ? b : false;
+    if (mine && opp) return "both";
+    if (mine) return "mine";
+    if (opp) return "opp";
+    return "none";
+  }
+  function onlineCanRequestDraw() {
+    return mode === "online" && !rankViewActive() && onlineSeated() && !gameOver && moves.length >= DRAW_MIN_MOVES;
+  }
+  function onlineRequestDraw() {
+    if (mode !== "online" || rankViewActive()) return false;
+    if (!onlineSeated() || gameOver) return false;
+    resyncOnline(false);
+    if (gameOver) return false;
+    if (moves.length < DRAW_MIN_MOVES) {
+      toast(`🤝 무승부 요청은 ${DRAW_MIN_MOVES}수 이상부터 가능해요. (현재 ${moves.length}수)`);
+      updateUI();
+      return false;
+    }
+    const st = onlineDrawState();
+    if (st === "mine") {
+      toast("이미 무승부를 요청했어요. 상대가 수락하면 무승부로 끝나요.");
+      updateUI();
+      return false;
+    }
+    if (!NET.gameId) { toast("대국 정보를 불러오지 못했어요."); return false; }
+    const payload = JSON.stringify({ id: NET.gameId, at: Date.now() });
+    if (mySeat === 1) {
+      NET.drawBlack = NET.gameId;
+      netSet(NET_KEYS.drawBlack, payload);
+    } else {
+      NET.drawWhite = NET.gameId;
+      netSet(NET_KEYS.drawWhite, payload);
+    }
+    if (onlineDrawState() === "both" || st === "opp") {
+      // 상호 수락 → 무승부 (온라인 전적 d+1 · 기보 저장)
+      gameOver = true;
+      winner = 3;
+      winLine = [];
+      aim = null;
+      pushOnlineState();
+      drawBoard();
+      updateUI();
+      recordResult(3);
+      recordKifu(false);
+      showResultModal(3, false, "agreement");
+      toast("🤝 상호 동의로 무승부가 됐어요.");
+      return true;
+    }
+    drawBoard();
+    updateUI();
+    toast("🤝 무승부를 요청했어요. 상대가 수락하면 무승부로 끝나요. (무르기 없음)");
+    return true;
   }
 
   // Board geometry
@@ -8079,6 +8212,14 @@
     }
     return out;
   }
+  function parseNetDrawId(raw) {
+    if (!raw) return "";
+    try {
+      const v = JSON.parse(raw);
+      if (v && typeof v === "object" && typeof v.id === "string") return v.id;
+    } catch (_) {}
+    return "";
+  }
   function readNetFromStorage() {
     const gidRaw = netRead(NET_KEYS.gameId, "");
     const gid = /^[A-Za-z0-9_-]{1,48}$/.test(gidRaw) ? gidRaw : "";
@@ -8091,6 +8232,8 @@
     NET.rule = "renju"; // rule fixed to renju
     NET.blackLabel = sanitizeNick(netRead(NET_KEYS.blackLabel, ""));
     NET.whiteLabel = sanitizeNick(netRead(NET_KEYS.whiteLabel, ""));
+    NET.drawBlack = parseNetDrawId(netRead(NET_KEYS.drawBlack, ""));
+    NET.drawWhite = parseNetDrawId(netRead(NET_KEYS.drawWhite, ""));
     NET.lastAt = parseInt(netRead(NET_KEYS.lastAt, "0"), 10) || 0;
     return NET;
   }
@@ -8137,7 +8280,8 @@
     }
     if (moved && !wasOver && gameOver) {
       recordKifu(winner === 4 || winner === 5);
-      showResultModal(winner, winner === 4 || winner === 5);
+      const agreed = winner === 3 && onlineDrawState() === "both";
+      showResultModal(winner, winner === 4 || winner === 5, agreed ? "agreement" : "");
     }
     if (announce) toast(moved ? "최신 상태를 불러왔어요." : "이미 최신 상태예요.");
     return moved;
@@ -8223,6 +8367,11 @@
     netSet(NET_KEYS.turn, "1");
     netSet(NET_KEYS.winner, "0");
     netSet(NET_KEYS.lastAt, String(NET.lastAt));
+    // 새 대국: 이전 판의 무승부 요청 깃발을 비운다
+    NET.drawBlack = "";
+    NET.drawWhite = "";
+    netSet(NET_KEYS.drawBlack, "");
+    netSet(NET_KEYS.drawWhite, "");
     writeMyLabelToNet(false);
     appliedNetSig = netBoardSig();
     drawBoard();
@@ -8854,19 +9003,42 @@
 
     moveCount.textContent = `${moves.length}수`;
     if (mode === "online") {
+      // 사람끼리의 대국: ↶ 무르기 완전 제외(숨김·비활성) + 🤝 무승부는 120수 이상부터
+      btnUndo.style.display = "none";
+      btnUndo.disabled = true;
+      btnUndo.textContent = "↶ 무르기";
+      btnDraw.style.display = "";
+      const drawN = moves.length;
       if (rankView) {
-        btnUndo.textContent = "↶ 무르기";
-        btnUndo.disabled = true;
         btnResign.disabled = !rankCanResign();
         btnNewGame.disabled = true;
+        if (gameOver || drawN < DRAW_MIN_MOVES) {
+          btnDraw.textContent = `🤝 무승부 (${drawN}/${DRAW_MIN_MOVES})`;
+          btnDraw.disabled = true;
+        } else {
+          const ds = grankDrawState();
+          if (ds === "opp" || ds === "both") { btnDraw.textContent = "🤝 무승부 수락"; btnDraw.disabled = !rankCanRequestDraw(); }
+          else if (ds === "mine") { btnDraw.textContent = "⏳ 무승부 요청됨"; btnDraw.disabled = true; }
+          else { btnDraw.textContent = "🤝 무승부 요청"; btnDraw.disabled = !rankCanRequestDraw(); }
+        }
       } else {
-        const onlineUsed = !!(onlineUndoGameId && onlineUndoGameId === NET.gameId);
-        btnUndo.textContent = onlineUsed ? "↶ 무르기 (0/1)" : "↶ 무르기";
-        btnUndo.disabled = !onlineCanUndo();
         btnResign.disabled = !onlineCanResign();
         btnNewGame.disabled = !onlineSeated() || !gameOver;
+        if (gameOver || drawN < DRAW_MIN_MOVES) {
+          btnDraw.textContent = `🤝 무승부 (${drawN}/${DRAW_MIN_MOVES})`;
+          btnDraw.disabled = true;
+        } else {
+          const ds = onlineDrawState();
+          if (ds === "opp" || ds === "both") { btnDraw.textContent = "🤝 무승부 수락"; btnDraw.disabled = !onlineCanRequestDraw(); }
+          else if (ds === "mine") { btnDraw.textContent = "⏳ 무승부 요청됨"; btnDraw.disabled = true; }
+          else { btnDraw.textContent = "🤝 무승부 요청"; btnDraw.disabled = !onlineCanRequestDraw(); }
+        }
       }
     } else {
+      btnUndo.style.display = "";
+      btnDraw.style.display = "none";
+      btnDraw.disabled = true;
+      btnDraw.textContent = `🤝 무승부 (${moves.length}/${DRAW_MIN_MOVES})`;
       btnNewGame.disabled = !gameOver;
       btnUndo.textContent = undoUsed ? "↶ 무르기 (0/1)" : "↶ 무르기";
       if (mode === "test") {
@@ -9213,7 +9385,7 @@
     modalSecondary.style.display = single ? "none" : "";
   }
 
-  function showResultModal(resWinner, byResign) {
+  function showResultModal(resWinner, byResign, drawReason) {
     setModalSingle(false);
     renderModalAvatars(avatarPref, opponentAvatarId());
     announceResultQuote(resWinner);
@@ -9222,9 +9394,11 @@
     if (resWinner === 3) {
       emoji = "🤝";
       title = "무승부!";
-      desc = moves.length >= SIZE * SIZE
-        ? "225칸이 모두 찼어요. 팽팽한 명승부였어요."
-        : "더 이상 놓아도 5목이 완성될 수 없어 자동으로 무승부 처리됐어요.";
+      desc = drawReason === "agreement"
+        ? `🤝 상호 동의로 무승부가 됐어요. (${moves.length}수 · 무르기 없음)`
+        : (moves.length >= SIZE * SIZE
+          ? "225칸이 모두 찼어요. 팽팽한 명승부였어요."
+          : "더 이상 놓아도 5목이 완성될 수 없어 자동으로 무승부 처리됐어요.");
       if (mode === "challenge") desc += " 잠금은 그대로예요. ↺ 다시 도전해 보세요!";
     } else if (mode === "online") {
       if (endedByTimeout) {
@@ -9312,9 +9486,17 @@
 
     const diffIdx = RANK_ORDER.indexOf(diff);
     const freeNextKey = mode === "ai" && resWinner === mySide ? aiFreeNextRankKey(diff) : null;
-    if (mode === "online" && !onlineSeated()) {
+    if (mode === "online" && !onlineSeated() && !rankViewActive()) {
       modalPrimary.textContent = "새로고침";
       modalPrimary.onclick = () => { modalBackdrop.classList.remove("show"); resyncOnline(true); };
+    } else if (mode === "online" && !onlineSeated() && rankViewActive()) {
+      modalPrimary.textContent = "🔄 재매칭";
+      modalPrimary.onclick = () => {
+        modalBackdrop.classList.remove("show");
+        grankStopPoll();
+        leaveRankRoomLocal("idle");
+        startRankMatch();
+      };
     } else if (mode === "challenge") {
       const chIdx = CHALLENGE_ORDER.indexOf(diff);
       const chInfo = lastChallengeWinInfo && lastChallengeWinInfo.idx === chIdx ? lastChallengeWinInfo : null;
@@ -9429,34 +9611,13 @@
   }
 
   function undoMove() {
-    if (aiThinking || moves.length === 0) return;
-    if (rankViewActive()) { toast("랭크전에서는 무르기를 사용할 수 없어요."); return; }
+    // 사람끼리의 대국(온라인 친구 함께하기 · 글로벌 랜덤 매칭 랭크전)은 무르기 완전 제외
     if (mode === "online") {
-      resyncOnline(false);
-      if (onlineUndoGameId && onlineUndoGameId === NET.gameId) {
-        toast("무르기는 대국당 1회만 가능해요.");
-        updateUI();
-        return;
-      }
-      if (!onlineCanUndo()) {
-        toast("지금은 무를 수 없어요. 상대가 두기 전 내 마지막 수만 무를 수 있어요.");
-        updateUI();
-        return;
-      }
-      aim = null;
-      const m = moves.pop();
-      board[m.r][m.c] = EMPTY;
-      turn = m.p;
-      gameOver = false;
-      winner = 0;
-      winLine = [];
-      onlineUndoGameId = NET.gameId;
-      pushOnlineState();
-      drawBoard();
+      toast(rankViewActive() ? "🌐 랭크전에서는 무르기를 사용할 수 없어요." : "🤝 온라인 대국에서는 무르기를 사용할 수 없어요.");
       updateUI();
-      toast("마지막 수를 무렀어요. (이번 대국 무르기 사용 완료)");
       return;
     }
+    if (aiThinking || moves.length === 0) return;
     if (gameOver) {
       // 이미 승패·전적·기보가 확정된 대국은 무르기를 막는다 (전적·기보 꼬임 방지)
       toast("대국이 끝난 뒤에는 무를 수 없어요. 새 대국을 시작하거나 기보를 복기해 보세요.");
@@ -11888,6 +12049,11 @@
     updateUI();
   });
   btnUndo.addEventListener("click", undoMove);
+  btnDraw.addEventListener("click", () => {
+    if (mode !== "online") return;
+    if (rankViewActive()) rankRequestDraw();
+    else onlineRequestDraw();
+  });
   btnNewGame.addEventListener("click", () => {
     if (rankViewActive()) { toast("🌐 랭크전에서는 🎲 랜덤 매칭 시작 / 🔄 재매칭 버튼을 사용해 주세요."); return; }
     if (!gameOver) { toast("경기가 끝난 뒤에 새 대국을 시작할 수 있어요."); return; }
