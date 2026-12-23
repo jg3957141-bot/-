@@ -961,6 +961,9 @@
     .info-list li { margin-bottom: 5px; }
     .info-list code { font-size: 10px; background: rgba(62, 230, 255, 0.1); padding: 1px 4px; border-radius: 4px; color: #bfeaff; }
 
+    .pack-empty { text-align: center; padding: 22px 14px; border-radius: 14px; border: 1px dashed rgba(116, 170, 255, .38); background: rgba(8, 16, 36, .55);
+      color: #c3d4f5; font-size: 12.5px; font-weight: 800; line-height: 1.65; }
+    .draw-btn:disabled { opacity: .42; }
     /* ---------- 판매기한 / D-day ---------- */
     .sale-stamp { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; margin: 0 0 7px; font-size: 10.5px; color: #93a7cf; line-height: 1.45; }
     .sale-stamp b { color: #cfe6ff; font-weight: 800; }
@@ -1068,8 +1071,8 @@
       <br><span style="color:#7d8fb8">선수 사진·시즌 배지는 넥슨 공식 CDN 이미지를 직접 불러옵니다 (레포에 저장 안 함)</span>
     </div>
 
-    <div class="sale-stamp" id="sale-stamp">📅 <b>기준일: 2026-12-23</b> · 판매기한은 패키지별 표기 · 기한 지남 시 재업데이트 가능</div>
-    <div class="sale-banner" id="sale-banner" role="status">⚠️ 일부 패키지 판매 종료 · 새 패키지 확인 필요 (갱신 요청 가능)</div>
+    <div class="sale-stamp" id="sale-stamp">📅 <b>기준일: 2026-12-23</b> · 기한 지난 패키지는 자동 제외</div>
+    <div class="sale-banner" id="sale-banner" role="status">⚠️ 판매 기한이 지난 패키지는 목록에서 자동 제외됩니다 · 새 패키지 확인 필요 (갱신 요청 가능)</div>
 
     <main>
       <div class="sec-head">
@@ -1430,33 +1433,38 @@
       return '<div class="pack-sale ' + s.tone + '" data-sale="' + esc(p.id) + '"><span class="sale-end">' + esc(s.endTxt) + '</span>' +
         '<span class="sale-badge">' + esc(s.dday) + '</span><span class="sale-left">' + esc(s.leftTxt) + '</span></div>';
     }
-    /* 시간이 지나면(60초마다) 판매기한·종료 배지·안내 배너 자동 갱신 */
-    function refreshSaleUI() {
-      var endedCount = 0, endedNames = [];
-      eng.PACKS.forEach(function (p) {
-        var info = packSaleInfo(p);
-        var ended = !!(info && info.ended);
-        if (ended) { endedCount++; endedNames.push(p.short); }
-        var card = el.packList.querySelector('.pack[data-pack="' + p.id + '"]');
-        if (card) {
-          card.classList.toggle("ended-pack", ended);
-          var row = card.querySelector(".pack-sale[data-sale]");
-          if (row) row.outerHTML = packSaleHTML(p);
-        }
+    /* 판매 기한이 지나지 않은(지금 판매 중인) 패키지만 목록에 노출 — 기한 지난 패키지는 자동 제외(기록·TOP10·통계는 보존) */
+    function activePacks() {
+      return eng.PACKS.filter(function (p) {
+        var s = packSaleInfo(p);
+        return !(s && s.ended);
       });
+    }
+    var saleActiveKey = null;
+    /* 상단 안내 배너 + 기준일 스탬프 갱신 */
+    function updateSaleStatus() {
+      var ended = eng.PACKS.filter(function (p) { var s = packSaleInfo(p); return !!(s && s.ended); });
       var ban = document.getElementById("sale-banner");
       if (ban) {
-        ban.classList.toggle("show", endedCount > 0);
-        if (endedCount > 0) ban.textContent = "⚠️ 일부 패키지 판매 종료 (" + endedCount + "종: " + endedNames.join(", ") + ") · 새 패키지 확인 필요 (갱신 요청 가능)";
+        ban.classList.toggle("show", ended.length > 0);
+        if (ended.length > 0) {
+          ban.textContent = "⚠️ 판매 기한이 지난 " + ended.length + "종은 목록에서 자동 제외됐어요 · 새 패키지 확인 필요 (갱신 요청 가능)";
+        }
       }
       var stamp = document.getElementById("sale-stamp");
       if (stamp) {
         var asOf = (DATA.packSale && DATA.packSale.asOf) || "2026-12-23";
         var nowK = kstParts(new Date());
         stamp.innerHTML = "📅 <b>기준일: " + esc(asOf) + "</b> · 오늘 " + nowK.y + "-" + pad2(nowK.m) + "-" + pad2(nowK.d) +
-          " · 기한 지남 시 재업데이트 가능" +
-          (endedCount > 0 ? ' · <span class="st-ended">판매 종료 ' + endedCount + '종</span>' : "");
+          " · 기한 지난 패키지는 자동 제외" +
+          (ended.length > 0 ? ' · <span class="st-ended">자동 제외 ' + ended.length + '종</span>' : "");
       }
+    }
+    /* 시간이 지나면(60초마다) 판매기한을 다시 계산 — 새로 만료된 패키지가 생기면 목록을 다시 그려 자동 제외 */
+    function refreshSaleUI() {
+      var key = activePacks().map(function (p) { return p.id; }).join(",");
+      if (key !== saleActiveKey) { renderPacks(); renderDrawBar(); }
+      else { updateSaleStatus(); }
     }
 
     /* ---------- 상태 ---------- */
@@ -1613,9 +1621,18 @@
       return imgs ? '<div class="pack-seasons" aria-hidden="true">' + imgs + '</div>' : "";
     }
     function renderPacks() {
-      el.packCount.textContent = state.selected ? "" : "";
+      var list = activePacks();
+      saleActiveKey = list.map(function (p) { return p.id; }).join(",");
+      if (!list.length) {
+        el.packCount.textContent = "판매 중 0종";
+        el.packList.innerHTML = '<div class="pack-empty">현재 판매 중인 패키지가 없어요 · 새 패키지 업데이트가 필요해요</div>';
+        updateSaleStatus();
+        return;
+      }
+      if (!list.some(function (p) { return p.id === state.selected; })) { state.selected = list[0].id; saveState(); }
+      el.packCount.textContent = "판매 중 " + list.length + "종";
       var html = "";
-      eng.PACKS.forEach(function (p) {
+      list.forEach(function (p) {
         var e = eng.packExpectation(p);
         var krw = p.fc * 10;
         var per100 = (e.gross / (p.fc * 10 / 100000));
@@ -1645,7 +1662,7 @@
           '</article>';
       });
       el.packList.innerHTML = html;
-      refreshSaleUI();
+      updateSaleStatus();
       el.packList.querySelectorAll("[data-prob]").forEach(function (btn) {
         btn.addEventListener("click", function (ev) {
           ev.stopPropagation();
@@ -1672,8 +1689,17 @@
     }
 
     function renderDrawBar() {
+      var list = activePacks();
+      var drawBtns = document.querySelectorAll("[data-draw]");
+      if (!list.length) {
+        el.selName.textContent = "판매 중인 패키지가 없어요 · 새 패키지 업데이트가 필요해요";
+        [el.cost1, el.cost5, el.cost10].forEach(function (n) { if (n) n.textContent = "—"; });
+        drawBtns.forEach(function (b) { b.disabled = true; });
+        return;
+      }
+      drawBtns.forEach(function (b) { b.disabled = false; });
       var p = packById[state.selected];
-      if (!p) return;
+      if (!p || !list.some(function (x) { return x.id === p.id; })) p = list[0];
       el.selName.textContent = p.short + " · 1회 " + fmtFC(p.fc) + " FC (" + fmtWon(p.fc * 10) + ")";
       el.cost1.textContent = fmtFC(p.fc) + " FC";
       el.cost5.textContent = fmtFC(p.fc * 5) + " FC";
@@ -1864,6 +1890,8 @@
       if (rv.active) return;
       var pack = packById[state.selected];
       if (!pack) return;
+      var sChk = packSaleInfo(pack);
+      if (sChk && sChk.ended) { renderPacks(); renderDrawBar(); toast("판매 기한이 지난 패키지는 목록에서 자동 제외돼요"); return; }
       var cards = [], perPull = [];
       for (var i = 0; i < count; i++) {
         var cs = eng.drawPack(pack);
