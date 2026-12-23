@@ -803,7 +803,8 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
   background: var(--green-soft); border-color: var(--green-mute); color: var(--green-dark); font-weight: 900;
 }
 .cmp-cell.win::after { content: " ▲"; font-size: 9px; color: var(--orange); }
-.cmp-note { font-size: 12px; color: var(--text-2); line-height: 1.6; text-align: left; padding: 9px 10px; }
+/* 요약·하루 참고량·주의할 점 셀은 flex 가운데 정렬 대신 위에서부터 왼쪽 정렬(라벨이 세로로 짜부라지지 않게) */
+.cmp-note { display: block; font-size: 12px; color: var(--text-2); line-height: 1.6; text-align: left; padding: 9px 10px; }
 .cmp-note b { display: block; font-size: 12px; margin-bottom: 2px; color: var(--green-dark); }
 .cmp-note.caution b { color: #9A3535; }
 .cmp-note .tags-wrap { display: flex; flex-wrap: wrap; gap: 4px; }
