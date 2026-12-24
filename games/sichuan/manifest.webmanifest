@@ -1,0 +1,35 @@
+{
+  "id": "/-/games/sichuan/",
+  "name": "사천성 한판 — 타일 짝맞추기 퍼즐",
+  "short_name": "사천성 한판",
+  "description": "같은 패를 2번 이하로 꺾어 연결해 짝을 맞추는 사천성 퍼즐 · 5단계 스테이지, 콤보 점수, 힌트·섞기, 3가지 테마",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6efdd",
+  "theme_color": "#2e7460",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
