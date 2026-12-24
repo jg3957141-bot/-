@@ -847,6 +847,99 @@
     max-width: 420px;
   }
 
+  /* ✏️ 첫 진입 닉네임 설정 모달 (한 번 정하면 변경 불가) */
+  .modal-card.nick-setup-card {
+    position: relative;
+    max-width: 360px;
+    gap: 10px;
+  }
+  .nick-setup-warn {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(224, 83, 71, 0.55);
+    background: rgba(224, 83, 71, 0.14);
+    color: #FFD9D4;
+    font-size: 13.5px;
+    font-weight: 800;
+    line-height: 1.45;
+    text-align: center;
+  }
+  .nick-setup-warn span {
+    display: block;
+    margin-top: 3px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #F3BDB6;
+  }
+  .nick-setup-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-align: left;
+  }
+  .nick-setup-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .nick-setup-count {
+    font-size: 12px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .nick-random-btn {
+    min-height: 40px;
+    padding: 0 12px;
+    font-size: 13px;
+    border-color: rgba(232, 185, 104, 0.55);
+    color: var(--gold);
+    background: rgba(232, 185, 104, 0.1);
+  }
+  .nick-setup-error {
+    min-height: 17px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #FF9C92;
+    line-height: 1.35;
+  }
+  .nick-setup-actions .btn {
+    min-height: 48px;
+    padding: 0 6px;
+    font-size: 14px;
+  }
+  .nick-setup-actions .btn.nick-skip-btn {
+    font-size: 12.5px;
+    white-space: nowrap;
+    letter-spacing: -0.02em;
+  }
+  .nick-setup-note {
+    margin: -2px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.4;
+    text-align: center;
+  }
+  .nick-lock-note {
+    display: none;
+    margin-top: 2px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--gold);
+  }
+  .nick-lock-note.show {
+    display: block;
+  }
+  .text-input[readonly] {
+    opacity: 0.72;
+    cursor: not-allowed;
+  }
+  html.nick-setup-open,
+  html.nick-setup-open body {
+    overflow: hidden;
+  }
+
   /* Save code */
   .save-code-btn {
     width: 100%;
@@ -2972,8 +3065,9 @@
         </div>
         <div class="grank-status" id="grankStatus">실시간 서버 연결 대기 중</div>
         <div class="option-row">
-          <label class="option-label" for="grankNick">닉네임 (선택 · 비우면 자동 랜덤)</label>
+          <label class="option-label" for="grankNick" id="grankNickLabel">닉네임 (선택 · 비우면 자동 랜덤)</label>
           <input class="text-input" id="grankNick" type="text" maxlength="12" placeholder="예: 오목객1234" autocomplete="off" autocapitalize="off" spellcheck="false">
+          <div class="nick-lock-note" id="grankNickLockNote" role="status">🔒 닉네임은 변경할 수 없어요</div>
         </div>
         <div class="grank-actions">
           <button class="btn primary" id="btnGRankMatch" type="button">🎲 랜덤 매칭 시작</button>
@@ -3420,6 +3514,28 @@
       </div>
       <div class="kifu-chips" id="kifuChips" style="margin-top:8px;" aria-label="수순 칩 목록"></div>
     </div>
+  </div>
+</div>
+
+<!-- ✏️ 첫 진입 닉네임 설정 모달 (한 번 정하면 변경 불가) -->
+<div class="modal-backdrop" id="nickSetupModal" role="dialog" aria-modal="true" aria-labelledby="nickSetupTitle">
+  <div class="modal-card nick-setup-card">
+    <h3 class="modal-title" id="nickSetupTitle">✏️ 닉네임 설정</h3>
+    <p class="modal-desc">대국에서 사용할 닉네임을 정해 주세요. (최대 12자)</p>
+    <div class="nick-setup-warn" id="nickSetupWarn">⚠️ 닉네임은 한 번 정하면 바꿀 수 없어요!<span>신중하게 입력해 주세요.</span></div>
+    <div class="nick-setup-field">
+      <input class="text-input" id="nickSetupInput" type="text" maxlength="12" placeholder="예: 바둑왕츄링" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <div class="nick-setup-row">
+        <span class="nick-setup-count" id="nickSetupCount">0 / 12자</span>
+        <button class="btn nick-random-btn" id="btnNickRandom" type="button">🎲 랜덤 추천</button>
+      </div>
+      <div class="nick-setup-error" id="nickSetupError" role="alert" aria-live="assertive"></div>
+    </div>
+    <div class="modal-actions nick-setup-actions">
+      <button class="btn nick-skip-btn" id="btnNickSkip" type="button">건너뛰기 (랜덤 고정)</button>
+      <button class="btn primary" id="btnNickStart" type="button">시작하기</button>
+    </div>
+    <div class="nick-setup-note">건너뛰면 랜덤 닉네임으로 고정되고, 정한 닉네임은 다시 바꿀 수 없어요.</div>
   </div>
 </div>
 
@@ -4831,6 +4947,125 @@
     return pl;
   }
 
+  // ---------- ✏️ 첫 진입 닉네임 설정 (한 번 정하면 변경 불가) ----------
+  const NICK_CONFIRMED_KEY = "omok_nick_confirmed";
+  const NICK_MAX_LEN = 12;
+  const NICK_ERR_EMPTY = "닉네임을 입력하거나 건너뛰기(랜덤)를 눌러 주세요.";
+  const NICK_RANDOM_ADJ = ["날쌘", "차분한", "따뜻한", "용감한", "반짝이는", "씩씩한", "영리한", "다정한", "듬직한", "산뜻한", "명랑한", "고요한"];
+  const NICK_RANDOM_NOUN = ["흑돌", "백돌", "바둑판", "나무", "돌멩이", "오목왕", "수읽기", "정석", "묘수", "바둑알", "판돌", "두뇌"];
+  function nickConfirmed() {
+    return readPref(NICK_CONFIRMED_KEY, "") === "1";
+  }
+  function nickRandomSuggestion() {
+    const a = NICK_RANDOM_ADJ[Math.floor(Math.random() * NICK_RANDOM_ADJ.length)];
+    const n = NICK_RANDOM_NOUN[Math.floor(Math.random() * NICK_RANDOM_NOUN.length)];
+    const num = 1 + Math.floor(Math.random() * 99);
+    const name = sanitizeNick(a + n + num);
+    const chars = Array.from(name);
+    return chars.length > NICK_MAX_LEN ? chars.slice(0, NICK_MAX_LEN).join("") : name;
+  }
+  // 내 닉네임(확정 전에는 #grankNick 입력값까지 포함) — 상단 플레이어 카드 표시용
+  function myDisplayNick() {
+    if (gPlayer && gPlayer.nick) return sanitizeNick(gPlayer.nick);
+    const v = grankNickInput ? sanitizeNick(grankNickInput.value) : "";
+    return v || "";
+  }
+  // 닉네임을 저장하고 확정(영구 잠금)한다. #grankNick 입력칸 · gPlayer · 로컬 저장소를 함께 동기화.
+  function lockPlayerNick(rawName) {
+    const clean = sanitizeNick(rawName);
+    if (!clean) return "";
+    if (grankNickInput) grankNickInput.value = clean;
+    const pl = ensureGPlayer(); // #grankNick 값이 있으면 pl.nick에 반영하고 GPLAYER_KEY에 저장(아바타 포함)
+    if (pl.nick !== clean) {
+      pl.nick = clean;
+      gPlayer = pl;
+      storeSet(GPLAYER_KEY, JSON.stringify({ id: pl.id, nick: pl.nick, avatar: sanitizeAvatar(pl.avatar), createdAt: pl.createdAt || 0 }));
+    }
+    storeSet(NICK_CONFIRMED_KEY, "1");
+    applyNickLock();
+    if (rankViewActive() && GRANK.status === "queueing" && grankServerConfigured() && pl.id) {
+      fbPatch(GRANK_QUEUE_PATH + "/" + pl.id, { nick: clean }).catch(function () {});
+    }
+    if (typeof renderRankPane === "function") renderRankPane();
+    updateUI();
+    return clean;
+  }
+  // 확정된 닉네임 잠금 UI(#grankNick readonly + 🔒 안내) 반영
+  function applyNickLock() {
+    const locked = nickConfirmed();
+    if (grankNickInput) {
+      grankNickInput.readOnly = locked;
+      if (locked) grankNickInput.setAttribute("aria-readonly", "true");
+      else grankNickInput.removeAttribute("aria-readonly");
+      if (locked && !sanitizeNick(grankNickInput.value)) {
+        const n = (gPlayer && gPlayer.nick) ? sanitizeNick(gPlayer.nick) : "";
+        if (n) grankNickInput.value = n;
+      }
+    }
+    if (grankNickLabel) grankNickLabel.textContent = locked ? "닉네임 (확정 · 변경 불가)" : "닉네임 (선택 · 비우면 자동 랜덤)";
+    if (grankNickLockNote) grankNickLockNote.classList.toggle("show", locked);
+  }
+  function setNickSetupOpen(open) {
+    if (!nickSetupModal) return;
+    nickSetupModal.classList.toggle("show", !!open);
+    document.documentElement.classList.toggle("nick-setup-open", !!open);
+    if (document.body) document.body.classList.toggle("nick-setup-open", !!open);
+  }
+  function updateNickSetupCount() {
+    if (!nickSetupInput || !nickSetupCount) return;
+    const n = Array.from(nickSetupInput.value).length;
+    nickSetupCount.textContent = n + " / " + NICK_MAX_LEN + "자";
+  }
+  function setNickSetupError(msg) {
+    if (nickSetupError) nickSetupError.textContent = msg || "";
+  }
+  // 첫 진입이거나 아직 확정 전일 때만 연다. 이미 확정(omok_nick_confirmed === "1")이면 절대 다시 열지 않는다.
+  function openNickSetup() {
+    if (!nickSetupModal) return false;
+    if (nickConfirmed()) return false;
+    const existing = (gPlayer && sanitizeNick(gPlayer.nick))
+      || sanitizeNick(grankNickInput ? grankNickInput.value : "")
+      || (nickInput ? sanitizeNick(nickInput.value) : "");
+    nickSetupInput.value = sanitizeNick(existing || "");
+    setNickSetupError("");
+    updateNickSetupCount();
+    setNickSetupOpen(true);
+    return true;
+  }
+  function closeNickSetup() {
+    setNickSetupOpen(false);
+    setNickSetupError("");
+  }
+  function submitNickSetup() {
+    if (nickConfirmed()) { closeNickSetup(); return false; }
+    const clean = sanitizeNick(nickSetupInput ? nickSetupInput.value : "");
+    if (!clean) {
+      setNickSetupError(NICK_ERR_EMPTY);
+      if (nickSetupInput) nickSetupInput.focus();
+      return false;
+    }
+    lockPlayerNick(clean);
+    closeNickSetup();
+    toast("닉네임이 '" + clean + "'(으)로 확정됐어요. 이제 바꿀 수 없어요.");
+    return true;
+  }
+  function skipNickSetup() {
+    if (nickConfirmed()) { closeNickSetup(); return false; }
+    const clean = lockPlayerNick(nickRandomSuggestion());
+    closeNickSetup();
+    toast("랜덤 닉네임 '" + clean + "'(으)로 시작해요. 이제 바꿀 수 없어요.");
+    return true;
+  }
+  function applyNickRandomSuggestion() {
+    if (!nickSetupInput) return "";
+    let s = nickRandomSuggestion();
+    if (s === sanitizeNick(nickSetupInput.value)) s = nickRandomSuggestion();
+    nickSetupInput.value = s;
+    setNickSetupError("");
+    updateNickSetupCount();
+    return s;
+  }
+
   let gRank = loadGRankState();
   let gPlayer = loadGPlayer();
   const GRANK = {
@@ -5866,6 +6101,15 @@
   const grankRecord = document.getElementById("grankRecord");
   const grankStatus = document.getElementById("grankStatus");
   const grankNickInput = document.getElementById("grankNick");
+  const grankNickLabel = document.getElementById("grankNickLabel");
+  const grankNickLockNote = document.getElementById("grankNickLockNote");
+  const nickSetupModal = document.getElementById("nickSetupModal");
+  const nickSetupInput = document.getElementById("nickSetupInput");
+  const nickSetupCount = document.getElementById("nickSetupCount");
+  const nickSetupError = document.getElementById("nickSetupError");
+  const btnNickRandom = document.getElementById("btnNickRandom");
+  const btnNickSkip = document.getElementById("btnNickSkip");
+  const btnNickStart = document.getElementById("btnNickStart");
   const btnGRankMatch = document.getElementById("btnGRankMatch");
   const btnGRankBoard = document.getElementById("btnGRankBoard");
   const grankBanner = document.getElementById("grankBanner");
@@ -8960,39 +9204,40 @@
     if (onlinePanelTitle) onlinePanelTitle.textContent = onlineTab === "rank" ? "🌐 랜덤 매칭 랭크전" : "온라인 · 함께 쓰기";
     if (btnNetHelp) btnNetHelp.style.display = onlineTab === "rank" ? "none" : "";
 
+    const myNickName = myDisplayNick();
     if (mode === "online") {
       if (rankView) {
         const blk = (GRANK.room && GRANK.room.black) ? GRANK.room.black : null;
         const wht = (GRANK.room && GRANK.room.white) ? GRANK.room.white : null;
-        nameBlack.textContent = blk ? (sanitizeNick(blk.nick) || "흑돌") : "흑돌";
+        nameBlack.textContent = blk ? (sanitizeNick(blk.nick) || "흑돌") : ((GRANK.mySide !== 2 && myNickName) ? myNickName : "흑돌");
         subBlack.textContent = GRANK.mySide === 1
           ? ("선공 · 나" + (blk ? " · " + grankRankLabel(blk.rank) : ""))
           : (GRANK.mySide === 2 ? ("선공 · 상대" + (blk ? " · " + grankRankLabel(blk.rank) : "")) : "선공");
-        nameWhite.textContent = wht ? (sanitizeNick(wht.nick) || "백돌") : "백돌";
+        nameWhite.textContent = wht ? (sanitizeNick(wht.nick) || "백돌") : ((GRANK.mySide === 2 && myNickName) ? myNickName : "백돌");
         subWhite.textContent = GRANK.mySide === 2
           ? ("후공 · 나" + (wht ? " · " + grankRankLabel(wht.rank) : ""))
           : (GRANK.mySide === 1 ? ("후공 · 상대" + (wht ? " · " + grankRankLabel(wht.rank) : "")) : "후공");
       } else {
-        nameBlack.textContent = NET.blackLabel || "흑돌";
-        nameWhite.textContent = NET.whiteLabel || "백돌";
+        nameBlack.textContent = NET.blackLabel || (((mySeat === 1 || mySeat === null) && myNickName) ? myNickName : "흑돌");
+        nameWhite.textContent = NET.whiteLabel || ((mySeat === 2 && myNickName) ? myNickName : "백돌");
         subBlack.textContent = mySeat === 1 ? "선공 · 나" : mySeat === 2 ? "선공 · 상대" : "선공";
         subWhite.textContent = mySeat === 2 ? "후공 · 나" : mySeat === 1 ? "후공 · 상대" : "후공";
       }
     } else if (mode === "test") {
-      const meName = testState.nick || "나";
+      const meName = testState.nick || myNickName || "나";
       nameBlack.textContent = `${meName} (흑)`;
       subBlack.textContent = testActive() ? `테스트 ${testState.results.length + 1}/5판 · 선공` : "선공";
       nameWhite.textContent = "AI 상대";
       subWhite.textContent = "블라인드 상대";
     } else if (mySide === BLACK) {
-      nameBlack.textContent = "나 (흑)";
+      nameBlack.textContent = myNickName ? `${myNickName} (흑)` : "나 (흑)";
       subBlack.textContent = "선공";
       nameWhite.textContent = `츄링 · ${rankLabel(diff)}`;
       subWhite.textContent = rk.tag;
     } else {
       nameBlack.textContent = `츄링 · ${rankLabel(diff)}`;
       subBlack.textContent = `${rk.tag} · 선공`;
-      nameWhite.textContent = "나 (백)";
+      nameWhite.textContent = myNickName ? `${myNickName} (백)` : "나 (백)";
       subWhite.textContent = "후공";
     }
     updateAvatarHud();
@@ -12420,6 +12665,11 @@
     if (grankNickInput.value !== clean) grankNickInput.value = clean;
   });
   grankNickInput.addEventListener("change", () => {
+    if (nickConfirmed()) {
+      // 확정된 닉네임은 변경 불가 — 입력칸을 원래(확정) 닉네임으로 되돌린다
+      grankNickInput.value = myDisplayNick();
+      return;
+    }
     const nick = sanitizeNick(grankNickInput.value);
     if (!nick) return;
     const pl = ensureGPlayer();
@@ -12433,6 +12683,31 @@
       renderRankPane();
     }
   });
+
+  // ✏️ 첫 진입 닉네임 설정 모달 이벤트
+  if (nickSetupInput) {
+    nickSetupInput.addEventListener("input", () => {
+      // maxlength(12)로 1차 제한 + 이모지 등 코드포인트 기준 12자를 넘으면 잘라 낸다.
+      if (Array.from(nickSetupInput.value).length > NICK_MAX_LEN) {
+        nickSetupInput.value = Array.from(nickSetupInput.value).slice(0, NICK_MAX_LEN).join("");
+      }
+      updateNickSetupCount();
+      if (sanitizeNick(nickSetupInput.value)) setNickSetupError("");
+    });
+    nickSetupInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        submitNickSetup();
+      } else if (e.key === "Escape") {
+        // Escape 는 건너뛰기(랜덤 고정)로 처리하지 않는다 — 모달은 명시적 버튼(시작하기/건너뛰기)으로만 닫힌다.
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    });
+  }
+  if (btnNickRandom) btnNickRandom.addEventListener("click", applyNickRandomSuggestion);
+  if (btnNickSkip) btnNickSkip.addEventListener("click", skipNickSetup);
+  if (btnNickStart) btnNickStart.addEventListener("click", submitNickSetup);
 
   window.addEventListener("storage", (e) => {
     if (mode !== "online" || rankViewActive()) return;
@@ -12568,9 +12843,31 @@
     showResultModal(winner, winner === 4 || winner === 5);
   }
 
+  // ✏️ 첫 진입(미확정)이면 닉네임 설정 모달을 바로 띄운다 — 한 번 정하면 바꿀 수 없음(확정 후 재오픈 불가)
+  applyNickLock();
+  if (!nickConfirmed()) openNickSetup();
+
   // Test-only hook (inert unless a harness sets window.__OMOK_DEBUG__ before load)
   if (typeof window !== "undefined" && window.__OMOK_DEBUG__) {
     window.__omokDebug = {
+      nick() {
+        return JSON.parse(JSON.stringify({
+          confirmed: readPref(NICK_CONFIRMED_KEY, ""),
+          open: !!(nickSetupModal && nickSetupModal.classList.contains("show")),
+          value: nickSetupInput ? nickSetupInput.value : "",
+          error: nickSetupError ? nickSetupError.textContent : "",
+          count: nickSetupCount ? nickSetupCount.textContent : "",
+          warn: !!(nickSetupModal && (nickSetupModal.textContent || "").indexOf("한 번 정하면 바꿀 수 없") >= 0),
+          playerNick: gPlayer ? gPlayer.nick : "",
+          grankNick: grankNickInput ? grankNickInput.value : "",
+          grankReadonly: grankNickInput ? !!grankNickInput.readOnly : false,
+          lockNoteShown: grankNickLockNote ? grankNickLockNote.classList.contains("show") : false,
+          lockNoteText: grankNickLockNote ? grankNickLockNote.textContent : "",
+          black: nameBlack.textContent,
+          white: nameWhite.textContent
+        }));
+      },
+      tryOpenNickSetup() { return openNickSetup(); },
       state() {
         return JSON.parse(JSON.stringify({
           mode, diff, mySide, turn, gameOver, winner, rule, moves, gameStarted,
