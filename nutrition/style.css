@@ -977,3 +977,9 @@ body.locked { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
+
+/* ---------- 식품 인라인 SVG 아이콘 (잣·호두·아몬드 등 견과·씨앗 9종) ---------- */
+.card-emoji .food-svg { width: 34px; height: 34px; display: block; }
+.sheet-emoji .food-svg { width: 38px; height: 38px; display: block; }
+.cmp-head .c-emoji .food-svg { width: 32px; height: 32px; display: block; margin: 0 auto; }
+.cmp-slot .food-svg { width: 18px; height: 18px; display: block; flex: 0 0 auto; }

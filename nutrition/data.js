@@ -1,5 +1,5 @@
 /* ==========================================================================
-   식탁 백과 — 식품별 영양성분·효능·부작용·궁합·추천 요리 사전 (200종)
+   식탁 백과 — 식품별 영양성분·효능·부작용·궁합·추천 요리 사전 (201종)
    - 100g당 영양성분은 생것·가식부 기준 대표값(소수 반올림)
    - 출처: 농촌진흥청 국가표준식품성분 DB 10.4, USDA FoodData Central(SR Legacy),
            식약처 식품영양성분 DB, 표준수산물성분표(2023), 일본 식품표준성분표(八訂)
@@ -2627,9 +2627,9 @@ const FOODS = [
     ],
     source: "USDA FoodData Central · 식약처 식품영양성분 DB"
   },
-  /* ---------------- 견과·곡류 (30) ---------------- */
+  /* ---------------- 견과·곡류 (31) ---------------- */
   {
-    id: "almond", name: "아몬드", en: "Almond", emoji: "🌰", category: "견과·곡류", season: "가을",
+    id: "almond", name: "아몬드", en: "Almond", emoji: "🥜", category: "견과·곡류", season: "가을",
     summary: "비타민 E와 마그네슘이 풍부한 견과류 대표주자",
     per100g: { kcal: 579, carbs: 21.6, protein: 21.2, fat: 49.9, fiber: 12.5 },
     micros: [
@@ -2655,7 +2655,7 @@ const FOODS = [
     source: "USDA FoodData Central(SR28) · 캘리포니아 아몬드 협회"
   },
   {
-    id: "walnut", name: "호두", en: "Walnut", emoji: "🌰", category: "견과·곡류", season: "가을",
+    id: "walnut", name: "호두", en: "Walnut", emoji: "🥜", category: "견과·곡류", season: "가을",
     summary: "식물성 오메가3(ALA)가 풍부한 뇌·심혈관 건강 견과",
     per100g: { kcal: 688, carbs: 7.9, protein: 15.5, fat: 72.0, fiber: 6.7 },
     micros: [
@@ -2811,7 +2811,7 @@ const FOODS = [
     source: "농촌진흥청 국가표준식품성분 DB 10.4('14)"
   },
   {
-    id: "chiaseed", name: "치아씨드", en: "Chia Seeds", emoji: "🌰", category: "견과·곡류", season: "연중",
+    id: "chiaseed", name: "치아씨드", en: "Chia Seeds", emoji: "⚫", category: "견과·곡류", season: "연중",
     summary: "식이섬유와 식물성 오메가3·칼슘이 뛰어난 작은 씨앗",
     per100g: { kcal: 486, carbs: 42.1, protein: 16.5, fat: 30.7, fiber: 34.4 },
     micros: [
@@ -2997,7 +2997,7 @@ const FOODS = [
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
   },
   {
-    id: "pinenut", name: "잣", en: "Pine nut", emoji: "🌰", category: "견과·곡류", season: "가을~겨울",
+    id: "pinenut", name: "잣", en: "Pine nut", emoji: "🫘", category: "견과·곡류", season: "가을~겨울",
     summary: "소나무 씨 — 마그네슘·아연·철과 불포화지방이 많은 견과",
     per100g: { kcal: 673, carbs: 13.1, protein: 13.7, fat: 68.4, fiber: 3.7 },
     micros: [
@@ -3051,7 +3051,7 @@ const FOODS = [
     source: "USDA FoodData Central"
   },
   {
-    id: "brazilnut", name: "브라질너트", en: "Brazil nut", emoji: "🌰", category: "견과·곡류", season: "연중",
+    id: "brazilnut", name: "브라질너트", en: "Brazil nut", emoji: "🥜", category: "견과·곡류", season: "연중",
     summary: "셀레늄이 압도적으로 많은 견과 — 하루 1~2알이면 충분",
     per100g: { kcal: 659, carbs: 11.7, protein: 14.3, fat: 67.1, fiber: 7.5 },
     micros: [
@@ -3348,7 +3348,7 @@ const FOODS = [
     source: "USDA FoodData Central"
   },
   {
-    id: "pistachio", name: "피스타치오", en: "Pistachio", emoji: "🌰", category: "견과·곡류", season: "가을",
+    id: "pistachio", name: "피스타치오", en: "Pistachio", emoji: "🥜", category: "견과·곡류", season: "가을",
     summary: "루테인과 단백질이 풍부한 견과",
     per100g: { kcal: 560, carbs: 27.2, protein: 20.2, fat: 45.3, fiber: 10.3 },
     micros: [
@@ -3375,7 +3375,7 @@ const FOODS = [
     source: "USDA FoodData Central"
   },
   {
-    id: "macadamia", name: "마카다미아", en: "Macadamia", emoji: "🌰", category: "견과·곡류", season: "연중(수입)",
+    id: "macadamia", name: "마카다미아", en: "Macadamia", emoji: "🥜", category: "견과·곡류", season: "연중(수입)",
     summary: "단일불포화지방이 풍부한 고소한 견과",
     per100g: { kcal: 718, carbs: 13.8, protein: 7.9, fat: 75.8, fiber: 8.6 },
     micros: [
@@ -3402,7 +3402,7 @@ const FOODS = [
     source: "USDA FoodData Central"
   },
   {
-    id: "pecan", name: "피칸", en: "Pecan", emoji: "🌰", category: "견과·곡류", season: "가을",
+    id: "pecan", name: "피칸", en: "Pecan", emoji: "🥜", category: "견과·곡류", season: "가을",
     summary: "식이섬유와 아연이 풍부한 고소한 견과",
     per100g: { kcal: 691, carbs: 13.9, protein: 9.2, fat: 72.0, fiber: 9.6 },
     micros: [
@@ -3427,6 +3427,33 @@ const FOODS = [
       { name: "피칸 요거트볼", tip: "피칸을 올린 고소한 요거트볼" }
     ],
     source: "USDA FoodData Central"
+  },
+  {
+    id: "chestnut", name: "밤", en: "Chestnut", emoji: "🌰", category: "견과·곡류", season: "가을",
+    summary: "포슬한 탄수화물과 비타민 C가 함께 든 알싸한 가을 간식",
+    per100g: { kcal: 153, carbs: 33.5, protein: 3.2, fat: 0.7, fiber: 6.0 },
+    micros: [
+      { name: "비타민 C", amount: "19.4", unit: "mg" },
+      { name: "칼륨", amount: "442", unit: "mg" },
+      { name: "엽산", amount: "62", unit: "µg" }
+    ],
+    tags: ["면역", "장건강", "피로회복", "혈압"],
+    benefits: "밤은 탄수화물과 식이섬유가 풍부해 에너지 보충과 장 건강에 도움을 줍니다. 비타민 C와 엽산, 칼륨이 면역 기능과 혈압 관리, 피로 회복에 기여하며 알싸한 맛 성분이 소화를 돕습니다.",
+    cautions: "생밤은 탄수화물이 많아 많이 먹으면 배가 더부룩할 수 있으니 당뇨병 환자는 한 번에 3~4알로 양을 조절하세요. 견과 알레르기가 있으면 소량부터 확인하고, 반드시 껍질을 벗겨 드세요.",
+    daily: "하루 5~8알(50~80g)",
+    goodPairs: [
+      { name: "찹쌀", why: "찹쌀과 밤을 함께 넣어 밥·떡을 만들면 탄수화물과 단백질 균형이 좋습니다" },
+      { name: "대추", why: "밤과 대추를 함께 즐기면 가을 제철 영양과 단맛을 함께 챙깁니다" }
+    ],
+    badPairs: [
+      { name: "당뇨 약물·소화 불량", why: "밤은 탄수화물이 많아 혈당이 오를 수 있으니 양을 조절하고 잘 씹어 드세요" }
+    ],
+    dishes: [
+      { name: "군밤", tip: "에어프라이어에 물을 살짝 뿌려 구운 간식" },
+      { name: "밤조림", tip: "설탕·간장에 윤기 나게 조린 밤맛탕" },
+      { name: "밤밥", tip: "밤을 썰어 넣어 고소하게 지은 밥" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4('23) · 농식품올바로"
   },
   /* ---------------- 단백질·해산물 (50) ---------------- */
   {
@@ -5196,7 +5223,7 @@ const FOODS = [
     source: "USDA FoodData Central · 식약처 식품영양성분 DB"
   },
   {
-    id: "sesameoil", name: "참기름", en: "Sesame Oil", emoji: "🌰", category: "발효·건강식품", season: "연중",
+    id: "sesameoil", name: "참기름", en: "Sesame Oil", emoji: "🫗", category: "발효·건강식품", season: "연중",
     summary: "세사몰린과 비타민 E가 들어 있는 고소한 기름",
     per100g: { kcal: 884, carbs: 0, protein: 0, fat: 100, fiber: 0 },
     micros: [

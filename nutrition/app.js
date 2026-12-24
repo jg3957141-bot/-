@@ -34,6 +34,89 @@
       .replace(/'/g, "&#39;");
   }
 
+  /* ---------------- Food icon: 견과·씨앗 인라인 SVG ----------------
+     밤(🌰) 이모지를 잘못 쓰던 잣·호두·아몬드 등 9종은 오프라인 인라인 SVG로 구분해 보여 준다.
+     (외부 URL·canvas 없이 문자열만으로 그리며, 나머지 식품은 기존 이모지를 그대로 쓴다) */
+  var FOOD_SVG = {
+    pinenut: '<svg class="food-svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<g stroke="#C4A96F" stroke-width="1.5" stroke-linejoin="round">' +
+      '<path d="M24 6 C27.6 12.2 31.4 18 31.4 25.6 C31.4 32.8 28.1 37.6 24 37.6 C19.9 37.6 16.6 32.8 16.6 25.6 C16.6 18 20.4 12.2 24 6 Z" fill="#F7EDD2"/>' +
+      '<path d="M12.4 15.2 C15.2 19.6 17.6 24.4 17.6 29.8 C17.6 35.4 15 39 12 39 C9 39 6.4 35.4 6.4 29.8 C6.4 24.4 9.6 18.6 12.4 15.2 Z" fill="#EFE0BB"/>' +
+      '<path d="M35.6 15.2 C38.4 18.6 41.6 24.4 41.6 29.8 C41.6 35.4 39 39 36 39 C33 39 30.4 35.4 30.4 29.8 C30.4 24.4 32.8 19.6 35.6 15.2 Z" fill="#EFE0BB"/>' +
+      '</g>' +
+      '<path d="M24 11 C22.6 15 21.8 19 22 23" fill="none" stroke="#D9C596" stroke-width="1.4" stroke-linecap="round"/>' +
+      '<path d="M12.4 20 C11.4 24 11.2 28 11.6 32" fill="none" stroke="#D9C596" stroke-width="1.3" stroke-linecap="round"/>' +
+      '<path d="M35.6 20 C36.6 24 36.8 28 36.4 32" fill="none" stroke="#D9C596" stroke-width="1.3" stroke-linecap="round"/>' +
+      '</svg>',
+    walnut: '<svg class="food-svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<path d="M24 9 C33.5 9 40 15.5 40 24.5 C40 34 32.6 40.5 24 40.5 C15.4 40.5 8 34 8 24.5 C8 15.5 14.5 9 24 9 Z" fill="#C68E55" stroke="#85562B" stroke-width="1.7" stroke-linejoin="round"/>' +
+      '<path d="M24 10.5 C22.2 17 22.2 23 24 29 C25.8 23 25.8 17 24 10.5 Z" fill="#B37A43"/>' +
+      '<path d="M24 14 C19.2 15.8 15.2 19.6 13.4 24.6 C15.6 27.6 18.8 29.4 22 30" fill="none" stroke="#85562B" stroke-width="1.6" stroke-linecap="round"/>' +
+      '<path d="M24 14 C28.8 15.8 32.8 19.6 34.6 24.6 C32.4 27.6 29.2 29.4 26 30" fill="none" stroke="#85562B" stroke-width="1.6" stroke-linecap="round"/>' +
+      '<path d="M14 32 C17 34.6 20.4 35.8 24 35.8 C27.6 35.8 31 34.6 34 32" fill="none" stroke="#85562B" stroke-width="1.6" stroke-linecap="round"/>' +
+      '<path d="M24 29.5 C24 32 24 34 24 36" fill="none" stroke="#85562B" stroke-width="1.6" stroke-linecap="round"/>' +
+      '</svg>',
+    almond: '<svg class="food-svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<path d="M24 6.5 C29.8 13.6 34.6 21.4 34.6 28.8 C34.6 35.4 29.8 40.5 24 40.5 C18.2 40.5 13.4 35.4 13.4 28.8 C13.4 21.4 18.2 13.6 24 6.5 Z" fill="#B77A43" stroke="#7E4E26" stroke-width="1.7" stroke-linejoin="round"/>' +
+      '<path d="M19.4 15.2 C17.2 21 16.8 28 18.8 34.4" fill="none" stroke="#935F30" stroke-width="1.5" stroke-linecap="round"/>' +
+      '<path d="M24 9.5 C22.4 16 22 23 23.2 30" fill="none" stroke="#935F30" stroke-width="1.4" stroke-linecap="round"/>' +
+      '<path d="M28.8 15.4 C30.8 21 31.2 27.8 29.4 33.8" fill="none" stroke="#935F30" stroke-width="1.4" stroke-linecap="round"/>' +
+      '<path d="M20.6 14 C19.2 19 18.8 24 19.4 29" fill="none" stroke="#D6A56F" stroke-width="1.4" stroke-linecap="round"/>' +
+      '</svg>',
+    pistachio: '<svg class="food-svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<g transform="rotate(24 24 25)">' +
+      '<ellipse cx="24" cy="25" rx="11.5" ry="15.5" fill="#D9CA9B" stroke="#9E8853" stroke-width="1.7"/>' +
+      '<path d="M24 11 C27.4 16 27.4 34 24 39 C20.6 34 20.6 16 24 11 Z" fill="#A9C873" stroke="#6E8F3D" stroke-width="1.3"/>' +
+      '<path d="M24 13.5 C26 18.5 26 31.5 24 36.5" fill="none" stroke="#7FA04B" stroke-width="1.2" stroke-linecap="round"/>' +
+      '</g>' +
+      '</svg>',
+    macadamia: '<svg class="food-svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<circle cx="24" cy="24" r="14" fill="#F5E6C2" stroke="#BFA271" stroke-width="1.7"/>' +
+      '<path d="M24 10 C27.5 13 29.5 17 29.5 21.5" fill="none" stroke="#FFF7E2" stroke-width="2" stroke-linecap="round"/>' +
+      '<circle cx="24" cy="36" r="2.6" fill="#A57C4E"/>' +
+      '<path d="M16.6 33.2 C19.6 35.4 24 36.4 28.4 35.2" fill="none" stroke="#CBB083" stroke-width="1.4" stroke-linecap="round"/>' +
+      '</svg>',
+    pecan: '<svg class="food-svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<path d="M24 5.5 C30.8 10.6 34.8 18.6 34.4 27.4 C34 35.6 29.6 41.5 24 41.5 C18.4 41.5 14 35.6 13.6 27.4 C13.2 18.6 17.2 10.6 24 5.5 Z" fill="#B98052" stroke="#7A5130" stroke-width="1.7" stroke-linejoin="round"/>' +
+      '<path d="M24 9 C21.8 16 21.4 24 22.6 31 C23.2 34.5 23.8 37 24 39" fill="none" stroke="#7A5130" stroke-width="1.6" stroke-linecap="round"/>' +
+      '<path d="M18.8 15.6 C17.2 21 17 27 18.4 32.6" fill="none" stroke="#97673E" stroke-width="1.3" stroke-linecap="round"/>' +
+      '<path d="M29.2 15.6 C30.8 21 31 27 29.6 32.6" fill="none" stroke="#97673E" stroke-width="1.3" stroke-linecap="round"/>' +
+      '</svg>',
+    brazilnut: '<svg class="food-svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<path d="M24 7.5 C31.6 13.6 38.8 23.6 40.4 33.2 C36.4 39.4 29.6 41.2 24 41.2 C18.4 41.2 11.6 39.4 7.6 33.2 C9.2 23.6 16.4 13.6 24 7.5 Z" fill="#A8713C" stroke="#6B4824" stroke-width="1.7" stroke-linejoin="round"/>' +
+      '<path d="M24 9 C22.4 17 22.4 29 24 39.5" fill="none" stroke="#6B4824" stroke-width="1.5" stroke-linecap="round"/>' +
+      '<path d="M14 19.6 C16.6 25.6 19.8 31.4 23 36.6" fill="none" stroke="#7F562C" stroke-width="1.4" stroke-linecap="round"/>' +
+      '<path d="M34 19.6 C31.4 25.6 28.2 31.4 25 36.6" fill="none" stroke="#7F562C" stroke-width="1.4" stroke-linecap="round"/>' +
+      '</svg>',
+    chiaseed: '<svg class="food-svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<ellipse cx="14" cy="16" rx="5.2" ry="3.4" transform="rotate(-28 14 16)" fill="#4A3F38"/>' +
+      '<ellipse cx="25" cy="12" rx="5" ry="3.3" transform="rotate(12 25 12)" fill="#6F5A48"/>' +
+      '<ellipse cx="36" cy="17" rx="5.2" ry="3.4" transform="rotate(38 36 17)" fill="#4A3F38"/>' +
+      '<ellipse cx="12" cy="28" rx="5.2" ry="3.4" transform="rotate(18 12 28)" fill="#6F5A48"/>' +
+      '<ellipse cx="24" cy="24" rx="5.4" ry="3.5" transform="rotate(-18 24 24)" fill="#3E3530"/>' +
+      '<ellipse cx="36" cy="29" rx="5.2" ry="3.4" transform="rotate(-32 36 29)" fill="#6F5A48"/>' +
+      '<ellipse cx="16" cy="38" rx="5" ry="3.3" transform="rotate(-12 16 38)" fill="#4A3F38"/>' +
+      '<ellipse cx="29" cy="37" rx="5.2" ry="3.4" transform="rotate(28 29 37)" fill="#3E3530"/>' +
+      '<g fill="#E9E0D2">' +
+      '<circle cx="13" cy="15" r="1.2"/><circle cx="25.5" cy="11.5" r="1.2"/><circle cx="36.5" cy="16.5" r="1.2"/>' +
+      '<circle cx="12.5" cy="27.5" r="1.2"/><circle cx="23.5" cy="23.5" r="1.2"/><circle cx="35.5" cy="28.5" r="1.2"/>' +
+      '<circle cx="16.5" cy="37.5" r="1.2"/><circle cx="28.5" cy="36.5" r="1.2"/>' +
+      '</g>' +
+      '</svg>',
+    sesameoil: '<svg class="food-svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<path d="M18 19 h10 v4.6 l3.6 4.8 v10.2 a3.6 3.6 0 0 1 -3.6 3.6 h-10 a3.6 3.6 0 0 1 -3.6 -3.6 v-10.2 l3.6 -4.8 z" fill="#F0C050" stroke="#A87A22" stroke-width="1.6" stroke-linejoin="round"/>' +
+      '<rect x="18.4" y="9.5" width="9.2" height="4.2" rx="1.4" fill="#8E651E"/>' +
+      '<rect x="20" y="13.2" width="6" height="6" fill="#D8A93B" stroke="#A87A22" stroke-width="1.3"/>' +
+      '<path d="M19.6 28 h6.8" stroke="#FFE6A3" stroke-width="1.6" stroke-linecap="round"/>' +
+      '<path d="M38.5 18 C40.6 22 43.2 25.6 43.2 29.4 A4.7 4.7 0 0 1 33.8 29.4 C33.8 25.6 36.4 22 38.5 18 Z" fill="#F6CE63" stroke="#B8892B" stroke-width="1.4" stroke-linejoin="round"/>' +
+      '<path d="M36.8 29.4 C36.8 31.4 38 32.8 39.8 33" fill="none" stroke="#FFE6A3" stroke-width="1.2" stroke-linecap="round"/>' +
+      '</svg>'
+  };
+  function foodIconHTML(f) {
+    if (f && FOOD_SVG[f.id]) return FOOD_SVG[f.id];
+    return esc(f && f.emoji != null ? f.emoji : "");
+  }
+
   function loadFavorites() {
     try {
       var raw = localStorage.getItem(LS_FAV);
@@ -156,13 +239,23 @@
     var q = state.q.trim().toLowerCase();
     var base = FOODS.filter(matchesFilters);
     if (!q) return { q: "", mode: "all", direct: base, related: [] };
-    var direct = base.filter(function (f) { return nameMatchRank(f, q) !== -1; });
-    direct.sort(function (a, b) { return nameMatchRank(a, q) - nameMatchRank(b, q); });
-    if (direct.length) {
+    var nameHits = base.filter(function (f) { return nameMatchRank(f, q) !== -1; });
+    if (nameHits.length) {
+      var exact = nameHits.filter(function (f) { return nameMatchRank(f, q) === 0; });
+      if (exact.length) {
+        // 이름·영문명 완전 일치가 있으면 메인 결과에는 완전 일치 항목만 보여 준다.
+        // (예: "토마토" → 토마토 1종, "마늘" → 마늘 1종. "흑마늘"·"방울토마토" 같은 이름 부분 일치는 접힌 관련 검색으로)
+        var partial = nameHits.filter(function (f) { return nameMatchRank(f, q) !== 0; });
+        var textHits = base.filter(function (f) {
+          return nameMatchRank(f, q) === -1 && searchText(f).indexOf(q) !== -1;
+        });
+        return { q: q, mode: "name", direct: exact, related: partial.concat(textHits), exact: true };
+      }
+      nameHits.sort(function (a, b) { return nameMatchRank(a, q) - nameMatchRank(b, q); });
       var related = base.filter(function (f) {
         return nameMatchRank(f, q) === -1 && searchText(f).indexOf(q) !== -1;
       });
-      return { q: q, mode: "name", direct: direct, related: related };
+      return { q: q, mode: "name", direct: nameHits, related: related, exact: false };
     }
     // 2단계: 이름 일치가 없을 때만 효능·부작용·궁합·요리·요약까지 확장 검색
     var expanded = base.filter(function (f) { return searchText(f).indexOf(q) !== -1; });
@@ -203,7 +296,7 @@
     return '' +
       '<article class="food-card" role="button" tabindex="0" data-open="' + esc(f.id) + '" aria-label="' + esc(f.name) + ' 상세 보기">' +
         '<div class="card-top">' +
-          '<span class="card-emoji" aria-hidden="true">' + esc(f.emoji) + '</span>' +
+          '<span class="card-emoji" aria-hidden="true">' + foodIconHTML(f) + '</span>' +
           '<button class="fav-btn" type="button" data-fav="' + esc(f.id) + '" aria-pressed="' + (fav ? "true" : "false") +
             '" aria-label="' + esc(f.name) + ' 즐겨찾기">' + (fav ? "★" : "☆") + '</button>' +
         '</div>' +
@@ -228,8 +321,7 @@
     var list = res.mode === "name" ? res.direct : (res.mode === "related" ? res.related : res.direct);
     if (meta) {
       if (res.mode === "name") {
-        var more = res.related.length ? ' · 관련 검색 <strong>' + res.related.length + '개</strong> 더 있음' : '';
-        meta.innerHTML = '<strong>' + res.direct.length + '종</strong>을 찾았어요 <span style="color:var(--text-3)">· 이름 일치' + more + '</span>';
+        meta.innerHTML = '<strong>' + res.direct.length + '종</strong>을 찾았어요 <span style="color:var(--text-3)">· 이름 일치</span>';
       } else if (res.mode === "related") {
         meta.innerHTML = '<strong>' + res.related.length + '종</strong>을 찾았어요 <span style="color:var(--text-3)">· 이름 일치 없음 → 효능·부작용·궁합·요리까지 검색</span>';
       } else {
@@ -258,9 +350,9 @@
     if (res.mode === "name" && res.related.length) {
       var open = state.showMore;
       html += '<button class="related-toggle" type="button" data-action="toggle-related" aria-expanded="' + (open ? "true" : "false") + '">' +
-        (open ? '관련 궁합·효능·요리 식품 접기 ▴' : '관련 궁합·효능·요리 식품 ' + res.related.length + '개 더 보기 ▾') + '</button>';
+        (open ? '관련 검색 접기 ▴' : '관련 검색 ' + res.related.length + '개 더 보기 ▾') + '</button>';
       if (open) {
-        html += '<div class="related-head" style="grid-column:1/-1">이름은 다르지만 궁합·효능·부작용·요리에 <strong>“' + esc(res.q) + '”</strong>가 들어 있는 식품</div>';
+        html += '<div class="related-head" style="grid-column:1/-1">이름이 비슷하거나 궁합·효능·부작용·요리에 <strong>“' + esc(res.q) + '”</strong>가 들어 있는 식품</div>';
         html += res.related.map(cardHTML).join("");
       }
     }
@@ -319,7 +411,7 @@
       for (var i = 0; i < 2; i++) {
         var f = state.compare[i] ? byId(state.compare[i]) : null;
         if (f) {
-          html += '<div class="cmp-slot filled"><span aria-hidden="true">' + esc(f.emoji) + '</span><span style="overflow:hidden;text-overflow:ellipsis">' +
+          html += '<div class="cmp-slot filled"><span aria-hidden="true">' + foodIconHTML(f) + '</span><span style="overflow:hidden;text-overflow:ellipsis">' +
             esc(f.name) + '</span><button class="x" type="button" data-cmp-remove="' + esc(f.id) + '" aria-label="' + esc(f.name) + ' 비교에서 빼기">✕</button></div>';
         } else {
           html += '<div class="cmp-slot">' + (i === 0 ? "첫 번째 식품" : "두 번째 식품") + " 선택</div>";
@@ -428,7 +520,7 @@
     return '' +
       '<div class="sheet-handle" aria-hidden="true"></div>' +
       '<div class="sheet-head">' +
-        '<span class="sheet-emoji" aria-hidden="true">' + esc(f.emoji) + '</span>' +
+        '<span class="sheet-emoji" aria-hidden="true">' + foodIconHTML(f) + '</span>' +
         '<div class="sheet-title-wrap">' +
           '<h2 class="sheet-title" id="detail-title">' + esc(f.name) + '</h2>' +
           '<p class="sheet-sub">' + esc(f.en) + ' · ' + esc(f.category) + '</p>' +
@@ -586,8 +678,8 @@
       '<div class="sheet-body">' +
         '<div class="cmp-head-grid">' +
           '<div></div>' +
-          '<div class="cmp-head"><span class="c-emoji" aria-hidden="true">' + esc(a.emoji) + '</span><span class="c-name">' + esc(a.name) + '</span><span class="c-kcal">' + a.per100g.kcal + ' kcal</span></div>' +
-          '<div class="cmp-head"><span class="c-emoji" aria-hidden="true">' + esc(b.emoji) + '</span><span class="c-name">' + esc(b.name) + '</span><span class="c-kcal">' + b.per100g.kcal + ' kcal</span></div>' +
+          '<div class="cmp-head"><span class="c-emoji" aria-hidden="true">' + foodIconHTML(a) + '</span><span class="c-name">' + esc(a.name) + '</span><span class="c-kcal">' + a.per100g.kcal + ' kcal</span></div>' +
+          '<div class="cmp-head"><span class="c-emoji" aria-hidden="true">' + foodIconHTML(b) + '</span><span class="c-name">' + esc(b.name) + '</span><span class="c-kcal">' + b.per100g.kcal + ' kcal</span></div>' +
         '</div>' +
         '<div class="cmp-table">' +
           cmpCell(a, b, "kcal") +
