@@ -1024,6 +1024,10 @@
     border-color: rgba(224, 83, 71, 0.55);
   }
   .grank-cancel-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.1;
     min-height: 44px;
     padding: 0 12px;
     border-radius: 11px;
@@ -1218,6 +1222,33 @@
   .net-mini-btn:active {
     transform: scale(0.97);
     background: var(--panel-strong);
+  }
+  /* 상단 배너 1탭 랜덤 매칭 시작 버튼(대기/idle 상태) — 골드 강조 · 최소 높이 44px */
+  .net-mini-btn.primary {
+    border: 1.5px solid rgba(255, 240, 200, 0.6);
+    background: linear-gradient(180deg, #F0C674 0%, #D59A3A 100%);
+    color: #24190F;
+    font-size: 14px;
+    font-weight: 800;
+    box-shadow: 0 4px 12px rgba(213, 154, 58, 0.3);
+  }
+  .net-mini-btn.grank-start-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.1;
+    min-height: 44px;
+    padding: 0 14px;
+    letter-spacing: -0.01em;
+  }
+  .net-mini-btn.primary:active {
+    background: linear-gradient(180deg, #F5CD84 0%, #DBA343 100%);
+  }
+  .net-mini-btn.grank-start-btn:active {
+    transform: scale(0.97);
+  }
+  @media (max-width: 480px) {
+    .grank-banner .net-mini-btn.grank-start-btn { flex: 1 0 100%; }
   }
   .net-seat-pick {
     display: flex;
@@ -2772,8 +2803,9 @@
         <span class="net-seat-badge" id="grankBannerBadge">🌐 랭크전</span>
         <span class="net-turn" id="grankBannerMsg">실시간 서버 연결 대기 중</span>
       </div>
+      <button class="net-mini-btn primary grank-start-btn" id="btnGRankBannerStart" type="button">🎲 랜덤 매칭 시작</button>
       <button class="net-mini-btn grank-cancel-btn" id="btnGRankBannerCancel" type="button" style="display:none;">✖ 매칭 취소</button>
-      <button class="net-mini-btn" id="btnGRankRefresh" type="button">↻ 동기화</button>
+      <button class="net-mini-btn" id="btnGRankRefresh" type="button" style="display:none;">↻ 동기화</button>
     </div>
 
     <div class="net-banner test-banner" id="testBanner">
@@ -2887,13 +2919,71 @@
         <span class="option-label">모드</span>
         <div class="seg-group mode-group" id="modeGroup" style="flex-wrap:wrap;">
           <button class="seg-btn active" data-val="ai" type="button">AI 대국</button>
-          <button class="seg-btn" data-val="online" type="button">온라인 (함께 쓰기)</button>
+          <button class="seg-btn" data-val="online" type="button">🌐 랜덤 매칭</button>
           <button class="seg-btn" data-val="test" type="button">🎯 5판 실력 테스트</button>
           <button class="seg-btn" data-val="alkkagi" type="button">알까기</button>
           <button class="seg-btn mode-challenge" data-val="challenge" type="button">🏆 도전</button>
         </div>
       </div>
     </div>
+    <div class="panel online-panel" id="onlinePanel">
+      <h2 class="panel-title">
+        <span id="onlinePanelTitle">🌐 랜덤 매칭 랭크전</span>
+        <button class="net-mini-btn" id="btnNetHelp" type="button" style="display:none;min-height:36px;padding:0 10px;font-size:12px;">초대 안내</button>
+      </h2>
+      <div class="seg-group online-tabs" id="onlineTabGroup">
+        <button class="seg-btn" data-val="friend" type="button">🤝 친구와 함께</button>
+        <button class="seg-btn active" data-val="rank" type="button">🌐 랜덤 매칭</button>
+      </div>
+      <div class="online-pane" id="onlineFriendPane" style="display:none;">
+      <div class="option-row">
+        <span class="option-label">내 자리 (이 기기에만 저장돼요)</span>
+        <div class="seg-group" id="seatGroup">
+          <button class="seg-btn" data-val="1" type="button">⚫ 흑 (선공)</button>
+          <button class="seg-btn" data-val="2" type="button">⚪ 백 (후공)</button>
+          <button class="seg-btn" data-val="0" type="button">👀 관전</button>
+        </div>
+      </div>
+      <div class="option-row">
+        <label class="option-label" for="nickInput">닉네임 (선택 · 최대 12자)</label>
+        <input class="text-input" id="nickInput" type="text" maxlength="12" placeholder="예: 피키" autocomplete="off" autocapitalize="off" spellcheck="false">
+      </div>
+      <div class="net-help" id="netHelpBox">
+        <div><b>1.</b> 오른쪽 위 <b>⋯ → 공유 → 함께 쓰기</b>로 피클을 함께 쓰는 친구를 초대하세요.</div>
+        <div><b>2.</b> 친구가 수락해 열면 각자 <b>흑(선공)</b> / <b>백(후공)</b>을 고르세요.</div>
+        <div><b>3.</b> 한 수 두고 나면 상대가 화면을 열거나 <b>새로고침</b>을 눌러 이어서 대국해요.</div>
+        <div><b>4.</b> 사람끼리의 대국은 <b>무르기 없음</b> · 🤝 <b>무승부</b>는 <b>120수 이상</b>에서 서로 요청·수락하면 성립해요.</div>
+        <div class="warn-line">⚠️ 보기 전용 링크만으로는 상대가 돌을 놔도 저장·동기화되지 않아요.</div>
+      </div>
+      </div>
+      <div class="online-pane" id="onlineRankPane">
+        <div class="grank-card" id="grankCard">
+          <div class="grank-top">
+            <span class="grank-badge" id="grankBadge">18급</span>
+            <span class="grank-points" id="grankPoints">0P</span>
+            <span class="grank-next" id="grankNext">승급까지 +30P</span>
+          </div>
+          <div class="grank-gauge" id="grankGauge" aria-hidden="true">
+            <div class="grank-gauge-zero"></div>
+            <div class="grank-gauge-fill" id="grankGaugeFill"></div>
+          </div>
+          <div class="grank-gauge-ends"><span>-30P</span><span>0P</span><span>+30P</span></div>
+          <div class="grank-record" id="grankRecord">0승 0무 0패</div>
+        </div>
+        <div class="grank-status" id="grankStatus">실시간 서버 연결 대기 중</div>
+        <div class="option-row">
+          <label class="option-label" for="grankNick">닉네임 (선택 · 비우면 자동 랜덤)</label>
+          <input class="text-input" id="grankNick" type="text" maxlength="12" placeholder="예: 오목객1234" autocomplete="off" autocapitalize="off" spellcheck="false">
+        </div>
+        <div class="grank-actions">
+          <button class="btn primary" id="btnGRankMatch" type="button">🎲 랜덤 매칭 시작</button>
+          <button class="btn" id="btnGRankBoard" type="button">🏆 랭킹 보기</button>
+        </div>
+        <div class="hint-line" style="text-align:left;">렌주룰(흑 금수) · 한 수 20초 · 무르기 없음 · 🤝 무승부는 120수 이상 상호 동의(0P) · 기권/시간패/접속 끊김 반영. 승리 +10P / 패배 -10P / 무승부 0P · +30P 승급 · 17급 이상 -30P 강등(18급은 -30P 바닥) · 최고 9단 +30P 상한.</div>
+        <div class="hint-line" id="grankEnvNote" style="text-align:left;">💡 랜덤 매칭·랭킹은 인터넷이 열린 웹(피키 오락실 GitHub Pages: jg3957141-bot.github.io/-/games/omok/)에서 실시간으로 작동해요. 피클 앱 안에서는 외부 서버 연결이 막혀 있어 연결 오류가 날 수 있어요.</div>
+      </div>
+    </div>
+
     <div class="panel challenge-panel" id="challengePanel">
       <h2 class="panel-title">
         <span>🏆 도장 깨기 도전</span>
@@ -3023,64 +3113,6 @@
         <button class="toggle-btn on" id="btnTapMode" type="button">확인 후 착수 (정밀)</button>
       </div>
       <div class="hint-line">정밀 모드는 같은 곳을 한 번 더 누르거나 ‘착수’ 버튼을 눌러 돌을 놓아 실수를 막아요.</div>
-    </div>
-
-    <div class="panel online-panel" id="onlinePanel">
-      <h2 class="panel-title">
-        <span id="onlinePanelTitle">온라인 · 함께 쓰기</span>
-        <button class="net-mini-btn" id="btnNetHelp" type="button" style="min-height:36px;padding:0 10px;font-size:12px;">초대 안내</button>
-      </h2>
-      <div class="seg-group online-tabs" id="onlineTabGroup">
-        <button class="seg-btn active" data-val="friend" type="button">🤝 친구와 함께</button>
-        <button class="seg-btn" data-val="rank" type="button">🌐 랜덤 매칭</button>
-      </div>
-      <div class="online-pane" id="onlineFriendPane">
-      <div class="option-row">
-        <span class="option-label">내 자리 (이 기기에만 저장돼요)</span>
-        <div class="seg-group" id="seatGroup">
-          <button class="seg-btn" data-val="1" type="button">⚫ 흑 (선공)</button>
-          <button class="seg-btn" data-val="2" type="button">⚪ 백 (후공)</button>
-          <button class="seg-btn" data-val="0" type="button">👀 관전</button>
-        </div>
-      </div>
-      <div class="option-row">
-        <label class="option-label" for="nickInput">닉네임 (선택 · 최대 12자)</label>
-        <input class="text-input" id="nickInput" type="text" maxlength="12" placeholder="예: 피키" autocomplete="off" autocapitalize="off" spellcheck="false">
-      </div>
-      <div class="net-help" id="netHelpBox">
-        <div><b>1.</b> 오른쪽 위 <b>⋯ → 공유 → 함께 쓰기</b>로 피클을 함께 쓰는 친구를 초대하세요.</div>
-        <div><b>2.</b> 친구가 수락해 열면 각자 <b>흑(선공)</b> / <b>백(후공)</b>을 고르세요.</div>
-        <div><b>3.</b> 한 수 두고 나면 상대가 화면을 열거나 <b>새로고침</b>을 눌러 이어서 대국해요.</div>
-        <div><b>4.</b> 사람끼리의 대국은 <b>무르기 없음</b> · 🤝 <b>무승부</b>는 <b>120수 이상</b>에서 서로 요청·수락하면 성립해요.</div>
-        <div class="warn-line">⚠️ 보기 전용 링크만으로는 상대가 돌을 놔도 저장·동기화되지 않아요.</div>
-      </div>
-      </div>
-      <div class="online-pane" id="onlineRankPane" style="display:none;">
-        <div class="grank-card" id="grankCard">
-          <div class="grank-top">
-            <span class="grank-badge" id="grankBadge">18급</span>
-            <span class="grank-points" id="grankPoints">0P</span>
-            <span class="grank-next" id="grankNext">승급까지 +30P</span>
-          </div>
-          <div class="grank-gauge" id="grankGauge" aria-hidden="true">
-            <div class="grank-gauge-zero"></div>
-            <div class="grank-gauge-fill" id="grankGaugeFill"></div>
-          </div>
-          <div class="grank-gauge-ends"><span>-30P</span><span>0P</span><span>+30P</span></div>
-          <div class="grank-record" id="grankRecord">0승 0무 0패</div>
-        </div>
-        <div class="grank-status" id="grankStatus">실시간 서버 연결 대기 중</div>
-        <div class="option-row">
-          <label class="option-label" for="grankNick">닉네임 (선택 · 비우면 자동 랜덤)</label>
-          <input class="text-input" id="grankNick" type="text" maxlength="12" placeholder="예: 오목객1234" autocomplete="off" autocapitalize="off" spellcheck="false">
-        </div>
-        <div class="grank-actions">
-          <button class="btn primary" id="btnGRankMatch" type="button">🎲 랜덤 매칭 시작</button>
-          <button class="btn" id="btnGRankBoard" type="button">🏆 랭킹 보기</button>
-        </div>
-        <div class="hint-line" style="text-align:left;">렌주룰(흑 금수) · 한 수 20초 · 무르기 없음 · 🤝 무승부는 120수 이상 상호 동의(0P) · 기권/시간패/접속 끊김 반영. 승리 +10P / 패배 -10P / 무승부 0P · +30P 승급 · 17급 이상 -30P 강등(18급은 -30P 바닥) · 최고 9단 +30P 상한.</div>
-        <div class="hint-line" id="grankEnvNote" style="text-align:left;">💡 랜덤 매칭·랭킹은 인터넷이 열린 웹(피키 오락실 GitHub Pages: jg3957141-bot.github.io/-/games/omok/)에서 실시간으로 작동해요. 피클 앱 안에서는 외부 서버 연결이 막혀 있어 연결 오류가 날 수 있어요.</div>
-      </div>
     </div>
 
     <div class="panel test-panel" id="testPanel">
@@ -4526,8 +4558,8 @@
 
   let mode = readPref("omok_pref_mode", "ai"); // 'ai' | 'challenge' | 'online' | 'test' (legacy '2p' falls back to 'ai' without writing)
   if (mode !== "ai" && mode !== "challenge" && mode !== "online" && mode !== "test") mode = "ai";
-  let onlineTab = readPref("omok_pref_online_tab", "friend"); // 'friend' | 'rank' (온라인 서브탭)
-  if (onlineTab !== "friend" && onlineTab !== "rank") onlineTab = "friend";
+  let onlineTab = readPref("omok_pref_online_tab", "rank"); // 'friend' | 'rank' (온라인 서브탭) — 기본은 🌐 랜덤 매칭
+  if (onlineTab !== "friend" && onlineTab !== "rank") onlineTab = "rank";
   let rankPref = readPref("omok_pref_rank", DEFAULT_RANK);
   if (!RANKS[rankPref]) rankPref = DEFAULT_RANK;
   let diff = rankPref;
@@ -5668,9 +5700,14 @@
       if (cls) grankBanner.classList.add(cls);
       if (grankServerConfigured() && GRANK.status === "queueing") grankBanner.classList.add("queueing");
     }
-    // 매칭 대기 중에만: 상단 배너의 ✖ 매칭 취소 노출(↻ 동기화 대신) + 바둑판 아래 대기 바 노출
+    // 상단 배너 1탭 버튼: 대기(idle) 🎲 랜덤 매칭 시작 · 매칭 중 ✖ 매칭 취소 · 대국 중 ↻ 동기화
+    const playingBanner = GRANK.status === "playing" && !gameOver;
+    if (btnGRankBannerStart) {
+      btnGRankBannerStart.textContent = (GRANK.status === "playing" && gameOver) ? "🔄 랜덤 재매칭" : "🎲 랜덤 매칭 시작";
+      btnGRankBannerStart.style.display = (!qShowing && !playingBanner) ? "inline-flex" : "none";
+    }
     if (btnGRankBannerCancel) btnGRankBannerCancel.style.display = qShowing ? "inline-flex" : "none";
-    if (btnGRankRefresh) btnGRankRefresh.style.display = qShowing ? "none" : "";
+    if (btnGRankRefresh) btnGRankRefresh.style.display = (!qShowing && playingBanner) ? "" : "none";
     if (grankQueueBar) grankQueueBar.classList.toggle("show", qShowing);
     if (grankQueueText) grankQueueText.textContent = "🔍 상대를 찾는 중… " + qElapsed;
     // 바둑판 정중앙 매칭 대기 카드(반투명 오버레이): 대기 중일 때만 표시
@@ -5835,6 +5872,7 @@
   const grankBannerBadge = document.getElementById("grankBannerBadge");
   const grankBannerMsg = document.getElementById("grankBannerMsg");
   const btnGRankRefresh = document.getElementById("btnGRankRefresh");
+  const btnGRankBannerStart = document.getElementById("btnGRankBannerStart");
   const btnGRankBannerCancel = document.getElementById("btnGRankBannerCancel");
   const grankQueueBar = document.getElementById("grankQueueBar");
   const grankQueueText = document.getElementById("grankQueueText");
@@ -12358,6 +12396,10 @@
     syncTurnTimer();
   });
   btnGRankBoardRefresh.addEventListener("click", () => { refreshGRankBoard(); });
+  if (btnGRankBannerStart) btnGRankBannerStart.addEventListener("click", () => {
+    if (GRANK.status === "queueing") cancelRankQueue();
+    else startRankMatch();
+  });
   btnGRankBannerCancel.addEventListener("click", () => {
     if (GRANK.status === "queueing") cancelRankQueue();
   });
