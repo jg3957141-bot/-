@@ -1,7 +1,7 @@
 /* ==========================================================================
-   FC 카드팩 시뮬레이터 — 단독 서비스 워커 (fc-pack-sim-v10 · 네트워크 우선)
+   FC 카드팩 시뮬레이터 — 단독 서비스 워커 (fc-pack-sim-v11 · 네트워크 우선)
    - scope: ./games/fc-pack-sim/ 안에서만 동작 (피키 오락실 SW와 캐시·범위 분리)
-   - 모든 캐시 조회는 fc-pack-sim-v10 캐시 안에서만 한다.
+   - 모든 캐시 조회는 fc-pack-sim-v11 캐시 안에서만 한다.
      (상위 오락실 SW가 같은 출처의 /games/fc-pack-sim/ 파일을 자기 캐시에 넣어 둬도
       그 오래된 사본을 읽지 않도록)
    - 활성화 시 같은 앱의 구버전 캐시(fc-pack-sim-*)는 통째로 삭제하고,
@@ -12,7 +12,7 @@
      — 온라인이면 항상 최신본을 받아 쓰고 성공 시 캐시 갱신, 실패 시에만 캐시 폴백
    - 이미지(icons/*, packs/*, media/*.jpg): 캐시 우선 · mp4 영상: 네트워크 스트리밍
    ========================================================================== */
-const CACHE_NAME = "fc-pack-sim-v10";
+const CACHE_NAME = "fc-pack-sim-v11";
 const SCOPE = self.registration.scope;
 const SCOPE_PATH = new URL(SCOPE).pathname;
 

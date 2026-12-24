@@ -265,6 +265,14 @@
     .hist-time { font-size: 10px; color: var(--dim); flex: 0 0 auto; }
     .hist-line2 { font-size: 10.5px; color: #a9bde6; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 0; min-width: 0; }
     .hist-line2 > span:last-child { overflow: hidden; text-overflow: ellipsis; }
+    /* v11: 개봉 기록에서 BP 카드 여러 장의 개별 금액 표시 (1억=실버/민트 · 3억=골드) */
+    .hist-line3 { font-size: 10px; color: #a9bde6; margin-top: 3px; display: flex; align-items: center; flex-wrap: wrap; gap: 3px; min-width: 0; }
+    .hist-bps-label { font-weight: 900; color: #ffe9a8; margin-right: 1px; }
+    .bp-mini { display: inline-flex; align-items: center; font-size: 10px; font-weight: 900; padding: 1px 6px; border-radius: 999px; line-height: 1.3; letter-spacing: -.1px; }
+    .bp-mini.bp-high { background: linear-gradient(180deg, #ffe08a, #ffb547); color: #3a2100; box-shadow: 0 0 8px rgba(255, 196, 77, .4); }
+    .bp-mini.bp-low { background: linear-gradient(180deg, #d7fbe9, #8fe3c0); color: #0b3b2b; }
+    .bp-plus { color: #6f83ae; font-weight: 800; }
+    .hist-bps-sum { color: #d9f6e8; font-weight: 800; margin-left: 2px; }
     .hist-val { flex: 0 0 auto; text-align: right; font-weight: 900; font-size: 12px; color: var(--neon); }
     .hist-val small { display: block; font-size: 9.5px; color: var(--dim); font-weight: 600; }
     .btn-reset {
@@ -698,6 +706,38 @@
     .rv-quick-sub { position: relative; z-index: 1; font-size: 11.5px; font-weight: 800; color: #d9f6e8; letter-spacing: .2px; text-align: center; }
     .rv-quick.instant .rv-quick-hero .card.hero, .rv-quick.instant .rv-quick-amount, .rv-quick.instant .rv-quick-aura { animation: none !important; opacity: 1; transform: none; filter: none; }
     .rv-results.quick-done { padding-top: 14px; }
+
+    /* ---------- v11: BP 카드가 2장 이상일 때 카드별 개별 금액 타일 (#1 1억 BP · #2 3억 BP …) ---------- */
+    .rv-quick-head[hidden], .rv-quick-hero[hidden], .rv-quick-bps[hidden], .rv-quick-amount[hidden] { display: none; }
+    .rv-quick-head { position: relative; z-index: 1; font-size: 12.5px; font-weight: 900; color: #ffe9a8; letter-spacing: .2px; text-align: center; text-shadow: 0 0 12px rgba(255, 196, 77, .45); }
+    .rv-quick-bps { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: min(100%, 360px); padding: 0 4px; }
+    .rv-quick-bps.many { grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); }
+    .bp-tile { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 96px; padding: 9px 4px 8px; border-radius: 15px; text-align: center; overflow: hidden; animation: bpTileIn .42s cubic-bezier(.18, 1.3, .3, 1) both; animation-delay: var(--d, 0ms); }
+    @keyframes bpTileIn { 0% { opacity: 0; transform: translateY(10px) scale(.8); } 100% { opacity: 1; transform: none; } }
+    .bp-tile.bp-high { background: linear-gradient(165deg, #5a3c06 0%, #2f1e00 55%, #1b1200 100%); border: 1.5px solid #ffd166; box-shadow: 0 0 22px rgba(255, 196, 77, .55), inset 0 0 18px rgba(255, 196, 77, .18); }
+    .bp-tile.bp-low { background: linear-gradient(165deg, #163b36 0%, #0d2426 55%, #081418 100%); border: 1.5px solid #7fd9c4; box-shadow: 0 0 14px rgba(127, 217, 196, .28), inset 0 0 14px rgba(127, 217, 196, .08); }
+    .bp-tile-no { font-size: 10px; font-weight: 900; letter-spacing: .3px; opacity: .9; }
+    .bp-tile.bp-high .bp-tile-no { color: #ffe7a3; }
+    .bp-tile.bp-low .bp-tile-no { color: #a9e8d8; }
+    .bp-tile-ico { font-size: 20px; line-height: 1; }
+    .bp-tile-amt { font-size: 19px; font-weight: 900; letter-spacing: -.5px; line-height: 1.1; white-space: nowrap; }
+    .bp-tile.bp-high .bp-tile-amt { color: #ffd166; text-shadow: 0 0 14px rgba(255, 196, 77, .7); }
+    .bp-tile.bp-low .bp-tile-amt { color: #c8f6e8; text-shadow: 0 0 10px rgba(127, 217, 196, .45); }
+    .bp-tile-tag { font-size: 9px; font-weight: 900; padding: 1px 7px; border-radius: 999px; letter-spacing: .2px; }
+    .bp-tile.bp-high .bp-tile-tag { background: linear-gradient(180deg, #ffe08a, #ffb547); color: #3a2100; }
+    .bp-tile.bp-low .bp-tile-tag { background: rgba(127, 217, 196, .16); color: #a9e8d8; border: 1px solid rgba(127, 217, 196, .35); }
+    .rv-quick.instant .bp-tile { animation: none !important; opacity: 1; transform: none; }
+    /* v11: BP 카드 색상 구분 — 3억(대박)=골드 · 1억(실버/민트)=차분하게 */
+    .card.k-bp.bp-high { border-color: #ffd166; box-shadow: 0 8px 20px rgba(0, 0, 0, .5), 0 0 20px rgba(255, 196, 77, .55); }
+    .card.k-bp.bp-high::before { background: radial-gradient(90% 55% at 50% 0%, rgba(255, 196, 77, .42), transparent 72%); }
+    .card.k-bp.bp-high .c-amount { color: #ffd166; text-shadow: 0 0 12px rgba(255, 196, 77, .6); }
+    .card.k-bp.bp-low .c-amount { color: #c8f6e8; }
+    .rv-grid .card.k-bp .c-ico, .rv-extra .card.k-bp .c-ico { font-size: 15px; }
+    .rv-grid .card.k-bp .c-name, .rv-extra .card.k-bp .c-name { font-size: 7.5px; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rv-grid .card.k-bp .c-amount, .rv-extra .card.k-bp .c-amount { font-size: 14px; font-weight: 900; letter-spacing: -.3px; }
+    .rv-grid .card.k-bp .c-sub, .rv-extra .card.k-bp .c-sub { display: none; }
+    .rv-grid .card.k-bp .c-tier { display: none; }
+    .rv-extra-label { flex: 0 0 100%; text-align: center; font-size: 11px; font-weight: 900; color: #ffe9a8; letter-spacing: .2px; margin: 2px 0 1px; text-shadow: 0 0 12px rgba(255, 196, 77, .35); }
 
     .rv-actions {
       position: relative; z-index: 5; display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
@@ -1223,7 +1263,7 @@
       <div class="rv-phase-pack" id="rv-pack">
         <div class="rv-charge" aria-hidden="true"></div>
         <div class="pack3d">
-          <img class="pack3d-art" id="rv-pack-art" src="packs/p210.png?v=10" alt="" decoding="async">
+          <img class="pack3d-art" id="rv-pack-art" src="packs/p210.png?v=11" alt="" decoding="async">
         </div>
         <div class="pack-title" id="rv-pack-name">OPENING</div>
         <p class="rv-tip">패키지를 여는 중…<br><span>화면을 탭하거나 우측 상단 ⏭ 스킵으로 바로 결과 보기 ▶</span></p>
@@ -1236,7 +1276,9 @@
         <!-- v10: BP 카드·BP 상자·눈꽃 설탕·박씨 등 비선수 결과 전용 — 질주 영상 없이 짧은 황금/민트 폭발 → 금액 카운트업 (약 1.0~1.5초) -->
         <div class="rv-quick" id="rv-quick" hidden>
           <div class="rv-quick-aura" aria-hidden="true"></div>
+          <div class="rv-quick-head" id="rv-quick-head" hidden></div>
           <div class="rv-quick-hero" id="rv-quick-hero"></div>
+          <div class="rv-quick-bps" id="rv-quick-bps" hidden></div>
           <div class="rv-quick-amount" id="rv-quick-amount"></div>
           <div class="rv-quick-sub" id="rv-quick-sub"></div>
         </div>
@@ -1292,7 +1334,7 @@
             <div class="tn-arch">
               <div class="tn-card" id="tn-card"></div>
             </div>
-            <video class="tn-pitch-video" id="tn-pitch-video" src="media/sprint.mp4?v=10" poster="media/sprint-poster.jpg?v=10" muted playsinline webkit-playsinline preload="auto"></video>
+            <video class="tn-pitch-video" id="tn-pitch-video" src="media/sprint.mp4?v=11" poster="media/sprint-poster.jpg?v=11" muted playsinline webkit-playsinline preload="auto"></video>
             <div class="tn-pitch-shade" aria-hidden="true"></div>
             <div class="tn-speed" aria-hidden="true"></div>
             <div class="tn-runner" id="tn-runner" hidden>
@@ -1359,7 +1401,7 @@
           <li><b>선수 정보</b> 포지션·OVR·급여·국적은 피온랩 공개 데이터와 넥슨 메타데이터를 사용했습니다. OVR은 실제 강화 등급을 반영합니다(11강 = 1강 기준 OVR + 21, 10강 +20, 26KB 1~7강 팩은 7강 기준 OVR + 11). 5~10강·8~9강·1~7강 혼합 선수팩은 행마다 실제 강화 등급이 다르며 그 등급 기준으로 OVR을 표시합니다. 같은 선수·시즌이라도 강화 등급에 따라 OVR이 달라질 수 있습니다.</li>
           <li><b>이미지</b> 선수 사진(액션샷 → 미니페이스온 순서로 자동 폴백)과 시즌 배지는 넥슨 공식 CDN(<code>fco.dn.nexoncdn.co.kr</code> · <code>ssl.nexon.com</code>) URL을 직접 참조합니다. 이미지가 없거나 불러오지 못하면 오리지널 이니셜 엠블럼으로 자동 대체됩니다. 패키지 팩 그림 14종은 이 시뮬레이터를 위해 직접 그린 오리지널 팬 아트입니다. 개봉 질주 영상 1종(media/sprint.mp4)은 이 시뮬레이터를 위해 새로 만든 오리지널 영상입니다.</li>
           <li><b>3D 터널 워크아웃</b> 개봉 연출은 실제 게임 화면을 참고해 직접 만든 오리지널 연출입니다. <b>실제 선수 카드가 나온 경우에만</b> 약 10초 동안 팩 흔들림 → 터널 열림 → 6초 질주 → 착지 순으로 진행되며, 질주 구간(2.0~8.0초)은 <b>AI 생성 오리지널 야간 잔디 경기장 질주 영상(특정 실제 선수 모델·원본 모션 아님)</b>이 풀블리드로 재생되고, 영상 위에 클래스 컬러 은은한 비네팅/라이트 오버레이가 덮입니다. 착지 순간(8.0초) 영상이 멈추며 페이드아웃되고 충격파·플래시와 함께 넥슨 공식 CDN의 <b>선수 상반신 컷아웃(playersAction)</b>이 카드 상단 밖으로 선명하게 팝아웃하며 OVR·선수가치·6대 스탯·티커가 완성됩니다. 게임 원본 모션이나 3D 모델이 아닙니다. 좌·우 전광판의 6대 스탯(스피드·슛·패스·드리블·수비·피지컬)은 공개 메타데이터에 없는 항목이라 
-            포지션·OVR을 바탕으로 생성한 <b>시뮬 참고 스탯</b>이며(화면에도 표기), OVR·선수가치·클래스명·카드는 실제 공시·시세 데이터를 그대로 사용합니다. <b>BP 카드·BP 상자·눈꽃 설탕·박씨 등 선수가 아닌 보상은 질주 영상(media/sprint.mp4) 없이 약 1.0~1.5초의 짧은 황금/민트 팩 폭발 → 금액 카운트업으로 바로 공개</b>됩니다.</li>
+            포지션·OVR을 바탕으로 생성한 <b>시뮬 참고 스탯</b>이며(화면에도 표기), OVR·선수가치·클래스명·카드는 실제 공시·시세 데이터를 그대로 사용합니다. <b>BP 카드·BP 상자·눈꽃 설탕·박씨 등 선수가 아닌 보상은 질주 영상(media/sprint.mp4) 없이 약 1.0~1.5초의 짧은 황금/민트 팩 폭발 → 금액 카운트업으로 바로 공개</b>됩니다. <b>행운의 반반 BP 3개 묶음처럼 BP 카드가 2장 이상 나오면 합계 하나로 뭉치지 않고 카드별 금액(1억/3억)을 #1·#2·#3처럼 하나하나 따로 표시</b>하며, 개봉 기록과 결과 카드에서도 각 BP 카드의 금액을 따로 확인할 수 있습니다.</li>
           <li><b>저작권 · 출처</b> Data based on NEXON Open API. 선수 사진·시즌 배지의 권리는 넥슨 및 각 권리자에게 있으며, 복사·재배포하지 않고 공식 CDN URL을 그대로 참조합니다. 카드 프레임은 오리지널로 제작한 비공식 팬 시뮬레이터입니다.</li>
         </ul>
         <p class="fine" id="info-sources"></p>
@@ -1369,9 +1411,9 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js?v=10"></script>
-  <script src="engine.js?v=10"></script>
-  <script src="special.js?v=10"></script>
+  <script src="data.js?v=11"></script>
+  <script src="engine.js?v=11"></script>
+  <script src="special.js?v=11"></script>
   <script>
   (function () {
     "use strict";
@@ -1666,7 +1708,7 @@
       reveal: $("reveal"), rvPack: $("rv-pack"), rvPackName: $("rv-pack-name"), rvPackArt: $("rv-pack-art"), rvResults: $("rv-results"),
       rvBanner: $("rv-banner"), rvExtra: $("rv-extra"), rvGrid: $("rv-grid"), rvSummary: $("rv-summary"),
       rvBurst: $("rv-burst"), rvBurstLabel: $("rv-burst-label"), rvSkip: $("rv-skip"),
-      rvQuick: $("rv-quick"), rvQuickHero: $("rv-quick-hero"), rvQuickAmount: $("rv-quick-amount"), rvQuickSub: $("rv-quick-sub"),
+      rvQuick: $("rv-quick"), rvQuickHead: $("rv-quick-head"), rvQuickHero: $("rv-quick-hero"), rvQuickBps: $("rv-quick-bps"), rvQuickAmount: $("rv-quick-amount"), rvQuickSub: $("rv-quick-sub"),
       rvWalkout: $("rv-walkout"), tnOvrL: $("tn-ovr-l"), tnOvrR: $("tn-ovr-r"), tnValL: $("tn-val-l"), tnLblL: $("tn-lbl-l"),
       tnStats: $("tn-stats"), tnTickerL: $("tn-ticker-l"), tnTickerR: $("tn-ticker-r"), tnCard: $("tn-card"),
       tnCrestL: $("tn-crest-l"), tnCrestR: $("tn-crest-r"), tnNote: $("tn-note"),
@@ -1699,7 +1741,7 @@
       heung3: ["dr", "26kb", "26up"],
       spt1400: ["spt", "wg", "26fsl", "tk"]
     };
-    function packArtSrc(p) { return "packs/" + encodeURIComponent(p.id) + ".png?v=10"; }
+    function packArtSrc(p) { return "packs/" + encodeURIComponent(p.id) + ".png?v=11"; }
     function packSeasonHTML(p) {
       var codes = PACK_SEASONS[p.id] || [];
       if (!codes.length) return "";
@@ -1884,10 +1926,20 @@
         var hLabel = best.seasonLabel || (DATA.seasons && DATA.seasons[bsn]) || bsn;
         var badge = (badgeImg ? '<img class="s-badge hist-badge" src="' + esc(badgeImg) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">' : '') +
           (bsn || hLabel ? '<span class="season s-' + esc(bsn) + ' s-fb"' + (badgeImg ? " hidden" : "") + '>' + esc(hLabel) + '</span>' : "");
+        var bpsHTML = "";
+        if (h.bps && h.bps.length >= 2) {
+          var bpsTot = 0;
+          bpsHTML = '<div class="hist-line3"><span class="hist-bps-label">💵 BP</span>' + h.bps.map(function (b) {
+            bpsTot += Number(b.value) || 0;
+            var hi = Number(b.value) >= 3;
+            return '<span class="bp-mini ' + (hi ? "bp-high" : "bp-low") + '">' + esc(b.text || (fmtBP(b.value) + " BP")) + '</span>';
+          }).join('<span class="bp-plus">+</span>') + '<span class="hist-bps-sum">합계 ' + fmtBP(bpsTot) + ' BP</span></div>';
+        }
         return '<div class="hist-row"' + (bsn ? ' data-season="' + esc(bsn) + '"' : "") + '>' +
           '<div class="hist-main">' +
             '<div class="hist-line1"><span class="hist-pack">' + esc(p ? p.short : h.packId) + ' ×' + h.n + '</span><span class="hist-time">' + fmtTime(h.at) + '</span></div>' +
             '<div class="hist-line2">최고 카드 ' + miniFaceHTML(best, "hist-face") + badge + '<span class="tier-dot t-' + eng.tierOf(best.value).key + '"></span><span>' + esc(bestTxt) + (best.kind === "player" && best.ovr ? " · OVR " + best.ovr + (best.pos ? " " + best.pos : "") : "") + '</span></div>' +
+            bpsHTML +
           '</div>' +
           '<div class="hist-val">' + fmtBP(h.gross) + '<small>' + fmtFC((p ? p.fc : 0) * h.n) + ' FC</small></div>' +
         '</div>';
@@ -1898,7 +1950,7 @@
     function cardHTML(c, opts) {
       opts = opts || {};
       var tier = c.tierKey || eng.tierOf(c.value).key;
-      var cls = "card t-" + tier + " k-" + c.kind + (c.bonus ? " bonus" : "") + (opts.hero ? " hero" : "") + (opts.best ? " best" : "");
+      var cls = "card t-" + tier + " k-" + c.kind + (c.kind === "bp" ? (c.value >= 3 ? " bp-high" : " bp-low") : "") + (c.bonus ? " bonus" : "") + (opts.hero ? " hero" : "") + (opts.best ? " best" : "");
       var animCls = "";
       if (opts.anim === "walkout") animCls = " walkout";
       else if (opts.anim === "pop") animCls = " pop";
@@ -1993,6 +2045,18 @@
     /* 기기의 모션 줄이기 설정과 관계없이 10초 워크아웃(팩 흔들림 → 터널 → 전신 질주 → 착지 팝아웃)을 항상 재생한다.
        (안드로이드 '애니메이션 삭제' 등이 켜진 폰에서도 질주 모션이 보이도록 — 건너뛰기는 우측 상단 ⏭ 스킵 버튼으로만) */
 
+    /* v11: 개봉 결과에 포함된 BP 카드 목록 — 2장 이상이면 카드별 금액 타일로 하나하나 표시 */
+    function bpCardsOf(cards) { return (cards || []).filter(function (c) { return c.kind === "bp"; }); }
+    function resetQuickUI() {
+      el.rvQuick.hidden = true; el.rvQuick.removeAttribute("data-kind"); el.rvQuick.classList.remove("instant");
+      el.rvQuick.classList.remove("bp-multi");
+      el.rvQuickHead.hidden = true; el.rvQuickHead.textContent = "";
+      el.rvQuickHero.hidden = false; el.rvQuickHero.innerHTML = "";
+      el.rvQuickBps.hidden = true; el.rvQuickBps.innerHTML = "";
+      el.rvQuickAmount.hidden = false; el.rvQuickAmount.textContent = "";
+      el.rvQuickSub.textContent = "";
+    }
+
     function setRevealTierClass(tier) {
       el.reveal.classList.remove("tier-common", "tier-rare", "tier-big", "tier-ultra");
       if (tier) el.reveal.classList.add("tier-" + tier);
@@ -2044,8 +2108,7 @@
       el.rvBurst.hidden = true; el.rvBurst.classList.remove("show", "quick"); el.rvBurstLabel.textContent = "";
       el.rvResults.hidden = true; el.rvResults.classList.remove("instant", "done", "has-walkout", "quick-done");
       el.rvWalkout.hidden = true; el.rvWalkout.classList.remove("on", "instant", "landed");
-      el.rvQuick.hidden = true; el.rvQuick.removeAttribute("data-kind"); el.rvQuick.classList.remove("instant");
-      el.rvQuickHero.innerHTML = ""; el.rvQuickAmount.textContent = ""; el.rvQuickSub.textContent = "";
+      resetQuickUI();
       pitchVideoPause(true);
       el.tnCard.innerHTML = "";
       el.rvActions.hidden = true;
@@ -2100,7 +2163,9 @@
       setRevealTierClass(rv.tier);
       el.rvBurst.hidden = false;
       el.rvBurst.classList.add("quick");
-      el.rvBurstLabel.textContent = qb.label;
+      var quickLabel = qb.label;
+      if (rv.best.kind === "bp") { var bpN = bpCardsOf(rv.cards).length; if (bpN >= 2) quickLabel = "💵 BP ×" + bpN + "!"; }
+      el.rvBurstLabel.textContent = quickLabel;
       el.rvBurst.classList.remove("show");
       void el.rvBurst.offsetWidth;
       el.rvBurst.classList.add("show");
@@ -2122,12 +2187,56 @@
       }
       el.rvFx.innerHTML = html;
     }
+    /* v11: BP 카드 2장 이상일 때 카드별 금액 타일 (#1·#2·#3 … 1억=실버/민트 · 3억=골드/대박) */
+    function renderQuickBpTiles(bpCards, instant) {
+      el.rvQuickBps.classList.toggle("many", bpCards.length > 3);
+      el.rvQuickBps.innerHTML = bpCards.map(function (c, i) {
+        var high = c.value >= 3;
+        var amt = c.amountText || (fmtBP(c.value) + " BP");
+        return '<div class="bp-tile ' + (high ? "bp-high" : "bp-low") + '" data-bp-index="' + (i + 1) + '" style="--d:' + (i * 80) + 'ms">' +
+          '<span class="bp-tile-no">#' + (i + 1) + '</span>' +
+          '<span class="bp-tile-ico">💵</span>' +
+          '<span class="bp-tile-amt">' + esc(amt) + '</span>' +
+          '<span class="bp-tile-tag">' + (high ? "★ 대박" : "실버") + '</span>' +
+        '</div>';
+      }).join("");
+      if (!instant) {
+        var amtNodes = el.rvQuickBps.querySelectorAll(".bp-tile-amt");
+        for (var ti = 0; ti < amtNodes.length; ti++) {
+          (function (node, c) {
+            countUp(node, c.value, function (v) { return fmtBP(v) + " BP"; }, 420);
+          })(amtNodes[ti], bpCards[ti]);
+        }
+      }
+    }
     /* 비선수/BP 히어로 카드 + 금액 카운트업 (선수 사진 팝아웃 없음) */
     function renderQuickHero(best, instant) {
       var kind = best.kind === "player" ? "box11" : best.kind;
+      var bpCards = bpCardsOf(rv.cards);
+      var multiBp = best.kind === "bp" && bpCards.length >= 2;
       el.rvQuick.hidden = false;
       el.rvQuick.classList.toggle("instant", !!instant);
+      el.rvQuick.classList.toggle("bp-multi", multiBp);
       el.rvQuick.setAttribute("data-kind", kind);
+      if (multiBp) {
+        /* v11: [3개 묶음] 반반 BP·5연/10연 등 BP 카드가 여러 장이면 합계 1장 대신 카드별 금액을 하나하나 따로 표시 */
+        el.rvQuickHero.hidden = true; el.rvQuickHero.innerHTML = "";
+        el.rvQuickAmount.hidden = true; el.rvQuickAmount.textContent = "";
+        var totalBp = 0;
+        for (var bi = 0; bi < bpCards.length; bi++) totalBp += bpCards[bi].value;
+        var sameLabel = bpCards.every(function (c) { return c.name === bpCards[0].name; });
+        el.rvQuickHead.hidden = false;
+        el.rvQuickHead.textContent = "💵 " + (sameLabel ? bpCards[0].name : "BP 카드") + " ×" + bpCards.length;
+        el.rvQuickBps.hidden = false;
+        renderQuickBpTiles(bpCards, instant);
+        el.rvQuickSub.textContent = "합계 " + fmtBP(totalBp) + " BP · 수수료 0%";
+        return;
+      }
+      el.rvQuick.classList.remove("bp-multi");
+      el.rvQuickHead.hidden = true; el.rvQuickHead.textContent = "";
+      el.rvQuickBps.hidden = true; el.rvQuickBps.innerHTML = "";
+      el.rvQuickHero.hidden = false;
+      el.rvQuickAmount.hidden = false;
       el.rvQuickHero.innerHTML = cardHTML(best, { hero: true, eager: true });
       if (best.kind === "bp") {
         if (instant) el.rvQuickAmount.textContent = fmtBP(best.value) + " BP";
@@ -2146,9 +2255,12 @@
     }
     /* 동봉 카드/그리드 렌더 (선수/비선수 공용) */
     function renderResultCards(best, anim) {
+      var multiBp = best.kind === "bp" && bpCardsOf(rv.cards).length >= 2;
       if (rv.count === 1) {
-        var extras = rv.cards.filter(function (c) { return c !== best; }).sort(function (a, b) { return b.value - a.value; });
-        el.rvExtra.innerHTML = extras.map(function (c, i) {
+        var extras = rv.cards.filter(function (c) { return c !== best && !(multiBp && c.kind === "bp"); }).sort(function (a, b) { return b.value - a.value; });
+        var allBonus = extras.length > 0 && extras.every(function (c) { return c.bonus; });
+        var label = (multiBp && extras.length) ? '<div class="rv-extra-label">🎁 ' + (allBonus ? "미니 보너스 선수 " : "동봉 카드 ") + extras.length + '장</div>' : "";
+        el.rvExtra.innerHTML = label + extras.map(function (c, i) {
           return anim ? cardHTML(c, { anim: "pop", delay: 60 + i * 90 }) : cardHTML(c, {});
         }).join("");
         el.rvGrid.innerHTML = "";
@@ -2426,7 +2538,7 @@
         return;
       }
       el.rvResults.classList.remove("quick-done");
-      el.rvQuick.hidden = true;
+      resetQuickUI();
       el.rvResults.classList.add("instant", "done", "has-walkout");
       applyBanner(tier);
       el.rvWalkout.hidden = false;
@@ -2484,8 +2596,8 @@
       el.rvWalkout.hidden = true; el.rvWalkout.classList.remove("on", "instant", "landed");
       el.rvWalkout.removeAttribute("data-kind"); el.rvWalkout.removeAttribute("data-season");
       el.rvResults.classList.remove("done", "instant", "has-walkout", "quick-done");
-      el.rvQuick.hidden = true; el.rvQuick.removeAttribute("data-kind"); el.rvQuick.classList.remove("instant");
-      el.rvQuickHero.innerHTML = ""; el.rvQuickAmount.textContent = ""; el.rvQuickSub.textContent = "";
+      el.rvQuick.hidden = true;
+      resetQuickUI();
       el.tnCard.innerHTML = "";
       el.tnRunner.hidden = true; el.tnRunner.classList.add("no-face");
       pitchVideoPause(true);
@@ -2497,7 +2609,7 @@
     }
 
     function recordPull(pack, count, cards) {
-      var gross = 0, player = 0;
+      var gross = 0, player = 0, bps = [];
       var exp = eng.packExpectation(pack);
       state.fc += pack.fc * count;
       state.pulls += count;
@@ -2513,6 +2625,7 @@
         if (c.value > best.value) best = c;
         if (c.kind === "player" && (c.value <= 0.01 && c.bonus)) continue; // 100만 BP 미만 보너스 잡카드는 TOP10 저장 생략
         if (c.kind === "seed") continue; // 박씨(교환 재화)는 TOP10 저장 생략
+        if (c.kind === "bp") bps.push({ value: c.value, text: c.amountText || (fmtBP(c.value) + " BP") }); // v11: 개봉 기록에 BP 카드별 금액 저장
         state.top.push({
           name: c.name, season: c.seasonLabel || "", seasonCode: c.season || "", seasonImg: c.seasonImg || "",
           lv: c.lv || "", kind: c.kind, value: c.value, packId: pack.id, at: now,
@@ -2524,7 +2637,7 @@
       state.top.sort(function (a, b) { return b.value - a.value; });
       state.top = state.top.slice(0, 10);
       state.hist.unshift({
-        at: now, packId: pack.id, n: count, gross: gross, player: player,
+        at: now, packId: pack.id, n: count, gross: gross, player: player, bps: bps,
         best: { name: best.name, value: best.value, kind: best.kind, spid: best.spid || null, season: best.season || "", seasonLabel: best.seasonLabel || "", seasonImg: best.seasonImg || "", pos: best.pos || "", ovr: best.ovr || 0, lv: best.lv || "" }
       });
       state.hist = state.hist.slice(0, 20);
