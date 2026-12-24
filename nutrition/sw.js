@@ -1,7 +1,7 @@
 /* ==========================================================================
-   식탁 백과 — 독립 서비스 워커 (nutrition-v12 · 네트워크 우선)
+   식탁 백과 — 독립 서비스 워커 (nutrition-v13 · 네트워크 우선)
    - scope: ./nutrition/ 안에서만 동작 (피키 오락실 SW와 캐시·범위 분리)
-   - 모든 캐시 조회는 nutrition-v12 캐시 안에서만 한다.
+   - 모든 캐시 조회는 nutrition-v13 캐시 안에서만 한다.
      (상위 오락실 SW가 같은 출처의 /nutrition/ 파일을 자기 캐시에 넣어 둬도
       그 오래된 사본을 읽지 않도록)
    - 활성화 시 같은 앱의 구버전 캐시(nutrition-*)는 통째로 삭제하고,
@@ -12,7 +12,7 @@
      오프라인/실패 시에만 캐시 폴백
    - 이미지(icons/*): 캐시 우선
    ========================================================================== */
-const CACHE_NAME = "nutrition-v12";
+const CACHE_NAME = "nutrition-v13";
 const SCOPE = self.registration.scope;
 const SCOPE_PATH = new URL(SCOPE).pathname;
 
@@ -38,7 +38,7 @@ function isImage(url) {
   return url.pathname.startsWith(SCOPE_PATH + "icons/");
 }
 
-// ?v=12 같은 버전 쿼리스트링은 떼고 경로만으로 캐시에 저장한다.
+// ?v=13 같은 버전 쿼리스트링은 떼고 경로만으로 캐시에 저장한다.
 function cacheKeyFor(url) {
   const u = new URL(url, self.location.href);
   return u.origin + u.pathname;
