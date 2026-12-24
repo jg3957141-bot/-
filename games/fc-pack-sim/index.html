@@ -358,6 +358,13 @@
       text-shadow: 0 0 18px var(--burst, #3ee6ff), 0 0 46px var(--burst, #3ee6ff), 0 3px 0 rgba(0, 0, 0, .5); }
     .rv-burst.show .rv-burst-label { animation: burstLabel 0.55s cubic-bezier(.2, 1.4, .3, 1) both; }
     @keyframes burstLabel { 0% { opacity: 0; transform: scale(.3) rotate(-8deg); } 35% { opacity: 1; transform: scale(1.18) rotate(2deg); } 70% { transform: scale(1); } 100% { opacity: 1; transform: scale(1.06); } }
+    /* v10: 비선수·BP 결과는 짧은 폭발(약 1.0~1.5초) — 팩 흔들림·폭발을 0.55/0.42초로 단축 */
+    .reveal.quick-reveal .rv-phase-pack.charging .rv-charge { animation: chargeGlow .55s ease-in forwards; }
+    .reveal.quick-reveal .rv-phase-pack.charging .pack3d { animation: packCharge .55s cubic-bezier(.3, .55, .4, 1) forwards; }
+    .reveal.quick-reveal .rv-phase-pack.charging .pack3d::after { animation: packGrow .55s ease-in forwards; }
+    .rv-burst.quick.show::before { animation: burstRays .42s cubic-bezier(.1, .8, .2, 1) both; }
+    .rv-burst.quick.show .rv-burst-core { animation: burstCore .42s cubic-bezier(.1, .9, .2, 1) both; }
+    .rv-burst.quick.show .rv-burst-label { animation: burstLabel .42s cubic-bezier(.2, 1.4, .3, 1) both; }
     .reveal.tier-ultra .rv-burst::before { background: conic-gradient(from 0deg, #ff6ad5 0 7deg, transparent 7deg 30deg, #ffd166 30deg 37deg, transparent 37deg 60deg, #3dffa8 60deg 67deg, transparent 67deg 90deg, #3ee6ff 90deg 97deg, transparent 97deg 120deg, #b985ff 120deg 127deg, transparent 127deg 150deg); }
     .reveal.tier-ultra .rv-burst-core { background: radial-gradient(circle, #fff 0%, #ffd166 28%, #ff6ad5 52%, transparent 74%); }
     /* 시즌(클래스) 고유 컬러 스포트라이트 — 1.4~2.0s 터널 점등 · 8.0~10.0s 착지 공개 */
@@ -670,6 +677,27 @@
     .rv-summary { font-size: 11.5px; color: #b7c8ee; text-align: center; line-height: 1.6; padding: 8px 10px; border-radius: 12px; background: rgba(6, 12, 28, 0.7); border: 1px solid var(--line); width: 100%; }
     .rv-summary b { color: var(--gold); }
     .rv-summary:empty { display: none; }
+
+    /* ---------- v10: 비선수·BP 결과 전용 짧은 폭발 공개 (질주 영상·터널 없음 · 약 1.0~1.5초) ---------- */
+    .rv-quick { position: relative; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 10px 0 4px; }
+    .rv-quick[hidden] { display: none; }
+    .rv-quick[data-kind="bp"] { --qk1: #ffd166; --qk2: #3dffa8; }
+    .rv-quick[data-kind="sugar"] { --qk1: #9fe6ff; --qk2: #7dffcf; }
+    .rv-quick[data-kind="seed"] { --qk1: #7dffb0; --qk2: #ffe08a; }
+    .rv-quick[data-kind="box11"] { --qk1: #ffcf5c; --qk2: #3dffa8; }
+    .rv-quick-aura { position: absolute; left: 50%; top: 40%; width: min(94vw, 440px); height: min(94vw, 440px); margin: calc(min(94vw, 440px) / -2) 0 0 calc(min(94vw, 440px) / -2); border-radius: 50%; pointer-events: none; z-index: 0;
+      background: radial-gradient(circle, color-mix(in srgb, var(--qk1) 46%, transparent) 0%, color-mix(in srgb, var(--qk2) 26%, transparent) 44%, transparent 72%);
+      filter: blur(2px); animation: quickAura .9s ease-out both; }
+    @keyframes quickAura { 0% { opacity: 0; transform: scale(.3); } 35% { opacity: 1; } 100% { opacity: .8; transform: scale(1.04); } }
+    .rv-quick-hero { position: relative; z-index: 1; display: flex; justify-content: center; }
+    .rv-quick-hero .card.hero { animation: quickCardIn .5s cubic-bezier(.18, 1.25, .3, 1) both; }
+    @keyframes quickCardIn { 0% { opacity: 0; transform: translateY(10px) scale(.72); filter: brightness(1.5); } 60% { opacity: 1; transform: scale(1.05); filter: brightness(1.2); } 100% { opacity: 1; transform: none; filter: brightness(1); } }
+    .rv-quick-amount { position: relative; z-index: 1; font-size: 32px; font-weight: 900; letter-spacing: -.8px; color: #fff; line-height: 1.1; white-space: nowrap;
+      text-shadow: 0 0 16px var(--qk1), 0 0 42px var(--qk2), 0 3px 0 rgba(0, 0, 0, .45); animation: quickAmountIn .4s .08s cubic-bezier(.2, 1.4, .3, 1) both; }
+    @keyframes quickAmountIn { 0% { opacity: 0; transform: scale(.6); } 100% { opacity: 1; transform: scale(1); } }
+    .rv-quick-sub { position: relative; z-index: 1; font-size: 11.5px; font-weight: 800; color: #d9f6e8; letter-spacing: .2px; text-align: center; }
+    .rv-quick.instant .rv-quick-hero .card.hero, .rv-quick.instant .rv-quick-amount, .rv-quick.instant .rv-quick-aura { animation: none !important; opacity: 1; transform: none; filter: none; }
+    .rv-results.quick-done { padding-top: 14px; }
 
     .rv-actions {
       position: relative; z-index: 5; display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
@@ -1195,7 +1223,7 @@
       <div class="rv-phase-pack" id="rv-pack">
         <div class="rv-charge" aria-hidden="true"></div>
         <div class="pack3d">
-          <img class="pack3d-art" id="rv-pack-art" src="packs/p210.png?v=9" alt="" decoding="async">
+          <img class="pack3d-art" id="rv-pack-art" src="packs/p210.png?v=10" alt="" decoding="async">
         </div>
         <div class="pack-title" id="rv-pack-name">OPENING</div>
         <p class="rv-tip">패키지를 여는 중…<br><span>화면을 탭하거나 우측 상단 ⏭ 스킵으로 바로 결과 보기 ▶</span></p>
@@ -1205,7 +1233,14 @@
         <div class="rv-burst-label" id="rv-burst-label"></div>
       </div>
       <div class="rv-results" id="rv-results" hidden>
-        <!-- 1.2~2.0s 터널 열림 → 2.0~8.0s 6초 전신 전력 질주 → 8.0~10.0s 착지·실제 선수 팝아웃 (3D 스타디움 터널 워크아웃 · 총 10.0초) -->
+        <!-- v10: BP 카드·BP 상자·눈꽃 설탕·박씨 등 비선수 결과 전용 — 질주 영상 없이 짧은 황금/민트 폭발 → 금액 카운트업 (약 1.0~1.5초) -->
+        <div class="rv-quick" id="rv-quick" hidden>
+          <div class="rv-quick-aura" aria-hidden="true"></div>
+          <div class="rv-quick-hero" id="rv-quick-hero"></div>
+          <div class="rv-quick-amount" id="rv-quick-amount"></div>
+          <div class="rv-quick-sub" id="rv-quick-sub"></div>
+        </div>
+        <!-- 실제 선수 카드가 나온 경우에만: 1.2~2.0s 터널 열림 → 2.0~8.0s 6초 전신 전력 질주 → 8.0~10.0s 착지·실제 선수 팝아웃 (3D 스타디움 터널 워크아웃 · 총 10.0초) -->
         <div class="rv-walkout" id="rv-walkout" hidden>
           <div class="tn-scene" id="tn-scene">
             <div class="tn-ceil"></div>
@@ -1257,7 +1292,7 @@
             <div class="tn-arch">
               <div class="tn-card" id="tn-card"></div>
             </div>
-            <video class="tn-pitch-video" id="tn-pitch-video" src="media/sprint.mp4?v=9" poster="media/sprint-poster.jpg?v=9" muted playsinline webkit-playsinline preload="auto"></video>
+            <video class="tn-pitch-video" id="tn-pitch-video" src="media/sprint.mp4?v=10" poster="media/sprint-poster.jpg?v=10" muted playsinline webkit-playsinline preload="auto"></video>
             <div class="tn-pitch-shade" aria-hidden="true"></div>
             <div class="tn-speed" aria-hidden="true"></div>
             <div class="tn-runner" id="tn-runner" hidden>
@@ -1323,8 +1358,8 @@
           <li><b>저장</b> 기록은 이 브라우저(localStorage)에만 저장됩니다. 초기화 버튼으로 언제든 지울 수 있습니다.</li>
           <li><b>선수 정보</b> 포지션·OVR·급여·국적은 피온랩 공개 데이터와 넥슨 메타데이터를 사용했습니다. OVR은 실제 강화 등급을 반영합니다(11강 = 1강 기준 OVR + 21, 10강 +20, 26KB 1~7강 팩은 7강 기준 OVR + 11). 5~10강·8~9강·1~7강 혼합 선수팩은 행마다 실제 강화 등급이 다르며 그 등급 기준으로 OVR을 표시합니다. 같은 선수·시즌이라도 강화 등급에 따라 OVR이 달라질 수 있습니다.</li>
           <li><b>이미지</b> 선수 사진(액션샷 → 미니페이스온 순서로 자동 폴백)과 시즌 배지는 넥슨 공식 CDN(<code>fco.dn.nexoncdn.co.kr</code> · <code>ssl.nexon.com</code>) URL을 직접 참조합니다. 이미지가 없거나 불러오지 못하면 오리지널 이니셜 엠블럼으로 자동 대체됩니다. 패키지 팩 그림 14종은 이 시뮬레이터를 위해 직접 그린 오리지널 팬 아트입니다. 개봉 질주 영상 1종(media/sprint.mp4)은 이 시뮬레이터를 위해 새로 만든 오리지널 영상입니다.</li>
-          <li><b>3D 터널 워크아웃</b> 개봉 연출은 실제 게임 화면을 참고해 직접 만든 오리지널 연출입니다. 약 10초 동안 팩 흔들림 → 터널 열림 → 6초 질주 → 착지 순으로 진행되며, 질주 구간(2.0~8.0초)은 <b>AI 생성 오리지널 야간 잔디 경기장 질주 영상(특정 실제 선수 모델·원본 모션 아님)</b>이 풀블리드로 재생되고, 영상 위에 클래스 컬러 은은한 비네팅/라이트 오버레이가 덮입니다. 착지 순간(8.0초) 영상이 멈추며 페이드아웃되고 충격파·플래시와 함께 넥슨 공식 CDN의 <b>선수 상반신 컷아웃(playersAction)</b>이 카드 상단 밖으로 선명하게 팝아웃하며 OVR·선수가치·6대 스탯·티커가 완성됩니다. 게임 원본 모션이나 3D 모델이 아닙니다. 좌·우 전광판의 6대 스탯(스피드·슛·패스·드리블·수비·피지컬)은 공개 메타데이터에 없는 항목이라 
-            포지션·OVR을 바탕으로 생성한 <b>시뮬 참고 스탯</b>이며(화면에도 표기), OVR·선수가치·클래스명·카드는 실제 공시·시세 데이터를 그대로 사용합니다.</li>
+          <li><b>3D 터널 워크아웃</b> 개봉 연출은 실제 게임 화면을 참고해 직접 만든 오리지널 연출입니다. <b>실제 선수 카드가 나온 경우에만</b> 약 10초 동안 팩 흔들림 → 터널 열림 → 6초 질주 → 착지 순으로 진행되며, 질주 구간(2.0~8.0초)은 <b>AI 생성 오리지널 야간 잔디 경기장 질주 영상(특정 실제 선수 모델·원본 모션 아님)</b>이 풀블리드로 재생되고, 영상 위에 클래스 컬러 은은한 비네팅/라이트 오버레이가 덮입니다. 착지 순간(8.0초) 영상이 멈추며 페이드아웃되고 충격파·플래시와 함께 넥슨 공식 CDN의 <b>선수 상반신 컷아웃(playersAction)</b>이 카드 상단 밖으로 선명하게 팝아웃하며 OVR·선수가치·6대 스탯·티커가 완성됩니다. 게임 원본 모션이나 3D 모델이 아닙니다. 좌·우 전광판의 6대 스탯(스피드·슛·패스·드리블·수비·피지컬)은 공개 메타데이터에 없는 항목이라 
+            포지션·OVR을 바탕으로 생성한 <b>시뮬 참고 스탯</b>이며(화면에도 표기), OVR·선수가치·클래스명·카드는 실제 공시·시세 데이터를 그대로 사용합니다. <b>BP 카드·BP 상자·눈꽃 설탕·박씨 등 선수가 아닌 보상은 질주 영상(media/sprint.mp4) 없이 약 1.0~1.5초의 짧은 황금/민트 팩 폭발 → 금액 카운트업으로 바로 공개</b>됩니다.</li>
           <li><b>저작권 · 출처</b> Data based on NEXON Open API. 선수 사진·시즌 배지의 권리는 넥슨 및 각 권리자에게 있으며, 복사·재배포하지 않고 공식 CDN URL을 그대로 참조합니다. 카드 프레임은 오리지널로 제작한 비공식 팬 시뮬레이터입니다.</li>
         </ul>
         <p class="fine" id="info-sources"></p>
@@ -1334,9 +1369,9 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js?v=9"></script>
-  <script src="engine.js?v=9"></script>
-  <script src="special.js?v=9"></script>
+  <script src="data.js?v=10"></script>
+  <script src="engine.js?v=10"></script>
+  <script src="special.js?v=10"></script>
   <script>
   (function () {
     "use strict";
@@ -1631,6 +1666,7 @@
       reveal: $("reveal"), rvPack: $("rv-pack"), rvPackName: $("rv-pack-name"), rvPackArt: $("rv-pack-art"), rvResults: $("rv-results"),
       rvBanner: $("rv-banner"), rvExtra: $("rv-extra"), rvGrid: $("rv-grid"), rvSummary: $("rv-summary"),
       rvBurst: $("rv-burst"), rvBurstLabel: $("rv-burst-label"), rvSkip: $("rv-skip"),
+      rvQuick: $("rv-quick"), rvQuickHero: $("rv-quick-hero"), rvQuickAmount: $("rv-quick-amount"), rvQuickSub: $("rv-quick-sub"),
       rvWalkout: $("rv-walkout"), tnOvrL: $("tn-ovr-l"), tnOvrR: $("tn-ovr-r"), tnValL: $("tn-val-l"), tnLblL: $("tn-lbl-l"),
       tnStats: $("tn-stats"), tnTickerL: $("tn-ticker-l"), tnTickerR: $("tn-ticker-r"), tnCard: $("tn-card"),
       tnCrestL: $("tn-crest-l"), tnCrestR: $("tn-crest-r"), tnNote: $("tn-note"),
@@ -1663,7 +1699,7 @@
       heung3: ["dr", "26kb", "26up"],
       spt1400: ["spt", "wg", "26fsl", "tk"]
     };
-    function packArtSrc(p) { return "packs/" + encodeURIComponent(p.id) + ".png?v=9"; }
+    function packArtSrc(p) { return "packs/" + encodeURIComponent(p.id) + ".png?v=10"; }
     function packSeasonHTML(p) {
       var codes = PACK_SEASONS[p.id] || [];
       if (!codes.length) return "";
@@ -1945,6 +1981,15 @@
 
     var TIER_COLOR = { common: "#4aa8ff", rare: "#b985ff", big: "#ffc44d", ultra: "#ff8ae0" };
     var TIER_BURST = { common: "⚽ 일반 카드", rare: "✨ 희귀!", big: "🎉 대박!", ultra: "🌈 초대박!!" };
+    /* v10: 선수 카드(spid·playersAction이 있는 실제 선수)일 때만 10초 잔디 질주 영상 워크아웃을 재생한다.
+       BP 카드·BP 상자·눈꽃 설탕·박씨 등 비선수/BP 보상은 sprint.mp4 없이 짧은 황금/민트 폭발 → 금액 카운트업(약 1.0~1.5초)으로 공개. */
+    function isPlayerHero(c) { return !!c && c.kind === "player" && !!c.spid; }
+    var QUICK_BURST = {
+      bp: { c1: "#ffd166", c2: "#3dffa8", label: "💵 BP!" },
+      sugar: { c1: "#9fe6ff", c2: "#7dffcf", label: "❄️ 눈꽃 설탕!" },
+      seed: { c1: "#7dffb0", c2: "#ffe08a", label: "🌰 박씨!" },
+      box11: { c1: "#ffcf5c", c2: "#3dffa8", label: "🎁 보상!" }
+    };
     /* 기기의 모션 줄이기 설정과 관계없이 10초 워크아웃(팩 흔들림 → 터널 → 전신 질주 → 착지 팝아웃)을 항상 재생한다.
        (안드로이드 '애니메이션 삭제' 등이 켜진 폰에서도 질주 모션이 보이도록 — 건너뛰기는 우측 상단 ⏭ 스킵 버튼으로만) */
 
@@ -1977,20 +2022,30 @@
       rv.cards = cards; rv.perPull = perPull; rv.pack = pack; rv.count = count;
       rv.best = cards.reduce(function (a, c) { return c.value > a.value ? c : a; }, cards[0]);
       rv.tier = rv.best.tierKey || eng.tierOf(rv.best.value).key;
+      rv.isPlayer = isPlayerHero(rv.best);
+      rv.quick = !rv.isPlayer;
+      var qb = rv.quick ? (QUICK_BURST[rv.best.kind] || QUICK_BURST.bp) : null;
 
-      el.reveal.classList.remove("flashing", "faded");
+      el.reveal.classList.remove("flashing", "faded", "quick-reveal");
       setRevealTierClass(null);
-      setRevealSeason(rv.best.kind === "player" ? (rv.best.season || "") : "");
-      if (rv.tier === "big" || rv.tier === "ultra") el.reveal.style.setProperty("--burst", TIER_COLOR[rv.tier] || "#3ee6ff");
+      setRevealSeason(rv.isPlayer ? (rv.best.season || "") : "");
+      el.reveal.style.removeProperty("--burst2");
+      if (rv.quick) {
+        el.reveal.classList.add("quick-reveal");
+        el.reveal.style.setProperty("--burst", qb.c1);
+        el.reveal.style.setProperty("--burst2", qb.c2);
+      } else if (rv.tier === "big" || rv.tier === "ultra") el.reveal.style.setProperty("--burst", TIER_COLOR[rv.tier] || "#3ee6ff");
       else el.reveal.style.removeProperty("--burst");
       el.rvFx.innerHTML = "";
       el.rvPack.hidden = false;
       el.rvPack.classList.remove("charging");
       void el.rvPack.offsetWidth;
       el.rvPack.classList.add("charging");
-      el.rvBurst.hidden = true; el.rvBurst.classList.remove("show"); el.rvBurstLabel.textContent = "";
-      el.rvResults.hidden = true; el.rvResults.classList.remove("instant", "done");
+      el.rvBurst.hidden = true; el.rvBurst.classList.remove("show", "quick"); el.rvBurstLabel.textContent = "";
+      el.rvResults.hidden = true; el.rvResults.classList.remove("instant", "done", "has-walkout", "quick-done");
       el.rvWalkout.hidden = true; el.rvWalkout.classList.remove("on", "instant", "landed");
+      el.rvQuick.hidden = true; el.rvQuick.removeAttribute("data-kind"); el.rvQuick.classList.remove("instant");
+      el.rvQuickHero.innerHTML = ""; el.rvQuickAmount.textContent = ""; el.rvQuickSub.textContent = "";
       pitchVideoPause(true);
       el.tnCard.innerHTML = "";
       el.rvActions.hidden = true;
@@ -2005,11 +2060,17 @@
       /* 0.0s: 팩 흔들림 시작과 동시에 선수 얼굴 이미지를 미리 불러 둔다 */
       preloadFace(rv.best);
       sfx.charge();
-      /* 총 10.0초 워크아웃: 0.0~1.2 팩 흔들림+폭발 / 1.2~2.0 터널 문 열림+네온 점등 / 2.0~8.0 6초 전신 전력 질주 / 8.0~10.0 착지·팝아웃 */
-      rvTimer(function () { if (rv.active && rv.phase === "charge") enterBurst(); }, 1200);
-      rvTimer(function () { if (rv.active && rv.phase === "burst") enterTunnel(); }, 1400);
-      rvTimer(function () { if (rv.active && rv.phase === "tunnel") landHero(); }, 8000);
-      rvTimer(function () { if (rv.active && (rv.phase === "landed" || rv.phase === "tunnel")) revealDone(); }, 10000);
+      if (rv.quick) {
+        /* v10: BP/비선수 결과 — 질주 영상 없이 0.55s 팩 폭발 → 1.0s 결과 공개(+0.45s 금액 카운트업, 총 약 1.0~1.5초) */
+        rvTimer(function () { if (rv.active && rv.phase === "charge") enterQuickBurst(); }, 550);
+        rvTimer(function () { if (rv.active && (rv.phase === "quickburst" || rv.phase === "charge")) revealQuickDone(); }, 1000);
+      } else {
+        /* 선수 카드만 총 10.0초 워크아웃: 0.0~1.2 팩 흔들림+폭발 / 1.2~2.0 터널 문 열림+네온 점등 / 2.0~8.0 6초 전신 전력 질주 / 8.0~10.0 착지·팝아웃 */
+        rvTimer(function () { if (rv.active && rv.phase === "charge") enterBurst(); }, 1200);
+        rvTimer(function () { if (rv.active && rv.phase === "burst") enterTunnel(); }, 1400);
+        rvTimer(function () { if (rv.active && rv.phase === "tunnel") landHero(); }, 8000);
+        rvTimer(function () { if (rv.active && (rv.phase === "landed" || rv.phase === "tunnel")) revealDone(); }, 10000);
+      }
     }
 
     /* 1.2s: 팩 터짐 + 터널 문 열리며 클래스 컬러 네온 광선 순차 점등 */
@@ -2028,6 +2089,96 @@
       el.reveal.classList.add("flashing");
       spawnFx(tier, false);
       sfx.burst(tier);
+    }
+
+    /* ---------- v10: 비선수/BP 결과 전용 짧은 폭발 공개 (질주 영상·터널·선수 팝아웃 없음) ---------- */
+    /* 0.55s: 황금/민트(종류별) 빛 폭발 + 짧은 컨페티 */
+    function enterQuickBurst() {
+      rv.phase = "quickburst";
+      var qb = QUICK_BURST[rv.best.kind] || QUICK_BURST.bp;
+      el.rvPack.hidden = true; el.rvPack.classList.remove("charging");
+      setRevealTierClass(rv.tier);
+      el.rvBurst.hidden = false;
+      el.rvBurst.classList.add("quick");
+      el.rvBurstLabel.textContent = qb.label;
+      el.rvBurst.classList.remove("show");
+      void el.rvBurst.offsetWidth;
+      el.rvBurst.classList.add("show");
+      el.reveal.classList.remove("flashing");
+      void el.reveal.offsetWidth;
+      el.reveal.classList.add("flashing");
+      spawnQuickFx(rv.best.kind);
+      sfx.burst(rv.tier);
+    }
+    function spawnQuickFx(kind) {
+      var pal = (kind === "bp" || kind === "box11") ? ["#ffd166", "#3dffa8", "#fff3c4", "#7dffcf"] : (kind === "sugar" ? ["#9fe6ff", "#7dffcf", "#ffffff"] : ["#7dffb0", "#ffe08a", "#ffffff"]);
+      var html = "";
+      for (var i = 0; i < 22; i++) {
+        var x = Math.round(Math.random() * 100);
+        var dur = (0.9 + Math.random() * 0.7).toFixed(2);
+        var delay = (Math.random() * 0.18).toFixed(2);
+        var rot = Math.round(Math.random() * 720 - 360);
+        html += '<span class="confetti" style="--x:' + x + '%;--c:' + pal[i % pal.length] + ';--t:' + dur + 's;--d:' + delay + 's;--r:' + rot + 'deg"></span>';
+      }
+      el.rvFx.innerHTML = html;
+    }
+    /* 비선수/BP 히어로 카드 + 금액 카운트업 (선수 사진 팝아웃 없음) */
+    function renderQuickHero(best, instant) {
+      var kind = best.kind === "player" ? "box11" : best.kind;
+      el.rvQuick.hidden = false;
+      el.rvQuick.classList.toggle("instant", !!instant);
+      el.rvQuick.setAttribute("data-kind", kind);
+      el.rvQuickHero.innerHTML = cardHTML(best, { hero: true, eager: true });
+      if (best.kind === "bp") {
+        if (instant) el.rvQuickAmount.textContent = fmtBP(best.value) + " BP";
+        else { el.rvQuickAmount.textContent = "0억 BP"; countUp(el.rvQuickAmount, best.value, function (v) { return fmtBP(v) + " BP"; }, 450); }
+        el.rvQuickSub.textContent = "BP 카드 즉시 입금 · 수수료 0%";
+      } else if (best.kind === "sugar") {
+        el.rvQuickAmount.textContent = "×" + best.units + "개";
+        el.rvQuickSub.textContent = "눈꽃 설탕 환산 " + fmtBP(best.value) + " BP";
+      } else if (best.kind === "seed") {
+        el.rvQuickAmount.textContent = "×1개";
+        el.rvQuickSub.textContent = "제비가 물어다준 박씨 · 교환 재화";
+      } else {
+        el.rvQuickAmount.textContent = fmtBP(best.value) + " BP";
+        el.rvQuickSub.textContent = "즉시 지급 보상";
+      }
+    }
+    /* 동봉 카드/그리드 렌더 (선수/비선수 공용) */
+    function renderResultCards(best, anim) {
+      if (rv.count === 1) {
+        var extras = rv.cards.filter(function (c) { return c !== best; }).sort(function (a, b) { return b.value - a.value; });
+        el.rvExtra.innerHTML = extras.map(function (c, i) {
+          return anim ? cardHTML(c, { anim: "pop", delay: 60 + i * 90 }) : cardHTML(c, {});
+        }).join("");
+        el.rvGrid.innerHTML = "";
+      } else {
+        el.rvExtra.innerHTML = "";
+        var sorted = rv.cards.slice().sort(function (a, b) { return a.value - b.value || (a.kind === "bp" ? -1 : 1); });
+        el.rvGrid.innerHTML = sorted.map(function (c, i) {
+          var isBest = c === best && rv.count >= 5;
+          return anim ? cardHTML(c, { best: isBest, anim: "pop", delay: i * 45 }) : cardHTML(c, { best: isBest });
+        }).join("");
+      }
+    }
+    /* 1.0s: 비선수/BP 결과 최종 공개 — 터널·질주 없이 히어로 카드 + 금액 카운트업 */
+    function revealQuickDone() {
+      if (!rv.active) return;
+      rv.phase = "done";
+      var best = rv.best;
+      el.rvBurst.hidden = true; el.rvBurst.classList.remove("show", "quick"); el.rvBurstLabel.textContent = "";
+      el.reveal.classList.remove("flashing");
+      el.rvPack.hidden = true; el.rvPack.classList.remove("charging");
+      el.rvWalkout.hidden = true; el.rvWalkout.classList.remove("on", "instant", "landed");
+      el.rvResults.hidden = false;
+      el.rvResults.classList.remove("has-walkout");
+      el.rvResults.classList.add("instant", "done", "quick-done");
+      pitchVideoPause(true);
+      renderQuickHero(best, false);
+      applyBanner(rv.tier);
+      renderResultCards(best, true);
+      finishSummary();
+      if (rv.tier === "big" || rv.tier === "ultra") rvTimer(function () { if (rv.active) spawnFx(rv.tier, false); }, 40);
     }
 
     /* ---------- 3D 스타디움 터널 워크아웃 보드 데이터 ---------- */
@@ -2253,35 +2404,37 @@
       var best = rv.best;
       var tier = rv.tier || best.tierKey;
       el.rvPack.hidden = true; el.rvPack.classList.remove("charging");
-      el.rvBurst.hidden = true; el.rvBurst.classList.remove("show"); el.rvBurstLabel.textContent = "";
+      el.rvBurst.hidden = true; el.rvBurst.classList.remove("show", "quick"); el.rvBurstLabel.textContent = "";
       el.rvResults.hidden = false;
       el.rvSkip.hidden = true;
       el.reveal.classList.remove("flashing");
-      el.rvResults.classList.add("instant", "done", "has-walkout");
+      pitchVideoPause(true);
       if (reduced) el.reveal.classList.add("faded");
-      applyBanner(tier);
       if (!skip && !reduced) {
         el.reveal.classList.add("tier-" + tier);
         spawnFx(tier, false);
       }
+      /* v10: 비선수/BP 결과는 스킵해도 질주 터널 없이 짧은 폭발 공개(즉시) 화면으로 */
+      if (!isPlayerHero(best)) {
+        el.rvResults.classList.remove("has-walkout");
+        el.rvResults.classList.add("instant", "done", "quick-done");
+        el.rvWalkout.hidden = true; el.rvWalkout.classList.remove("on", "instant", "landed");
+        applyBanner(tier);
+        renderQuickHero(best, true);
+        renderResultCards(best, false);
+        finishSummary();
+        return;
+      }
+      el.rvResults.classList.remove("quick-done");
+      el.rvQuick.hidden = true;
+      el.rvResults.classList.add("instant", "done", "has-walkout");
+      applyBanner(tier);
       el.rvWalkout.hidden = false;
       fillWalkout(best);
-      pitchVideoPause(true);
       el.rvWalkout.classList.remove("on");
       void el.rvWalkout.offsetWidth;
       el.rvWalkout.classList.add("on", "instant", "landed");
-      if (rv.count === 1) {
-        var extras = rv.cards.filter(function (c) { return c !== best; }).sort(function (a, b) { return b.value - a.value; });
-        el.rvExtra.innerHTML = extras.map(function (c) { return cardHTML(c, {}); }).join("");
-        el.rvGrid.innerHTML = "";
-      } else {
-        el.rvExtra.innerHTML = "";
-        var sorted = rv.cards.slice().sort(function (a, b) { return a.value - b.value || (a.kind === "bp" ? -1 : 1); });
-        el.rvGrid.innerHTML = sorted.map(function (c) {
-          var isBest = c === best && rv.count >= 5;
-          return cardHTML(c, { best: isBest });
-        }).join("");
-      }
+      renderResultCards(best, false);
       finishSummary();
     }
 
@@ -2322,14 +2475,17 @@
       clearRvTimers();
       rv.active = false; rv.phase = "idle";
       el.reveal.hidden = true;
-      el.reveal.classList.remove("tier-common", "tier-rare", "tier-big", "tier-ultra", "flashing", "faded");
+      el.reveal.classList.remove("tier-common", "tier-rare", "tier-big", "tier-ultra", "flashing", "faded", "quick-reveal");
       setRevealSeason("");
       el.reveal.style.removeProperty("--burst");
+      el.reveal.style.removeProperty("--burst2");
       el.rvPack.classList.remove("charging");
-      el.rvBurst.classList.remove("show"); el.rvBurst.hidden = true;
+      el.rvBurst.classList.remove("show", "quick"); el.rvBurst.hidden = true;
       el.rvWalkout.hidden = true; el.rvWalkout.classList.remove("on", "instant", "landed");
       el.rvWalkout.removeAttribute("data-kind"); el.rvWalkout.removeAttribute("data-season");
-      el.rvResults.classList.remove("done", "instant", "has-walkout");
+      el.rvResults.classList.remove("done", "instant", "has-walkout", "quick-done");
+      el.rvQuick.hidden = true; el.rvQuick.removeAttribute("data-kind"); el.rvQuick.classList.remove("instant");
+      el.rvQuickHero.innerHTML = ""; el.rvQuickAmount.textContent = ""; el.rvQuickSub.textContent = "";
       el.tnCard.innerHTML = "";
       el.tnRunner.hidden = true; el.tnRunner.classList.add("no-face");
       pitchVideoPause(true);
