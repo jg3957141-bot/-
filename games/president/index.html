@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>내가 대통령이라면</title>
 <meta name="theme-color" content="#15213b">
-<meta name="description" content="당일투표·수개표부터 취임식, 5장 국정 스토리까지! 한빛 공화국 가상 대통령 시뮬레이션">
+<meta name="description" content="당일투표·수개표부터 취임식, 드라마형 5장 국정 스토리까지! 한빛 공화국 가상 대통령 시뮬레이션">
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="내가 대통령이라면">
 <meta property="og:title" content="내가 대통령이라면 — 가상 대통령 시뮬레이션">
-<meta property="og:description" content="당일투표·수개표부터 취임식, 5장 국정 스토리까지! 한빛 공화국 가상 대통령 시뮬레이션. 모든 질문을 세 가지 선택지로 결재하고 S~D 등급과 8가지 엔딩을 모아 보세요.">
+<meta property="og:description" content="당일투표·수개표부터 취임식, 드라마형 5장 국정 스토리까지! 한빛 공화국 가상 대통령 시뮬레이션. 대통령의 한마디를 세 가지 중에서 고르고 S~D 등급과 8가지 엔딩을 모아 보세요.">
 <meta property="og:url" content="https://jg3957141-bot.github.io/-/games/president/">
 <meta property="og:image" content="https://jg3957141-bot.github.io/-/games/president/icons/icon-512.png">
 <meta property="og:image:width" content="512">
@@ -21,7 +21,7 @@
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="내가 대통령이라면 — 가상 대통령 시뮬레이션">
-<meta name="twitter:description" content="당일투표·수개표부터 취임식, 5장 국정 스토리까지! 모든 질문을 세 가지 선택지로 결재하는 가상 대통령 시뮬레이션.">
+<meta name="twitter:description" content="당일투표·수개표부터 취임식, 드라마형 5장 국정 스토리까지! 대통령의 한마디를 세 가지 중에서 고르는 가상 대통령 시뮬레이션.">
 <meta name="twitter:image" content="https://jg3957141-bot.github.io/-/games/president/icons/icon-512.png">
 <meta name="twitter:image:alt" content="내가 대통령이라면 아이콘">
 
@@ -497,28 +497,25 @@ input{ font-family:inherit; }
 .fl-line{ font-family:var(--f-serif); color:#f2d99f; font-size:12.5px; line-height:1.5; margin:2px 0 0; max-width:310px; }
 
 /* ==========================================================================
-   스토리
+   스토리 — 드라마형 비주얼 노벨 무대 (상단 4지표 컴팩트 바 · 풀 비주얼 스테이지 · 대화창)
    ========================================================================== */
-.story-hud{ display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; margin-bottom:8px; flex-shrink:0; }
-.stat{
-  position:relative; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:6px 6px 6px;
-  display:flex; flex-direction:column; gap:3px; box-shadow:0 2px 0 rgba(120,96,48,.1);
-  transition:background .25s ease, border-color .25s ease;
-}
-.stat .st-top{ display:flex; align-items:center; justify-content:space-between; gap:2px; }
-.stat .st-name{ font-size:10.5px; font-weight:800; color:#5a5d6b; white-space:nowrap; }
-.stat .st-ic{ font-size:11px; line-height:1; }
-.stat .st-val{ font-family:var(--f-num); font-size:18px; font-weight:700; line-height:1; color:#1c2744; font-variant-numeric:tabular-nums; }
-.stat .st-bar{ height:5px; border-radius:99px; background:#e9dfc6; overflow:hidden; }
+#view-story.view{ padding:8px 10px calc(10px + env(safe-area-inset-bottom)); }
+.story-hud{ display:grid; grid-template-columns:repeat(4, 1fr); gap:5px; margin-bottom:6px; flex-shrink:0; }
+.stat{ position:relative; background:rgba(255,253,246,.94); border:1px solid var(--line); border-radius:10px; padding:4px 6px 5px; display:flex; flex-direction:column; gap:3px; box-shadow:0 1px 0 rgba(120,96,48,.12); transition:background .25s ease, border-color .25s ease; min-width:0; }
+.stat .st-top{ display:flex; align-items:center; justify-content:space-between; gap:3px; min-width:0; }
+.stat .st-name{ font-size:10px; font-weight:800; color:#5a5d6b; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:inline-flex; align-items:center; gap:2px; min-width:0; }
+.stat .st-ic{ font-size:10.5px; line-height:1; flex-shrink:0; }
+.stat .st-val{ font-family:var(--f-num); font-size:15px; font-weight:700; line-height:1; color:#1c2744; font-variant-numeric:tabular-nums; }
+.stat .st-bar{ height:4px; border-radius:99px; background:#e9dfc6; overflow:hidden; display:block; }
 .stat .st-bar i{ display:block; height:100%; width:50%; border-radius:99px; background:linear-gradient(90deg, #3f6ea8, #7fb0d8); transition:width .5s cubic-bezier(.3,1,.4,1); }
-.stat .st-badge{ position:absolute; right:-3px; top:-7px; font-size:9px; font-weight:900; color:#fff; background:var(--red); padding:1px 5px; border-radius:99px; box-shadow:0 1px 3px rgba(120,20,10,.4); letter-spacing:.2px; }
+.stat .st-badge{ position:absolute; right:-2px; top:-7px; font-size:8.5px; font-weight:900; color:#fff; background:var(--red); padding:1px 4px; border-radius:99px; box-shadow:0 1px 3px rgba(120,20,10,.4); letter-spacing:.2px; }
 .stat.low{ border-color:#d8948d; background:#fdf1ef; }
 .stat.low .st-val{ color:var(--red); }
 .stat.low .st-bar i{ background:linear-gradient(90deg, #b3261e, #e0685f); }
 .stat.up{ animation:statUp .7s ease; }
 .stat.down{ animation:statDown .7s ease; }
-@keyframes statUp{ 0%{ background:#e2f3e6; border-color:#6fb487; } 100%{ background:var(--card); } }
-@keyframes statDown{ 0%{ background:#fbe4e1; border-color:#d08a82; } 100%{ background:var(--card); } }
+@keyframes statUp{ 0%{ background:#e2f3e6; border-color:#6fb487; } 100%{ background:rgba(255,253,246,.94); } }
+@keyframes statDown{ 0%{ background:#fbe4e1; border-color:#d08a82; } 100%{ background:rgba(255,253,246,.94); } }
 
 .chapter-card{
   flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
@@ -541,64 +538,183 @@ input{ font-family:inherit; }
 .cc-list li i{ width:5px; height:5px; border-radius:50%; background:#c1963c; flex-shrink:0; }
 .chapter-card .btn{ max-width:280px; position:relative; z-index:2; }
 
-.scene-box{ display:flex; flex-direction:column; min-height:0; flex:1; }
-.scene-meta{ display:flex; justify-content:space-between; align-items:center; font-size:11.5px; font-weight:700; color:#6a655c; margin-bottom:6px; }
-.scene-meta span:last-child{ font-family:var(--f-num); font-size:13px; color:var(--pt-ink); }
-.speaker-row{ display:flex; align-items:center; gap:10px; margin-bottom:6px; }
-.portrait{ width:62px; height:62px; border-radius:50%; flex-shrink:0; border:2px solid #d8c9a6; box-shadow:0 3px 0 rgba(120,96,48,.18); overflow:hidden; background:#eadfc6; }
-.portrait svg{ width:100%; height:100%; display:block; }
-.speaker-name{ font-family:var(--f-serif); font-weight:800; font-size:16px; letter-spacing:-.3px; color:#19233f; line-height:1.25; }
-.speaker-role{ font-size:11.5px; color:var(--muted); margin-top:1px; }
-.scene-title{ font-family:var(--f-serif); font-size:18px; line-height:1.36; letter-spacing:-.4px; margin:4px 0 7px; color:#17213d; }
-.dialog{ background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px 12px; display:flex; flex-direction:column; gap:6px; box-shadow:0 2px 0 rgba(120,96,48,.12); position:relative; }
-.dialog::before{ content:""; position:absolute; left:24px; top:-7px; width:12px; height:12px; background:var(--card); border-left:1px solid var(--line); border-top:1px solid var(--line); transform:rotate(45deg); border-radius:2px 0 0 0; }
-.dialog p{ margin:0; font-size:14px; line-height:1.62; color:#28304a; }
-.dialog p + p{ padding-top:5px; border-top:1px dashed #e4d8bc; }
-.advisor{ margin-top:7px; background:#fdf1ef; border:1px solid #e0b1ab; border-left:4px solid #b3261e; border-radius:10px; padding:7px 10px; font-size:12.5px; line-height:1.5; color:#6d221d; }
-.advisor b{ display:block; font-size:11px; letter-spacing:.4px; color:#b3261e; margin-bottom:1px; }
-.choices{ display:flex; flex-direction:column; gap:8px; margin-top:10px; }
-.choice{
-  appearance:none; width:100%; text-align:left; display:flex; align-items:center; gap:9px;
-  background:var(--card); border:1.5px solid var(--line2); border-radius:14px; padding:10px 10px 10px 10px; min-height:54px;
-  box-shadow:0 3px 0 rgba(120,96,48,.18);
-  transition:transform .07s ease, border-color .15s ease, background .15s ease;
+.vn-scene{ flex:1; display:flex; flex-direction:column; min-height:0; }
+.vn-stage{
+  position:relative; flex:1; min-height:0; display:flex; flex-direction:column;
+  border-radius:20px; overflow:hidden; background:#0d1528;
+  box-shadow:0 10px 26px rgba(16,26,48,.3), inset 0 0 0 1px rgba(238,208,138,.28);
+  isolation:isolate;
 }
-.choice:active{ transform:translateY(2px); box-shadow:0 1px 0 rgba(120,96,48,.18); background:#fff9ec; }
-.choice .ch-no{
-  width:26px; height:26px; border-radius:50%; flex-shrink:0; background:#1b2949; color:#f7e9c2;
-  font-family:var(--f-serif); font-weight:800; font-size:13px; display:inline-flex; align-items:center; justify-content:center;
-  box-shadow:inset 0 0 0 1.5px rgba(238,208,138,.5);
+.vn-bg{ position:absolute; inset:0; z-index:0; }
+.vn-bg svg{ width:100%; height:100%; display:block; }
+.vn-bg.fade{ animation:bgFade .55s ease both; }
+@keyframes bgFade{ from{ opacity:.25; transform:scale(1.035); } to{ opacity:1; transform:none; } }
+.vn-weather{ position:absolute; inset:0; z-index:2; pointer-events:none; opacity:0; }
+.vn-stage[data-weather="storm"] .vn-weather{
+  opacity:1;
+  background:
+    linear-gradient(180deg, rgba(14,24,48,.62), rgba(8,16,34,.34)),
+    repeating-linear-gradient(102deg, rgba(220,235,255,.26) 0 1.5px, transparent 1.5px 13px);
+  background-size:100% 100%, 130px 130px;
+  animation:rainFall .45s linear infinite;
 }
-.choice .ch-txt{ flex:1; font-size:14px; line-height:1.45; font-weight:600; color:#20283f; }
-.choice .ch-tag{ flex-shrink:0; font-size:10.5px; font-weight:800; letter-spacing:.4px; padding:3px 7px; border-radius:6px; border:1.5px solid currentColor; }
-.ch-tag.t-win{ color:#1e7a4c; } .ch-tag.t-neu{ color:#8a6a1c; } .ch-tag.t-no{ color:#8e2b24; } .ch-tag.t-go{ color:#1b3f7c; }
+@keyframes rainFall{ from{ background-position:0 0, 0 0; } to{ background-position:0 0, -52px 120px; } }
+.vn-stage[data-alert="1"]::after{
+  content:""; position:absolute; inset:0; z-index:2; pointer-events:none;
+  background:radial-gradient(120% 70% at 50% 0%, rgba(255,60,48,.26), transparent 58%);
+  animation:alertGlow 1.5s ease-in-out infinite;
+}
+@keyframes alertGlow{ 0%,100%{ opacity:.55; } 50%{ opacity:1; } }
+.vn-scrim{ position:absolute; inset:0; z-index:3; pointer-events:none;
+  background:linear-gradient(180deg, rgba(6,10,22,.5) 0%, rgba(6,10,22,.06) 20%, rgba(6,10,22,0) 50%, rgba(6,10,22,.62) 78%, rgba(6,10,22,.86) 100%); }
 
-.delta-row{ display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
-.delta-chip{ font-size:12px; font-weight:800; padding:5px 10px; border-radius:99px; display:inline-flex; align-items:center; gap:4px; animation:chipIn .32s cubic-bezier(.2,1.4,.4,1) both; }
+.vn-topline{ position:relative; z-index:8; display:flex; align-items:center; gap:5px; padding:7px 8px 0; flex-shrink:0; }
+.vn-chip{ font-size:10.5px; font-weight:800; color:#f7e9c2; background:rgba(9,15,30,.62); border:1px solid rgba(238,208,138,.34); border-radius:99px; padding:4px 8px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; backdrop-filter:blur(4px); }
+.vn-chip.vn-prog{ font-family:var(--f-num); font-size:12px; color:#ffe9b0; flex-shrink:0; }
+.vn-skip{
+  margin-left:auto; flex-shrink:0; appearance:none; min-height:38px; padding:5px 10px; border-radius:99px;
+  border:1px solid rgba(238,208,138,.6); background:rgba(20,28,50,.82); color:#ffe7ad;
+  font-size:11.5px; font-weight:800; letter-spacing:-.1px; white-space:nowrap;
+  box-shadow:0 2px 6px rgba(0,0,0,.3); backdrop-filter:blur(4px);
+}
+.vn-skip:active{ transform:scale(.96); background:rgba(238,208,138,.25); }
+.vn-location{ position:relative; z-index:8; align-self:flex-start; margin:4px 9px 0; padding:3px 9px; border-radius:99px; font-size:10.5px; font-weight:700; color:#f4e3b6; background:rgba(9,15,30,.55); border:1px solid rgba(238,208,138,.24); backdrop-filter:blur(4px); }
+
+.vn-actor-wrap{ position:relative; z-index:4; flex:1; min-height:0; display:flex; align-items:flex-end; justify-content:center; padding:2px 12px 0; overflow:hidden; }
+.vn-actor{ position:relative; height:100%; max-width:100%; display:flex; align-items:flex-end; justify-content:center; }
+.vn-actor[data-who="narr"]{ display:none; }
+.vn-frame{
+  position:relative; height:100%; aspect-ratio:3/4; max-width:72vw; border-radius:18px 18px 10px 10px; overflow:hidden;
+  border:2px solid rgba(238,208,138,.55); background:#141d32;
+  box-shadow:0 12px 28px rgba(4,8,20,.55), 0 0 0 1px rgba(0,0,0,.35);
+  transition:filter .35s ease, border-color .35s ease, box-shadow .35s ease, transform .35s cubic-bezier(.2,1.2,.4,1);
+  transform-origin:50% 100%;
+}
+.vn-photo{ width:100%; height:100%; display:block; object-fit:cover; object-position:50% 22%;
+  -webkit-mask-image:linear-gradient(180deg, #000 0%, #000 84%, rgba(0,0,0,.35) 96%, transparent 100%);
+  mask-image:linear-gradient(180deg, #000 0%, #000 84%, rgba(0,0,0,.35) 96%, transparent 100%);
+  transition:transform .6s ease, filter .45s ease; transform:scale(1.01); }
+.vn-emblem{ width:100%; height:100%; display:flex; align-items:center; justify-content:center; background:radial-gradient(circle at 50% 30%, #22335c, #0e1730 75%); }
+.vn-emblem svg{ width:76%; height:auto; filter:drop-shadow(0 6px 14px rgba(0,0,0,.5)); }
+.vn-actor[data-who="me"]{ height:64%; }
+.vn-actor[data-who="me"] .vn-frame{ aspect-ratio:1/1; border-radius:50%; border-color:rgba(238,208,138,.8); box-shadow:0 12px 30px rgba(4,8,20,.55), 0 0 30px rgba(231,200,119,.22); }
+.vn-actor.enter .vn-frame{ animation:actorIn .34s cubic-bezier(.2,1.25,.4,1) both; }
+@keyframes actorIn{ 0%{ opacity:0; transform:translateY(18px) scale(.96); } 100%{ opacity:1; transform:none; } }
+.vn-frame.mood-bounce{ animation:moodBounce .32s cubic-bezier(.2,1.5,.4,1); }
+@keyframes moodBounce{ 0%{ transform:translateY(0) scale(1); } 45%{ transform:translateY(-7px) scale(1.015); } 100%{ transform:none; } }
+
+/* 표정별 조명·프레임 연출 (실사 포트레이트 + data-mood) */
+.vn-actor[data-mood="neutral"] .vn-frame{ filter:brightness(1) saturate(1); border-color:rgba(238,208,138,.55); }
+.vn-actor[data-mood="smile"] .vn-frame{
+  filter:brightness(1.08) saturate(1.1) sepia(.05);
+  border-color:#f4d27e;
+  box-shadow:0 12px 30px rgba(4,8,20,.5), 0 0 0 3px rgba(244,210,126,.32), 0 0 38px rgba(255,196,92,.5);
+}
+.vn-actor[data-mood="smile"] .vn-photo{ transform:scale(1.03) translateY(-4px); }
+.vn-actor[data-mood="worried"] .vn-frame{
+  filter:brightness(.84) saturate(.78) contrast(.96) hue-rotate(-8deg);
+  border-color:#8ea4c8;
+  box-shadow:0 16px 32px rgba(2,6,18,.7), inset 0 0 46px rgba(6,14,40,.55), 0 0 0 1px rgba(142,164,200,.4);
+}
+.vn-actor[data-mood="worried"] .vn-photo{ transform:scale(1) translateX(-2px); }
+.vn-actor[data-mood="worried"] .vn-frame::after{ content:""; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(110% 90% at 50% 35%, transparent 40%, rgba(6,12,34,.6) 100%); }
+.vn-actor[data-mood="serious"] .vn-frame{
+  filter:contrast(1.16) brightness(.9) saturate(1.04);
+  border-color:#e0705f;
+  box-shadow:0 12px 30px rgba(4,8,20,.6), 0 0 0 2px rgba(214,72,56,.42), 0 0 30px rgba(214,72,56,.34);
+}
+.vn-actor[data-mood="serious"] .vn-photo{ transform:scale(1.06); }
+.vn-actor[data-mood="serious"] .vn-frame::after{ content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(180deg, rgba(120,16,16,.14), transparent 40%, rgba(40,6,6,.25)); }
+.vn-mood-chip{
+  position:absolute; left:8px; top:8px; z-index:3;
+  font-size:10.5px; font-weight:800; color:#1a1408; background:linear-gradient(180deg,#f6dd98,#dfb757);
+  border-radius:99px; padding:3px 9px; box-shadow:0 2px 6px rgba(0,0,0,.4); letter-spacing:-.1px;
+}
+.vn-actor[data-mood="worried"] .vn-mood-chip{ background:linear-gradient(180deg,#c9d8f2,#9cb4dc); color:#10203e; }
+.vn-actor[data-mood="serious"] .vn-mood-chip{ background:linear-gradient(180deg,#f29a8a,#d05845); color:#2a0703; }
+.vn-actor[data-who="narr"] .vn-mood-chip, .vn-actor[data-who="me"] .vn-mood-chip{ left:auto; right:8px; }
+
+.vn-foot{ position:relative; z-index:8; margin-top:auto; padding:0 9px 9px; display:flex; flex-direction:column; gap:6px; flex-shrink:0; }
+.vn-scene-title{ font-family:var(--f-serif); font-size:12.5px; font-weight:800; color:#ffe9b8; letter-spacing:-.2px; text-shadow:0 1px 4px rgba(0,0,0,.75); padding:0 3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.delta-row{ display:flex; flex-wrap:wrap; gap:5px; }
+.delta-chip{ font-size:11px; font-weight:800; padding:4px 8px; border-radius:99px; display:inline-flex; align-items:center; gap:3px; animation:chipIn .32s cubic-bezier(.2,1.4,.4,1) both; }
 .delta-chip.pos{ background:#e2f2e6; color:#175f3b; border:1px solid #9fceb0; }
 .delta-chip.neg{ background:#fbe4e1; color:#98241d; border:1px solid #e0a49d; }
 .delta-chip.zero{ background:#f0ead9; color:#6a655c; border:1px solid #d6c9ab; }
 @keyframes chipIn{ from{ opacity:0; transform:translateY(6px) scale(.85); } to{ opacity:1; transform:none; } }
 
-.news-card{
-  margin-top:10px; background:
-    repeating-linear-gradient(0deg, rgba(150,130,90,.04) 0 1px, transparent 1px 5px),
-    #fbf5e6;
-  border:1px solid #cfc1a0; border-radius:4px; padding:12px 14px 12px; position:relative;
-  box-shadow:0 6px 16px rgba(50,40,16,.14), inset 0 0 0 3px #fbf5e6, inset 0 0 22px rgba(160,130,70,.12);
+.vn-choices{ display:flex; flex-direction:column; gap:7px; }
+.vn-choice{
+  appearance:none; width:100%; text-align:left; display:flex; align-items:flex-start; gap:8px;
+  background:linear-gradient(180deg, #fffaf0 0%, #f1e5cb 100%);
+  border:1.5px solid #c9b484; border-radius:14px; padding:8px 9px; min-height:54px;
+  box-shadow:0 4px 0 rgba(48,34,10,.4), 0 8px 18px rgba(0,0,0,.28);
+  animation:choiceUp .3s cubic-bezier(.2,1.15,.4,1) both; animation-delay:calc(var(--i,0) * 70ms);
+  transition:transform .07s ease, background .15s ease;
+}
+.vn-choice:active{ transform:translateY(2px); box-shadow:0 1px 0 rgba(48,34,10,.4); background:#fff9ec; }
+.vn-choice .ch-no{
+  width:24px; height:24px; border-radius:50%; flex-shrink:0; background:#1b2949; color:#f7e9c2; margin-top:1px;
+  font-family:var(--f-serif); font-weight:800; font-size:12px; display:inline-flex; align-items:center; justify-content:center;
+  box-shadow:inset 0 0 0 1.5px rgba(238,208,138,.5);
+}
+.vn-choice .ch-body{ flex:1; min-width:0; display:flex; flex-direction:column; gap:4px; }
+.vn-choice .ch-say{ font-size:13.5px; line-height:1.45; font-weight:700; color:#1c2540; letter-spacing:-.2px; }
+.vn-choice .ch-meta{ display:flex; align-items:center; gap:5px; }
+.vn-choice .ch-tag{ font-size:10px; font-weight:800; letter-spacing:.3px; padding:2px 6px; border-radius:6px; border:1.5px solid currentColor; }
+.vn-choice .ch-hint{ font-size:10.5px; font-weight:700; color:#6a6454; background:#efe3c8; border-radius:99px; padding:2px 8px; }
+.ch-tag.t-win{ color:#1e7a4c; } .ch-tag.t-neu{ color:#8a6a1c; } .ch-tag.t-no{ color:#8e2b24; } .ch-tag.t-go{ color:#1b3f7c; }
+@keyframes choiceUp{ from{ opacity:0; transform:translateY(26px) scale(.97); } to{ opacity:1; transform:none; } }
+
+.vn-dialog{
+  position:relative; background:linear-gradient(180deg, rgba(22,31,56,.95), rgba(11,17,34,.97));
+  border:1.5px solid rgba(238,208,138,.55); border-radius:16px; padding:9px 12px 14px;
+  min-height:96px; display:flex; flex-direction:column; gap:4px;
+  box-shadow:0 10px 22px rgba(3,6,16,.5), inset 0 1px 0 rgba(255,255,255,.09);
+  cursor:pointer; outline:none;
+}
+.vn-dialog:focus-visible{ border-color:#ffe09a; box-shadow:0 0 0 3px rgba(238,208,138,.35); }
+.vn-dialog.narr{ background:linear-gradient(180deg, rgba(24,30,48,.9), rgba(12,16,28,.95)); }
+.vn-dialog.me{ border-color:rgba(238,208,138,.85); }
+.vn-nameplate{ display:flex; align-items:baseline; gap:6px; min-width:0; }
+.vn-nameplate b{ font-family:var(--f-serif); font-size:14.5px; font-weight:800; letter-spacing:-.2px; color:#f6dc9c; white-space:nowrap; }
+.vn-nameplate span{ font-size:10.5px; color:#a9b6d4; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.vn-line{ margin:0; font-size:14px; line-height:1.58; color:#f6f2e4; letter-spacing:-.15px; min-height:44px; word-break:keep-all; }
+.vn-dialog.narr .vn-line{ color:#c7d2ea; }
+.vn-dialog.me .vn-line{ color:#fff6dc; }
+.vn-dialog.typing .vn-line::after{ content:"▌"; color:#eed08a; margin-left:1px; animation:caretBlink .7s steps(1) infinite; }
+@keyframes caretBlink{ 50%{ opacity:0; } }
+.vn-next{ position:absolute; right:11px; bottom:5px; font-size:11px; color:#eed08a; animation:nextBob .9s ease-in-out infinite; }
+@keyframes nextBob{ 0%,100%{ transform:translateY(0); opacity:.55; } 50%{ transform:translateY(3px); opacity:1; } }
+.advisor{ background:#fdf1ef; border:1px solid #e0b1ab; border-left:4px solid #b3261e; border-radius:10px; padding:6px 9px; font-size:11.5px; line-height:1.45; color:#6d221d; flex-shrink:0; }
+.advisor b{ display:block; font-size:10.5px; letter-spacing:.3px; color:#b3261e; margin-bottom:1px; }
+
+/* 선택지가 뜨면 배우가 살짝 물러난다 */
+.vn-stage.choosing .vn-actor-wrap{ padding-top:0; }
+.vn-stage.choosing .vn-frame{ transform:translateY(-4px) scale(.96); filter:brightness(.82) saturate(.9); }
+.vn-stage.choosing .vn-actor[data-mood="smile"] .vn-frame{ filter:brightness(.92) saturate(.95); }
+
+/* 한빛일보 1면 — 반응 대사 뒤 팝업 카드 */
+.vn-news{
+  position:absolute; left:8px; right:8px; bottom:8px; z-index:12; max-height:calc(100% - 16px); overflow-y:auto;
+  background: repeating-linear-gradient(0deg, rgba(150,130,90,.045) 0 1px, transparent 1px 5px), #fbf5e6;
+  border:1px solid #cfc1a0; border-radius:6px; padding:10px 12px 11px;
+  box-shadow:0 14px 34px rgba(4,8,18,.6), inset 0 0 0 3px #fbf5e6, inset 0 0 22px rgba(160,130,70,.12);
   animation:newsIn .42s cubic-bezier(.2,1.2,.4,1) both;
 }
-@keyframes newsIn{ from{ opacity:0; transform:translateY(14px) rotate(.6deg); } to{ opacity:1; transform:none; } }
+@keyframes newsIn{ from{ opacity:0; transform:translateY(26px) rotate(.6deg); } to{ opacity:1; transform:none; } }
 .news-head{ display:flex; align-items:flex-end; justify-content:space-between; gap:8px; }
-.news-logo{ font-family:var(--f-serif); font-weight:900; font-size:30px; letter-spacing:-2.4px; line-height:1; color:#161f36; }
-.news-ed{ text-align:right; font-size:10px; line-height:1.35; color:#6a655c; font-weight:700; }
-.news-ed span{ font-size:8.5px; letter-spacing:1.4px; color:#9a927f; }
-.news-rule{ height:3px; border-top:2px solid #1c2540; border-bottom:1px solid #1c2540; margin:6px 0 8px; }
-.news-kicker{ font-size:10.5px; font-weight:900; letter-spacing:1.4px; color:#b3261e; margin-bottom:3px; }
-.news-headline{ font-family:var(--f-serif); font-weight:800; font-size:20px; line-height:1.38; letter-spacing:-.7px; margin:0 0 6px; color:#151e38; }
-.news-sub{ font-size:13px; line-height:1.58; color:#454a5c; margin:0 0 8px; }
-.news-foot{ font-size:10px; color:#8b8472; letter-spacing:.4px; padding-top:6px; border-top:1px solid #ddd0b3; margin-bottom:10px; }
-.news-card .btn{ width:100%; }
+.news-logo{ font-family:var(--f-serif); font-weight:900; font-size:26px; letter-spacing:-2.1px; line-height:1; color:#161f36; }
+.news-ed{ text-align:right; font-size:9.5px; line-height:1.35; color:#6a655c; font-weight:700; }
+.news-ed span{ font-size:8px; letter-spacing:1.3px; color:#9a927f; }
+.news-rule{ height:3px; border-top:2px solid #1c2540; border-bottom:1px solid #1c2540; margin:5px 0 6px; }
+.news-kicker{ font-size:10px; font-weight:900; letter-spacing:1.4px; color:#b3261e; margin-bottom:2px; }
+.news-headline{ font-family:var(--f-serif); font-weight:800; font-size:17.5px; line-height:1.36; letter-spacing:-.6px; margin:0 0 5px; color:#151e38; }
+.news-sub{ font-size:12px; line-height:1.52; color:#454a5c; margin:0 0 7px; }
+.news-foot{ font-size:9.5px; color:#8b8472; letter-spacing:.3px; padding-top:5px; border-top:1px solid #ddd0b3; margin-bottom:8px; }
+.vn-news .btn{ width:100%; min-height:46px; font-size:14.5px; }
 
 /* ---------- 도장 쾅 ---------- */
 .stamp-layer{
@@ -622,6 +738,46 @@ input{ font-family:inherit; }
   100%{ opacity:1; transform:rotate(-8deg) scale(1); }
 }
 @keyframes sealFade{ to{ opacity:0; transform:rotate(-8deg) scale(.86); } }
+
+/* ---------- 배경 무대 애니메이션 ---------- */
+.bg-rays{ animation:rayShift 9s ease-in-out infinite alternate; transform-origin:140px 180px; }
+@keyframes rayShift{ from{ opacity:.22; transform:translateX(-8px); } to{ opacity:.42; transform:translateX(8px); } }
+.bg-flash path, .bg-flash circle{ animation:flashTw 2.6s ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
+@keyframes flashTw{ 0%,100%{ opacity:.1; transform:scale(.6); } 8%{ opacity:1; transform:scale(1.15); } 16%{ opacity:.15; transform:scale(.7); } 60%{ opacity:.12; } }
+.bg-alert{ animation:alertPulse 1.6s ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
+@keyframes alertPulse{ 0%,100%{ opacity:.45; } 50%{ opacity:1; } }
+.bg-scan{ animation:scanMove 4.6s linear infinite; }
+@keyframes scanMove{ from{ transform:translateY(0); opacity:.15; } 50%{ opacity:.8; } to{ transform:translateY(205px); opacity:.15; } }
+.bg-radar{ transform-box:view-box; transform-origin:330px 380px; animation:radarSweep 4s linear infinite; }
+@keyframes radarSweep{ to{ transform:rotate(360deg); } }
+.bg-steam path{ animation:steamRise 3.2s ease-in-out infinite; }
+@keyframes steamRise{ 0%{ opacity:0; transform:translateY(8px); } 40%{ opacity:.6; } 100%{ opacity:0; transform:translateY(-16px); } }
+.bg-twinkle{ animation:twinkle 2.6s ease-in-out infinite; }
+@keyframes twinkle{ 0%,100%{ opacity:.35; } 50%{ opacity:1; } }
+.bg-lamps{ animation:lampGlow 4.2s ease-in-out infinite; }
+@keyframes lampGlow{ 0%,100%{ opacity:.82; } 50%{ opacity:1; } }
+.bg-flag{ transform-box:view-box; transform-origin:331px 140px; animation:flagWave 3.6s ease-in-out infinite; }
+@keyframes flagWave{ 0%,100%{ transform:skewY(0deg); } 50%{ transform:skewY(-2.4deg); } }
+.bg-lamp{ animation:lampFlicker 4.4s ease-in-out infinite; }
+@keyframes lampFlicker{ 0%,100%{ opacity:.92; } 50%{ opacity:1; } }
+
+/* ---------- 실사 아바타 (취임식·퇴임식) · 퇴임식 대화 ---------- */
+.photo-avatar{ width:100%; height:100%; display:block; object-fit:cover; object-position:50% 22%; }
+.rs-dialog{ margin:8px 4px 0; display:flex; flex-direction:column; gap:5px; text-align:left; }
+.rs-line-row{ display:flex; align-items:flex-start; gap:6px; background:rgba(8,14,30,.42); border:1px solid rgba(238,208,138,.26); border-radius:10px; padding:6px 8px; font-size:11.5px; line-height:1.5; color:#f6ecd4; animation:newsIn .4s ease both; word-break:keep-all; }
+.rs-line-row b{ flex-shrink:0; font-family:var(--f-serif); font-size:11.5px; color:#f2d58f; }
+.rs-line-row[data-mood="worried"]{ border-color:rgba(142,164,200,.45); }
+.rs-line-row[data-mood="smile"]{ border-color:rgba(244,210,126,.5); }
+
+/* ---------- 이어하기 모달 ---------- */
+#resumeModal{ align-items:center; padding:16px; }
+.resume-card{ border-radius:22px; max-width:420px; text-align:center; padding:22px 18px 18px; }
+.resume-emblem{ font-size:38px; line-height:1; }
+.resume-card h2{ font-family:var(--f-serif); font-size:21px; margin:5px 0 8px; letter-spacing:-.4px; }
+.resume-summary{ margin:0 0 4px; font-size:13.5px; font-weight:700; line-height:1.5; color:#1c2744; background:#f8f1e1; border:1px solid var(--line); border-radius:12px; padding:9px 10px; word-break:keep-all; }
+.resume-time{ margin:0 0 12px; font-size:11px; color:#8a8474; }
+.resume-actions{ display:flex; flex-direction:column; gap:8px; }
+.resume-note{ margin-top:10px; font-size:11px; color:#8a8474; line-height:1.45; }
 
 /* ==========================================================================
    퇴임식 / 엔딩
@@ -774,6 +930,15 @@ input{ font-family:inherit; }
 @media (prefers-reduced-motion: reduce){
   *{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
 }
+
+/* ---------- 스토리: 1화면 고정 (390×844 · 1280×800 모두 페이지 스크롤 0) ---------- */
+body[data-view="story"] #app{ height:100dvh; min-height:0; overflow:hidden; }
+body[data-view="story"] #stage{ min-height:0; overflow:hidden; }
+body[data-view="story"] .view{ min-height:0; }
+@media (min-width:700px){
+  body[data-view="story"] #app{ height:calc(100dvh - 52px); }
+}
+.chapter-card{ min-height:0; overflow-y:auto; }
 
 /* 웹 PWA 전용 보강 */
 .end-rank-wrap{ display:flex; flex-direction:column; gap:8px; margin-top:2px; }
@@ -933,7 +1098,7 @@ input{ font-family:inherit; }
       </div>
     </section>
 
-    <!-- ============ 5. 5장 스토리 ============ -->
+    <!-- ============ 5. 5장 스토리 (드라마형 비주얼 노벨) ============ -->
     <section id="view-story" class="view" aria-label="국정 스토리">
       <div class="story-hud" id="storyHud"></div>
       <div id="chapterCard" class="chapter-card" hidden>
@@ -944,25 +1109,43 @@ input{ font-family:inherit; }
         <ul class="cc-list" id="ccList"></ul>
         <button id="chapterStart" class="btn gold big" type="button">장면 시작 ▶</button>
       </div>
-      <div id="sceneBox" class="scene-box" hidden>
-        <div class="scene-meta"><span id="sceneChapter">제1장 · 취임과 첫 100일</span><span id="sceneProg">1 / 3</span></div>
-        <div class="speaker-row">
-          <div class="portrait" id="portrait"></div>
-          <div class="speaker-id"><div class="speaker-name" id="speakerName"></div><div class="speaker-role" id="speakerRole"></div></div>
-        </div>
-        <h2 class="scene-title" id="sceneTitle"></h2>
-        <div class="dialog" id="dialog"></div>
-        <div class="advisor" id="advisor" hidden></div>
-        <div class="choices" id="choices"></div>
-        <div class="delta-row" id="deltaRow" hidden></div>
-        <div class="news-card" id="newsCard" hidden>
-          <div class="news-head"><div class="news-logo">한빛일보</div><div class="news-ed">조간 · 제21대 임기<br><span>HANBIT DAILY</span></div></div>
-          <div class="news-rule"></div>
-          <div class="news-kicker">1면 톱</div>
-          <h3 class="news-headline" id="newsHeadline"></h3>
-          <p class="news-sub" id="newsSub"></p>
-          <div class="news-foot">한빛일보 · 가상 신문 · 논설위원실</div>
-          <button id="nextAfterNews" class="btn gold big" type="button">다음 장면 ▶</button>
+      <div id="sceneBox" class="vn-scene" hidden>
+        <div class="vn-stage" id="vnStage" data-bg="office" data-weather="">
+          <div class="vn-bg" id="vnBg" aria-hidden="true"></div>
+          <div class="vn-weather" aria-hidden="true"></div>
+          <div class="vn-scrim" aria-hidden="true"></div>
+          <div class="vn-topline">
+            <span class="vn-chip" id="sceneChapter">제1장 · 취임과 첫 100일</span>
+            <span class="vn-chip vn-prog" id="sceneProg">1 / 3</span>
+            <button id="skipDialogueBtn" class="vn-skip" type="button" aria-label="대사 건너뛰고 바로 선택">⏩ 대사 바로 결정</button>
+          </div>
+          <div class="vn-location" id="vnLocation"></div>
+          <div class="vn-actor-wrap" id="vnActorWrap">
+            <div class="vn-actor" id="vnActor" data-who="chief" data-mood="neutral">
+              <div class="vn-frame" id="portrait"></div>
+              <span class="vn-mood-chip" id="vnMoodChip" hidden></span>
+            </div>
+          </div>
+          <div class="vn-foot">
+            <div class="vn-scene-title" id="sceneTitle"></div>
+            <div class="delta-row" id="deltaRow" hidden></div>
+            <div class="vn-choices" id="choices" hidden></div>
+            <div class="vn-dialog" id="dialog" role="button" tabindex="0" aria-label="대화창 — 탭해서 다음 대사">
+              <div class="vn-nameplate"><b id="speakerName"></b><span id="speakerRole"></span><span class="vn-mood-inline" id="vnMoodInline"></span></div>
+              <p class="vn-line" id="vnLine"></p>
+              <span class="vn-next" id="vnNext" hidden>▼</span>
+            </div>
+            <div class="advisor" id="advisor" hidden></div>
+          </div>
+          <div class="vn-news" id="newsCard" hidden>
+            <div class="news-head"><div class="news-logo">한빛일보</div><div class="news-ed">조간 · 제21대 임기<br><span>HANBIT DAILY</span></div></div>
+            <div class="news-rule"></div>
+            <div class="news-kicker">1면 톱</div>
+            <h3 class="news-headline" id="newsHeadline"></h3>
+            <p class="news-sub" id="newsSub"></p>
+            <div class="news-foot">한빛일보 · 가상 신문 · 논설위원실</div>
+            <button id="nextAfterNews" class="btn gold big" type="button">다음 장면 ▶</button>
+          </div>
         </div>
       </div>
     </section>
@@ -1001,7 +1184,11 @@ input{ font-family:inherit; }
         <div class="how-step"><span class="how-no">1</span><div><b>당일투표</b><p>아침 6시부터 저녁 6시까지, 투명 투표함에 한 표씩 차오릅니다.</p></div></div>
         <div class="how-step"><span class="how-no">2</span><div><b>수개표</b><p>대표 표본 100장(1장 ≈ 33.1만 표 환산, 총 투표 33,100,213표)을 한 장씩 펼쳐 보고, 3개 정당·무효표 트레이로 직접 분류합니다.</p></div></div>
         <div class="how-step"><span class="how-no">3</span><div><b>취임식</b><p>당선 확정 후 명패에 이름이 새겨지고, 영부인과 함께 선서와 임기가 시작됩니다.</p></div></div>
-        <div class="how-step"><span class="how-no">4</span><div><b>5장 스토리</b><p>취임 첫 100일부터 마지막 해까지 17~18개 장면에서, 모든 질문을 세 가지 선택지로 결재합니다.</p></div></div>
+        <div class="how-step"><span class="how-no">4</span><div><b>드라마형 5장 스토리</b><p>취임 첫 100일부터 마지막 해까지 17~18개 장면. 대화창을 탭해 대사를 넘기고, 대통령의 한마디를 세 가지 중에서 고릅니다.</p></div></div>
+      </div>
+      <div class="how-box" style="background:#eef4fb;border-color:#b9cfe6">
+        <b>💾 이어하기</b>
+        <p>이름 확정부터 스토리 장면·대사·수개표 도중까지 <b>자동 저장</b>돼요. 앱을 나갔다 다시 열어도 ‘진행 중인 임기가 있어요!’에서 <b>▶ 이어서 하기</b>로 그 자리부터 계속할 수 있어요.</p>
       </div>
       <div class="how-box">
         <b>새 도전마다 후보 이름을 새로!</b>
@@ -1020,6 +1207,21 @@ input{ font-family:inherit; }
         <button id="soundToggle" class="switch" type="button" role="switch" aria-checked="true" aria-label="효과음 켜기/끄기"><i></i></button>
       </div>
       <div class="how-note">이 게임의 국가·정당·인물·사건은 모두 가상이며, 실제 정치와 아무 관련이 없습니다.</div>
+    </div>
+  </div>
+
+  <!-- ============ 진행 중인 임기 이어하기 모달 ============ -->
+  <div id="resumeModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="resumeTitle">
+    <div class="modal-card resume-card">
+      <div class="resume-emblem" aria-hidden="true">🏛️</div>
+      <h2 id="resumeTitle">진행 중인 임기가 있어요!</h2>
+      <p id="resumeSummary" class="resume-summary"></p>
+      <p id="resumeTime" class="resume-time"></p>
+      <div class="resume-actions">
+        <button id="resumeGo" class="btn gold big" type="button">▶ 이어서 하기</button>
+        <button id="resumeNew" class="btn ghost big" type="button">🔄 처음부터 새 임기</button>
+      </div>
+      <div class="resume-note">‘처음부터 새 임기’를 눌러도 엔딩 도감과 최고 기록은 그대로 남아요.</div>
     </div>
   </div>
 
@@ -1049,8 +1251,11 @@ input{ font-family:inherit; }
 </div>
 <script>
 /* ==========================================================================
-   내가 대통령이라면 — 게임 데이터 (100% 가상 국가 · 가상 정당 · 가명 인물)
+   내가 대통령이라면 — 드라마형 비주얼 노벨 데이터
+   100% 가상 국가(한빛 공화국) · 가상 정당 · 가상 인물 · 가상 사건
    · 모든 장면은 예외 없이 정확히 3가지 선택지 (성향/대가 균형)
+   · 장면마다 3~5마디 대화 빌드업 → 대통령의 한마디 선택 → 2~3마디 반응
+   · 앞 선택(flags)을 뒤 장면·퇴임식에서 콜백 대사로 회수한다
    ========================================================================== */
 window.PRESIDENT_DATA = (function () {
   "use strict";
@@ -1116,22 +1321,56 @@ window.PRESIDENT_DATA = (function () {
     }
   };
 
+  /* 100% 가상 인물 — 실사 드라마 캐릭터 포트레이트(portraits/*.jpg) */
   var PERSONS = {
-    chief: { name: "윤세라", role: "대통령 비서실장" },
-    econ: { name: "강도현", role: "경제부총리 겸 기획재정부 장관" },
-    opp: { name: "정우석", role: "제1야당 대표" },
-    press: { name: "문지우", role: "한빛일보 청와대 출입기자" },
-    sec: { name: "백태준", role: "국가안보실장" },
-    citizen: { name: "오미란", role: "한빛 시민연대 대표" },
-    firstlady: { name: "서하윤", role: "대통령 배우자 · 영부인" }
+    chief: { name: "한정우", role: "대통령 비서실장", img: "portraits/chief.jpg", tag: "비서실장" },
+    econ: { name: "강서연", role: "경제부총리 겸 기획재정부 장관", img: "portraits/econ.jpg", tag: "경제부총리" },
+    opp: { name: "정우석", role: "제1야당 대표", img: "portraits/opposition.jpg", tag: "야당 대표" },
+    press: { name: "문지우", role: "한빛일보 청와대 출입기자", img: "portraits/reporter.jpg", tag: "출입기자" },
+    sec: { name: "백태준", role: "국가안보실장", img: "portraits/security.jpg", tag: "안보실장" },
+    citizen: { name: "오미란", role: "한빛 시민연대 대표", img: "portraits/citizen.jpg", tag: "시민 대표" },
+    firstlady: { name: "서하윤", role: "대통령 배우자 · 영부인", img: "portraits/firstlady.jpg", tag: "영부인" }
+  };
+
+  var MOODS = {
+    neutral: { label: "평온" },
+    smile: { label: "미소 · 안도" },
+    worried: { label: "당황 · 걱정" },
+    serious: { label: "진지 · 분노" }
+  };
+
+  var BACKGROUNDS = {
+    office: { name: "아침 집무실" },
+    press: { name: "기자회견장" },
+    assembly: { name: "국회 본회의장" },
+    warroom: { name: "긴급 안보상황실" },
+    residence: { name: "저녁 관저" },
+    market: { name: "민생 현장" },
+    council: { name: "국무회의실" }
   };
 
   /* 100% 가상 인물 — 영부인 */
   var FIRST_LADY = {
     name: "서하윤",
     role: "영부인",
+    img: "portraits/firstlady.jpg",
     inaugLine: "“당신의 5년을 국민과 함께, 제가 곁에서 지켜보겠습니다.”",
-    retireLine: "“5년 동안 참 고생 많았어요. 이제는 국민의 곁으로, 당신의 곁으로 돌아가요.”"
+    retireLine: "“5년 동안 참 고생 많았어요. 이제는 국민의 곁으로, 당신의 곁으로 돌아가요.”",
+    /* 퇴임식 여운 대화 — 앞 선택(flags)을 서하윤이 직접 회수한다 */
+    retireBeats: [
+      { if: { martialLaw: "yes" }, mood: "worried", text: "그 계엄의 밤… 나는 아직도 그날 텔레비전 소리를 기억해요. 당신이 무너지지 않아서 다행이에요." },
+      { if: { martialLaw: "no" }, mood: "smile", text: "국경 사태가 터졌던 날, 당신이 흔들리지 않고 절차를 지키는 걸 보며… 참 자랑스러웠어요." },
+      { if: { firstLadyRole: "active" }, mood: "smile", text: "해외 순방에서 당신 옆에 서던 날들, 이제는 추억이 되었네요. 정말 많이 다녔죠." },
+      { if: { firstLadyRole: "quiet" }, mood: "smile", text: "이름 없이 다니던 복지관에서 아이들이 아직도 나를 기억해 줘요. 당신 덕분이에요." },
+      { if: { firstLadyRole: "home" }, mood: "neutral", text: "관저 안에서 당신을 기다린 5년… 후회는 없어요. 이제 우리 둘만의 저녁을 가져요." },
+      { if: { pressTone: "firm" }, mood: "neutral", text: "‘질문은 정책으로’… 기자들이 그걸 당신 별명으로 붙였더라고요. 나쁘지 않아요." },
+      { if: { pressTone: "open" }, mood: "smile", text: "매주 기자회견, 빠지는 날이 없었죠. 기자들도 이제 당신 얼굴을 다 알아봐요." },
+      { if: { pressTone: "own" }, mood: "smile", text: "첫날 ‘검증 다시 받겠다’고 사과하던 그 용기, 나는 그때 당신이 진짜 대통령이구나 싶었어요." },
+      { if: { finalSpeech: "honest" }, mood: "smile", text: "마지막 담화 들으면서… 나는 울었어요. 당신 말고, 국민들이." },
+      { if: { finalSpeech: "warm" }, mood: "smile", text: "‘약자를 먼저’라던 그 말, 끝까지 당신다웠어요." },
+      { if: { finalSpeech: "proud" }, mood: "neutral", text: "‘약속을 지켰다’… 당신이 제일 좋아하는 문장이었죠." },
+      { mood: "smile", text: "5년 동안 참 고생 많았어요. 이제는 국민의 곁으로, 당신의 곁으로 돌아가요." }
+    ]
   };
 
   var ADVISOR_TIPS = {
@@ -1152,33 +1391,40 @@ window.PRESIDENT_DATA = (function () {
     { id: "lesson", icon: "📚", name: "교훈을 남긴 임기", desc: "부족함이 있었지만, 그 실수는 다음 임기의 거울이 됩니다. 역사는 냉정하게, 그러나 끝까지 임기를 기록했습니다." }
   ];
 
+  /* 대사 한 줄 헬퍼: B(화자, 표정, 대사, 조건flags) */
+  function B(who, mood, text, cond) {
+    var o = { who: who, mood: mood, text: text };
+    if (cond) o.if = cond;
+    return o;
+  }
+
   /* ------------------------------------------------------------------
-     스토리 — 5장 · 17~18장면 (제4장 비상계엄 선택 시 후속 장면 포함)
+     스토리 — 5장 · 17~18장면 (제4장 비상계엄 선택 시 후속 장면 자동 연결)
      모든 장면 choices.length === 3
      ------------------------------------------------------------------ */
   var CHAPTERS = [
     {
       no: 1,
       title: "취임과 첫 100일",
-      sub: "대통령실의 첫 주, 모든 결정이 국민의 기억에 남습니다.",
+      sub: "새벽의 집무실, 첫 결재가 5년의 방향을 정합니다.",
       scenes: ["c1_cabinet", "c1_pledge", "c1_press"]
     },
     {
       no: 2,
       title: "예산안과 의회 협상",
-      sub: "예산은 정책의 얼굴입니다. 숫자 한 줄에 국민의 하루가 걸려 있습니다.",
+      sub: "숫자 한 줄에 국민의 하루가 걸려 있습니다.",
       scenes: ["c2_budget", "c2_opp", "c2_petition"]
     },
     {
       no: 3,
       title: "경제와 민생의 파도",
-      sub: "집값, 물가, 일자리 — 삶의 문제는 늘 구호보다 구체적입니다.",
+      sub: "장바구니 앞에서 말은 필요 없습니다.",
       scenes: ["c3_price", "c3_energy", "c3_region", "c3_firstlady"]
     },
     {
       no: 4,
       title: "외교와 안보의 시험대",
-      sub: "국경 너머의 한 결정이 국민의 밤을 좌우합니다.",
+      sub: "국경 너머의 결정이 국민의 밤을 좌우합니다.",
       scenes: ["c4_trade", "c4_disaster", "c4_crisis", "c4_after"]
     },
     {
@@ -1191,590 +1437,943 @@ window.PRESIDENT_DATA = (function () {
 
   var SCENES = {
 
-    /* ================= 제1장 ================= */
+    /* =================================================================
+       제1장 — 취임과 첫 100일
+       ================================================================= */
     c1_cabinet: {
-      ch: 1, speaker: "chief", place: "대통령 집무실 · 취임 첫날 아침",
-      title: "첫 내각을 어떻게 꾸릴까요?",
-      lines: [
-        "대통령님, 취임 첫날입니다. 국민은 첫 내각의 얼굴을 보며 새 정부의 방향을 가늠합니다.",
-        "세 갈래 안이 올라와 있습니다. 어느 쪽으로 결재하시겠습니까?"
+      ch: 1, bg: "office", place: "대통령 집무실 · 취임 첫날 아침", speaker: "chief",
+      title: "첫 내각, 누구의 얼굴을 세울까",
+      beats: [
+        B("chief", "smile", "대통령님, 아침입니다. 창밖 햇살이 벌써 집무실까지 들어왔네요. 취임 첫날이에요."),
+        B("chief", "neutral", "국민은 오늘 첫 내각 명단을 보며 새 정부의 얼굴을 읽습니다. 세 갈래 안이 책상 위에 올라와 있습니다."),
+        B("chief", "worried", "지지층은 ‘약속대로’를, 기업계는 ‘신호’를, 야당은 ‘협치’를 보고 있어요. 셋 다 만족시킬 방법은 없습니다."),
+        B("me", "neutral", "첫인상은 한 번뿐이지… 어느 쪽으로 가야 하지?")
       ],
       choices: [
         {
-          label: "복지·노동 현장 출신 인사를 내각 전면에 배치한다",
-          stamp: "승인", tag: "t-win", tags: ["welfare", "coop"],
+          say: "현장에서 뛰어 본 사람들로 채웁시다. 복지와 노동의 목소리를 내각 전면에 세우겠습니다.",
+          hint: "현장 · 복지", stamp: "승인", tags: ["welfare", "coop"], flag: { cabinetStyle: "field" },
           eff: { app: 5, eco: -3, sec: -1, par: 3 },
+          react: [
+            B("chief", "smile", "명단은 이미 준비해 두었습니다. 첫 번째 이름은 오래전부터 현장에서 기다려 온 사람입니다."),
+            B("chief", "worried", "다만 기업계에서는 ‘규제 강화 신호’라며 벌써부터 숟가락을 놓고 있습니다.")
+          ],
           news: { h: "‘현장 출신 내각’ 출범… 복지·노동 목소리 커진다", s: "노동·시민단체는 환영했지만, 기업계는 ‘규제 강화 신호’라며 긴장했다." }
         },
         {
-          label: "실력과 도덕성을 갖춘 인재로 초당적 내각을 꾸린다",
-          stamp: "절충", tag: "t-neu", tags: ["coop"],
+          say: "실력과 도덕성을 갖춘 분들로 초당적으로 꾸립시다. 야당이 추천한 인사도 받겠습니다.",
+          hint: "초당적 내각", stamp: "절충", tags: ["coop"], flag: { cabinetStyle: "bipartisan" },
           eff: { app: 4, eco: -2, sec: -1, par: 6 },
+          react: [
+            B("chief", "smile", "야당이 놀라겠네요. 국회 환영 분위기를 만들어 보겠습니다."),
+            B("chief", "worried", "다만 당내 핵심 지지층은 ‘정체성이 흐려진다’며 벌써 술렁입니다.")
+          ],
           news: { h: "‘초당적 내각’ 출범… 야당 인사도 일부 합류", s: "국회는 환영했지만, 당내 핵심 지지층은 ‘정체성이 흐려진다’며 우려를 나타냈다." }
         },
         {
-          label: "외부 전문가·경영인 중심의 ‘실용 내각’으로 기용한다",
-          stamp: "결단", tag: "t-go", tags: ["reform", "growth"],
+          say: "외부 전문가와 경영인으로 실용 내각을 짭시다. 결과로 증명하겠습니다.",
+          hint: "실용 · 전문성", stamp: "결단", tags: ["reform", "growth"], flag: { cabinetStyle: "pro" },
           eff: { app: -1, eco: 7, sec: 1, par: -4 },
+          react: [
+            B("chief", "neutral", "과감합니다. 시장은 바로 반가워할 겁니다."),
+            B("chief", "worried", "복지·노동 현장에서는 ‘목소리가 빠졌다’며 반발할 겁니다.")
+          ],
           news: { h: "‘실용 내각’ 파격… 전문가·기업인 전진 배치", s: "개혁 드라이브에 대한 기대와 함께, ‘복지·노동 현장의 목소리가 빠졌다’는 지적도 나왔다." }
         }
       ]
     },
 
     c1_pledge_left: {
-      ch: 1, speaker: "econ", place: "대통령 집무실 · 취임 2일 차",
-      title: "1호 핵심 공약 — 공공의료·돌봄 확대, 어떻게 시행할까요?",
-      lines: [
-        "대통령님, 1호 공약인 ‘공공의료·돌봄 확대’가 첫 시험대입니다.",
-        "재정 수치는 냉정합니다. 한꺼번에 가면 세입이 따라오지 못하고, 늦추면 약속이 흐려집니다."
+      ch: 1, bg: "office", place: "대통령 집무실 · 취임 이틀 차", speaker: "econ",
+      title: "1호 공약 ‘전 국민 무상 돌봄’, 언제부터?",
+      beats: [
+        B("econ", "neutral", "대통령님, 1호 공약 ‘공공의료·돌봄 확대’가 첫 시험대입니다. 취임 이틀째인데 벌써 숫자가 저를 찾아옵니다."),
+        B("econ", "worried", "전 국민 무상 돌봄이면 연 20조 원이 넘습니다. 한꺼번에 하면 세입이 못 따라오고, 늦추면 약속이 흐려집니다."),
+        B("econ", "serious", "재정은 냉정합니다. 대통령님, 어디서부터 손을 대시겠습니까?"),
+        B("me", "neutral", "환호와 지갑 사이… 어디에 선을 그을까.")
       ],
       choices: [
         {
-          label: "취임 첫해부터 전 국민 무상 돌봄을 전면 시행한다",
-          stamp: "결단", tag: "t-go", tags: ["welfare", "bold"],
+          say: "취임 첫해부터 전 국민 무상 돌봄으로 갑시다. 머뭇거리면 국민이 약속을 믿지 않아요.",
+          hint: "전면 시행", stamp: "결단", tags: ["welfare", "bold"], flag: { firstPledge: "bold" },
           eff: { app: 8, eco: -8, sec: 0, par: 3 },
+          react: [
+            B("econ", "worried", "…각오하셨다는 거군요. 재원 대책은 오늘 밤부터 짜겠습니다. 환호 뒤에 ‘연 20조’ 지적이 따라올 겁니다."),
+            B("econ", "smile", "그래도… 오늘은 국민이 웃겠네요.")
+          ],
           news: { h: "‘전 국민 무상 돌봄’ 전격 시행… 취임 이틀 만의 단행", s: "국민의 환호 속에 재원 마련 논쟁이 시작됐다. 전문가들은 ‘연 20조 원대 추가 재원’을 지적했다." }
         },
         {
-          label: "5년 로드맵으로 단계적 확대 — 취약계층부터 우선 지원한다",
-          stamp: "승인", tag: "t-win", tags: ["welfare", "coop"],
+          say: "5년 로드맵대로 갑시다. 취약계층부터 차례로 — 지키는 게 먼저예요.",
+          hint: "단계적 확대", stamp: "승인", tags: ["welfare", "coop"], flag: { firstPledge: "steady" },
           eff: { app: 6, eco: -3, sec: 0, par: 4 },
+          react: [
+            B("econ", "smile", "무난하지만 가장 단단한 길입니다. 여야 모두 ‘무난한 출발’이라 할 겁니다."),
+            B("econ", "worried", "다만 지지층 일부는 ‘속도가 느리다’며 아쉬워할 겁니다.")
+          ],
           news: { h: "‘취약계층부터’ 돌봄 확대 로드맵 발표", s: "여야 모두 ‘무난한 출발’이라 평가했으나, 지지층 일부는 ‘속도가 느리다’며 아쉬워했다." }
         },
         {
-          label: "재정 건전성 먼저 — 시범 지역 3곳에서 검증 후 확대한다",
-          stamp: "절충", tag: "t-neu", tags: ["careful"],
+          say: "재정부터 세웁시다. 시범 지역 세 곳에서 검증하고, 되는 걸 확인한 뒤 늘립시다.",
+          hint: "검증 먼저", stamp: "절충", tags: ["careful"], flag: { firstPledge: "careful" },
           eff: { app: -4, eco: 6, sec: 0, par: 1 },
+          react: [
+            B("econ", "neutral", "시장은 안도할 겁니다. 재정에도 숨통이 트이죠."),
+            B("econ", "worried", "하지만 ‘공약 후퇴’라는 제목이 붙으면, 당내 지지층이 먼저 술렁입니다.")
+          ],
           news: { h: "돌봄 확대 ‘시범 지역부터’… 재정 우선 메시지", s: "시장은 안도했지만, 공약 후퇴 논란과 함께 당내 지지층이 술렁였다." }
         }
       ]
     },
 
     c1_pledge_right: {
-      ch: 1, speaker: "econ", place: "대통령 집무실 · 취임 2일 차",
-      title: "1호 핵심 공약 — 중소기업·벤처 감세, 어떻게 시행할까요?",
-      lines: [
-        "대통령님, 1호 공약인 ‘중소기업·벤처 감세’가 첫 시험대입니다.",
-        "재정 수치는 냉정합니다. 한꺼번에 깎으면 세입이 비고, 늦추면 ‘감세 정부’라는 약속이 흐려집니다."
+      ch: 1, bg: "office", place: "대통령 집무실 · 취임 이틀 차", speaker: "econ",
+      title: "1호 공약 ‘중소기업·벤처 감세’, 언제부터?",
+      beats: [
+        B("econ", "neutral", "대통령님, 1호 공약 ‘중소기업·벤처 감세’가 첫 시험대입니다. 취임 이틀째인데 벌써 숫자가 저를 찾아옵니다."),
+        B("econ", "worried", "전면 인하로 가면 세입이 먼저 비고, 늦추면 ‘감세 정부’라는 약속이 흐려집니다."),
+        B("econ", "serious", "재정은 냉정합니다. 대통령님, 어디서부터 손을 대시겠습니까?"),
+        B("me", "neutral", "환호와 세입 사이… 어디에 선을 그을까.")
       ],
       choices: [
         {
-          label: "취임 첫해부터 중소기업·벤처 세율을 전면 인하한다",
-          stamp: "결단", tag: "t-go", tags: ["growth", "bold"],
+          say: "취임 첫해부터 감세로 갑시다. 중소기업과 벤처가 숨을 쉬게 하겠습니다.",
+          hint: "전면 인하", stamp: "결단", tags: ["growth", "bold"], flag: { firstPledge: "bold" },
           eff: { app: -2, eco: 8, sec: 0, par: -3 },
+          react: [
+            B("econ", "worried", "속전속결이군요. 시장은 환호하겠지만, ‘세입 공백 대책은 있나’라는 반문이 바로 따라옵니다."),
+            B("econ", "smile", "그래도 이만한 신호는 없습니다.")
+          ],
           news: { h: "‘중소기업·벤처 감세’ 전격 단행… 취임 이틀 만의 속전속결", s: "시장은 환호했지만, ‘세입 공백 대책은 있나’라는 반문이 이어졌다." }
         },
         {
-          label: "3년 단계적 감세 — 투자 실적과 연계해 지원한다",
-          stamp: "승인", tag: "t-win", tags: ["growth", "coop"],
+          say: "3년에 걸쳐 단계적으로 갑시다. 투자 실적을 보고 지원을 이어 붙이죠.",
+          hint: "단계적 감세", stamp: "승인", tags: ["growth", "coop"], flag: { firstPledge: "steady" },
           eff: { app: -1, eco: 6, sec: 0, par: 2 },
+          react: [
+            B("econ", "smile", "실용적인 노선입니다. 여야 모두 ‘무난한 출발’이라 평가할 겁니다."),
+            B("econ", "neutral", "중소기업 단체는 ‘속도가 느리다’며 아쉬워할 수 있어요.")
+          ],
           news: { h: "‘투자 연계 감세’ 단계 시행… 실용 노선 시동", s: "여야 모두 ‘무난한 출발’이라 평가했으나, 중소기업 단체는 속도가 느리다며 아쉬움을 표했다." }
         },
         {
-          label: "감세 대신 R&D 세액공제 확대 — 재정 건전성을 먼저 지킨다",
-          stamp: "절충", tag: "t-neu", tags: ["careful"],
+          say: "감세보다 R&D 세액공제를 늘립시다. 재정 건전성이 먼저입니다.",
+          hint: "선별 지원", stamp: "절충", tags: ["careful"], flag: { firstPledge: "careful" },
           eff: { app: -3, eco: 4, sec: 0, par: 2 },
+          react: [
+            B("econ", "neutral", "재정에는 분명 도움이 됩니다. 시장도 납득할 겁니다."),
+            B("econ", "worried", "지지층에서는 ‘증세 정부냐’는 비판이 터져 나올 겁니다.")
+          ],
           news: { h: "‘선별 지원’으로 가닥… 감세 약속 후퇴 논란", s: "재정 안정에는 도움이 된다는 평가가 나왔지만, 지지층에서는 ‘증세 정부냐’는 비판이 터져 나왔다." }
         }
       ]
     },
 
     c1_pledge_center: {
-      ch: 1, speaker: "econ", place: "대통령 집무실 · 취임 2일 차",
-      title: "1호 핵심 공약 — 여야 공동 협의체, 어떻게 출범할까요?",
-      lines: [
-        "대통령님, 1호 공약인 ‘여야 공동 협의체’가 첫 시험대입니다.",
-        "양쪽 지도부는 아직 회의적입니다. 힘을 실으면 투명성이 걱정되고, 맡기면 지지층이 흔들립니다."
+      ch: 1, bg: "office", place: "대통령 집무실 · 취임 이틀 차", speaker: "econ",
+      title: "1호 공약 ‘여야 공동 협의체’, 누가 이끌까?",
+      beats: [
+        B("econ", "neutral", "대통령님, 1호 공약 ‘여야 공동 협의체’가 첫 시험대입니다. 취임 이틀째, 양쪽 지도부의 표정이 아직 굳어 있습니다."),
+        B("econ", "worried", "대통령이 힘을 실으면 ‘투명성이 없다’고, 맡기면 ‘지지층이 흔들린다’고 합니다."),
+        B("econ", "serious", "누가 의장을 잡을지가 첫 단추입니다. 어떻게 하시겠습니까?"),
+        B("me", "neutral", "첫 단추를 잘 끼워야 5년이 편하지.")
       ],
       choices: [
         {
-          label: "야당 대표에게 협의체 공동 의장직을 즉시 제안한다",
-          stamp: "결단", tag: "t-go", tags: ["coop", "bold"],
+          say: "야당 대표님께 공동 의장직을 먼저 제안하겠습니다. 진심을 보여야 상대도 움직여요.",
+          hint: "공동 의장 제안", stamp: "결단", tags: ["coop", "bold"], flag: { firstPledge: "bold" },
           eff: { app: 6, eco: -1, sec: 0, par: 8 },
+          react: [
+            B("econ", "worried", "파격입니다. 여론은 기대에 쏠리겠지만, 당내 강성 지지층은 ‘주도권을 넘긴다’며 반발할 겁니다."),
+            B("econ", "smile", "그래도 이 제안을 거절하기는 어려울 겁니다.")
+          ],
           news: { h: "‘야당에 공동 의장’ 파격 제안… 협치 실험 시작", s: "여론은 기대가 쏠렸지만, 당내 강성 지지층은 ‘주도권을 넘긴다’며 반발했다." }
         },
         {
-          label: "대통령이 직접 의장을 맡아 30일 안에 첫 합의안을 낸다",
-          stamp: "승인", tag: "t-win", tags: ["coop"],
+          say: "제가 직접 의장을 맡아서 30일 안에 첫 합의안을 올리겠습니다. 속도로 보여 주죠.",
+          hint: "30일 시한", stamp: "승인", tags: ["coop"], flag: { firstPledge: "steady" },
           eff: { app: 5, eco: 1, sec: 0, par: 4 },
+          react: [
+            B("econ", "smile", "현실적인 출발입니다. 국회도 ‘해 보자’는 분위기가 될 겁니다."),
+            B("econ", "worried", "야당은 ‘속도만 내는 쇼’라며 견제할 겁니다.")
+          ],
           news: { h: "‘30일 합의 시한’ 협의체 출범… 실용 정치 시동", s: "국회는 ‘현실적인 출발’이라 평가했지만, 야당은 ‘속도만 내는 쇼’라며 견제했다." }
         },
         {
-          label: "실무자 중심의 조용한 협의 채널부터 가동한다",
-          stamp: "절충", tag: "t-neu", tags: ["careful"],
+          say: "조용히 실무 채널부터 돌려 봅시다. 소리 없이 쌓는 게 결국 이깁니다.",
+          hint: "실무 채널", stamp: "절충", tags: ["careful"], flag: { firstPledge: "careful" },
           eff: { app: -3, eco: 3, sec: 0, par: 6 },
+          react: [
+            B("econ", "neutral", "협상은 순조롭게 시작될 겁니다. 실무자들이 좋아하겠어요."),
+            B("econ", "worried", "다만 지지층은 ‘선명한 메시지가 없다’며 아쉬워할 겁니다.")
+          ],
           news: { h: "‘조용한 실무 협의’부터… 속도보다 안정", s: "협상은 순조롭게 시작됐지만, 지지층은 ‘선명한 메시지가 없다’며 아쉬워했다." }
         }
       ]
     },
 
     c1_press: {
-      ch: 1, speaker: "press", place: "대통령실 브리핑룸 · 첫 기자회견",
-      title: "첫 기자회견, 어떤 자세로 임할까요?",
-      lines: [
-        "대통령님, 첫 기자회견입니다. 첫 질문은 예고된 ‘인사 검증 논란’입니다.",
-        "오늘의 답변 태도가 앞으로 5년, 언론과의 관계를 정합니다."
+      ch: 1, bg: "press", place: "대통령실 브리핑룸 · 첫 기자회견", speaker: "press",
+      title: "첫 기자회견, 첫 질문은 ‘인사 검증’",
+      beats: [
+        B("press", "serious", "대통령님, 첫 질문부터 가겠습니다. ‘인사 검증 논란’ — 후보자를 다시 검증해야 한다는 목소리가 높습니다."),
+        B("press", "worried", "방금 후보자 한 분이 언론 보도와 다른 이력을 제출하셨습니다. 오늘 답변 태도가 앞으로 5년, 언론과의 관계를 정합니다."),
+        B("chief", "worried", "대통령님, 취재진 뒤에 플래시가 이미 터지고 있습니다. 짧게, 그러나 분명하게 가시죠."),
+        B("me", "neutral", "첫 질문에 무엇을 보여 줄까. 방어인가, 솔직함인가.")
       ],
       choices: [
         {
-          label: "자유 질문을 두 배로 늘리고, 매주 정례회견을 약속한다",
-          stamp: "결단", tag: "t-go", tags: ["coop", "bold"],
+          say: "자유 질문을 두 배로 늘리겠습니다. 매주 이 자리에서 정례회견을 하겠습니다.",
+          hint: "정례회견 약속", stamp: "결단", tags: ["coop", "bold"], flag: { pressTone: "open" },
           eff: { app: 5, eco: -1, sec: -2, par: 1 },
+          react: [
+            B("press", "smile", "매주 정례회견이라니… 취재진은 환영입니다. 질문에 질릴 일은 없겠네요."),
+            B("chief", "worried", "대통령님, 5년 내내 그걸 지키시겠다는 겁니까… 일정표가 벌써 무거워집니다.")
+          ],
           news: { h: "‘매주 정례회견’ 파격 약속… 언론과의 소통 실험", s: "취재진은 환영했지만, 일각에서는 ‘말보다 성과’라며 우려했다." }
         },
         {
-          label: "논란을 정면으로 인정하고, 후보자 검증을 다시 받겠다고 밝힌다",
-          stamp: "승인", tag: "t-win", tags: ["coop", "reform"],
+          say: "논란을 정면으로 인정합니다. 후보자 검증을 다시 받겠습니다. 제가 기준부터 세우겠습니다.",
+          hint: "검증 재실시", stamp: "승인", tags: ["coop", "reform"], flag: { pressTone: "own" },
           eff: { app: 7, eco: 0, sec: 0, par: -2 },
+          react: [
+            B("press", "smile", "…솔직한 첫걸음이네요. 취재진 노트에 그대로 적겠습니다."),
+            B("chief", "worried", "당내에서는 ‘취임 첫날부터 흔들린다’며 불만이 나올 겁니다.")
+          ],
           news: { h: "‘검증 다시 받겠다’… 첫 기자회견에서 사과", s: "언론은 ‘솔직한 첫걸음’이라 평가했지만, 당내에서는 ‘취임 첫날부터 흔들린다’는 불만이 나왔다." }
         },
         {
-          label: "정책 성과로 말하겠다며, 세부 검증은 법무 절차에 맡긴다",
-          stamp: "절충", tag: "t-neu", tags: ["careful"],
+          say: "질문은 정책으로 받겠습니다. 세부 검증은 법무 절차에 맡기죠.",
+          hint: "정책 집중", stamp: "절충", tags: ["careful"], flag: { pressTone: "firm" },
           eff: { app: -5, eco: 2, sec: 1, par: 4 },
+          react: [
+            B("press", "serious", "‘질문은 정책으로’… 잘 들었습니다. 그런데 그 말, 5년 뒤에도 하실 수 있겠습니까?"),
+            B("chief", "neutral", "정부는 메시지에 집중할 수 있습니다. 다만 내일 1면은 ‘답변 회피’일 겁니다.")
+          ],
           news: { h: "‘질문은 정책으로’… 기자회견 45분 만에 종료", s: "정부는 메시지 집중을 강조했으나, 언론은 ‘답변 회피’라고 비판했다." }
         }
       ]
     },
 
-    /* ================= 제2장 ================= */
+    /* =================================================================
+       제2장 — 예산안과 의회 협상
+       ================================================================= */
     c2_budget: {
-      ch: 2, speaker: "econ", place: "국무회의실 · 예산 조정 회의",
-      title: "대폭 삭감된 예산안, 어떻게 풀까요?",
-      lines: [
-        "대통령님, 내년 예산안이 국회에 제출됐습니다. 그런데 야당이 ‘핵심 예산’을 대폭 삭감했습니다.",
-        "민생 예산은 지켜야 하고, 국회를 설득해야 합니다. 추가경정예산으로 우회하는 길도 있습니다."
+      ch: 2, bg: "assembly", place: "국회 예산결산특별위원회 · 예산 조정 회의", speaker: "econ",
+      title: "야당이 깎아 버린 예산안",
+      beats: [
+        B("econ", "worried", "대통령님, 내년 예산안이 국회 문턱에서 반으로 잘렸습니다. 야당이 민생 예산까지 대폭 삭감했습니다."),
+        B("econ", "serious", "민생 예산은 지켜야 하고, 국회는 설득해야 합니다. 추경으로 우회하는 길도 있습니다."),
+        B("econ", "neutral", "1호 공약을 취임 이틀 만에 밀어붙이셨죠. 그 약속을 지키려면, 이 예산이 꼭 필요합니다.", { firstPledge: "bold" }),
+        B("econ", "neutral", "1호 공약을 5년 로드맵으로 잡으셨죠. 첫 단추가 바로 이 예산입니다.", { firstPledge: "steady" }),
+        B("econ", "neutral", "1호 공약도 ‘검증부터’라며 속도를 줄이셨죠. 이번엔 국회에 확실히 보여 줘야 합니다.", { firstPledge: "careful" }),
+        B("me", "neutral", "국회를 누르고 갈까, 손을 잡을까, 아니면 재정의 체면을 챙길까.")
       ],
       choices: [
         {
-          label: "국민에게 직접 호소하고, 추경으로 민생 예산을 되살린다",
-          stamp: "결단", tag: "t-go", tags: ["welfare", "bold"],
+          say: "국민께 직접 호소하겠습니다. 그리고 추경으로 민생 예산을 되살리겠습니다.",
+          hint: "대국민 호소 · 추경", stamp: "결단", tags: ["welfare", "bold"], flag: { budgetChoice: "appeal" },
           eff: { app: 6, eco: 1, sec: 0, par: -5 },
+          react: [
+            B("econ", "worried", "여론은 뜨거울 겁니다. 다만 야당은 ‘국회를 겁박한다’며 예산 심의 중단을 선언할 겁니다."),
+            B("opp", "serious", "대통령이 텔레비전에 나와 국회를 압박하는 겁니까? 그런 방식이라면 문은 닫혀 있습니다.")
+          ],
           news: { h: "‘민생 예산 사수’… 대통령 직접 호소·추경 편성", s: "여론은 뜨거웠지만, 야당은 ‘국회를 겁박한다’며 예산 심의 중단을 선언했다." }
         },
         {
-          label: "야당 안을 일부 받아들여 규모를 줄이고 협상장으로 돌아간다",
-          stamp: "절충", tag: "t-neu", tags: ["coop"],
+          say: "야당 안을 일부 받아들입시다. 규모를 줄이고, 협상장으로 돌아갑니다.",
+          hint: "부분 수용", stamp: "절충", tags: ["coop"], flag: { budgetChoice: "compromise" },
           eff: { app: -3, eco: -2, sec: 0, par: 8 },
+          react: [
+            B("econ", "neutral", "국회 문은 다시 열릴 겁니다. 예산은 무사히 통과하겠죠."),
+            B("econ", "worried", "다만 정책 지지층은 ‘국정 동력이 꺾였다’며 아쉬워할 겁니다.")
+          ],
           news: { h: "‘한 걸음 양보’… 예산안 극적 타결", s: "국회는 문을 다시 열었지만, 정책 지지층은 ‘국정 동력이 꺾였다’며 아쉬워했다." }
         },
         {
-          label: "삭감은 받아들이되, 세출 구조조정과 감세로 재정을 지킨다",
-          stamp: "승인", tag: "t-win", tags: ["growth", "careful"],
+          say: "삭감은 받아들이겠습니다. 대신 세출 구조조정과 감세로 재정을 지키겠습니다.",
+          hint: "재정 건전성", stamp: "승인", tags: ["growth", "careful"], flag: { budgetChoice: "accept" },
           eff: { app: -4, eco: 5, sec: 0, par: 2 },
+          react: [
+            B("econ", "neutral", "시장은 안도할 겁니다. 재정 건전성에 방점을 찍었으니까요."),
+            B("econ", "worried", "민생 단체는 ‘복지 후퇴’라며 반발할 겁니다.")
+          ],
           news: { h: "‘재정 건전성’ 우선… 예산안 원안 수용", s: "시장은 안도했지만, 민생 단체는 ‘복지 후퇴’라며 반발했다." }
         }
       ]
     },
 
     c2_opp: {
-      ch: 2, speaker: "opp", place: "대통령 접견실 · 야당 대표 회동",
-      title: "야당 대표 회동, 어떤 조건을 내걸까요?",
-      lines: [
-        "대통령님, 오늘 약속은 ‘협치’의 첫 시험입니다. 야당 대표가 공개 회동을 요청했습니다.",
-        "상대는 야당의 조건을 내걸고 나올 겁니다. 정책의 속도와 폭을 어디까지 양보하시겠습니까?"
+      ch: 2, bg: "assembly", place: "국회 대표회의실 · 야당 대표 회동", speaker: "opp",
+      title: "야당 대표, 첫 회동의 조건",
+      beats: [
+        B("opp", "neutral", "대통령님, 첫 회동 약속은 간단합니다. 조건이 하나, 둘, 셋… 늘어나죠."),
+        B("opp", "serious", "국정 조사, 정책 협의기구, 민생 예산 증액. 이 셋 없이는 아무것도 약속드릴 수 없습니다."),
+        B("chief", "worried", "대통령님, 저 조건을 다 들어주면 정부 동력이 묶일 수 있습니다. 하지만 거절하면 협치는 물 건너갑니다."),
+        B("me", "neutral", "상대는 협상가다. 무엇을 내주고 무엇을 지킬까.")
       ],
       choices: [
         {
-          label: "국정 조사와 정책 협의기구, 민생 예산 증액에 전격 합의한다",
-          stamp: "승인", tag: "t-win", tags: ["welfare", "coop"],
+          say: "국정 조사와 정책 협의기구, 민생 예산 증액 — 전격 합의하겠습니다.",
+          hint: "전격 합의", stamp: "승인", tags: ["welfare", "coop"], flag: { oppositionDeal: "coop" },
           eff: { app: 3, eco: -3, sec: -1, par: 8 },
+          react: [
+            B("opp", "smile", "…오늘 처음으로 대통령의 눈을 제대로 봤습니다. 국회가 움직이겠습니다."),
+            B("chief", "worried", "정부 내에서는 ‘발목이 잡히는 것 아니냐’는 우려가 벌써 나옵니다.")
+          ],
           news: { h: "‘정책 협의기구’ 전격 출범… 여야 협치 시동", s: "국회가 움직이기 시작했지만, 정부 내에서는 ‘발목 잡히는 것 아니냐’는 우려가 나왔다." }
         },
         {
-          label: "현안 예산과 입법 패키지로 맞교환을 제안한다",
-          stamp: "절충", tag: "t-neu", tags: ["coop"],
+          say: "현안 예산과 입법 패키지로 맞교환합시다. 서로 얻어 가는 거죠.",
+          hint: "맞교환", stamp: "절충", tags: ["coop"], flag: { oppositionDeal: "trade" },
           eff: { app: 0, eco: 3, sec: -2, par: 5 },
+          react: [
+            B("opp", "neutral", "실리적인 거래군요. 좋습니다. 다만 통상·안보 현안은 뒤로 밀리겠습니다."),
+            B("chief", "neutral", "양측 모두 ‘서로 얻었다’고 평가할 겁니다.")
+          ],
           news: { h: "‘예산·입법 맞교환’… 실리 협상 타결", s: "양측 모두 ‘서로 얻었다’고 평가했지만, 통상·안보 현안은 뒤로 밀렸다." }
         },
         {
-          label: "감세·규제 완화를 조건으로 예산 처리 협조를 구한다",
-          stamp: "결단", tag: "t-go", tags: ["growth", "coop"],
+          say: "감세와 규제 완화를 조건으로 예산 처리 협조를 부탁드리겠습니다.",
+          hint: "감세 · 규제 패키지", stamp: "결단", tags: ["growth", "coop"], flag: { oppositionDeal: "growth" },
           eff: { app: -2, eco: 4, sec: 0, par: 3 },
+          react: [
+            B("opp", "worried", "복지 예산은 어디로 갔는지 묻는 목소리가 제 지역구에서 먼저 들릴 겁니다. 그래도… 기업계는 반기겠죠."),
+            B("chief", "neutral", "예산안에 실마리가 보입니다.")
+          ],
           news: { h: "‘감세·규제 패키지’ 맞교환… 예산안 실마리", s: "기업계는 반겼지만, ‘복지 예산은 어디로 갔나’라는 지적이 나왔다." }
         }
       ]
     },
 
     c2_petition: {
-      ch: 2, speaker: "citizen", place: "대통령실 · 국민 청원 접견",
-      title: "30만 명의 청원, 어떻게 답하시겠습니까?",
-      lines: [
-        "대통령님, 30만 명이 서명한 청원을 들고 왔습니다. ‘전세 사기 피해자 구제’를 호소하고 있습니다.",
-        "국민은 대통령의 첫 반응을 보고 있습니다."
+      ch: 2, bg: "market", place: "한빛 전통시장 · 국민 청원 현장 간담회", speaker: "citizen",
+      title: "30만 명의 청원 — 전세 사기 피해자들",
+      beats: [
+        B("citizen", "serious", "대통령님, 30만 명이 서명한 청원을 들고 직접 왔습니다. 전세 사기로 가족이 길거리에 나앉았습니다."),
+        B("citizen", "worried", "여기 시장 상인들도 다 세 들어 살고 계세요. 이분들 얘기 좀 들어 보셨어요?"),
+        B("chief", "worried", "대통령님, 청원 서명 수가 지금도 늘고 있습니다. 국민은 첫 반응을 보고 있습니다."),
+        B("me", "neutral", "저 눈빛을 뻔히 보면서 못 본 척할 수는 없다.")
       ],
       choices: [
         {
-          label: "특별법을 제정해 피해 회복 자금을 전액 국가가 보전한다",
-          stamp: "결단", tag: "t-go", tags: ["welfare", "bold"],
+          say: "특별법을 만들겠습니다. 피해 회복 자금은 국가가 전액 보전하겠습니다.",
+          hint: "특별법 · 전액 보전", stamp: "결단", tags: ["welfare", "bold"], flag: { petitionAnswer: "special" },
           eff: { app: 9, eco: -6, sec: 0, par: 2 },
+          react: [
+            B("citizen", "smile", "…정말입니까? 지금 이분들 다 들었죠? 어머니, 들으셨어요?"),
+            B("chief", "worried", "재정 부담과 ‘도덕적 해이’ 우려가 바로 따라옵니다. 그래도 피해자들은 눈물로 환영할 겁니다.")
+          ],
           news: { h: "‘전세 사기 전액 보전’ 특별법 추진", s: "피해자들은 눈물로 환영했지만, 재정 부담과 ‘도덕적 해이’ 우려가 제기됐다." }
         },
         {
-          label: "긴급 주거 지원을 먼저 하고, 특별법은 여야가 함께 만든다",
-          stamp: "절충", tag: "t-neu", tags: ["welfare", "coop"],
+          say: "긴급 주거 지원부터 하겠습니다. 특별법은 여야가 함께 만듭시다.",
+          hint: "긴급 지원 + 공동 입법", stamp: "절충", tags: ["welfare", "coop"], flag: { petitionAnswer: "dual" },
           eff: { app: 5, eco: -2, sec: 0, par: 5 },
+          react: [
+            B("citizen", "neutral", "신속함도, 절차도 챙기셨네요. 다만… 피해자 일부는 ‘또 미루는 것 아니냐’고 할 겁니다."),
+            B("chief", "neutral", "여야 공동 발의로 가면 국회 통과는 빠를 겁니다.")
+          ],
           news: { h: "‘긴급 주거 지원’부터… 특별법은 여야 공동 추진", s: "신속성과 절차를 모두 챙겼다는 평가지만, 피해자 일부는 ‘또 미루는 것 아니냐’고 했다." }
         },
         {
-          label: "책임은 임대인·중개업자에게 묻고, 시장 질서를 바로잡는다",
-          stamp: "반려", tag: "t-no", tags: ["growth", "careful"],
+          say: "책임은 임대인과 중개업자에게 묻겠습니다. 시장 질서부터 바로잡겠습니다.",
+          hint: "책임자 처벌", stamp: "반려", tags: ["growth", "careful"], flag: { petitionAnswer: "market" },
           eff: { app: -6, eco: 4, sec: 0, par: -1 },
+          react: [
+            B("citizen", "serious", "…대통령님, 시장 질서가 아니라 저희는 오늘 당장 잘 곳이 없습니다."),
+            B("chief", "worried", "청원은 ‘미흡’ 평가를 받을 겁니다. 시장 원칙에는 맞지만요.")
+          ],
           news: { h: "‘책임자 처벌 먼저’… 청원은 ‘미흡’ 평가", s: "시장 원칙에 맞는다는 평가와 함께, 청원인들은 ‘정부가 외면했다’며 반발했다." }
         }
       ]
     },
 
-    /* ================= 제3장 ================= */
+    /* =================================================================
+       제3장 — 경제와 민생의 파도
+       ================================================================= */
     c3_price: {
-      ch: 3, speaker: "econ", place: "비상경제회의 · 대통령 주재",
-      title: "물가와 주거, 무엇을 먼저 안정시킬까요?",
-      lines: [
-        "대통령님, 장바구니 물가가 두 달 연속 올랐습니다. 대출 이자는 사상 최고 수준입니다.",
-        "주거와 물가, 어디에 먼저 손을 대시겠습니까?"
+      ch: 3, bg: "market", place: "새벽 전통시장 · 장바구니 물가 현장", speaker: "econ",
+      title: "두 달 연속 오른 장바구니",
+      beats: [
+        B("econ", "worried", "대통령님, 장바구니 물가가 두 달 연속 올랐습니다. 대출 이자는 사상 최고 수준입니다."),
+        B("econ", "serious", "주거와 물가, 어디에 먼저 손을 대시겠습니까? 새벽 시장에 나와 보시니 말이 다르게 들리시죠?"),
+        B("citizen", "worried", "아이고, 대통령님… 무 한 개가 4천 원인데, 이거 오늘 아침 밥상 어떡하냐니까요."),
+        B("press", "serious", "대통령님, 5년 전 첫 기자회견에서 ‘질문은 정책으로’라고 하셨죠. 오늘 시장의 ‘정책’은 무 한 개 사기 어려운 가격입니다.", { pressTone: "firm" }),
+        B("press", "neutral", "매주 정례회견, 다음 질문입니다. ‘매주 오셨는데 물가는 왜 안 내려오나요?’", { pressTone: "open" }),
+        B("press", "neutral", "첫 기자회견에서 ‘검증 다시 받겠다’고 하셨죠. 오늘은 물가 앞에서 같은 용기를 보여 주실 수 있습니까?", { pressTone: "own" }),
+        B("econ", "neutral", "취임 이틀 만에 1호 공약을 전면 시행하셨죠. 그 기세를 물가에도 써 주십시오.", { firstPledge: "bold" }),
+        B("me", "neutral", "정책은 서류에서 나오지 않는다. 이 사람들의 장바구니에서 나와야지.")
       ],
       choices: [
         {
-          label: "전세·월세 상한제를 전면 확대하고 공공임대를 긴급 공급한다",
-          stamp: "결단", tag: "t-go", tags: ["welfare", "bold"],
+          say: "전세·월세 상한제를 전면 확대하겠습니다. 공공임대는 긴급 공급합니다.",
+          hint: "상한제 · 공공임대", stamp: "결단", tags: ["welfare", "bold"], flag: { marketPromise: "cap" },
           eff: { app: 8, eco: -6, sec: 0, par: 2 },
+          react: [
+            B("econ", "worried", "세입자들은 숨을 돌리겠지만, 임대 시장 위축 우려가 바로 올 겁니다."),
+            B("citizen", "smile", "그래도 오늘은 한숨 놓겠습니다. 감사합니다, 대통령님.")
+          ],
           news: { h: "‘임대료 상한 전면 확대’… 서민 주거 대책 발표", s: "세입자들은 숨을 돌렸지만, 임대 시장 위축 우려와 개발 현장의 반발이 커졌다." }
         },
         {
-          label: "유류세·농산물 관세를 한시 인하하고, 주거는 공급 확대로 푼다",
-          stamp: "승인", tag: "t-win", tags: ["growth", "careful"],
+          say: "유류세와 농산물 관세를 한시적으로 낮추겠습니다. 주거는 공급으로 풉시다.",
+          hint: "세금 · 관세 인하", stamp: "승인", tags: ["growth", "careful"], flag: { marketPromise: "taxcut" },
           eff: { app: 4, eco: 4, sec: 0, par: -3 },
+          react: [
+            B("econ", "neutral", "장바구니 부담은 당장 줄겠습니다. 다만 재정과 부동산 시장이라는 숙제가 남습니다."),
+            B("citizen", "neutral", "당장은 좋죠… 다음 달에도 이랬으면.")
+          ],
           news: { h: "‘유류세·관세 한시 인하’… 민생 물가 직접 겨냥", s: "당장의 장바구니 부담은 줄겠지만, 재정과 부동산 시장 불안이라는 숙제가 남았다." }
         },
         {
-          label: "금리는 중앙은행에 맡기고, 취약계층에 맞춤 바우처를 지급한다",
-          stamp: "절충", tag: "t-neu", tags: ["welfare", "careful"],
+          say: "금리는 중앙은행에 맡기겠습니다. 대신 취약계층에 맞춤 바우처를 드립시다.",
+          hint: "취약계층 바우처", stamp: "절충", tags: ["welfare", "careful"], flag: { marketPromise: "voucher" },
           eff: { app: 1, eco: 2, sec: 0, par: 1 },
+          react: [
+            B("econ", "smile", "재정 부담이 작으면서도 표적을 정확히 맞힙니다."),
+            B("citizen", "neutral", "취약계층에겐 도움이 되겠네요. 다만 ‘속 빈 대책’이라는 말도 들릴 겁니다.")
+          ],
           news: { h: "‘취약계층 맞춤 바우처’… 선별 지원으로 가닥", s: "재정 부담이 작다는 평가지만, ‘속 빈 대책’이라는 야당의 비판도 나왔다." }
         }
       ]
     },
 
     c3_energy: {
-      ch: 3, speaker: "econ", place: "미래산업 점검회의",
-      title: "미래 산업과 에너지 전환, 어디로 갈까요?",
-      lines: [
-        "대통령님, 미래 산업 전환은 지금 이 결정이 20년 뒤를 가릅니다. 탄소중립과 에너지 안보, 산업 경쟁력이 얽혀 있습니다.",
-        "한 방향으로 속도를 낼지, 두 길을 같이 갈지 결정해 주십시오."
+      ch: 3, bg: "council", place: "국무회의실 · 미래산업 점검회의", speaker: "econ",
+      title: "20년 뒤를 가르는 에너지 전환",
+      beats: [
+        B("econ", "neutral", "대통령님, 오늘 결정이 20년 뒤를 가릅니다. 탄소중립, 에너지 안보, 산업 경쟁력 — 셋이 얽혀 있습니다."),
+        B("econ", "serious", "한 방향으로 속도를 낼지, 두 길을 같이 갈지 정해 주십시오."),
+        B("econ", "neutral", "추경으로 겨우 되살린 예산입니다. 실탄이 넉넉지 않습니다.", { budgetChoice: "appeal" }),
+        B("econ", "neutral", "국회에 양보한 예산, 그 후유증이 아직 남아 있습니다. 올해는 효율로 버텨야 합니다.", { budgetChoice: "compromise" }),
+        B("econ", "neutral", "삭감된 예산으로 일 년을 버텨야 합니다. 큰 지출은 쉽지 않습니다.", { budgetChoice: "accept" }),
+        B("econ", "neutral", "야당과 ‘감세·규제’로 맞교환하셨죠. 산업계의 기대가 큽니다.", { oppositionDeal: "growth" }),
+        B("econ", "neutral", "여야 정책 협의기구가 돌아가고 있죠. 어떤 안이든 국회 통과는 빠를 겁니다.", { oppositionDeal: "coop" }),
+        B("econ", "neutral", "입법 패키지로 맞교환한 자리였죠. 예산만큼은 여야가 서로 챙겨 갑니다.", { oppositionDeal: "trade" }),
+        B("me", "neutral", "속도가 곧 안보다… 어느 길에 걸어 볼까.")
       ],
       choices: [
         {
-          label: "신재생 에너지에 대규모 투자 — 탈탄소 전환 속도전을 시작한다",
-          stamp: "결단", tag: "t-go", tags: ["reform", "bold"],
+          say: "신재생 에너지에 대규모 투자 — 탈탄소 전환 속도전을 시작합시다.",
+          hint: "신재생 속도전", stamp: "결단", tags: ["reform", "bold"], flag: { energyRoute: "green" },
           eff: { app: 4, eco: -3, sec: -2, par: 1 },
+          react: [
+            B("econ", "worried", "환경단체는 환영할 겁니다. 에너지 업계는 ‘공급 불안과 일자리 충격’을 걱정할 거고요."),
+            B("econ", "neutral", "업계 설득은 제가 직접 뛰겠습니다.")
+          ],
           news: { h: "‘신재생 대전환’ 속도전 선언", s: "환경단체는 환영했지만, 에너지 업계는 ‘공급 불안과 일자리 충격’을 우려했다." }
         },
         {
-          label: "원전·가스 발전을 유지하며 안정적인 에너지 수급을 우선한다",
-          stamp: "승인", tag: "t-win", tags: ["growth", "security"],
+          say: "원전과 가스는 유지하면서 안정적인 수급을 우선하겠습니다.",
+          hint: "안정 수급", stamp: "승인", tags: ["growth", "security"], flag: { energyRoute: "stable" },
           eff: { app: -3, eco: 6, sec: 4, par: -1 },
+          react: [
+            B("econ", "smile", "산업계는 안도할 겁니다. 전력 수급 불안도 잦아들죠."),
+            B("econ", "worried", "환경·지역 단체가 ‘탄소중립 후퇴’라며 반발할 겁니다.")
+          ],
           news: { h: "‘에너지 안정 수급’ 우선… 현실성에 방점", s: "산업계는 안도했지만, 환경·지역 단체가 ‘탄소중립 후퇴’라며 반발했다." }
         },
         {
-          label: "업종별 감축 로드맵과 신기술 투자를 병행 — 속도는 기업과 함께",
-          stamp: "절충", tag: "t-neu", tags: ["reform", "coop"],
+          say: "업종별 감축 로드맵과 신기술 투자를 함께 갑시다. 속도는 기업과 함께 정하죠.",
+          hint: "업종별 로드맵", stamp: "절충", tags: ["reform", "coop"], flag: { energyRoute: "roadmap" },
           eff: { app: 2, eco: 2, sec: 0, par: 1 },
+          react: [
+            B("econ", "neutral", "갈등은 줄겠습니다. 양 진영 모두 ‘결정이 너무 늦다’고 하겠지만요."),
+            B("econ", "smile", "미래에는 후회하지 않을 결정입니다.")
+          ],
           news: { h: "‘업종별 로드맵’… 속도보다 방향에 힘 실었다", s: "갈등은 줄었지만, 양 진영 모두 ‘결정이 너무 늦다’는 반응을 보였다." }
         }
       ]
     },
 
     c3_region: {
-      ch: 3, speaker: "citizen", who: { name: "박명순", role: "청솔군 주민 대표" }, place: "대통령실 · 지역 균형 토론회",
-      title: "지역 균형 발전, 무엇을 택할까요?",
-      lines: [
-        "대통령님, 아이들이 떠나는 마을이 늘고 있습니다. 수도권에만 사람이 모입니다.",
-        "지역에 맞는 성장 동력을 어떻게 만들지 국민이 기다리고 있습니다."
+      ch: 3, bg: "market", place: "청솔군 시장 골목 · 지역 균형 토론회", speaker: "citizen",
+      as: { name: "박명순", role: "청솔군 주민 대표" },
+      title: "아이들이 떠나는 마을",
+      beats: [
+        B("citizen", "worried", "대통령님, 여기는 청솔군 시장 골목입니다. 아이들 학교가 비고, 버스도 하루 세 번만 다녀요."),
+        B("citizen", "serious", "수도권에만 사람이 모입니다. 지역에 맞는 성장 동력을 어떻게 만들지, 주민들이 기다리고 있습니다."),
+        B("chief", "worried", "대통령님, 공공기관 이전은 수도권 일자리와 효율성 논란이 따라올 겁니다."),
+        B("citizen", "neutral", "지난번 전세 사기 특별법, 여기서도 힘이 됐습니다. 사람 사는 문제에 목소리를 내 주시니 믿음이 가요.", { petitionAnswer: "special" }),
+        B("citizen", "neutral", "그때 긴급 주거 지원부터 하셨죠. 우리 동네에도 그런 손길이 닿았으면 좋겠습니다.", { petitionAnswer: "dual" }),
+        B("citizen", "serious", "지난번 청원은 ‘책임은 임대인에게 묻는다’고 하셨죠. 우리 같은 동네에서는 그 말이 차갑게 들렸어요.", { petitionAnswer: "market" }),
+        B("me", "neutral", "사람을 지키는 게 나라를 지키는 일이다.")
       ],
       choices: [
         {
-          label: "공공기관 2차 이전과 지역 대학·병원 지원을 전면 확대한다",
-          stamp: "승인", tag: "t-win", tags: ["welfare", "coop"],
+          say: "공공기관 2차 이전과 지역 대학·병원 지원을 전면 확대하겠습니다.",
+          hint: "공공기관 이전", stamp: "승인", tags: ["welfare", "coop"], flag: { regionPlan: "move" },
           eff: { app: 6, eco: -4, sec: 0, par: 4 },
+          react: [
+            B("citizen", "smile", "아이고, 대통령님… 그러면 우리 애들도 고향에 돌아올 수 있겠네요."),
+            B("chief", "worried", "지방은 기대에 들떴지만, 수도권 일자리와 효율성 논란이 함께 제기될 겁니다.")
+          ],
           news: { h: "‘공공기관 2차 이전’ 추진… 지역에 활력 불어넣나", s: "지방의 기대감은 커졌지만, 수도권 일자리와 효율성 논란이 함께 제기됐다." }
         },
         {
-          label: "지역이 직접 계획하는 ‘지역 특구’로 성장 동력을 만든다",
-          stamp: "결단", tag: "t-go", tags: ["growth", "reform"],
+          say: "지역이 직접 계획하는 ‘지역 특구’로 성장 동력을 만들겠습니다.",
+          hint: "지역 특구", stamp: "결단", tags: ["growth", "reform"], flag: { regionPlan: "zone" },
           eff: { app: 1, eco: 5, sec: 0, par: 1 },
+          react: [
+            B("citizen", "neutral", "저희가 직접 짤 수 있다니… 기대는 되는데, ‘잘 사는 곳만 더 잘될 거냐’는 걱정도 있어요."),
+            B("chief", "neutral", "혁신에 대한 기대가 나올 겁니다.")
+          ],
           news: { h: "‘지역 특구’ 파격 실험… 규제를 지역이 정한다", s: "혁신에 대한 기대가 나왔지만, ‘잘 사는 곳만 더 잘된다’는 우려도 나왔다." }
         },
         {
-          label: "초고령 산간지역은 생활권 통합으로 정비하고, 절감 예산은 청년 정착에 쓴다",
-          stamp: "반려", tag: "t-no", tags: ["careful", "reform"],
+          say: "초고령 산간지역은 생활권 통합으로 정비하고, 절감 예산은 청년 정착에 쓰겠습니다.",
+          hint: "생활권 통합", stamp: "반려", tags: ["careful", "reform"], flag: { regionPlan: "merge" },
           eff: { app: -3, eco: 4, sec: 0, par: 2 },
+          react: [
+            B("citizen", "serious", "…고향을 없애는 결정이십니까? 통곡하는 주민이 생길 겁니다."),
+            B("chief", "worried", "재정 절감은 분명합니다. 다만 주민 반발이 거셀 겁니다.")
+          ],
           news: { h: "초고령 지역 ‘생활권 통합’… 절감 예산은 청년 정착에", s: "재정 절감은 분명하지만, 주민들은 ‘고향을 없애는 결정’이라며 통곡했다." }
         }
       ]
     },
 
     c3_firstlady: {
-      ch: 3, speaker: "firstlady", place: "대통령 관저 · 주말 저녁 식탁",
-      title: "영부인의 공적 활동, 어디까지 할까요?",
-      lines: [
-        "여보, 대통령이 된 뒤로 나에게도 제안이 쏟아져요. 문화·복지 행사와 해외 방문 요청이 매일 와요.",
-        "국민이 바라보는 영부인의 자리는 정해진 게 없어요. 우리가 먼저 범위를 정하자고요."
+      ch: 3, bg: "residence", place: "대통령 관저 · 주말 저녁 거실", speaker: "firstlady",
+      title: "관저의 저녁, 두 잔의 커피",
+      beats: [
+        B("firstlady", "smile", "여보, 앉아요. 커피 방금 내렸어요. 오늘 하루도, 아니 이 몇 달을 얼마나 바빴어요."),
+        B("firstlady", "neutral", "대통령이 된 뒤로 나에게도 제안이 쏟아져요. 문화·복지 행사, 해외 방문 요청… 매일 전화가 와요."),
+        B("firstlady", "serious", "국민이 바라보는 영부인의 자리는 정해진 게 없어요. 우리가 먼저 범위를 정하자고요."),
+        B("firstlady", "worried", "그날 첫 기자회견 보고 제가 얼마나 조마조마했는지 아세요? ‘질문은 정책으로’라더니, 집에 와서 한숨만 쉬셨잖아요.", { pressTone: "firm" }),
+        B("firstlady", "smile", "매주 기자회견 한다고 해서… 당신 저녁 약속 다 취소된 거 알아요? 나는 좋아요. 얼굴이라도 자주 봐서.", { pressTone: "open" }),
+        B("firstlady", "neutral", "검증 다시 받겠다고 사과하던 날, 솔직해서 좋았어요. 그런데 당에선 뒤끝이 길더라고요.", { pressTone: "own" }),
+        B("firstlady", "worried", "부동산 뉴스 보다가 지인한테 전화 받았어요. ‘상한제, 우리 집은요?’ 하던데… 당신, 어디까지 버틸 수 있는 거예요?", { marketPromise: "cap" }),
+        B("firstlady", "neutral", "유류세 인하 뉴스에 시장 상인분들이 좋아하시더라고요. 다음 달에도 이어질 수 있는 거죠?", { marketPromise: "taxcut" }),
+        B("firstlady", "worried", "바우처 얘기, 거리에서 ‘속 빈 대책’이라는 말도 들었어요. 마음이 쓰였어요.", { marketPromise: "voucher" }),
+        B("firstlady", "neutral", "추경한다는 뉴스에 상인분들이 좋아하시던데… 국회랑은 싸우지 마세요.", { budgetChoice: "appeal" }),
+        B("firstlady", "smile", "그래서… 나, 어떤 영부인이 되면 좋을까요? 당신 마음부터 들려줘요."),
+        B("me", "neutral", "이 사람 앞에서는 대통령이 아니라 남편이어야 하는데.")
       ],
       choices: [
         {
-          label: "적극적인 문화·복지 외교 활동 — 해외 순방에도 함께 나선다",
-          stamp: "결단", tag: "t-go", tags: ["welfare", "bold"],
+          say: "하고 싶은 거 하세요. 문화·복지 외교, 해외 순방에도 함께 갑시다.",
+          hint: "적극적 문화·복지 외교", stamp: "결단", tags: ["welfare", "bold"], flag: { firstLadyRole: "active" },
           eff: { app: 6, eco: -3, sec: 1, par: -2 },
+          react: [
+            B("firstlady", "smile", "…정말? 그럼 나도 준비해야겠네요. 해외에 우리 문화를 제대로 보여 줄 거예요."),
+            B("chief", "worried", "‘국격이 높아졌다’는 평가와 함께, 야당은 ‘공적 예산 낭비’라며 날을 세울 겁니다.")
+          ],
           news: { h: "‘영부인 문화 외교’ 본격 시동… 해외 순방 동행", s: "‘국격이 높아졌다’는 평가와 함께, 야당은 ‘공적 예산 낭비’라며 날을 세웠다." }
         },
         {
-          label: "조용한 현장 봉사 중심 — 복지 시설과 지역을 묵묵히 돕는다",
-          stamp: "승인", tag: "t-win", tags: ["welfare", "coop"],
+          say: "조용히 현장을 돕는 게 좋겠어요. 복지 시설과 지역을 묵묵히 다니세요.",
+          hint: "조용한 현장 봉사", stamp: "승인", tags: ["welfare", "coop"], flag: { firstLadyRole: "quiet" },
           eff: { app: 4, eco: -2, sec: 0, par: 1 },
+          react: [
+            B("firstlady", "smile", "내가 가장 좋아하는 길이에요. 이름 없이, 조용히. 그렇게 할게요."),
+            B("chief", "neutral", "국민은 따뜻한 모습에 박수를 보낼 겁니다. 다만 의전 공백 우려도 있어요.")
+          ],
           news: { h: "‘조용한 손길’… 영부인, 복지 현장 봉사에 집중", s: "국민은 따뜻한 모습에 박수를 보냈지만, ‘활동 범위가 좁다’는 아쉬움과 의전 공백 우려도 나왔다." }
         },
         {
-          label: "공적 일정 최소화 — 관저 안에서 내조에 집중한다",
-          stamp: "절충", tag: "t-neu", tags: ["careful", "growth"],
+          say: "공적 일정은 최소로 하죠. 관저 안에서 내조에 집중하세요.",
+          hint: "공적 일정 최소화", stamp: "절충", tags: ["careful", "growth"], flag: { firstLadyRole: "home" },
           eff: { app: -2, eco: 3, sec: 0, par: 1 },
+          react: [
+            B("firstlady", "worried", "…알았어요. 당신이 편한 게 좋아요. 다만 ‘시대에 뒤떨어졌다’는 말이 날아오면 저는 또…"),
+            B("chief", "neutral", "예산 절감과 ‘조용한 내조’에 공감하는 목소리도 분명 있을 겁니다.")
+          ],
           news: { h: "‘공적 일정 최소화’… 영부인, 관저 안으로", s: "예산 절감과 ‘조용한 내조’에 공감이 나왔지만, ‘시대에 뒤떨어진 결정’이라는 비판도 제기됐다." }
         }
       ]
     },
 
-    /* ================= 제4장 ================= */
+    /* =================================================================
+       제4장 — 외교와 안보의 시험대
+       ================================================================= */
     c4_trade: {
-      ch: 4, speaker: "chief", place: "국가안보실 상황실 · 통상 현안 보고",
-      title: "청람국의 통상 보복, 어떻게 대응할까요?",
-      lines: [
-        "대통령님, 인접국 청람국이 우리 반도체·이차전지 수출에 보복 관세를 예고했습니다.",
-        "청취도, 맞대응도 모두 리스크가 있습니다. 첫 대응을 어떻게 하시겠습니까?"
+      ch: 4, bg: "warroom", place: "국가안보실 상황실 · 통상 현안 보고", speaker: "chief",
+      title: "청람국의 보복 관세",
+      beats: [
+        B("chief", "serious", "대통령님, 인접국 청람국이 우리 반도체·이차전지 수출에 보복 관세를 예고했습니다. 오늘 밤이 시한입니다."),
+        B("chief", "worried", "청취도, 맞대응도 모두 리스크가 있습니다. 첫 대응을 어떻게 하시겠습니까?"),
+        B("chief", "neutral", "취임 때 ‘재정부터 세우겠다’고 하셨죠. 기업 지원금을 풀려면 국회 설득이 필요합니다.", { firstPledge: "careful" }),
+        B("chief", "neutral", "취임 첫날 ‘전면’을 강조하셨죠. 오늘도 그 속도로 가실 겁니까?", { firstPledge: "bold" }),
+        B("chief", "neutral", "야당 대표와 ‘정책 협의기구’를 만들었죠. 통상 현안도 그 테이블에 올립시다.", { oppositionDeal: "coop" }),
+        B("chief", "neutral", "야당과 ‘감세·규제’를 맞교환했죠. 통상 패키지도 그렇게 묶으면 빨리 처리됩니다.", { oppositionDeal: "growth" }),
+        B("chief", "neutral", "삭감된 예산이죠. 대규모 지원금은 어렵습니다.", { budgetChoice: "accept" }),
+        B("me", "neutral", "청람국이 흔들면 시장이 먼저 흔들린다. 무엇을 보여 줄까.")
       ],
       choices: [
         {
-          label: "수출 중소기업 긴급 지원과 우회 공급망 구축, 실무 협상을 병행한다",
-          stamp: "절충", tag: "t-neu", tags: ["coop", "welfare"],
+          say: "수출 중소기업 긴급 지원부터 하겠습니다. 우회 공급망을 만들고, 실무 협상을 병행하죠.",
+          hint: "긴급 지원 · 협상", stamp: "절충", tags: ["coop", "welfare"], flag: { tradeTone: "negotiate" },
           eff: { app: 4, eco: 1, sec: -1, par: 1 },
+          react: [
+            B("chief", "neutral", "현장은 안도할 겁니다. 다만 ‘청람국에 끌려다닌다’는 비판과 함께 안보 우려가 나올 겁니다."),
+            B("sec", "serious", "군사적으로도 공급망의 약한 고리를 다시 점검해야 합니다.")
+          ],
           news: { h: "‘수출 중소기업 긴급 지원’… 실무 협상 병행", s: "현장은 안도했지만, ‘청람국에 끌려다닌다’는 비판과 함께 안보 우려가 나왔다." }
         },
         {
-          label: "다자 동맹과 공동 성명으로 국제 여론전을 펼쳐 협상력을 높인다",
-          stamp: "승인", tag: "t-win", tags: ["security", "coop"],
+          say: "다자 동맹과 공동 성명으로 국제 여론전을 펴겠습니다. 협상력을 높이죠.",
+          hint: "공동 성명", stamp: "승인", tags: ["security", "coop"], flag: { tradeTone: "alliance" },
           eff: { app: 3, eco: -2, sec: 3, par: 1 },
+          react: [
+            B("chief", "smile", "동맹국들이 동참하겠습니다. 판이 커지겠네요."),
+            B("chief", "worried", "다만 국내 산업계는 ‘빠른 대책이 없다’고 아쉬워할 겁니다.")
+          ],
           news: { h: "‘공동 대응 성명’… 국제 여론전 시동", s: "동맹국들이 동참했지만, 국내 산업계는 ‘빠른 대책이 없다’고 아쉬워했다." }
         },
         {
-          label: "세계무역기구에 제소하고, 대칭 관세로 맞대응한다",
-          stamp: "결단", tag: "t-go", tags: ["bold", "reform"],
+          say: "세계무역기구에 제소하고, 대칭 관세로 맞대응하겠습니다.",
+          hint: "대칭 관세", stamp: "결단", tags: ["bold", "reform"], flag: { tradeTone: "pushback" },
           eff: { app: 5, eco: -5, sec: 2, par: 1 },
+          react: [
+            B("chief", "worried", "여론은 ‘할 말은 했다’며 환호할 겁니다. 수출 기업들은 ‘확전이 두렵다’며 전전긍긍하겠지만요."),
+            B("sec", "serious", "군 쪽도 대비 태세를 한 단계 올려 두겠습니다.")
+          ],
           news: { h: "‘맞불 관세’… 청람국에 정면 대응", s: "여론은 ‘할 말은 했다’며 환호했지만, 수출 기업들은 ‘확전이 두렵다’며 전전긍긍했다." }
         }
       ]
     },
 
     c4_disaster: {
-      ch: 4, speaker: "citizen", who: { name: "오미란", role: "청계면 주민 대표" }, place: "재난안전대책본부 · 대통령 주재",
-      title: "대형 자연재난, 어떻게 대응할까요?",
-      lines: [
-        "대통령님, 남부 해안에 기록적인 태풍이 상륙했습니다. 제방이 넘치고 수천 명이 대피했습니다.",
-        "현장은 지금 이 시간에도 급박합니다. 어떤 지시를 내리시겠습니까?"
+      ch: 4, bg: "market", weather: "storm", place: "남부 해안 전통시장 · 태풍 피해 현장", speaker: "citizen",
+      as: { name: "오미란", role: "청계면 주민 대표" },
+      title: "기록적인 태풍, 그리고 남은 사람들",
+      beats: [
+        B("citizen", "worried", "대통령님… 남부 해안에 기록적인 태풍이 상륙했습니다. 제방이 넘치고, 시장 천막이 다 날아갔어요."),
+        B("citizen", "serious", "수천 명이 대피했지만, 아직 못 나온 분들이 있어요. 지금 이 시간에도 급박합니다."),
+        B("chief", "serious", "재난안전대책본부가 지시를 기다립니다. 전액 국고 지원, 지자체 위임, 아니면 현장 지휘 — 세 가지가 올라와 있습니다."),
+        B("citizen", "worried", "지난번 ‘생활권 통합’ 결정 기억하세요? 여기 어르신들이 아직도 분통을 터뜨립니다.", { regionPlan: "merge" }),
+        B("citizen", "neutral", "공공기관 이전 약속을 기다리는 동네입니다. 이번엔 우리도 잊지 말아 주세요.", { regionPlan: "move" }),
+        B("chief", "neutral", "취임 때 ‘전면’을 강조하셨죠. 지금 이 재난에도 같은 속도를 내실 수 있습니까?", { firstPledge: "bold" }),
+        B("me", "neutral", "지금 국민이 보는 건 말이 아니라 움직임이다.")
       ],
       choices: [
         {
-          label: "재난 예산을 즉시 증액하고, 피해 복구를 전액 국고로 지원한다",
-          stamp: "승인", tag: "t-win", tags: ["welfare", "bold"],
+          say: "재난 예산을 즉시 증액하겠습니다. 피해 복구는 전액 국고로 지원합니다.",
+          hint: "전액 국고 지원", stamp: "승인", tags: ["welfare", "bold"], flag: { disasterResponse: "budget" },
           eff: { app: 6, eco: -5, sec: 0, par: 2 },
+          react: [
+            B("citizen", "smile", "정말 다행입니다… 상인들이 살아날 수 있겠어요."),
+            B("chief", "worried", "피해 주민은 환영하겠지만, 재정 건전성과 ‘과도한 특혜’ 논란이 나올 겁니다.")
+          ],
           news: { h: "‘복구비 전액 국고’ 지원… 특별재난지역 선포", s: "피해 주민은 환영했지만, 재정 건전성과 ‘과도한 특혜’ 논란이 나왔다." }
         },
         {
-          label: "민간 전문가와 지자체에 권한을 넘겨 기민하게 대응하게 한다",
-          stamp: "절충", tag: "t-neu", tags: ["coop", "careful"],
+          say: "민간 전문가와 지자체에 권한을 넘기겠습니다. 현장이 더 잘 압니다.",
+          hint: "지자체 주도", stamp: "절충", tags: ["coop", "careful"], flag: { disasterResponse: "local" },
           eff: { app: 0, eco: 3, sec: 1, par: 2 },
+          react: [
+            B("citizen", "neutral", "현장에서는 발이 빠르겠네요. 다만… 누가 책임지나 하는 말이 나오면 어떡하죠?"),
+            B("chief", "neutral", "현장 대응은 빨라질 겁니다. 초기 보고가 늦어지면 ‘책임 회피’ 비판이 나올 수 있어요.")
+          ],
           news: { h: "‘지자체 주도 대응’… 신속함에 방점", s: "현장 대응은 빨랐지만, 초기 보고가 지연돼 ‘책임 회피’라는 비판도 나왔다." }
         },
         {
-          label: "대통령이 직접 현장에 내려가 군·경찰력까지 총동원해 지휘한다",
-          stamp: "결단", tag: "t-go", tags: ["bold", "security"],
+          say: "제가 직접 현장에 내려가겠습니다. 군과 경찰력까지 총동원해 지휘합니다.",
+          hint: "대통령 현장 지휘", stamp: "결단", tags: ["bold", "security"], flag: { disasterResponse: "field" },
           eff: { app: 8, eco: -3, sec: 2, par: -2 },
+          react: [
+            B("citizen", "smile", "대통령님이 여기까지… 주민들이 불안을 덜겠습니다."),
+            B("chief", "worried", "다만 일각에서는 ‘현장이 정치 행사가 됐다’며 비판할 겁니다.")
+          ],
           news: { h: "‘대통령 현장 지휘’… 태풍 피해 총력 대응", s: "주민들은 불안을 덜었지만, 일각에서는 ‘현장이 정치 행사가 됐다’며 비판했다." }
         }
       ]
     },
 
     c4_crisis: {
-      ch: 4, speaker: "sec", place: "국가안보실 · 긴급 상황 보고", crisis: true,
-      title: "국경 도발 · 군사기밀 유출 — 안보 비상사태",
-      lines: [
-        "대통령님, 긴급 상황입니다. 청람국 국경 부대가 도발을 감행했고, 동시에 군사기밀이 유출됐습니다.",
-        "국민은 대통령의 결단을 기다립니다. 세 가지 안이 준비되어 있습니다."
+      ch: 4, bg: "warroom", alert: true, place: "국가안보실 · 긴급 상황 보고", speaker: "sec",
+      title: "청람국의 도발, 그리고 유출된 기밀",
+      beats: [
+        B("sec", "serious", "대통령님, 긴급 상황입니다. 청람국 국경 부대가 도발을 감행했고, 동시에 군사기밀이 유출됐습니다."),
+        B("sec", "worried", "국민은 대통령의 결단을 기다립니다. 세 가지 안이 준비되어 있습니다."),
+        B("sec", "serious", "청람은 ‘맞불 관세’ 여파로 이미 예민합니다. 이번 도발이 보복 성격일 수 있습니다.", { tradeTone: "pushback" }),
+        B("sec", "neutral", "실무 협상 채널은 아직 살아 있습니다. 다만 국경에서 총성이 먼저 들렸습니다.", { tradeTone: "negotiate" }),
+        B("sec", "neutral", "공동 성명에 동참한 동맹국들이 상황을 예의주시하고 있습니다.", { tradeTone: "alliance" }),
+        B("firstlady", "worried", "(전화) 여보… 뉴스 속보 봤어요. 다친 사람은 없대요? 해외 일정 다 미루고 제가 곁에 있어도 될까요?", { firstLadyRole: "active" }),
+        B("firstlady", "worried", "(전화) 여보… 뉴스 속보 봤어요. 다친 사람은 없대요? 무슨 일이 있어도 제 자리 지키세요. 제가 집에서 기다릴게요.", { firstLadyRole: "quiet" }),
+        B("firstlady", "worried", "(전화) 여보… 뉴스 속보 봤어요. 다친 사람은 없대요? 관저에 있으니까… 자꾸 무서워지네요. 무사해야 해요.", { firstLadyRole: "home" }),
+        B("chief", "worried", "국회와 법조계도 이 결정을 기다리고 있습니다. 헌법 절차를 벗어나면 돌이킬 수 없습니다."),
+        B("me", "serious", "지금이다. 흔들리지 말자.")
       ],
       choices: [
         {
-          label: "① 비상계엄 선포 — 헌법 절차에 따라 국회에 즉시 통보한다",
-          stamp: "결단", tag: "t-go", tags: ["bold", "security"], next: "c4_martial", martial: true,
+          say: "지금 이 시간부로 헌법 절차에 따라 비상계엄을 선포하겠습니다.",
+          hint: "비상계엄", stamp: "결단", tags: ["bold", "security"], next: "c4_martial", martial: true, flag: { martialLaw: "yes" },
           eff: { app: -5, eco: -1, sec: 12, par: -13 },
+          react: [
+            B("sec", "serious", "명령에 따르겠습니다. 전 부대에 즉시 하달합니다."),
+            B("chief", "worried", "국회에 즉시 통보하겠습니다. …대통령님, 이 결정은 오래 기억됩니다."),
+            B("firstlady", "worried", "(전화) 여보, 기자회견장에 계신 거죠…? 제가 아는 당신은… 아니에요. 저는 여기서 기다릴게요.")
+          ],
           news: { h: "‘비상계엄 선포’… 헌법 절차에 따라 국회에 즉시 통보", s: "정부는 ‘질서 회복’을 강조했지만, 국회와 시민단체는 ‘초유의 사태’라며 반발하고 나섰다." }
         },
         {
-          label: "② 경계 태세 격상 + 사법·외교 공조로 대응한다",
-          stamp: "승인", tag: "t-win", tags: ["security"], constitution: 60,
+          say: "경계 태세를 올리고, 사법·외교 공조로 대응하겠습니다.",
+          hint: "경계 태세 · 공조", stamp: "승인", tags: ["security"], constitution: 60, flag: { martialLaw: "no" },
           eff: { app: 1, eco: -3, sec: 9, par: 0 },
+          react: [
+            B("sec", "smile", "차분하고 절차를 지킨 대응입니다. 군도 흔들리지 않을 겁니다."),
+            B("chief", "neutral", "다만 ‘결단이 약하다’는 아쉬움의 목소리도 나올 겁니다.")
+          ],
           news: { h: "‘경계 태세 격상’… 사법·외교 공조로 맞선다", s: "차분하고 절차를 지킨 대응이라는 평가가 나왔지만, ‘결단이 약하다’는 아쉬움도 제기됐다." }
         },
         {
-          label: "③ 초당적 비상안보회의 소집 + 대국민 담화",
-          stamp: "절충", tag: "t-neu", tags: ["coop", "security"], constitution: 60,
+          say: "초당적 비상안보회의를 소집하겠습니다. 그리고 제가 직접 대국민 담화를 하겠습니다.",
+          hint: "초당적 회의 · 담화", stamp: "절충", tags: ["coop", "security"], constitution: 60, flag: { martialLaw: "no" },
           eff: { app: 2, eco: -5, sec: 3, par: 7 },
+          react: [
+            B("opp", "serious", "상황이 상황인 만큼 이번엔 국회도 문을 열겠습니다. 다만 대응이 늦으면 책임은 대통령님께 있습니다."),
+            B("sec", "worried", "국민은 한목소리에 힘을 얻겠지만, 대응이 늦어졌다는 지적과 경제 불안이 겹칠 겁니다.")
+          ],
           news: { h: "‘초당적 비상안보회의’ 소집… 대통령 대국민 담화", s: "국민은 한목소리 대응에 힘을 얻었지만, 대응이 늦어졌다는 지적과 경제 불안이 겹쳤다." }
         }
       ]
     },
 
     c4_martial: {
-      ch: 4, speaker: "chief", place: "국가안보실 · 비상계엄 선포 직후", conditional: true,
-      title: "국회의 해제 요구 — 헌법 절차를 어떻게 따를까요?",
-      lines: [
-        "대통령님, 계엄 선포 직후 국회가 임시 본회의를 열고 해제 요구 결의를 준비하고 있습니다.",
-        "헌법은 국회가 해제를 요구하면 대통령이 즉시 해제하도록 정하고 있습니다. 어떻게 하시겠습니까?"
+      ch: 4, bg: "warroom", alert: true, place: "국가안보실 · 비상계엄 선포 직후", speaker: "chief", conditional: true,
+      title: "국회의 해제 요구 — 헌법 절차",
+      beats: [
+        B("chief", "serious", "대통령님, 계엄 선포 직후입니다. 국회가 임시 본회의를 열고 해제 요구 결의를 준비하고 있습니다."),
+        B("chief", "worried", "헌법은 국회가 해제를 요구하면 대통령이 즉시 해제하도록 정하고 있습니다."),
+        B("sec", "neutral", "현장 상황은 여전히 긴장입니다. 다만 국회와 법조계가 전부 지켜보고 있습니다."),
+        B("firstlady", "worried", "(전화) 여보, 텔레비전에 국회 앞에 사람들이 모이고 있어요. 해외 일정은 다 취소했어요. 무슨 일이 일어나고 있는 건가요…?", { firstLadyRole: "active" }),
+        B("firstlady", "worried", "(전화) 여보, 텔레비전에 국회 앞에 사람들이 모이고 있어요. 무슨 일이 일어나고 있는 건가요…?", { firstLadyRole: "quiet" }),
+        B("firstlady", "worried", "(전화) 여보… 계엄이라니. 관저 창밖이 조용해요. 당신, 괜찮은 거예요?", { firstLadyRole: "home" }),
+        B("me", "neutral", "헌법 앞에서 대통령도 한 줄의 예외가 없다.")
       ],
       choices: [
         {
-          label: "국회의 해제 요구를 즉시 수용하고, 계엄을 해제한다",
-          stamp: "승인", tag: "t-win", tags: ["coop"], constitution: 45,
+          say: "국회의 해제 요구를 즉시 수용하겠습니다. 계엄을 해제합니다.",
+          hint: "즉시 해제", stamp: "승인", tags: ["coop"], constitution: 45, flag: { martialLift: "lift" },
           eff: { app: 5, eco: 0, sec: 1, par: 8 },
+          react: [
+            B("chief", "smile", "헌법 절차를 지켰습니다. 6시간 만의 해제입니다."),
+            B("chief", "worried", "다만 ‘선포 자체가 성급했다’는 비판은 남을 겁니다.")
+          ],
           news: { h: "‘국회 요구 수용’… 비상계엄 6시간 만에 해제", s: "헌법 절차를 지켰다는 평가가 나왔지만, ‘선포 자체가 성급했다’는 비판은 남았다." }
         },
         {
-          label: "국회와 협의해 계엄 권한을 최소화하고, 48시간 안에 자진 해제한다",
-          stamp: "절충", tag: "t-neu", tags: ["coop", "security"], constitution: 30,
+          say: "국회와 협의해 계엄 권한을 최소화하고, 48시간 안에 자진 해제하겠습니다.",
+          hint: "48시간 내 해제", stamp: "절충", tags: ["coop", "security"], constitution: 30, flag: { martialLift: "delay" },
           eff: { app: 0, eco: 0, sec: 4, par: 5 },
+          react: [
+            B("sec", "worried", "현장의 질서는 조금 더 지킬 수 있습니다. 하지만 야당은 ‘반쪽짜리 수용’이라며 경계할 겁니다."),
+            B("chief", "neutral", "지지층은 ‘질서 회복이 약하다’며 아쉬워하겠죠.")
+          ],
           news: { h: "‘48시간 내 자진 해제’… 계엄 권한 최소화", s: "야당은 ‘반쪽짜리 수용’이라며 경계했고, 지지층은 ‘질서 회복이 약하다’며 아쉬워했다." }
         },
         {
-          label: "국회의 해제 요구를 거부하고, 위기 종료까지 계엄을 유지한다",
-          stamp: "결단", tag: "t-go", tags: ["bold"], constitution: 0,
+          say: "국회의 해제 요구를 거부하겠습니다. 위기가 끝날 때까지 계엄을 유지합니다.",
+          hint: "계엄 유지", stamp: "결단", tags: ["bold"], constitution: 0, flag: { martialLift: "keep" },
           eff: { app: -7, eco: -2, sec: 5, par: -11 },
+          react: [
+            B("chief", "serious", "…알겠습니다. 다만 국회는 해제 결의안을 의결할 겁니다. 헌법 질서 논란이 거세지겠습니다."),
+            B("sec", "worried", "여론이 급격히 나빠지고 있습니다. 국경 상황은 우리가 통제하고 있습니다.")
+          ],
           news: { h: "‘계엄 유지’ 강행… 국회와 정면 충돌", s: "여론은 급격히 악화됐고, 국회는 해제 결의안을 의결했다. 헌법 질서 논란이 거세졌다." }
         }
       ]
     },
 
     c4_after: {
-      ch: 4, speaker: "sec", place: "국가안보실 · 사태 수습 보고",
-      title: "안보 위기 수습 — 책임과 재발 방지, 어떻게 마무리할까요?",
-      linesMartial: [
-        "대통령님, 계엄은 해제됐지만 후폭풍이 큽니다. 유출된 군사기밀의 책임자 처리와 국민 신뢰 회복이 남았습니다.",
-        "세 가지 안이 있습니다. 어느 쪽으로 마무리하시겠습니까?"
+      ch: 4, bg: "warroom", place: "국가안보실 · 사태 수습 보고", speaker: "sec",
+      title: "위기의 뒷정리 — 책임과 재발 방지",
+      martialBeats: [
+        B("sec", "serious", "대통령님, 계엄은 해제됐지만 후폭풍이 큽니다. 유출된 군사기밀의 책임자 처리와 국민 신뢰 회복이 남았습니다."),
+        B("chief", "worried", "국회는 ‘계엄의 진상’을 묻고 있습니다. 오늘의 마무리가 5장 전체의 방향을 바꿉니다."),
+        B("chief", "neutral", "즉시 해제하신 판단은 헌법 절차를 지켰다는 평가를 받았습니다.", { martialLift: "lift" }),
+        B("chief", "worried", "48시간 자진 해제로 수습했지만, 야당은 ‘반쪽짜리 수용’이라며 날을 세웁니다.", { martialLift: "delay" }),
+        B("chief", "serious", "특히 ‘해제 요구를 거부했다’는 기록… 헌법 질서 논란이 가라앉지 않을 겁니다.", { martialLift: "keep" }),
+        B("firstlady", "worried", "(전화) 여보… 무사히 지나갔네요. 그 밤은 나도 잊지 못할 것 같아요. 이제 좀 쉬어요."),
+        B("me", "neutral", "끝까지 매듭을 지어야 한다.")
       ],
-      lines: [
-        "대통령님, 국경 도발은 진정됐습니다. 이제 유출된 군사기밀의 책임자 처리와 재발 방지가 남았습니다.",
-        "세 가지 안이 있습니다. 어느 쪽으로 마무리하시겠습니까?"
+      beats: [
+        B("sec", "neutral", "대통령님, 국경 도발은 진정됐습니다. 이제 유출된 군사기밀의 책임자 처리와 재발 방지가 남았습니다."),
+        B("sec", "serious", "국민은 ‘제대로 처리했는가’를 기다립니다."),
+        B("sec", "neutral", "맞불 관세의 후폭풍이 아직 남아 있습니다. 통상 라인도 함께 매듭지어야 합니다.", { tradeTone: "pushback" }),
+        B("firstlady", "smile", "(전화) 여보, 무사히 지나갔네요. 이제 좀 쉬어요. 당신이 밤을 지켰으니 오늘 국민도 잠들 수 있을 거예요."),
+        B("me", "neutral", "끝까지 매듭을 지어야 한다.")
       ],
       choices: [
         {
-          label: "피해 중소기업 긴급 지원과 전국 설명회로 불안을 낮추고, 정보 인력은 확충한다",
-          stamp: "승인", tag: "t-win", tags: ["welfare", "security"],
+          say: "피해 중소기업을 긴급 지원하고 전국 설명회를 열겠습니다. 정보 인력도 확충합니다.",
+          hint: "국민 안심 대책", stamp: "승인", tags: ["welfare", "security"], flag: { aftermath: "reassure" },
           eff: { app: 4, eco: -2, sec: 2, par: 1 },
+          react: [
+            B("sec", "neutral", "국민의 불안은 잦아들 겁니다. ‘본질은 군 개혁’이라는 지적이 남겠지만요."),
+            B("chief", "neutral", "전국 설명회는 현장에서 바로 힘이 될 겁니다.")
+          ],
           news: { h: "‘국민 안심 대책’ 발표… 피해 기업 지원·전국 설명회", s: "국민의 불안은 잦아들었지만, ‘본질은 군 개혁’이라는 지적이 나왔다." }
         },
         {
-          label: "책임자 처리는 사법 절차에 맡기고, 국회와 함께 대책 특위를 만든다",
-          stamp: "절충", tag: "t-neu", tags: ["coop", "security"],
+          say: "책임자 처리는 사법 절차에 맡기고, 국회와 함께 대책 특위를 만듭시다.",
+          hint: "사법 · 국회 특위", stamp: "절충", tags: ["coop", "security"], flag: { aftermath: "committee" },
           eff: { app: 1, eco: -1, sec: 1, par: 5 },
+          react: [
+            B("opp", "neutral", "국회를 부르신 건 잘한 판단입니다. 특위는 여야 동수로 하죠."),
+            B("sec", "worried", "절차와 협치를 함께 챙겼지만, ‘책임이 흐려졌다’는 비판이 나올 겁니다.")
+          ],
           news: { h: "‘국회 대책 특위’ 구성… 초당적 재발 방지", s: "절차와 협치를 함께 챙겼다는 평가지만, ‘책임이 흐려졌다’는 비판도 나왔다." }
         },
         {
-          label: "유출 관련자 전원을 엄중 문책하고, 군 정보 체계를 전면 개혁한다",
-          stamp: "결단", tag: "t-go", tags: ["security", "reform"],
+          say: "유출 관련자 전원을 문책하겠습니다. 군 정보 체계는 전면 개혁합니다.",
+          hint: "책임자 문책 · 개혁", stamp: "결단", tags: ["security", "reform"], flag: { aftermath: "reform" },
           eff: { app: 2, eco: -3, sec: 5, par: 0 },
+          react: [
+            B("sec", "serious", "명령대로 하겠습니다. 다만 군 내부에서는 ‘인사 참사’라는 우려가 나올 겁니다."),
+            B("chief", "neutral", "국민은 ‘제대로 했으면’이라며 지켜볼 겁니다.")
+          ],
           news: { h: "‘군 정보 체계 전면 개혁’… 책임자 문책 단행", s: "국민은 ‘제대로 했으면’이라며 지켜봤지만, 군 내부에서는 ‘인사 참사’라는 우려가 나왔다." }
         }
       ]
     },
 
-    /* ================= 제5장 ================= */
+    /* =================================================================
+       제5장 — 임기 마지막 해와 역사 평가
+       ================================================================= */
     c5_speech: {
-      ch: 5, speaker: "chief", place: "대통령 집무실 · 퇴임 3개월 전",
-      title: "마지막 대국민 담화, 무엇을 말할까요?",
-      lines: [
-        "대통령님, 마지막 대국민 담화 원고가 준비됐습니다. 어떤 메시지를 남기시겠습니까?",
-        "국민은 성과보다 ‘우리를 어떻게 기억했는지’를 듣고 싶어 합니다."
+      ch: 5, bg: "press", place: "대통령실 브리핑룸 · 마지막 대국민 담화", speaker: "chief",
+      title: "5년의 마지막 담화",
+      beats: [
+        B("chief", "neutral", "대통령님, 마지막 대국민 담화 원고가 준비됐습니다. 퇴임까지 석 달, 이 말이 5년의 마무리가 됩니다."),
+        B("chief", "worried", "국민은 성과보다 ‘우리를 어떻게 기억했는지’를 듣고 싶어 합니다."),
+        B("press", "serious", "5년 전 첫 기자회견에서 ‘질문은 정책으로’라고 하셨죠. 오늘은 마지막 질문을 드려도 되겠습니까?", { pressTone: "firm" }),
+        B("press", "smile", "‘매주 정례회견’ 약속, 5년 내내 지키셨네요. 오늘이 마지막 회견이니… 편하게 말씀하세요.", { pressTone: "open" }),
+        B("press", "neutral", "첫 회견에서 ‘검증 다시 받겠다’고 사과하셨죠. 그 솔직함이 마지막까지 이어졌으면 합니다.", { pressTone: "own" }),
+        B("chief", "worried", "그 계엄의 밤을 아직도 기억하는 국민이 많습니다. 오늘 담화에서 그 얘기를 피해 가면… 도리어 더 커질 겁니다.", { martialLaw: "yes" }),
+        B("chief", "neutral", "추경까지 하며 지킨 민생 예산, 마지막 담화에 담을까요?", { budgetChoice: "appeal" }),
+        B("me", "neutral", "마지막 말은, 가장 솔직해야 한다.")
       ],
       choices: [
         {
-          label: "약자와 현장의 이야기를 먼저 꺼내며 ‘따뜻한 돌봄’을 약속한다",
-          stamp: "승인", tag: "t-win", tags: ["welfare", "coop"],
+          say: "약자와 현장의 이야기부터 꺼내겠습니다. ‘따뜻한 돌봄’을 마지막 약속으로 남기겠습니다.",
+          hint: "약자 · 현장", stamp: "승인", tags: ["welfare", "coop"], flag: { finalSpeech: "warm" },
           eff: { app: 6, eco: -1, sec: 0, par: 1 },
+          react: [
+            B("chief", "smile", "현장의 목소리가 그대로 담겼습니다. 시민단체는 환영할 겁니다."),
+            B("press", "neutral", "다만 ‘임기 말에야’라는 냉소와, 야당의 ‘성과는 어디 있나’라는 반문이 나올 겁니다.")
+          ],
           news: { h: "‘약자를 먼저’… 마지막 담화에 담긴 현장의 목소리", s: "시민단체는 환영했지만, ‘임기 말에야’라는 냉소와 함께 야당은 ‘성과는 어디 있나’라고 했다." }
         },
         {
-          label: "못다 한 약속과 과오를 먼저 고백하고, 남은 과제를 국민께 맡긴다",
-          stamp: "절충", tag: "t-neu", tags: ["coop", "reform"],
+          say: "못다 한 약속과 과오부터 고백하겠습니다. 남은 과제는 국민께 맡기겠습니다.",
+          hint: "고백 · 과제 인계", stamp: "절충", tags: ["coop", "reform"], flag: { finalSpeech: "honest" },
           eff: { app: 7, eco: 0, sec: 0, par: -3 },
+          react: [
+            B("chief", "worried", "눈물의 담화가 될 겁니다. 국민 다수는 진솔함에 공감하겠죠."),
+            B("chief", "neutral", "여당 일각에서는 ‘성과까지 깎아내렸다’고 아쉬워할 겁니다.")
+          ],
           news: { h: "‘부족했다’ 고백… 눈물의 마지막 담화", s: "국민 다수는 진솔함에 공감했지만, 여당 일각에서는 ‘성과까지 깎아내렸다’고 아쉬워했다." }
         },
         {
-          label: "5년의 성과를 짚으며 ‘약속을 지켰다’ — 남은 임기까지 추진력을 낸다",
-          stamp: "결단", tag: "t-go", tags: ["growth", "bold"],
+          say: "5년의 성과를 짚겠습니다. ‘약속을 지켰다’고 말하고, 남은 임기까지 추진력을 내겠습니다.",
+          hint: "성과 강조", stamp: "결단", tags: ["growth", "bold"], flag: { finalSpeech: "proud" },
           eff: { app: 1, eco: 4, sec: 2, par: -2 },
+          react: [
+            B("chief", "smile", "지지층은 박수를 보낼 겁니다. 추진력도 살아나죠."),
+            B("chief", "worried", "야당은 ‘국민의 고통은 말하지 않았다’고 비판할 겁니다.")
+          ],
           news: { h: "‘약속을 지켰다’… 성과 강조한 마지막 담화", s: "지지층은 박수를 보냈지만, 야당은 ‘국민의 고통은 말하지 않았다’고 비판했다." }
         }
       ]
     },
 
     c5_heritage: {
-      ch: 5, speaker: "citizen", who: { name: "오미란", role: "역사·문화 시민위원회 위원" }, place: "국립문화원 · 국가 유산 선정 회의",
-      title: "임기 마지막 국가 유산, 무엇을 남길까요?",
-      lines: [
-        "대통령님, 임기 중 반드시 지킬 ‘핵심 국가 유산’을 하나 골라야 합니다.",
-        "역사와 예산, 그리고 국민의 기억이 걸려 있습니다."
+      ch: 5, bg: "council", place: "국립문화원 대강당 · 국가 유산 선정 회의", speaker: "citizen",
+      as: { name: "오미란", role: "역사·문화 시민위원회 위원" },
+      title: "5년의 마지막 유산",
+      beats: [
+        B("citizen", "neutral", "대통령님, 임기 중 반드시 지킬 ‘핵심 국가 유산’을 하나 골라야 합니다. 역사와 예산, 그리고 국민의 기억이 걸려 있습니다."),
+        B("citizen", "smile", "영부인이 조용히 다니셨던 복지 현장… 마을 어르신들이 아직도 그 얘길 하세요. 그 정신을 유산으로 남겨 보시는 건 어떤가요?", { firstLadyRole: "quiet" }),
+        B("citizen", "neutral", "해외에서 우리 문화를 알린 영부인 이야기도 유산에 빠지면 섭섭하죠.", { firstLadyRole: "active" }),
+        B("citizen", "neutral", "관저 안에서 조용히 지내신 영부인… 이제는 밖으로 나와 이 유산을 함께 지켜 보시는 건 어떨까요?", { firstLadyRole: "home" }),
+        B("citizen", "serious", "‘생활권 통합’ 결정을 기억하는 분들이 아직도 편지를 보냅니다. 역사는 냉정합니다.", { regionPlan: "merge" }),
+        B("citizen", "smile", "공공기관 이전 약속을 기다리는 지방이 아직 많습니다.", { regionPlan: "move" }),
+        B("citizen", "neutral", "지역 특구가 자리 잡으면, 이게 5년의 가장 큰 유산이 될 수도 있겠네요.", { regionPlan: "zone" }),
+        B("chief", "neutral", "예산과 지역, 그리고 미래. 어느 쪽에 무게를 두시겠습니까?"),
+        B("me", "neutral", "역사는 무엇을 기억할까.")
       ],
       choices: [
         {
-          label: "지방 소도시의 근대 역사거리를 복원해 ‘역사 문화 벨트’로 만든다",
-          stamp: "승인", tag: "t-win", tags: ["welfare", "coop"],
+          say: "지방 소도시의 근대 역사거리를 복원합시다. ‘역사 문화 벨트’로 만들겠습니다.",
+          hint: "역사 문화 벨트", stamp: "승인", tags: ["welfare", "coop"], flag: { heritage: "street" },
           eff: { app: 5, eco: -2, sec: 0, par: 1 },
+          react: [
+            B("citizen", "smile", "지역 어르신들이 반기실 겁니다. 그 거리에서 어렸을 적을 보내셨으니까요."),
+            B("chief", "neutral", "다만 수도권 문화계는 ‘투자가 분산된다’며 아쉬워할 겁니다.")
+          ],
           news: { h: "‘근대 역사거리’ 복원… 지역 문화 벨트 조성", s: "지역 주민은 반겼지만, 수도권 문화계는 ‘투자가 분산된다’며 아쉬워했다." }
         },
         {
-          label: "첨단 기술로 민속·무형 유산을 디지털 박물관으로 영구 보존한다",
-          stamp: "절충", tag: "t-neu", tags: ["reform"],
+          say: "첨단 기술로 민속·무형 유산을 디지털 박물관에 영구 보존하겠습니다.",
+          hint: "디지털 박물관", stamp: "절충", tags: ["reform"], flag: { heritage: "digital" },
           eff: { app: 2, eco: 2, sec: 0, par: 1 },
+          react: [
+            B("citizen", "neutral", "미래 지향적이라고 평가받겠네요. 다만 ‘전통을 기술로만 감쌌다’는 지적도 나올 겁니다."),
+            B("chief", "smile", "오프라인 전시도 곁들이면 완벽하겠네요.")
+          ],
           news: { h: "‘디지털 박물관’ 개관… 무형 유산 영구 보존", s: "미래 지향적이라는 평가와 함께, ‘전통을 기술로만 감쌀 뿐’이라는 지적도 나왔다." }
         },
         {
-          label: "민간 참여로 역사·생태 관광지를 개발해 지역 일자리와 세수를 늘린다",
-          stamp: "결단", tag: "t-go", tags: ["growth", "reform"],
+          say: "민간 참여로 역사·생태 관광지를 개발하겠습니다. 지역 일자리와 세수를 늘립시다.",
+          hint: "민간 관광 개발", stamp: "결단", tags: ["growth", "reform"], flag: { heritage: "tourism" },
           eff: { app: 1, eco: 5, sec: 0, par: -1 },
+          react: [
+            B("citizen", "worried", "돈은 되겠죠. 다만 문화·환경 단체가 ‘유산을 돈으로 판다’며 반발할 겁니다."),
+            B("chief", "neutral", "개발 기대가 커졌습니다.")
+          ],
           news: { h: "‘민간 참여 관광 개발’… 지역에 일자리·세수 기대", s: "개발 기대가 커졌지만, 문화·환경 단체는 ‘유산을 돈으로 판다’며 반발했다." }
         }
       ]
     },
 
     c5_reform: {
-      ch: 5, speaker: "opp", place: "대통령 집무실 · 마지막 회동",
-      title: "후계·제도 개선안, 어떤 유산을 남길까요?",
-      lines: [
-        "대통령님, 마지막 회동입니다. 후계 구도와 제도 개선안을 두고 여야가 맞서 있습니다.",
-        "정권이 바뀌어도 남을 제도를 남기시겠습니까, 아니면 다음 선거를 준비하시겠습니까?"
+      ch: 5, bg: "assembly", place: "국회 본회의장 · 마지막 회동", speaker: "opp",
+      title: "정권이 바뀌어도 남을 것",
+      beats: [
+        B("opp", "neutral", "대통령님, 마지막 회동입니다. 후계 구도와 제도 개선안을 두고 여야가 맞서 있습니다."),
+        B("opp", "serious", "정권이 바뀌어도 남을 제도를 남기시겠습니까, 아니면 다음 선거를 준비하시겠습니까?"),
+        B("opp", "smile", "그 협의기구, 생각보다 오래 갔습니다. 이번엔 ‘제도’로 남겨 주실 겁니까?", { oppositionDeal: "coop" }),
+        B("opp", "worried", "그때 감세·규제로 예산을 맞교환하셨죠. 이번엔 나눠 주실 차례 아닙니까?", { oppositionDeal: "growth" }),
+        B("opp", "neutral", "입법 패키지로 서로 얻어 간 거래, 기억합니다. 마지막에도 그렇게 하실 겁니까?", { oppositionDeal: "trade" }),
+        B("opp", "neutral", "추경으로 국회를 밀어붙이셨던 그 기세, 아직 살아 있네요. 마지막 인사 치고는 무섭습니다.", { budgetChoice: "appeal" }),
+        B("opp", "smile", "그때 ‘한 걸음 양보’해 주셔서… 그 기억 덕에 오늘 대화가 성립합니다.", { budgetChoice: "compromise" }),
+        B("opp", "serious", "그 계엄의 밤을 잊지 않으려는 국민이 많습니다. 이번엔 헌법을 마지막으로 한 번 더 지켜 주십시오.", { martialLaw: "yes" }),
+        B("chief", "worried", "대통령님, 마지막 결정입니다. 어떤 유산을 남기시겠습니까?"),
+        B("me", "neutral", "마지막 페이지에 무엇을 쓸까.")
       ],
       choices: [
         {
-          label: "초당적 ‘국민 생활 보장 협약’으로 복지 예산의 지속을 약속하고, 선거제 개혁도 확정한다",
-          stamp: "승인", tag: "t-win", tags: ["welfare", "coop"],
+          say: "초당적 ‘국민 생활 보장 협약’을 맺읍시다. 복지 예산의 지속과 선거제 개혁을 함께 확정하죠.",
+          hint: "생활 보장 협약", stamp: "승인", tags: ["welfare", "coop"], flag: { reform: "pact" },
           eff: { app: 4, eco: -2, sec: 0, par: 6 },
+          react: [
+            B("opp", "smile", "복지 예산을 법정 비율로 못 박다니… 우리 지지층에 할 말이 생겼습니다. 서명하죠."),
+            B("chief", "worried", "복지 단체는 환영할 겁니다. 재정 건전성 걱정과 ‘선거제 개혁이 끼워졌다’는 비판도 나올 겁니다.")
+          ],
           news: { h: "‘국민 생활 보장 협약’ 여야 합의… 복지 예산 법정 비율 확정", s: "복지 단체는 환영했지만, 재정 건전성을 걱정하는 목소리와 ‘선거제 개혁이 끼워졌다’는 비판이 나왔다." }
         },
         {
-          label: "다음 정권을 위한 ‘정책 인계 위원회’로 제도 개선을 이어 가게 한다",
-          stamp: "절충", tag: "t-neu", tags: ["coop", "growth"],
+          say: "다음 정권을 위한 ‘정책 인계 위원회’로 제도 개선을 이어 가게 합시다.",
+          hint: "정책 인계 위원회", stamp: "절충", tags: ["coop", "growth"], flag: { reform: "handover" },
           eff: { app: 1, eco: 2, sec: 0, par: 3 },
+          react: [
+            B("opp", "neutral", "책임을 넘기는 건가요? 실무적으로는 깔끔하네요."),
+            B("chief", "neutral", "‘책임 회피’라는 비판도 함께 나올 겁니다.")
+          ],
           news: { h: "‘정책 인계 위원회’ 출범… 임기 후에도 개혁을 잇는다", s: "실무적이라는 평가지만, ‘책임 회피’라는 비판도 함께 나왔다." }
         },
         {
-          label: "감세·규제 개혁 법안을 밀어붙이고, 시장 중심의 후계 구도를 명확히 한다",
-          stamp: "결단", tag: "t-go", tags: ["growth", "bold"],
+          say: "감세·규제 개혁 법안을 끝까지 밀어붙이겠습니다. 시장 중심의 후계 구도를 명확히 하겠습니다.",
+          hint: "감세 · 규제 밀어붙이기", stamp: "결단", tags: ["growth", "bold"], flag: { reform: "push" },
           eff: { app: -3, eco: 4, sec: 1, par: -6 },
+          react: [
+            B("opp", "serious", "임기 마지막까지 일방 통행이라니. 국회 파행은 불 보듯 뻔합니다."),
+            B("chief", "worried", "정책 추진력은 확인됐지만, ‘임기 말 독주’ 논란이 남을 겁니다.")
+          ],
           news: { h: "‘감세·규제 개혁법안’ 강행… 야당 반발", s: "정책 추진력은 확인됐지만, 국회 파행과 ‘임기 말 일방 통행’ 논란이 남았다." }
         }
       ]
@@ -1788,6 +2387,8 @@ window.PRESIDENT_DATA = (function () {
     STATS: STATS,
     PARTIES: PARTIES,
     PERSONS: PERSONS,
+    MOODS: MOODS,
+    BACKGROUNDS: BACKGROUNDS,
     ADVISOR_TIPS: ADVISOR_TIPS,
     ENDINGS: ENDINGS,
     CHAPTERS: CHAPTERS,
@@ -1809,8 +2410,10 @@ window.PRESIDENT_DATA = (function () {
 })();
 
 /* ==========================================================================
-   내가 대통령이라면 — 게임 로직 (순수 DOM · 인라인 SVG · Web Audio)
+   내가 대통령이라면 — 게임 로직 (순수 DOM · 인라인 SVG 배경 · 실사 포트레이트 · Web Audio)
    외부 요청 0건 · 캔버스 태그 미사용(순수 DOM·SVG)
+   · 드라마형 비주얼 노벨 스토리 엔진 (타자기 대사 · 표정 연출 · 3지선다 · 반응 대사)
+   · 진행 중 임기 자동 저장(president_run_v1) + 이어하기
    ========================================================================== */
 (function () {
   "use strict";
@@ -1821,6 +2424,7 @@ window.PRESIDENT_DATA = (function () {
   var K_NICK = "president_nick";
   var K_NICKC = "president_nick_confirmed";
   var K_PID = "president_player_id";
+  var K_RUN = "president_run_v1";
   var ENDING_IDS = D.ENDINGS.map(function (e) { return e.id; });
   var PARTY_KEYS = Object.keys(D.PARTIES);
   var BALLOT_PLAN = { A: 39, B: 35, C: 22, X: 4 }; /* 100장: A=플레이어 당 39, B=차순위 35, C=3위 22, X=무효 4 */
@@ -1842,6 +2446,7 @@ window.PRESIDENT_DATA = (function () {
   /* ---------- localStorage helpers ---------- */
   function storeGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
   function storeSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+  function storeRemove(k) { try { window.localStorage.removeItem(k); } catch (e) {} }
 
   var save = { endings: [], bestScore: 0, bestGrade: "", plays: 0, sound: true };
 
@@ -1872,6 +2477,7 @@ window.PRESIDENT_DATA = (function () {
     party: null,
     stats: null,
     tags: null,
+    flags: {},
     hadLow: false,
     lowSeen: false,
     martial: false,
@@ -1880,9 +2486,16 @@ window.PRESIDENT_DATA = (function () {
     currentSceneId: null,
     awaiting: false,
     lastChoice: null,
+    lastChoiceIdx: null,
     result: null,
     count: null,
-    log: []
+    log: [],
+    playedScenes: [],
+    resultFull: null,
+    runPhase: null,
+    voteDone: false,
+    pendingRun: null,
+    restoring: false
   };
 
   /* ---------- sound (Web Audio · AudioContext check) ---------- */
@@ -1923,6 +2536,7 @@ window.PRESIDENT_DATA = (function () {
   function sfxFlipLead() { beep(660, 0.08, "triangle", 0.05); beep(990, 0.1, "triangle", 0.05, 0.07); }
   function sfxBad() { beep(210, 0.13, "sawtooth", 0.04, 0, 150); }
   function sfxPeel() { beep(320, 0.26, "sawtooth", 0.03, 0, 1100); }
+  function sfxLine() { beep(720, 0.035, "triangle", 0.028); }
   function sfxFanfare() {
     var seq = [[523, 0], [659, 0.13], [784, 0.26], [1047, 0.4], [784, 0.6], [1047, 0.72], [1319, 0.86], [1047, 1.04]];
     for (var i = 0; i < seq.length; i++) beep(seq[i][0], 0.2, "triangle", 0.085, seq[i][1]);
@@ -1931,6 +2545,147 @@ window.PRESIDENT_DATA = (function () {
   function sfxWin() {
     var seq = [[523, 0], [659, 0.1], [784, 0.2], [1047, 0.32]];
     for (var i = 0; i < seq.length; i++) beep(seq[i][0], 0.18, "triangle", 0.08, seq[i][1]);
+  }
+
+  /* ---------- 진행 중 임기 자동 저장 (president_run_v1) ---------- */
+  function readRun() {
+    try {
+      var o = JSON.parse(storeGet(K_RUN) || "null");
+      return (o && typeof o === "object") ? o : null;
+    } catch (e) { return null; }
+  }
+  function removeRun() { storeRemove(K_RUN); }
+  function snapshotRun() {
+    var c = state.count;
+    var inReact = vn.phase === "react";
+    var inNews = vn.phase === "news";
+    return {
+      v: 1,
+      phase: state.runPhase || "party",
+      nick: state.nick,
+      party: state.party,
+      voteDone: !!state.voteDone,
+      count: c ? {
+        order: c.order, idx: c.idx, counts: c.counts, invalid: c.invalid,
+        fast: !!c.fast, done: !!c.done
+      } : null,
+      result: state.result || null,
+      chapter: state.chapter,
+      sceneId: state.currentSceneId,
+      beatIdx: vn.idx,
+      inChoice: vn.phase === "choice",
+      inReaction: inReact,
+      reactionIdx: vn.ridx,
+      chosenIdx: vn.chosenIdx,
+      inNews: inNews,
+      reactionData: (inReact || inNews) ? { chosenIdx: vn.chosenIdx, reactionIdx: vn.ridx } : null,
+      stats: state.stats ? { app: state.stats.app, eco: state.stats.eco, sec: state.stats.sec, par: state.stats.par } : null,
+      tags: state.tags ? JSON.parse(JSON.stringify(state.tags)) : null,
+      flags: JSON.parse(JSON.stringify(state.flags || {})),
+      hadLow: !!state.hadLow,
+      martial: !!state.martial,
+      constitution: state.constitution,
+      log: state.log || [],
+      playedScenes: state.playedScenes || [],
+      savedAt: Date.now()
+    };
+  }
+  /* 사용자의 행동(이름 확정·정당 선택·투표 마감·수개표·장면·대사·선택…) 시점에만 저장한다. */
+  function saveRun(phase) {
+    if (state.restoring) return;
+    if (phase) state.runPhase = phase;
+    if (!state.runPhase) return;
+    try { storeSet(K_RUN, JSON.stringify(snapshotRun())); } catch (e) {}
+  }
+  function runValid(r) {
+    if (!r || typeof r !== "object") return false;
+    if (["party", "vote", "count", "result", "inaug", "chapter", "story"].indexOf(r.phase) < 0) return false;
+    if (typeof r.nick !== "string" || nickProblem(r.nick)) return false;
+    if (r.phase !== "party" && PARTY_KEYS.indexOf(r.party) < 0) return false;
+    if (r.phase === "count" || r.phase === "result") {
+      if (!r.count || typeof r.count.order !== "string" || r.count.order.length !== TOTAL_BALLOTS) return false;
+      if (!r.count.counts || typeof r.count.counts !== "object") return false;
+    }
+    if (r.phase === "story" && !(typeof r.sceneId === "string" && D.SCENES[r.sceneId])) return false;
+    if (r.phase === "chapter" && !(Number(r.chapter) >= 0 && Number(r.chapter) < D.CHAPTERS.length)) return false;
+    return true;
+  }
+  function runSummary(r) {
+    var pn = (r.party && D.PARTIES[r.party]) ? D.PARTIES[r.party].name : "";
+    var detail = "";
+    if (r.phase === "party") detail = "정당 선택 중";
+    else if (r.phase === "vote") detail = r.voteDone ? "당일투표 마감 · 봉인 해제 대기" : "당일투표 진행 중";
+    else if (r.phase === "count") detail = "수개표 " + Math.min(TOTAL_BALLOTS, Number(r.count && r.count.idx) || 0) + " / " + TOTAL_BALLOTS;
+    else if (r.phase === "result") detail = "당선 확정 · 취임식 대기";
+    else if (r.phase === "inaug") detail = "취임식 진행 중";
+    else if (r.phase === "chapter") {
+      var ch = D.CHAPTERS[Number(r.chapter) || 0] || D.CHAPTERS[0];
+      detail = "제" + ch.no + "장 " + ch.title + " 시작 전";
+    } else if (r.phase === "story") {
+      var ch2 = D.CHAPTERS[Number(r.chapter) || 0] || D.CHAPTERS[0];
+      var sc = D.SCENES[r.sceneId];
+      var stage = r.inNews ? "결과 확인" : r.inReaction ? "반응 대사" : r.inChoice ? "선택 대기" : "대사 " + ((Number(r.beatIdx) || 0) + 1) + "번째";
+      detail = "제" + ch2.no + "장 " + ch2.title + (sc ? " · " + sc.title : "") + " (" + stage + ")";
+    }
+    return (r.nick || "후보") + " 대통령" + (pn ? " · " + pn : "") + (detail ? " · " + detail : "");
+  }
+  function openResumeModal(r) {
+    $("resumeSummary").textContent = runSummary(r);
+    var t = "";
+    try {
+      if (r.savedAt) {
+        t = "마지막 저장 · " + new Date(r.savedAt).toLocaleString("ko-KR", { month: "long", day: "numeric", hour: "numeric", minute: "2-digit" });
+      }
+    } catch (e) { t = ""; }
+    $("resumeTime").textContent = t;
+    $("resumeModal").classList.add("open");
+  }
+  function onResumeGo() {
+    var r = state.pendingRun;
+    if (!r) return;
+    sfxClick();
+    $("resumeModal").classList.remove("open");
+    state.pendingRun = null;
+    applyRun(r);
+  }
+  function onResumeNew() {
+    sfxClick();
+    $("resumeModal").classList.remove("open");
+    state.pendingRun = null;
+    removeRun();
+    state.runPhase = null;
+    resetRun();
+    state.nick = "";
+    storeSet(K_NICKC, "0");
+    updateNickChip();
+    gotoParty();
+    openNickModal();
+  }
+  function applyRun(r) {
+    state.restoring = true;
+    try {
+      state.nick = r.nick; state.party = r.party || null; applyParty(state.party);
+      state.stats = r.stats ? { app: Number(r.stats.app), eco: Number(r.stats.eco), sec: Number(r.stats.sec), par: Number(r.stats.par) } : cloneStats();
+      state.tags = r.tags ? JSON.parse(JSON.stringify(r.tags)) : cloneTags();
+      state.flags = r.flags ? JSON.parse(JSON.stringify(r.flags)) : {};
+      state.hadLow = !!r.hadLow; state.martial = !!r.martial;
+      state.constitution = (typeof r.constitution === "number") ? r.constitution : 30;
+      state.log = Array.isArray(r.log) ? r.log : [];
+      state.playedScenes = Array.isArray(r.playedScenes) ? r.playedScenes : [];
+      state.result = r.result || null;
+      state.chapter = Number(r.chapter) || 0;
+      state.voteDone = !!r.voteDone;
+      state.runPhase = r.phase;
+      state.currentSceneId = r.sceneId || null;
+      updateNickChip();
+      if (r.phase === "party") { showView("party"); return; }
+      if (r.phase === "vote") { restoreVote(r); return; }
+      if (r.phase === "count") { restoreCount(r); return; }
+      if (r.phase === "result") { restoreResult(r); return; }
+      if (r.phase === "inaug") { gotoInaug(); return; }
+      if (r.phase === "chapter") { enterChapter(Number(r.chapter) || 0); return; }
+      if (r.phase === "story") { showScene(r.sceneId, { restore: r }); return; }
+    } finally { state.restoring = false; }
   }
 
   /* ---------- 후보 이름 (매 도전마다 새로 정한다) ----------
@@ -1979,10 +2734,17 @@ window.PRESIDENT_DATA = (function () {
     storeSet(K_NICK, v);
     storeSet(K_NICKC, "1");
     state.nick = v;
+    state.party = null;
+    state.stats = null; state.tags = null; state.flags = {};
+    state.hadLow = false; state.martial = false; state.constitution = 30;
+    state.chapter = 0; state.currentSceneId = null; state.lastChoice = null; state.lastChoiceIdx = null;
+    state.log = []; state.playedScenes = []; state.result = null; state.count = null; state.voteDone = false;
+    state.runPhase = "party";
     updateNickChip();
     $("nickModal").classList.remove("open");
     sfxClick();
     gotoParty();
+    saveRun("party");
   }
   function updateNickChip() {
     var chip = $("nickChip");
@@ -2058,76 +2820,206 @@ window.PRESIDENT_DATA = (function () {
       '</svg>';
   }
 
-  /* ---------- 인라인 SVG 초상 (가명 인물 6종) ---------- */
-  var PORTRAIT = {
-    chief: { bg: "#dce8ea", skin: "#f2d0b5", hair: "#2b2320", top: "#243a5e", shirt: "#f8f4e9", style: "bun", pearl: true },
-    econ: { bg: "#e6e0d1", skin: "#efcbad", hair: "#6a655f", top: "#454b5a", shirt: "#f6f1e6", tie: "#28406b", style: "short", glasses: true },
-    opp: { bg: "#e9dfd6", skin: "#f1cfb2", hair: "#3a3836", top: "#323949", shirt: "#f7f2e7", tie: "#7a2a34", style: "parted" },
-    press: { bg: "#e2e7dc", skin: "#f4d6bd", hair: "#3b2b22", top: "#a98f68", shirt: "#fffaf0", style: "bob", glasses: true, badge: true },
-    sec: { bg: "#d7dde6", skin: "#edc7a7", hair: "#2d2c2c", top: "#1f3050", shirt: "#e9edf2", tie: "#101a2c", style: "buzz", uniform: true },
-    citizen: { bg: "#f0e3cf", skin: "#f3d3b8", hair: "#4a3a30", top: "#7b6a93", shirt: "#fbf4e6", style: "perm", scarf: "#e3b45c" },
-    firstlady: { bg: "#f4e6df", skin: "#f6d8c0", hair: "#2e2522", top: "#a64d63", shirt: "#fbf1e2", style: "lowbun", hanbok: true, pearl: true }
+  /* ---------- 대통령 문장 (플레이어 'me' 화자용) ---------- */
+  var EMBLEM_SVG =
+    '<svg viewBox="0 0 120 120" aria-hidden="true">' +
+      '<defs><radialGradient id="embBgVn" cx="50%" cy="38%" r="70%"><stop offset="0%" stop-color="#31497c"/><stop offset="100%" stop-color="#14203a"/></radialGradient></defs>' +
+      '<circle cx="60" cy="60" r="56" fill="url(#embBgVn)" stroke="#e7c877" stroke-width="3"/>' +
+      '<circle cx="60" cy="60" r="49" fill="none" stroke="#e7c877" stroke-width="1.2" opacity=".7"/>' +
+      '<path d="M60 32c14 0 24 10 24 23 0 11-8 19-19 19-9 0-15-5-15-12 0-6 4-10 10-10 5 0 8 3 8 7 0 3-2 5-5 5-2 0-4-1-4-3 0-1 1-2 2-2-4-1-8 2-8 7 0 6 5 11 13 11 10 0 17-7 17-16 0-11-9-18-21-18-10 0-18 5-21 13-1-1-2-3-2-5 0-11 9-19 21-19z" fill="#e7c877"/>' +
+      '<path d="M60 88c-14 0-24-10-24-23 0-11 8-19 19-19 9 0 15 5 15 12 0 6-4 10-10 10-5 0-8-3-8-7 0-3 2-5 5-5 2 0 4 1 4 3 0 1-1 2-2 2 4 1 8-2 8-7 0-6-5-11-13-11-10 0-17 7-17 16 0 11 9 18 21 18 10 0 18-5 21-13 1 1 2 3 2 5 0 11-9 19-21 19z" fill="#f6efdd"/>' +
+      '<circle cx="60" cy="60" r="4.6" fill="#b3261e"/>' +
+      '<g fill="#e7c877"><path d="M60 8l2.2 5.2 5.6.4-4.3 3.6 1.3 5.5L60 19.8l-4.8 2.9 1.3-5.5-4.3-3.6 5.6-.4z"/><circle cx="24" cy="22" r="2.4"/><circle cx="96" cy="22" r="2.4"/><circle cx="13" cy="60" r="2.4"/><circle cx="107" cy="60" r="2.4"/><circle cx="24" cy="98" r="2.4"/><circle cx="96" cy="98" r="2.4"/></g>' +
+    '</svg>';
+
+  /* ======================================================================
+     장면 배경 무대 — 인라인 SVG 일러스트 7종 (캔버스 태그 0개)
+     ====================================================================== */
+  var BG_SVG = {
+    office: '<svg viewBox="0 0 390 660" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+      '<defs>' +
+        '<linearGradient id="of-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e7c8"/><stop offset="1" stop-color="#d9b888"/></linearGradient>' +
+        '<linearGradient id="of-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d8"/><stop offset=".55" stop-color="#ffe2a0"/><stop offset="1" stop-color="#cfe0ee"/></linearGradient>' +
+        '<radialGradient id="of-sun" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="#fffbe8" stop-opacity=".95"/><stop offset=".5" stop-color="#ffe7a8" stop-opacity=".5"/><stop offset="1" stop-color="#ffe7a8" stop-opacity="0"/></radialGradient>' +
+        '<linearGradient id="of-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4a22"/><stop offset="1" stop-color="#3d2410"/></linearGradient>' +
+      '</defs>' +
+      '<rect width="390" height="660" fill="url(#of-wall)"/>' +
+      '<rect x="54" y="86" width="190" height="330" rx="10" fill="url(#of-sky)"/>' +
+      '<circle cx="150" cy="210" r="120" fill="url(#of-sun)"/><circle cx="150" cy="205" r="34" fill="#fff7dc" opacity=".92"/>' +
+      '<path d="M54 386 L244 240 L244 416 L54 416 Z" fill="#ffffff" opacity=".12"/>' +
+      '<g fill="#8a5a2a" opacity=".85"><rect x="146" y="86" width="6" height="330"/><rect x="54" y="246" width="190" height="6"/><rect x="50" y="80" width="198" height="10" rx="3"/><rect x="50" y="410" width="198" height="12" rx="3"/></g>' +
+      '<path d="M20 60 H70 C60 200 74 360 52 470 H20 Z" fill="#8c3a2a"/><path d="M30 70 C40 200 34 340 30 462" stroke="#b55a3c" stroke-width="4" fill="none" opacity=".45"/><path d="M48 70 C56 200 50 340 44 462" stroke="#5e2115" stroke-width="3" fill="none" opacity=".4"/>' +
+      '<path d="M370 60 H318 C330 200 316 360 338 470 H370 Z" fill="#8c3a2a"/><path d="M360 70 C350 200 356 340 360 462" stroke="#b55a3c" stroke-width="4" fill="none" opacity=".45"/>' +
+      '<g class="bg-rays" opacity=".35"><path d="M130 110 L330 320 L360 300 Z" fill="#fff3c8"/><path d="M100 160 L300 430 L330 420 Z" fill="#fff3c8" opacity=".7"/><path d="M170 100 L390 220 L390 260 Z" fill="#fff3c8" opacity=".6"/></g>' +
+      '<rect x="286" y="120" width="104" height="360" fill="url(#of-wood)"/>' +
+      '<g fill="#2a180a"><rect x="292" y="128" width="92" height="72"/><rect x="292" y="208" width="92" height="72"/><rect x="292" y="288" width="92" height="72"/><rect x="292" y="368" width="92" height="72"/></g>' +
+      '<g><rect x="298" y="150" width="10" height="44" fill="#c9a25a"/><rect x="311" y="140" width="12" height="54" fill="#8d3b2c"/><rect x="326" y="146" width="9" height="48" fill="#2f5272"/><rect x="338" y="136" width="11" height="58" fill="#b3742d"/><rect x="352" y="152" width="10" height="42" fill="#3b6b4a"/></g>' +
+      '<g><rect x="298" y="232" width="11" height="42" fill="#c9a25a"/><rect x="312" y="224" width="10" height="50" fill="#7e3d5a"/><rect x="325" y="230" width="13" height="44" fill="#2f5272"/><rect x="342" y="220" width="9" height="54" fill="#c9a25a"/><rect x="354" y="238" width="12" height="36" fill="#8d3b2c"/></g>' +
+      '<g><rect x="298" y="312" width="12" height="42" fill="#3b6b4a"/><rect x="313" y="306" width="9" height="48" fill="#d8b06a"/><rect x="325" y="316" width="12" height="38" fill="#8d3b2c"/><rect x="341" y="302" width="10" height="52" fill="#2f5272"/></g>' +
+      '<rect x="326" y="96" width="5" height="340" fill="#6b4a1c"/><circle cx="328.5" cy="93" r="5" fill="#d9b25a"/>' +
+      '<g class="bg-flag"><path d="M331 106 C350 98 360 116 378 108 L378 176 C360 184 350 166 331 174 Z" fill="#1d2d55"/><circle cx="355" cy="141" r="17" fill="none" stroke="#e7c877" stroke-width="2.5"/><circle cx="355" cy="141" r="5" fill="#e7c877"/></g>' +
+      '<path d="M0 520 L390 500 L390 660 L0 660 Z" fill="url(#of-wood)"/><path d="M0 520 L390 500 L390 522 L0 544 Z" fill="#a06a34"/>' +
+      '<path d="M44 520 L52 434 L64 434 L72 520 Z" fill="#3a2a18" opacity=".9"/><path class="bg-lamp" d="M36 430 L80 430 L68 390 L48 390 Z" fill="#e8b757"/>' +
+      '<rect x="150" y="510" width="86" height="8" rx="2" fill="#f7f1e0"/><rect x="158" y="502" width="86" height="8" rx="2" fill="#efe6cf"/><rect x="166" y="494" width="86" height="8" rx="2" fill="#fffaf0"/>' +
+      '<rect x="262" y="486" width="26" height="34" rx="4" fill="#2f4568"/><rect x="270" y="462" width="4" height="30" fill="#c1963c"/><rect x="280" y="468" width="4" height="24" fill="#b3261e"/>' +
+      '<path d="M286 470 h66 v110 h-66 z" fill="#1c2338" opacity=".55"/>' +
+      '<g fill="#fff6d8" opacity=".7"><circle class="bg-twinkle" cx="110" cy="180" r="2.4"/><circle class="bg-twinkle" cx="180" cy="260" r="1.8" style="animation-delay:.8s"/><circle class="bg-twinkle" cx="96" cy="320" r="2" style="animation-delay:1.4s"/><circle class="bg-twinkle" cx="228" cy="180" r="1.6" style="animation-delay:.4s"/></g>' +
+      '</svg>',
+
+    press: '<svg viewBox="0 0 390 660" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+      '<defs>' +
+        '<linearGradient id="pr-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17386b"/><stop offset="1" stop-color="#0a1c3c"/></linearGradient>' +
+        '<linearGradient id="pr-floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1a33"/><stop offset="1" stop-color="#172a4c"/></linearGradient>' +
+        '<radialGradient id="pr-spot" cx="50%" cy="0%" r="80%"><stop offset="0" stop-color="#cfe3ff" stop-opacity=".5"/><stop offset="1" stop-color="#cfe3ff" stop-opacity="0"/></radialGradient>' +
+        '<pattern id="pr-pat" width="46" height="46" patternUnits="userSpaceOnUse"><circle cx="23" cy="23" r="14" fill="none" stroke="#3c66a6" stroke-width="1.4" opacity=".35"/><circle cx="23" cy="23" r="4" fill="#3c66a6" opacity=".28"/></pattern>' +
+      '</defs>' +
+      '<rect width="390" height="660" fill="url(#pr-wall)"/><rect width="390" height="460" fill="url(#pr-pat)"/>' +
+      '<g opacity=".22" fill="#7fb0e8"><rect x="24" y="0" width="18" height="470"/><rect x="120" y="0" width="10" height="470"/><rect x="262" y="0" width="10" height="470"/><rect x="348" y="0" width="18" height="470"/></g>' +
+      '<rect width="390" height="660" fill="url(#pr-spot)"/>' +
+      '<rect y="480" width="390" height="180" fill="url(#pr-floor)"/><rect y="478" width="390" height="4" fill="#2f7ac2" opacity=".8"/>' +
+      '<circle cx="195" cy="176" r="56" fill="none" stroke="#e7c877" stroke-width="2" opacity=".32"/><circle cx="195" cy="176" r="26" fill="none" stroke="#e7c877" stroke-width="2" opacity=".28"/>' +
+      '<path d="M80 0 L20 480 L180 480 Z" fill="#bfe0ff" opacity=".1"/><path d="M310 0 L220 480 L380 480 Z" fill="#bfe0ff" opacity=".1"/>' +
+      '<g fill="#0a152b" opacity=".92"><path d="M0 660 V580 C10 540 40 530 62 548 C74 520 98 522 108 552 V660 Z"/><path d="M282 660 V560 C296 530 330 524 348 550 C366 536 388 546 390 580 V660 Z"/><path d="M118 660 V604 C122 584 146 578 162 590 C176 574 200 578 210 600 V660 Z"/></g>' +
+      '<g fill="#12203c"><rect x="50" y="528" width="26" height="18" rx="3"/><circle cx="63" cy="528" r="7"/><rect x="308" y="514" width="30" height="20" rx="3"/><circle cx="323" cy="514" r="8"/></g>' +
+      '<path d="M138 660 L142 470 L248 470 L252 660 Z" fill="#0f2348"/><rect x="136" y="456" width="118" height="20" rx="6" fill="#1d3a6a"/><rect x="136" y="456" width="118" height="5" rx="2.5" fill="#e7c877" opacity=".8"/>' +
+      '<circle cx="195" cy="540" r="26" fill="none" stroke="#e7c877" stroke-width="3"/><circle cx="195" cy="540" r="7" fill="#e7c877"/>' +
+      '<g stroke="#c9d6ee" stroke-width="3" fill="none"><path d="M178 456 L170 378"/><path d="M195 456 L195 362"/><path d="M212 456 L222 384"/><path d="M160 456 L142 400"/><path d="M230 456 L250 400"/></g>' +
+      '<g fill="#1a1a22"><ellipse cx="170" cy="372" rx="9" ry="12"/><ellipse cx="195" cy="355" rx="9" ry="12"/><ellipse cx="223" cy="378" rx="9" ry="12"/><ellipse cx="141" cy="395" rx="8" ry="11"/><ellipse cx="251" cy="395" rx="8" ry="11"/></g>' +
+      '<g fill="#e7c877"><circle cx="170" cy="372" r="3"/><circle cx="195" cy="355" r="3"/><circle cx="223" cy="378" r="3"/></g>' +
+      '<g class="bg-flash" fill="#ffffff"><path d="M52 300 l6 20 20 6 -20 6 -6 20 -6 -20 -20 -6 20 -6z"/><path d="M330 250 l5 16 16 5 -16 5 -5 16 -5 -16 -16 -5 16 -5z" style="animation-delay:.7s"/><path d="M296 360 l4 12 12 4 -12 4 -4 12 -4 -12 -12 -4 12 -4z" style="animation-delay:1.3s"/><circle cx="72" cy="270" r="5" style="animation-delay:.4s"/></g>' +
+      '</svg>',
+
+    assembly: '<svg viewBox="0 0 390 660" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+      '<defs>' +
+        '<linearGradient id="as-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b4222"/><stop offset="1" stop-color="#2e1a0c"/></linearGradient>' +
+        '<linearGradient id="as-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ecdab6"/><stop offset="1" stop-color="#b99a66"/></linearGradient>' +
+        '<radialGradient id="as-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff0c0" stop-opacity=".9"/><stop offset="1" stop-color="#fff0c0" stop-opacity="0"/></radialGradient>' +
+      '</defs>' +
+      '<rect width="390" height="660" fill="url(#as-wall)"/>' +
+      '<g fill="#c9b184" opacity=".5"><rect x="0" y="0" width="390" height="26"/></g>' +
+      '<g fill="#d8c39a"><rect x="10" y="40" width="46" height="430"/><rect x="334" y="40" width="46" height="430"/></g>' +
+      '<g fill="#b89f72"><rect x="2" y="34" width="62" height="18" rx="4"/><rect x="326" y="34" width="62" height="18" rx="4"/><rect x="2" y="440" width="62" height="20" rx="4"/><rect x="326" y="440" width="62" height="20" rx="4"/></g>' +
+      '<rect x="108" y="84" width="174" height="110" rx="10" fill="#1b2a4a"/><rect x="114" y="90" width="162" height="98" rx="7" fill="#22355c"/>' +
+      '<circle cx="195" cy="139" r="34" fill="none" stroke="#e7c877" stroke-width="3"/><circle cx="195" cy="139" r="10" fill="#e7c877"/>' +
+      '<rect x="150" y="0" width="90" height="6" fill="#8f6a1e"/>' +
+      '<g class="bg-lamps"><circle cx="195" cy="46" r="30" fill="url(#as-glow)"/><circle cx="120" cy="46" r="26" fill="url(#as-glow)"/><circle cx="270" cy="46" r="26" fill="url(#as-glow)"/><circle cx="195" cy="46" r="13" fill="#ffe8a8"/><circle cx="120" cy="46" r="8" fill="#ffe8a8"/><circle cx="270" cy="46" r="8" fill="#ffe8a8"/></g>' +
+      '<path d="M0 660 V520 C60 440 330 440 390 520 V660 Z" fill="url(#as-wood)" stroke="#1c0f06" stroke-width="2"/>' +
+      '<g fill="#3d2312" stroke="#1c0f06" stroke-width="2"><path d="M20 660 V560 C80 500 310 500 370 560 V660 Z"/><path d="M90 660 V610 C130 570 260 570 300 610 V660 Z"/></g>' +
+      '<g fill="#7a3f2a"><rect x="36" y="560" width="56" height="30" rx="8"/><rect x="104" y="536" width="56" height="30" rx="8"/><rect x="174" y="524" width="44" height="30" rx="8"/><rect x="230" y="536" width="56" height="30" rx="8"/><rect x="298" y="560" width="56" height="30" rx="8"/></g>' +
+      '<g fill="#5a2c1c"><rect x="36" y="616" width="70" height="34" rx="8"/><rect x="122" y="590" width="70" height="34" rx="8"/><rect x="200" y="590" width="70" height="34" rx="8"/><rect x="284" y="616" width="70" height="34" rx="8"/></g>' +
+      '<path d="M150 660 V488 H240 V660 Z" fill="#2a180c"/><rect x="140" y="472" width="110" height="22" rx="6" fill="#4c2c16"/><rect x="140" y="472" width="110" height="5" rx="2" fill="#e7c877"/>' +
+      '<circle cx="195" cy="560" r="20" fill="none" stroke="#e7c877" stroke-width="2.5"/>' +
+      '<g fill="#140c06" opacity=".85"><circle cx="64" cy="600" r="13"/><path d="M42 660 c0-20 10-32 22-32 s22 12 22 32z"/><circle cx="140" cy="614" r="12"/><path d="M120 660 c0-18 9-28 20-28 s20 10 20 28z"/><circle cx="250" cy="614" r="12"/><path d="M230 660 c0-18 9-28 20-28 s20 10 20 28z"/><circle cx="326" cy="600" r="13"/><path d="M304 660 c0-20 10-32 22-32 s22 12 22 32z"/></g>' +
+      '</svg>',
+
+    warroom: '<svg viewBox="0 0 390 660" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+      '<defs>' +
+        '<linearGradient id="wr-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1526"/><stop offset="1" stop-color="#04070f"/></linearGradient>' +
+        '<linearGradient id="wr-screen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d3a4a"/><stop offset="1" stop-color="#08202c"/></linearGradient>' +
+        '<radialGradient id="wr-red"><stop offset="0" stop-color="#ff3b30" stop-opacity=".85"/><stop offset="1" stop-color="#ff3b30" stop-opacity="0"/></radialGradient>' +
+      '</defs>' +
+      '<rect width="390" height="660" fill="url(#wr-bg)"/>' +
+      '<rect x="40" y="96" width="310" height="230" rx="8" fill="#07131c" stroke="#1e4a5e" stroke-width="2"/><rect x="48" y="104" width="294" height="214" rx="5" fill="url(#wr-screen)"/>' +
+      '<g stroke="#2a7188" stroke-width="1" opacity=".55"><path d="M48 140 H342 M48 176 H342 M48 212 H342 M48 248 H342 M48 284 H342"/><path d="M90 104 V318 M132 104 V318 M174 104 V318 M216 104 V318 M258 104 V318 M300 104 V318"/></g>' +
+      '<path d="M60 300 C90 250 110 240 140 250 C170 260 180 220 210 216 C250 210 270 250 310 240 L330 300 Z" fill="#1d8f7a" opacity=".45"/>' +
+      '<path d="M60 300 C90 250 110 240 140 250 C170 260 180 220 210 216 C250 210 270 250 310 240" fill="none" stroke="#7ff0d0" stroke-width="2" opacity=".8"/>' +
+      '<g class="bg-alert"><circle cx="268" cy="196" r="22" fill="url(#wr-red)"/><circle cx="268" cy="196" r="5" fill="#ff5b4d"/></g>' +
+      '<g class="bg-alert" style="animation-delay:.9s"><circle cx="120" cy="236" r="18" fill="url(#wr-red)"/><circle cx="120" cy="236" r="4" fill="#ff5b4d"/></g>' +
+      '<circle cx="200" cy="270" r="4" fill="#ffd166"/><circle cx="172" cy="172" r="3" fill="#49d6ff"/>' +
+      '<rect class="bg-scan" x="48" y="110" width="294" height="3" fill="#7ff0d0" opacity=".6"/>' +
+      '<g fill="#0b2a36" stroke="#1e4a5e" stroke-width="1.5"><rect x="6" y="130" width="26" height="70" rx="3"/><rect x="358" y="130" width="26" height="70" rx="3"/><rect x="10" y="230" width="22" height="52" rx="3"/><rect x="358" y="230" width="22" height="52" rx="3"/></g>' +
+      '<g fill="#49d6ff" opacity=".55"><rect x="10" y="140" width="18" height="4"/><rect x="10" y="152" width="12" height="4"/><rect x="362" y="140" width="18" height="4"/><rect x="362" y="152" width="12" height="4"/><rect x="14" y="240" width="14" height="4"/><rect x="362" y="240" width="14" height="4"/></g>' +
+      '<circle cx="330" cy="380" r="44" fill="none" stroke="#2a7188" stroke-width="1.5" opacity=".7"/><circle cx="330" cy="380" r="24" fill="none" stroke="#2a7188" stroke-width="1" opacity=".6"/>' +
+      '<path class="bg-radar" d="M330 380 L330 336 A44 44 0 0 1 362 350 Z" fill="#49d6ff" opacity=".28"/>' +
+      '<g fill="#0d1a2e"><rect x="0" y="500" width="390" height="160"/><rect x="0" y="492" width="390" height="12" fill="#16263f"/></g>' +
+      '<g fill="#0a1424" stroke="#1f3a5c" stroke-width="1"><rect x="18" y="410" width="86" height="56" rx="4"/><rect x="286" y="410" width="86" height="56" rx="4"/></g>' +
+      '<g fill="#49d6ff" opacity=".5"><rect x="24" y="420" width="40" height="3"/><rect x="24" y="430" width="60" height="3"/><rect x="292" y="420" width="40" height="3"/><rect x="292" y="430" width="60" height="3"/></g>' +
+      '<g class="bg-alert"><circle cx="60" cy="60" r="30" fill="url(#wr-red)" opacity=".8"/><circle cx="60" cy="60" r="7" fill="#ff5b4d"/></g>' +
+      '<g class="bg-alert" style="animation-delay:.6s"><circle cx="330" cy="60" r="30" fill="url(#wr-red)" opacity=".8"/><circle cx="330" cy="60" r="7" fill="#ff5b4d"/></g>' +
+      '<g class="bg-alert" style="animation-delay:1.2s"><circle cx="195" cy="44" r="24" fill="url(#wr-red)" opacity=".7"/><circle cx="195" cy="44" r="6" fill="#ff5b4d"/></g>' +
+      '</svg>',
+
+    residence: '<svg viewBox="0 0 390 660" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+      '<defs>' +
+        '<linearGradient id="rs-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2226"/><stop offset="1" stop-color="#5a3328"/></linearGradient>' +
+        '<radialGradient id="rs-lamp" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".9"/><stop offset=".45" stop-color="#ff9a3c" stop-opacity=".35"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient>' +
+        '<linearGradient id="rs-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1330"/><stop offset="1" stop-color="#243a68"/></linearGradient>' +
+      '</defs>' +
+      '<rect width="390" height="660" fill="url(#rs-wall)"/>' +
+      '<rect x="212" y="70" width="156" height="300" rx="8" fill="url(#rs-sky)"/>' +
+      '<circle cx="330" cy="118" r="22" fill="#fff3c4" opacity=".9"/><circle cx="322" cy="112" r="20" fill="#14224a"/>' +
+      '<g fill="#fff" opacity=".8"><circle class="bg-twinkle" cx="236" cy="100" r="1.8"/><circle class="bg-twinkle" cx="262" cy="140" r="1.5" style="animation-delay:.6s"/><circle class="bg-twinkle" cx="350" cy="170" r="1.8" style="animation-delay:1.1s"/><circle class="bg-twinkle" cx="288" cy="92" r="1.4" style="animation-delay:.3s"/></g>' +
+      '<g fill="#0a1226"><rect x="212" y="300" width="20" height="70"/><rect x="236" y="276" width="24" height="94"/><rect x="264" y="292" width="18" height="78"/><rect x="286" y="262" width="26" height="108"/><rect x="316" y="288" width="20" height="82"/><rect x="340" y="272" width="28" height="98"/></g>' +
+      '<g fill="#ffd77a" opacity=".85"><rect x="240" y="288" width="4" height="4"/><rect x="248" y="300" width="4" height="4"/><rect x="292" y="276" width="4" height="4"/><rect x="300" y="292" width="4" height="4"/><rect x="346" y="286" width="4" height="4"/><rect x="356" y="304" width="4" height="4"/><rect x="218" y="312" width="4" height="4"/></g>' +
+      '<g fill="#6b3a22"><rect x="208" y="62" width="6" height="316"/><rect x="366" y="62" width="6" height="316"/><rect x="208" y="286" width="164" height="6"/></g>' +
+      '<path d="M196 60 H228 C224 170 232 280 218 380 H196 Z" fill="#5c2430"/><path d="M388 60 H356 C360 170 352 280 366 380 H388 Z" fill="#5c2430"/>' +
+      '<rect x="70" y="250" width="6" height="270" fill="#2a1a12"/><path class="bg-lamp" d="M34 250 L112 250 L96 178 L50 178 Z" fill="#ffb85c"/>' +
+      '<circle cx="73" cy="230" r="120" fill="url(#rs-lamp)"/>' +
+      '<rect x="36" y="110" width="80" height="64" rx="3" fill="#2a1a14" stroke="#a67a3c" stroke-width="3"/>' +
+      '<path d="M0 560 H390 V660 H0 Z" fill="#3d2229"/><rect x="20" y="486" width="350" height="88" rx="18" fill="#5a3340"/>' +
+      '<rect x="34" y="470" width="150" height="62" rx="14" fill="#6b3e4a"/><rect x="208" y="470" width="150" height="62" rx="14" fill="#6b3e4a"/>' +
+      '<rect x="96" y="566" width="200" height="18" rx="8" fill="#8a5a30"/><rect x="112" y="584" width="10" height="46" fill="#5c3818"/><rect x="270" y="584" width="10" height="46" fill="#5c3818"/>' +
+      '<g><ellipse cx="160" cy="562" rx="30" ry="8" fill="#e8dfd0"/><path d="M140 534 h40 v22 c0 8-6 12-20 12 s-20-4-20-12z" fill="#fbf6ec"/><path d="M180 540 c10 0 12 12 0 14" fill="none" stroke="#fbf6ec" stroke-width="4"/><ellipse cx="160" cy="535" rx="19" ry="4" fill="#6b3d1e"/></g>' +
+      '<g><ellipse cx="236" cy="562" rx="30" ry="8" fill="#e8dfd0"/><path d="M216 534 h40 v22 c0 8-6 12-20 12 s-20-4-20-12z" fill="#fbf6ec"/><path d="M256 540 c10 0 12 12 0 14" fill="none" stroke="#fbf6ec" stroke-width="4"/><ellipse cx="236" cy="535" rx="19" ry="4" fill="#6b3d1e"/></g>' +
+      '<g class="bg-steam" fill="none" stroke="#fff3d8" stroke-width="3" stroke-linecap="round" opacity=".55"><path d="M160 524 c-8 -12 8 -18 0 -32"/><path d="M236 524 c-8 -12 8 -18 0 -32" style="animation-delay:.8s"/></g>' +
+      '</svg>',
+
+    market: '<svg viewBox="0 0 390 660" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+      '<defs>' +
+        '<linearGradient id="mk-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3cf"/><stop offset=".55" stop-color="#ffd98a"/><stop offset="1" stop-color="#ffb35c"/></linearGradient>' +
+        '<pattern id="mk-stripe1" width="36" height="20" patternUnits="userSpaceOnUse"><rect width="36" height="20" fill="#f28a2e"/><rect width="18" height="20" fill="#ffd04a"/></pattern>' +
+        '<pattern id="mk-stripe2" width="36" height="20" patternUnits="userSpaceOnUse"><rect width="36" height="20" fill="#d9432f"/><rect width="18" height="20" fill="#ffe0a8"/></pattern>' +
+      '</defs>' +
+      '<rect width="390" height="660" fill="url(#mk-sky)"/><circle cx="300" cy="90" r="90" fill="#fff8dc" opacity=".75"/>' +
+      '<g fill="#e8c08a" opacity=".8"><rect x="0" y="150" width="70" height="250"/><rect x="320" y="130" width="70" height="270"/><rect x="18" y="110" width="44" height="60" fill="#d9a86a"/></g>' +
+      '<g fill="#b98a55" opacity=".6"><rect x="10" y="170" width="14" height="20"/><rect x="34" y="170" width="14" height="20"/><rect x="10" y="210" width="14" height="20"/><rect x="334" y="160" width="14" height="20"/><rect x="358" y="160" width="14" height="20"/><rect x="334" y="200" width="14" height="20"/></g>' +
+      '<path d="M0 300 L190 240 L190 290 L0 350 Z" fill="url(#mk-stripe1)"/><path d="M390 300 L200 240 L200 290 L390 350 Z" fill="url(#mk-stripe2)"/>' +
+      '<path d="M0 350 l21 14 21-16 21 14 21-16 21 14 21-16 21 14 21-16 21 14 21-16 21 14 21-16 21 14 21-16 21 14 21-16 21 14 21-16" fill="none" stroke="#c93b28" stroke-width="7" opacity=".8"/>' +
+      '<path d="M0 120 Q195 190 390 110" fill="none" stroke="#8a5a2a" stroke-width="2"/>' +
+      '<g class="bg-twinkle"><circle cx="60" cy="146" r="5" fill="#ffe66d"/><circle cx="120" cy="162" r="5" fill="#ff9d5c" style="animation-delay:.5s"/><circle cx="195" cy="168" r="5" fill="#ffe66d" style="animation-delay:1s"/><circle cx="270" cy="160" r="5" fill="#7fe0c8" style="animation-delay:.3s"/><circle cx="330" cy="140" r="5" fill="#ffe66d" style="animation-delay:.8s"/></g>' +
+      '<g fill="#7a4a22"><rect x="0" y="420" width="150" height="110"/><rect x="240" y="420" width="150" height="110"/></g>' +
+      '<g fill="#a36a35"><rect x="0" y="414" width="150" height="14"/><rect x="240" y="414" width="150" height="14"/></g>' +
+      '<g><rect x="12" y="440" width="56" height="30" rx="3" fill="#c98d4a"/><circle cx="26" cy="436" r="9" fill="#e24b3a"/><circle cx="42" cy="434" r="9" fill="#f08a2e"/><circle cx="56" cy="438" r="8" fill="#7fc24a"/><rect x="80" y="462" width="56" height="30" rx="3" fill="#c98d4a"/><circle cx="94" cy="458" r="9" fill="#ffd04a"/><circle cx="110" cy="456" r="9" fill="#8bd05a"/><circle cx="124" cy="460" r="8" fill="#e24b3a"/></g>' +
+      '<g><rect x="262" y="444" width="60" height="30" rx="3" fill="#c98d4a"/><circle cx="276" cy="440" r="9" fill="#8bd05a"/><circle cx="292" cy="438" r="9" fill="#ffd04a"/><circle cx="308" cy="442" r="8" fill="#e24b3a"/><rect x="332" y="466" width="50" height="30" rx="3" fill="#c98d4a"/><circle cx="346" cy="462" r="9" fill="#f08a2e"/><circle cx="362" cy="460" r="9" fill="#7fc24a"/></g>' +
+      '<path d="M150 660 L170 520 H220 L240 660 Z" fill="#d9a86a" opacity=".75"/>' +
+      '<g fill="#3a2414" opacity=".85"><circle cx="150" cy="548" r="14"/><path d="M124 660 c0-34 12-56 26-56 s26 22 26 56z"/><circle cx="236" cy="560" r="13"/><path d="M212 660 c0-30 10-48 24-48 s24 18 24 48z"/><circle cx="86" cy="520" r="12"/><path d="M64 620 c0-30 10-48 22-48 s22 18 22 48z" opacity=".7"/></g>' +
+      '<g fill="#5c3a1c"><rect x="146" y="300" width="5" height="360"/><rect x="238" y="300" width="5" height="360"/></g>' +
+      '</svg>',
+
+    council: '<svg viewBox="0 0 390 660" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+      '<defs>' +
+        '<linearGradient id="co-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0e3c4"/><stop offset="1" stop-color="#c9ab78"/></linearGradient>' +
+        '<linearGradient id="co-table" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a2e"/><stop offset="1" stop-color="#3f2610"/></linearGradient>' +
+        '<radialGradient id="co-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3c8" stop-opacity=".9"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient>' +
+      '</defs>' +
+      '<rect width="390" height="660" fill="url(#co-wall)"/><rect y="300" width="390" height="360" fill="#6b4422"/>' +
+      '<g stroke="#4a2c12" stroke-width="2" opacity=".5"><path d="M0 340 H390 M0 400 H390 M0 460 H390"/></g>' +
+      '<path d="M0 40 H70 C58 180 76 320 50 470 H0 Z" fill="#1d2d55"/><path d="M390 40 H320 C332 180 314 320 340 470 H390 Z" fill="#1d2d55"/>' +
+      '<circle cx="195" cy="150" r="58" fill="#1b2a4a" stroke="#e7c877" stroke-width="3"/><circle cx="195" cy="150" r="46" fill="none" stroke="#e7c877" stroke-width="1.5" opacity=".7"/><circle cx="195" cy="150" r="16" fill="none" stroke="#e7c877" stroke-width="4"/><circle cx="195" cy="150" r="5" fill="#b3261e"/>' +
+      '<rect x="82" y="120" width="4" height="180" fill="#8a6a2c"/><path d="M86 132 C100 126 108 138 120 132 V182 C108 188 100 176 86 182 Z" fill="#1d2d55" stroke="#e7c877" stroke-width="1.5"/>' +
+      '<rect x="304" y="120" width="4" height="180" fill="#8a6a2c"/><path d="M304 132 C290 126 282 138 270 132 V182 C282 188 290 176 304 182 Z" fill="#1d2d55" stroke="#e7c877" stroke-width="1.5"/>' +
+      '<g class="bg-lamps"><circle cx="195" cy="34" r="44" fill="url(#co-glow)"/><circle cx="96" cy="34" r="34" fill="url(#co-glow)"/><circle cx="294" cy="34" r="34" fill="url(#co-glow)"/><circle cx="195" cy="34" r="16" fill="#fff3c8"/><circle cx="96" cy="34" r="10" fill="#fff3c8"/><circle cx="294" cy="34" r="10" fill="#fff3c8"/></g>' +
+      '<path d="M20 520 L370 520 L390 660 L0 660 Z" fill="url(#co-table)"/><path d="M20 520 L370 520 L376 548 L14 548 Z" fill="#b07a42"/><path d="M40 560 L350 560 L360 640 L30 640 Z" fill="#2c1908" opacity=".35"/>' +
+      '<g fill="#3a2412"><rect x="24" y="446" width="44" height="76" rx="10"/><rect x="96" y="466" width="40" height="70" rx="10"/><rect x="254" y="466" width="40" height="70" rx="10"/><rect x="322" y="446" width="44" height="76" rx="10"/></g>' +
+      '<g fill="#fffaf0"><rect x="120" y="590" width="46" height="10" rx="2"/><rect x="160" y="600" width="46" height="10" rx="2"/><rect x="200" y="590" width="46" height="10" rx="2"/><rect x="176" y="576" width="46" height="10" rx="2"/></g>' +
+      '<g stroke="#c9d6ee" stroke-width="2.5"><path d="M150 560 L146 530"/><path d="M195 560 L195 522"/><path d="M240 560 L244 530"/></g>' +
+      '<g fill="#1a1a22"><ellipse cx="146" cy="526" rx="6" ry="8"/><ellipse cx="195" cy="518" rx="6" ry="8"/><ellipse cx="244" cy="526" rx="6" ry="8"/></g>' +
+      '<circle cx="318" cy="106" r="22" fill="#fffaf0" stroke="#8a6a2c" stroke-width="3"/><path d="M318 106 V92 M318 106 L328 112" stroke="#2a1a0c" stroke-width="2.5" stroke-linecap="round"/>' +
+      '</svg>'
   };
-  function portraitSVG(kind) {
-    var p = PORTRAIT[kind] || PORTRAIT.chief;
-    var hair = "";
-    if (p.style === "lowbun") {
-      hair = '<circle cx="86" cy="43" r="8.5" fill="' + p.hair + '" opacity=".95"/>' +
-        '<path d="M35 58C32 31 47 18 60 18 74 18 88 31 85 58 81 38 72 30 60 30 48 30 39 38 35 58Z" fill="' + p.hair + '"/>' +
-        '<path d="M45 48c4-10 10-14 15-14s11 4 15 14" stroke="#5d4c45" stroke-width="1.4" fill="none" opacity=".55"/>' +
-        '<path d="M68 36l22-7" stroke="#e3bd63" stroke-width="2.8" stroke-linecap="round"/><circle cx="68" cy="36" r="3.2" fill="#e3bd63"/><circle cx="90" cy="29" r="2.4" fill="#e3bd63"/>' +
-        '<path d="M35 54c-2 8-1 14 2 19M85 54c2 8 1 14-2 19" stroke="' + p.hair + '" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
-    } else if (p.style === "bun") {
-      hair = '<circle cx="60" cy="17" r="8.5" fill="' + p.hair + '"/>' +
-        '<path d="M38 52C35 30 48 19 60 19 73 19 85 30 82 52 78 35 70 31 60 31 50 31 42 36 38 52Z" fill="' + p.hair + '"/>';
-    } else if (p.style === "short") {
-      hair = '<path d="M37 51C35 28 48 18 60 18 74 18 85 30 83 51 79 36 73 32 60 32 48 32 42 38 37 51Z" fill="' + p.hair + '"/>' +
-        '<path d="M38 44c2-8 6-11 10-12M82 44c-2-8-6-11-10-12" stroke="#b9b4ae" stroke-width="1.6" fill="none" opacity=".7"/>';
-    } else if (p.style === "parted") {
-      hair = '<path d="M37 51C35 27 50 17 63 18 77 19 85 31 82 51 80 36 72 30 64 32 55 34 45 37 37 51Z" fill="' + p.hair + '"/>';
-    } else if (p.style === "bob") {
-      hair = '<path d="M33 68C29 31 45 17 60 17 77 17 91 31 87 68 85 52 81 41 76 45 70 32 50 32 44 45 39 41 35 52 33 68Z" fill="' + p.hair + '"/>';
-    } else if (p.style === "buzz") {
-      hair = '<path d="M40 48C40 29 50 21 60 21 70 21 80 29 80 48 76 36 70 34 60 34 50 34 44 36 40 48Z" fill="' + p.hair + '"/>';
-    } else {
-      hair = '<circle cx="38" cy="40" r="9" fill="' + p.hair + '"/><circle cx="44" cy="29" r="10" fill="' + p.hair + '"/>' +
-        '<circle cx="55" cy="22" r="10" fill="' + p.hair + '"/><circle cx="66" cy="22" r="10" fill="' + p.hair + '"/>' +
-        '<circle cx="77" cy="29" r="10" fill="' + p.hair + '"/><circle cx="82" cy="40" r="9" fill="' + p.hair + '"/>' +
-        '<path d="M39 50C42 36 50 30 60 30 70 30 78 36 81 50 74 39 68 36 60 36 52 36 46 39 39 50Z" fill="' + p.hair + '"/>';
+
+  function setBackground(kind, weather, alert) {
+    var stage = $("vnStage");
+    if (!BG_SVG[kind]) kind = "office";
+    stage.setAttribute("data-bg", kind);
+    stage.setAttribute("data-weather", weather || "");
+    stage.setAttribute("data-alert", alert ? "1" : "");
+    var bg = $("vnBg");
+    if (bg.getAttribute("data-bg") !== kind) {
+      bg.innerHTML = BG_SVG[kind];
+      bg.setAttribute("data-bg", kind);
+      bg.classList.remove("fade"); void bg.offsetWidth; bg.classList.add("fade");
     }
-    var glasses = p.glasses ?
-      '<rect x="43.5" y="50" width="14" height="10" rx="3" fill="none" stroke="#2f3138" stroke-width="1.8"/>' +
-      '<rect x="62.5" y="50" width="14" height="10" rx="3" fill="none" stroke="#2f3138" stroke-width="1.8"/>' +
-      '<path d="M57.5 54.5h5M43.5 54h-4M76.5 54h4" stroke="#2f3138" stroke-width="1.8"/>' : "";
-    var tie = p.tie ?
-      '<path d="M54 88l6 7 6-7v18l-6 8-6-8z" fill="' + p.tie + '"/>' : "";
-    var extra = "";
-    if (p.pearl) extra += '<circle cx="39" cy="61" r="2.2" fill="#fff6e6"/>';
-    if (p.uniform) extra += '<rect x="17" y="94" width="15" height="6" rx="2" fill="#c1963c"/><rect x="88" y="94" width="15" height="6" rx="2" fill="#c1963c"/>' +
-      '<path d="M24.5 90l1 2.2 2.4.2-1.8 1.6.5 2.3-2.1-1.3-2.1 1.3.5-2.3-1.8-1.6 2.4-.2z" fill="#f3d98d"/>' +
-      '<path d="M95.5 90l1 2.2 2.4.2-1.8 1.6.5 2.3-2.1-1.3-2.1 1.3.5-2.3-1.8-1.6 2.4-.2z" fill="#f3d98d"/>';
-    if (p.badge) extra += '<rect x="72" y="96" width="17" height="14" rx="3" fill="#fffaf0" stroke="#8a7a5c" stroke-width="1.2"/><rect x="75" y="99" width="11" height="3" rx="1" fill="#b3261e"/><rect x="75" y="104" width="8" height="2" rx="1" fill="#8a7a5c"/>';
-    if (p.scarf) extra += '<path d="M42 86c8 13 28 13 36 0l-4-4c-8 9-20 9-28 0z" fill="' + p.scarf + '"/>';
-    var collar = p.hanbok ?
-      '<path d="M47 82l13 22 13-22" fill="#fbf1e2"/>' +
-      '<path d="M47 82l13 22 13-22" fill="none" stroke="#d8b56a" stroke-width="2"/>' +
-      '<path d="M60 104c2 10-2 14-8 16M60 104c6 8 12 10 18 9" stroke="#7d2f45" stroke-width="4" fill="none" stroke-linecap="round"/>' +
-      '<path d="M60 104l5 7-5 8-5-8z" fill="#e3bd63"/>' : "";
-    return '<svg viewBox="0 0 120 120" role="img" aria-label="인물 초상">' +
-      '<rect width="120" height="120" fill="' + p.bg + '"/>' +
-      '<circle cx="60" cy="58" r="46" fill="#ffffff" opacity=".28"/>' +
-      '<path d="M12 120C12 94 33 82 60 82 87 82 108 94 108 120Z" fill="' + p.top + '"/>' +
-      (p.hanbok ? collar : '<path d="M47 84l13 20 13-20z" fill="' + p.shirt + '"/>' + tie) + extra +
-      '<rect x="53" y="68" width="14" height="18" rx="6" fill="' + p.skin + '"/>' +
-      '<circle cx="38.5" cy="55" r="4.2" fill="' + p.skin + '"/><circle cx="81.5" cy="55" r="4.2" fill="' + p.skin + '"/>' +
-      '<ellipse cx="60" cy="51" rx="21" ry="24" fill="' + p.skin + '"/>' + hair +
-      '<path d="M45 50.5q5-3 10 0M65 50.5q5-3 10 0" stroke="#3a2e26" stroke-width="2" fill="none" stroke-linecap="round"/>' +
-      '<ellipse cx="50" cy="55" rx="2.6" ry="3.1" fill="#2a2420"/><ellipse cx="70" cy="55" rx="2.6" ry="3.1" fill="#2a2420"/>' +
-      '<path d="M60 57l-1.6 6.2q1.4 1 3 0" stroke="#b98a6d" stroke-width="1.5" fill="none" stroke-linecap="round"/>' +
-      '<path d="M54.5 67q5.5 4.2 11 0" stroke="#a2534a" stroke-width="2.1" fill="none" stroke-linecap="round"/>' +
-      '<ellipse cx="45" cy="62" rx="3.6" ry="2" fill="#e58d7c" opacity=".35"/><ellipse cx="75" cy="62" rx="3.6" ry="2" fill="#e58d7c" opacity=".35"/>' +
-      glasses +
-      '</svg>';
   }
 
   /* ======================================================================
@@ -2168,8 +3060,11 @@ window.PRESIDENT_DATA = (function () {
   function chooseParty(key) {
     state.party = key;
     applyParty(key);
+    state.voteDone = false;
     sfxClick();
+    state.runPhase = "vote";
     gotoVote();
+    saveRun("vote");
   }
 
   /* ======================================================================
@@ -2254,12 +3149,12 @@ window.PRESIDENT_DATA = (function () {
     }
     voteAnim.raf = requestAnimationFrame(tick);
   }
-  function finishVote() {
-    if (voteAnim.done) return;
+  function showVoteFinished() {
     voteAnim.done = true;
     cancelAnimationFrame(voteAnim.raf);
     for (var i = 0; i < voteTimers.length; i++) clearTimeout(voteTimers[i]);
     voteTimers = [];
+    if (!$("boxPapers").children.length) buildPapers();
     $("ballotBox").classList.add("instant");
     setVoteClock(1);
     $("voteStatus").textContent = "오후 6시 — 투표 마감 · 최종 투표율 75.0% · 봉인이 완료되었습니다";
@@ -2267,11 +3162,22 @@ window.PRESIDENT_DATA = (function () {
     $("skipVoteBtn").hidden = true;
     $("unsealBtn").hidden = false;
     $("unsealBtn").classList.add("pulse");
+  }
+  function finishVote() {
+    if (voteAnim.done) return;
+    showVoteFinished();
     sfxDing();
+    state.voteDone = true;
+    if (state.runPhase === "vote") saveRun();
   }
   function gotoVote() {
     showView("vote");
     startVoteAnim();
+  }
+  function restoreVote(r) {
+    showView("vote");
+    if (r.voteDone) showVoteFinished();
+    else { state.voteDone = false; startVoteAnim(); }
   }
   function onUnseal() {
     var btn = $("unsealBtn");
@@ -2280,7 +3186,7 @@ window.PRESIDENT_DATA = (function () {
     btn.classList.remove("pulse");
     $("sealSticker").classList.add("peel");
     sfxPeel();
-    setTimeout(function () { btn.disabled = false; gotoCount(); }, 680);
+    setTimeout(function () { btn.disabled = false; state.runPhase = "count"; gotoCount(); }, 680);
   }
 
   /* ======================================================================
@@ -2368,6 +3274,8 @@ window.PRESIDENT_DATA = (function () {
     updateTally(true);
     showView("count");
     nextBallot();
+    state.runPhase = "count";
+    saveRun();
   }
   function nextBallot() {
     var c = state.count;
@@ -2421,6 +3329,8 @@ window.PRESIDENT_DATA = (function () {
     paper.classList.add(tray === "invalid" ? "out-x" : (tray === "left" ? "out-l" : (tray === "right" ? "out-r" : "out-x")));
     sfxPaper();
     updateTally(false);
+    /* 수개표 매 분류 저장 (빠른 개표 중에는 5장마다) */
+    if (state.runPhase === "count" && (!c.fast || c.idx % 5 === 0)) saveRun();
     if (c.idx >= TOTAL_BALLOTS) { setTimeout(function () { c.busy = false; finishCount(); }, 260); return; }
     setTimeout(nextBallot, c.fast ? 40 : 150);
   }
@@ -2443,7 +3353,7 @@ window.PRESIDENT_DATA = (function () {
       if (n > maxVal) { maxVal = n; maxKey = k; tie = false; }
       else if (n === maxVal && n > 0) { tie = true; }
     });
-    /* 100 / 100 완료 시에는 남은 잔여를 무효표에 보정해 합계가 총 투표 33,293,903표와 딱 맞는다. */
+    /* 100 / 100 완료 시에는 남은 잔여를 무효표에 보정해 합계가 총 투표 33,100,213표와 딱 맞는다. */
     var invConv = (counted === TOTAL_BALLOTS) ? (TOTAL_VOTES - convSum) : convertVotes(c.invalid);
     $("tCountInvalid").textContent = c.invalid + "표";
     $("tPctInvalid").textContent = pct(c.invalid) + "%";
@@ -2472,6 +3382,7 @@ window.PRESIDENT_DATA = (function () {
     c.idx = TOTAL_BALLOTS; c.current = null;
     $("countProgress").textContent = TOTAL_BALLOTS + " / " + TOTAL_BALLOTS;
     updateTally(false);
+    saveRun();
     setTimeout(function () { c.busy = false; finishCount(); }, 230);
   }
   function toggleFast() {
@@ -2488,12 +3399,10 @@ window.PRESIDENT_DATA = (function () {
     } else if (c.autoTimer) {
       clearTimeout(c.autoTimer); c.autoTimer = 0;
     }
+    saveRun();
   }
-  function finishCount() {
+  function finalizeCount() {
     var c = state.count;
-    if (!c || c.done) return;
-    c.done = true;
-    if (c.autoTimer) { clearTimeout(c.autoTimer); c.autoTimer = 0; }
     var player = state.party, rivals = rivalsOf(player);
     var pv = c.counts[player], rv = c.counts[rivals[0]], inv = c.invalid;
     var diff = pv - rv;
@@ -2507,7 +3416,7 @@ window.PRESIDENT_DATA = (function () {
     var convSum = 0;
     var conv = {};
     PARTY_KEYS.forEach(function (k) { conv[k] = convertVotes(c.counts[k]); convSum += conv[k]; });
-    var invConv = TOTAL_VOTES - convSum; /* 잔여 보정 → 합계가 정확히 33,293,903표 */
+    var invConv = TOTAL_VOTES - convSum; /* 잔여 보정 → 합계가 정확히 33,100,213표 */
     var html = "";
     order.forEach(function (k) {
       var n = c.counts[k];
@@ -2519,6 +3428,45 @@ window.PRESIDENT_DATA = (function () {
     setTrays(false);
     sfxWin();
     window.scrollTo(0, 0);
+  }
+  function finishCount() {
+    var c = state.count;
+    if (!c || c.done) return;
+    c.done = true;
+    if (c.autoTimer) { clearTimeout(c.autoTimer); c.autoTimer = 0; }
+    finalizeCount();
+    state.runPhase = "result";
+    saveRun();
+  }
+  function restoreCount(r) {
+    var cc = r.count || {};
+    var counts = {};
+    PARTY_KEYS.forEach(function (k) { counts[k] = Number(cc.counts && cc.counts[k]) || 0; });
+    var idx = Math.max(0, Math.min(TOTAL_BALLOTS, Number(cc.idx) || 0));
+    state.count = { order: String(cc.order || ""), idx: idx, counts: counts, invalid: Number(cc.invalid) || 0, current: null, done: false, fast: false, busy: false, autoTimer: 0, leader: null };
+    if (idx >= TOTAL_BALLOTS) { state.count.done = true; finalizeCount(); showView("count"); return; }
+    $("countMain").hidden = false;
+    $("countResult").hidden = true;
+    $("fastBtn").classList.remove("on");
+    $("fastBtn").setAttribute("aria-pressed", "false");
+    $("fastBtn").textContent = "⚡ 빠른 개표";
+    setTrays(true);
+    $("countProgress").textContent = idx + " / " + TOTAL_BALLOTS;
+    updateTally(true);
+    showView("count");
+    nextBallot();
+    if (cc.fast) toggleFast();
+  }
+  function restoreResult(r) {
+    if (r.count) {
+      var cc = r.count;
+      var counts = {};
+      PARTY_KEYS.forEach(function (k) { counts[k] = Number(cc.counts && cc.counts[k]) || 0; });
+      state.count = { order: String(cc.order || ""), idx: TOTAL_BALLOTS, counts: counts, invalid: Number(cc.invalid) || 0, current: null, done: true, fast: false, busy: false, autoTimer: 0, leader: null };
+    }
+    if (state.count) state.count.done = true;
+    finalizeCount();
+    showView("count");
   }
 
   /* ======================================================================
@@ -2543,19 +3491,23 @@ window.PRESIDENT_DATA = (function () {
   }
   function gotoInaug() {
     $("npName").textContent = state.nick;
-    if ($("flPortraitInaug")) $("flPortraitInaug").innerHTML = portraitSVG("firstlady");
+    if ($("flPortraitInaug")) $("flPortraitInaug").innerHTML = '<img class="photo-avatar" src="' + D.FIRST_LADY.img + '" alt="영부인 ' + D.FIRST_LADY.name + '">';
     if ($("flNameInaug")) $("flNameInaug").textContent = D.FIRST_LADY.name;
     if ($("flLineInaug")) $("flLineInaug").textContent = D.FIRST_LADY.inaugLine;
     buildConfetti();
     showView("inaug");
     sfxFanfare();
+    state.runPhase = "inaug";
+    if (!state.restoring) saveRun("inaug");
   }
 
   /* ======================================================================
-     스토리 엔진
+     스토리 엔진 — 드라마형 비주얼 노벨
      ====================================================================== */
   function cloneStats() { return { app: 50, eco: 50, sec: 50, par: 50 }; }
   function cloneTags() { return { welfare: 0, growth: 0, coop: 0, security: 0, reform: 0, bold: 0, careful: 0 }; }
+
+  var vn = { sceneId: null, scene: null, phase: "", intro: [], idx: 0, react: [], ridx: 0, chosenIdx: null, typing: false, timer: 0, full: "", chars: [], actorImg: "" };
 
   function resolveSceneId(id) {
     if (id === "c1_pledge") return "c1_pledge_" + state.party;
@@ -2569,23 +3521,51 @@ window.PRESIDENT_DATA = (function () {
     }
     return list;
   }
+  function filterBeats(list) {
+    if (!list) return [];
+    return list.filter(function (b) {
+      if (!b.if) return true;
+      for (var k in b.if) { if (Object.prototype.hasOwnProperty.call(b.if, k) && state.flags[k] !== b.if[k]) return false; }
+      return true;
+    });
+  }
+  function sceneBeats(ss) {
+    if (state.martial && ss.martialBeats) return ss.martialBeats;
+    return ss.beats || [];
+  }
+  function tagClass(stamp) {
+    if (stamp === "승인") return "t-win";
+    if (stamp === "반려") return "t-no";
+    if (stamp === "결단") return "t-go";
+    return "t-neu";
+  }
+  function chapterLabel(chIdx) {
+    var ch = D.CHAPTERS[chIdx] || D.CHAPTERS[0];
+    return "제" + ch.no + "장 · " + ch.title;
+  }
 
   function startStory() {
     state.stats = cloneStats();
     state.tags = cloneTags();
+    state.flags = {};
     state.hadLow = false;
     state.martial = false;
     state.constitution = 30;
     state.log = [];
-    state.lastChoice = null;
+    state.playedScenes = [];
+    state.lastChoice = null; state.lastChoiceIdx = null;
     state.currentSceneId = null;
     state.awaiting = false;
+    vn.phase = ""; vn.scene = null; vn.sceneId = null; vn.typing = false;
+    state.runPhase = "chapter";
     enterChapter(0);
   }
   function enterChapter(chIdx) {
     state.chapter = chIdx;
+    state.currentSceneId = null;
     var ch = D.CHAPTERS[chIdx];
     var list = chapterSceneIds(chIdx);
+    stopTyping(); vn.typing = false; vn.phase = "";
     $("sceneBox").hidden = true;
     $("chapterCard").hidden = false;
     $("ccKicker").textContent = "제" + ch.no + "장";
@@ -2599,6 +3579,8 @@ window.PRESIDENT_DATA = (function () {
     $("ccList").innerHTML = li;
     renderHud();
     showView("story");
+    state.runPhase = "chapter";
+    if (!state.restoring) saveRun("chapter");
   }
   function renderHud(deltas) {
     var box = $("storyHud");
@@ -2610,43 +3592,14 @@ window.PRESIDENT_DATA = (function () {
       if (deltas && deltas[st.key] > 0) cls += " up";
       if (deltas && deltas[st.key] < 0) cls += " down";
       html += '<div class="' + cls + '" data-stat="' + st.key + '">' +
-        '<div class="st-top"><span class="st-name"><span class="st-ic">' + st.icon + '</span> ' + st.name + '</span><span class="st-ic">' + (v <= 20 ? "" : "") + '</span></div>' +
-        '<div class="st-val">' + v + '</div>' +
-        '<div class="st-bar"><i style="width:' + v + '%"></i></div>' +
+        '<span class="st-top"><span class="st-name"><span class="st-ic">' + st.icon + '</span>' + st.name + '</span><span class="st-val">' + v + '</span></span>' +
+        '<span class="st-bar"><i style="width:' + v + '%"></i></span>' +
         (v <= 20 ? '<span class="st-badge">위기</span>' : "") +
         '</div>';
     });
     box.innerHTML = html;
   }
-  function tagClass(stamp) {
-    if (stamp === "승인") return "t-win";
-    if (stamp === "반려") return "t-no";
-    if (stamp === "결단") return "t-go";
-    return "t-neu";
-  }
-  function showScene(sceneId) {
-    state.currentSceneId = sceneId;
-    var ss = D.SCENES[sceneId];
-    var who = ss.who || D.PERSONS[ss.speaker];
-    var ch = D.CHAPTERS[ss.ch - 1];
-    var list = chapterSceneIds(ss.ch - 1);
-    var idx = list.indexOf(sceneId);
-    $("chapterCard").hidden = true;
-    $("sceneBox").hidden = false;
-    $("newsCard").hidden = true;
-    $("deltaRow").hidden = true;
-    $("deltaRow").innerHTML = "";
-    $("choices").hidden = false;
-    $("sceneChapter").textContent = "제" + ch.no + "장 · " + ch.title;
-    $("sceneProg").textContent = (idx + 1) + " / " + list.length;
-    $("portrait").innerHTML = portraitSVG(ss.speaker);
-    $("speakerName").textContent = who.name;
-    $("speakerRole").textContent = who.role;
-    $("sceneTitle").textContent = ss.title;
-    var lines = (sceneId === "c4_after" && state.martial && ss.linesMartial) ? ss.linesMartial : ss.lines;
-    $("dialog").innerHTML = lines.map(function (l) { return "<p>" + l + "</p>"; }).join("");
-
-    /* 수습 조언 — 지표가 20 이하이면 다음 장면에 추가 대사 */
+  function renderAdvisor() {
     var lowKey = null, lowVal = 999;
     D.STATS.forEach(function (st) { if (state.stats[st.key] <= 20 && state.stats[st.key] < lowVal) { lowVal = state.stats[st.key]; lowKey = st.key; } });
     var adv = $("advisor");
@@ -2655,35 +3608,213 @@ window.PRESIDENT_DATA = (function () {
       D.STATS.forEach(function (st) { if (st.key === lowKey) stName = st.name; });
       adv.hidden = false;
       adv.innerHTML = "<b>수습 조언 · " + stName + " " + state.stats[lowKey] + "</b>" + D.ADVISOR_TIPS[lowKey];
+    } else { adv.hidden = true; adv.innerHTML = ""; }
+  }
+
+  /* ---------- 화자 / 배우 / 표정 ---------- */
+  function speakerOf(who, as, scene) {
+    if (who === "me") return { name: state.nick + " 대통령", role: "한빛 공화국 대통령", img: "", kind: "me" };
+    if (who === "narr") return { name: "", role: "", img: "", kind: "narr" };
+    var p = D.PERSONS[who] || D.PERSONS.chief;
+    if (!as && scene && scene.as && who === scene.speaker) as = scene.as;
+    return { name: (as && as.name) || p.name, role: (as && as.role) || p.role, img: (as && as.img) || p.img, kind: who };
+  }
+  function setActor(who, as, mood) {
+    var actor = $("vnActor");
+    mood = D.MOODS[mood] ? mood : "neutral";
+    var sp = speakerOf(who, as, vn.scene);
+    var img = sp.img || "";
+    var prevWho = actor.getAttribute("data-who");
+    var prevImg = actor.getAttribute("data-img") || "";
+    var changed = prevWho !== who || prevImg !== img;
+    actor.setAttribute("data-who", who);
+    actor.setAttribute("data-mood", mood);
+    actor.setAttribute("data-img", img);
+    var frame = $("portrait");
+    if (who === "narr") {
+      frame.innerHTML = "";
+    } else if (who === "me") {
+      if (changed || !frame.querySelector(".vn-emblem")) frame.innerHTML = '<div class="vn-emblem">' + EMBLEM_SVG + '</div>';
+    } else if (img) {
+      if (changed || !frame.querySelector("img")) {
+        frame.innerHTML = '<img class="vn-photo" src="' + img + '" alt="' + sp.name + ' 초상">';
+      }
+    }
+    var chip = $("vnMoodChip");
+    chip.hidden = (who === "narr");
+    chip.textContent = (D.MOODS[mood] || D.MOODS.neutral).label;
+    chip.setAttribute("data-mood", mood);
+    $("vnMoodInline").textContent = "";
+    if (changed) {
+      actor.classList.remove("enter"); void actor.offsetWidth; actor.classList.add("enter");
+      frame.classList.remove("mood-bounce"); void frame.offsetWidth; frame.classList.add("mood-bounce");
     } else {
-      adv.hidden = true; adv.innerHTML = "";
+      frame.classList.remove("mood-bounce"); void frame.offsetWidth; frame.classList.add("mood-bounce");
+    }
+  }
+
+  /* ---------- 타자기 대사 ---------- */
+  function stopTyping() { if (vn.timer) { clearTimeout(vn.timer); vn.timer = 0; } }
+  function finishTyping() {
+    stopTyping();
+    vn.typing = false;
+    $("vnLine").textContent = vn.full;
+    $("dialog").classList.remove("typing");
+    $("vnNext").hidden = false;
+  }
+  function typeLine(text, instant) {
+    stopTyping();
+    vn.full = text || "";
+    vn.chars = Array.from(vn.full);
+    var el = $("vnLine");
+    $("vnNext").hidden = true;
+    $("dialog").classList.add("typing");
+    if (instant) { el.textContent = vn.full; vn.typing = false; $("dialog").classList.remove("typing"); $("vnNext").hidden = false; return; }
+    el.textContent = "";
+    vn.typing = true;
+    var i = 0;
+    vn.timer = setTimeout(function step() {
+      if (!vn.typing) return;
+      i++;
+      el.textContent = vn.chars.slice(0, i).join("");
+      if (i >= vn.chars.length) { finishTyping(); return; }
+      vn.timer = setTimeout(step, 20);
+    }, 16);
+  }
+  function showBeat(b, instant, as) {
+    var sp = speakerOf(b.who, as, vn.scene);
+    setActor(b.who, as, b.mood || "neutral");
+    $("speakerName").textContent = sp.name;
+    $("speakerRole").textContent = sp.role || "";
+    var dlg = $("dialog");
+    dlg.classList.toggle("narr", b.who === "narr");
+    dlg.classList.toggle("me", b.who === "me");
+    $("vnNext").hidden = true;
+    typeLine(b.text, instant);
+  }
+  function beatAs(b) {
+    if (b.who === "me" || b.who === "narr" || b.as) return b.as || null;
+    if (vn.scene && vn.scene.as && b.who === vn.scene.speaker) return vn.scene.as;
+    return null;
+  }
+  function updateSkipBtn() {
+    var show = (vn.phase === "intro");
+    $("skipDialogueBtn").hidden = !show;
+    $("skipDialogueBtn").disabled = !show;
+  }
+  function showDelta(eff) {
+    var dhtml = "";
+    D.STATS.forEach(function (st) {
+      var d = Number(eff[st.key]) || 0;
+      var cls = d > 0 ? "pos" : d < 0 ? "neg" : "zero";
+      var sign = d > 0 ? "+" : (d < 0 ? "−" : "±");
+      dhtml += '<span class="delta-chip ' + cls + '">' + st.icon + ' ' + st.name + ' ' + sign + Math.abs(d) + '</span>';
+    });
+    $("deltaRow").innerHTML = dhtml;
+    $("deltaRow").hidden = false;
+  }
+
+  /* ---------- 장면 표시 ---------- */
+  function showScene(sceneId, opts) {
+    opts = opts || {};
+    var ss = D.SCENES[sceneId];
+    if (!ss) return;
+    state.currentSceneId = sceneId;
+    if (state.playedScenes.indexOf(sceneId) < 0) state.playedScenes.push(sceneId);
+    var ch = D.CHAPTERS[ss.ch - 1];
+    var list = chapterSceneIds(ss.ch - 1);
+    var idx = list.indexOf(sceneId);
+    vn.sceneId = sceneId; vn.scene = ss; vn.chosenIdx = null; vn.ridx = 0; vn.idx = 0;
+    vn.intro = filterBeats(sceneBeats(ss));
+    vn.react = [];
+    stopTyping(); vn.typing = false;
+
+    $("chapterCard").hidden = true;
+    $("sceneBox").hidden = false;
+    $("newsCard").hidden = true;
+    $("choices").hidden = true; $("choices").innerHTML = "";
+    $("deltaRow").hidden = true; $("deltaRow").innerHTML = "";
+    $("vnStage").classList.remove("choosing");
+    $("sceneChapter").textContent = chapterLabel(ss.ch - 1);
+    $("sceneProg").textContent = (idx >= 0 ? idx + 1 : 1) + " / " + list.length;
+    $("vnLocation").textContent = ss.place || "";
+    $("sceneTitle").textContent = ss.title || "";
+    setBackground(ss.bg || "office", ss.weather || "", !!ss.alert);
+    if (state.view !== "story") showView("story");
+    renderAdvisor();
+    renderHud();
+    state.awaiting = false;
+
+    var r = opts.restore || null;
+    if (r) {
+      if (r.inNews || r.inReaction) {
+        var cIdx = (typeof r.chosenIdx === "number") ? r.chosenIdx : 0;
+        var choice = ss.choices[cIdx] || ss.choices[0];
+        vn.chosenIdx = cIdx; state.lastChoice = choice; state.lastChoiceIdx = cIdx;
+        vn.react = filterBeats(choice.react || []);
+        vn.ridx = Math.max(0, Math.min(vn.react.length - 1, Number(r.reactionIdx) || 0));
+        showDelta(choice.eff);
+        if (vn.react.length) showBeat(vn.react[vn.ridx], true, beatAs(vn.react[vn.ridx]));
+        if (r.inNews) { vn.phase = "news"; showNewsCard(choice); }
+        else { vn.phase = "react"; }
+        updateSkipBtn();
+        return;
+      }
+      if (r.inChoice) {
+        vn.phase = "intro";
+        vn.idx = Math.max(0, vn.intro.length - 1);
+        if (vn.intro.length) showBeat(vn.intro[vn.idx], true, beatAs(vn.intro[vn.idx]));
+        enterChoice(true);
+        return;
+      }
+      vn.phase = "intro";
+      vn.idx = Math.max(0, Math.min(vn.intro.length - 1, Number(r.beatIdx) || 0));
+      if (vn.intro.length) showBeat(vn.intro[vn.idx], true, beatAs(vn.intro[vn.idx]));
+      else enterChoice(true);
+      updateSkipBtn();
+      return;
     }
 
-    var chtml = "";
-    var letters = ["가", "나", "다"];
-    ss.choices.forEach(function (c, i) {
-      chtml += '<button type="button" class="choice" data-idx="' + i + '">' +
-        '<span class="ch-no">' + letters[i] + '</span>' +
-        '<span class="ch-txt">' + c.label + '</span>' +
-        '<span class="ch-tag ' + tagClass(c.stamp) + '">' + c.stamp + '</span>' +
-        '</button>';
-    });
-    $("choices").innerHTML = chtml;
-    var btns = $("choices").querySelectorAll(".choice");
-    for (var i = 0; i < btns.length; i++) {
-      btns[i].addEventListener("click", function () { choose(parseInt(this.getAttribute("data-idx"), 10)); });
-    }
-    state.awaiting = true;
-    renderHud();
+    vn.phase = "intro";
+    if (vn.intro.length) showBeat(vn.intro[0], false, beatAs(vn.intro[0]));
+    else enterChoice();
+    updateSkipBtn();
+    state.runPhase = "story";
+    if (!state.restoring) saveRun("story");
     window.scrollTo(0, 0);
   }
+
+  function enterChoice(silent) {
+    var ss = vn.scene; if (!ss) return;
+    vn.phase = "choice";
+    state.awaiting = true;
+    var html = "";
+    var letters = ["가", "나", "다"];
+    ss.choices.forEach(function (c, i) {
+      html += '<button type="button" class="choice vn-choice" data-idx="' + i + '" style="--i:' + i + '">' +
+        '<span class="ch-no">' + letters[i] + '</span>' +
+        '<span class="ch-body"><span class="ch-say">“' + c.say + '”</span>' +
+        '<span class="ch-meta"><span class="ch-tag ' + tagClass(c.stamp) + '">' + c.stamp + '</span>' +
+        '<span class="ch-hint">' + (c.hint || "") + '</span></span></span></button>';
+    });
+    $("choices").innerHTML = html;
+    var btns = $("choices").querySelectorAll(".choice");
+    for (var i = 0; i < btns.length; i++) btns[i].addEventListener("click", function () { choose(parseInt(this.getAttribute("data-idx"), 10)); });
+    $("choices").hidden = false;
+    $("vnStage").classList.add("choosing");
+    $("vnNext").hidden = true;
+    updateSkipBtn();
+    if (!silent && !state.restoring) saveRun();
+  }
+
   function choose(idx) {
-    if (!state.awaiting) return;
-    state.awaiting = false;
-    var ss = D.SCENES[state.currentSceneId];
+    if (vn.phase !== "choice" || !state.awaiting) return;
+    var ss = vn.scene;
     var c = ss.choices[idx];
     if (!c) return;
-    state.lastChoice = c;
+    state.awaiting = false;
+    vn.chosenIdx = idx;
+    state.lastChoice = c; state.lastChoiceIdx = idx;
     var deltas = {};
     D.STATS.forEach(function (st) {
       var d = Number(c.eff[st.key]) || 0;
@@ -2693,32 +3824,80 @@ window.PRESIDENT_DATA = (function () {
       if (nv <= 20) state.hadLow = true;
     });
     if (c.tags) c.tags.forEach(function (t) { state.tags[t] = (state.tags[t] || 0) + 1; });
+    if (c.flag) { for (var k in c.flag) if (Object.prototype.hasOwnProperty.call(c.flag, k)) state.flags[k] = c.flag[k]; }
     if (c.martial) state.martial = true;
     if (typeof c.constitution === "number") state.constitution = c.constitution;
-    state.log.push({ scene: state.currentSceneId, idx: idx, label: c.label, deltas: deltas });
+    state.log.push({ scene: state.currentSceneId, idx: idx, label: c.say, deltas: deltas, flag: c.flag || null });
 
     renderHud(deltas);
-    $("choices").hidden = true;
-    var dhtml = "";
-    D.STATS.forEach(function (st) {
-      var d = deltas[st.key];
-      var cls = d > 0 ? "pos" : d < 0 ? "neg" : "zero";
-      var sign = d > 0 ? "+" : (d < 0 ? "−" : "±");
-      dhtml += '<span class="delta-chip ' + cls + '">' + st.icon + ' ' + st.name + ' ' + sign + Math.abs(d) + '</span>';
-    });
-    $("deltaRow").innerHTML = dhtml;
-    $("deltaRow").hidden = false;
-
-    /* 결재 도장 쾅 */
+    $("choices").hidden = true; $("choices").innerHTML = "";
+    $("vnStage").classList.remove("choosing");
+    showDelta(c.eff);
     playStamp(c.stamp);
 
-    /* 다음 날 한빛일보 1면 */
-    setTimeout(function () {
-      $("newsHeadline").textContent = c.news.h;
-      $("newsSub").textContent = c.news.s;
-      $("newsCard").hidden = false;
-      try { $("newsCard").scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
-    }, 360);
+    vn.phase = "react";
+    vn.react = filterBeats(c.react || []);
+    vn.ridx = 0;
+    updateSkipBtn();
+    if (vn.react.length) showBeat(vn.react[0], false, beatAs(vn.react[0]));
+    else showNews();
+    if (!state.restoring) saveRun();
+  }
+
+  function onDialogTap() {
+    if (state.view !== "story" || $("sceneBox").hidden || !$("newsCard").hidden) return;
+    if (vn.phase === "intro") {
+      if (vn.typing) { finishTyping(); return; }
+      vn.idx++;
+      if (vn.idx < vn.intro.length) { sfxLine(); showBeat(vn.intro[vn.idx], false, beatAs(vn.intro[vn.idx])); if (!state.restoring) saveRun(); }
+      else { enterChoice(); }
+    } else if (vn.phase === "react") {
+      if (vn.typing) { finishTyping(); return; }
+      vn.ridx++;
+      if (vn.ridx < vn.react.length) { sfxLine(); showBeat(vn.react[vn.ridx], false, beatAs(vn.react[vn.ridx])); if (!state.restoring) saveRun(); }
+      else { showNews(); }
+    }
+  }
+  function skipDialogue() {
+    if (state.view !== "story" || $("sceneBox").hidden) return;
+    if (vn.phase !== "intro") return;
+    sfxClick();
+    stopTyping(); vn.typing = false;
+    if (vn.intro.length) { vn.idx = vn.intro.length - 1; showBeat(vn.intro[vn.idx], true, beatAs(vn.intro[vn.idx])); }
+    enterChoice();
+  }
+  function showNews() {
+    vn.phase = "news";
+    updateSkipBtn();
+    var c = state.lastChoice;
+    if (!c) return;
+    showNewsCard(c);
+    if (!state.restoring) saveRun();
+  }
+  function showNewsCard(c) {
+    $("newsHeadline").textContent = c.news.h;
+    $("newsSub").textContent = c.news.s;
+    $("newsCard").hidden = false;
+    $("newsCard").classList.remove("up"); void $("newsCard").offsetWidth; $("newsCard").classList.add("up");
+  }
+  function nextAfterNews() {
+    if (vn.phase !== "news") return;
+    sfxClick();
+    var c = state.lastChoice;
+    $("newsCard").hidden = true;
+    if (c && c.next) { showScene(c.next); return; }
+    advanceScene();
+  }
+  function advanceScene() {
+    var list = chapterSceneIds(state.chapter);
+    var idx = list.indexOf(state.currentSceneId);
+    if (idx >= 0 && idx < list.length - 1) {
+      showScene(list[idx + 1]);
+    } else if (state.chapter < D.CHAPTERS.length - 1) {
+      enterChapter(state.chapter + 1);
+    } else {
+      finishEnding();
+    }
   }
   var stampTimers = [];
   function playStamp(text) {
@@ -2734,23 +3913,6 @@ window.PRESIDENT_DATA = (function () {
       layer.classList.add("hide");
       stampTimers.push(setTimeout(function () { layer.classList.remove("hide"); }, 300));
     }, 880));
-  }
-  function nextAfterNews() {
-    sfxClick();
-    var c = state.lastChoice;
-    if (c && c.next) { showScene(c.next); return; }
-    advanceScene();
-  }
-  function advanceScene() {
-    var list = chapterSceneIds(state.chapter);
-    var idx = list.indexOf(state.currentSceneId);
-    if (idx >= 0 && idx < list.length - 1) {
-      showScene(list[idx + 1]);
-    } else if (state.chapter < D.CHAPTERS.length - 1) {
-      enterChapter(state.chapter + 1);
-    } else {
-      finishEnding();
-    }
   }
 
   /* ======================================================================
@@ -2803,6 +3965,9 @@ window.PRESIDENT_DATA = (function () {
     save.plays = (Number(save.plays) || 0) + 1;
     writeSave();
     storeSet(K_NICKC, "0"); /* 임기를 마쳤다 — 다음 도전은 후보 이름을 새로 정한다 */
+    /* 완주 → 진행 중 임기 저장 삭제(클린 초기화) */
+    removeRun();
+    state.runPhase = null;
     state.resultFull = res;
     renderEnding(res, isNew);
     renderBook();
@@ -2816,6 +3981,14 @@ window.PRESIDENT_DATA = (function () {
         });
       } catch (e) {}
     }
+  }
+  /* 퇴임식 여운 대화 — 앞 선택(flags)을 서하윤이 콕 집어 회수한다 */
+  function retireLadyBeats() {
+    var list = filterBeats(D.FIRST_LADY.retireBeats || []);
+    var conds = list.filter(function (b) { return !!b.if; }).slice(0, 2);
+    var last = list.length ? list[list.length - 1] : null;
+    if (last && conds.indexOf(last) < 0) conds.push(last);
+    return conds;
   }
   function renderEnding(res, isNew) {
     var s = res.stats;
@@ -2835,14 +4008,19 @@ window.PRESIDENT_DATA = (function () {
       statHtml += '<div class="end-stat' + (v <= 20 ? " low" : "") + '"><span class="n">' + st.icon + ' ' + st.name + '</span><div class="b"><i style="width:' + v + '%"></i></div><b>' + v + '</b></div>';
     });
     var fl = D.FIRST_LADY;
+    var rb = retireLadyBeats();
+    var retireHtml = "";
+    rb.forEach(function (b) {
+      retireHtml += '<div class="rs-line-row" data-mood="' + (b.mood || "neutral") + '"><b>' + fl.name + '</b><span>' + b.text + '</span></div>';
+    });
     var html =
       '<div class="retire-stage">' +
         '<div class="rs-kicker">퇴임식 · 제21대 한빛 공화국</div>' +
         '<div class="rs-row">' +
           '<div class="rs-plate"><span class="rs-plate-top">한빛 공화국 대통령 집무실</span><b>' + state.nick + ' 대통령</b></div>' +
-          '<div class="rs-fl"><div class="rs-fl-pic">' + portraitSVG("firstlady") + '</div><span>영부인 ' + fl.name + '</span></div>' +
+          '<div class="rs-fl"><div class="rs-fl-pic"><img class="photo-avatar" src="' + fl.img + '" alt="영부인 ' + fl.name + '"></div><span>영부인 ' + fl.name + '</span></div>' +
         '</div>' +
-        '<p class="rs-line">' + fl.retireLine + '</p>' +
+        '<div class="rs-dialog" id="flRetireDialog">' + retireHtml + '</div>' +
       '</div>' +
       '<div class="end-head"><span class="kicker">임기를 마치며</span><h2>5년의 임기를 마치고<br>국민 앞에 서 있습니다</h2></div>' +
       '<div class="grade-wrap">' +
@@ -2869,8 +4047,8 @@ window.PRESIDENT_DATA = (function () {
       '<div class="end-actions"><button id="replayBtn" class="btn gold big" type="button">다시 출마하기</button></div>' +
       '<div class="how-note">다음 도전에서는 새 후보 이름(2~3글자)을 정할 수 있어요.<br>이 게임의 국가·정당·인물·사건은 모두 가상입니다.</div>';
     $("endingScroll").innerHTML = html;
-    var rb = $("replayBtn");
-    if (rb) rb.addEventListener("click", replay);
+    var rbtn = $("replayBtn");
+    if (rbtn) rbtn.addEventListener("click", replay);
   }
   function renderBook() {
     var grid = $("bookGrid");
@@ -2887,6 +4065,8 @@ window.PRESIDENT_DATA = (function () {
   function replay() {
     sfxClick();
     var was = window.PRESIDENT_WEB && window.PRESIDENT_WEB.onReplay;
+    removeRun();
+    state.runPhase = null;
     resetRun();
     if (typeof was === "function") { try { was(); } catch (e) {} }
     /* 다시 출마하기 → 먼저 후보 이름을 새로 정한다 */
@@ -2897,11 +4077,14 @@ window.PRESIDENT_DATA = (function () {
     openNickModal();
   }
   function resetRun() {
-    state.party = null; state.stats = null; state.tags = null;
+    state.party = null; state.stats = null; state.tags = null; state.flags = {};
     state.hadLow = false; state.martial = false; state.constitution = 30;
     state.chapter = 0; state.currentSceneId = null; state.awaiting = false;
-    state.lastChoice = null; state.result = null; state.count = null;
-    state.log = []; state.resultFull = null;
+    state.lastChoice = null; state.lastChoiceIdx = null; state.result = null; state.count = null;
+    state.log = []; state.playedScenes = []; state.resultFull = null; state.voteDone = false;
+    state.runPhase = null; state.pendingRun = null;
+    stopTyping(); vn.typing = false; vn.phase = ""; vn.scene = null; vn.sceneId = null;
+    vn.intro = []; vn.react = []; vn.idx = 0; vn.ridx = 0; vn.chosenIdx = null;
     cancelAnimationFrame(voteAnim.raf);
     for (var i = 0; i < voteTimers.length; i++) clearTimeout(voteTimers[i]);
     voteTimers = [];
@@ -2927,6 +4110,9 @@ window.PRESIDENT_DATA = (function () {
     $("nickInput").addEventListener("input", function () { $("nickError").textContent = ""; });
     $("nickInput").addEventListener("compositionend", function () { $("nickError").textContent = ""; });
 
+    $("resumeGo").addEventListener("click", onResumeGo);
+    $("resumeNew").addEventListener("click", onResumeNew);
+
     $("howBtn").addEventListener("click", function () { sfxClick(); updateSoundUI(); openModal("howModal"); });
     $("bookBtn").addEventListener("click", function () { sfxClick(); renderBook(); openModal("bookModal"); });
     $("soundBtn").addEventListener("click", function () { setSound(!save.sound); });
@@ -2939,7 +4125,7 @@ window.PRESIDENT_DATA = (function () {
     var modals = document.querySelectorAll(".modal");
     for (var m = 0; m < modals.length; m++) {
       modals[m].addEventListener("click", function (e) {
-        if (e.target === this && this.id !== "nickModal") this.classList.remove("open");
+        if (e.target === this && this.id !== "nickModal" && this.id !== "resumeModal") this.classList.remove("open");
       });
     }
 
@@ -2957,6 +4143,13 @@ window.PRESIDENT_DATA = (function () {
       showScene(list[0]);
     });
     $("nextAfterNews").addEventListener("click", nextAfterNews);
+
+    /* 대화창 탭 → 타자기 완성/다음 대사, 키보드(Enter·Space)도 지원 */
+    $("dialog").addEventListener("click", onDialogTap);
+    $("dialog").addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onDialogTap(); }
+    });
+    $("skipDialogueBtn").addEventListener("click", function (e) { e.stopPropagation(); skipDialogue(); });
   }
 
   /* ======================================================================
@@ -2972,6 +4165,13 @@ window.PRESIDENT_DATA = (function () {
     bindEvents();
     updateSoundUI();
     renderBook();
+    /* 진행 중 임기가 있으면 이어하기 카드를 먼저 보여 준다 (load 시점에 저장 쓰기 금지) */
+    var run = readRun();
+    if (run && runValid(run)) {
+      state.pendingRun = run;
+      openResumeModal(run);
+      return;
+    }
     /* 첫 진입과 임기 종료 후: 후보 이름 입력 → 확정 → 정당 선택.
        K_NICKC("1")는 이번 도전의 이름을 이미 정했다는 뜻이고, 퇴임식에서 풀린다. */
     var nick = sanitizeNick(storeGet(K_NICK) || "");
@@ -2993,6 +4193,12 @@ window.PRESIDENT_DATA = (function () {
     getNickProblem: nickProblem,
     randomNick: randomNick,
     getCountOrder: function () { return state.count ? state.count.order : ""; },
+    getCountState: function () { var c = state.count; return c ? { idx: c.idx, counts: c.counts, invalid: c.invalid, fast: c.fast, done: c.done } : null; },
+    getFlags: function () { return JSON.parse(JSON.stringify(state.flags || {})); },
+    getStats: function () { return state.stats ? { app: state.stats.app, eco: state.stats.eco, sec: state.stats.sec, par: state.stats.par } : null; },
+    getVnState: function () { return { phase: vn.phase, idx: vn.idx, ridx: vn.ridx, introLen: vn.intro.length, reactLen: vn.react.length, sceneId: vn.sceneId, chosenIdx: vn.chosenIdx, typing: vn.typing, text: vn.full }; },
+    getRunPhase: function () { return state.runPhase; },
+    getSave: function () { return { endings: save.endings.slice(), bestScore: save.bestScore, bestGrade: save.bestGrade, plays: save.plays, sound: save.sound }; },
     TOTAL_BALLOTS: TOTAL_BALLOTS,
     TOTAL_VOTES: TOTAL_VOTES,
     getRegions: function () { return REGIONS; },
