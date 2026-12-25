@@ -1,14 +1,14 @@
 /* ==========================================================================
-   내가 대통령이라면 — 단독 서비스 워커 (president-v7 · 네트워크 우선)
+   내가 대통령이라면 — 단독 서비스 워커 (president-v8 · 네트워크 우선)
    - scope: ./games/president/ 안에서만 동작 (피키 오락실 SW와 캐시·범위 분리)
-   - 모든 캐시 조회는 president-v7 캐시 안에서만 한다.
+   - 모든 캐시 조회는 president-v8 캐시 안에서만 한다.
    - 활성화 시 같은 앱의 구버전 캐시(president-*)는 통째로 삭제하고,
      다른 앱 캐시에 섞여 들어간 /games/president/ 범위 항목만 골라 정리한다.
    - 설치 시 핵심 파일 프리캐시 → 오프라인에서도 앱 열림
    - 페이지 이동·앱 코드(index.html, manifest): 네트워크 우선
    - 이미지(icons/*, portraits/*): 캐시 우선
    ========================================================================== */
-const CACHE_NAME = "president-v7";
+const CACHE_NAME = "president-v8";
 const SCOPE = self.registration.scope;
 const SCOPE_PATH = new URL(SCOPE).pathname;
 
