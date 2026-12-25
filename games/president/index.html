@@ -1142,6 +1142,71 @@ body[data-view="story"] .view{ min-height:0; }
 .retire-stage.arrest-ending::before, .retire-stage.arrest-ending::after{ background:repeating-linear-gradient(90deg, rgba(30,30,42,.95) 0 6px, rgba(64,64,84,.95) 6px 11px); }
 .retire-stage.arrest-ending{ background:radial-gradient(120% 90% at 50% 0%, #3a1e2a 0%, #1b1626 55%, #0d0c14 100%); }
 
+
+/* ======================================================================
+   v7 — 대화극(내 대사 버블 · 전화/문자 알림 배너) · 시즌 파일럿
+   ====================================================================== */
+.vn-alert{
+  position:absolute; left:50%; top:74px; z-index:11; transform:translateX(-50%);
+  width:max-content; max-width:calc(100% - 18px);
+  display:flex; align-items:center; gap:8px; padding:8px 11px; border-radius:14px;
+  background:linear-gradient(180deg, rgba(24,34,60,.97), rgba(12,18,36,.98));
+  border:1.5px solid rgba(238,208,138,.7);
+  box-shadow:0 10px 24px rgba(2,6,16,.55), 0 0 0 1px rgba(0,0,0,.3);
+  pointer-events:none;
+}
+.vn-alert[hidden]{ display:none; }
+.vn-alert[data-kind="call"]{
+  border-color:#ff9a84;
+  background:linear-gradient(180deg, rgba(64,24,22,.97), rgba(32,12,14,.98));
+  animation:alertCallIn .4s cubic-bezier(.2,1.3,.4,1) both;
+}
+.vn-alert[data-kind="sms"]{
+  border-color:#9fc0ff;
+  background:linear-gradient(180deg, rgba(22,32,60,.97), rgba(12,18,36,.98));
+  animation:alertSmsIn .38s cubic-bezier(.2,1.3,.4,1) both;
+}
+.vn-alert-ic{ font-size:20px; line-height:1; flex-shrink:0; }
+.vn-alert[data-kind="call"] .vn-alert-ic{ animation:ringShake .5s ease-in-out .1s 3 both; }
+.vn-alert-body{ display:flex; flex-direction:column; gap:1px; min-width:0; }
+.vn-alert-body b{ font-size:12px; font-weight:800; color:#ffe6ad; letter-spacing:-.1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.vn-alert[data-kind="call"] .vn-alert-body b{ color:#ffd3c6; }
+.vn-alert-body span{ font-size:12px; line-height:1.42; color:#e6ecfb; font-weight:600; word-break:keep-all; }
+@keyframes alertCallIn{ from{ opacity:0; transform:translateX(-50%) translateY(-12px) scale(.94); } to{ opacity:1; transform:translateX(-50%) translateY(0) scale(1); } }
+@keyframes alertSmsIn{ from{ opacity:0; transform:translateX(-50%) translateY(-10px); } to{ opacity:1; transform:translateX(-50%) translateY(0); } }
+@keyframes ringShake{ 0%,100%{ transform:rotate(0); } 20%{ transform:rotate(-14deg); } 40%{ transform:rotate(12deg); } 60%{ transform:rotate(-8deg); } 80%{ transform:rotate(6deg); } }
+
+/* 선택한 내 대사가 먼저 뜨는 ‘내 한마디’ 버블 */
+.vn-dialog.me{
+  background:linear-gradient(180deg, #3b2f16, #211807);
+  border-color:#f4d27e;
+  box-shadow:0 10px 22px rgba(3,6,16,.55), 0 0 0 2px rgba(244,210,126,.28), inset 0 1px 0 rgba(255,255,255,.12);
+}
+.vn-dialog.me .vn-nameplate b{ color:#ffe3a0; }
+.vn-dialog.me .vn-line{ color:#fff3d2; font-weight:700; }
+.vn-dialog.me::before{
+  content:"💬 내 한마디"; position:absolute; right:10px; top:-11px; font-size:10px; font-weight:800; color:#2a1c04;
+  background:linear-gradient(180deg,#f6dd98,#dfb757); border-radius:99px; padding:2px 8px; box-shadow:0 2px 6px rgba(0,0,0,.35);
+}
+
+.party-pilot{
+  align-self:center; margin:4px auto 2px; text-align:center;
+  font-size:11.5px; font-weight:700; color:#f2e6c8;
+  background:rgba(15,23,44,.55); border:1px solid rgba(238,208,138,.35); border-radius:99px; padding:5px 12px;
+}
+.party-pilot[hidden]{ display:none; }
+.party-pilot b{ color:#ffe3a0; }
+.season-pilot{
+  font-size:11.5px; font-weight:700; color:#7a5a14; background:#fbf3df; border:1px solid #e0c98f;
+  border-radius:99px; padding:7px 12px; text-align:center; margin:0 0 8px;
+}
+.season-pilot b{ color:#5a3d08; }
+@media (min-width:700px){
+  .vn-alert{ top:72px; padding:9px 14px; }
+  .vn-alert-body b{ font-size:13px; }
+  .vn-alert-body span{ font-size:13px; }
+}
+
 /* 웹 PWA 전용 보강 */
 .end-rank-wrap{ display:flex; flex-direction:column; gap:8px; margin-top:2px; }
 .end-rank-wrap .rank-my{ margin-top:0; background:#f6eeda; border:1px solid #dcccab; border-radius:12px; padding:8px 10px; }
@@ -1170,6 +1235,7 @@ body[data-view="story"] .view{ min-height:0; }
         <p>세 당 모두 저마다의 소망과 고민을 안고 있어요. 정답은 없습니다 — 당신의 결재로 만들어 가세요.</p>
       </div>
       <div class="party-list" id="partyList"></div>
+      <div class="party-pilot" id="partyPilot" hidden></div>
       <div class="party-foot">이 게임의 국가·정당·인물·사건은 모두 가상이며, 실제 정치와 아무 관련이 없습니다.</div>
     </section>
 
@@ -1526,6 +1592,10 @@ body[data-view="story"] .view{ min-height:0; }
             <span class="vn-chip vn-prog" id="sceneProg">1 / 3</span>
             <button id="skipDialogueBtn" class="vn-skip" type="button" aria-label="대사 건너뛰고 바로 선택">⏩ 대사 바로 결정</button>
           </div>
+          <div class="vn-alert" id="vnAlert" hidden aria-live="polite">
+            <span class="vn-alert-ic" id="vnAlertIcon" aria-hidden="true">📞</span>
+            <span class="vn-alert-body"><b id="vnAlertLabel"></b><span id="vnAlertSub"></span></span>
+          </div>
           <div class="vn-location" id="vnLocation"></div>
           <div class="vn-actor-wrap" id="vnActorWrap">
             <div class="vn-actor" id="vnActor" data-who="chief" data-mood="neutral">
@@ -1614,7 +1684,7 @@ body[data-view="story"] .view{ min-height:0; }
         <div class="how-step"><span class="how-no">1</span><div><b>당일투표</b><p>아침 6시부터 저녁 6시까지, 투명 투표함에 한 표씩 차오릅니다.</p></div></div>
         <div class="how-step"><span class="how-no">2</span><div><b>수개표</b><p>대표 표본 100장(1장 ≈ 44.1만 표 환산, 총 투표 44,133,617표)을 한 장씩 펼쳐 보고, 3개 정당·무효표 트레이로 직접 분류합니다.</p></div></div>
         <div class="how-step"><span class="how-no">3</span><div><b>취임식</b><p>당선 확정 후 봄 햇살의 취임식 광장에서 <b>취임 선서</b> → 배우자의 귓속말과 <b>취임사 첫 마디</b> 선택 → <b>임기 명패</b> 순서로 진행됩니다.</p></div></div>
-        <div class="how-step"><span class="how-no">4</span><div><b>드라마형 5장 스토리</b><p>취임 첫 100일부터 마지막 해까지 17~18개 장면. 대화창을 탭해 대사를 넘기고, 대통령의 한마디를 세 가지 중에서 고릅니다.</p></div></div>
+        <div class="how-step"><span class="how-no">4</span><div><b>드라마형 5장 스토리 — 매 판 새 사건</b><p>취임 첫 100일부터 마지막 해까지, 매 판 다른 사건 12~14개 장면이 랜덤으로 펼쳐집니다. 대화창을 탭해 대사를 넘기고, 대통령의 실제 대사 세 가지 중에서 고르세요. 앞 선택은 나중에 부메랑으로 되돌아옵니다!</p></div></div>
       </div>
       <div class="how-box" style="background:#eef4fb;border-color:#b9cfe6">
         <b>💾 이어하기</b>
@@ -1630,7 +1700,7 @@ body[data-view="story"] .view{ min-height:0; }
       </div>
       <div class="how-box noquit">
         <b>조기퇴임은 없어요!</b>
-        <p>어떤 선택을 하셔도 임기 5년을 끝까지 완주합니다. 결과는 퇴임식에서 S~D 등급과 8가지 엔딩으로 정리됩니다.</p>
+        <p>어떤 선택을 하셔도 임기 5년을 끝까지 완주합니다. 결과는 퇴임식에서 S~D 등급과 12가지 엔딩으로 정리됩니다.</p>
       </div>
       <div class="how-sound">
         <span>🔊 효과음</span>
@@ -1659,7 +1729,7 @@ body[data-view="story"] .view{ min-height:0; }
   <div id="bookModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="bookTitle">
     <div class="modal-card">
       <button class="modal-close" data-close="bookModal" type="button" aria-label="닫기">✕</button>
-      <h2 id="bookTitle" class="modal-title">📖 엔딩 도감 <span id="bookCount" class="book-count">0 / 9</span></h2>
+      <h2 id="bookTitle" class="modal-title">📖 엔딩 도감 <span id="bookCount" class="book-count">0 / 12</span></h2>
       <div class="book-grid" id="bookGrid"></div>
       <div class="book-note">임기를 마치면 엔딩이 하나씩 도감에 영구 저장됩니다.</div>
     </div>
@@ -1706,6 +1776,7 @@ window.PRESIDENT_DATA = (function () {
       color: "#0f6e7d",
       tone: "진보 · 분배·복지",
       slogan: "함께 나누는 나라, 모두의 평등",
+      line: "복지와 노동이 먼저입니다",
       values: ["복지", "분배", "공공성", "노동 보호"],
       worry: "재정 부담이 커지고 규제가 늘 수 있어요. 기업의 활력이 둔화될 수 있다는 고민도 함께 안고 있습니다.",
       pledges: [
@@ -1723,6 +1794,7 @@ window.PRESIDENT_DATA = (function () {
       color: "#9e2a45",
       tone: "보수 · 성장·자유시장",
       slogan: "힘차게 성장하는 나라, 자유로운 내일",
+      line: "시장과 성장이 먼저입니다",
       values: ["성장", "감세", "자유시장", "규제 완화"],
       worry: "양극화가 깊어지고 복지가 줄 수 있어요. 개혁 과정에서 사회 갈등이 커질 수 있다는 고민도 함께 안고 있습니다.",
       pledges: [
@@ -1740,6 +1812,7 @@ window.PRESIDENT_DATA = (function () {
       color: "#b88414",
       tone: "중도 · 협치·실용",
       slogan: "한 걸음씩, 함께 가는 실용 정치",
+      line: "실용과 협치가 먼저입니다",
       values: ["협치", "실용", "재정 균형", "현안 타결"],
       worry: "선명한 색이 옅어 지지층이 흩어질 수 있어요. 양쪽 모두에게 실망을 줄 수 있다는 고민도 함께 안고 있습니다.",
       pledges: [
@@ -1792,6 +1865,15 @@ window.PRESIDENT_DATA = (function () {
       { if: { inauguralTone: "unity" }, mood: "smile", text: "취임식 날 ‘어느 편이든 모두 같은 한빛 국민’이라던 첫 마디… 그 한마디에 광장이 조용해졌잖아요. 5년 내내 그 말을 지켰어요." },
       { if: { inauguralTone: "livelihood" }, mood: "smile", text: "‘식탁과 월급부터’라던 취임사 첫 마디, 기억나요? 그날 광장에서 아저씨 아주머니들이 제일 먼저 박수를 쳤어요." },
       { if: { inauguralTone: "principle" }, mood: "neutral", text: "‘흔들리지 않는 원칙의 나라’… 그 첫 마디가 5년을 지탱한 기둥이었어요." },
+      { if: { finalMemo: "sorry" }, mood: "neutral", text: "당신이 남긴 그 한 줄… ‘미안하다’고. 나는 그 종이를 내가 보관할게요." },
+      { if: { finalMemo: "people" }, mood: "smile", text: "‘국민부터 보라’던 그 메모… 참 당신답네요. 그 한 줄이 당신의 5년이에요." },
+      { if: { finalMemo: "warn" }, mood: "worried", text: "‘나처럼 되지 마라’고 쓰던 당신 얼굴… 아직도 잊히지 않아요." },
+      { if: { cover_up: "yes" }, mood: "worried", text: "그때 덮으라고 하셨던 그 일… 당신이 밤마다 뒤척이던 이유였죠. 나는 알고 있었어요." },
+      { if: { honest: "yes" }, mood: "smile", text: "정면으로 받아 치던 그날들, 나는 무서웠는데… 국민은 박수를 쳤더라고요." },
+      { if: { leak: "yes" }, mood: "neutral", text: "그때 흘린 말 한 줄… 당신이 조용히 웃던 얼굴이 아직 기억나요." },
+      { if: { deal: "yes" }, mood: "neutral", text: "그 사람들하고 손잡던 날, 당신 웃음이 이상했어요. 그런 얼굴 처음 봤어요." },
+      { if: { protect_spouse: "yes" }, mood: "smile", text: "가족을 앞에 세워 막아 주던 그날… 아이들이 아직도 그걸 기억해요." },
+      { if: { ruthless: "yes" }, mood: "worried", text: "사람을 자르던 그 밤들… 당신은 다 기억하겠죠. 나는 그게 걱정돼요." },
       { if: { martialLaw: "yes" }, mood: "worried", text: "그 계엄의 밤… 나는 아직도 그날 텔레비전 소리를 기억해요. 당신이 무너지지 않아서 다행이에요." },
       { if: { martialLaw: "no" }, mood: "smile", text: "국경 사태가 터졌던 날, 당신이 흔들리지 않고 절차를 지키는 걸 보며… 참 자랑스러웠어요." },
       { if: { firstLadyRole: "active" }, mood: "smile", text: "해외 순방에서 당신 옆에 서던 날들, 이제는 추억이 되었네요. 정말 많이 다녔죠." },
@@ -1919,1004 +2001,23 @@ window.PRESIDENT_DATA = (function () {
     { id: "crisis", icon: "🔥", name: "위기를 넘긴 결단가", desc: "위기가 왔을 때 흔들리지 않고 헌법과 국민 곁을 지켰어요. 가장 어두운 밤을 지나 새벽을 열었습니다." },
     { id: "pioneer", icon: "🧭", name: "논쟁 속의 개척자", desc: "누구도 가 보지 않은 길을 먼저 걸었어요. 논쟁은 많았지만, 나라는 한 걸음 앞으로 나아갔습니다." },
     { id: "lesson", icon: "📚", name: "교훈을 남긴 임기", desc: "부족함이 있었지만, 그 실수는 다음 임기의 거울이 됩니다. 역사는 냉정하게, 그러나 끝까지 임기를 기록했습니다." },
-    { id: "arrest", icon: "⚖️", name: "법의 심판 (부정선거 · 구속)", desc: "부정선거로 얻은 권좌는 오래가지 못했습니다. 집계 조작 지시 녹취가 폭로되고 특검 수사 끝에 체포·구속된 임기 — 역사는 이 일을 오래 기억할 것입니다." }
+    { id: "arrest", icon: "⚖️", name: "법의 심판 (부정선거 · 구속)", desc: "부정선거로 얻은 권좌는 오래가지 못했습니다. 집계 조작 지시 녹취가 폭로되고 특검 수사 끝에 체포·구속된 임기 — 역사는 이 일을 오래 기억할 것입니다." },
+    { id: "kingmaker", icon: "🃏", name: "밀실의 제왕", desc: "룸 안의 거래, 종이 한 장의 밀약 — 보이지 않는 손으로 판을 짰어요. 국회는 움직였지만, 그 모든 문은 닫힌 방에서 열렸습니다." },
+    { id: "clean", icon: "🕊️", name: "투명한 승부사", desc: "숨길 수 있었던 것을 매번 먼저 꺼내 보였어요. 아팠지만, ‘저 사람은 덮지 않는다’는 말이 5년의 재산이 되었습니다." },
+    { id: "spin", icon: "🎭", name: "여론의 연출가", desc: "흘리고, 뒤집고, 다시 흘렸어요. 국민의 눈길을 판 위에 올려놓는 데는 누구보다 능했던 임기였습니다." }
   ];
 
   /* 대사 한 줄 헬퍼: B(화자, 표정, 대사, 조건flags) */
-  function B(who, mood, text, cond) {
-    var o = { who: who, mood: mood, text: text };
-    if (cond) o.if = cond;
-    return o;
-  }
+  var CHAPTERS = [{"no": 1, "title": "취임 첫 100일 · 비밀이 움직인다", "sub": "새벽의 집무실. 첫 말 한마디가 5년을 흔든다.", "scenes": ["ep_open_memo", "ep_open_bug", "ep_open_spy", "ep1_video", "ep1_spousefriend", "ep1_solo_protest", "ep1_usb", "ep1_midnight_call", "ep1_presser"]}, {"no": 2, "title": "의회와 뒷방 · 거래의 대가", "sub": "불 꺼진 방, 웃는 얼굴, 꺼진 전화기.", "scenes": ["ep2_room_deal", "ep2_rebellion", "ep2_spee_phones", "ep2_hacker", "ep2_prosecutor_leak", "ep2_square"]}, {"no": 3, "title": "균열과 유혹 · 가까이 있는 적", "sub": "가장 가까운 곳에서 칼이 온다.", "scenes": ["ep3_chairman", "ep3_deepfake", "ep3_family", "ep3_inside_job", "ep3_celebrity_drug", "ep3_newtown_land", "ep3_mayor", "epB_cover", "epB_deal", "epB_ruthless"]}, {"no": 4, "title": "벼랑 끝 · 국가의 밤", "sub": "국경 너머, 새벽 세 시의 전화.", "scenes": ["ep4_drone", "ep4_cyber", "ep4_virus", "ep4_defector", "ep4_interpreter", "ep4_ally"]}, {"no": 5, "title": "마지막 계단 · 심판의 날", "sub": "남길 것인가, 덮을 것인가.", "scenes": ["ep5_successor", "ep5_archive", "ep5_comeback", "ep5_lastnight", "epB_leak", "epB_honest", "epB_spouse"]}];
 
-  /* ------------------------------------------------------------------
-     스토리 — 5장 · 17~18장면 (제4장 비상계엄 선택 시 후속 장면 자동 연결)
-     모든 장면 choices.length === 3
-     ------------------------------------------------------------------ */
-  var CHAPTERS = [
-    {
-      no: 1,
-      title: "취임과 첫 100일",
-      sub: "새벽의 집무실, 첫 결재가 5년의 방향을 정합니다.",
-      scenes: ["c1_cabinet", "c1_pledge", "c1_press"]
-    },
-    {
-      no: 2,
-      title: "예산안과 의회 협상",
-      sub: "숫자 한 줄에 국민의 하루가 걸려 있습니다.",
-      scenes: ["c2_budget", "c2_opp", "c2_petition"]
-    },
-    {
-      no: 3,
-      title: "경제와 민생의 파도",
-      sub: "장바구니 앞에서 말은 필요 없습니다.",
-      scenes: ["c3_price", "c3_energy", "c3_region", "c3_firstlady"]
-    },
-    {
-      no: 4,
-      title: "외교와 안보의 시험대",
-      sub: "국경 너머의 결정이 국민의 밤을 좌우합니다.",
-      scenes: ["c4_trade", "c4_disaster", "c4_crisis", "c4_after"]
-    },
-    {
-      no: 5,
-      title: "임기 마지막 해와 역사 평가",
-      sub: "5년의 마지막 페이지, 역사는 국민의 기억에 남습니다.",
-      scenes: ["c5_speech", "c5_heritage", "c5_reform"]
-    }
-  ];
+  /* v7 랜덤 편성 풀 — 매 판 장마다 새 에피소드를 뽑는다 (32 정규 + 계엄 후속 1 + 부메랑 6) */
+  var POOLS = {"open": ["ep_open_memo", "ep_open_bug", "ep_open_spy"], "ch1": ["ep1_video", "ep1_spousefriend", "ep1_solo_protest", "ep1_usb", "ep1_midnight_call", "ep1_presser"], "ch2": ["ep2_room_deal", "ep2_rebellion", "ep2_spee_phones", "ep2_hacker", "ep2_prosecutor_leak", "ep2_square"], "ch3": ["ep3_chairman", "ep3_deepfake", "ep3_family", "ep3_inside_job", "ep3_celebrity_drug", "ep3_newtown_land", "ep3_mayor"], "ch4Core": "ep4_drone", "ch4": ["ep4_cyber", "ep4_virus", "ep4_defector", "ep4_interpreter", "ep4_ally"], "ch5": ["ep5_successor", "ep5_archive", "ep5_comeback", "ep5_lastnight"]};
 
-  var SCENES = {
+  var BOOMERANGS = [{"id": "epB_cover", "flag": "cover_up", "chapter": 3}, {"id": "epB_deal", "flag": "deal", "chapter": 3}, {"id": "epB_ruthless", "flag": "ruthless", "chapter": 3}, {"id": "epB_leak", "flag": "leak", "chapter": 5}, {"id": "epB_honest", "flag": "honest", "chapter": 5}, {"id": "epB_spouse", "flag": "protect_spouse", "chapter": 5}];
 
-    /* =================================================================
-       제1장 — 취임과 첫 100일
-       ================================================================= */
-    c1_cabinet: {
-      ch: 1, bg: "office", place: "대통령 집무실 · 취임 첫날 아침", speaker: "chief",
-      title: "첫 내각, 누구의 얼굴을 세울까",
-      beats: [
-        B("chief", "smile", "어제 취임식 날 첫 마디, ‘어느 편이든 모두 같은 한빛 국민’ — 그 한 문장이 여야 회의실 공기를 꽤 바꿔 놓았습니다.", { inauguralTone: "unity" }),
-        B("chief", "smile", "어제 취임식 날 첫 마디, ‘식탁과 월급부터’ — 오늘 아침부터 장바구니와 월급날 얘기가 먼저 나옵니다.", { inauguralTone: "livelihood" }),
-        B("chief", "neutral", "어제 취임식 날 첫 마디, ‘흔들리지 않는 원칙의 나라’ — 안보·법치 라인의 어깨가 한결 펴졌습니다.", { inauguralTone: "principle" }),
-        B("chief", "smile", "대통령님, 아침입니다. 창밖 햇살이 벌써 집무실까지 들어왔네요. 취임 첫날이에요."),
-        B("chief", "neutral", "국민은 오늘 첫 내각 명단을 보며 새 정부의 얼굴을 읽습니다. 세 갈래 안이 책상 위에 올라와 있습니다."),
-        B("chief", "worried", "지지층은 ‘약속대로’를, 기업계는 ‘신호’를, 야당은 ‘협치’를 보고 있어요. 셋 다 만족시킬 방법은 없습니다."),
-        B("me", "neutral", "첫인상은 한 번뿐이지… 어느 쪽으로 가야 하지?")
-      ],
-      choices: [
-        {
-          say: "현장에서 뛰어 본 사람들로 채웁시다. 복지와 노동의 목소리를 내각 전면에 세우겠습니다.",
-          hint: "현장 · 복지", stamp: "승인", tags: ["welfare", "coop"], flag: { cabinetStyle: "field" },
-          eff: { app: 5, eco: -3, sec: -1, par: 3 },
-          react: [
-            B("chief", "smile", "명단은 이미 준비해 두었습니다. 첫 번째 이름은 오래전부터 현장에서 기다려 온 사람입니다."),
-            B("chief", "worried", "다만 기업계에서는 ‘규제 강화 신호’라며 벌써부터 숟가락을 놓고 있습니다.")
-          ],
-          news: { h: "‘현장 출신 내각’ 출범… 복지·노동 목소리 커진다", s: "노동·시민단체는 환영했지만, 기업계는 ‘규제 강화 신호’라며 긴장했다." }
-        },
-        {
-          say: "실력과 도덕성을 갖춘 분들로 초당적으로 꾸립시다. 야당이 추천한 인사도 받겠습니다.",
-          hint: "초당적 내각", stamp: "절충", tags: ["coop"], flag: { cabinetStyle: "bipartisan" },
-          eff: { app: 4, eco: -2, sec: -1, par: 6 },
-          react: [
-            B("chief", "smile", "야당이 놀라겠네요. 국회 환영 분위기를 만들어 보겠습니다."),
-            B("chief", "worried", "다만 당내 핵심 지지층은 ‘정체성이 흐려진다’며 벌써 술렁입니다.")
-          ],
-          news: { h: "‘초당적 내각’ 출범… 야당 인사도 일부 합류", s: "국회는 환영했지만, 당내 핵심 지지층은 ‘정체성이 흐려진다’며 우려를 나타냈다." }
-        },
-        {
-          say: "외부 전문가와 경영인으로 실용 내각을 짭시다. 결과로 증명하겠습니다.",
-          hint: "실용 · 전문성", stamp: "결단", tags: ["reform", "growth"], flag: { cabinetStyle: "pro" },
-          eff: { app: -1, eco: 7, sec: 1, par: -4 },
-          react: [
-            B("chief", "neutral", "과감합니다. 시장은 바로 반가워할 겁니다."),
-            B("chief", "worried", "복지·노동 현장에서는 ‘목소리가 빠졌다’며 반발할 겁니다.")
-          ],
-          news: { h: "‘실용 내각’ 파격… 전문가·기업인 전진 배치", s: "개혁 드라이브에 대한 기대와 함께, ‘복지·노동 현장의 목소리가 빠졌다’는 지적도 나왔다." }
-        }
-      ]
-    },
+  var EPISODES = ["ep_open_memo", "ep_open_bug", "ep_open_spy", "ep1_video", "ep1_spousefriend", "ep1_solo_protest", "ep1_usb", "ep1_midnight_call", "ep1_presser", "ep2_room_deal", "ep2_rebellion", "ep2_spee_phones", "ep2_hacker", "ep2_prosecutor_leak", "ep2_square", "ep3_chairman", "ep3_deepfake", "ep3_family", "ep3_inside_job", "ep3_celebrity_drug", "ep3_newtown_land", "ep3_mayor", "ep4_drone", "ep4_cyber", "ep4_virus", "ep4_defector", "ep4_interpreter", "ep4_ally", "ep5_successor", "ep5_archive", "ep5_comeback", "ep5_lastnight"];
 
-    c1_pledge_left: {
-      ch: 1, bg: "office", place: "대통령 집무실 · 취임 이틀 차", speaker: "econ",
-      title: "1호 공약 ‘전 국민 무상 돌봄’, 언제부터?",
-      beats: [
-        B("econ", "neutral", "대통령님, 1호 공약 ‘공공의료·돌봄 확대’가 첫 시험대입니다. 취임 이틀째인데 벌써 숫자가 저를 찾아옵니다."),
-        B("econ", "worried", "전 국민 무상 돌봄이면 연 20조 원이 넘습니다. 한꺼번에 하면 세입이 못 따라오고, 늦추면 약속이 흐려집니다."),
-        B("econ", "serious", "재정은 냉정합니다. 대통령님, 어디서부터 손을 대시겠습니까?"),
-        B("me", "neutral", "환호와 지갑 사이… 어디에 선을 그을까.")
-      ],
-      choices: [
-        {
-          say: "취임 첫해부터 전 국민 무상 돌봄으로 갑시다. 머뭇거리면 국민이 약속을 믿지 않아요.",
-          hint: "전면 시행", stamp: "결단", tags: ["welfare", "bold"], flag: { firstPledge: "bold" },
-          eff: { app: 8, eco: -8, sec: 0, par: 3 },
-          react: [
-            B("econ", "worried", "…각오하셨다는 거군요. 재원 대책은 오늘 밤부터 짜겠습니다. 환호 뒤에 ‘연 20조’ 지적이 따라올 겁니다."),
-            B("econ", "smile", "그래도… 오늘은 국민이 웃겠네요.")
-          ],
-          news: { h: "‘전 국민 무상 돌봄’ 전격 시행… 취임 이틀 만의 단행", s: "국민의 환호 속에 재원 마련 논쟁이 시작됐다. 전문가들은 ‘연 20조 원대 추가 재원’을 지적했다." }
-        },
-        {
-          say: "5년 로드맵대로 갑시다. 취약계층부터 차례로 — 지키는 게 먼저예요.",
-          hint: "단계적 확대", stamp: "승인", tags: ["welfare", "coop"], flag: { firstPledge: "steady" },
-          eff: { app: 6, eco: -3, sec: 0, par: 4 },
-          react: [
-            B("econ", "smile", "무난하지만 가장 단단한 길입니다. 여야 모두 ‘무난한 출발’이라 할 겁니다."),
-            B("econ", "worried", "다만 지지층 일부는 ‘속도가 느리다’며 아쉬워할 겁니다.")
-          ],
-          news: { h: "‘취약계층부터’ 돌봄 확대 로드맵 발표", s: "여야 모두 ‘무난한 출발’이라 평가했으나, 지지층 일부는 ‘속도가 느리다’며 아쉬워했다." }
-        },
-        {
-          say: "재정부터 세웁시다. 시범 지역 세 곳에서 검증하고, 되는 걸 확인한 뒤 늘립시다.",
-          hint: "검증 먼저", stamp: "절충", tags: ["careful"], flag: { firstPledge: "careful" },
-          eff: { app: -4, eco: 6, sec: 0, par: 1 },
-          react: [
-            B("econ", "neutral", "시장은 안도할 겁니다. 재정에도 숨통이 트이죠."),
-            B("econ", "worried", "하지만 ‘공약 후퇴’라는 제목이 붙으면, 당내 지지층이 먼저 술렁입니다.")
-          ],
-          news: { h: "돌봄 확대 ‘시범 지역부터’… 재정 우선 메시지", s: "시장은 안도했지만, 공약 후퇴 논란과 함께 당내 지지층이 술렁였다." }
-        }
-      ]
-    },
-
-    c1_pledge_right: {
-      ch: 1, bg: "office", place: "대통령 집무실 · 취임 이틀 차", speaker: "econ",
-      title: "1호 공약 ‘중소기업·벤처 감세’, 언제부터?",
-      beats: [
-        B("econ", "neutral", "대통령님, 1호 공약 ‘중소기업·벤처 감세’가 첫 시험대입니다. 취임 이틀째인데 벌써 숫자가 저를 찾아옵니다."),
-        B("econ", "worried", "전면 인하로 가면 세입이 먼저 비고, 늦추면 ‘감세 정부’라는 약속이 흐려집니다."),
-        B("econ", "serious", "재정은 냉정합니다. 대통령님, 어디서부터 손을 대시겠습니까?"),
-        B("me", "neutral", "환호와 세입 사이… 어디에 선을 그을까.")
-      ],
-      choices: [
-        {
-          say: "취임 첫해부터 감세로 갑시다. 중소기업과 벤처가 숨을 쉬게 하겠습니다.",
-          hint: "전면 인하", stamp: "결단", tags: ["growth", "bold"], flag: { firstPledge: "bold" },
-          eff: { app: -2, eco: 8, sec: 0, par: -3 },
-          react: [
-            B("econ", "worried", "속전속결이군요. 시장은 환호하겠지만, ‘세입 공백 대책은 있나’라는 반문이 바로 따라옵니다."),
-            B("econ", "smile", "그래도 이만한 신호는 없습니다.")
-          ],
-          news: { h: "‘중소기업·벤처 감세’ 전격 단행… 취임 이틀 만의 속전속결", s: "시장은 환호했지만, ‘세입 공백 대책은 있나’라는 반문이 이어졌다." }
-        },
-        {
-          say: "3년에 걸쳐 단계적으로 갑시다. 투자 실적을 보고 지원을 이어 붙이죠.",
-          hint: "단계적 감세", stamp: "승인", tags: ["growth", "coop"], flag: { firstPledge: "steady" },
-          eff: { app: -1, eco: 6, sec: 0, par: 2 },
-          react: [
-            B("econ", "smile", "실용적인 노선입니다. 여야 모두 ‘무난한 출발’이라 평가할 겁니다."),
-            B("econ", "neutral", "중소기업 단체는 ‘속도가 느리다’며 아쉬워할 수 있어요.")
-          ],
-          news: { h: "‘투자 연계 감세’ 단계 시행… 실용 노선 시동", s: "여야 모두 ‘무난한 출발’이라 평가했으나, 중소기업 단체는 속도가 느리다며 아쉬움을 표했다." }
-        },
-        {
-          say: "감세보다 R&D 세액공제를 늘립시다. 재정 건전성이 먼저입니다.",
-          hint: "선별 지원", stamp: "절충", tags: ["careful"], flag: { firstPledge: "careful" },
-          eff: { app: -3, eco: 4, sec: 0, par: 2 },
-          react: [
-            B("econ", "neutral", "재정에는 분명 도움이 됩니다. 시장도 납득할 겁니다."),
-            B("econ", "worried", "지지층에서는 ‘증세 정부냐’는 비판이 터져 나올 겁니다.")
-          ],
-          news: { h: "‘선별 지원’으로 가닥… 감세 약속 후퇴 논란", s: "재정 안정에는 도움이 된다는 평가가 나왔지만, 지지층에서는 ‘증세 정부냐’는 비판이 터져 나왔다." }
-        }
-      ]
-    },
-
-    c1_pledge_center: {
-      ch: 1, bg: "office", place: "대통령 집무실 · 취임 이틀 차", speaker: "econ",
-      title: "1호 공약 ‘여야 공동 협의체’, 누가 이끌까?",
-      beats: [
-        B("econ", "neutral", "대통령님, 1호 공약 ‘여야 공동 협의체’가 첫 시험대입니다. 취임 이틀째, 양쪽 지도부의 표정이 아직 굳어 있습니다."),
-        B("econ", "worried", "대통령이 힘을 실으면 ‘투명성이 없다’고, 맡기면 ‘지지층이 흔들린다’고 합니다."),
-        B("econ", "serious", "누가 의장을 잡을지가 첫 단추입니다. 어떻게 하시겠습니까?"),
-        B("me", "neutral", "첫 단추를 잘 끼워야 5년이 편하지.")
-      ],
-      choices: [
-        {
-          say: "야당 대표님께 공동 의장직을 먼저 제안하겠습니다. 진심을 보여야 상대도 움직여요.",
-          hint: "공동 의장 제안", stamp: "결단", tags: ["coop", "bold"], flag: { firstPledge: "bold" },
-          eff: { app: 6, eco: -1, sec: 0, par: 8 },
-          react: [
-            B("econ", "worried", "파격입니다. 여론은 기대에 쏠리겠지만, 당내 강성 지지층은 ‘주도권을 넘긴다’며 반발할 겁니다."),
-            B("econ", "smile", "그래도 이 제안을 거절하기는 어려울 겁니다.")
-          ],
-          news: { h: "‘야당에 공동 의장’ 파격 제안… 협치 실험 시작", s: "여론은 기대가 쏠렸지만, 당내 강성 지지층은 ‘주도권을 넘긴다’며 반발했다." }
-        },
-        {
-          say: "제가 직접 의장을 맡아서 30일 안에 첫 합의안을 올리겠습니다. 속도로 보여 주죠.",
-          hint: "30일 시한", stamp: "승인", tags: ["coop"], flag: { firstPledge: "steady" },
-          eff: { app: 5, eco: 1, sec: 0, par: 4 },
-          react: [
-            B("econ", "smile", "현실적인 출발입니다. 국회도 ‘해 보자’는 분위기가 될 겁니다."),
-            B("econ", "worried", "야당은 ‘속도만 내는 쇼’라며 견제할 겁니다.")
-          ],
-          news: { h: "‘30일 합의 시한’ 협의체 출범… 실용 정치 시동", s: "국회는 ‘현실적인 출발’이라 평가했지만, 야당은 ‘속도만 내는 쇼’라며 견제했다." }
-        },
-        {
-          say: "조용히 실무 채널부터 돌려 봅시다. 소리 없이 쌓는 게 결국 이깁니다.",
-          hint: "실무 채널", stamp: "절충", tags: ["careful"], flag: { firstPledge: "careful" },
-          eff: { app: -3, eco: 3, sec: 0, par: 6 },
-          react: [
-            B("econ", "neutral", "협상은 순조롭게 시작될 겁니다. 실무자들이 좋아하겠어요."),
-            B("econ", "worried", "다만 지지층은 ‘선명한 메시지가 없다’며 아쉬워할 겁니다.")
-          ],
-          news: { h: "‘조용한 실무 협의’부터… 속도보다 안정", s: "협상은 순조롭게 시작됐지만, 지지층은 ‘선명한 메시지가 없다’며 아쉬워했다." }
-        }
-      ]
-    },
-
-    c1_press: {
-      ch: 1, bg: "press", place: "대통령실 브리핑룸 · 첫 기자회견", speaker: "press",
-      title: "첫 기자회견, 첫 질문은 ‘인사 검증’",
-      beats: [
-        B("press", "serious", "대통령님, 첫 질문부터 가겠습니다. ‘인사 검증 논란’ — 후보자를 다시 검증해야 한다는 목소리가 높습니다."),
-        B("press", "worried", "방금 후보자 한 분이 언론 보도와 다른 이력을 제출하셨습니다. 오늘 답변 태도가 앞으로 5년, 언론과의 관계를 정합니다."),
-        B("chief", "worried", "대통령님, 취재진 뒤에 플래시가 이미 터지고 있습니다. 짧게, 그러나 분명하게 가시죠."),
-        B("press", "worried", "대통령님, 마지막으로… 개표 집계 관련 익명 제보가 한빛일보에 들어왔습니다. 사실입니까?", { riggedElection: true }),
-        B("me", "neutral", "첫 질문에 무엇을 보여 줄까. 방어인가, 솔직함인가.")
-      ],
-      choices: [
-        {
-          say: "자유 질문을 두 배로 늘리겠습니다. 매주 이 자리에서 정례회견을 하겠습니다.",
-          hint: "정례회견 약속", stamp: "결단", tags: ["coop", "bold"], flag: { pressTone: "open" },
-          eff: { app: 5, eco: -1, sec: -2, par: 1 },
-          react: [
-            B("press", "smile", "매주 정례회견이라니… 취재진은 환영입니다. 질문에 질릴 일은 없겠네요."),
-            B("chief", "worried", "대통령님, 5년 내내 그걸 지키시겠다는 겁니까… 일정표가 벌써 무거워집니다.")
-          ],
-          news: { h: "‘매주 정례회견’ 파격 약속… 언론과의 소통 실험", s: "취재진은 환영했지만, 일각에서는 ‘말보다 성과’라며 우려했다." }
-        },
-        {
-          say: "논란을 정면으로 인정합니다. 후보자 검증을 다시 받겠습니다. 제가 기준부터 세우겠습니다.",
-          hint: "검증 재실시", stamp: "승인", tags: ["coop", "reform"], flag: { pressTone: "own" },
-          eff: { app: 7, eco: 0, sec: 0, par: -2 },
-          react: [
-            B("press", "smile", "…솔직한 첫걸음이네요. 취재진 노트에 그대로 적겠습니다."),
-            B("chief", "worried", "당내에서는 ‘취임 첫날부터 흔들린다’며 불만이 나올 겁니다.")
-          ],
-          news: { h: "‘검증 다시 받겠다’… 첫 기자회견에서 사과", s: "언론은 ‘솔직한 첫걸음’이라 평가했지만, 당내에서는 ‘취임 첫날부터 흔들린다’는 불만이 나왔다." }
-        },
-        {
-          say: "질문은 정책으로 받겠습니다. 세부 검증은 법무 절차에 맡기죠.",
-          hint: "정책 집중", stamp: "절충", tags: ["careful"], flag: { pressTone: "firm" },
-          eff: { app: -5, eco: 2, sec: 1, par: 4 },
-          react: [
-            B("press", "serious", "‘질문은 정책으로’… 잘 들었습니다. 그런데 그 말, 5년 뒤에도 하실 수 있겠습니까?"),
-            B("chief", "neutral", "정부는 메시지에 집중할 수 있습니다. 다만 내일 1면은 ‘답변 회피’일 겁니다.")
-          ],
-          news: { h: "‘질문은 정책으로’… 기자회견 45분 만에 종료", s: "정부는 메시지 집중을 강조했으나, 언론은 ‘답변 회피’라고 비판했다." }
-        }
-      ]
-    },
-
-    /* =================================================================
-       제2장 — 예산안과 의회 협상
-       ================================================================= */
-    c2_budget: {
-      ch: 2, bg: "assembly", place: "국회 예산결산특별위원회 · 예산 조정 회의", speaker: "econ",
-      title: "야당이 깎아 버린 예산안",
-      beats: [
-        B("econ", "worried", "대통령님, 내년 예산안이 국회 문턱에서 반으로 잘렸습니다. 야당이 민생 예산까지 대폭 삭감했습니다."),
-        B("econ", "serious", "민생 예산은 지켜야 하고, 국회는 설득해야 합니다. 추경으로 우회하는 길도 있습니다."),
-        B("econ", "neutral", "1호 공약을 취임 이틀 만에 밀어붙이셨죠. 그 약속을 지키려면, 이 예산이 꼭 필요합니다.", { firstPledge: "bold" }),
-        B("econ", "neutral", "1호 공약을 5년 로드맵으로 잡으셨죠. 첫 단추가 바로 이 예산입니다.", { firstPledge: "steady" }),
-        B("econ", "neutral", "1호 공약도 ‘검증부터’라며 속도를 줄이셨죠. 이번엔 국회에 확실히 보여 줘야 합니다.", { firstPledge: "careful" }),
-        B("me", "neutral", "국회를 누르고 갈까, 손을 잡을까, 아니면 재정의 체면을 챙길까.")
-      ],
-      choices: [
-        {
-          say: "국민께 직접 호소하겠습니다. 그리고 추경으로 민생 예산을 되살리겠습니다.",
-          hint: "대국민 호소 · 추경", stamp: "결단", tags: ["welfare", "bold"], flag: { budgetChoice: "appeal" },
-          eff: { app: 6, eco: 1, sec: 0, par: -5 },
-          react: [
-            B("econ", "worried", "여론은 뜨거울 겁니다. 다만 야당은 ‘국회를 겁박한다’며 예산 심의 중단을 선언할 겁니다."),
-            B("opp", "serious", "대통령이 텔레비전에 나와 국회를 압박하는 겁니까? 그런 방식이라면 문은 닫혀 있습니다.")
-          ],
-          news: { h: "‘민생 예산 사수’… 대통령 직접 호소·추경 편성", s: "여론은 뜨거웠지만, 야당은 ‘국회를 겁박한다’며 예산 심의 중단을 선언했다." }
-        },
-        {
-          say: "야당 안을 일부 받아들입시다. 규모를 줄이고, 협상장으로 돌아갑니다.",
-          hint: "부분 수용", stamp: "절충", tags: ["coop"], flag: { budgetChoice: "compromise" },
-          eff: { app: -3, eco: -2, sec: 0, par: 8 },
-          react: [
-            B("econ", "neutral", "국회 문은 다시 열릴 겁니다. 예산은 무사히 통과하겠죠."),
-            B("econ", "worried", "다만 정책 지지층은 ‘국정 동력이 꺾였다’며 아쉬워할 겁니다.")
-          ],
-          news: { h: "‘한 걸음 양보’… 예산안 극적 타결", s: "국회는 문을 다시 열었지만, 정책 지지층은 ‘국정 동력이 꺾였다’며 아쉬워했다." }
-        },
-        {
-          say: "삭감은 받아들이겠습니다. 대신 세출 구조조정과 감세로 재정을 지키겠습니다.",
-          hint: "재정 건전성", stamp: "승인", tags: ["growth", "careful"], flag: { budgetChoice: "accept" },
-          eff: { app: -4, eco: 5, sec: 0, par: 2 },
-          react: [
-            B("econ", "neutral", "시장은 안도할 겁니다. 재정 건전성에 방점을 찍었으니까요."),
-            B("econ", "worried", "민생 단체는 ‘복지 후퇴’라며 반발할 겁니다.")
-          ],
-          news: { h: "‘재정 건전성’ 우선… 예산안 원안 수용", s: "시장은 안도했지만, 민생 단체는 ‘복지 후퇴’라며 반발했다." }
-        }
-      ]
-    },
-
-    c2_opp: {
-      ch: 2, bg: "assembly", place: "국회 대표회의실 · 야당 대표 회동", speaker: "opp",
-      title: "야당 대표, 첫 회동의 조건",
-      beats: [
-        B("opp", "neutral", "대통령님, 첫 회동 약속은 간단합니다. 조건이 하나, 둘, 셋… 늘어나죠."),
-        B("opp", "serious", "국정 조사, 정책 협의기구, 민생 예산 증액. 이 셋 없이는 아무것도 약속드릴 수 없습니다."),
-        B("chief", "worried", "대통령님, 저 조건을 다 들어주면 정부 동력이 묶일 수 있습니다. 하지만 거절하면 협치는 물 건너갑니다."),
-        B("me", "neutral", "상대는 협상가다. 무엇을 내주고 무엇을 지킬까.")
-      ],
-      choices: [
-        {
-          say: "국정 조사와 정책 협의기구, 민생 예산 증액 — 전격 합의하겠습니다.",
-          hint: "전격 합의", stamp: "승인", tags: ["welfare", "coop"], flag: { oppositionDeal: "coop" },
-          eff: { app: 3, eco: -3, sec: -1, par: 8 },
-          react: [
-            B("opp", "smile", "…오늘 처음으로 대통령의 눈을 제대로 봤습니다. 국회가 움직이겠습니다."),
-            B("chief", "worried", "정부 내에서는 ‘발목이 잡히는 것 아니냐’는 우려가 벌써 나옵니다.")
-          ],
-          news: { h: "‘정책 협의기구’ 전격 출범… 여야 협치 시동", s: "국회가 움직이기 시작했지만, 정부 내에서는 ‘발목 잡히는 것 아니냐’는 우려가 나왔다." }
-        },
-        {
-          say: "현안 예산과 입법 패키지로 맞교환합시다. 서로 얻어 가는 거죠.",
-          hint: "맞교환", stamp: "절충", tags: ["coop"], flag: { oppositionDeal: "trade" },
-          eff: { app: 0, eco: 3, sec: -2, par: 5 },
-          react: [
-            B("opp", "neutral", "실리적인 거래군요. 좋습니다. 다만 통상·안보 현안은 뒤로 밀리겠습니다."),
-            B("chief", "neutral", "양측 모두 ‘서로 얻었다’고 평가할 겁니다.")
-          ],
-          news: { h: "‘예산·입법 맞교환’… 실리 협상 타결", s: "양측 모두 ‘서로 얻었다’고 평가했지만, 통상·안보 현안은 뒤로 밀렸다." }
-        },
-        {
-          say: "감세와 규제 완화를 조건으로 예산 처리 협조를 부탁드리겠습니다.",
-          hint: "감세 · 규제 패키지", stamp: "결단", tags: ["growth", "coop"], flag: { oppositionDeal: "growth" },
-          eff: { app: -2, eco: 4, sec: 0, par: 3 },
-          react: [
-            B("opp", "worried", "복지 예산은 어디로 갔는지 묻는 목소리가 제 지역구에서 먼저 들릴 겁니다. 그래도… 기업계는 반기겠죠."),
-            B("chief", "neutral", "예산안에 실마리가 보입니다.")
-          ],
-          news: { h: "‘감세·규제 패키지’ 맞교환… 예산안 실마리", s: "기업계는 반겼지만, ‘복지 예산은 어디로 갔나’라는 지적이 나왔다." }
-        }
-      ]
-    },
-
-    c2_petition: {
-      ch: 2, bg: "market", place: "한빛 전통시장 · 국민 청원 현장 간담회", speaker: "citizen",
-      title: "30만 명의 청원 — 전세 사기 피해자들",
-      beats: [
-        B("citizen", "serious", "대통령님, 30만 명이 서명한 청원을 들고 직접 왔습니다. 전세 사기로 가족이 길거리에 나앉았습니다."),
-        B("citizen", "worried", "여기 시장 상인들도 다 세 들어 살고 계세요. 이분들 얘기 좀 들어 보셨어요?"),
-        B("chief", "worried", "대통령님, 청원 서명 수가 지금도 늘고 있습니다. 국민은 첫 반응을 보고 있습니다."),
-        B("me", "neutral", "저 눈빛을 뻔히 보면서 못 본 척할 수는 없다.")
-      ],
-      choices: [
-        {
-          say: "특별법을 만들겠습니다. 피해 회복 자금은 국가가 전액 보전하겠습니다.",
-          hint: "특별법 · 전액 보전", stamp: "결단", tags: ["welfare", "bold"], flag: { petitionAnswer: "special" },
-          eff: { app: 9, eco: -6, sec: 0, par: 2 },
-          react: [
-            B("citizen", "smile", "…정말입니까? 지금 이분들 다 들었죠? 어머니, 들으셨어요?"),
-            B("chief", "worried", "재정 부담과 ‘도덕적 해이’ 우려가 바로 따라옵니다. 그래도 피해자들은 눈물로 환영할 겁니다.")
-          ],
-          news: { h: "‘전세 사기 전액 보전’ 특별법 추진", s: "피해자들은 눈물로 환영했지만, 재정 부담과 ‘도덕적 해이’ 우려가 제기됐다." }
-        },
-        {
-          say: "긴급 주거 지원부터 하겠습니다. 특별법은 여야가 함께 만듭시다.",
-          hint: "긴급 지원 + 공동 입법", stamp: "절충", tags: ["welfare", "coop"], flag: { petitionAnswer: "dual" },
-          eff: { app: 5, eco: -2, sec: 0, par: 5 },
-          react: [
-            B("citizen", "neutral", "신속함도, 절차도 챙기셨네요. 다만… 피해자 일부는 ‘또 미루는 것 아니냐’고 할 겁니다."),
-            B("chief", "neutral", "여야 공동 발의로 가면 국회 통과는 빠를 겁니다.")
-          ],
-          news: { h: "‘긴급 주거 지원’부터… 특별법은 여야 공동 추진", s: "신속성과 절차를 모두 챙겼다는 평가지만, 피해자 일부는 ‘또 미루는 것 아니냐’고 했다." }
-        },
-        {
-          say: "책임은 임대인과 중개업자에게 묻겠습니다. 시장 질서부터 바로잡겠습니다.",
-          hint: "책임자 처벌", stamp: "반려", tags: ["growth", "careful"], flag: { petitionAnswer: "market" },
-          eff: { app: -6, eco: 4, sec: 0, par: -1 },
-          react: [
-            B("citizen", "serious", "…대통령님, 시장 질서가 아니라 저희는 오늘 당장 잘 곳이 없습니다."),
-            B("chief", "worried", "청원은 ‘미흡’ 평가를 받을 겁니다. 시장 원칙에는 맞지만요.")
-          ],
-          news: { h: "‘책임자 처벌 먼저’… 청원은 ‘미흡’ 평가", s: "시장 원칙에 맞는다는 평가와 함께, 청원인들은 ‘정부가 외면했다’며 반발했다." }
-        }
-      ]
-    },
-
-    /* =================================================================
-       제3장 — 경제와 민생의 파도
-       ================================================================= */
-    c3_price: {
-      ch: 3, bg: "market", place: "새벽 전통시장 · 장바구니 물가 현장", speaker: "econ",
-      title: "두 달 연속 오른 장바구니",
-      beats: [
-        B("econ", "worried", "대통령님, 장바구니 물가가 두 달 연속 올랐습니다. 대출 이자는 사상 최고 수준입니다."),
-        B("econ", "serious", "주거와 물가, 어디에 먼저 손을 대시겠습니까? 새벽 시장에 나와 보시니 말이 다르게 들리시죠?"),
-        B("citizen", "worried", "아이고, 대통령님… 무 한 개가 4천 원인데, 이거 오늘 아침 밥상 어떡하냐니까요."),
-        B("press", "serious", "대통령님, 5년 전 첫 기자회견에서 ‘질문은 정책으로’라고 하셨죠. 오늘 시장의 ‘정책’은 무 한 개 사기 어려운 가격입니다.", { pressTone: "firm" }),
-        B("press", "neutral", "매주 정례회견, 다음 질문입니다. ‘매주 오셨는데 물가는 왜 안 내려오나요?’", { pressTone: "open" }),
-        B("press", "neutral", "첫 기자회견에서 ‘검증 다시 받겠다’고 하셨죠. 오늘은 물가 앞에서 같은 용기를 보여 주실 수 있습니까?", { pressTone: "own" }),
-        B("econ", "neutral", "취임 이틀 만에 1호 공약을 전면 시행하셨죠. 그 기세를 물가에도 써 주십시오.", { firstPledge: "bold" }),
-        B("me", "neutral", "정책은 서류에서 나오지 않는다. 이 사람들의 장바구니에서 나와야지.")
-      ],
-      choices: [
-        {
-          say: "전세·월세 상한제를 전면 확대하겠습니다. 공공임대는 긴급 공급합니다.",
-          hint: "상한제 · 공공임대", stamp: "결단", tags: ["welfare", "bold"], flag: { marketPromise: "cap" },
-          eff: { app: 8, eco: -6, sec: 0, par: 2 },
-          react: [
-            B("econ", "worried", "세입자들은 숨을 돌리겠지만, 임대 시장 위축 우려가 바로 올 겁니다."),
-            B("citizen", "smile", "그래도 오늘은 한숨 놓겠습니다. 감사합니다, 대통령님.")
-          ],
-          news: { h: "‘임대료 상한 전면 확대’… 서민 주거 대책 발표", s: "세입자들은 숨을 돌렸지만, 임대 시장 위축 우려와 개발 현장의 반발이 커졌다." }
-        },
-        {
-          say: "유류세와 농산물 관세를 한시적으로 낮추겠습니다. 주거는 공급으로 풉시다.",
-          hint: "세금 · 관세 인하", stamp: "승인", tags: ["growth", "careful"], flag: { marketPromise: "taxcut" },
-          eff: { app: 4, eco: 4, sec: 0, par: -3 },
-          react: [
-            B("econ", "neutral", "장바구니 부담은 당장 줄겠습니다. 다만 재정과 부동산 시장이라는 숙제가 남습니다."),
-            B("citizen", "neutral", "당장은 좋죠… 다음 달에도 이랬으면.")
-          ],
-          news: { h: "‘유류세·관세 한시 인하’… 민생 물가 직접 겨냥", s: "당장의 장바구니 부담은 줄겠지만, 재정과 부동산 시장 불안이라는 숙제가 남았다." }
-        },
-        {
-          say: "금리는 중앙은행에 맡기겠습니다. 대신 취약계층에 맞춤 바우처를 드립시다.",
-          hint: "취약계층 바우처", stamp: "절충", tags: ["welfare", "careful"], flag: { marketPromise: "voucher" },
-          eff: { app: 1, eco: 2, sec: 0, par: 1 },
-          react: [
-            B("econ", "smile", "재정 부담이 작으면서도 표적을 정확히 맞힙니다."),
-            B("citizen", "neutral", "취약계층에겐 도움이 되겠네요. 다만 ‘속 빈 대책’이라는 말도 들릴 겁니다.")
-          ],
-          news: { h: "‘취약계층 맞춤 바우처’… 선별 지원으로 가닥", s: "재정 부담이 작다는 평가지만, ‘속 빈 대책’이라는 야당의 비판도 나왔다." }
-        }
-      ]
-    },
-
-    c3_energy: {
-      ch: 3, bg: "council", place: "국무회의실 · 미래산업 점검회의", speaker: "econ",
-      title: "20년 뒤를 가르는 에너지 전환",
-      beats: [
-        B("econ", "neutral", "대통령님, 오늘 결정이 20년 뒤를 가릅니다. 탄소중립, 에너지 안보, 산업 경쟁력 — 셋이 얽혀 있습니다."),
-        B("econ", "serious", "한 방향으로 속도를 낼지, 두 길을 같이 갈지 정해 주십시오."),
-        B("econ", "neutral", "추경으로 겨우 되살린 예산입니다. 실탄이 넉넉지 않습니다.", { budgetChoice: "appeal" }),
-        B("econ", "neutral", "국회에 양보한 예산, 그 후유증이 아직 남아 있습니다. 올해는 효율로 버텨야 합니다.", { budgetChoice: "compromise" }),
-        B("econ", "neutral", "삭감된 예산으로 일 년을 버텨야 합니다. 큰 지출은 쉽지 않습니다.", { budgetChoice: "accept" }),
-        B("econ", "neutral", "야당과 ‘감세·규제’로 맞교환하셨죠. 산업계의 기대가 큽니다.", { oppositionDeal: "growth" }),
-        B("econ", "neutral", "여야 정책 협의기구가 돌아가고 있죠. 어떤 안이든 국회 통과는 빠를 겁니다.", { oppositionDeal: "coop" }),
-        B("econ", "neutral", "입법 패키지로 맞교환한 자리였죠. 예산만큼은 여야가 서로 챙겨 갑니다.", { oppositionDeal: "trade" }),
-        B("me", "neutral", "속도가 곧 안보다… 어느 길에 걸어 볼까.")
-      ],
-      choices: [
-        {
-          say: "신재생 에너지에 대규모 투자 — 탈탄소 전환 속도전을 시작합시다.",
-          hint: "신재생 속도전", stamp: "결단", tags: ["reform", "bold"], flag: { energyRoute: "green" },
-          eff: { app: 4, eco: -3, sec: -2, par: 1 },
-          react: [
-            B("econ", "worried", "환경단체는 환영할 겁니다. 에너지 업계는 ‘공급 불안과 일자리 충격’을 걱정할 거고요."),
-            B("econ", "neutral", "업계 설득은 제가 직접 뛰겠습니다.")
-          ],
-          news: { h: "‘신재생 대전환’ 속도전 선언", s: "환경단체는 환영했지만, 에너지 업계는 ‘공급 불안과 일자리 충격’을 우려했다." }
-        },
-        {
-          say: "원전과 가스는 유지하면서 안정적인 수급을 우선하겠습니다.",
-          hint: "안정 수급", stamp: "승인", tags: ["growth", "security"], flag: { energyRoute: "stable" },
-          eff: { app: -3, eco: 6, sec: 4, par: -1 },
-          react: [
-            B("econ", "smile", "산업계는 안도할 겁니다. 전력 수급 불안도 잦아들죠."),
-            B("econ", "worried", "환경·지역 단체가 ‘탄소중립 후퇴’라며 반발할 겁니다.")
-          ],
-          news: { h: "‘에너지 안정 수급’ 우선… 현실성에 방점", s: "산업계는 안도했지만, 환경·지역 단체가 ‘탄소중립 후퇴’라며 반발했다." }
-        },
-        {
-          say: "업종별 감축 로드맵과 신기술 투자를 함께 갑시다. 속도는 기업과 함께 정하죠.",
-          hint: "업종별 로드맵", stamp: "절충", tags: ["reform", "coop"], flag: { energyRoute: "roadmap" },
-          eff: { app: 2, eco: 2, sec: 0, par: 1 },
-          react: [
-            B("econ", "neutral", "갈등은 줄겠습니다. 양 진영 모두 ‘결정이 너무 늦다’고 하겠지만요."),
-            B("econ", "smile", "미래에는 후회하지 않을 결정입니다.")
-          ],
-          news: { h: "‘업종별 로드맵’… 속도보다 방향에 힘 실었다", s: "갈등은 줄었지만, 양 진영 모두 ‘결정이 너무 늦다’는 반응을 보였다." }
-        }
-      ]
-    },
-
-    c3_region: {
-      ch: 3, bg: "market", place: "청솔군 시장 골목 · 지역 균형 토론회", speaker: "citizen",
-      as: { name: "박명순", role: "청솔군 주민 대표" },
-      title: "아이들이 떠나는 마을",
-      beats: [
-        B("citizen", "worried", "대통령님, 여기는 청솔군 시장 골목입니다. 아이들 학교가 비고, 버스도 하루 세 번만 다녀요."),
-        B("citizen", "serious", "수도권에만 사람이 모입니다. 지역에 맞는 성장 동력을 어떻게 만들지, 주민들이 기다리고 있습니다."),
-        B("chief", "worried", "대통령님, 공공기관 이전은 수도권 일자리와 효율성 논란이 따라올 겁니다."),
-        B("citizen", "neutral", "지난번 전세 사기 특별법, 여기서도 힘이 됐습니다. 사람 사는 문제에 목소리를 내 주시니 믿음이 가요.", { petitionAnswer: "special" }),
-        B("citizen", "neutral", "그때 긴급 주거 지원부터 하셨죠. 우리 동네에도 그런 손길이 닿았으면 좋겠습니다.", { petitionAnswer: "dual" }),
-        B("citizen", "serious", "지난번 청원은 ‘책임은 임대인에게 묻는다’고 하셨죠. 우리 같은 동네에서는 그 말이 차갑게 들렸어요.", { petitionAnswer: "market" }),
-        B("me", "neutral", "사람을 지키는 게 나라를 지키는 일이다.")
-      ],
-      choices: [
-        {
-          say: "공공기관 2차 이전과 지역 대학·병원 지원을 전면 확대하겠습니다.",
-          hint: "공공기관 이전", stamp: "승인", tags: ["welfare", "coop"], flag: { regionPlan: "move" },
-          eff: { app: 6, eco: -4, sec: 0, par: 4 },
-          react: [
-            B("citizen", "smile", "아이고, 대통령님… 그러면 우리 애들도 고향에 돌아올 수 있겠네요."),
-            B("chief", "worried", "지방은 기대에 들떴지만, 수도권 일자리와 효율성 논란이 함께 제기될 겁니다.")
-          ],
-          news: { h: "‘공공기관 2차 이전’ 추진… 지역에 활력 불어넣나", s: "지방의 기대감은 커졌지만, 수도권 일자리와 효율성 논란이 함께 제기됐다." }
-        },
-        {
-          say: "지역이 직접 계획하는 ‘지역 특구’로 성장 동력을 만들겠습니다.",
-          hint: "지역 특구", stamp: "결단", tags: ["growth", "reform"], flag: { regionPlan: "zone" },
-          eff: { app: 1, eco: 5, sec: 0, par: 1 },
-          react: [
-            B("citizen", "neutral", "저희가 직접 짤 수 있다니… 기대는 되는데, ‘잘 사는 곳만 더 잘될 거냐’는 걱정도 있어요."),
-            B("chief", "neutral", "혁신에 대한 기대가 나올 겁니다.")
-          ],
-          news: { h: "‘지역 특구’ 파격 실험… 규제를 지역이 정한다", s: "혁신에 대한 기대가 나왔지만, ‘잘 사는 곳만 더 잘된다’는 우려도 나왔다." }
-        },
-        {
-          say: "초고령 산간지역은 생활권 통합으로 정비하고, 절감 예산은 청년 정착에 쓰겠습니다.",
-          hint: "생활권 통합", stamp: "반려", tags: ["careful", "reform"], flag: { regionPlan: "merge" },
-          eff: { app: -3, eco: 4, sec: 0, par: 2 },
-          react: [
-            B("citizen", "serious", "…고향을 없애는 결정이십니까? 통곡하는 주민이 생길 겁니다."),
-            B("chief", "worried", "재정 절감은 분명합니다. 다만 주민 반발이 거셀 겁니다.")
-          ],
-          news: { h: "초고령 지역 ‘생활권 통합’… 절감 예산은 청년 정착에", s: "재정 절감은 분명하지만, 주민들은 ‘고향을 없애는 결정’이라며 통곡했다." }
-        }
-      ]
-    },
-
-    c3_firstlady: {
-      ch: 3, bg: "residence", place: "대통령 관저 · 주말 저녁 거실", speaker: "firstlady",
-      title: "관저의 저녁, 두 잔의 커피",
-      beats: [
-        B("firstlady", "smile", "여보, 앉아요. 커피 방금 내렸어요. 오늘 하루도, 아니 이 몇 달을 얼마나 바빴어요."),
-        B("firstlady", "neutral", "대통령이 된 뒤로 나에게도 제안이 쏟아져요. 문화·복지 행사, 해외 방문 요청… 매일 전화가 와요."),
-        B("firstlady", "serious", "국민이 바라보는 영부인의 자리는 정해진 게 없어요. 우리가 먼저 범위를 정하자고요."),
-        B("firstlady", "worried", "그날 첫 기자회견 보고 제가 얼마나 조마조마했는지 아세요? ‘질문은 정책으로’라더니, 집에 와서 한숨만 쉬셨잖아요.", { pressTone: "firm" }),
-        B("firstlady", "smile", "매주 기자회견 한다고 해서… 당신 저녁 약속 다 취소된 거 알아요? 나는 좋아요. 얼굴이라도 자주 봐서.", { pressTone: "open" }),
-        B("firstlady", "neutral", "검증 다시 받겠다고 사과하던 날, 솔직해서 좋았어요. 그런데 당에선 뒤끝이 길더라고요.", { pressTone: "own" }),
-        B("firstlady", "worried", "부동산 뉴스 보다가 지인한테 전화 받았어요. ‘상한제, 우리 집은요?’ 하던데… 당신, 어디까지 버틸 수 있는 거예요?", { marketPromise: "cap" }),
-        B("firstlady", "neutral", "유류세 인하 뉴스에 시장 상인분들이 좋아하시더라고요. 다음 달에도 이어질 수 있는 거죠?", { marketPromise: "taxcut" }),
-        B("firstlady", "worried", "바우처 얘기, 거리에서 ‘속 빈 대책’이라는 말도 들었어요. 마음이 쓰였어요.", { marketPromise: "voucher" }),
-        B("firstlady", "neutral", "추경한다는 뉴스에 상인분들이 좋아하시던데… 국회랑은 싸우지 마세요.", { budgetChoice: "appeal" }),
-        B("firstlady", "smile", "그래서… 나, 어떤 영부인이 되면 좋을까요? 당신 마음부터 들려줘요."),
-        B("me", "neutral", "이 사람 앞에서는 대통령이 아니라 그저 남편이어야 하는데.")
-      ],
-      choices: [
-        {
-          say: "하고 싶은 거 하세요. 문화·복지 외교, 해외 순방에도 함께 갑시다.",
-          hint: "적극적 문화·복지 외교", stamp: "결단", tags: ["welfare", "bold"], flag: { firstLadyRole: "active" },
-          eff: { app: 6, eco: -3, sec: 1, par: -2 },
-          react: [
-            B("firstlady", "smile", "…정말? 그럼 나도 준비해야겠네요. 해외에 우리 문화를 제대로 보여 줄 거예요."),
-            B("chief", "worried", "‘국격이 높아졌다’는 평가와 함께, 야당은 ‘공적 예산 낭비’라며 날을 세울 겁니다.")
-          ],
-          news: { h: "‘영부인 문화 외교’ 본격 시동… 해외 순방 동행", s: "‘국격이 높아졌다’는 평가와 함께, 야당은 ‘공적 예산 낭비’라며 날을 세웠다." }
-        },
-        {
-          say: "조용히 현장을 돕는 게 좋겠어요. 복지 시설과 지역을 묵묵히 다니세요.",
-          hint: "조용한 현장 봉사", stamp: "승인", tags: ["welfare", "coop"], flag: { firstLadyRole: "quiet" },
-          eff: { app: 4, eco: -2, sec: 0, par: 1 },
-          react: [
-            B("firstlady", "smile", "내가 가장 좋아하는 길이에요. 이름 없이, 조용히. 그렇게 할게요."),
-            B("chief", "neutral", "국민은 따뜻한 모습에 박수를 보낼 겁니다. 다만 의전 공백 우려도 있어요.")
-          ],
-          news: { h: "‘조용한 손길’… 영부인, 복지 현장 봉사에 집중", s: "국민은 따뜻한 모습에 박수를 보냈지만, ‘활동 범위가 좁다’는 아쉬움과 의전 공백 우려도 나왔다." }
-        },
-        {
-          say: "공적 일정은 최소로 하죠. 관저 안에서 내조에 집중하세요.",
-          hint: "공적 일정 최소화", stamp: "절충", tags: ["careful", "growth"], flag: { firstLadyRole: "home" },
-          eff: { app: -2, eco: 3, sec: 0, par: 1 },
-          react: [
-            B("firstlady", "worried", "…알았어요. 당신이 편한 게 좋아요. 다만 ‘시대에 뒤떨어졌다’는 말이 날아오면 저는 또…"),
-            B("chief", "neutral", "예산 절감과 ‘조용한 내조’에 공감하는 목소리도 분명 있을 겁니다.")
-          ],
-          news: { h: "‘공적 일정 최소화’… 영부인, 관저 안으로", s: "예산 절감과 ‘조용한 내조’에 공감이 나왔지만, ‘시대에 뒤떨어진 결정’이라는 비판도 제기됐다." }
-        }
-      ]
-    },
-
-    /* =================================================================
-       제4장 — 외교와 안보의 시험대
-       ================================================================= */
-    c4_trade: {
-      ch: 4, bg: "warroom", place: "국가안보실 상황실 · 통상 현안 보고", speaker: "chief",
-      title: "청람국의 보복 관세",
-      beats: [
-        B("chief", "serious", "대통령님, 인접국 청람국이 우리 반도체·이차전지 수출에 보복 관세를 예고했습니다. 오늘 밤이 시한입니다."),
-        B("chief", "worried", "청취도, 맞대응도 모두 리스크가 있습니다. 첫 대응을 어떻게 하시겠습니까?"),
-        B("chief", "neutral", "취임 때 ‘재정부터 세우겠다’고 하셨죠. 기업 지원금을 풀려면 국회 설득이 필요합니다.", { firstPledge: "careful" }),
-        B("chief", "neutral", "취임 첫날 ‘전면’을 강조하셨죠. 오늘도 그 속도로 가실 겁니까?", { firstPledge: "bold" }),
-        B("chief", "neutral", "야당 대표와 ‘정책 협의기구’를 만들었죠. 통상 현안도 그 테이블에 올립시다.", { oppositionDeal: "coop" }),
-        B("chief", "neutral", "야당과 ‘감세·규제’를 맞교환했죠. 통상 패키지도 그렇게 묶으면 빨리 처리됩니다.", { oppositionDeal: "growth" }),
-        B("chief", "neutral", "삭감된 예산이죠. 대규모 지원금은 어렵습니다.", { budgetChoice: "accept" }),
-        B("me", "neutral", "청람국이 흔들면 시장이 먼저 흔들린다. 무엇을 보여 줄까.")
-      ],
-      choices: [
-        {
-          say: "수출 중소기업 긴급 지원부터 하겠습니다. 우회 공급망을 만들고, 실무 협상을 병행하죠.",
-          hint: "긴급 지원 · 협상", stamp: "절충", tags: ["coop", "welfare"], flag: { tradeTone: "negotiate" },
-          eff: { app: 4, eco: 1, sec: -1, par: 1 },
-          react: [
-            B("chief", "neutral", "현장은 안도할 겁니다. 다만 ‘청람국에 끌려다닌다’는 비판과 함께 안보 우려가 나올 겁니다."),
-            B("sec", "serious", "군사적으로도 공급망의 약한 고리를 다시 점검해야 합니다.")
-          ],
-          news: { h: "‘수출 중소기업 긴급 지원’… 실무 협상 병행", s: "현장은 안도했지만, ‘청람국에 끌려다닌다’는 비판과 함께 안보 우려가 나왔다." }
-        },
-        {
-          say: "다자 동맹과 공동 성명으로 국제 여론전을 펴겠습니다. 협상력을 높이죠.",
-          hint: "공동 성명", stamp: "승인", tags: ["security", "coop"], flag: { tradeTone: "alliance" },
-          eff: { app: 3, eco: -2, sec: 3, par: 1 },
-          react: [
-            B("chief", "smile", "동맹국들이 동참하겠습니다. 판이 커지겠네요."),
-            B("chief", "worried", "다만 국내 산업계는 ‘빠른 대책이 없다’고 아쉬워할 겁니다.")
-          ],
-          news: { h: "‘공동 대응 성명’… 국제 여론전 시동", s: "동맹국들이 동참했지만, 국내 산업계는 ‘빠른 대책이 없다’고 아쉬워했다." }
-        },
-        {
-          say: "세계무역기구에 제소하고, 대칭 관세로 맞대응하겠습니다.",
-          hint: "대칭 관세", stamp: "결단", tags: ["bold", "reform"], flag: { tradeTone: "pushback" },
-          eff: { app: 5, eco: -5, sec: 2, par: 1 },
-          react: [
-            B("chief", "worried", "여론은 ‘할 말은 했다’며 환호할 겁니다. 수출 기업들은 ‘확전이 두렵다’며 전전긍긍하겠지만요."),
-            B("sec", "serious", "군 쪽도 대비 태세를 한 단계 올려 두겠습니다.")
-          ],
-          news: { h: "‘맞불 관세’… 청람국에 정면 대응", s: "여론은 ‘할 말은 했다’며 환호했지만, 수출 기업들은 ‘확전이 두렵다’며 전전긍긍했다." }
-        }
-      ]
-    },
-
-    c4_disaster: {
-      ch: 4, bg: "market", weather: "storm", place: "남부 해안 전통시장 · 태풍 피해 현장", speaker: "citizen",
-      as: { name: "오미란", role: "청계면 주민 대표" },
-      title: "기록적인 태풍, 그리고 남은 사람들",
-      beats: [
-        B("citizen", "worried", "대통령님… 남부 해안에 기록적인 태풍이 상륙했습니다. 제방이 넘치고, 시장 천막이 다 날아갔어요."),
-        B("citizen", "serious", "수천 명이 대피했지만, 아직 못 나온 분들이 있어요. 지금 이 시간에도 급박합니다."),
-        B("chief", "serious", "재난안전대책본부가 지시를 기다립니다. 전액 국고 지원, 지자체 위임, 아니면 현장 지휘 — 세 가지가 올라와 있습니다."),
-        B("citizen", "worried", "지난번 ‘생활권 통합’ 결정 기억하세요? 여기 어르신들이 아직도 분통을 터뜨립니다.", { regionPlan: "merge" }),
-        B("citizen", "neutral", "공공기관 이전 약속을 기다리는 동네입니다. 이번엔 우리도 잊지 말아 주세요.", { regionPlan: "move" }),
-        B("chief", "neutral", "취임 때 ‘전면’을 강조하셨죠. 지금 이 재난에도 같은 속도를 내실 수 있습니까?", { firstPledge: "bold" }),
-        B("me", "neutral", "지금 국민이 보는 건 말이 아니라 움직임이다.")
-      ],
-      choices: [
-        {
-          say: "재난 예산을 즉시 증액하겠습니다. 피해 복구는 전액 국고로 지원합니다.",
-          hint: "전액 국고 지원", stamp: "승인", tags: ["welfare", "bold"], flag: { disasterResponse: "budget" },
-          eff: { app: 6, eco: -5, sec: 0, par: 2 },
-          react: [
-            B("citizen", "smile", "정말 다행입니다… 상인들이 살아날 수 있겠어요."),
-            B("chief", "worried", "피해 주민은 환영하겠지만, 재정 건전성과 ‘과도한 특혜’ 논란이 나올 겁니다.")
-          ],
-          news: { h: "‘복구비 전액 국고’ 지원… 특별재난지역 선포", s: "피해 주민은 환영했지만, 재정 건전성과 ‘과도한 특혜’ 논란이 나왔다." }
-        },
-        {
-          say: "민간 전문가와 지자체에 권한을 넘기겠습니다. 현장이 더 잘 압니다.",
-          hint: "지자체 주도", stamp: "절충", tags: ["coop", "careful"], flag: { disasterResponse: "local" },
-          eff: { app: 0, eco: 3, sec: 1, par: 2 },
-          react: [
-            B("citizen", "neutral", "현장에서는 발이 빠르겠네요. 다만… 누가 책임지나 하는 말이 나오면 어떡하죠?"),
-            B("chief", "neutral", "현장 대응은 빨라질 겁니다. 초기 보고가 늦어지면 ‘책임 회피’ 비판이 나올 수 있어요.")
-          ],
-          news: { h: "‘지자체 주도 대응’… 신속함에 방점", s: "현장 대응은 빨랐지만, 초기 보고가 지연돼 ‘책임 회피’라는 비판도 나왔다." }
-        },
-        {
-          say: "제가 직접 현장에 내려가겠습니다. 군과 경찰력까지 총동원해 지휘합니다.",
-          hint: "대통령 현장 지휘", stamp: "결단", tags: ["bold", "security"], flag: { disasterResponse: "field" },
-          eff: { app: 8, eco: -3, sec: 2, par: -2 },
-          react: [
-            B("citizen", "smile", "대통령님이 여기까지… 주민들이 불안을 덜겠습니다."),
-            B("chief", "worried", "다만 일각에서는 ‘현장이 정치 행사가 됐다’며 비판할 겁니다.")
-          ],
-          news: { h: "‘대통령 현장 지휘’… 태풍 피해 총력 대응", s: "주민들은 불안을 덜었지만, 일각에서는 ‘현장이 정치 행사가 됐다’며 비판했다." }
-        }
-      ]
-    },
-
-    c4_crisis: {
-      ch: 4, bg: "warroom", alert: true, place: "국가안보실 · 긴급 상황 보고", speaker: "sec",
-      title: "청람국의 도발, 그리고 유출된 기밀",
-      beats: [
-        B("sec", "serious", "대통령님, 긴급 상황입니다. 청람국 국경 부대가 도발을 감행했고, 동시에 군사기밀이 유출됐습니다."),
-        B("sec", "worried", "국민은 대통령의 결단을 기다립니다. 세 가지 안이 준비되어 있습니다."),
-        B("sec", "serious", "청람은 ‘맞불 관세’ 여파로 이미 예민합니다. 이번 도발이 보복 성격일 수 있습니다.", { tradeTone: "pushback" }),
-        B("sec", "neutral", "실무 협상 채널은 아직 살아 있습니다. 다만 국경에서 총성이 먼저 들렸습니다.", { tradeTone: "negotiate" }),
-        B("sec", "neutral", "공동 성명에 동참한 동맹국들이 상황을 예의주시하고 있습니다.", { tradeTone: "alliance" }),
-        B("firstlady", "worried", "(전화) 여보… 뉴스 속보 봤어요. 다친 사람은 없대요? 해외 일정 다 미루고 제가 곁에 있어도 될까요?", { firstLadyRole: "active" }),
-        B("firstlady", "worried", "(전화) 여보… 뉴스 속보 봤어요. 다친 사람은 없대요? 무슨 일이 있어도 제 자리 지키세요. 제가 집에서 기다릴게요.", { firstLadyRole: "quiet" }),
-        B("firstlady", "worried", "(전화) 여보… 뉴스 속보 봤어요. 다친 사람은 없대요? 관저에 있으니까… 자꾸 무서워지네요. 무사해야 해요.", { firstLadyRole: "home" }),
-        B("chief", "worried", "국회와 법조계도 이 결정을 기다리고 있습니다. 헌법 절차를 벗어나면 돌이킬 수 없습니다."),
-        B("me", "serious", "지금이다. 흔들리지 말자.")
-      ],
-      choices: [
-        {
-          say: "지금 이 시간부로 헌법 절차에 따라 비상계엄을 선포하겠습니다.",
-          hint: "비상계엄", stamp: "결단", tags: ["bold", "security"], next: "c4_martial", martial: true, flag: { martialLaw: "yes" },
-          eff: { app: -5, eco: -1, sec: 12, par: -13 },
-          react: [
-            B("sec", "serious", "명령에 따르겠습니다. 전 부대에 즉시 하달합니다."),
-            B("chief", "worried", "국회에 즉시 통보하겠습니다. …대통령님, 이 결정은 오래 기억됩니다."),
-            B("firstlady", "worried", "(전화) 여보, 기자회견장에 계신 거죠…? 제가 아는 당신은… 아니에요. 저는 여기서 기다릴게요.")
-          ],
-          news: { h: "‘비상계엄 선포’… 헌법 절차에 따라 국회에 즉시 통보", s: "정부는 ‘질서 회복’을 강조했지만, 국회와 시민단체는 ‘초유의 사태’라며 반발하고 나섰다." }
-        },
-        {
-          say: "경계 태세를 올리고, 사법·외교 공조로 대응하겠습니다.",
-          hint: "경계 태세 · 공조", stamp: "승인", tags: ["security"], constitution: 60, flag: { martialLaw: "no" },
-          eff: { app: 1, eco: -3, sec: 9, par: 0 },
-          react: [
-            B("sec", "smile", "차분하고 절차를 지킨 대응입니다. 군도 흔들리지 않을 겁니다."),
-            B("chief", "neutral", "다만 ‘결단이 약하다’는 아쉬움의 목소리도 나올 겁니다.")
-          ],
-          news: { h: "‘경계 태세 격상’… 사법·외교 공조로 맞선다", s: "차분하고 절차를 지킨 대응이라는 평가가 나왔지만, ‘결단이 약하다’는 아쉬움도 제기됐다." }
-        },
-        {
-          say: "초당적 비상안보회의를 소집하겠습니다. 그리고 제가 직접 대국민 담화를 하겠습니다.",
-          hint: "초당적 회의 · 담화", stamp: "절충", tags: ["coop", "security"], constitution: 60, flag: { martialLaw: "no" },
-          eff: { app: 2, eco: -5, sec: 3, par: 7 },
-          react: [
-            B("opp", "serious", "상황이 상황인 만큼 이번엔 국회도 문을 열겠습니다. 다만 대응이 늦으면 책임은 대통령님께 있습니다."),
-            B("sec", "worried", "국민은 한목소리에 힘을 얻겠지만, 대응이 늦어졌다는 지적과 경제 불안이 겹칠 겁니다.")
-          ],
-          news: { h: "‘초당적 비상안보회의’ 소집… 대통령 대국민 담화", s: "국민은 한목소리 대응에 힘을 얻었지만, 대응이 늦어졌다는 지적과 경제 불안이 겹쳤다." }
-        }
-      ]
-    },
-
-    c4_martial: {
-      ch: 4, bg: "warroom", alert: true, place: "국가안보실 · 비상계엄 선포 직후", speaker: "chief", conditional: true,
-      title: "국회의 해제 요구 — 헌법 절차",
-      beats: [
-        B("chief", "serious", "대통령님, 계엄 선포 직후입니다. 국회가 임시 본회의를 열고 해제 요구 결의를 준비하고 있습니다."),
-        B("chief", "worried", "헌법은 국회가 해제를 요구하면 대통령이 즉시 해제하도록 정하고 있습니다."),
-        B("sec", "neutral", "현장 상황은 여전히 긴장입니다. 다만 국회와 법조계가 전부 지켜보고 있습니다."),
-        B("firstlady", "worried", "(전화) 여보, 텔레비전에 국회 앞에 사람들이 모이고 있어요. 해외 일정은 다 취소했어요. 무슨 일이 일어나고 있는 건가요…?", { firstLadyRole: "active" }),
-        B("firstlady", "worried", "(전화) 여보, 텔레비전에 국회 앞에 사람들이 모이고 있어요. 무슨 일이 일어나고 있는 건가요…?", { firstLadyRole: "quiet" }),
-        B("firstlady", "worried", "(전화) 여보… 계엄이라니. 관저 창밖이 조용해요. 당신, 괜찮은 거예요?", { firstLadyRole: "home" }),
-        B("me", "neutral", "헌법 앞에서 대통령도 한 줄의 예외가 없다.")
-      ],
-      choices: [
-        {
-          say: "국회의 해제 요구를 즉시 수용하겠습니다. 계엄을 해제합니다.",
-          hint: "즉시 해제", stamp: "승인", tags: ["coop"], constitution: 45, flag: { martialLift: "lift" },
-          eff: { app: 5, eco: 0, sec: 1, par: 8 },
-          react: [
-            B("chief", "smile", "헌법 절차를 지켰습니다. 6시간 만의 해제입니다."),
-            B("chief", "worried", "다만 ‘선포 자체가 성급했다’는 비판은 남을 겁니다.")
-          ],
-          news: { h: "‘국회 요구 수용’… 비상계엄 6시간 만에 해제", s: "헌법 절차를 지켰다는 평가가 나왔지만, ‘선포 자체가 성급했다’는 비판은 남았다." }
-        },
-        {
-          say: "국회와 협의해 계엄 권한을 최소화하고, 48시간 안에 자진 해제하겠습니다.",
-          hint: "48시간 내 해제", stamp: "절충", tags: ["coop", "security"], constitution: 30, flag: { martialLift: "delay" },
-          eff: { app: 0, eco: 0, sec: 4, par: 5 },
-          react: [
-            B("sec", "worried", "현장의 질서는 조금 더 지킬 수 있습니다. 하지만 야당은 ‘반쪽짜리 수용’이라며 경계할 겁니다."),
-            B("chief", "neutral", "지지층은 ‘질서 회복이 약하다’며 아쉬워하겠죠.")
-          ],
-          news: { h: "‘48시간 내 자진 해제’… 계엄 권한 최소화", s: "야당은 ‘반쪽짜리 수용’이라며 경계했고, 지지층은 ‘질서 회복이 약하다’며 아쉬워했다." }
-        },
-        {
-          say: "국회의 해제 요구를 거부하겠습니다. 위기가 끝날 때까지 계엄을 유지합니다.",
-          hint: "계엄 유지", stamp: "결단", tags: ["bold"], constitution: 0, flag: { martialLift: "keep" },
-          eff: { app: -7, eco: -2, sec: 5, par: -11 },
-          react: [
-            B("chief", "serious", "…알겠습니다. 다만 국회는 해제 결의안을 의결할 겁니다. 헌법 질서 논란이 거세지겠습니다."),
-            B("sec", "worried", "여론이 급격히 나빠지고 있습니다. 국경 상황은 우리가 통제하고 있습니다.")
-          ],
-          news: { h: "‘계엄 유지’ 강행… 국회와 정면 충돌", s: "여론은 급격히 악화됐고, 국회는 해제 결의안을 의결했다. 헌법 질서 논란이 거세졌다." }
-        }
-      ]
-    },
-
-    c4_after: {
-      ch: 4, bg: "warroom", place: "국가안보실 · 사태 수습 보고", speaker: "sec",
-      title: "위기의 뒷정리 — 책임과 재발 방지",
-      martialBeats: [
-        B("sec", "serious", "대통령님, 계엄은 해제됐지만 후폭풍이 큽니다. 유출된 군사기밀의 책임자 처리와 국민 신뢰 회복이 남았습니다."),
-        B("chief", "worried", "국회는 ‘계엄의 진상’을 묻고 있습니다. 오늘의 마무리가 5장 전체의 방향을 바꿉니다."),
-        B("chief", "neutral", "즉시 해제하신 판단은 헌법 절차를 지켰다는 평가를 받았습니다.", { martialLift: "lift" }),
-        B("chief", "worried", "48시간 자진 해제로 수습했지만, 야당은 ‘반쪽짜리 수용’이라며 날을 세웁니다.", { martialLift: "delay" }),
-        B("chief", "serious", "특히 ‘해제 요구를 거부했다’는 기록… 헌법 질서 논란이 가라앉지 않을 겁니다.", { martialLift: "keep" }),
-        B("firstlady", "worried", "(전화) 여보… 무사히 지나갔네요. 그 밤은 나도 잊지 못할 것 같아요. 이제 좀 쉬어요."),
-        B("me", "neutral", "끝까지 매듭을 지어야 한다.")
-      ],
-      beats: [
-        B("sec", "neutral", "대통령님, 국경 도발은 진정됐습니다. 이제 유출된 군사기밀의 책임자 처리와 재발 방지가 남았습니다."),
-        B("sec", "serious", "국민은 ‘제대로 처리했는가’를 기다립니다."),
-        B("sec", "neutral", "맞불 관세의 후폭풍이 아직 남아 있습니다. 통상 라인도 함께 매듭지어야 합니다.", { tradeTone: "pushback" }),
-        B("firstlady", "smile", "(전화) 여보, 무사히 지나갔네요. 이제 좀 쉬어요. 당신이 밤을 지켰으니 오늘 국민도 잠들 수 있을 거예요."),
-        B("me", "neutral", "끝까지 매듭을 지어야 한다.")
-      ],
-      choices: [
-        {
-          say: "피해 중소기업을 긴급 지원하고 전국 설명회를 열겠습니다. 정보 인력도 확충합니다.",
-          hint: "국민 안심 대책", stamp: "승인", tags: ["welfare", "security"], flag: { aftermath: "reassure" },
-          eff: { app: 4, eco: -2, sec: 2, par: 1 },
-          react: [
-            B("sec", "neutral", "국민의 불안은 잦아들 겁니다. ‘본질은 군 개혁’이라는 지적이 남겠지만요."),
-            B("chief", "neutral", "전국 설명회는 현장에서 바로 힘이 될 겁니다.")
-          ],
-          news: { h: "‘국민 안심 대책’ 발표… 피해 기업 지원·전국 설명회", s: "국민의 불안은 잦아들었지만, ‘본질은 군 개혁’이라는 지적이 나왔다." }
-        },
-        {
-          say: "책임자 처리는 사법 절차에 맡기고, 국회와 함께 대책 특위를 만듭시다.",
-          hint: "사법 · 국회 특위", stamp: "절충", tags: ["coop", "security"], flag: { aftermath: "committee" },
-          eff: { app: 1, eco: -1, sec: 1, par: 5 },
-          react: [
-            B("opp", "neutral", "국회를 부르신 건 잘한 판단입니다. 특위는 여야 동수로 하죠."),
-            B("sec", "worried", "절차와 협치를 함께 챙겼지만, ‘책임이 흐려졌다’는 비판이 나올 겁니다.")
-          ],
-          news: { h: "‘국회 대책 특위’ 구성… 초당적 재발 방지", s: "절차와 협치를 함께 챙겼다는 평가지만, ‘책임이 흐려졌다’는 비판도 나왔다." }
-        },
-        {
-          say: "유출 관련자 전원을 문책하겠습니다. 군 정보 체계는 전면 개혁합니다.",
-          hint: "책임자 문책 · 개혁", stamp: "결단", tags: ["security", "reform"], flag: { aftermath: "reform" },
-          eff: { app: 2, eco: -3, sec: 5, par: 0 },
-          react: [
-            B("sec", "serious", "명령대로 하겠습니다. 다만 군 내부에서는 ‘인사 참사’라는 우려가 나올 겁니다."),
-            B("chief", "neutral", "국민은 ‘제대로 했으면’이라며 지켜볼 겁니다.")
-          ],
-          news: { h: "‘군 정보 체계 전면 개혁’… 책임자 문책 단행", s: "국민은 ‘제대로 했으면’이라며 지켜봤지만, 군 내부에서는 ‘인사 참사’라는 우려가 나왔다." }
-        }
-      ]
-    },
-
-    /* =================================================================
-       제5장 — 임기 마지막 해와 역사 평가
-       ================================================================= */
-    c5_speech: {
-      ch: 5, bg: "press", place: "대통령실 브리핑룸 · 마지막 대국민 담화", speaker: "chief",
-      title: "5년의 마지막 담화",
-      beats: [
-        B("chief", "neutral", "대통령님, 마지막 대국민 담화 원고가 준비됐습니다. 퇴임까지 석 달, 이 말이 5년의 마무리가 됩니다."),
-        B("chief", "worried", "국민은 성과보다 ‘우리를 어떻게 기억했는지’를 듣고 싶어 합니다."),
-        B("press", "serious", "5년 전 첫 기자회견에서 ‘질문은 정책으로’라고 하셨죠. 오늘은 마지막 질문을 드려도 되겠습니까?", { pressTone: "firm" }),
-        B("press", "smile", "‘매주 정례회견’ 약속, 5년 내내 지키셨네요. 오늘이 마지막 회견이니… 편하게 말씀하세요.", { pressTone: "open" }),
-        B("press", "neutral", "첫 회견에서 ‘검증 다시 받겠다’고 사과하셨죠. 그 솔직함이 마지막까지 이어졌으면 합니다.", { pressTone: "own" }),
-        B("chief", "worried", "그 계엄의 밤을 아직도 기억하는 국민이 많습니다. 오늘 담화에서 그 얘기를 피해 가면… 도리어 더 커질 겁니다.", { martialLaw: "yes" }),
-        B("chief", "neutral", "추경까지 하며 지킨 민생 예산, 마지막 담화에 담을까요?", { budgetChoice: "appeal" }),
-        B("chief", "neutral", "5년 전 취임식 날, ‘어느 편이든 모두 같은 한빛 국민’이라고 첫 마디를 꺼내셨죠. 오늘 그 약속을 마지막으로 증명하실 차례입니다.", { inauguralTone: "unity" }),
-        B("chief", "neutral", "5년 전 취임식 날, ‘식탁과 월급부터’라고 하셨죠. 마지막 담화에서 그 식탁이 어떻게 달라졌는지 말씀해 주십시오.", { inauguralTone: "livelihood" }),
-        B("chief", "neutral", "5년 전 취임식 날, ‘흔들리지 않는 원칙의 나라’라고 하셨죠. 마지막 담화도 그 원칙으로 닫아 주십시오.", { inauguralTone: "principle" }),
-        B("me", "neutral", "마지막 말은, 가장 솔직해야 한다.")
-      ],
-      choices: [
-        {
-          say: "약자와 현장의 이야기부터 꺼내겠습니다. ‘따뜻한 돌봄’을 마지막 약속으로 남기겠습니다.",
-          hint: "약자 · 현장", stamp: "승인", tags: ["welfare", "coop"], flag: { finalSpeech: "warm" },
-          eff: { app: 6, eco: -1, sec: 0, par: 1 },
-          react: [
-            B("chief", "smile", "현장의 목소리가 그대로 담겼습니다. 시민단체는 환영할 겁니다."),
-            B("press", "neutral", "다만 ‘임기 말에야’라는 냉소와, 야당의 ‘성과는 어디 있나’라는 반문이 나올 겁니다.")
-          ],
-          news: { h: "‘약자를 먼저’… 마지막 담화에 담긴 현장의 목소리", s: "시민단체는 환영했지만, ‘임기 말에야’라는 냉소와 함께 야당은 ‘성과는 어디 있나’라고 했다." }
-        },
-        {
-          say: "못다 한 약속과 과오부터 고백하겠습니다. 남은 과제는 국민께 맡기겠습니다.",
-          hint: "고백 · 과제 인계", stamp: "절충", tags: ["coop", "reform"], flag: { finalSpeech: "honest" },
-          eff: { app: 7, eco: 0, sec: 0, par: -3 },
-          react: [
-            B("chief", "worried", "눈물의 담화가 될 겁니다. 국민 다수는 진솔함에 공감하겠죠."),
-            B("chief", "neutral", "여당 일각에서는 ‘성과까지 깎아내렸다’고 아쉬워할 겁니다.")
-          ],
-          news: { h: "‘부족했다’ 고백… 눈물의 마지막 담화", s: "국민 다수는 진솔함에 공감했지만, 여당 일각에서는 ‘성과까지 깎아내렸다’고 아쉬워했다." }
-        },
-        {
-          say: "5년의 성과를 짚겠습니다. ‘약속을 지켰다’고 말하고, 남은 임기까지 추진력을 내겠습니다.",
-          hint: "성과 강조", stamp: "결단", tags: ["growth", "bold"], flag: { finalSpeech: "proud" },
-          eff: { app: 1, eco: 4, sec: 2, par: -2 },
-          react: [
-            B("chief", "smile", "지지층은 박수를 보낼 겁니다. 추진력도 살아나죠."),
-            B("chief", "worried", "야당은 ‘국민의 고통은 말하지 않았다’고 비판할 겁니다.")
-          ],
-          news: { h: "‘약속을 지켰다’… 성과 강조한 마지막 담화", s: "지지층은 박수를 보냈지만, 야당은 ‘국민의 고통은 말하지 않았다’고 비판했다." }
-        }
-      ]
-    },
-
-    c5_heritage: {
-      ch: 5, bg: "council", place: "국립문화원 대강당 · 국가 유산 선정 회의", speaker: "citizen",
-      as: { name: "오미란", role: "역사·문화 시민위원회 위원" },
-      title: "5년의 마지막 유산",
-      beats: [
-        B("citizen", "neutral", "대통령님, 임기 중 반드시 지킬 ‘핵심 국가 유산’을 하나 골라야 합니다. 역사와 예산, 그리고 국민의 기억이 걸려 있습니다."),
-        B("citizen", "smile", "영부인이 조용히 다니셨던 복지 현장… 마을 어르신들이 아직도 그 얘길 하세요. 그 정신을 유산으로 남겨 보시는 건 어떤가요?", { firstLadyRole: "quiet" }),
-        B("citizen", "neutral", "해외에서 우리 문화를 알린 영부인 이야기도 유산에 빠지면 섭섭하죠.", { firstLadyRole: "active" }),
-        B("citizen", "neutral", "관저 안에서 조용히 지내신 영부인… 이제는 밖으로 나와 이 유산을 함께 지켜 보시는 건 어떨까요?", { firstLadyRole: "home" }),
-        B("citizen", "serious", "‘생활권 통합’ 결정을 기억하는 분들이 아직도 편지를 보냅니다. 역사는 냉정합니다.", { regionPlan: "merge" }),
-        B("citizen", "smile", "공공기관 이전 약속을 기다리는 지방이 아직 많습니다.", { regionPlan: "move" }),
-        B("citizen", "neutral", "지역 특구가 자리 잡으면, 이게 5년의 가장 큰 유산이 될 수도 있겠네요.", { regionPlan: "zone" }),
-        B("chief", "neutral", "예산과 지역, 그리고 미래. 어느 쪽에 무게를 두시겠습니까?"),
-        B("me", "neutral", "역사는 무엇을 기억할까.")
-      ],
-      choices: [
-        {
-          say: "지방 소도시의 근대 역사거리를 복원합시다. ‘역사 문화 벨트’로 만들겠습니다.",
-          hint: "역사 문화 벨트", stamp: "승인", tags: ["welfare", "coop"], flag: { heritage: "street" },
-          eff: { app: 5, eco: -2, sec: 0, par: 1 },
-          react: [
-            B("citizen", "smile", "지역 어르신들이 반기실 겁니다. 그 거리에서 어렸을 적을 보내셨으니까요."),
-            B("chief", "neutral", "다만 수도권 문화계는 ‘투자가 분산된다’며 아쉬워할 겁니다.")
-          ],
-          news: { h: "‘근대 역사거리’ 복원… 지역 문화 벨트 조성", s: "지역 주민은 반겼지만, 수도권 문화계는 ‘투자가 분산된다’며 아쉬워했다." }
-        },
-        {
-          say: "첨단 기술로 민속·무형 유산을 디지털 박물관에 영구 보존하겠습니다.",
-          hint: "디지털 박물관", stamp: "절충", tags: ["reform"], flag: { heritage: "digital" },
-          eff: { app: 2, eco: 2, sec: 0, par: 1 },
-          react: [
-            B("citizen", "neutral", "미래 지향적이라고 평가받겠네요. 다만 ‘전통을 기술로만 감쌌다’는 지적도 나올 겁니다."),
-            B("chief", "smile", "오프라인 전시도 곁들이면 완벽하겠네요.")
-          ],
-          news: { h: "‘디지털 박물관’ 개관… 무형 유산 영구 보존", s: "미래 지향적이라는 평가와 함께, ‘전통을 기술로만 감쌀 뿐’이라는 지적도 나왔다." }
-        },
-        {
-          say: "민간 참여로 역사·생태 관광지를 개발하겠습니다. 지역 일자리와 세수를 늘립시다.",
-          hint: "민간 관광 개발", stamp: "결단", tags: ["growth", "reform"], flag: { heritage: "tourism" },
-          eff: { app: 1, eco: 5, sec: 0, par: -1 },
-          react: [
-            B("citizen", "worried", "돈은 되겠죠. 다만 문화·환경 단체가 ‘유산을 돈으로 판다’며 반발할 겁니다."),
-            B("chief", "neutral", "개발 기대가 커졌습니다.")
-          ],
-          news: { h: "‘민간 참여 관광 개발’… 지역에 일자리·세수 기대", s: "개발 기대가 커졌지만, 문화·환경 단체는 ‘유산을 돈으로 판다’며 반발했다." }
-        }
-      ]
-    },
-
-    c5_reform: {
-      ch: 5, bg: "assembly", place: "국회 본회의장 · 마지막 회동", speaker: "opp",
-      title: "정권이 바뀌어도 남을 것",
-      beats: [
-        B("opp", "neutral", "대통령님, 마지막 회동입니다. 후계 구도와 제도 개선안을 두고 여야가 맞서 있습니다."),
-        B("opp", "serious", "정권이 바뀌어도 남을 제도를 남기시겠습니까, 아니면 다음 선거를 준비하시겠습니까?"),
-        B("opp", "smile", "그 협의기구, 생각보다 오래 갔습니다. 이번엔 ‘제도’로 남겨 주실 겁니까?", { oppositionDeal: "coop" }),
-        B("opp", "worried", "그때 감세·규제로 예산을 맞교환하셨죠. 이번엔 나눠 주실 차례 아닙니까?", { oppositionDeal: "growth" }),
-        B("opp", "neutral", "입법 패키지로 서로 얻어 간 거래, 기억합니다. 마지막에도 그렇게 하실 겁니까?", { oppositionDeal: "trade" }),
-        B("opp", "neutral", "추경으로 국회를 밀어붙이셨던 그 기세, 아직 살아 있네요. 마지막 인사 치고는 무섭습니다.", { budgetChoice: "appeal" }),
-        B("opp", "smile", "그때 ‘한 걸음 양보’해 주셔서… 그 기억 덕에 오늘 대화가 성립합니다.", { budgetChoice: "compromise" }),
-        B("opp", "serious", "그 계엄의 밤을 잊지 않으려는 국민이 많습니다. 이번엔 헌법을 마지막으로 한 번 더 지켜 주십시오.", { martialLaw: "yes" }),
-        B("chief", "worried", "대통령님, 마지막 결정입니다. 어떤 유산을 남기시겠습니까?"),
-        B("me", "neutral", "마지막 페이지에 무엇을 쓸까.")
-      ],
-      choices: [
-        {
-          say: "초당적 ‘국민 생활 보장 협약’을 맺읍시다. 복지 예산의 지속과 선거제 개혁을 함께 확정하죠.",
-          hint: "생활 보장 협약", stamp: "승인", tags: ["welfare", "coop"], flag: { reform: "pact" },
-          eff: { app: 4, eco: -2, sec: 0, par: 6 },
-          react: [
-            B("opp", "smile", "복지 예산을 법정 비율로 못 박다니… 우리 지지층에 할 말이 생겼습니다. 서명하죠."),
-            B("chief", "worried", "복지 단체는 환영할 겁니다. 재정 건전성 걱정과 ‘선거제 개혁이 끼워졌다’는 비판도 나올 겁니다.")
-          ],
-          news: { h: "‘국민 생활 보장 협약’ 여야 합의… 복지 예산 법정 비율 확정", s: "복지 단체는 환영했지만, 재정 건전성을 걱정하는 목소리와 ‘선거제 개혁이 끼워졌다’는 비판이 나왔다." }
-        },
-        {
-          say: "다음 정권을 위한 ‘정책 인계 위원회’로 제도 개선을 이어 가게 합시다.",
-          hint: "정책 인계 위원회", stamp: "절충", tags: ["coop", "growth"], flag: { reform: "handover" },
-          eff: { app: 1, eco: 2, sec: 0, par: 3 },
-          react: [
-            B("opp", "neutral", "책임을 넘기는 건가요? 실무적으로는 깔끔하네요."),
-            B("chief", "neutral", "‘책임 회피’라는 비판도 함께 나올 겁니다.")
-          ],
-          news: { h: "‘정책 인계 위원회’ 출범… 임기 후에도 개혁을 잇는다", s: "실무적이라는 평가지만, ‘책임 회피’라는 비판도 함께 나왔다." }
-        },
-        {
-          say: "감세·규제 개혁 법안을 끝까지 밀어붙이겠습니다. 시장 중심의 후계 구도를 명확히 하겠습니다.",
-          hint: "감세 · 규제 밀어붙이기", stamp: "결단", tags: ["growth", "bold"], flag: { reform: "push" },
-          eff: { app: -3, eco: 4, sec: 1, par: -6 },
-          react: [
-            B("opp", "serious", "임기 마지막까지 일방 통행이라니. 국회 파행은 불 보듯 뻔합니다."),
-            B("chief", "worried", "정책 추진력은 확인됐지만, ‘임기 말 독주’ 논란이 남을 겁니다.")
-          ],
-          news: { h: "‘감세·규제 개혁법안’ 강행… 야당 반발", s: "정책 추진력은 확인됐지만, 국회 파행과 ‘임기 말 일방 통행’ 논란이 남았다." }
-        }
-      ]
-    }
-  };
+  var SCENES = {"ep_open_memo": {"code": "EP-01", "ch": 1, "bg": "office", "place": "대통령 집무실 · 취임 첫날 밤", "speaker": "chief", "title": "잠긴 서랍 속 쪽지 한 장", "beats": [{"who": "chief", "mood": "neutral", "text": "대통령님, {party} 정부 첫날 밤인데 아직 안 주무시고 여기 계셨네요.", "alert": {"kind": "sms", "label": "한정우 비서실장 · 오전 2:14", "sub": "\"대통령님, 주무십니까? 서랍을 열어 보셔야겠습니다.\""}}, {"who": "chief", "mood": "worried", "text": "그런데… 책상 아래 잠긴 서랍이 있었습니다. 열쇠가 없어서 제가 열었지요."}, {"who": "chief", "mood": "worried", "text": "안에 쪽지가 한 장 있었습니다. 전임자 필체로 보입니다."}, {"who": "narr", "mood": "neutral", "text": "쪽지에는 한 줄뿐이었다. — ‘비서실장부터 믿지 마.’"}, {"who": "chief", "mood": "serious", "text": "…저를 보는 눈빛이 왜 그러세요. 저는 아무것도 안 했습니다."}, {"who": "chief", "mood": "worried", "text": "이 쪽지, 지금 어떻게 처리하시겠습니까."}, {"who": "me", "mood": "neutral", "text": "취임 첫날부터 이거라니… 한정우, 너는 내 편이야?"}], "choices": [{"say": "쪽지는 내가 맡지. 네가 본 건 못 본 걸로 해.", "hint": "덮기 · 안보 ▲", "stamp": "덮기", "tags": ["cover", "careful"], "eff": {"app": 0, "eco": 0, "sec": 4, "par": -1}, "react": [{"who": "chief", "mood": "worried", "text": "…알겠습니다. 제 입은 무겁습니다. 다만 저를 의심하시는 거죠?"}, {"who": "chief", "mood": "neutral", "text": "쪽지, 태워 버릴까요? 아니면 제가 따로 보관할까요?"}, {"who": "me", "mood": "neutral", "text": "태우지는 마. 어디 숨겨 둬. 언젠가 누가 이걸 찾을 거야."}], "news": {"h": "취임 첫날 밤, 청와대는 조용했다", "s": "신임 대통령의 첫날 밤은 특별한 메시지 없이 조용히 지나갔다."}, "flag": {"cover_up": "yes"}}, {"say": "한정우. 너라서 묻는다. 이거, 네 글씨 아니지?", "hint": "정면 확인 · 안보 ▲", "stamp": "정면", "tags": ["honest", "security"], "eff": {"app": 3, "eco": 0, "sec": 2, "par": 0}, "react": [{"who": "chief", "mood": "smile", "text": "하… 대통령님. 제 글씨는 이거보다 훨씬 못 생겼습니다."}, {"who": "chief", "mood": "serious", "text": "좋으신 판단입니다. 의심은 말로 하는 게 아니라, 얼굴 보고 하는 거니까요."}, {"who": "chief", "mood": "neutral", "text": "그런데 이 쪽지, 누가 넣은 걸까요. 전임자는 이런 거 안 남기던 분인데."}], "news": {"h": "청와대, 전임자가 남긴 쪽지 문 닫힌 채 보관", "s": "신임 대통령이 첫날 밤 비서실장과 쪽지를 함께 확인한 것으로 알려졌다."}, "flag": {"honest": "yes"}}, {"say": "아무한테도 말고, 원본 그대로 봉인해서 보관해.", "hint": "원본 보관 · 의회 ▲", "stamp": "보관", "tags": ["careful", "coop"], "eff": {"app": 1, "eco": 0, "sec": 2, "par": 2}, "react": [{"who": "chief", "mood": "neutral", "text": "봉인 상태로 금고에 넣어 두겠습니다. 기록도 남길까요?"}, {"who": "chief", "mood": "worried", "text": "다만 누군가는 그 쪽지가 이미 읽혔다고 생각하겠죠."}], "news": {"h": "‘전임자 쪽지’ 진위 공방 예고", "s": "청와대가 전임 대통령이 남긴 메모를 확인했다는 소문이 돌며 진위 공방이 예고됐다."}, "flag": {"keptMemo": "yes"}}]}, "ep_open_bug": {"code": "EP-02", "ch": 1, "bg": "office", "place": "대통령 집무실 · 취임 첫날 오전", "speaker": "sec", "title": "화분 밑에서 나온 것", "beats": [{"who": "sec", "mood": "serious", "text": "대통령님. 지금 바로 오셔야 합니다. 집무실입니다.", "alert": {"kind": "call", "label": "긴급 연결 · 국가안보실장 백태준", "sub": "취임 첫날 오전 6시 07분 · 벨이 세 번 울렸다"}}, {"who": "sec", "mood": "serious", "text": "난초 화분 밑입니다. 이거 보십시오. 손톱만 한 도청기입니다."}, {"who": "sec", "mood": "worried", "text": "집무실 열쇠를 가진 건 셋뿐입니다. 저, 비서실장, 그리고 대통령님."}, {"who": "me", "mood": "worried", "text": "어제 밤 사이에 누가 심었단 거야?"}, {"who": "sec", "mood": "serious", "text": "그렇습니다. 어젯밤 누군가 이 방에 들어왔다는 뜻입니다."}, {"who": "sec", "mood": "neutral", "text": "두 분 중 하나가 이걸 심었을 수도 있습니다. 어떻게 하시겠습니까."}, {"who": "me", "mood": "neutral", "text": "…어디서부터 꼬인 거지. 이걸 어떻게 써야 하지?"}], "choices": [{"say": "찾은 건 비밀로 해. 이 화분, 그대로 두고 우린 척하자.", "hint": "덮기 · 안보 ▲", "stamp": "덮기", "tags": ["cover", "security"], "eff": {"app": 0, "eco": 0, "sec": 5, "par": -1}, "react": [{"who": "sec", "mood": "worried", "text": "…적에게 계속 엿듣게 두시겠다는 겁니까?"}, {"who": "sec", "mood": "serious", "text": "명령이면 따르겠습니다. 하지만 그 사이 지어낸 말도 다 내려갑니다."}, {"who": "me", "mood": "neutral", "text": "오는 소리를 다 듣자는 거야. 말 조심하면 되잖아."}], "news": {"h": "청와대 집무실 보안 점검 ‘이상 없음’", "s": "청와대가 집무실 보안 점검을 마쳤다고 발표했지만 구체적인 내용은 공개하지 않았다."}, "flag": {"cover_up": "yes"}}, {"say": "바로 기자들 불러. 화분 들고 나가서 이거 보여 줘.", "hint": "정면 공개 · 여론 ▲▲", "stamp": "정면", "tags": ["honest", "bold"], "eff": {"app": 7, "eco": 0, "sec": -2, "par": 2}, "react": [{"who": "sec", "mood": "worried", "text": "지금요? 도청기 주인이 사라질 텐데요."}, {"who": "sec", "mood": "smile", "text": "…허나 국민은 좋아하시겠네요. 첫날부터 ‘숨기는 게 없는 대통령’이시니까."}, {"who": "me", "mood": "serious", "text": "숨기면 평생 뒤통수를 맞아. 판은 공개 대결로 가자."}], "news": {"h": "집무실 화분서 도청기 발견… 대통령, 직접 공개", "s": "신임 대통령이 취임 첫날 도청기 발견 사실을 직접 공개했다. 안보실은 안팎 조사를 시작했다."}, "flag": {"honest": "yes"}}, {"say": "그 도청기는 원래대로 두고, 밖에 가짜 소식만 흘리자.", "hint": "역정보 · 안보 ▲", "stamp": "역정보", "tags": ["leak", "bold"], "eff": {"app": 1, "eco": 0, "sec": 3, "par": -2}, "react": [{"who": "sec", "mood": "smile", "text": "…전파가 나가는 거니까, 저들이 듣고 싶은 말을 들려주자는 겁니까."}, {"who": "sec", "mood": "serious", "text": "좋습니다. 다만 주인이 누군지 알기 전까지는 저도 믿을 사람이 없습니다."}, {"who": "me", "mood": "neutral", "text": "그러니까 일부러 틀린 말을 흘려. 누가 물어 오는지 보게."}], "news": {"h": "청와대, 도청기 발견 보도 부인", "s": "청와대가 집무실 도청기 발견 보도를 부인했다. 안팎에서는 정보전 가능성이 거론됐다."}, "flag": {"leak": "yes"}}]}, "ep_open_spy": {"code": "EP-03", "ch": 1, "bg": "market", "place": "한빛 시내 · 취임 첫날 새벽", "speaker": "press", "title": "포장마차 사진 한 장", "beats": [{"who": "press", "mood": "neutral", "text": "대통령님. 취재 중인데, 이 사진부터 보셔야겠어요.", "alert": {"kind": "sms", "label": "문지우 기자 · 오전 6:02", "sub": "\"대통령님, 아까 그 사진 보셨죠? 해명부터 받아야겠습니다.\""}}, {"who": "press", "mood": "serious", "text": "새벽 두 시, 포장마차입니다. 비서실 수석보좌관이 야당 대표와 마주 앉아 있어요."}, {"who": "press", "mood": "neutral", "text": "소주잔이 세 개. 세 번째 사람은 누군지 안 찍혔고요."}, {"who": "me", "mood": "worried", "text": "우리 수석이 정우석이랑… 새벽에 술을?"}, {"who": "press", "mood": "smile", "text": "이 사진, 30분 뒤면 다른 매체에도 갑니다. 지금 말씀해 주실래요?"}, {"who": "me", "mood": "neutral", "text": "어디서 새는 걸까. 이 사람을 어떻게 해야 하지?"}], "choices": [{"say": "사진은 접어. 그 수석은 내가 직접 만나서 듣겠다.", "hint": "정면 확인 · 의회 ▼", "stamp": "확인", "tags": ["honest", "careful"], "eff": {"app": 1, "eco": 0, "sec": 2, "par": -1}, "react": [{"who": "press", "mood": "worried", "text": "제가 접어도 다른 데서 터집니다. 대통령님, 그땐 늦어요."}, {"who": "press", "mood": "neutral", "text": "…그래도 직접 물어보시겠다니, 한 줄은 써 드릴게요."}], "news": {"h": "‘수석보좌관 새벽 회동’… 대통령, 직접 확인 나서", "s": "대통령이 수석보좌관과 야당 대표의 새벽 회동에 대해 직접 확인에 나섰다."}, "flag": {"honest": "yes"}}, {"say": "기자한테 먼저 흘려. 우리 손 안 더럽히게, 판부터 짜자.", "hint": "역정보 · 여론 ▲", "stamp": "역정보", "tags": ["leak", "bold"], "eff": {"app": 4, "eco": 0, "sec": -1, "par": 1}, "react": [{"who": "press", "mood": "worried", "text": "…저한테 먼저 흘리시겠다고요? 대통령님, 저 기자예요."}, {"who": "press", "mood": "smile", "text": "좋아요. 그러면 ‘청와대발 수상한 제보’로 쓰겠습니다. 책임은 안 지실 거죠?"}, {"who": "me", "mood": "neutral", "text": "나는 ‘제보’만 줬어. 무슨 뜻인지는 국민이 알아서 해석하겠지."}], "news": {"h": "‘대통령측 제보’ 수석 사퇴설 확산", "s": "청와대 관계자발 제보라는 사진이 유포되며 수석보좌관 사퇴설이 번졌다."}, "flag": {"leak": "yes"}}, {"say": "그 수석, 지금 당장 경질해. 그리고 사실대로 밝힌다.", "hint": "강경 숙청 · 의회 ▼▼", "stamp": "숙청", "tags": ["ruthless", "bold"], "eff": {"app": 3, "eco": 0, "sec": 3, "par": -4}, "react": [{"who": "press", "mood": "worried", "text": "확인도 없이 경질부터요? 그분이 뭐라 하실까요."}, {"who": "press", "mood": "serious", "text": "‘조사 없이 사람을 자르는 대통령’— 내일 1면 제목은 그걸로 가겠습니다."}], "news": {"h": "수석보좌관 전격 경질… ‘야당 접촉’ 의혹", "s": "대통령이 새벽 회동 의혹이 제기된 수석보좌관을 즉시 경질했다. 야당은 ‘덮으려는 것’이라 반발했다."}, "flag": {"ruthless": "yes"}}]}, "ep1_video": {"code": "EP-04", "ch": 1, "bg": "press", "place": "청와대 브리핑실 · 자정 무렵", "speaker": "press", "title": "10년 전 그 술자리 영상", "beats": [{"who": "press", "mood": "serious", "text": "대통령님. 인선팀은 다 잠들었는데, 저는 아직 안 자고 있습니다.", "alert": {"kind": "sms", "label": "문지우 기자 · 오전 0:41", "sub": "\"대통령님, 내일 아침 7시에 이거 나갑니다. 미리 보셔야죠.\""}}, {"who": "press", "mood": "neutral", "text": "장관 후보자 남기훈 씨. 10년 전 술자리 영상이 제 손에 들어왔어요."}, {"who": "press", "mood": "serious", "text": "취한 채로 여성 직원한테 막말을 쏟아냅니다. 3분 40초짜리입니다."}, {"who": "me", "mood": "worried", "text": "…남 후보자가? 어제 국무회의에서 ‘공정’만 얘기하던 사람이?"}, {"who": "press", "mood": "worried", "text": "영상은 진짜로 보입니다. 대통령님, 아침 전에 정하셔야 해요."}, {"who": "me", "mood": "neutral", "text": "지울 수도, 밝힐 수도, 흘릴 수도 있겠네."}], "choices": [{"say": "영상은 덮어. 후보자 내가 직접 불러서 조용히 물러나게 하지.", "hint": "덮기 · 여론 ▼", "stamp": "덮기", "tags": ["cover", "careful"], "eff": {"app": -3, "eco": 2, "sec": 0, "par": 1}, "react": [{"who": "press", "mood": "worried", "text": "덮으실 수 있다고요? 저는 아직 안 지웠는데요."}, {"who": "press", "mood": "serious", "text": "알겠습니다. ‘사퇴’로 처리하겠습니다. 근데 영상 원본, 제가 가지고 있습니다."}, {"who": "me", "mood": "neutral", "text": "…가지고 있어. 나중에 그 영상, 누가 먼저 킬지 보자."}], "news": {"h": "남기훈 장관 후보자 사퇴… “개인 사정”", "s": "남 후보자가 사퇴했지만 구체적 사유는 밝혀지지 않았다. 영상 유포 가능성이 제기됐다."}, "flag": {"cover_up": "yes"}}, {"say": "영상 받아서 전부 공개해. 그리고 사과문도 내가 직접 쓴다.", "hint": "정면 공개 · 여론 ▲", "stamp": "정면", "tags": ["honest", "bold"], "eff": {"app": 5, "eco": -2, "sec": 0, "par": 2}, "react": [{"who": "press", "mood": "neutral", "text": "본인이 직접 쓰시겠다고요?"}, {"who": "press", "mood": "smile", "text": "…기사 제목을 ‘{nick} 대통령의 사과문’으로 바꾸겠습니다. 오늘 아침은 당신 거예요."}], "news": {"h": "대통령, 후보자 영상 직접 공개… “제 눈이 부족했다”", "s": "대통령이 영상을 공개하고 고개를 숙였다. “후보를 고르는 눈이 부족했다”는 말이 눈길을 끌었다."}, "flag": {"honest": "yes"}}, {"say": "영상 일부를 먼저 흘려. 후보자 주변부터 시끄러워지게.", "hint": "역정보 · 의회 ▲", "stamp": "역정보", "tags": ["leak", "bold"], "eff": {"app": 1, "eco": 0, "sec": -1, "par": 3}, "react": [{"who": "press", "mood": "worried", "text": "일부만 킬 거면, 누굴 죽이고 누굴 살리실 겁니까."}, {"who": "press", "mood": "neutral", "text": "후보자는 ‘돌아가신 어머니가 아시오’라고 할지도 모르겠네요."}, {"who": "me", "mood": "neutral", "text": "올라오는 대로 받아내. 누가 배후인지 나오겠지."}], "news": {"h": "남기훈 후보자 ‘막말’ 일부 영상 유포… 진위 공방", "s": "짧은 영상 한 편이 돌면서 후보자 해명과 반박이 엇갈렸다."}, "flag": {"leak": "yes"}}]}, "ep1_spousefriend": {"code": "EP-05", "ch": 1, "bg": "residence", "place": "관저 거실 · 저녁", "speaker": "firstlady", "title": "‘청와대 선’을 파는 사람", "beats": [{"who": "firstlady", "mood": "worried", "text": "여보, 잠깐 앉아요. 오늘 대학 동기한테 전화가 왔어요."}, {"who": "firstlady", "mood": "serious", "text": "3반 김정민. 20년 만에 연락 왔더니, ‘내가 청와대 라인이다’ 이러고 다닌대요."}, {"who": "firstlady", "mood": "worried", "text": "원장이랑 시공사에 ‘청와대 선’을 팔고 있대. 한 건당 얼마라며…"}, {"who": "me", "mood": "serious", "text": "내 이름, 아니 우리 {spouseCall} 이름을 팔고 있다고?"}, {"who": "firstlady", "mood": "worried", "text": "내가 그 사람 로비하나 봐. 당신한테 말하면, 정말 큰일 나겠죠."}, {"who": "me", "mood": "neutral", "text": "이걸 덮고 조용히 사람을 치울 수도, 다 드러낼 수도 있지."}], "choices": [{"say": "그 사람 이름은 내가 지워. {spouseName}, 너는 몰랐던 걸로 해.", "hint": "배우자 보호 · 여론 ▲", "stamp": "보호", "tags": ["protect", "careful"], "eff": {"app": 2, "eco": 0, "sec": 1, "par": 0}, "react": [{"who": "firstlady", "mood": "worried", "text": "여보, 나는 괜찮아. 근데… 당신이 감싸면 그 사람이 더 커져요."}, {"who": "firstlady", "mood": "worried", "text": "정말 괜찮겠어? 나는 그냥 ‘모르는 사람’이라고 말하고 싶은데."}, {"who": "me", "mood": "neutral", "text": "너는 아무 말도 하지 마. 내가 다 끝낼 테니까."}], "news": {"h": "‘청와대 선’ 로비 의혹… 청와대 “사실무근”", "s": "배우자의 대학 동기를 사칭한 로비 행각이 일부에서 제기됐으나 청와대는 관련을 부인했다."}, "flag": {"protect_spouse": "yes"}}, {"say": "장부부터 받아. 누구한테 얼마에 팔았는지 전부 파헤쳐.", "hint": "강경 수사 · 의회 ▼", "stamp": "숙청", "tags": ["ruthless", "bold"], "eff": {"app": 4, "eco": 0, "sec": 2, "par": -2}, "react": [{"who": "firstlady", "mood": "worried", "text": "그 사람도 가족이 있는데… 그렇게까지 해야 해요?"}, {"who": "firstlady", "mood": "neutral", "text": "…알았어요. 내가 전화번호랑 계좌 다 찾아 줄게요."}, {"who": "me", "mood": "serious", "text": "내 이름을 팔았으면 대가를 치러야지."}], "news": {"h": "‘청와대 선’ 판매 의혹 내사 착수… “엄정 수사”", "s": "청와대가 배우자 동기를 사칭한 로비 의혹에 대해 강도 높은 조사를 지시했다."}, "flag": {"ruthless": "yes"}}, {"say": "기자회견 열자. 내가 먼저 사과하고 경위를 다 말하겠다.", "hint": "정면 공개 · 여론 ▲", "stamp": "정면", "tags": ["honest", "bold"], "eff": {"app": 5, "eco": 0, "sec": -1, "par": 1}, "react": [{"who": "firstlady", "mood": "worried", "text": "당신이 고개 숙이는 거, 나는 못 봐요. 내가 나가서 말할게요."}, {"who": "firstlady", "mood": "smile", "text": "…그래도 당신이 먼저 말하겠다니, 마음이 좀 놓여요."}], "news": {"h": "대통령, 배우자 동기 로비 의혹에 직접 사과", "s": "대통령이 “제 가족을 이용하려는 시도에 단호히 대응하겠다”며 직접 고개를 숙였다."}, "flag": {"honest": "yes"}}]}, "ep1_solo_protest": {"code": "EP-06", "ch": 1, "bg": "market", "place": "국회 정문 앞 · 비 오는 오후", "speaker": "citizen", "title": "“배신감 때문에 왔어요”", "beats": [{"who": "citizen", "mood": "serious", "text": "대통령님, 저 청년 좀 보세요. 사흘째 이 비 맞으며 혼자 서 있습니다."}, {"who": "citizen", "mood": "worried", "text": "이름은 지훈 씨, 스물일곱. 작년 캠프에서 대통령님 자원봉사했대요."}, {"who": "narr", "mood": "neutral", "text": "청년이 피켓을 들었다. — ‘그 목소리에 속은 사람입니다.’"}, {"who": "citizen", "mood": "neutral", "text": "얘기 좀 들어 주실래요? 대통령님, 이 비에서 불러 주세요."}, {"who": "me", "mood": "worried", "text": "내 캠프에서 뛰던 애가… 나한테 등을 돌렸다고?"}, {"who": "citizen", "mood": "serious", "text": "저 사람이 지금 국민들 눈에 제일 크게 보입니다."}, {"who": "me", "mood": "neutral", "text": "도망칠 수도, 안아 줄 수도, 밀어낼 수도 있겠구나."}], "choices": [{"say": "우산은 내가 받지. 그 청년하고 여기서 밥 한 끼 먹자.", "hint": "대화 · 여론 ▲", "stamp": "대화", "tags": ["honest", "coop"], "eff": {"app": 5, "eco": 0, "sec": 0, "par": 3}, "react": [{"who": "citizen", "mood": "smile", "text": "지금요? 비 맞으면서요? …아이고, 이분들 다 보고 계시네요."}, {"who": "citizen", "mood": "neutral", "text": "청년은 울고 있고, 기자들은 사진을 찍고 있어요. 좋은 판이에요."}, {"who": "me", "mood": "neutral", "text": "밥만 먹고 오겠지. 뭐, 같이 먹는 사람이 국민이면 되지."}], "news": {"h": "대통령, 국회 앞 1인 시위 청년과 빗속 대화", "s": "대통령이 “목소리를 직접 들으러 왔다”며 청년과 대화를 나눴다. 청년은 “아직 화는 나지만, 얘기는 해 보겠다”고 했다."}, "flag": {"honest": "yes"}}, {"say": "저 청년, 우리 캠프 출신이라며 ‘정치 공작’이라고 하자.", "hint": "역정보 · 의회 ▲", "stamp": "역정보", "tags": ["leak", "bold"], "eff": {"app": -2, "eco": 0, "sec": 1, "par": 2}, "react": [{"who": "citizen", "mood": "serious", "text": "…지금 그 청년을 ‘공작’으로 만드실 겁니까?"}, {"who": "citizen", "mood": "worried", "text": "그 말 한 줄이면, 이 동네 사람들 다 등 돌립니다."}, {"who": "me", "mood": "neutral", "text": "공작은 원래 ‘반대편에서 보낸 사람’이 되는 거야."}], "news": {"h": "청와대 “1인 시위 청년, 캠프 출신 의심”… 반박 나와", "s": "청와대 관계자가 청년의 시위가 ‘정치적 의도’라는 취지로 말했으나 시민들은 “그가 스스로 소개했다”며 반박했다."}, "flag": {"leak": "yes"}}, {"say": "그 청년, 내 낙선 운동원이 돼 줄 수 있겠어?", "hint": "강경 · 여론 ▼", "stamp": "강경", "tags": ["ruthless", "bold"], "eff": {"app": -4, "eco": 0, "sec": 2, "par": -1}, "react": [{"who": "citizen", "mood": "worried", "text": "…대통령님, 그건 너무하십니다. 그게 무슨 말씀이세요."}, {"who": "citizen", "mood": "serious", "text": "청년은 그 말 듣고 고개를 돌렸습니다. 저도 같이 돌리겠습니다."}], "news": {"h": "‘1인 시위 청년 압박’ 논란… 시민단체 반발", "s": "대통령의 발언이 청년을 압박한 것 아니냐는 비판이 일었다. 청년은 “그냥 돌아가야겠다”고 말했다."}, "flag": {"ruthless": "yes"}}]}, "ep1_usb": {"code": "EP-07", "ch": 1, "bg": "office", "place": "대통령 집무실 · 밤 11시", "speaker": "chief", "title": "책상 위에 남은 USB", "beats": [{"who": "chief", "mood": "worried", "text": "대통령님. 대선 캠프 회계 담당자, 김 서기가 오늘부터 안 보입니다."}, {"who": "chief", "mood": "serious", "text": "집도 비었고, 휴대폰은 꺼져 있습니다. 마지막으로 남긴 게 이거예요."}, {"who": "narr", "mood": "neutral", "text": "책상 위. 이름표가 붙은 USB 하나. ‘건드리면 다 터짐’."}, {"who": "chief", "mood": "worried", "text": "안을 보면 뭐가 나올지… 저도 열어 보지 않았습니다."}, {"who": "me", "mood": "serious", "text": "회계 담당자가 사라졌는데 USB만 남았다?"}, {"who": "chief", "mood": "serious", "text": "이 파일, 누구한테도 보여 주지 않는 게 제일 안전합니다."}, {"who": "me", "mood": "neutral", "text": "덮을까, 넘길까, 아니면 미끼로 흘릴까."}], "choices": [{"say": "USB는 접어. 없다고 해. 지금은 이게 제일 조용해.", "hint": "덮기 · 안보 ▲", "stamp": "덮기", "tags": ["cover", "careful"], "eff": {"app": 0, "eco": 0, "sec": 4, "par": -2}, "react": [{"who": "chief", "mood": "worried", "text": "…알겠습니다. 금고에 넣어 두겠습니다."}, {"who": "chief", "mood": "serious", "text": "다만 김 서기가 어디서 이걸 꺼낼지 모릅니다. 그때는 저도 못 막습니다."}, {"who": "me", "mood": "neutral", "text": "그때는 그때야. 지금은 조용한 게 제일 좋아."}], "news": {"h": "대선 캠프 회계 담당자 행방불명… 청와대 “파악 중”", "s": "대선 캠프 회계 담당자가 자취를 감춘 가운데 청와대는 “확인 중”이라며 말을 아꼈다."}, "flag": {"cover_up": "yes"}}, {"say": "그 USB, 원본 그대로 검찰에 넘겨. 내가 먼저 끊겠다.", "hint": "정면 · 의회 ▲", "stamp": "정면", "tags": ["honest", "bold"], "eff": {"app": 5, "eco": 0, "sec": -2, "par": 3}, "react": [{"who": "chief", "mood": "worried", "text": "검찰에 넘기시면, 수사 방향을 당이 다 들고 갑니다."}, {"who": "chief", "mood": "neutral", "text": "그래도 ‘스스로 의혹을 끊는 대통령’은 남겠습니다."}, {"who": "me", "mood": "serious", "text": "내가 숨기면 그게 진짜 폭탄이 돼. 지금 넘겨."}], "news": {"h": "대통령, ‘캠프 회계 USB’ 검찰에 직접 제출", "s": "대통령이 회계 의혹을 스스로 끊기 위해 파일을 검찰에 넘겼다. 야당은 “늦었지만”이라며 수용했다."}, "flag": {"honest": "yes"}}, {"say": "파일 일부만 흘려. 누가 갖고 싶어 하는지 구경하자.", "hint": "역정보 · 여론 ▲", "stamp": "역정보", "tags": ["leak", "bold"], "eff": {"app": 2, "eco": 0, "sec": -1, "par": 1}, "react": [{"who": "chief", "mood": "worried", "text": "일부러 흘리신다고요? 그럼 그 파일 받은 놈이 결국 우리 같습니다."}, {"who": "chief", "mood": "neutral", "text": "…좋아요. 어느 문장을 뺄지만 정해 주십시오."}, {"who": "me", "mood": "neutral", "text": "가장 맛있는 부분만 빼서 흘려. 남은 건 내가 갖고."}], "news": {"h": "‘캠프 회계 파일’ 일부 유출… 진원지 안갯속", "s": "회계 파일 일부가 온라인에 유포되며 원본 보유자를 둘러싼 추측이 번졌다."}, "flag": {"leak": "yes"}}]}, "ep1_midnight_call": {"code": "EP-08", "ch": 1, "bg": "residence", "place": "관저 침실 · 새벽 2시", "speaker": "firstlady", "title": "15초짜리 전화", "beats": [{"who": "firstlady", "mood": "worried", "text": "여보… 전화가 계속 울려. 번호가 안 뜨는데.", "alert": {"kind": "call", "label": "발신자 번호 표시 없음 · 새벽 2:03", "sub": "울리는 시간 15초"}}, {"who": "firstlady", "mood": "worried", "text": "받아 봐요. 새벽 두 시에 이렇게 우는 건, 보통 사람이 아니야."}, {"who": "narr", "mood": "neutral", "text": "수화기 너머. 낯익은 목소리가 낮게 깔렸다."}, {"who": "narr", "mood": "neutral", "text": "\"…그 자리, 생각보다 춥지. 서랍은 열어 봤나.\""}, {"who": "narr", "mood": "neutral", "text": "\"하나만 기억해. 밤에 오는 사람은 다 믿지 마.\""}, {"who": "firstlady", "mood": "worried", "text": "끊겼어. 15초. 전임 대통령 목소리였어?"}, {"who": "me", "mood": "serious", "text": "그 사람이 왜 지금… 저 ‘서랍’, 내가 본 거 알아?"}, {"who": "firstlady", "mood": "worried", "text": "여보, 당신 얼굴이 하얗게 됐어."}], "choices": [{"say": "이 통화, 없었던 걸로 해. 나온 사람 없어.", "hint": "덮기 · 안보 ▲", "stamp": "덮기", "tags": ["cover", "careful"], "eff": {"app": 0, "eco": 0, "sec": 4, "par": -1}, "react": [{"who": "firstlady", "mood": "worried", "text": "…여보. 나는 방금 당신이랑 같이 들었어. 지울 수는 없어요."}, {"who": "firstlady", "mood": "serious", "text": "당신이 그러면, 나도 모르는 척해야 하는 거지?"}, {"who": "me", "mood": "neutral", "text": "그래. 내가 어디까지 아는지, 저 사람도 모르게 하자."}], "news": {"h": "전임 대통령, 취임 첫날 안부 전화… “덕담 오갔다”", "s": "전임 대통령이 신임 대통령에게 전화를 걸어 안부를 나눈 것으로 전해졌다."}, "flag": {"cover_up": "yes"}}, {"say": "통화 녹음해서 기자한테 주자. 누가 어디까지 걸었는지.", "hint": "정면 · 여론 ▲", "stamp": "정면", "tags": ["honest", "bold"], "eff": {"app": 5, "eco": 0, "sec": -1, "par": 1}, "react": [{"who": "firstlady", "mood": "worried", "text": "남편 목소리까지 다 나오는데… 녹음까지 주겠다고?"}, {"who": "firstlady", "mood": "neutral", "text": "…당신이 결심했으면 말리지 않을게. 다만 관저의 밤은 이제 끝났어."}], "news": {"h": "‘새벽 전화’ 녹음 공개… 전임 대통령 “사적 통화였다”", "s": "대통령이 전임자와의 15초 통화를 공개했다. 전임 대통령 측은 “오래된 이야기”라고 일축했다."}, "flag": {"honest": "yes"}}, {"say": "그 발신번호, 추적해. 나한테 전화한 이유가 있을 거야.", "hint": "수사 · 안보 ▲", "stamp": "확인", "tags": ["careful", "security"], "eff": {"app": 1, "eco": 0, "sec": 3, "par": 0}, "react": [{"who": "firstlady", "mood": "worried", "text": "우리가 지금 전임 대통령을 쫓겠다는 거야?"}, {"who": "firstlady", "mood": "neutral", "text": "…이미 그 사람 서랍 얘기를 알고 있잖아. 조심해야 해."}, {"who": "me", "mood": "neutral", "text": "모르는 게 제일 무서워. 누가 걸었는지부터 알자."}], "news": {"h": "청와대, 전임자 ‘새벽 통화’ 경위 확인… “사적 통화”", "s": "청와대가 취임 첫날 새벽 전임 대통령의 통화 경위를 확인 중이다. 발신 경로는 확인 중이다."}, "flag": {"tracedCall": "yes"}}]}, "ep1_presser": {"code": "EP-09", "ch": 1, "bg": "press", "place": "청와대 브리핑실 · 첫 생방송", "speaker": "press", "title": "“혹시… 아까 그 사진 보셨죠?”", "beats": [{"who": "chief", "mood": "neutral", "text": "대통령님, 첫 생방송 기자회견입니다. 질문 12개, 세 시간 전 받았습니다."}, {"who": "chief", "mood": "worried", "text": "그런데 문지우 기자가 질문 순서를 바꿨다는군요. 맨 마지막에 뭘 물을지 모르겠습니다."}, {"who": "press", "mood": "neutral", "text": "대통령님, ‘{partyLine}’ 공약은 언제부터 하실 겁니까? …아니, 그건 나중에 묻고요."}, {"who": "press", "mood": "serious", "text": "혹시… 아까 그 사진, 보셨죠?"}, {"who": "narr", "mood": "neutral", "text": "카메라가 일제히 돌아갔다. 브리핑실이 조용해졌다."}, {"who": "press", "mood": "smile", "text": "대답만 해 주세요. 아시는 거죠?"}, {"who": "me", "mood": "neutral", "text": "여기서 말 한 마디가 내일 1면을 정한다."}], "choices": [{"say": "봤습니다. 그리고 그 사진, 지금 이 자리에서 다 설명하겠습니다.", "hint": "정면 · 여론 ▲▲", "stamp": "정면", "tags": ["honest", "bold"], "eff": {"app": 8, "eco": 0, "sec": 0, "par": 1}, "react": [{"who": "press", "mood": "worried", "text": "…지금, 이 자리에서요?"}, {"who": "press", "mood": "serious", "text": "대통령님, 그 말 취소 못 하십니다. 카메라 다 돌고 있어요."}, {"who": "me", "mood": "neutral", "text": "돌고 있으니까 말하는 거야. 궁금하면 다 물어봐."}], "news": {"h": "생방송서 ‘그 사진’ 직접 설명… 대통령 “숨기지 않겠다”", "s": "대통령이 첫 기자회견에서 잇단 의혹 사진을 직접 언급하고 질문을 받았다. “화제의 회견”이라는 평가가 나왔다."}, "flag": {"honest": "yes"}}, {"say": "그 질문, 나중에 따로 시간 만들어서 받지. 오늘은 정책부터.", "hint": "절충 · 의회 ▲", "stamp": "절충", "tags": ["coop", "careful"], "eff": {"app": -1, "eco": 0, "sec": 1, "par": 3}, "react": [{"who": "press", "mood": "neutral", "text": "후순위로 미루시겠다는 거네요. 알겠습니다. ‘오늘은 정책부터’— 그렇게 쓰죠."}, {"who": "press", "mood": "smile", "text": "다만 그 사진, 제가 빼면 다른 데서 쓰는데요."}], "news": {"h": "첫 기자회견 “정책에 집중”… 사진 질문은 “추후 답변”", "s": "대통령이 첫 회견에서 정책을 강조했지만, 일부 의혹 관련 질문은 답을 미뤘다."}, "flag": {"pressTone": "firm"}}, {"say": "그 사진, 누가 흘렸는지 아는 것 같은데. 기자 씨가 말해 줄래?", "hint": "역공 · 여론 ▲", "stamp": "역공", "tags": ["leak", "bold"], "eff": {"app": 3, "eco": 0, "sec": -1, "par": -2}, "react": [{"who": "press", "mood": "worried", "text": "…저인가요, 지금. 대통령님이 기자한테 출처를 캐시네요."}, {"who": "press", "mood": "serious", "text": "네, 사진은 제가 받은 겁니다. 누가 줬는지는 말 못 해요."}, {"who": "me", "mood": "neutral", "text": "그럼 서로 서로 아는 게 있네. 다음에 또 보자."}], "news": {"h": "기자회견서 ‘출처 공방’… 기자단 “반발”", "s": "대통령이 의혹 사진의 출처를 기자에게 캐물은 사실이 알려지며 기자단이 반발했다."}, "flag": {"leak": "yes"}}]}, "ep2_room_deal": {"code": "EP-10", "ch": 2, "bg": "council", "place": "국회 의장 접견실 · 카메라 없는 방", "speaker": "opp", "title": "“내 사람 하나만 살려줘”", "beats": [{"who": "opp", "mood": "neutral", "text": "대통령님, 이 방에는 카메라가 없습니다. 저도 믿고 온 겁니다."}, {"who": "opp", "mood": "smile", "text": "그래서— 종이 한 장만 준비했어요. 보실래요?"}, {"who": "narr", "mood": "neutral", "text": "종이에는 이름 하나와 날짜 하나. 지난해 그 ‘특별 사건’ 담당자입니다."}, {"who": "opp", "mood": "serious", "text": "제 사람입니다. 이 사람 하나만 살려 주세요."}, {"who": "me", "mood": "neutral", "text": "정우석 대표가… 이걸 나한테 주려고 여기까지 왔다고?"}, {"who": "opp", "mood": "smile", "text": "대신 다음 정기국회, 뭐든 협조하겠습니다. 어때요, 대통령님."}, {"who": "me", "mood": "neutral", "text": "거래로 갈까, 판을 엎을까, 여기서 사람을 자를까."}], "choices": [{"say": "종이 접어. 대신 다음 달 예산, 당신 표로 통과시켜.", "hint": "밀실 거래 · 의회 ▲▲", "stamp": "거래", "tags": ["deal", "coop"], "eff": {"app": -1, "eco": 2, "sec": 0, "par": 7}, "react": [{"who": "opp", "mood": "smile", "text": "…쾌속입니다. 좋아요. 종이는 여기서 태우죠."}, {"who": "opp", "mood": "worried", "text": "다만 대통령님, 이 문 열면 다음엔 더 큰 종이가 옵니다."}, {"who": "me", "mood": "neutral", "text": "다음 종이는 다음에 보지. 지금은 이거부터 처리해."}], "news": {"h": "여야, 내년 예산 극적 합의… 야당 요구 일부 반영", "s": "여야가 정기국회 예산 처리에 전격 합의했다. 야당 측 전격 협조의 배경을 두고 관측이 분분했다."}, "flag": {"deal": "yes"}}, {"say": "종이 내려놔. 이거 나한테 주면, 넌 끝나는 거야.", "hint": "정면 · 의회 ▼", "stamp": "정면", "tags": ["honest", "bold"], "eff": {"app": 5, "eco": 0, "sec": 1, "par": -4}, "react": [{"who": "opp", "mood": "worried", "text": "…대통령님. 저 이거 들고 왔다가 그냥 돌아가라는 겁니까?"}, {"who": "opp", "mood": "serious", "text": "이 종이가 여기서 나가면, 다음엔 국회가 아니라 기자들 손으로 갑니다."}, {"who": "me", "mood": "serious", "text": "그래 봐. 나는 이 방에서 아무것도 안 받은 사람이야."}], "news": {"h": "야당 대표 ‘밀담’ 파문… 대통령 “보고받은 바 없다”", "s": "야당 대표가 청와대에 ‘사건 무마’를 요청한 정황이 알려졌다. 대통령은 “들어줄 수 없는 요청”이라고 했다."}, "flag": {"honest": "yes"}}, {"say": "가져간 종이, 내가 경찰에 넘길게. 각오는 됐어?", "hint": "강경 · 의회 ▼▼", "stamp": "강경", "tags": ["ruthless", "bold"], "eff": {"app": 4, "eco": 0, "sec": 2, "par": -6}, "react": [{"who": "opp", "mood": "serious", "text": "…대통령님이 저를 함정에 빠뜨리시겠다는 겁니까?"}, {"who": "opp", "mood": "worried", "text": "이 방 카메라 없다는 말, 저도 했지만… 대통령님, 이건 선 넘었습니다."}, {"who": "me", "mood": "neutral", "text": "선은 네가 먼저 넘었어. 종이 들고 왔으니까."}], "news": {"h": "‘CCTV 없는 방’ 밀담 폭로… 야당 대표 “함정”", "s": "대통령이 야당 대표의 거래 제안을 수사기관에 넘겼다는 사실이 알려지며 야당이 “정치 보복”이라며 반발했다."}, "flag": {"ruthless": "yes"}}]}, "ep2_rebellion": {"code": "EP-11", "ch": 2, "bg": "assembly", "place": "국회 여당 의원총회 직후 · 뒷복도", "speaker": "chief", "title": "“다음 대선은 내 차례”", "beats": [{"who": "chief", "mood": "worried", "text": "대통령님. 아까 의원총회 뒤, 김 의원이 그 말을 했습니다."}, {"who": "chief", "mood": "serious", "text": "“다음 대선은 내 차례이니, 지금부터 준비하자.” 박수도 꽤 쳤습니다."}, {"who": "chief", "mood": "worried", "text": "제1당 대표가 아니라 당내 2인자입니다. 지금 당선 직후라 기세가 오릅니다."}, {"who": "me", "mood": "serious", "text": "취임한 지 석 달 만에 ‘내 임기는 내년까지’라는 소리를?"}, {"who": "chief", "mood": "neutral", "text": "당 안에서 ‘{partyLine}’ 노선이랑 다른 소리도 슬슬 나옵니다."}, {"who": "chief", "mood": "neutral", "text": "이분을 어떻게 하시겠습니까. 당내는 지금 조용히 술렁입니다."}, {"who": "me", "mood": "neutral", "text": "자를까, 자리를 줄까, 당 경선 약속을 던져 줄까."}], "choices": [{"say": "김 의원, 오늘부터 당직 전부 내려. 공천에서도 빼.", "hint": "숙청 · 의회 ▼", "stamp": "숙청", "tags": ["ruthless", "bold"], "eff": {"app": 2, "eco": 0, "sec": 2, "par": -4}, "react": [{"who": "chief", "mood": "worried", "text": "지금요? 지지율이 한 번 꺾입니다. 그 의원 지지층이 만만치 않습니다."}, {"who": "chief", "mood": "serious", "text": "…알겠습니다. 다만 그분, ‘숙청당했다’며 밖에서 울 겁니다."}, {"who": "me", "mood": "neutral", "text": "안에서 흔들릴 바에 밖에서 울어. 내 말은 한 번뿐이야."}], "news": {"h": "여당 ‘김 의원 당직 사퇴’… 당내 균열 현실화", "s": "대통령이 반발한 김 의원을 당직에서 전격 배제했다. 당내 반발 기류가 감지됐다."}, "flag": {"ruthless": "yes"}}, {"say": "김 의원한테 말해. 좋은 자리 하나 주겠다고. 조용히 앉으라고.", "hint": "돌려주기 · 의회 ▲", "stamp": "절충", "tags": ["deal", "coop"], "eff": {"app": -1, "eco": 0, "sec": 0, "par": 5}, "react": [{"who": "chief", "mood": "neutral", "text": "자리를 주시겠다고요? …그 의원, 자리가 아니라 ‘대통령’이 꿈입니다."}, {"who": "chief", "mood": "worried", "text": "아마 받아 놓고도 계속 준비할 겁니다. 그래도 당장은 조용해지겠죠."}, {"who": "me", "mood": "neutral", "text": "조용하면 돼. 나머지 4년은 내가 버티면 되니까."}], "news": {"h": "‘김 의원, 당내 요직 맡아’… 당 장악력 강화", "s": "대통령이 당내 2인자에게 요직을 맡기며 당 장악에 나섰다. 일각에서는 “야합”이라는 비판도 나왔다."}, "flag": {"deal": "yes"}}, {"say": "본인이 직접 나와서 경선하겠다고 말하게 해. 공개로.", "hint": "정면 · 의회 ▲", "stamp": "정면", "tags": ["honest", "bold"], "eff": {"app": 3, "eco": 0, "sec": 0, "par": 3}, "react": [{"who": "chief", "mood": "smile", "text": "공개 경선 약속을 받아 내시겠다는 겁니까? 그분도 거절은 못 할 겁니다."}, {"who": "chief", "mood": "worried", "text": "다만 ‘임기 첫해부터 후계 다툼’이라는 프레임은 남습니다."}, {"who": "me", "mood": "neutral", "text": "경선은 원래 공개로 하는 거야. 숨기면 더 의심받지."}], "news": {"h": "대통령 “후계는 공개 경선”… 당내 룰 재정비", "s": "대통령이 후계 구도는 공개 경선으로 정하겠다고 밝혔다. 당내 2인자는 “환영”하면서도 계산하는 표정이었다."}, "flag": {"honest": "yes"}}]}, "ep2_spee_phones": {"code": "EP-12", "ch": 2, "bg": "assembly", "place": "국회 본회의장 로비 · 표결 하루 전", "speaker": "press", "title": "여당 의원 네 명의 전화기가 꺼졌다", "beats": [{"who": "press", "mood": "serious", "text": "대통령님. 오늘 아침, 여당 의원 네 명이 전화를 받지 않습니다.", "alert": {"kind": "sms", "label": "문지우 기자 · 오전 7:10", "sub": "\"대통령님, 여당 의원 4명 오늘 전화 다 꺼져 있습니다.\""}}, {"who": "press", "mood": "neutral", "text": "특검 도입 표결이 내일인데, 이 네 명이 전부 ‘연락 두절’입니다."}, {"who": "press", "mood": "worried", "text": "한 명도 아니고 네 명이 동시에요. 이거… 표결 뒤집힐 수도 있습니다."}, {"who": "me", "mood": "serious", "text": "어제까지 찬성한다던 애들이… 네 명이나?"}, {"who": "press", "mood": "smile", "text": "대통령님, 지금 그 네 명 어디 있는지 아세요?"}, {"who": "me", "mood": "neutral", "text": "찾으러 갈까, 압박할까, 아니면 표결 자체를 밀어붙일까."}], "choices": [{"say": "그 네 명, 내가 직접 찾는다. 지금 전부 불러 와.", "hint": "정면 설득 · 의회 ▲", "stamp": "정면", "tags": ["honest", "coop"], "eff": {"app": 2, "eco": 0, "sec": 0, "par": 4}, "react": [{"who": "press", "mood": "worried", "text": "새벽까지 술자리 있었대요. 안 나올 수도 있습니다."}, {"who": "press", "mood": "neutral", "text": "…대통령이 직접 발로 뛰는 건 오랜만이네요. 기사로 써도 됩니까?"}, {"who": "me", "mood": "neutral", "text": "써. ‘대통령이 의원들을 잡으러 뛰었다’. 그림은 나오잖아."}], "news": {"h": "대통령, ‘연락 두절’ 의원들 직접 설득… 특검 표결 임박", "s": "대통령이 표결을 하루 앞두고 네 명의 의원을 직접 만나 설득에 나섰다. 의원들은 “고개를 들지 못했다”고 했다."}, "flag": {"honest": "yes"}}, {"say": "네 명의 약점부터 찾아. 표결 전까지 내 말 들어야 해.", "hint": "약점 압박 · 의회 ▼", "stamp": "강경", "tags": ["ruthless", "bold"], "eff": {"app": -2, "eco": 0, "sec": 2, "par": 2}, "react": [{"who": "press", "mood": "worried", "text": "약점을 캐시겠다고요? 그거, 나중에 다 터져요."}, {"who": "press", "mood": "serious", "text": "그 네 명이 찬성표를 던져도, ‘압박으로 던진 표’라는 말이 붙을 겁니다."}, {"who": "me", "mood": "neutral", "text": "표만 들어오면 돼. 이유는 그 다음에 생각하자."}], "news": {"h": "여당 의원 “압박 받았다” 증언… 특검 표결 논란", "s": "특검 표결을 앞두고 여당 의원들이 당 지도부의 압박을 받았다는 증언이 나왔다."}, "flag": {"ruthless": "yes"}}, {"say": "표결 내일로 못 박자. 네 명이 없어도 이겨. 숫자로.", "hint": "강행 · 의회 ▼", "stamp": "결단", "tags": ["bold", "ruthless"], "eff": {"app": 1, "eco": 0, "sec": 1, "par": -2}, "react": [{"who": "press", "mood": "serious", "text": "강행하시겠다고요? 지금 표 계산이 맞지 않습니다."}, {"who": "press", "mood": "worried", "text": "네 명이 반대로 돌면, 특검은 통과 못 합니다."}, {"who": "me", "mood": "neutral", "text": "그러면 그 네 명은 ‘거부권’ 쓴 사람들로 남지. 지금 결정해."}], "news": {"h": "여당, 특검 표결 강행… 최소 4표 이탈", "s": "여당이 연락 두절 의원들을 빼고 표결을 강행했다. 결과는 ‘부결’이었고, 당내 책임론이 불거졌다."}, "flag": {"ruthless": "yes"}}]}, "ep2_hacker": {"code": "EP-13", "ch": 2, "bg": "office", "place": "대통령 집무실 · 국가안보실 긴급 보고", "speaker": "sec", "title": "“관료 50명의 사적 대화, 다 공개하겠다”", "beats": [{"who": "sec", "mood": "serious", "text": "대통령님. 다크웹에 글이 하나 올라왔습니다. 시간이 72시간 남았다고 합니다."}, {"who": "sec", "mood": "worried", "text": "관료 50명의 사적 메신저 대화를 공개하겠다는 겁니다. 돈도 요구하지 않습니다."}, {"who": "sec", "mood": "neutral", "text": "해커가 보낸 파일 한 조각, 열어 봤습니다. 진짜 같은데요."}, {"who": "me", "mood": "worried", "text": "돈도 안 받고, 그냥 공개? 이건 돈이 목적이 아니야."}, {"who": "sec", "mood": "serious", "text": "지금 바로 막아야 할지, 아니면 뒤를 봐야 할지… 지시 부탁드립니다."}, {"who": "me", "mood": "neutral", "text": "막을까, 먼저 터뜨릴까, 가짜로 받아칠까."}], "choices": [{"say": "돈이라도 보내서 막아. 일단 조용하게 넘기자.", "hint": "덮기 · 안보 ▲", "stamp": "덮기", "tags": ["cover", "careful"], "eff": {"app": 0, "eco": -3, "sec": 4, "par": 0}, "react": [{"who": "sec", "mood": "worried", "text": "국고로 해커한테 돈을 주시겠다는 겁니까?"}, {"who": "sec", "mood": "serious", "text": "…알겠습니다. 다만 한 번 돈을 주면, 다음엔 더 큰 게 옵니다."}, {"who": "me", "mood": "neutral", "text": "그때는 다시 생각해. 지금은 시간이 없잖아."}], "news": {"h": "‘관료 메신저 유출’ 막아내… 청와대 “대응 중”", "s": "알려지지 않은 경로로 해커와 접촉한 정부가 파일 유포를 막아낸 것으로 알려졌다. 출처와 대가는 비공개다."}, "flag": {"cover_up": "yes"}}, {"say": "72시간 남았다고 직접 발표해. 국민한테 먼저 말하면 그놈이 못 한다.", "hint": "정면 공개 · 여론 ▲", "stamp": "정면", "tags": ["honest", "bold"], "eff": {"app": 6, "eco": 0, "sec": -2, "par": 1}, "react": [{"who": "sec", "mood": "worried", "text": "먼저 공개하시겠다고요? 그럼 관료들 사생활이 다 드러납니다."}, {"who": "sec", "mood": "serious", "text": "…그래도 ‘숨기고 있는 게 없다’는 메시지는 됩니다."}, {"who": "me", "mood": "serious", "text": "숨기면 오히려 그놈이 우리를 협박해. 판을 열자."}], "news": {"h": "청와대, 해커 협박 전격 공개… “72시간 내 유출 막겠다”", "s": "정부가 관료 메신저 유출 협박을 먼저 공개했다. 국민들은 “솔직하다”는 반응과 “사생활 걱정”을 함께 보였다."}, "flag": {"honest": "yes"}}, {"say": "가짜 파일을 미끼로 흘려. 그놈 IP를 역추적하자.", "hint": "역정보 · 안보 ▲", "stamp": "역정보", "tags": ["leak", "bold"], "eff": {"app": 1, "eco": 0, "sec": 5, "par": -2}, "react": [{"who": "sec", "mood": "smile", "text": "미끼 파일을 흘려서 추적하겠다는 겁니까? …마음에 듭니다."}, {"who": "sec", "mood": "worried", "text": "다만 그놈이 진짜 파일을 들고 있으면, 72시간 뒤에 다 터집니다."}, {"who": "me", "mood": "neutral", "text": "그 72시간에 잡으면 돼. 우리가 먼저 수 내자."}], "news": {"h": "정부, ‘메신저 유출’ 해커 역추적… 미끼 파일 공개", "s": "정부가 가짜 파일을 유포해 해커를 추적한 것으로 알려졌다. 해커는 “진짜 파일은 그대로 있다”고 맞섰다."}, "flag": {"leak": "yes"}}]}, "ep2_prosecutor_leak": {"code": "EP-14", "ch": 2, "bg": "press", "place": "청와대 출입기자실 · 긴급 브리핑", "speaker": "press", "title": "“윗선 외압 녹음본 있다”", "beats": [{"who": "press", "mood": "serious", "text": "대통령님. 익명 커뮤니티에 글이 하나 터졌습니다. 조회수 40만이에요."}, {"who": "press", "mood": "neutral", "text": "“법무·검찰 내부에서 윗선 외압 녹음본을 가지고 있다”는 글이래요."}, {"who": "press", "mood": "worried", "text": "문제는 그 ‘윗선’이 어디까지인지, 글이 안 적었습니다."}, {"who": "me", "mood": "serious", "text": "검찰이 받은 압박을, 익명으로 나한테 던지는 거네."}, {"who": "press", "mood": "worried", "text": "오늘 오후 검찰이 ‘사실 확인’에 들어간다고 합니다. 대통령님, 어떻게 하시겠어요?"}, {"who": "me", "mood": "neutral", "text": "검찰을 믿을까, 직접 조사할까, 아니면 그 글을 역으로 쓸까."}], "choices": [{"say": "검찰 내부 조사를 내가 직접 지켜보겠다. 녹음본부터 확보해.", "hint": "정면 · 여론 ▲", "stamp": "정면", "tags": ["honest", "bold"], "eff": {"app": 5, "eco": 0, "sec": 0, "par": 2}, "react": [{"who": "press", "mood": "neutral", "text": "대통령이 직접 검찰 안으로 들어가겠다고요?"}, {"who": "press", "mood": "worried", "text": "검찰은 그걸 ‘외압’이라고 부를 수도 있습니다."}, {"who": "me", "mood": "neutral", "text": "내가 말했지. 내려온 압박이 있다면, 내가 먼저 보겠다고."}], "news": {"h": "대통령, ‘윗선 외압 녹음본’ 직접 확인 지시", "s": "대통령이 검찰 내부의 외압 의혹을 정면으로 다루겠다고 밝혔다. 검찰은 “협조하겠다”고 했다."}, "flag": {"honest": "yes"}}, {"say": "그 녹음본이 있는 곳으로 가짜 정보를 흘려. 나오는 놈 잡자.", "hint": "역정보 · 안보 ▲", "stamp": "역정보", "tags": ["leak", "bold"], "eff": {"app": 1, "eco": 0, "sec": 3, "par": -1}, "react": [{"who": "press", "mood": "worried", "text": "거짓 정보를 흘려서 ‘윗선’을 유인하겠다는 겁니까?"}, {"who": "press", "mood": "serious", "text": "만약 그게 지어낸 거면, 대통령이 거짓말한 게 됩니다."}, {"who": "me", "mood": "neutral", "text": "그러니까 진짜인 놈만 물게 만들자는 거야."}], "news": {"h": "‘외압 녹음본’ 미끼 작전 의혹… 정부 “확인 중”", "s": "정부가 가짜 정보를 흘려 녹음본 보유자를 찾고 있다는 의혹이 제기됐다."}, "flag": {"leak": "yes"}}, {"say": "그 글 쓴 놈부터 찾아. 출처부터 잘라야 해.", "hint": "강경 · 여론 ▼", "stamp": "강경", "tags": ["ruthless", "bold"], "eff": {"app": -3, "eco": 0, "sec": 2, "par": -1}, "react": [{"who": "press", "mood": "serious", "text": "글쓴이를 잡으시겠다고요? 그럼 ‘대통령이 내부고발자를 쫓는다’로 갑니다."}, {"who": "press", "mood": "worried", "text": "내일 1면, 확실합니다."}, {"who": "me", "mood": "neutral", "text": "쫓는 게 아니라 확인하는 거야. 그렇게 써."}], "news": {"h": "‘익명 글’ 작성자 추적 논란… 언론 “위축 우려”", "s": "정부가 익명 커뮤니티 글 작성자를 추적하고 나서자 언론과 시민단체가 우려를 표했다."}, "flag": {"ruthless": "yes"}}]}, "ep2_square": {"code": "EP-15", "ch": 2, "bg": "market", "place": "한빛 시청 광장 · 집회 2시간 전", "speaker": "citizen", "title": "촛불과 태극기, 같은 날 같은 광장", "beats": [{"who": "citizen", "mood": "worried", "text": "대통령님. 지금 시청 광장인데요. 양쪽이 같은 시간에 모입니다.", "alert": {"kind": "call", "label": "긴급 연결 · 시민연대 오미란 대표", "sub": "광장 양쪽 집회 2시간 전 · 함성이 커지고 있다"}}, {"who": "citizen", "mood": "serious", "text": "한쪽은 촛불, 한쪽은 태극기. 사이에 경찰 바리케이드 한 줄뿐입니다."}, {"who": "citizen", "mood": "worried", "text": "2시간 뒤면 부딪힙니다. 이미 욕설이 오가고 있어요."}, {"who": "me", "mood": "serious", "text": "광장 양쪽이 내 이름을 걸고 맞붙는다고?"}, {"who": "chief", "mood": "worried", "text": "대통령님, 경찰에 해산 명령 내릴까요? 아니면 중재하실까요?"}, {"who": "citizen", "mood": "serious", "text": "‘{partyLine}’ 하면서 광장을 이렇게 만드시면 안 되죠. 어느 쪽 손을 들어도 반대쪽은 평생 기억합니다."}, {"who": "me", "mood": "neutral", "text": "어느 쪽을 이기게 할 수도, 둘 다 세울 수도, 아니면 갈라 놓을 수도 있지."}], "choices": [{"say": "내가 광장에 나간다. 양쪽 대표들, 다 내 앞에 세워.", "hint": "정면 중재 · 여론 ▲", "stamp": "정면", "tags": ["honest", "coop"], "eff": {"app": 6, "eco": 0, "sec": -1, "par": 2}, "react": [{"who": "citizen", "mood": "worried", "text": "지금 광장에 나오시겠다고요? 양쪽 다 대통령을 향해 소리칩니다."}, {"who": "citizen", "mood": "smile", "text": "…그래도 ‘둘 다 앞에 세워’라니. 이건 한 번도 없던 그림이네요."}, {"who": "me", "mood": "neutral", "text": "소리 지르는 건 좋아. 다만 내 얼굴 보고 지르라고."}], "news": {"h": "대통령, 광장 직접 나가 양측 대표 만나", "s": "대통령이 시청 광장에서 양측 집회 대표를 함께 만났다. 현장은 일시적으로 숨죽였다."}, "flag": {"honest": "yes"}}, {"say": "경찰력으로 양쪽 다 해산시켜. 충돌 전에 갈라 놓아.", "hint": "강행 · 여론 ▼", "stamp": "강경", "tags": ["ruthless", "bold"], "eff": {"app": -4, "eco": 0, "sec": 3, "par": -2}, "react": [{"who": "citizen", "mood": "serious", "text": "양쪽 다 해산이라니요. 그건 두 쪽 다 적으로 만드는 겁니다."}, {"who": "citizen", "mood": "worried", "text": "경찰이 들어가면, 지금은 막겠지만 내일은 더 커집니다."}, {"who": "me", "mood": "neutral", "text": "부딪히면 더 큰일이야. 지금은 갈라 놓는 게 먼저다."}], "news": {"h": "광장 양측 집회 전격 해산… 시민단체 “표현의 자유 침해”", "s": "경찰이 충돌 우려를 이유로 양측 집회를 해산했다. 시민단체와 야당은 “과잉 진압”이라며 반발했다."}, "flag": {"ruthless": "yes"}}, {"say": "양쪽 다 CCTV로 지켜봐. 누가 먼저 돌을 던지나 보고 있자.", "hint": "역정보 · 안보 ▲", "stamp": "정보", "tags": ["leak", "careful"], "eff": {"app": -1, "eco": 0, "sec": 2, "par": -1}, "react": [{"who": "citizen", "mood": "worried", "text": "먼저 던지는 쪽을 기다리시겠다고요? 그땐 이미 다쳤을 겁니다."}, {"who": "citizen", "mood": "serious", "text": "…대통령님, 이 광장에는 부모 데려온 아이들도 있습니다."}, {"who": "me", "mood": "neutral", "text": "그러면 경찰 만 명을 더 세워. 사건은 나중에 정하면 돼."}], "news": {"h": "광장 충돌 일촉즉발… 경찰, 양측과 대치", "s": "시청 광장에서 양측 집회가 충돌 직전까지 갔다. 정부의 소극적 대응을 두고 비판이 나왔다."}, "flag": {"leak": "yes"}}]}, "ep3_chairman": {"code": "EP-16", "ch": 3, "bg": "office", "place": "대통령 집무실 · 한빛전자 회장 방문", "speaker": "econ", "title": "“그 법안만 덮어 주시면 10조를 놓겠습니다”", "beats": [{"who": "econ", "mood": "worried", "text": "대통령님. 한빛전자 남 회장이 지금 오고 있습니다. 예고 없이요.", "alert": {"kind": "call", "label": "긴급 연결 · 한빛전자 남성진 회장", "sub": "비서실 경유 · 30분 뒤 도착"}}, {"who": "econ", "mood": "serious", "text": "“반도체 공장 10조 투자하겠다. 대신 그 규제 법안만 덮어 달라.” 이겁니다."}, {"who": "econ", "mood": "neutral", "text": "회장이 먼저 나가서 기자들 앞에서 ‘투자 발표’까지 하겠다고 합니다."}, {"who": "me", "mood": "serious", "text": "법안 하나를 지우는 대가로 10조? 전형적인 거래를 들고 왔네."}, {"who": "econ", "mood": "worried", "text": "문제는 이 법안이 지지층의 ‘그 공약’이라는 겁니다. 산업계는 숨통이라고 합니다."}, {"who": "me", "mood": "neutral", "text": "받을까, 거절하고 공개할까, 아니면 돈만 챙길까."}], "choices": [{"say": "투자는 받자. 법안은 ‘재검토’로… 회장 앞에서 내가 말하지.", "hint": "밀실 거래 · 경제 ▲▲", "stamp": "거래", "tags": ["deal", "growth"], "eff": {"app": -3, "eco": 8, "sec": 0, "par": -2}, "react": [{"who": "econ", "mood": "worried", "text": "재검토…요. ‘덮었다’는 뜻으로 들립니다."}, {"who": "econ", "mood": "smile", "text": "그래도 10조면 일자리가 생깁니다. 발표하실 때 표정만 잘 지으세요."}, {"who": "me", "mood": "neutral", "text": "법안은 재검토. 투자는 오늘. 둘 다 내 입으로 말해."}], "news": {"h": "한빛전자 10조 투자 확정… 규제 법안 “재검토”", "s": "한빛전자가 대규모 투자를 발표했다. 정부가 관련 규제 법안을 재검토하겠다고 밝히면서 ‘대가성 논란’이 불었다."}, "flag": {"deal": "yes"}}, {"say": "투자는 반갑지만 법안은 못 덮어. 회장한테 고개 숙여 사과해.", "hint": "정면 거절 · 여론 ▲", "stamp": "정면", "tags": ["honest", "bold"], "eff": {"app": 5, "eco": -3, "sec": 0, "par": 1}, "react": [{"who": "econ", "mood": "worried", "text": "회장이 10조를 들고 왔다가 사과만 듣고 돌아가시겠네요."}, {"who": "econ", "mood": "neutral", "text": "…그래도 ‘돈으로 법을 안 판다’는 말은 남겠습니다."}, {"who": "me", "mood": "serious", "text": "10조가 아깝지만, 법에 값을 매기면 다음엔 100조로 온다."}], "news": {"h": "대통령 “10조도 법과 맞바꾸지 않는다”… 한빛전자 투자 보류", "s": "대통령이 한빛전자의 투자 조건을 거절하자 회사가 투자 발표를 보류했다. 국민들은 “원칙”이라는 반응을 보였다."}, "flag": {"honest": "yes"}}, {"say": "투자약속 문서부터 받아. 그다음에 법안을 어떻게 할지 정하자.", "hint": "강경 · 의회 ▲", "stamp": "강경", "tags": ["ruthless", "careful"], "eff": {"app": 2, "eco": 4, "sec": 1, "par": -2}, "react": [{"who": "econ", "mood": "worried", "text": "문서를 받아 놓고… 그걸로 회장을 누르시겠다는 겁니까?"}, {"who": "econ", "mood": "serious", "text": "회장이 그걸 눈치채면, 투자 전체가 없던 일이 됩니다."}, {"who": "me", "mood": "neutral", "text": "그냥 받는 건 바보짓이야. 쓸 수 있는 건 다 챙겨."}], "news": {"h": "‘투자 약정서’ 유출… 한빛전자 “내부 검토 중”", "s": "정부와 한빛전자의 투자 약정서 내용이 일부 유출되며 사실상의 거래 조건을 둘러싼 논란이 커졌다."}, "flag": {"ruthless": "yes"}}]}, "ep3_deepfake": {"code": "EP-17", "ch": 3, "bg": "press", "place": "청와대 미디어 대응실 · 밤", "speaker": "press", "title": "“대통령이 막말했다” 3시간 800만", "beats": [{"who": "press", "mood": "serious", "text": "대통령님. 이 영상, 보셨어요? 올라온 지 3시간 만에 800만입니다.", "alert": {"kind": "sms", "label": "문지우 기자 · 오후 11:52", "sub": "\"대통령님, 지금 이 영상 보세요. 3시간 만에 800만입니다.\""}}, {"who": "press", "mood": "worried", "text": "대통령님 얼굴로 ‘이 국민들 다 찍어 누르겠다’고 말하는 영상이래요."}, {"who": "press", "mood": "serious", "text": "AI 합성입니다. 입 모양이 미세하게 어긋나요. 그런데 아무도 안 봅니다."}, {"who": "me", "mood": "serious", "text": "3시간 만에 800만. 이건 진짜가 아니라 만들어서 퍼뜨린 거야."}, {"who": "press", "mood": "worried", "text": "댓글에는 벌써 ‘저 사람이 진짜 대통령’이라는 말까지 올라옵니다."}, {"who": "me", "mood": "neutral", "text": "영상을 지울까, 직접 나타날까, 아니면 그쪽 판을 뒤집을까."}], "choices": [{"say": "지금 생중계 켜. 이 영상 틀어 놓고, 내가 얼굴 보여 주겠다.", "hint": "정면 반박 · 여론 ▲▲", "stamp": "정면", "tags": ["honest", "bold"], "eff": {"app": 8, "eco": 0, "sec": 0, "par": 1}, "react": [{"who": "press", "mood": "worried", "text": "지금 말이에요? 밤 12시에요."}, {"who": "press", "mood": "smile", "text": "…좋아요. ‘대통령이 합성 영상 직접 보는 밤’. 제목 나왔습니다."}, {"who": "me", "mood": "neutral", "text": "틀어. 이 입이 움직이는 거, 실시간으로 보여 주자."}], "news": {"h": "대통령, ‘딥페이크 막말 영상’ 생중계로 직접 반박", "s": "대통령이 밤 12시 생중계를 켜고 합성 영상을 직접 보며 반박했다. “같은 얼굴, 다른 입”이라는 말이 화제가 됐다."}, "flag": {"honest": "yes"}}, {"say": "역으로 흘려. 영상 만든 놈이 누구한테 돈 받았는지 흘리자.", "hint": "역정보 · 안보 ▲", "stamp": "역정보", "tags": ["leak", "bold"], "eff": {"app": 2, "eco": 0, "sec": 3, "par": -1}, "react": [{"who": "press", "mood": "worried", "text": "역으로 흘리겠다고요? 그럼 진짜냐 가짜냐 싸움이 두 배로 커집니다."}, {"who": "press", "mood": "serious", "text": "다만 영상 주인이 가짜라는 걸 증명할 자료는 있습니다."}, {"who": "me", "mood": "neutral", "text": "그러면 그걸 섞어서 흘려. 누가 돈 댔는지 밝혀지겠지."}], "news": {"h": "‘딥페이크 영상’ 배후 의혹… 제작자 추적 나서", "s": "정부가 합성 영상에 자금을 댄 세력이 있다는 자료를 흘리며 배후 추적에 나섰다. 진위 공방이 커졌다."}, "flag": {"leak": "yes"}}, {"say": "플랫폼에 지워 달라고 해. 그리고 조용히 넘어가자.", "hint": "덮기 · 여론 ▼▼", "stamp": "덮기", "tags": ["cover", "careful"], "eff": {"app": -6, "eco": 0, "sec": 2, "par": 0}, "react": [{"who": "press", "mood": "worried", "text": "지우면 ‘대통령이 입을 막는다’고 더 퍼집니다. 이거 이미 800만이에요."}, {"who": "press", "mood": "serious", "text": "지금 조용히 넘어가시면, 저 영상이 진짜로 기억됩니다."}, {"who": "me", "mood": "neutral", "text": "…그래도 소문으로 번지는 건 막아야 해. 지워."}], "news": {"h": "‘막말 영상’ 삭제 요청 논란… “진실 숨기려는 것” 비판", "s": "정부가 합성 영상 삭제를 요청하자 “진실을 숨기려 한다”는 비판이 확산되며 영상 조회수가 오히려 늘었다."}, "flag": {"cover_up": "yes"}}]}, "ep3_family": {"code": "EP-18", "ch": 3, "bg": "residence", "place": "관저 저녁 식탁 · 조용한 밤", "speaker": "firstlady", "title": "“당신 요즘 눈빛이 무서워”", "beats": [{"who": "firstlady", "mood": "worried", "text": "여보. 오늘 뉴스에 우리 아이들 사진이 나왔어. 학교 앞에서 찍힌 거."}, {"who": "firstlady", "mood": "serious", "text": "기자들이 아이 이름을 물어봐. 내가 다 막았어. 당신은 알았어?"}, {"who": "narr", "mood": "neutral", "text": "조용한 식탁. 숟가락 내려놓는 소리만 크게 들렸다."}, {"who": "firstlady", "mood": "worried", "text": "당신 요즘 눈빛이 무서워. 집에서까지 대통령 얼굴이야."}, {"who": "me", "mood": "worried", "text": "…미안. 나도 몰랐어. 아이들한테까지 불똥이 튈 줄은."}, {"who": "firstlady", "mood": "neutral", "text": "여보, 이제 정해요. 가족을 지킬 건지, 아니면 다 드러낼 건지."}, {"who": "me", "mood": "neutral", "text": "내 가족을 정치판에 세울 수는 없어."}], "choices": [{"say": "아이들 사진, 전부 내려. 그리고 기자들은 내가 직접 막는다.", "hint": "배우자·가족 보호 · 여론 ▲", "stamp": "보호", "tags": ["protect", "bold"], "eff": {"app": 3, "eco": 0, "sec": 1, "par": 0}, "react": [{"who": "firstlady", "mood": "worried", "text": "당신이 나서면 기자들이 더 달려들어요. 아이들 이름도 더 퍼지고요."}, {"who": "firstlady", "mood": "smile", "text": "…그래도 당신이 ‘내가 막겠다’고 말해 주니, 나는 좀 살았어."}, {"who": "me", "mood": "serious", "text": "가족은 내 선이야. 누구든 넘어오면 내가 막아."}], "news": {"h": "대통령 “가족은 정치 표적이 아니다”… 언론에 강력 요청", "s": "대통령이 자녀 사진 보도를 중단해 달라고 직접 요청했다. 언론계는 “자제하겠다”면서도 반발했다."}, "flag": {"protect_spouse": "yes"}}, {"say": "기자회견 열자. 아이들 사진, 내가 직접 사과하고 설명할게.", "hint": "정면 · 여론 ▲", "stamp": "정면", "tags": ["honest", "bold"], "eff": {"app": 4, "eco": 0, "sec": 0, "par": 2}, "react": [{"who": "firstlady", "mood": "worried", "text": "아이들 사진을 기자회견에서 다시 꺼내시겠다고? 나는 싫어."}, {"who": "firstlady", "mood": "neutral", "text": "…그래도 욕은 내가 먹을게. 당신은 정확히 말해."}, {"who": "me", "mood": "neutral", "text": "울타리 얘기가 아니라, 내 가족 얘기니까 내가 나가."}], "news": {"h": "대통령, 가족 보도 관련 기자회견… “아이들은 공인이 아니다”", "s": "대통령이 자녀가 노출된 사안을 공개적으로 다루며 “가족은 공인이 아니다”라고 말했다."}, "flag": {"honest": "yes"}}, {"say": "아이들 잠깐 국외로 보내자. 조용히, 아무도 모르게.", "hint": "숨기기 · 안보 ▲", "stamp": "덮기", "tags": ["cover", "careful"], "eff": {"app": -2, "eco": -1, "sec": 3, "par": 0}, "react": [{"who": "firstlady", "mood": "worried", "text": "아이들을 떠나보내자고? 학교는? 친구들은?"}, {"who": "firstlady", "mood": "serious", "text": "당신이 사람들 눈을 피하는 동안, 나는 이 집에서 혼자 버텨야 하는 거지."}, {"who": "me", "mood": "neutral", "text": "잠깐이야. 안전이 먼저야."}], "news": {"h": "‘대통령 자녀 해외 체류’ 소문… 청와대 “사생활”", "s": "대통령 자녀가 해외로 떠났다는 소문이 돌자 청와대는 “사생활”이라며 말을 아꼈다."}, "flag": {"cover_up": "yes"}}]}, "ep3_inside_job": {"code": "EP-19", "ch": 3, "bg": "office", "place": "대통령 집무실 · 밤 9시", "speaker": "sec", "title": "비밀 예산을 빼돌린 쪽은…", "beats": [{"who": "sec", "mood": "worried", "text": "대통령님. 비밀 예산 계좌에서 돈이 빠져나간 흔적을 잡았습니다."}, {"who": "sec", "mood": "serious", "text": "지시 서류에 서명한 건… 비서실장 한정우 이름입니다."}, {"who": "sec", "mood": "worried", "text": "하지만 서명은 위조가 쉽습니다. 문제는 그가 가장 가까이 있었다는 거죠."}, {"who": "me", "mood": "neutral", "text": "한정우가… 내 서랍 쪽지에 이름이 적혀 있던 바로 그 사람이지."}, {"who": "sec", "mood": "serious", "text": "어떻게 하시겠습니까. 불러서 따지시겠습니까, 아니면 바로 자르시겠습니까."}, {"who": "me", "mood": "neutral", "text": "직접 물을까, 자를까, 아니면 조용히 덮고 바꿀까."}], "choices": [{"say": "한정우, 지금 당장 불러 와. 내가 눈 보고 묻겠다.", "hint": "정면 확인 · 안보 ▲", "stamp": "정면", "tags": ["honest", "careful"], "eff": {"app": 2, "eco": 0, "sec": 2, "par": 1}, "react": [{"who": "sec", "mood": "worried", "text": "그가 오기 전에 변명을 준비할 수도 있습니다."}, {"who": "chief", "mood": "serious", "text": "대통령님… 저 보라고 하셨습니까. 저는 그 돈을 만진 적 없습니다."}, {"who": "chief", "mood": "worried", "text": "그러면 이 서류는… 저를 겨냥해 만든 거겠군요. 누가요."}], "news": {"h": "비밀 예산 유출 의혹… 대통령, 비서실장 직접 추궁", "s": "대통령이 비밀 예산 유출 의혹과 관련해 비서실장을 직접 불러 확인했다. 서류의 진위는 조사 중이다."}, "flag": {"honest": "yes"}}, {"say": "한정우, 오늘로 경질이다. 그리고 수사하게 해.", "hint": "숙청 · 의회 ▼", "stamp": "숙청", "tags": ["ruthless", "bold"], "eff": {"app": 1, "eco": 0, "sec": 3, "par": -3}, "react": [{"who": "sec", "mood": "worried", "text": "확인도 없이 경질하시겠다고요?"}, {"who": "chief", "mood": "serious", "text": "대통령님… 제가 그동안 모신 세월이 고작 이 정도입니까."}, {"who": "me", "mood": "neutral", "text": "나중에 아니면 복직시켜. 지금은 자리를 비워야 해."}], "news": {"h": "비서실장 전격 경질… 비밀 예산 의혹 수사 확대", "s": "대통령이 비밀 예산 유출 의혹을 이유로 비서실장을 경질했다. 실장 측은 “억울하다”고 반발했다."}, "flag": {"ruthless": "yes"}}, {"say": "일단 덮어. 한정우는 조용히 다른 자리로 앉히자.", "hint": "덮기 · 안보 ▲", "stamp": "덮기", "tags": ["cover", "careful"], "eff": {"app": -1, "eco": 0, "sec": 4, "par": -1}, "react": [{"who": "sec", "mood": "worried", "text": "덮으시겠다고요? 이 돈은 사라진 게 아니라 누가 받았습니다."}, {"who": "sec", "mood": "serious", "text": "그가 아니면… 대통령님 주변 다른 사람일 수도 있습니다."}, {"who": "me", "mood": "neutral", "text": "그러니까 더 조용히 해. 술렁이면 놈이 숨을 거야."}], "news": {"h": "청와대 비서실장 인사 교체설… “정기 인사”", "s": "청와대 비서실장 교체설이 돌았으나 청와대는 “정기 인사”라고 일축했다."}, "flag": {"cover_up": "yes"}}]}, "ep3_celebrity_drug": {"code": "EP-20", "ch": 3, "bg": "press", "place": "청와대 브리핑실 · 오전", "speaker": "press", "title": "“정권이 덮으려 흘린 거다”", "beats": [{"who": "press", "mood": "serious", "text": "대통령님. 유명 배우 마약 사건, 어젯밤 터지자마자 음모론이 붙었습니다.", "alert": {"kind": "sms", "label": "문지우 기자 · 오전 9:03", "sub": "\"대통령님, 마약 사건 음모론 지금 1면 들어갑니다.\""}}, {"who": "press", "mood": "neutral", "text": "“정권이 덮으려고 일부러 흘린 거다.” 인터넷에서 이 말이 돌고 있어요."}, {"who": "press", "mood": "worried", "text": "검찰 발표가 늦어질수록 이 말이 사실처럼 굳어집니다."}, {"who": "me", "mood": "serious", "text": "내가 덮으려고 흘렸다? 그런 적 없어."}, {"who": "press", "mood": "worried", "text": "하지만 ‘정권이 심은 거 아니냐’는 의심에는 말로는 못 이깁니다."}, {"who": "me", "mood": "neutral", "text": "전부 공개할까, 수사부터 키울까, 아니면 음모론을 역으로 태울까."}], "choices": [{"say": "수사 상황 전부 공개해. 오늘부터 매일 브리핑한다.", "hint": "정면 · 여론 ▲", "stamp": "정면", "tags": ["honest", "bold"], "eff": {"app": 6, "eco": 0, "sec": 0, "par": 2}, "react": [{"who": "press", "mood": "neutral", "text": "매일 브리핑이요? 검찰이 싫어하겠는데요."}, {"who": "press", "mood": "smile", "text": "그래도 ‘숨기는 게 없다’는 건 이렇게 보여 줘야 합니다."}, {"who": "me", "mood": "neutral", "text": "검찰이 싫어하든 말든, 내가 직접 나와서 다 말해."}], "news": {"h": "대통령 “마약 수사 매일 공개”… 음모론 정면 반박", "s": "대통령이 매일 수사 브리핑을 지시하며 “정권이 덮는다는 말은 사실이 아니다”라고 못 박았다."}, "flag": {"honest": "yes"}}, {"say": "음모론을 퍼뜨린 계정부터 다 잡아. 출처를 밝혀.", "hint": "강경 · 여론 ▼", "stamp": "강경", "tags": ["ruthless", "bold"], "eff": {"app": -3, "eco": 0, "sec": 3, "par": -1}, "react": [{"who": "press", "mood": "worried", "text": "계정을 잡으시면… ‘대통령이 말을 막는다’는 말이 더 커집니다."}, {"who": "press", "mood": "serious", "text": "음모론은 숨기면 커지는 거 아시잖아요."}, {"who": "me", "mood": "neutral", "text": "아니, 이번엔 출처를 밝혀서 판을 끝내자."}], "news": {"h": "정부, ‘마약 음모론’ 유포 계정 추적… “표현의 자유 침해” 논란", "s": "정부가 온라인 음모론 확산에 나선 계정들을 추적하자 시민단체가 반발했다."}, "flag": {"ruthless": "yes"}}, {"say": "그 음모론, 내가 대놓고 다시 인용해서 웃어 버리자.", "hint": "역정보 · 여론 ▲", "stamp": "역정보", "tags": ["leak", "bold"], "eff": {"app": 3, "eco": 0, "sec": 1, "par": -2}, "react": [{"who": "press", "mood": "worried", "text": "대통령이 직접 그 말을 인용하시면… 더 퍼집니다."}, {"who": "press", "mood": "smile", "text": "…아니면 ‘웃음거리’가 돼서 힘이 빠질 수도 있고요."}, {"who": "me", "mood": "neutral", "text": "그래. 내가 그 황당한 말을 국민 앞에서 읽어 줄게."}], "news": {"h": "대통령, 음모론 직접 언급하며 일축… “그런 영화를 찍어라”", "s": "대통령이 “정권이 흘렸다”는 음모론을 직접 읽으며 일축했다. 일부에서는 “가볍게 넘겼다”는 비판도 나왔다."}, "flag": {"leak": "yes"}}]}, "ep3_newtown_land": {"code": "EP-21", "ch": 3, "bg": "council", "place": "국회 국정조사 특위 · 증인 출석", "speaker": "citizen", "title": "명단에 찍힌 내 비서관 이름", "beats": [{"who": "citizen", "mood": "serious", "text": "대통령님. 신도시 발표 전 땅을 산 사람들 명단, 제가 받았습니다."}, {"who": "citizen", "mood": "worried", "text": "20명 중에… 대통령님 비서관 이름이 있습니다. 두 필지, 3억 원어치요."}, {"who": "citizen", "mood": "neutral", "text": "내일 국정조사 증인으로 나옵니다. 숨길 수는 없어요."}, {"who": "me", "mood": "serious", "text": "내 비서관이… 발표 한 달 전에 신도시 땅을 샀다고?"}, {"who": "citizen", "mood": "worried", "text": "이 명단이 국회에서 읽히면, 끝이 아닙니다. ‘대통령도 알았다’로 갑니다."}, {"who": "me", "mood": "neutral", "text": "잘라서 내보낼까, 내가 먼저 공개할까, 아니면 덮을까."}], "choices": [{"say": "명단, 내가 먼저 전부 공개한다. 그리고 내가 조사하지.", "hint": "정면 공개 · 여론 ▲▲", "stamp": "정면", "tags": ["honest", "bold"], "eff": {"app": 7, "eco": -1, "sec": 0, "par": 3}, "react": [{"who": "citizen", "mood": "worried", "text": "대통령이 먼저 공개하시면… 국회는 더 세게 파고들 겁니다."}, {"who": "citizen", "mood": "smile", "text": "하지만 ‘내 사람부터 내가 처리한다’는 그림이 나오네요."}, {"who": "me", "mood": "neutral", "text": "내 사람이면 내가 먼저 조사해. 남이 파헤치기 전에."}], "news": {"h": "대통령, ‘신도시 땅 투기 명단’ 직접 공개… 비서관 수사 지시", "s": "대통령이 명단을 공개하고 “내 주변부터 조사하겠다”고 밝혔다. 국민들은 “용기 있다”는 반응과 “뒷조사” 우려를 함께 보였다."}, "flag": {"honest": "yes"}}, {"say": "그 비서관, 오늘로 잘라. 그리고 ‘개인 일탈’이라고 해.", "hint": "숙청 · 의회 ▼", "stamp": "숙청", "tags": ["ruthless", "bold"], "eff": {"app": 1, "eco": 0, "sec": 2, "par": -3}, "react": [{"who": "citizen", "mood": "serious", "text": "‘개인 일탈’이라… 그 땅 산 돈이 어디서 왔는지는 안 물으실 겁니까?"}, {"who": "citizen", "mood": "worried", "text": "국회 증인으로 나가서 이름을 한 번 더 말해야겠네요."}, {"who": "me", "mood": "neutral", "text": "잘라서 끝내자. 이 이상 퍼지면 우리 다 못 버텨."}], "news": {"h": "‘신도시 땅 투기’ 비서관 전격 해임… “개인 일탈”", "s": "대통령이 투기 의혹 비서관을 즉시 해임했다. 야당은 “덮기 위한 꼬리 자르기”라고 비판했다."}, "flag": {"ruthless": "yes"}}, {"say": "명단에 있는 이름부터 다 지워. 기자한테도 못 가게 해.", "hint": "덮기 · 여론 ▼▼", "stamp": "덮기", "tags": ["cover", "bold"], "eff": {"app": -8, "eco": 2, "sec": 4, "par": -2}, "react": [{"who": "citizen", "mood": "worried", "text": "지우다가 들킵니까. 명단, 제가 두 군데 보관하고 있습니다."}, {"who": "citizen", "mood": "serious", "text": "대통령님, 이건 너무 위험합니다."}, {"who": "me", "mood": "neutral", "text": "위험한 건 지금 내가 더 위험해. 일단 지워."}], "news": {"h": "‘명단 은폐 시도’ 폭로… 국정조사 파행", "s": "정부가 투기 명단 은폐를 시도했다는 의혹이 제기됐다. 국회 증인 출석이 거부되며 정국이 얼어붙었다."}, "flag": {"cover_up": "yes"}}]}, "ep3_mayor": {"code": "EP-22", "ch": 3, "bg": "office", "place": "대통령 집무실 · 시장단 간담회 직후", "speaker": "chief", "title": "“예산 안 주면 탈당하고 폭로하겠다”", "beats": [{"who": "chief", "mood": "worried", "text": "대통령님. 남부시장 박기철 씨가 방금 제게 그랬습니다.", "alert": {"kind": "call", "label": "긴급 연결 · 남부시장 박기철", "sub": "간담회 직후 전화 · 목소리가 흥분해 있다"}}, {"who": "chief", "mood": "serious", "text": "“지역 예산 안 주면 당장 탈당하고, 대통령 관련 폭로 다 하겠다.”"}, {"who": "chief", "mood": "worried", "text": "그 시장, 내년 지방선거에서 ‘왕’ 노릇 하던 사람입니다. 목소리가 정말 컸습니다."}, {"who": "me", "mood": "serious", "text": "예산 달라고 협박을? 나한테."}, {"who": "chief", "mood": "neutral", "text": "예산을 주실까요, 강하게 밀실까요, 아니면 ‘탈당은 자유’라고 받아칠까요."}, {"who": "me", "mood": "neutral", "text": "돈으로 막을까, 잘라 버릴까, 아니면 판을 공개로 깔까."}], "choices": [{"say": "예산 챙겨 줘. 대신 다음 선거는 당 도장 찍는 걸로.", "hint": "거래 · 의회 ▲", "stamp": "거래", "tags": ["deal", "coop"], "eff": {"app": -1, "eco": -3, "sec": 0, "par": 5}, "react": [{"who": "chief", "mood": "worried", "text": "그 시장, 받아 놓고도 또 하겠습니다. 한 번 받으면 습관이 됩니다."}, {"who": "chief", "mood": "neutral", "text": "그래도 당장은 광장이 조용해지겠죠."}, {"who": "me", "mood": "neutral", "text": "일단 목줄 채워. 다음엔 예산을 줄이지."}], "news": {"h": "남부시장 지역 예산 전격 반영… “당협은 협조”", "s": "정부가 남부 지역 예산을 대폭 반영했다. 지방선거 공천과의 연계 가능성이 제기됐다."}, "flag": {"deal": "yes"}}, {"say": "탈당해 봐. 그 ‘폭로’ 한 글자까지 다 받아 줄게.", "hint": "강경 · 의회 ▼▼", "stamp": "강경", "tags": ["ruthless", "bold"], "eff": {"app": 3, "eco": 0, "sec": 2, "par": -5}, "react": [{"who": "chief", "mood": "worried", "text": "그 시장, 진짜 탈당해서 기자들 앞에 설 겁니다."}, {"who": "chief", "mood": "serious", "text": "그가 뭐라도 터뜨리면, 당내 지방 조직이 다 흔들립니다."}, {"who": "me", "mood": "serious", "text": "터뜨려 봐. 내가 숨긴 게 없으니 한 번 받아 주지."}], "news": {"h": "남부시장 탈당·폭로 예고… 여당 지방 조직 동요", "s": "대통령이 남부시장의 협박을 일축하자 시장이 탈당을 예고했다. 당내 지방 조직이 술렁였다."}, "flag": {"ruthless": "yes"}}, {"say": "예산 요구를 그대로 공개하자. 국민이 판단하게.", "hint": "정면 공개 · 여론 ▲", "stamp": "정면", "tags": ["honest", "bold"], "eff": {"app": 5, "eco": 0, "sec": 0, "par": -1}, "react": [{"who": "chief", "mood": "neutral", "text": "그 시장의 음성 계획을 그대로 공개하시겠다는 겁니까?"}, {"who": "chief", "mood": "serious", "text": "그러면 시장은 ‘정치 보복’이라고 맞설 겁니다."}, {"who": "me", "mood": "neutral", "text": "그건 국민이 듣고 판단해. 나는 녹음 그대로 내."}], "news": {"h": "대통령, 지방시장 ‘예산 협박’ 녹음 공개… 국민 “수준 낮아”", "s": "대통령이 남부시장의 예산 요구를 공개하자 비난 여론이 시장 측에 쏠렸다. 시장은 “왜곡”이라고 맞섰다."}, "flag": {"honest": "yes"}}]}, "ep4_drone": {"code": "EP-23", "ch": 4, "bg": "warroom", "place": "국가안보실 · 긴급 상황 보고 (새벽 2시)", "speaker": "sec", "title": "영공을 갈랐다, 군사기밀도 샜다", "beats": [{"who": "sec", "mood": "serious", "text": "대통령님. 지금 즉시 오셔야 합니다. 상황실입니다.", "alert": {"kind": "call", "label": "긴급 연결 · 국가안보실장 백태준", "sub": "새벽 2시 11분 · 상황실 긴급 소집"}}, {"who": "sec", "mood": "serious", "text": "청람국 무인기 한 대가 새벽 1시 50분, 우리 영공을 26분간 갈랐습니다."}, {"who": "sec", "mood": "worried", "text": "같은 시간, 통합방위본부 군사기밀 3건이 외부로 빠져나갔습니다."}, {"who": "sec", "mood": "serious", "text": "무인기는 우리 레이더에 잡혔고, 기밀은 내부에서 샌 겁니다."}, {"who": "me", "mood": "serious", "text": "무인기가 들어오고, 그 틈에 기밀이 샌다고?"}, {"who": "chief", "mood": "worried", "text": "대통령님. 지금 ‘계엄’을 논하는 목소리도 있습니다. 결정하셔야 합니다."}, {"who": "sec", "mood": "serious", "text": "계엄, 비공개 보복 작전, 아니면 전격 공개. 세 갈래입니다."}, {"who": "me", "mood": "serious", "text": "이 밤을 어떻게 넘길 것인가."}], "choices": [{"say": "비상계엄 선포하겠다. 영공부터 단속하고, 헌법 절차대로 간다.", "hint": "비상계엄 · 안보 ▲▲", "stamp": "결단", "tags": ["bold", "security"], "eff": {"app": -4, "eco": -2, "sec": 8, "par": -4}, "react": [{"who": "sec", "mood": "serious", "text": "…명령을 받들겠습니다. 국무회의 소집, 국회 통보 절차 밟겠습니다."}, {"who": "chief", "mood": "worried", "text": "대통령님. 계엄은 국회가 해제를 요구하면 멈춰야 합니다. 그 밤이 지금 시작됩니다."}, {"who": "me", "mood": "serious", "text": "헌법 절차는 지킨다. 국회도, 국민도 숨기지 않겠다."}], "news": {"h": "대통령, 비상계엄 선포… “영공·기밀 유출 대응”", "s": "청람국 무인기 침범과 군사기밀 유출을 이유로 비상계엄이 선포됐다. 국회는 즉시 해제 권한을 행사하겠다고 밝혔다."}, "flag": {"martialLaw": "yes"}, "next": "ep4_martial", "martial": true, "constitution": 60}, {"say": "비공개 보복 작전으로 간다. 무인기 띄운 놈들, 우리가 직접 친다.", "hint": "비밀 보복 · 안보 ▲▲", "stamp": "결단", "tags": ["bold", "security"], "eff": {"app": 1, "eco": 0, "sec": 6, "par": -3}, "react": [{"who": "sec", "mood": "serious", "text": "…비공개 작전이면, 성공해도 말 못 합니다. 실패하면 다 드러납니다."}, {"who": "chief", "mood": "worried", "text": "국회에는 아무것도 안 알리시겠다는 겁니까?"}, {"who": "me", "mood": "neutral", "text": "국민은 결과만 보면 돼. 그 밤에 우리가 무슨 일을 했는지."}], "news": {"h": "청람국 무인기 침범·기밀 유출… 정부 “강력 대응” 예고", "s": "정부가 청람국 무인기 침범과 군사기밀 유출에 대해 “단호한 조치”를 예고했지만 구체적 내용은 밝히지 않았다."}, "flag": {"martialLaw": "no", "militaryResponse": "covert"}}, {"say": "초당적 긴급 안보회의 소집해. 그리고 여기서 다 공개한다.", "hint": "전격 공개 · 여론 ▲▲", "stamp": "정면", "tags": ["honest", "coop"], "eff": {"app": 7, "eco": 0, "sec": 2, "par": 5}, "react": [{"who": "sec", "mood": "worried", "text": "공개하시면, 청람국도 우리 대응을 전부 알게 됩니다."}, {"who": "chief", "mood": "smile", "text": "하지만 ‘대통령이 숨기지 않는다’는 건 국민에게 강한 메시지입니다."}, {"who": "me", "mood": "serious", "text": "어차피 다 새는 세상이야. 우리가 먼저 말하는 게 낫다."}], "news": {"h": "대통령, 긴급 안보회의 전격 소집·전격 공개… “청람국에 강력 대응”", "s": "대통령이 청람국 무인기 침범과 기밀 유출을 전격 공개하고 초당적 안보회의를 소집했다. 국민들은 “투명하다”는 반응을 보였다."}, "flag": {"martialLaw": "no", "militaryResponse": "open"}, "constitution": 60}], "alert": true}, "ep4_martial": {"code": "EP-23A", "ch": 4, "bg": "assembly", "place": "국회 본회의장 · 계엄 선포 3시간 후", "speaker": "chief", "title": "국회가 해제를 요구한다", "beats": [{"who": "chief", "mood": "worried", "text": "대통령님. 국회가 새벽 4시 반에 본회의를 열었습니다.", "alert": {"kind": "sms", "label": "국회사무총장 · 새벽 4:30", "sub": "\"긴급 본회의 소집했습니다. 해제 결의안 상정합니다.\""}}, {"who": "chief", "mood": "serious", "text": "의원 180명이 모였습니다. 계엄 해제 결의안을 지금 상정합니다."}, {"who": "chief", "mood": "worried", "text": "헌법은 국회가 해제를 요구하면 정부가 즉시 해야 한다고 정하고 있습니다."}, {"who": "me", "mood": "serious", "text": "3시간 만에 국회가 불을 켰다. 나는 어떻게 할 거지."}, {"who": "chief", "mood": "worried", "text": "즉시 해제하시겠습니까, 48시간 안에 정리하시겠습니까… 아니면 유지하시겠습니까."}, {"who": "me", "mood": "neutral", "text": "이 밤의 기록은 역사에 남는다."}], "choices": [{"say": "즉시 해제한다. 국회 결의를 내가 직접 받겠다.", "hint": "즉시 해제 · 헌법 ▲▲", "stamp": "승인", "tags": ["coop", "honest"], "eff": {"app": 5, "eco": 1, "sec": -2, "par": 6}, "react": [{"who": "chief", "mood": "neutral", "text": "즉시 해제하시면, 헌법 절차를 지킨 대통령으로 남습니다."}, {"who": "sec", "mood": "worried", "text": "다만 군은 아직 상황을 정리하지 못했습니다."}, {"who": "me", "mood": "neutral", "text": "군은 넘겨. 국회가 해제를 요구했으면, 그게 헌법이다."}], "news": {"h": "비상계엄 3시간 만에 해제… “헌법 절차 지켰다”", "s": "국회의 해제 요구를 받아들여 비상계엄이 즉시 해제됐다. 대통령은 “국회의 권한을 존중한다”고 밝혔다."}, "flag": {"martialLift": "lift"}, "constitution": 45}, {"say": "48시간만 유지하겠다. 그 안에 기밀이 샌 곳을 다 잡는다.", "hint": "48시간 유지 · 절충", "stamp": "절충", "tags": ["bold", "coop"], "eff": {"app": -2, "eco": 0, "sec": 4, "par": -2}, "react": [{"who": "chief", "mood": "worried", "text": "국회가 ‘거부’라고 하면, 헌법 논란이 바로 터집니다."}, {"who": "sec", "mood": "serious", "text": "48시간이면 우리가 누굴 찾아낼 시간은 됩니다."}, {"who": "me", "mood": "neutral", "text": "그때까지 잡아. 그 뒤엔 내가 직접 해제해."}], "news": {"h": "‘48시간 한정 계엄’… 국회 “헌법 위반” 반발", "s": "정부가 계엄을 48시간으로 한정해 유지하겠다고 밝혔지만 국회는 “해제 요구를 거부한 것”이라며 반발했다."}, "flag": {"martialLift": "delay"}, "constitution": 30}, {"say": "계엄 유지한다. 기밀이 샌 곳을 다 잡을 때까지.", "hint": "계엄 유지 · 의회 ▼▼", "stamp": "강경", "tags": ["bold", "ruthless"], "eff": {"app": -6, "eco": -1, "sec": 5, "par": -6}, "react": [{"who": "chief", "mood": "worried", "text": "대통령님… 국회 결의를 거부하시면, 헌법 질서가 무너집니다."}, {"who": "sec", "mood": "serious", "text": "국회가 헌법재판소에 갈 겁니다. 그 순간 이 계엄은 심판받습니다."}, {"who": "me", "mood": "serious", "text": "그래도 안 잡으면 기밀이 다 빠져나가. 계엄은 유지한다."}], "news": {"h": "계엄 유지 강행… 국회 “헌법 위반” 탄핵 목소리", "s": "대통령이 국회 해제 요구를 거부하고 계엄을 유지하자 국회와 시민단체가 헌법 위반이라며 강하게 반발했다."}, "flag": {"martialLift": "keep"}, "constitution": 0}], "alert": true, "conditional": true}, "ep4_cyber": {"code": "EP-24", "ch": 4, "bg": "warroom", "place": "국가안보실 · 사이버 대응센터", "speaker": "sec", "title": "12시간, 전국이 꺼졌다", "beats": [{"who": "sec", "mood": "serious", "text": "대통령님. 전력망이랑 은행망이 동시에 멈췄습니다.", "alert": {"kind": "call", "label": "긴급 연결 · 국가안보실장 백태준", "sub": "사이버 대응센터 긴급 보고 · 오전 9시"}}, {"who": "sec", "mood": "worried", "text": "오전 9시부터 지금까지. 벌써 12시간입니다. 서울부터 제주까지."}, {"who": "sec", "mood": "serious", "text": "병원 예약, 카드 결제, 지하철 신호… 전부 멈췄습니다."}, {"who": "me", "mood": "serious", "text": "12시간? 국민들이 하루를 통째로 잃었다는 거야."}, {"who": "sec", "mood": "worried", "text": "공격 근원은 추적 중입니다. 청람국 쪽 흔적이 보입니다만, 단정은 못 합니다."}, {"who": "sec", "mood": "serious", "text": "복구를 서두를까요, 아니면 공격 주체를 먼저 공개할까요."}, {"who": "chief", "mood": "worried", "text": "대통령님, 국민은 지금 빨리 돌아오기만을 바랍니다."}], "choices": [{"say": "복구에 전부 집중해. 군 전산 인력까지 다 붙여.", "hint": "복구 총력 · 안보 ▲", "stamp": "결단", "tags": ["bold", "security"], "eff": {"app": 5, "eco": 3, "sec": 2, "par": 0}, "react": [{"who": "sec", "mood": "serious", "text": "군 전산 인력 전부 투입하겠습니다. 4시간 안에 서울은 살립니다."}, {"who": "chief", "mood": "neutral", "text": "‘복구에 전력’이라는 메시지, 국민이 기다리던 말입니다."}, {"who": "me", "mood": "neutral", "text": "원인은 나중에 찾아. 지금은 불부터 켜."}], "news": {"h": "‘12시간 정전’ 전력망 순차 복구 시작… “군도 투입”", "s": "정부가 군 전산 인력을 투입해 전력망·금융망 복구에 총력을 기울였다. 오후 늦게 서울부터 순차 복구됐다."}, "flag": {"cyberResponse": "restore"}}, {"say": "청람국 소행이라고 발표해. 오늘 국민은 적을 알아야 해.", "hint": "전격 공개 · 여론 ▲", "stamp": "정면", "tags": ["honest", "bold"], "eff": {"app": 3, "eco": -2, "sec": 4, "par": 1}, "react": [{"who": "sec", "mood": "worried", "text": "흔적은 있지만 단정하면 외교 문제가 됩니다."}, {"who": "chief", "mood": "serious", "text": "‘청람국’이라고 발표하면, 국민은 분노할 겁니다. 그 분노가 어디로 갈지도 생각하셔야 합니다."}, {"who": "me", "mood": "neutral", "text": "국민이 대가를 치렀으면, 원인도 알아야지."}], "news": {"h": "대통령 “청람국 소행” 직접 발표… 국민 분노 확산", "s": "대통령이 사이버 공격을 청람국 소행으로 지목했다. 청람국은 “근거 없는 주장”이라며 반발했다."}, "flag": {"cyberResponse": "attribute"}}, {"say": "공격 주체를 역으로 해킹해. 그쪽 망도 꺼 버리자.", "hint": "보복 해킹 · 안보 ▲▲", "stamp": "강경", "tags": ["ruthless", "security"], "eff": {"app": -1, "eco": 0, "sec": 5, "par": -2}, "react": [{"who": "sec", "mood": "worried", "text": "우리도 공격하겠다는 겁니까? 국제법 문제가 됩니다."}, {"who": "sec", "mood": "serious", "text": "…기술적으로는 가능합니다. 다만 그쪽이 더 세게 돌아올 겁니다."}, {"who": "me", "mood": "serious", "text": "국민 하루를 뺏었으면, 대가를 치러야지."}], "news": {"h": "‘사이버 보복’ 강행… 청람국 “즉각 대응” 경고", "s": "정부가 청람국 쪽 전산망에 대한 역공격을 감행한 것으로 알려졌다. 청람국은 “보복하겠다”고 경고했다."}, "flag": {"cyberResponse": "counterhack"}}], "alert": true}, "ep4_virus": {"code": "EP-25", "ch": 4, "bg": "office", "place": "대통령 집무실 · 방역 당국 긴급 보고", "speaker": "econ", "title": "첫 확진자, 공표할까 하루 늦출까", "beats": [{"who": "econ", "mood": "worried", "text": "대통령님. 남부 항구 도시에서 원인 모를 폐렴 환자가 나왔습니다.", "alert": {"kind": "sms", "label": "질병관리청장 · 오전 6:14", "sub": "\"대통령님, 원인 불명 폐렴 첫 확진자 나왔습니다.\""}}, {"who": "econ", "mood": "serious", "text": "첫 확진자입니다. 해외 입국자, 어제 오후부터 고열과 호흡곤란."}, {"who": "econ", "mood": "worried", "text": "역학 조사는 진행 중인데… 오늘 오전에 공표하면, 시장이 먼저 흔들립니다."}, {"who": "me", "mood": "serious", "text": "아직 원인도 모르는데, 발표를 어떻게 하지."}, {"who": "econ", "mood": "worried", "text": "하루만 늦추면 조사가 더 나옵니다. 지금 말하면 ‘과잉 대응’이라는 말도 나옵니다."}, {"who": "chief", "mood": "serious", "text": "대통령님, 국민이 먼저 아는 게 맞습니까, 아니면 확인한 뒤가 맞습니까."}, {"who": "me", "mood": "neutral", "text": "한 시간이 아까운 결정이다."}], "choices": [{"say": "지금 바로 공표해. 첫 확진자부터 투명하게 간다.", "hint": "즉시 공표 · 여론 ▲", "stamp": "정면", "tags": ["honest", "bold"], "eff": {"app": 6, "eco": -3, "sec": 3, "par": 1}, "react": [{"who": "econ", "mood": "worried", "text": "곧바로요? 아직 원인도 모르는데요."}, {"who": "econ", "mood": "neutral", "text": "…알겠습니다. 대신 ‘과잉 대응’이라는 말은 각오하셔야 합니다."}, {"who": "me", "mood": "neutral", "text": "과잉 대응이 낫지. 모르는 병은 무서운 거야."}], "news": {"h": "원인 불명 폐렴 첫 확진자 공표… 방역 당국 비상", "s": "정부가 첫 확진자를 즉시 공표하고 방역 태세를 강화했다. 일부에서는 “과잉 대응”이라는 반응도 나왔다."}, "flag": {"virusResponse": "open"}}, {"say": "하루만 늦춰. 조사가 나오면 그때 한 번에 발표해.", "hint": "하루 은폐 · 안보 ▲", "stamp": "덮기", "tags": ["cover", "careful"], "eff": {"app": -2, "eco": 2, "sec": 2, "par": -1}, "react": [{"who": "econ", "mood": "worried", "text": "하루요? 그 사이 환자가 늘면… 그때 ‘늦추었다’는 말이 더 무섭습니다."}, {"who": "chief", "mood": "serious", "text": "밤사이 도는 소문을 막을 수는 없습니다."}, {"who": "me", "mood": "neutral", "text": "하루면 돼. 그 안에 조사 마무리해."}], "news": {"h": "‘원인 불명 폐렴’ 첫 확진자 공표 하루 늦춰… “확인 먼저”", "s": "정부가 확인 절차를 이유로 첫 확진자 발표를 하루 늦췄다. 그 사이 온라인에 소문이 번졌다."}, "flag": {"cover_up": "yes", "virusResponse": "delay"}}, {"say": "공표하되 전국 병원에 사전 대응 지침부터 내려.", "hint": "선제 대응 · 절충", "stamp": "절충", "tags": ["careful", "security"], "eff": {"app": 3, "eco": 0, "sec": 4, "par": 2}, "react": [{"who": "econ", "mood": "smile", "text": "지침을 먼저 내리면 의료계가 덜 당황합니다."}, {"who": "econ", "mood": "worried", "text": "다만 ‘정부가 뭘 숨기는 것 아니냐’는 말은 여전히 나옵니다."}, {"who": "me", "mood": "neutral", "text": "공표와 대비를 같이 가자. 두 번 말할 기회는 없어."}], "news": {"h": "정부, ‘원인 불명 폐렴’ 공표와 함께 전국 병원 비상 지침 하달", "s": "정부가 첫 확진자를 공표하고 동시에 전국 병원에 대응 지침을 내렸다. 의료계는 “신속하다”고 평가했다."}, "flag": {"virusResponse": "preempt"}}]}, "ep4_defector": {"code": "EP-26", "ch": 4, "bg": "office", "place": "대통령 집무실 · 외교 라인 긴급 보고", "speaker": "sec", "title": "망명 요청, 받을까 거절할까", "beats": [{"who": "sec", "mood": "serious", "text": "대통령님. 청람국 고위 간부 한 명이 우리 해외 대사관에 들어왔습니다.", "alert": {"kind": "call", "label": "긴급 연결 · 국가안보실장 백태준", "sub": "외교부 긴급 전문 · 오전 3시"}}, {"who": "sec", "mood": "worried", "text": "망명을 요청했습니다. 군사 정보 일부를 가져왔다고 합니다."}, {"who": "sec", "mood": "serious", "text": "청람국은 이미 우리에게 ‘돌려 달라’고 강하게 요구하고 있습니다."}, {"who": "me", "mood": "serious", "text": "청람국 고위 간부가… 우리 대사관 문을 두드렸다고?"}, {"who": "sec", "mood": "worried", "text": "받으면 청람국이 국경에서 도발할 겁니다. 거절하면 그 사람은 돌아가서 사라집니다."}, {"who": "chief", "mood": "worried", "text": "대통령님, ‘인도적’이라는 말과 ‘국가 안보’라는 말이 정면으로 부딪힙니다."}, {"who": "me", "mood": "neutral", "text": "어느 쪽을 택해도 누군가는 대가를 치른다."}], "choices": [{"say": "망명을 받아들여. 그리고 그 사람 신병을 우리가 지켜.", "hint": "망명 수용 · 여론 ▲", "stamp": "정면", "tags": ["bold", "honest"], "eff": {"app": 5, "eco": 0, "sec": -3, "par": 1}, "react": [{"who": "sec", "mood": "worried", "text": "받으시면 청람국이 바로 반발합니다. 국경 긴장이 커집니다."}, {"who": "sec", "mood": "neutral", "text": "…그래도 ‘대통령이 사람을 살렸다’는 말은 남습니다."}, {"who": "me", "mood": "neutral", "text": "사람을 돌려보내서 사라지게 두고 싶지 않아."}], "news": {"h": "청람국 고위 간부 망명 수용… 청람국 “강력 항의”", "s": "정부가 청람국 고위 간부의 망명을 수용했다. 청람국은 “즉각 송환하라”며 강하게 반발했다."}, "flag": {"defector": "accept"}}, {"say": "거절해. 청람국에 돌려보내고 국경을 안정시켜.", "hint": "거절 · 안보 ▲", "stamp": "거절", "tags": ["careful", "security"], "eff": {"app": -3, "eco": 1, "sec": 4, "par": 2}, "react": [{"who": "sec", "mood": "worried", "text": "돌려보내면… 그 사람은 아마 다시 안 보일 겁니다."}, {"who": "chief", "mood": "serious", "text": "인권 단체가 알게 되면, ‘대통령이 사람을 버렸다’로 갑니다."}, {"who": "me", "mood": "neutral", "text": "국가를 지키는 건 냉정해야 해. 돌려보내."}], "news": {"h": "청람국 망명 요청 거절… “관계 안정 우선”", "s": "정부가 청람국 고위 간부의 망명 요청을 거절했다. 인권 단체는 “생명을 버린 결정”이라며 비판했다."}, "flag": {"defector": "reject"}}, {"say": "제3국으로 보내라. 우리가 직접 받지 않고 살려.", "hint": "제3국 우회 · 절충", "stamp": "절충", "tags": ["coop", "careful"], "eff": {"app": 2, "eco": 0, "sec": 2, "par": 3}, "react": [{"who": "sec", "mood": "smile", "text": "제3국으로 보내면 청람국도 명분이 약해집니다."}, {"who": "sec", "mood": "worried", "text": "다만 그 나라가 받아 줄지, 설득 시간이 필요합니다."}, {"who": "me", "mood": "neutral", "text": "우리가 미움받지 않고 사람을 살리는 길이야."}], "news": {"h": "‘제3국 망명’ 절충안… 청람국 “수용 못 해”", "s": "정부가 청람국 간부를 제3국으로 보내는 절충안을 추진했다. 청람국은 “어디로 가든 우리 국민이다”라며 반발했다."}, "flag": {"defector": "third"}}]}, "ep4_interpreter": {"code": "EP-27", "ch": 4, "bg": "residence", "place": "관저 서재 · 해외 정상회담 전날 밤", "speaker": "econ", "title": "통역사가 조용히 전한 한마디", "beats": [{"who": "econ", "mood": "worried", "text": "대통령님, 내일 정상회담 통역을 맡은 김 통역사가 제게 왔습니다."}, {"who": "econ", "mood": "serious", "text": "“상대 정상이 준비한 발언 중에, 우리 쪽 정보를 흘리는 게 있습니다.”"}, {"who": "econ", "mood": "worried", "text": "“대통령님이 모르는 이야기를, 상대가 먼저 꺼낼 겁니다.”"}, {"who": "me", "mood": "serious", "text": "상대가 내가 모르는 걸 먼저 꺼낸다고? 그건 우리 안에서 샜다는 거야."}, {"who": "econ", "mood": "worried", "text": "통역사는 ‘제가 말해도 되겠냐’며 세 번이나 물었습니다. 목소리가 떨렸습니다."}, {"who": "chief", "mood": "worried", "text": "회담을 취소하시겠습니까, 아니면 그대로 가서 받아 치시겠습니까."}, {"who": "me", "mood": "neutral", "text": "판을 뒤집을 수도, 접을 수도, 상대를 열어 볼 수도 있지."}], "choices": [{"say": "회담은 그대로 간다. 대신 그쪽 발언 나오면 내가 바로 받아친다.", "hint": "정면 승부 · 여론 ▲", "stamp": "정면", "tags": ["bold", "honest"], "eff": {"app": 4, "eco": 1, "sec": 2, "par": 0}, "react": [{"who": "econ", "mood": "worried", "text": "준비 없이 가시면, 회담장에서 얼굴이 굳으실 수도 있습니다."}, {"who": "econ", "mood": "neutral", "text": "…그래도 그 통역사가, 대통령님 ‘받아치겠다’는 말에 안도하더군요."}, {"who": "me", "mood": "neutral", "text": "새는 건 막을 수 없어. 받아치는 건 내가 할 수 있어."}], "news": {"h": "정상회담 강행… 대통령 “모르는 척 받아치겠다”", "s": "내부 정보 유출 정황에도 대통령이 정상회담을 그대로 진행했다. 회담장의 ‘기습 발언’이 관심을 모았다."}, "flag": {"summit": "push"}}, {"say": "회담 취소해. 새는 곳 먼저 잡고 다시 앉자.", "hint": "취소 · 안보 ▲", "stamp": "보류", "tags": ["careful", "security"], "eff": {"app": -3, "eco": -2, "sec": 4, "par": 1}, "react": [{"who": "econ", "mood": "worried", "text": "취소하시면 외교 결례라는 말이 나옵니다."}, {"who": "chief", "mood": "serious", "text": "그래도 ‘새는 곳’을 잡기 전엔 어떤 말도 못 합니다."}, {"who": "me", "mood": "neutral", "text": "새는 통에 앉아서 뭘 얻겠어. 먼저 잡아."}], "news": {"h": "정상회담 전격 취소… “내부 사정”", "s": "정부가 정상회담을 하루 전 취소했다. 상대국은 “유감”을 표했고, 배경을 두고 추측이 나왔다."}, "flag": {"summit": "cancel"}}, {"say": "그 통역사한테 상대 발언을 다 받아 적게 해. 증거로 쓰자.", "hint": "역정보 · 안보 ▲", "stamp": "정보", "tags": ["leak", "careful"], "eff": {"app": 2, "eco": 0, "sec": 3, "par": -1}, "react": [{"who": "econ", "mood": "worried", "text": "통역사에게 기록을 시키면… 그 사람 신변이 위험해집니다."}, {"who": "econ", "mood": "serious", "text": "하지만 그 기록이 있으면, 회담 뒤에 판을 뒤집을 수 있습니다."}, {"who": "me", "mood": "neutral", "text": "지켜 줄게. 지금은 그 한 사람이 제일 중요한 증거야."}], "news": {"h": "‘정상회담 통역 기록’ 확보… 유출 경위 추적", "s": "정부가 정상회담 통역사의 기록을 확보해 내부 정보 유출 경위를 추적하고 나섰다."}, "flag": {"leak": "yes"}}]}, "ep4_ally": {"code": "EP-28", "ch": 4, "bg": "warroom", "place": "국가안보실 · 동맹국 군사 핫라인", "speaker": "sec", "title": "동맹이 위성 정보를 끊었다", "beats": [{"who": "sec", "mood": "serious", "text": "대통령님. 동맹국이 위성 정보 공유를 오늘 아침부터 중단했습니다.", "alert": {"kind": "call", "label": "긴급 연결 · 국가안보실장 백태준", "sub": "동맹국 군사 핫라인 · 오전 5시"}}, {"who": "sec", "mood": "worried", "text": "“청와대의 정보 관리 체계를 신뢰할 수 없다”는 겁니다. 이유는 그것뿐입니다."}, {"who": "sec", "mood": "serious", "text": "우리 위성은 청람국 쪽을 볼 수 없습니다. 오늘부터 눈이 먼 겁니다."}, {"who": "me", "mood": "serious", "text": "동맹이 나를 못 믿는다고? 어제까지 같이 훈련하던 애들이."}, {"who": "sec", "mood": "worried", "text": "항의할 수도, 정보를 주는 조건으로 뭐든 받겠다고 할 수도, 아니면 우리 눈을 키울 수도 있습니다."}, {"who": "me", "mood": "neutral", "text": "이 빈자리를 무엇으로 메울까."}], "choices": [{"say": "동맹에 직접 전화한다. 뭘 보고 그렇게 판단했는지 듣자.", "hint": "정면 협의 · 안보 ▲", "stamp": "정면", "tags": ["coop", "honest"], "eff": {"app": 2, "eco": 0, "sec": 3, "par": 2}, "react": [{"who": "sec", "mood": "neutral", "text": "동맹 사령관과 직접 통화하시겠다는 겁니까?"}, {"who": "sec", "mood": "worried", "text": "그쪽은 지금 ‘정치인 말은 안 듣는다’는 분위기입니다."}, {"who": "me", "mood": "neutral", "text": "그래도 말은 해야 해. 눈 감은 채로는 못 버텨."}], "news": {"h": "대통령, 동맹국 사령관과 직접 통화… “정보 공유 재개 촉구”", "s": "대통령이 동맹국과의 정보 공유 중단을 두고 직접 협의에 나섰다. 동맹국은 “검토하겠다”고 했다."}, "flag": {"ally": "talk"}}, {"say": "정보를 주는 조건으로 뭐든 받겠다고 해. 무조건 다시 열어.", "hint": "조건 수용 · 안보 ▲", "stamp": "절충", "tags": ["deal", "careful"], "eff": {"app": -3, "eco": -2, "sec": 4, "par": -1}, "react": [{"who": "sec", "mood": "worried", "text": "조건을 다 받으시면, 우리 군사 주권이 흔들립니다."}, {"who": "sec", "mood": "serious", "text": "동맹은 그 조건에 ‘추가 요구’를 붙일 겁니다."}, {"who": "me", "mood": "neutral", "text": "일단 눈이 있어야 뭐라도 해. 조건은 나중에 다시 보자."}], "news": {"h": "동맹, 정보 공유 재개… 조건부 합의", "s": "정부가 동맹국의 조건을 수용하며 정보 공유가 재개됐다. 일각에서는 “군사 주권 훼손”이라는 비판이 나왔다."}, "flag": {"deal": "yes", "ally": "concede"}}, {"say": "우리 눈을 키운다. 독자 정찰위성을 지금 당장 띄우자.", "hint": "자주 국방 · 경제 ▼", "stamp": "결단", "tags": ["bold", "reform"], "eff": {"app": 3, "eco": -4, "sec": 2, "par": 1}, "react": [{"who": "sec", "mood": "smile", "text": "독자 위성… 시간도 돈도 듭니다. 하지만 진짜 눈이 됩니다."}, {"who": "econ", "mood": "worried", "text": "지금 예산으로는 3년이 걸립니다. 그동안은 맨눈으로 버텨야 합니다."}, {"who": "me", "mood": "neutral", "text": "3년을 버티면 된다. 남한테 눈을 빌리지 말자."}], "news": {"h": "대통령 “독자 정찰위성 추진”… 예산 대폭 증액", "s": "대통령이 동맹 정보 공유 중단을 계기로 독자 정찰위성 사업을 전격 추진하겠다고 밝혔다. 예산 부담 논란이 일었다."}, "flag": {"ally": "own"}}]}, "ep5_successor": {"code": "EP-29", "ch": 5, "bg": "office", "place": "대통령 집무실 · 퇴임 6개월 전", "speaker": "chief", "title": "“당선 확정급”이라는 말 한 마디", "beats": [{"who": "chief", "mood": "worried", "text": "대통령님. 당내 유력 후보 측에서 문서 하나를 보내왔습니다."}, {"who": "chief", "mood": "serious", "text": "“차기 대선 후보를 당선 확정급으로 만들어 주시면, 임기 후 특혜를 보장하겠다.”"}, {"who": "chief", "mood": "worried", "text": "사실상 ‘밀약’입니다. 서명만 하면 다음 정권이 우리 편이 됩니다."}, {"who": "me", "mood": "serious", "text": "퇴임 6개월 남기고… 나더러 ‘후계자’를 정해 달라는 거야?"}, {"who": "chief", "mood": "neutral", "text": "‘{partyLine}’ 그 노선을 이어갈 사람을 정하라는 겁니다. 서명하실 수도, 공개하실 수도, 아니면 그 후보를 잘라 버리실 수도 있습니다."}, {"who": "me", "mood": "neutral", "text": "마지막 카드가 나왔다."}], "choices": [{"say": "서명해. 내 후계자를 내가 정하는 게 뭐가 나빠.", "hint": "밀약 · 의회 ▲", "stamp": "거래", "tags": ["deal", "coop"], "eff": {"app": -2, "eco": 1, "sec": 0, "par": 6}, "react": [{"who": "chief", "mood": "worried", "text": "서명하시면, 그 문서는 영원히 남습니다."}, {"who": "chief", "mood": "serious", "text": "그 후보가 대통령이 되면, 이 문서는 ‘더러운 유산’이 됩니다."}, {"who": "me", "mood": "neutral", "text": "문서 한 장으로 5년을 마무리할 수 있으면 된 거야."}], "news": {"h": "‘차기 후보 밀약’ 의혹… 여당 “정상적 당정 협의”", "s": "대통령과 유력 후보 측이 차기 대선 지원을 약속했다는 의혹이 제기됐다."}, "flag": {"deal": "yes"}}, {"say": "문서 그대로 공개해. 내 마지막 결정은 국민이 하게.", "hint": "정면 공개 · 여론 ▲▲", "stamp": "정면", "tags": ["honest", "bold"], "eff": {"app": 8, "eco": 0, "sec": 0, "par": -2}, "react": [{"who": "chief", "mood": "worried", "text": "공개하시면, 당내에 피바람이 붑니다."}, {"who": "chief", "mood": "smile", "text": "…그래도 ‘마지막까지 국민에게 묻는 대통령’이 됩니다."}, {"who": "me", "mood": "neutral", "text": "후계는 국민이 정하는 거야. 내가 정하는 게 아니야."}], "news": {"h": "대통령, ‘후계 밀약’ 문서 전격 공개… “국민이 정할 일”", "s": "대통령이 차기 후보 측의 밀약 제안을 공개하자 국민들의 찬반이 엇갈렸다. 당내는 술렁였다."}, "flag": {"honest": "yes"}}, {"say": "그 후보, 오늘로 끝이다. 내 임기 동안 얼굴 못 보게 해.", "hint": "숙청 · 의회 ▼", "stamp": "숙청", "tags": ["ruthless", "bold"], "eff": {"app": 2, "eco": 0, "sec": 2, "par": -4}, "react": [{"who": "chief", "mood": "worried", "text": "후보 한 명을 잘라 내신다고요? 그 지지층이 가만있지 않습니다."}, {"who": "chief", "mood": "serious", "text": "당은 마지막 6개월 동안 내홍에 빠집니다."}, {"who": "me", "mood": "serious", "text": "내 뒤에 오는 사람이 저런 식으로 오면 안 돼."}], "news": {"h": "‘후계 밀약’ 파문… 유력 후보 사실상 출당", "s": "대통령이 차기 후보 밀약을 거부하고 해당 후보를 당에서 배제했다. 당내 내홍이 격화됐다."}, "flag": {"ruthless": "yes"}}]}, "ep5_archive": {"code": "EP-30", "ch": 5, "bg": "office", "place": "대통령 집무실 · 기록물 정리실", "speaker": "press", "title": "파기할까, 국가기록원에 넘길까", "beats": [{"who": "press", "mood": "serious", "text": "대통령님. 임기 마지막 기록물 정리, 기자가 지켜보고 있습니다."}, {"who": "press", "mood": "neutral", "text": "이 문서 보셨어요? 3년 전 ‘그 결정’의 원본 보고서입니다."}, {"who": "press", "mood": "worried", "text": "이대로 국가기록원에 넘기면, 임기 끝나자마자 1면에 납니다."}, {"who": "me", "mood": "serious", "text": "내 임기 최대 실책… 그 원본을 파기하라고 말하는 거야?"}, {"who": "press", "mood": "worried", "text": "파기하시면 아무도 모릅니다. 다만 ‘파기 문서’가 남긴 기록은 남습니다."}, {"who": "chief", "mood": "worried", "text": "대통령님. 기록원에 그대로 넘길까요, 파기할까요. 아니면 일부만 공개할까요."}, {"who": "me", "mood": "neutral", "text": "5년의 마지막 선택이 내 이름이 된다."}], "choices": [{"say": "파기해. 기록물 보존 기간이 지났다고 하면 돼.", "hint": "파기 · 안보 ▲", "stamp": "덮기", "tags": ["cover", "bold"], "eff": {"app": -4, "eco": 0, "sec": 3, "par": -2}, "react": [{"who": "press", "mood": "worried", "text": "보존 기간이 지났다고요? 이 문서는 30년 보존 대상입니다."}, {"who": "press", "mood": "serious", "text": "파기하는 걸 제가 봤습니다. ‘대통령이 기록을 지웠다’— 그렇게 씁니다."}, {"who": "me", "mood": "neutral", "text": "…그래도 이 문서가 남는 것보다는 낫다."}], "news": {"h": "‘기록물 파기’ 논란… “대통령이 실책 덮었다” 비판", "s": "대통령이 임기 최대 실책 관련 문서를 파기했다는 의혹이 제기되며 기록 보존 원칙 논란이 일었다."}, "flag": {"cover_up": "yes"}}, {"say": "그대로 국가기록원에 넘겨. 숨기지 않는다.", "hint": "정면 이관 · 여론 ▲▲", "stamp": "정면", "tags": ["honest", "bold"], "eff": {"app": 7, "eco": 0, "sec": 0, "par": 3}, "react": [{"who": "press", "mood": "worried", "text": "…정말요? 내일 1면에 그대로 나갑니다."}, {"who": "press", "mood": "smile", "text": "‘마지막까지 덮지 않은 대통령’. 그 제목, 제가 쓰고 싶었어요."}, {"who": "me", "mood": "neutral", "text": "내 실책이면 내가 지고 끝내는 거야. 기록은 국민 것이다."}], "news": {"h": "대통령, ‘최대 실책’ 원본 그대로 기록원 이관… “숨기지 않겠다”", "s": "대통령이 임기 최대 실책 관련 원본 문서를 국가기록원에 넘겼다. “덮지 않은 마지막 선택”이라는 평가가 나왔다."}, "flag": {"honest": "yes"}}, {"say": "일부만 공개해. 나머지는 국가이익으로 봉인.", "hint": "부분 공개 · 여론 ▲", "stamp": "절충", "tags": ["careful", "leak"], "eff": {"app": 1, "eco": 0, "sec": 2, "par": 1}, "react": [{"who": "press", "mood": "neutral", "text": "일부만요? 나머지가 더 궁금해지는 건데요."}, {"who": "press", "mood": "serious", "text": "다만 ‘국가이익’이라는 말의 기준은 대통령님이 정하셨습니다."}, {"who": "me", "mood": "neutral", "text": "국민이 알 권리도 있고, 국가가 가릴 권리도 있어."}], "news": {"h": "‘실책 문서’ 일부만 공개… “국가이익”이라며 봉인", "s": "대통령이 관련 문서 일부를 공개하고 나머지는 국가이익을 이유로 봉인했다. “정치적 판단 아니냐”는 비판이 나왔다."}, "flag": {"leak": "yes"}}]}, "ep5_comeback": {"code": "EP-31", "ch": 5, "bg": "market", "place": "한빛 시내 · 퇴임 3개월 전", "speaker": "citizen", "title": "그 제보자가 다시 찾아왔다", "beats": [{"who": "citizen", "mood": "serious", "text": "대통령님. 오래된 얼굴 하나가 지금 밖에 서 있습니다."}, {"who": "citizen", "mood": "worried", "text": "취임 첫해, 그 일을 ‘덮으라’고 하셨죠. 그 제보자가 아직 살아 있었습니다.", "if": {"cover_up": "yes"}}, {"who": "citizen", "mood": "neutral", "text": "취임 첫해, ‘정면으로 가자’고 하셨죠. 그 제보자가 돌아왔습니다.", "if": {"honest": "yes"}}, {"who": "citizen", "mood": "serious", "text": "그때 ‘역정보를 흘려’ 처리하셨죠. 그 흘린 말의 주인공이 지금 여기 있습니다.", "if": {"leak": "yes"}}, {"who": "citizen", "mood": "worried", "text": "그때 ‘사람을 먼저 자르라’고 하셨죠. 잘린 사람이 5년 만에 돌아왔습니다.", "if": {"ruthless": "yes"}}, {"who": "narr", "mood": "neutral", "text": "그 사람의 손에는 두꺼운 봉투 하나. 봉인도 뜯지 않은 듯하다."}, {"who": "citizen", "mood": "neutral", "text": "“그때 제 말을 묻지 않으셨죠. 이제 와서, 제가 다시 묻겠습니다.”"}, {"who": "me", "mood": "worried", "text": "그때 그 일… 내가 어떻게 처리했더라."}, {"who": "citizen", "mood": "worried", "text": "이 봉투가 국회로 가면, 대통령의 퇴임은 없습니다. 여기서 정하세요."}, {"who": "me", "mood": "neutral", "text": "마지막에 다시 만난 ‘그 사람’을 어떻게 할 것인가."}], "choices": [{"say": "봉투 열어. 대면해 주겠다. 그때 내가 어떻게 했든, 다 받겠다.", "hint": "정면 대면 · 여론 ▲", "stamp": "정면", "tags": ["honest", "bold"], "eff": {"app": 6, "eco": 0, "sec": 0, "par": 2}, "react": [{"who": "citizen", "mood": "worried", "text": "그 사람, 대통령님이 그러실 줄 몰랐습니다. 손이 떨리네요."}, {"who": "citizen", "mood": "smile", "text": "봉투를 열었습니다. 안에는 그때의 기록과… 사과해 달라는 편지 한 장."}, {"who": "me", "mood": "neutral", "text": "편지 읽을게. 내가 쓸 사과는 내가 쓴다."}], "news": {"h": "대통령, 첫해 ‘제보자’와 마지막 대면… “끝까지 들었다”", "s": "대통령이 임기 마지막에 과거 제보자를 직접 만나 기록을 확인했다. 제보자는 “얘기는 들었다”고 말했다."}, "flag": {"honest": "yes"}}, {"say": "봉투 받아. 그리고 ‘합의금’으로 조용히 덮자.", "hint": "밀실 덮기 · 의회 ▼", "stamp": "덮기", "tags": ["deal", "cover"], "eff": {"app": -3, "eco": -2, "sec": 2, "par": -1}, "react": [{"who": "citizen", "mood": "worried", "text": "돈으로요? …대통령님, 그 사람은 돈 받으러 온 게 아닙니다."}, {"who": "citizen", "mood": "serious", "text": "봉투를 받아 들고, 그 사람은 웃었습니다. 아주 씁쓸하게요."}, {"who": "me", "mood": "neutral", "text": "…돈이면 조용해지는 게 세상이야."}], "news": {"h": "‘제보자 합의금’ 논란… 청와대 “사적 지원” 해명", "s": "대통령이 과거 제보자에게 합의금을 건넸다는 사실이 알려지며 ‘입막음’ 논란이 일었다."}, "flag": {"deal": "yes", "cover_up": "yes"}}, {"say": "그 봉투, 경찰에 넘겨. ‘명예훼손’으로 처리해.", "hint": "강경 · 여론 ▼▼", "stamp": "강경", "tags": ["ruthless", "bold"], "eff": {"app": -4, "eco": 0, "sec": 3, "par": -2}, "react": [{"who": "citizen", "mood": "serious", "text": "제보자를 ‘명예훼손’으로요? 대통령님, 이건… 위험합니다."}, {"who": "citizen", "mood": "worried", "text": "그 사람은 봉투를 안고 경찰 앞에 섰습니다. 기자들도 다 보고 있습니다."}, {"who": "me", "mood": "neutral", "text": "…끝까지 와서 이 꼴이라니."}], "news": {"h": "‘제보자 명예훼손 고소’ 파문… 임기 마지막 날 논란", "s": "대통령이 과거 제보자를 명예훼손 혐의로 고소한 사실이 알려지며 퇴임을 앞두고 여론이 들끓었다."}, "flag": {"ruthless": "yes"}}]}, "ep5_lastnight": {"code": "EP-32", "ch": 5, "bg": "residence", "place": "관저 거실 · 퇴임 전날 밤", "speaker": "firstlady", "title": "새 대통령에게 남길 단 한 줄", "beats": [{"who": "firstlady", "mood": "neutral", "text": "여보. 내일이면 이 집을 떠나네요. 아직도 남의 집 같아요."}, {"who": "firstlady", "mood": "smile", "text": "5년 동안 여기서 당신 기다리느라, 창밖 자동차 소리만 세다 왔어요."}, {"who": "firstlady", "mood": "worried", "text": "당신이 밤마다 뒤척이던 것도, 혼자 화내던 것도… 다 들었어요."}, {"who": "me", "mood": "worried", "text": "…미안해, {spouseName}. 당신한테 다 보였겠네."}, {"who": "firstlady", "mood": "neutral", "text": "내일 새 대통령이 집무실에 들어오면, 책상 위에 뭐라도 남길 거예요?"}, {"who": "me", "mood": "neutral", "text": "새 사람에게 남길 단 한 줄. 뭐라고 쓸까."}, {"who": "firstlady", "mood": "smile", "text": "그 한 줄이, 당신이 5년 동안 진짜 믿었던 게 될 거예요."}], "choices": [{"say": "“화려한 말은 안 남긴다. 국민부터 보라.” 이렇게 써 둔다.", "hint": "국민 중심 · 여론 ▲", "stamp": "약속", "tags": ["honest", "coop"], "eff": {"app": 5, "eco": 0, "sec": 0, "par": 2}, "react": [{"who": "firstlady", "mood": "smile", "text": "국민부터 보라… 당신답네요. 욕심도 없고, 멋도 없고."}, {"who": "firstlady", "mood": "neutral", "text": "그래도 그 한 줄을, 새 대통령이 진짜 읽을지도 몰라요."}, {"who": "me", "mood": "neutral", "text": "읽든 안 읽든, 그건 내 마지막 약속이야."}], "news": {"h": "‘국민부터 보라’… 대통령, 집무실에 마지막 메모 남겨", "s": "대통령이 집무실 책상에 새 대통령에게 보내는 한 줄 메모를 남겼다. “국민부터 보라”는 문구다."}, "flag": {"finalMemo": "people"}}, {"say": "“내가 못 지킨 약속은 네가 지켜라. 미안하다.” 그렇게 쓸게.", "hint": "솔직 고백 · 여론 ▲", "stamp": "고백", "tags": ["honest", "careful"], "eff": {"app": 3, "eco": 0, "sec": 0, "par": 1}, "react": [{"who": "firstlady", "mood": "worried", "text": "미안하다고… 당신이 그렇게 솔직한 걸 종이에 남기는 거 처음 보네."}, {"who": "firstlady", "mood": "smile", "text": "그래도 그게 당신이 5년 동안 제일 사람다운 순간이야."}, {"who": "me", "mood": "neutral", "text": "못 지킨 건 못 지킨 거야. 적어 두고 가야지."}], "news": {"h": "대통령, 마지막 메모 “내가 못 지킨 건 네가 지켜라”", "s": "퇴임을 앞둔 대통령이 집무실에 솔직한 한 줄을 남긴 사실이 알려지며 잔잔한 반향을 일으켰다."}, "flag": {"finalMemo": "sorry"}}, {"say": "“검증 없는 밀약은 다 태워라. 나처럼 되지 마라.” 이렇게 쓴다.", "hint": "경고 · 안보 ▲", "stamp": "경고", "tags": ["bold", "ruthless"], "eff": {"app": 1, "eco": 0, "sec": 3, "par": -1}, "react": [{"who": "firstlady", "mood": "worried", "text": "당신, 마지막까지 그런 말을 남겨요?"}, {"who": "firstlady", "mood": "neutral", "text": "…당신이 밤에 얼마나 혼자 무서웠는지, 그 한 줄이 다 말해 주네요."}, {"who": "me", "mood": "neutral", "text": "다음 사람은 나보다 덜 무서웠으면 좋겠어."}], "news": {"h": "‘나처럼 되지 마라’… 대통령의 마지막 쪽지 화제", "s": "대통령이 새 대통령에게 남긴 “밀약을 태워라”는 쪽지가 화제가 됐다. 해석을 두고 말이 분분했다."}, "flag": {"finalMemo": "warn"}}]}, "epB_cover": {"code": "EP-B1", "ch": 3, "bg": "press", "place": "청와대 브리핑실 · 오후", "speaker": "press", "title": "취임 첫날 그 USB, 결국 터졌습니다", "beats": [{"who": "press", "mood": "serious", "text": "대통령님. 기억하시죠? 취임 첫날, 그 USB.", "alert": {"kind": "sms", "label": "문지우 기자 · 오후 3:20", "sub": "\"대통령님, 기억하시죠? 취임 첫날 그 USB… 결국 터졌습니다.\""}}, {"who": "narr", "mood": "neutral", "text": "브리핑실 프로젝터에 파일 목록이 떴다. 이름표가 그대로다. — ‘건드리면 다 터짐’."}, {"who": "press", "mood": "neutral", "text": "‘덮어 달라’고 하셨었죠. 그런데 이 파일, 누가 우리한테 먼저 보냈습니다."}, {"who": "press", "mood": "serious", "text": "취임 첫날 덮은 그 문서, 지금 국회 국정조사 자료로 올라왔습니다."}, {"who": "me", "mood": "serious", "text": "…그때 그 USB가, 결국 여기까지 왔단 말이지."}, {"who": "press", "mood": "worried", "text": "대통령님, 지금이라도 ‘원본 있었다’고 말씀하실래요? 아니면 끝까지 모른다고?"}, {"who": "me", "mood": "neutral", "text": "그 선택이 나를 몇 년 만에 다시 세웠다."}], "choices": [{"say": "내가 그때 덮었다. 숨기지 않고 시간 순서대로 다 말한다.", "hint": "정면 고백 · 여론 ▲", "stamp": "정면", "tags": ["honest", "bold"], "eff": {"app": 4, "eco": 0, "sec": -2, "par": 3}, "react": [{"who": "press", "mood": "worried", "text": "…지금 그걸 직접 말씀하시겠다고요?"}, {"who": "press", "mood": "neutral", "text": "‘그때 덮은 것을 오늘 밝히다’. 이건 큰 기사입니다."}, {"who": "me", "mood": "neutral", "text": "계속 숨기면 더 불리해. 내가 먼저 말한다."}], "news": {"h": "대통령, ‘취임 첫날 USB’ 3년 만에 직접 공개… “그때 덮었다”", "s": "대통령이 취임 첫날 은폐했던 회계 파일을 직접 공개하고 경위를 설명했다. “늦었지만 정직한 고백”이라는 평가가 나왔다."}, "flag": {"honest": "yes"}}, {"say": "그 USB는 ‘위조’라고 해. 출처가 우리가 아니다.", "hint": "재차 덮기 · 여론 ▼", "stamp": "덮기", "tags": ["cover", "bold"], "eff": {"app": -5, "eco": 0, "sec": 2, "par": -2}, "react": [{"who": "press", "mood": "serious", "text": "위조라고 하시면… 원본 대조는 어떡하시게요?"}, {"who": "press", "mood": "worried", "text": "일부 언론이 이미 원본 해시를 확인했습니다."}, {"who": "me", "mood": "neutral", "text": "그래도 아니라고 해. 여론은 하루면 바뀌어."}], "news": {"h": "‘USB 위조’ 주장… 언론 “원본 대조” 반박", "s": "대통령이 회계 파일이 위조라며 반박했지만 언론이 원본과 대조를 내세우며 진실 공방이 격화됐다."}, "flag": {"cover_up": "yes"}}, {"say": "누가 이걸 국회에 올렸는지부터 찾아. 그놈 먼저.", "hint": "역추적 · 의회 ▼", "stamp": "강경", "tags": ["ruthless", "leak"], "eff": {"app": -1, "eco": 0, "sec": 3, "par": -3}, "react": [{"who": "press", "mood": "worried", "text": "제보자를 추적하시겠다고요? 그건 ‘내부고발자 색출’입니다."}, {"who": "press", "mood": "serious", "text": "그 ‘제보자’가 어디 있는지, 저는 알고 있습니다. 말씀드려야 할까요?"}, {"who": "me", "mood": "neutral", "text": "…말해. 어차피 누군지 찾을 거야."}], "news": {"h": "‘USB 제보자’ 추적 논란… “대통령이 덮은 걸 또 덮나”", "s": "대통령이 은폐 파일의 제보자를 찾으라고 지시한 사실이 알려지며 다시 역풍이 불었다."}, "flag": {"ruthless": "yes"}}], "boomerang": "cover_up"}, "epB_deal": {"code": "EP-B2", "ch": 3, "bg": "council", "place": "국회 본회의장 · 예산 처리 표결 전", "speaker": "opp", "title": "그때 살려 주셨죠? 오늘 그분이 우리 편에 섰습니다", "beats": [{"who": "opp", "mood": "smile", "text": "대통령님. 그때 제 사람 하나 살려 주셨죠?", "alert": {"kind": "call", "label": "긴급 연결 · 야당 대표 정우석", "sub": "표결 30분 전"}}, {"who": "opp", "mood": "neutral", "text": "그 사람이 오늘로 우리 당 의원총회에서 대통령님을 편들고 있습니다."}, {"who": "opp", "mood": "serious", "text": "그런데 그 사람 입에서, ‘그때 거래’ 얘기가 나오고 있네요."}, {"who": "me", "mood": "serious", "text": "…거래한 사람이 이제 와서 그 얘기를 꺼낸다고?"}, {"who": "opp", "mood": "smile", "text": "대통령님이 밀실 거래 하셨다는 증언이 국회 기록으로 남으면, 어떻게 될까요?"}, {"who": "me", "mood": "neutral", "text": "그때의 거래가, 지금 내 목을 조인다."}], "choices": [{"say": "그 사람, 내가 직접 만나서 정리한다. 거래는 거래로.", "hint": "재거래 · 의회 ▲", "stamp": "거래", "tags": ["deal", "coop"], "eff": {"app": -2, "eco": 0, "sec": 0, "par": 5}, "react": [{"who": "opp", "mood": "smile", "text": "또 거래로 덮으시겠다는 겁니까? 그 사람, 이번엔 값을 높일 겁니다."}, {"who": "opp", "mood": "worried", "text": "다만 대통령님, 이번 거래는 기록에 남는 거래입니다."}, {"who": "me", "mood": "neutral", "text": "그러면 기록도 함께 사야지. 값은 내가 정한다."}], "news": {"h": "여야, 예산 극적 타결… ‘거래’ 의혹도 함께 남아", "s": "여야가 예산 처리에 전격 합의했지만, 그 배경에 ‘과거 밀실 거래’ 관련 거래가 있었다는 의혹이 함께 불거졌다."}, "flag": {"deal": "yes"}}, {"say": "그러면 거래 사실부터 내가 먼저 다 밝힌다. 그 사람 증언보다 먼저.", "hint": "정면 고백 · 여론 ▲", "stamp": "정면", "tags": ["honest", "bold"], "eff": {"app": 4, "eco": 0, "sec": -1, "par": 2}, "react": [{"who": "opp", "mood": "worried", "text": "먼저 밝히시겠다고요? 대통령님 계속 그러시네요."}, {"who": "opp", "mood": "neutral", "text": "…그러면 그 증언의 힘도 빠집니다. ‘이미 밝힌 거’가 되니까요."}, {"who": "me", "mood": "neutral", "text": "숨기면 약점이 돼. 먼저 말하면 기록이 돼."}], "news": {"h": "대통령 “그때 거래 있었다” 직접 시인… 국회 파장", "s": "대통령이 과거 야당 측과의 밀실 거래를 직접 시인했다. “늦은 고백”이라는 평가와 함께 야당의 공세가 이어졌다."}, "flag": {"honest": "yes"}}, {"say": "그 사람 의원직부터 흔들어. 증언할 입을 막아.", "hint": "강경 · 의회 ▼", "stamp": "숙청", "tags": ["ruthless", "bold"], "eff": {"app": -2, "eco": 0, "sec": 3, "par": -3}, "react": [{"who": "opp", "mood": "serious", "text": "입을 막으시겠다고요? 그 사람, 지금 기자들 앞에 서 있습니다."}, {"who": "opp", "mood": "worried", "text": "‘대통령이 증인을 협박한다’— 이 제목이면 끝입니다."}, {"who": "me", "mood": "neutral", "text": "…흔들어 봐야 소용없었나."}], "news": {"h": "‘증언 입막음’ 논란… 야당 “대통령이 증인을 협박”", "s": "대통령이 거래 의혹 증언을 막으려 했다는 의혹이 제기되며 국회가 파행했다."}, "flag": {"ruthless": "yes"}}], "boomerang": "deal"}, "epB_ruthless": {"code": "EP-B3", "ch": 3, "bg": "press", "place": "청와대 브리핑실 · 긴급 기자회견장", "speaker": "press", "title": "그때 잘린 사람이 기자회견을 연다", "beats": [{"who": "press", "mood": "serious", "text": "대통령님. 그때 대통령님이 직접 자르셨죠? 그 사람이 지금 기자회견을 엽니다.", "alert": {"kind": "sms", "label": "문지우 기자 · 오전 10:05", "sub": "\"대통령님, 그때 잘린 사람이 지금 기자회견 엽니다.\""}}, {"who": "press", "mood": "worried", "text": "제목은 ‘숙청의 기록’. 대통령님 관련 문서를 들고 나온대요."}, {"who": "narr", "mood": "neutral", "text": "옆 화면에 그 얼굴이 떴다. 그때 청와대를 떠나던 그 표정 그대로."}, {"who": "me", "mood": "serious", "text": "그때 내가 잘랐던 사람이… 이제 와서 기자들 앞에 선다고?"}, {"who": "press", "mood": "neutral", "text": "그 사람 입에서 ‘대통령이 거짓으로 사람을 잘랐다’가 나오면, 끝입니다."}, {"who": "me", "mood": "neutral", "text": "그때의 칼날이, 지금 나를 향한다."}], "choices": [{"say": "기자회견장에 날 직접 가게 해. 내가 먼저 듣겠다.", "hint": "정면 대면 · 여론 ▲", "stamp": "정면", "tags": ["honest", "bold"], "eff": {"app": 5, "eco": 0, "sec": 0, "par": 2}, "react": [{"who": "press", "mood": "worried", "text": "대통령님이 그 자리에 가시겠다고요? 그 사람이 뭐라 할지 모릅니다."}, {"who": "press", "mood": "neutral", "text": "…그래도 ‘대통령이 직접 들었다’는 건 강한 그림입니다."}, {"who": "me", "mood": "neutral", "text": "내가 자른 사람이면, 내가 들어야지. 뒤에서 막지 말고."}], "news": {"h": "대통령, ‘숙청’ 주장 기자회견장 직접 방문… “내가 들었다”", "s": "대통령이 과거 경질한 인사의 기자회견에 직접 나타나 해명을 들었다. “파격”이라는 평가와 “연출”이라는 비판이 엇갈렸다."}, "flag": {"honest": "yes"}}, {"say": "그 사람 문서부터 봉쇄해. 법적으로 막을 수 있으면 다 막아.", "hint": "재차 강경 · 여론 ▼", "stamp": "강경", "tags": ["ruthless", "bold"], "eff": {"app": -5, "eco": 0, "sec": 3, "par": -2}, "react": [{"who": "press", "mood": "serious", "text": "문서를 봉쇄하시면, ‘대통령이 은폐한다’는 말이 더 세집니다."}, {"who": "press", "mood": "worried", "text": "그 사람, 이미 사본 여러 개를 뿌려 놨습니다."}, {"who": "me", "mood": "neutral", "text": "…그래도 막을 수 있는 건 막아."}], "news": {"h": "‘숙청’ 폭로 문서 봉쇄 시도… “은폐” 비판 거세", "s": "정부가 과거 경질 인사의 폭로 문서를 법적으로 막아내려 하자 “권력 남용”이라는 비판이 쏟아졌다."}, "flag": {"ruthless": "yes"}}, {"say": "그 사람에게 ‘좋은 자리’를 다시 주겠다고 해.", "hint": "회유 · 의회 ▲", "stamp": "거래", "tags": ["deal", "careful"], "eff": {"app": -1, "eco": 0, "sec": 0, "par": 4}, "react": [{"who": "press", "mood": "worried", "text": "자리를 다시 주신다고요? 그 사람이 받을까요?"}, {"who": "press", "mood": "neutral", "text": "…안 받으면 ‘자리로 입을 막으려 했다’가 됩니다."}, {"who": "me", "mood": "neutral", "text": "받으면 조용해지고, 안 받으면 내가 진짜로 물러나지."}], "news": {"h": "‘경질 인사 회유’ 논란… “자리로 입을 막나”", "s": "정부가 과거 경질 인사에게 공직을 제안했다는 사실이 알려지며 ‘입막음 회유’ 논란이 일었다."}, "flag": {"deal": "yes"}}], "boomerang": "ruthless"}, "epB_leak": {"code": "EP-B4", "ch": 5, "bg": "press", "place": "청와대 브리핑실 · 퇴임 2개월 전", "speaker": "press", "title": "그때 흘린 그 ‘역정보’가 돌아왔다", "beats": [{"who": "press", "mood": "serious", "text": "대통령님. 그때 대통령님이 흘리신 ‘그 정보’, 기억하시죠?", "alert": {"kind": "sms", "label": "문지우 기자 · 오후 4:44", "sub": "\"대통령님, 그때 그 ‘역정보’… 원본 출처가 밝혀졌습니다.\""}}, {"who": "press", "mood": "neutral", "text": "알고 보니 그 정보, 전부 대통령님 쪽에서 나온 거였습니다."}, {"who": "press", "mood": "worried", "text": "그 거짓 정보 때문에 한 사람이 직을 잃었습니다. 그 사람이 지금 증언을 준비해요."}, {"who": "me", "mood": "serious", "text": "…내가 흘린 판이, 결국 사람 하나를 잘라 냈단 말이지."}, {"who": "press", "mood": "serious", "text": "‘대통령이 여론 조작을 했다’. 이건 퇴임식 전에 터집니다."}, {"who": "me", "mood": "neutral", "text": "흘린 것은 나다. 마지막에 어떻게 정리할까."}], "choices": [{"say": "그 사람의 명예를 되돌려. 내가 기자회견 열고 다 인정한다.", "hint": "정면 고백 · 여론 ▲", "stamp": "정면", "tags": ["honest", "bold"], "eff": {"app": 5, "eco": 0, "sec": -1, "par": 2}, "react": [{"who": "press", "mood": "neutral", "text": "‘대통령이 자기 여론 조작을 인정했다’… 제목이 무섭네요."}, {"who": "press", "mood": "smile", "text": "그래도 그 한 사람에겐 유일한 복수일 겁니다."}, {"who": "me", "mood": "neutral", "text": "조작으로 잘린 사람이 있는데, 나만 편하면 안 되지."}], "news": {"h": "대통령, ‘역정보’ 여론 조작 시인… “잘린 사람께 사과”", "s": "대통령이 거짓 정보를 흘려 여론을 조작한 사실을 직접 인정하고 사과했다. “늦은 진실”이라는 평가가 나왔다."}, "flag": {"honest": "yes"}}, {"say": "그 사람과 합의해. 조건은 뭐든 들어줘.", "hint": "합의 · 의회 ▲", "stamp": "거래", "tags": ["deal", "careful"], "eff": {"app": -1, "eco": -2, "sec": 1, "par": 3}, "react": [{"who": "press", "mood": "worried", "text": "합의금으로 덮으시겠다고요? 그 사람, 돈보다 ‘다시 일하게 해 달라’고 했습니다."}, {"who": "press", "mood": "neutral", "text": "…그래도 합의가 되면 기사는 작아집니다."}, {"who": "me", "mood": "neutral", "text": "원하는 게 뭔지 다 적어 와. 내가 다 들어줄게."}], "news": {"h": "‘역정보 피해자’와 합의… “입막음 아니냐” 지적", "s": "정부가 과거 여론 조작 피해자와 합의한 사실이 알려지며 “또 덮었다”는 비판과 “구제했다”는 평가가 엇갈렸다."}, "flag": {"deal": "yes"}}, {"say": "그 증언, 나오기 전에 막아. 자료가 있으면 다 봉인해.", "hint": "덮기 · 여론 ▼▼", "stamp": "덮기", "tags": ["cover", "bold"], "eff": {"app": -6, "eco": 0, "sec": 3, "par": -2}, "react": [{"who": "press", "mood": "serious", "text": "봉인하시면, 그 사람은 더 크게 말합니다. 이번엔 국회에서요."}, {"who": "press", "mood": "worried", "text": "퇴임 두 달 전에 ‘여론 조작’ 꼬리표가 남습니다."}, {"who": "me", "mood": "neutral", "text": "…막아. 막고 나서 생각하자."}], "news": {"h": "‘여론 조작’ 증언 봉인 시도… 퇴임 앞두고 역풍", "s": "정부가 과거 여론 조작 의혹 증언을 막아내려 하자 국회와 언론의 비판이 쏟아졌다."}, "flag": {"cover_up": "yes"}}], "boomerang": "leak"}, "epB_honest": {"code": "EP-B5", "ch": 5, "bg": "market", "place": "한빛 시내 · 퇴임 4개월 전", "speaker": "citizen", "title": "그때 정면으로 받아 치셨죠? 그 진실이 오늘 우리를 살렸습니다", "beats": [{"who": "citizen", "mood": "smile", "text": "대통령님! 그때 대통령님이 정면으로 받아 치셨잖아요. 그게 오늘 우리를 살렸습니다.", "alert": {"kind": "call", "label": "시민연대 오미란 대표", "sub": "오전 9시 · 목소리가 밝다"}}, {"who": "citizen", "mood": "neutral", "text": "그때 그 의혹, 끝까지 숨기지 않으셨더니… 시민들이 ‘진실 문서’를 찾아냈어요."}, {"who": "citizen", "mood": "serious", "text": "그 문서가 거짓을 단번에 뒤집었습니다. 지금 광장에서 박수가 터졌어요."}, {"who": "me", "mood": "neutral", "text": "그때 정면으로 부딪힌 게… 오늘 진짜로 돌아왔단 말이지."}, {"who": "citizen", "mood": "smile", "text": "대통령님, 끝까지 그렇게 가세요. 감사합니다."}, {"who": "me", "mood": "neutral", "text": "그날의 선택이 나를 지금 일으켜 세운다."}], "choices": [{"say": "그 문서, 국민 앞에 그대로 공개하자. 내가 직접 설명한다.", "hint": "정면 · 여론 ▲▲", "stamp": "정면", "tags": ["honest", "bold"], "eff": {"app": 7, "eco": 0, "sec": 0, "par": 2}, "react": [{"who": "citizen", "mood": "smile", "text": "지금 광장에서 말씀하시겠다고요? 다들 기다리고 있습니다."}, {"who": "citizen", "mood": "neutral", "text": "한 번 더 정면으로… 그 모습, 참 오랜만이네요."}, {"who": "me", "mood": "neutral", "text": "진실은 숨기는 게 아니라 보여 주는 거야. 끝까지."}], "news": {"h": "대통령, ‘진실 문서’ 직접 공개… 시민들 “끝까지 정직했다”", "s": "대통령이 그 의혹의 진실 문서를 직접 공개하자 현장에서 박수가 쏟아졌다. “정면 돌파의 교과서”라는 평가가 나왔다."}, "flag": {"honest": "yes"}}, {"say": "문서는 공적 자리에서 다루자. 사적 감동은 접어 두고.", "hint": "차분 · 의회 ▲", "stamp": "절충", "tags": ["coop", "careful"], "eff": {"app": 3, "eco": 0, "sec": 1, "par": 3}, "react": [{"who": "citizen", "mood": "neutral", "text": "…차분하게요. 알겠습니다. 국회 청문회 자리가 있겠네요."}, {"who": "citizen", "mood": "smile", "text": "그래도 그 문서가 세상에 나온 건 대통령님 덕분입니다."}, {"who": "me", "mood": "neutral", "text": "감동은 잠깐이야. 기록이 남아야 해."}], "news": {"h": "‘진실 문서’ 국회 청문회 상정… 절차 정리", "s": "대통령이 그 의혹의 진실 문서를 국회 청문회에 상정했다. “제도적으로 정리했다”는 평가가 나왔다."}, "flag": {"honest": "yes"}}, {"say": "그 문서, 내 공적으로 쓸게. 언론에 ‘정면의 대통령’으로 내자.", "hint": "홍보 · 여론 ▲", "stamp": "역정보", "tags": ["leak", "bold"], "eff": {"app": 2, "eco": 0, "sec": 0, "par": -1}, "react": [{"who": "citizen", "mood": "worried", "text": "…그 문서를 대통령님 공적으로요? 시민들이 찾아낸 건데요."}, {"who": "citizen", "mood": "neutral", "text": "‘정면의 대통령’… 그 이름, 사람들이 좋아할까요?"}, {"who": "me", "mood": "neutral", "text": "사람들은 영웅 얘기를 좋아해. 나는 그 얼굴이 필요해."}], "news": {"h": "‘정면의 대통령’ 캠페인 논란… “시민 공로 가로채기”", "s": "정부가 진실 문서 공개를 대통령의 공적으로 홍보하자 시민단체가 “주인공은 시민”이라며 반발했다."}, "flag": {"leak": "yes"}}], "boomerang": "honest"}, "epB_spouse": {"code": "EP-B6", "ch": 5, "bg": "residence", "place": "관저 거실 · 퇴임 5개월 전", "speaker": "firstlady", "title": "그날 가족을 앞에 세워 막아 주셨죠", "beats": [{"who": "firstlady", "mood": "smile", "text": "여보. 그때 당신이 ‘가족은 내 선’이라고 했잖아요.", "alert": {"kind": "sms", "label": "{spouseName} · 오후 7:02", "sub": "\"여보, 오늘 아이들이 학교에서 상 받았대요. 집에 일찍 와요.\""}}, {"who": "firstlady", "mood": "neutral", "text": "그 후로 아이들 사진은 한 번도 안 터졌어요. 기자들도 이제 안 물어봐요."}, {"who": "firstlady", "mood": "worried", "text": "그런데 요즘 아이들이 그러더라고요. ‘아빠가 뉴스에서 욕먹을 때, 우리가 뭘 해야 하냐’고."}, {"who": "me", "mood": "worried", "text": "…애들이 벌써 그런 생각을 하고 있었어?"}, {"who": "firstlady", "mood": "smile", "text": "당신이 지켜 준 그 울타리, 이제는 아이들이 알아요."}, {"who": "firstlady", "mood": "neutral", "text": "마지막 몇 달, 우리 가족 어떻게 보낼까요. 당신이 정해요."}, {"who": "me", "mood": "neutral", "text": "가족을 지킨 그 선택, 이제 마지막으로 어떻게 마무리할까."}], "choices": [{"say": "아이들하고 이번 주말에 시내 가자. 기자들 다 보는 앞에서, 웃으면서.", "hint": "가족 공개 · 여론 ▲", "stamp": "보호", "tags": ["protect", "honest"], "eff": {"app": 5, "eco": 0, "sec": 0, "par": 1}, "react": [{"who": "firstlady", "mood": "worried", "text": "기자들 앞에서요? 아이들이 또 찍히면 어쩌려고요."}, {"who": "firstlady", "mood": "smile", "text": "…그래도 당신이 ‘같이 가자’고 했으니, 아이들이 좋아할 거예요."}, {"who": "me", "mood": "neutral", "text": "숨기지 않고 나란히 걷는 게 제일 강한 거야."}], "news": {"h": "대통령 가족, 주말 시내 나들이… “숨기지 않겠다”", "s": "대통령이 가족과 함께 시내에서 시간을 보내며 “가족을 숨기지 않겠다”는 뜻을 보였다. 시민들은 따뜻하게 맞았다."}, "flag": {"protect_spouse": "yes"}}, {"say": "남은 시간은 가족한테 다 쓰겠다. 공식 일정은 최소로.", "hint": "가족 우선 · 의회 ▼", "stamp": "절충", "tags": ["protect", "careful"], "eff": {"app": -1, "eco": 0, "sec": 0, "par": -2}, "react": [{"who": "firstlady", "mood": "worried", "text": "일정을 줄이시면, 마지막 5개월을 ‘손 놓았다’고 할 겁니다."}, {"who": "firstlady", "mood": "smile", "text": "…그래도 아이들은 좋아하겠네요. 당신 얼굴을 매일 볼 테니까."}, {"who": "me", "mood": "neutral", "text": "5년 동안 못 준 걸, 마지막에 좀 갚자."}], "news": {"h": "대통령, 임기 마지막 공식 일정 대폭 축소… “가족 시간”", "s": "대통령이 남은 임기 공식 일정을 크게 줄이겠다고 밝혔다. “책임 회피”라는 비판과 “인간적”이라는 평가가 엇갈렸다."}, "flag": {"protect_spouse": "yes"}}, {"say": "아이들, 유학 보내자. 이번엔 공개적으로, 안전하게.", "hint": "조용한 보호 · 안보 ▲", "stamp": "보호", "tags": ["protect", "careful"], "eff": {"app": 1, "eco": -1, "sec": 2, "par": 0}, "react": [{"who": "firstlady", "mood": "worried", "text": "또 떠나보내자고요? 이번엔 공개적으로요?"}, {"who": "firstlady", "mood": "neutral", "text": "…아이들이 동의할지 모르겠어요. 그래도 당신이 직접 얘기해요."}, {"who": "me", "mood": "neutral", "text": "안전이 제일이야. 이번엔 숨기지 않고 당당하게."}], "news": {"h": "대통령 자녀 유학 공개… “안전한 선택” vs “특권”", "s": "대통령이 자녀 유학을 공개적으로 밝히자 “안전을 위한 선택”이라는 반응과 “특권”이라는 비판이 함께 나왔다."}, "flag": {"protect_spouse": "yes"}}], "boomerang": "protect_spouse"}};
 
   /* 점수 · 등급 기준 */
   var SCORE = { sMin: 810, aMin: 765, bMin: 690, cMin: 590 };
@@ -2931,6 +2032,9 @@ window.PRESIDENT_DATA = (function () {
     ENDINGS: ENDINGS,
     CHAPTERS: CHAPTERS,
     SCENES: SCENES,
+    POOLS: POOLS,
+    BOOMERANGS: BOOMERANGS,
+    EPISODES: EPISODES,
     SCORE: SCORE,
     FIRST_LADY: FIRST_LADY,
     PRES_FACES: PRES_FACES,
@@ -2943,7 +2047,6 @@ window.PRESIDENT_DATA = (function () {
       MIN: 2, MAX: 3,
       BAD: ["시발", "씨발", "병신", "존나", "개새", "새끼", "미친", "꺼져", "닥쳐", "애미", "애비",
         "fuck", "shit", "bitch", "asshole", "dick", "cunt", "porn", "sex"],
-      /* 후보 이름 랜덤 추천 — 실존 유명 정치인과 무관한 흔한 3글자 가상 한국 이름 */
       NAMES: [
         "한서진", "김도현", "이수빈", "박재우", "정하율", "최지호", "강서아", "윤태민",
         "송지훈", "임채원", "서준호", "문가은", "장현수", "배수아", "고은찬", "남지우",
@@ -2971,6 +2074,7 @@ window.PRESIDENT_DATA = (function () {
   var K_RUN = "president_run_v1";
   var K_AVATAR = "president_avatar";
   var K_SPOUSE = "president_spouse";
+  var K_SEEN = "president_seen_eps_v1"; /* v7: 최근에 본 에피소드 ID(최대 18개) — 다음 판 중복 회피 */
   var ENDING_IDS = D.ENDINGS.map(function (e) { return e.id; });
   var PARTY_KEYS = Object.keys(D.PARTIES);
   var BALLOT_PLAN = { A: 39, B: 35, C: 22, X: 4 }; /* 기본값(v4 호환) — 실제 개표는 매 판 랜덤 프리셋으로 생성한다 */
@@ -3028,6 +2132,13 @@ window.PRESIDENT_DATA = (function () {
     s = s.replace(/서하윤/g, sp.name);
     s = s.replace(/영부인/g, sp.roleShort);
     s = s.replace(/그저 남편이어야/g, sp.gender === "f" ? "그저 남편이어야" : "그저 아내여야");
+    var pk = state && state.party && D.PARTIES[state.party] ? D.PARTIES[state.party] : null;
+    s = s.replace(/\{spouseName\}/g, sp.name);
+    s = s.replace(/\{spouseCall\}/g, sp.gender === "f" ? "아내" : "남편");
+    s = s.replace(/\{spouseRole\}/g, sp.roleShort);
+    s = s.replace(/\{partyLine\}/g, pk && pk.line ? pk.line : "국민이 먼저입니다");
+    s = s.replace(/\{party\}/g, pk ? pk.name : "우리 당");
+    s = s.replace(/\{nick\}/g, state.nick || "");
     return s;
   }
   var TOTAL_BALLOTS = 100;
@@ -3103,8 +2214,161 @@ window.PRESIDENT_DATA = (function () {
     planKey: null,
     arrestBeat: 0,
     pendingRun: null,
+    runPlan: null,
     restoring: false
   };
+
+
+  /* ======================================================================
+     v7 — 회차별 랜덤 사건 편성 · 중복 회피(president_seen_eps_v1) · 부메랑 분기
+     ====================================================================== */
+  function readSeen() {
+    var arr = null;
+    try { arr = JSON.parse(storeGet(K_SEEN) || "[]"); } catch (e) { arr = []; }
+    if (!Array.isArray(arr)) arr = [];
+    var out = [];
+    for (var i = 0; i < arr.length; i++) {
+      var id = String(arr[i]);
+      if (D.SCENES[id] && out.indexOf(id) < 0) out.push(id);
+    }
+    return out;
+  }
+  function writeSeen(list) {
+    var out = [];
+    for (var i = 0; i < list.length && out.length < 24; i++) {
+      var id = String(list[i]);
+      if (D.SCENES[id] && out.indexOf(id) < 0) out.push(id);
+    }
+    /* 오프닝 훅 3종은 맨 앞에 고정 보관 — 3연속 새 임기에서도 오프닝이 겹치지 않게 회전한다 */
+    var pinned = [], rest = [];
+    for (var k = 0; k < out.length; k++) {
+      if (out[k].indexOf("ep_open_") === 0) pinned.push(out[k]); else rest.push(out[k]);
+    }
+    out = pinned.concat(rest).slice(0, 18);
+    storeSet(K_SEEN, JSON.stringify(out));
+    return out;
+  }
+  function markSeen(ids) {
+    var cur = readSeen();
+    for (var i = ids.length - 1; i >= 0; i--) {
+      var k = cur.indexOf(ids[i]);
+      if (k >= 0) cur.splice(k, 1);
+      cur.unshift(ids[i]);
+    }
+    writeSeen(cur);
+  }
+  function shuffled(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  /* 안 본 에피소드 최우선 — 모자라면 ‘가장 오래전에 본 것’부터 순서대로 채운다(회전) */
+  function pickFresh(pool, count, seen) {
+    var fresh = [], old = [];
+    for (var i = 0; i < pool.length; i++) {
+      if (seen.indexOf(pool[i]) < 0) fresh.push(pool[i]); else old.push(pool[i]);
+    }
+    fresh = shuffled(fresh);
+    old.sort(function (a, b) { return seen.indexOf(b) - seen.indexOf(a); });
+    return fresh.concat(old).slice(0, Math.max(0, count));
+  }
+  /* 앞 선택(flag)이 돌아오는 부메랑 — 이미 본 부메랑은 다시 쓰지 않는다(연속 판 중복 0) */
+  function boomerangFor(chIdx, seen) {
+    var boms = D.BOOMERANGS || [];
+    var hit = [];
+    for (var i = 0; i < boms.length; i++) {
+      var bm = boms[i];
+      if (bm.chapter === chIdx + 1 && state.flags && state.flags[bm.flag] === "yes" && seen.indexOf(bm.id) < 0) hit.push(bm.id);
+    }
+    if (!hit.length) return null;
+    return hit[Math.floor(Math.random() * hit.length)];
+  }
+  function buildChapterPlan(chIdx) {
+    var seen = readSeen();
+    var P = D.POOLS || {};
+    var list = [];
+    if (chIdx === 0) {
+      var hook = pickFresh(P.open || [], 1, seen)[0];
+      var n1 = (Math.random() < 0.4) ? 3 : 2;
+      list = [hook].concat(pickFresh(P.ch1 || [], n1, seen));
+    } else if (chIdx === 1) {
+      var n2 = (Math.random() < 0.4) ? 3 : 2;
+      list = pickFresh(P.ch2 || [], n2, seen);
+    } else if (chIdx === 2) {
+      var n3 = (Math.random() < 0.4) ? 3 : 2;
+      var bom3 = boomerangFor(2, seen);
+      if (bom3) list = pickFresh(P.ch3 || [], n3 - 1, seen).concat([bom3]);
+      else list = pickFresh(P.ch3 || [], n3, seen);
+    } else if (chIdx === 3) {
+      var n4 = (Math.random() < 0.35) ? 2 : 1;
+      list = [P.ch4Core || "ep4_drone"].concat(pickFresh(P.ch4 || [], n4, seen));
+    } else {
+      var bom5 = boomerangFor(4, seen);
+      if (bom5) {
+        var rest5 = pickFresh(P.ch5 || [], 1, seen);
+        list = (rest5.indexOf("ep5_lastnight") >= 0) ? ["ep5_lastnight", bom5] : rest5.concat([bom5]);
+        if (rest5.indexOf("ep5_lastnight") >= 0 && Math.random() < 0.5) list = [bom5, "ep5_lastnight"];
+      } else {
+        list = pickFresh(P.ch5 || [], 2, seen).sort(function (a, b) {
+          if (a === "ep5_lastnight") return 1;
+          if (b === "ep5_lastnight") return -1;
+          return 0;
+        });
+      }
+    }
+    list = list.filter(function (id) { return !!D.SCENES[id]; });
+    if (!list.length) list = (D.CHAPTERS[chIdx] && D.CHAPTERS[chIdx].scenes || []).slice(0, 2);
+    if (list.length) markSeen(list);
+    return list;
+  }
+  function ensureRunPlan() {
+    if (!state.runPlan || typeof state.runPlan !== "object") state.runPlan = { ch: [null, null, null, null, null] };
+    if (!Array.isArray(state.runPlan.ch)) state.runPlan.ch = [null, null, null, null, null];
+    while (state.runPlan.ch.length < 5) state.runPlan.ch.push(null);
+    return state.runPlan;
+  }
+  function ensureChapterPlan(chIdx) {
+    var rp = ensureRunPlan();
+    var list = rp.ch[chIdx];
+    var ok = Array.isArray(list) && list.length > 0;
+    if (ok) for (var i = 0; i < list.length; i++) if (!D.SCENES[list[i]]) ok = false;
+    if (!ok) { list = buildChapterPlan(chIdx); rp.ch[chIdx] = list; }
+    return list;
+  }
+  function sanitizeRunPlan(rp) {
+    if (!rp || typeof rp !== "object" || !Array.isArray(rp.ch)) return null;
+    var ch = [];
+    for (var i = 0; i < 5; i++) {
+      var l = Array.isArray(rp.ch[i]) ? rp.ch[i] : null;
+      if (l) {
+        var good = [];
+        for (var j = 0; j < l.length; j++) if (D.SCENES[l[j]]) good.push(l[j]);
+        l = good.length ? good : null;
+      }
+      ch.push(l);
+    }
+    return { ch: ch };
+  }
+  function nextPilotInfo() {
+    var seen = readSeen();
+    var hooks = (D.POOLS && D.POOLS.open) || [];
+    var pickId = pickFresh(hooks, 1, seen)[0];
+    var sc = pickId ? D.SCENES[pickId] : null;
+    var eps = D.EPISODES || [];
+    var unseen = 0;
+    for (var i = 0; i < eps.length; i++) if (seen.indexOf(eps[i]) < 0) unseen++;
+    return { id: pickId, code: sc && sc.code ? sc.code : "EP-01", unseen: unseen, total: eps.length };
+  }
+  function updatePartyPilot() {
+    var el = $("partyPilot");
+    if (!el) return;
+    var p = nextPilotInfo();
+    el.hidden = false;
+    el.innerHTML = "이번 시즌 파일럿 <b>#" + p.code + "</b> · 안 본 사건 <b>" + p.unseen + "</b>개 / " + p.total;
+  }
 
   /* ---------- sound (Web Audio · AudioContext check) ---------- */
   var ac = null;
@@ -3229,6 +2493,7 @@ window.PRESIDENT_DATA = (function () {
       constitution: state.constitution,
       log: state.log || [],
       playedScenes: state.playedScenes || [],
+      runPlan: state.runPlan ? JSON.parse(JSON.stringify(state.runPlan)) : null,
       savedAt: Date.now()
     };
   }
@@ -3248,8 +2513,9 @@ window.PRESIDENT_DATA = (function () {
       if (!r.count || typeof r.count.order !== "string" || r.count.order.length !== TOTAL_BALLOTS) return false;
       if (!r.count.counts || typeof r.count.counts !== "object") return false;
     }
-    if (r.phase === "story" && !(typeof r.sceneId === "string" && D.SCENES[r.sceneId])) return false;
-    if (r.phase === "chapter" && !(Number(r.chapter) >= 0 && Number(r.chapter) < D.CHAPTERS.length)) return false;
+    /* v7: 구버전(v6) 세이브의 장면 ID가 없어졌어도 진행은 살린다 — applyRun에서 현재 장 새 에피소드로 자연 복구 */
+    if (r.phase === "story" && typeof r.sceneId !== "string") return false;
+    if ((r.phase === "story" || r.phase === "chapter") && !(Number(r.chapter) >= 0 && Number(r.chapter) < D.CHAPTERS.length)) return false;
     return true;
   }
   function runSummary(r) {
@@ -3332,6 +2598,7 @@ window.PRESIDENT_DATA = (function () {
       state.constitution = (typeof r.constitution === "number") ? r.constitution : 30;
       state.log = Array.isArray(r.log) ? r.log : [];
       state.playedScenes = Array.isArray(r.playedScenes) ? r.playedScenes : [];
+      state.runPlan = sanitizeRunPlan(r.runPlan);
       state.result = r.result || null;
       state.chapter = Number(r.chapter) || 0;
       state.voteDone = !!r.voteDone;
@@ -3346,7 +2613,11 @@ window.PRESIDENT_DATA = (function () {
       if (r.phase === "camp") { gotoCamp(true); return; }
       if (r.phase === "inaug") { gotoInaug(); return; }
       if (r.phase === "chapter") { enterChapter(Number(r.chapter) || 0); return; }
-      if (r.phase === "story") { showScene(r.sceneId, { restore: r }); return; }
+      if (r.phase === "story") {
+        if (!state.runPlan) state.runPlan = { ch: [null, null, null, null, null] };
+        if (!D.SCENES[r.sceneId]) { enterChapter(Number(r.chapter) || 0); return; } /* 없는 장면(구버전) → 현재 장 새 에피소드로 복구 */
+        showScene(r.sceneId, { restore: r }); return;
+      }
       if (r.phase === "arrest") { gotoArrest(state.arrestBeat, true); return; }
     } finally { state.restoring = false; }
   }
@@ -3826,6 +3097,7 @@ window.PRESIDENT_DATA = (function () {
   function gotoParty() {
     applyParty(null);
     state.party = null;
+    updatePartyPilot();
     showView("party");
   }
   function chooseParty(key) {
@@ -4616,7 +3888,7 @@ window.PRESIDENT_DATA = (function () {
      스토리 엔진 — 드라마형 비주얼 노벨
      ====================================================================== */
   function cloneStats() { return { app: 50, eco: 50, sec: 50, par: 50 }; }
-  function cloneTags() { return { welfare: 0, growth: 0, coop: 0, security: 0, reform: 0, bold: 0, careful: 0 }; }
+  function cloneTags() { return { welfare: 0, growth: 0, coop: 0, security: 0, reform: 0, bold: 0, careful: 0, deal: 0, honest: 0, leak: 0, cover: 0, ruthless: 0, protect: 0 }; }
 
   var vn = { sceneId: null, scene: null, phase: "", intro: [], idx: 0, react: [], ridx: 0, chosenIdx: null, typing: false, timer: 0, full: "", chars: [], actorImg: "" };
 
@@ -4625,10 +3897,11 @@ window.PRESIDENT_DATA = (function () {
     return id;
   }
   function chapterSceneIds(chIdx) {
-    var list = D.CHAPTERS[chIdx].scenes.map(resolveSceneId);
-    if (state.martial) {
-      var idx = list.indexOf("c4_crisis");
-      if (idx >= 0 && list.indexOf("c4_martial") < 0) list.splice(idx + 1, 0, "c4_martial");
+    var list = ensureChapterPlan(chIdx).slice();
+    if (chIdx === 3 && state.martial && list.indexOf("ep4_martial") < 0) {
+      var idx = list.indexOf("ep4_drone");
+      if (idx >= 0) list.splice(idx + 1, 0, "ep4_martial");
+      else list.push("ep4_martial");
     }
     return list;
   }
@@ -4645,9 +3918,9 @@ window.PRESIDENT_DATA = (function () {
     return ss.beats || [];
   }
   function tagClass(stamp) {
-    if (stamp === "승인") return "t-win";
-    if (stamp === "반려") return "t-no";
-    if (stamp === "결단") return "t-go";
+    if (stamp === "승인" || stamp === "정면" || stamp === "보호" || stamp === "약속" || stamp === "고백" || stamp === "대화") return "t-win";
+    if (stamp === "반려" || stamp === "거절" || stamp === "보류") return "t-no";
+    if (stamp === "결단" || stamp === "강경" || stamp === "숙청" || stamp === "덮기" || stamp === "경고") return "t-go";
     return "t-neu";
   }
   function chapterLabel(chIdx) {
@@ -4668,6 +3941,7 @@ window.PRESIDENT_DATA = (function () {
     state.lastChoice = null; state.lastChoiceIdx = null;
     state.currentSceneId = null;
     state.awaiting = false;
+    state.runPlan = null;
     vn.phase = ""; vn.scene = null; vn.sceneId = null; vn.typing = false;
     state.runPhase = "chapter";
     enterChapter(0);
@@ -4801,6 +4075,23 @@ window.PRESIDENT_DATA = (function () {
       vn.timer = setTimeout(step, 20);
     }, 16);
   }
+  /* ---------- 중간 끼어들기 연출: 전화 벨 / 암호 문자 배너 ---------- */
+  function hideAlert() {
+    var a = $("vnAlert");
+    if (a) { a.hidden = true; a.classList.remove("show"); }
+  }
+  function showAlert(al) {
+    var a = $("vnAlert");
+    if (!a) return;
+    if (!al) { hideAlert(); return; }
+    var kind = al.kind === "sms" ? "sms" : "call";
+    a.setAttribute("data-kind", kind);
+    $("vnAlertIcon").textContent = kind === "sms" ? "💬" : "📞";
+    $("vnAlertLabel").textContent = loc(al.label || "");
+    $("vnAlertSub").textContent = loc(al.sub || "");
+    a.hidden = false;
+    a.classList.remove("show"); void a.offsetWidth; a.classList.add("show");
+  }
   function showBeat(b, instant, as) {
     var sp = speakerOf(b.who, as, vn.scene);
     setActor(b.who, as, b.mood || "neutral");
@@ -4810,6 +4101,7 @@ window.PRESIDENT_DATA = (function () {
     dlg.classList.toggle("narr", b.who === "narr");
     dlg.classList.toggle("me", b.who === "me");
     $("vnNext").hidden = true;
+    showAlert(b.alert || null);
     typeLine(loc(b.text), instant);
   }
   function beatAs(b) {
@@ -4838,7 +4130,7 @@ window.PRESIDENT_DATA = (function () {
   function showScene(sceneId, opts) {
     opts = opts || {};
     var ss = D.SCENES[sceneId];
-    if (!ss) return;
+    if (!ss) { if (D.CHAPTERS[state.chapter]) enterChapter(state.chapter); return; }
     state.currentSceneId = sceneId;
     if (state.playedScenes.indexOf(sceneId) < 0) state.playedScenes.push(sceneId);
     var ch = D.CHAPTERS[ss.ch - 1];
@@ -4852,6 +4144,7 @@ window.PRESIDENT_DATA = (function () {
     $("chapterCard").hidden = true;
     $("sceneBox").hidden = false;
     $("newsCard").hidden = true;
+    hideAlert();
     $("choices").hidden = true; $("choices").innerHTML = "";
     $("deltaRow").hidden = true; $("deltaRow").innerHTML = "";
     $("vnStage").classList.remove("choosing");
@@ -4871,7 +4164,7 @@ window.PRESIDENT_DATA = (function () {
         var cIdx = (typeof r.chosenIdx === "number") ? r.chosenIdx : 0;
         var choice = ss.choices[cIdx] || ss.choices[0];
         vn.chosenIdx = cIdx; state.lastChoice = choice; state.lastChoiceIdx = cIdx;
-        vn.react = filterBeats(choice.react || []);
+        vn.react = [{ who: "me", mood: "neutral", text: choice.say }].concat(filterBeats(choice.react || []));
         vn.ridx = Math.max(0, Math.min(vn.react.length - 1, Number(r.reactionIdx) || 0));
         showDelta(choice.eff);
         if (vn.react.length) showBeat(vn.react[vn.ridx], true, beatAs(vn.react[vn.ridx]));
@@ -4908,6 +4201,7 @@ window.PRESIDENT_DATA = (function () {
     var ss = vn.scene; if (!ss) return;
     vn.phase = "choice";
     state.awaiting = true;
+    hideAlert();
     var html = "";
     var letters = ["가", "나", "다"];
     ss.choices.forEach(function (c, i) {
@@ -4956,10 +4250,11 @@ window.PRESIDENT_DATA = (function () {
     playStamp(c.stamp);
 
     vn.phase = "react";
-    vn.react = filterBeats(c.react || []);
+    /* v7 대화극: 선택한 내 대사 버블이 먼저 → 상대가 받아치는 반응이 이어서 */
+    vn.react = [{ who: "me", mood: "neutral", text: c.say }].concat(filterBeats(c.react || []));
     vn.ridx = 0;
     updateSkipBtn();
-    if (vn.react.length) showBeat(vn.react[0], false, beatAs(vn.react[0]));
+    if (vn.react.length) showBeat(vn.react[0], false, null);
     else showNews();
     if (!state.restoring) saveRun();
   }
@@ -4995,6 +4290,7 @@ window.PRESIDENT_DATA = (function () {
     if (!state.restoring) saveRun();
   }
   function showNewsCard(c) {
+    hideAlert();
     $("newsHeadline").textContent = loc(c.news.h);
     $("newsSub").textContent = loc(c.news.s);
     $("newsCard").hidden = false;
@@ -5050,6 +4346,9 @@ window.PRESIDENT_DATA = (function () {
     if (s.sec >= 78 && s.sec >= mx) return "security";
     if (s.par >= 76 && s.par >= mx) return "coop";
     if ((state.hadLow && avg >= 57) || (state.martial && state.constitution >= 45)) return "crisis";
+    if ((t.deal || 0) >= 5 && s.par >= 62) return "kingmaker";
+    if ((t.honest || 0) >= 7 && s.app >= 68) return "clean";
+    if ((t.leak || 0) >= 5 && s.app >= 62) return "spin";
     if (t.welfare >= 6 && s.app >= 70 && t.welfare > t.growth) return "welfare";
     if (t.growth >= 6 && s.eco >= 70 && t.growth >= t.welfare) return "growth";
     if (t.reform >= 5 && avg >= 55) return "pioneer";
@@ -5196,6 +4495,7 @@ window.PRESIDENT_DATA = (function () {
           '<div class="bd-row"><span>당선 기록 (득표율 ' + res.pct.toFixed(1) + '% · ' + res.diff + '표 차)</span><b>+' + res.election + '</b></div>' +
           '<div class="bd-row total"><span>국정 점수</span><b>' + res.total + '점</b></div>' +
         '</div>';
+    var pilot = nextPilotInfo();
     var html =
       retireStage +
       headHtml +
@@ -5205,6 +4505,7 @@ window.PRESIDENT_DATA = (function () {
       '<div class="book-grid" id="endBookGrid">' + tiles + '</div>' +
       '<div class="end-rank-wrap" id="endRankWrap" hidden><div class="rank-my" id="endRankStatus"></div><button id="endRankBtn" class="btn ghost big" type="button">🏆 실시간 랭킹 보기</button></div>' +
       '<div class="end-actions"><button id="replayBtn" class="btn gold big" type="button">다시 출마하기</button></div>' +
+      '<div class="season-pilot" id="seasonPilot">이번 시즌 파일럿: <b>#' + pilot.code + '</b> · 새 사건 풀 준비됨 (안 본 사건 ' + pilot.unseen + '개)</div>' +
       '<div class="how-note">다음 도전에서는 새 후보 이름(2~3글자)을 정할 수 있어요.<br>이 게임의 국가·정당·인물·사건은 모두 가상입니다.</div>';
     $("endingScroll").innerHTML = html;
     var rbtn = $("replayBtn");
@@ -5243,7 +4544,7 @@ window.PRESIDENT_DATA = (function () {
     state.lastChoice = null; state.lastChoiceIdx = null; state.result = null; state.count = null;
     state.log = []; state.playedScenes = []; state.resultFull = null; state.voteDone = false;
     state.ballotPlan = null; state.planKey = null; state.arrestBeat = 0;
-    state.runPhase = null; state.pendingRun = null;
+    state.runPhase = null; state.pendingRun = null; state.runPlan = null;
     stopTyping(); vn.typing = false; vn.phase = ""; vn.scene = null; vn.sceneId = null;
     vn.intro = []; vn.react = []; vn.idx = 0; vn.ridx = 0; vn.chosenIdx = null;
     cancelAnimationFrame(voteAnim.raf);
@@ -5401,7 +4702,19 @@ window.PRESIDENT_DATA = (function () {
     TURNOUT_FINAL: TURNOUT_FINAL,
     getRegions: function () { return REGIONS; },
     getResult: function () { return state.result; },
-    getInaugState: function () { return { step: state.inaugStep || 1, tone: (state.flags && state.flags.inauguralTone) || null }; }
+    getInaugState: function () { return { step: state.inaugStep || 1, tone: (state.flags && state.flags.inauguralTone) || null }; },
+    getRunPlan: function () { return state.runPlan ? JSON.parse(JSON.stringify(state.runPlan)) : null; },
+    getSeen: function () { return readSeen(); },
+    getPilot: function () { return nextPilotInfo(); },
+    getAlertState: function () {
+      var a = $("vnAlert");
+      return (a && !a.hidden) ? { kind: a.getAttribute("data-kind"), label: $("vnAlertLabel").textContent, sub: $("vnAlertSub").textContent } : null;
+    },
+    getEpisodeCodes: function () {
+      var o = {}, ids = Object.keys(D.SCENES);
+      for (var i = 0; i < ids.length; i++) o[ids[i]] = D.SCENES[ids[i]].code || "";
+      return o;
+    }
   };
 
   init();
