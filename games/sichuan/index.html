@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>사천성 한판</title>
-<meta name="description" content="같은 패를 2번 이하로 꺾어 연결해 짝을 맞추는 사천성 퍼즐! 5단계 스테이지, 콤보 점수, 힌트·섞기, 3가지 테마.">
+<meta name="description" content="같은 패를 2번 이하로 꺾어 연결해 짝을 맞추는 사천성 퍼즐! 7단계 스테이지, 목표 점수·별 등급, 콤보 점수, 힌트·섞기, 3가지 테마.">
 <meta name="theme-color" content="#2e7460">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="사천성 한판">
 <meta property="og:title" content="사천성 한판 — 타일 짝맞추기 퍼즐">
-<meta property="og:description" content="같은 패를 2번 이하로 꺾어 연결해 짝을 맞추는 사천성 퍼즐! 5단계 스테이지, 콤보 점수, 힌트·섞기, 3가지 테마.">
+<meta property="og:description" content="같은 패를 2번 이하로 꺾어 연결해 짝을 맞추는 사천성 퍼즐! 7단계 스테이지, 목표 점수·별 등급, 콤보 점수, 실시간 랭킹, 1v1 대결, 3가지 테마.">
 <meta property="og:url" content="https://jg3957141-bot.github.io/-/games/sichuan/">
 <meta property="og:image" content="https://jg3957141-bot.github.io/-/games/sichuan/icons/icon-512.png">
 <meta property="og:image:width" content="512">
@@ -22,7 +22,7 @@
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="사천성 한판 — 타일 짝맞추기 퍼즐">
-<meta name="twitter:description" content="같은 패를 2번 이하로 꺾어 연결해 짝을 맞추는 사천성 퍼즐! 5단계 스테이지, 콤보 점수, 힌트·섞기, 3가지 테마.">
+<meta name="twitter:description" content="같은 패를 2번 이하로 꺾어 연결해 짝을 맞추는 사천성 퍼즐! 7단계 스테이지, 목표 점수·별 등급, 콤보 점수, 실시간 랭킹, 1v1 대결, 3가지 테마.">
 <meta name="twitter:image" content="https://jg3957141-bot.github.io/-/games/sichuan/icons/icon-512.png">
 <meta name="twitter:image:alt" content="사천성 한판 타일 아이콘">
 
@@ -85,15 +85,16 @@
     max-width: 560px;
     min-height: 100dvh;
     margin: 0 auto;
-    padding: 4px 8px calc(4px + env(safe-area-inset-bottom));
+    padding: 0 0 calc(2px + env(safe-area-inset-bottom));
+    overflow-x: clip;
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 1px;
   }
 
   /* ---------- top bar ---------- */
   #topbar {
-    height: 44px;
+    height: 36px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -101,12 +102,12 @@
     flex: 0 0 auto;
   }
   .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
-  .brand-mark { width: 24px; height: 29px; flex: 0 0 auto; filter: drop-shadow(0 2px 2px rgba(60, 40, 10, .28)); }
+  .brand-mark { width: 22px; height: 27px; flex: 0 0 auto; filter: drop-shadow(0 2px 2px rgba(60, 40, 10, .28)); }
   .brand h1 {
     margin: 0;
     font-family: var(--font-display);
     font-weight: 400;
-    font-size: 21px;
+    font-size: 20px;
     letter-spacing: .3px;
     color: #1d4d3e;
     white-space: nowrap;
@@ -119,7 +120,8 @@
     white-space: nowrap;
   }
   .round-btn {
-    width: 44px; height: 44px;
+    position: relative;
+    width: 34px; height: 34px;
     border-radius: 50%;
     border: 1.5px solid rgba(46, 116, 96, .35);
     background: linear-gradient(180deg, #fffdf6, #f1e6cc);
@@ -131,12 +133,13 @@
     flex: 0 0 auto;
   }
   .round-btn:active { transform: translateY(2px); box-shadow: 0 0 0 rgba(0,0,0,0), 0 1px 2px rgba(40,30,10,.15); }
+  .round-btn::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; }
 
   /* ---------- stat bar ---------- */
   #statBar {
-    height: 40px;
+    height: 26px;
     display: flex;
-    gap: 4px;
+    gap: 3px;
     flex: 0 0 auto;
   }
   .stat {
@@ -146,29 +149,31 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    border-radius: 11px;
+    border-radius: 9px;
     background: rgba(255, 253, 246, .72);
     border: 1px solid rgba(150, 120, 70, .25);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9);
   }
-  .stat .k { font-size: 10px; line-height: 1.1; font-weight: 700; color: var(--muted); }
+  .stat .k { font-size: 8.5px; line-height: 1.02; font-weight: 700; color: var(--muted); }
   .stat .v {
-    font-size: 15px; line-height: 1.15; font-weight: 800;
+    font-size: 13.5px; line-height: 1.02; font-weight: 800;
     color: #234238;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
-  .stat.time .v { color: #1c5f4b; font-size: 16px; }
+  .stat.time .v { color: #1c5f4b; font-size: 14.5px; }
   .stat.time .v.low { color: var(--red); animation: lowPulse .55s ease-in-out infinite alternate; }
   .stat #comboNow.hot { color: var(--gold-deep); }
   @keyframes lowPulse { from { opacity: 1; } to { opacity: .55; } }
 
   /* ---------- stage chips ---------- */
-  #stageBar { display: flex; gap: 4px; flex: 0 0 auto; }
+  #stageBar { display: flex; gap: 3px; flex: 0 0 auto; overflow-x: auto; scrollbar-width: none; }
+  #stageBar::-webkit-scrollbar { display: none; }
   .stage-chip {
-    flex: 1 1 0;
-    min-width: 0;
-    min-height: 44px;
+    position: relative;
+    flex: 1 0 46px;
+    min-width: 46px;
+    min-height: 40px;
     padding: 2px 0;
     border-radius: 11px;
     border: 1.5px solid rgba(46, 116, 96, .32);
@@ -184,23 +189,21 @@
     position: relative;
     box-shadow: inset 0 1px 0 rgba(255,255,255,.9);
   }
-  .stage-chip .num { font-family: var(--font-display); font-size: 14px; }
-  .stage-chip .nm { font-size: 11px; font-weight: 700; }
+  .stage-chip .num { font-family: var(--font-display); font-size: 13px; line-height: 1; }
+  .stage-chip .nm { font-size: 10.5px; font-weight: 700; line-height: 1.05; }
   .stage-chip.active {
     background: linear-gradient(180deg, var(--jade-bright), #24614f);
     color: #fff8e8;
     border-color: #1b4d3f;
     box-shadow: 0 2px 0 #163f33, inset 0 1px 0 rgba(255,255,255,.28);
   }
-  .stage-chip.cleared::after {
-    content: "✓";
-    position: absolute;
-    top: 2px; right: 4px;
-    font-size: 9px;
-    font-weight: 900;
-    color: #b8842a;
+  .stage-chip .stars {
+    position: absolute; left: 0; right: 0; bottom: 1px;
+    font-size: 7.5px; line-height: 1; font-weight: 900; letter-spacing: -0.5px;
+    color: #b8842a; text-align: center; pointer-events: none;
   }
-  .stage-chip.active.cleared::after { color: #ffe08a; }
+  .stage-chip.active .stars { color: #ffe08a; }
+  .stage-chip::before { content: ""; position: absolute; inset: -2px; border-radius: 11px; }
   .stage-chip:active { transform: translateY(1px); }
 
   /* ---------- board ---------- */
@@ -372,9 +375,10 @@
   /* ---------- controls ---------- */
   #controls { display: flex; gap: 6px; flex: 0 0 auto; }
   .ctrl-btn {
+    position: relative;
     flex: 1 1 0;
     min-width: 0;
-    height: 46px;
+    height: 40px;
     padding: 0 4px;
     border-radius: 12px;
     border: 1.5px solid rgba(46, 116, 96, .38);
@@ -390,6 +394,7 @@
     cursor: pointer;
     box-shadow: 0 2px 0 rgba(120, 95, 50, .38), 0 3px 6px rgba(40, 30, 10, .12);
   }
+  .ctrl-btn::before { content: ""; position: absolute; inset: -2px; border-radius: 12px; }
   .ctrl-btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 0 0 rgba(0,0,0,0), 0 1px 2px rgba(40,30,10,.15); }
   .ctrl-btn:disabled { opacity: .42; cursor: default; }
   .ctrl-btn .cnt {
@@ -413,16 +418,17 @@
   .theme-seg {
     flex: 1 1 auto;
     display: flex;
-    gap: 3px;
-    padding: 3px;
+    gap: 2px;
+    padding: 0;
     border-radius: 13px;
     background: rgba(120, 100, 60, .13);
     border: 1px solid rgba(140, 115, 65, .2);
   }
   .theme-btn {
+    position: relative;
     flex: 1 1 0;
     min-width: 0;
-    min-height: 44px;
+    min-height: 38px;
     border-radius: 10px;
     border: 0;
     background: transparent;
@@ -437,6 +443,7 @@
     cursor: pointer;
     touch-action: manipulation;
   }
+  .theme-btn::before { content: ""; position: absolute; inset: -3px 0; }
   .theme-btn.active {
     background: #fffdf4;
     color: #1c5545;
@@ -444,6 +451,8 @@
   }
 
   /* ---------- toast ---------- */
+  @media (max-width: 430px) { .brand-sub { display: none; } }
+
   #toast {
     position: fixed;
     left: 50%;
@@ -520,6 +529,247 @@
     box-shadow: 0 2px 0 #163f33;
   }
   .btn:active { transform: translateY(2px); box-shadow: none; }
+
+  /* ---------- nickname chip & one-time setup modal ---------- */
+  .nick-chip{
+    display:inline-flex;align-items:center;gap:3px;max-width:88px;min-width:0;
+    padding:4px 8px;border-radius:999px;
+    background:rgba(255,253,246,.8);border:1px solid rgba(46,116,96,.28);
+    color:#234a3d;font-size:11px;font-weight:800;line-height:1.2;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto;
+  }
+  #topRight{display:flex;align-items:center;gap:5px;min-width:0;flex:0 0 auto;}
+  .modal{
+    position:fixed;inset:0;z-index:95;display:flex;align-items:center;justify-content:center;
+    padding:16px;background:rgba(22,40,33,.58);
+  }
+  .modal[hidden]{display:none !important;}
+  .modal-box.nick-box{
+    width:min(100%,342px);border-radius:22px;padding:18px 16px 14px;
+    background:linear-gradient(180deg,#fffdf5 0%,#f3e8cf 100%);
+    box-shadow:0 20px 44px rgba(0,0,0,.36),inset 0 0 0 1.5px rgba(226,190,110,.75);
+    display:flex;flex-direction:column;gap:8px;text-align:left;
+    animation:panelIn .22s ease-out;
+  }
+  .nick-box h2{margin:0;font-family:var(--font-display);font-weight:400;font-size:23px;color:#1d4d3e;text-align:center;}
+  .nick-box p.nick-guide{margin:0;text-align:center;font-size:12px;font-weight:600;color:var(--muted);line-height:1.4;}
+  .nick-box .nick-warn{
+    margin:0;padding:7px 9px;border-radius:11px;background:rgba(194,68,47,.1);
+    border:1px solid rgba(194,68,47,.38);color:#8f2c12;text-align:center;
+    font-size:12.5px;font-weight:800;line-height:1.35;
+  }
+  .nick-box .nick-warn span{display:block;font-size:10.5px;font-weight:700;opacity:.9;margin-top:1px;}
+  .nick-input{
+    width:100%;min-height:46px;border-radius:12px;border:1.5px solid rgba(150,120,70,.45);
+    background:#fffdf4;color:#22304d;font:inherit;font-size:17px;font-weight:800;padding:0 12px;
+  }
+  .nick-input::placeholder{color:#9b8d70;font-weight:600;}
+  .nick-input:focus{outline:none;border-color:#2e7460;box-shadow:0 0 0 3px rgba(46,116,96,.18);}
+  .nick-box p.nick-error{margin:0;min-height:1.05em;text-align:center;font-size:11.5px;font-weight:800;color:#a5381c;line-height:1.3;}
+  .nick-box .modal-actions{display:flex;gap:8px;margin-top:2px;}
+  .nick-box .modal-actions .btn{min-height:44px;font-size:13.5px;flex:1 1 0;}
+  .nick-box .btn-soft{
+    min-height:42px;border-radius:12px;border:1.5px solid rgba(46,116,96,.32);
+    background:rgba(255,253,246,.75);color:#234a3d;font-weight:800;font-size:13px;cursor:pointer;
+  }
+
+
+  /* ---------- goal score bar ---------- */
+  #goalBar{
+    height:20px;flex:0 0 auto;display:flex;align-items:center;gap:5px;
+    padding:0 6px;border-radius:8px;
+    background:rgba(255,253,246,.72);border:1px solid rgba(150,120,70,.24);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
+    font-size:10px;font-weight:800;color:#5f573c;line-height:1;white-space:nowrap;
+    overflow:hidden;
+  }
+  #goalBar.hidden{display:none !important;}
+  #goalLabel{color:#234a3d;font-weight:900;flex:0 0 auto;}
+  #goalNow{color:#7b6b4b;flex:0 0 auto;font-variant-numeric:tabular-nums;}
+  #goalTrack{flex:1 1 auto;height:5px;border-radius:99px;background:rgba(46,116,96,.15);overflow:hidden;min-width:24px;}
+  #goalFill{display:block;height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#3b8a70,#6cc59a);transition:width .25s ease;}
+  #goalDone{flex:0 0 auto;color:#1c7a50;font-weight:900;display:none;}
+  #goalBar.done{background:linear-gradient(180deg,rgba(255,241,190,.95),rgba(246,220,146,.9));border-color:rgba(184,132,42,.65);}
+  #goalBar.done #goalLabel{color:#7a5410;}
+  #goalBar.done #goalFill{background:linear-gradient(90deg,#e3b34a,#b8842a);}
+  #goalBar.done #goalDone{display:inline;}
+  #resultTitle{font-size:21px;line-height:1.25;}
+  .result-stars{font-size:22px;line-height:1.1;letter-spacing:2px;color:#d9c9a4;min-height:0;margin:-3px 0 4px;font-weight:900;}
+  .result-stars .on{color:#d39114;text-shadow:0 1px 0 #fff6cf;}
+  .result-goal-line{margin:-6px 0 12px;padding:6px 8px;border-radius:10px;background:rgba(46,116,96,.08);border:1px solid rgba(46,116,96,.18);font-size:11px;font-weight:800;color:#234a3d;line-height:1.35;text-align:center;}
+  .result-goal-line.bad{background:rgba(194,68,47,.09);border-color:rgba(194,68,47,.28);color:#8f2c12;}
+
+  /* ---------- how-to-play modal ---------- */
+  #helpModal{z-index:98;}
+  .help-box{
+    width:min(100%,410px);max-height:calc(100dvh - 18px);overflow-y:auto;
+    border-radius:22px;padding:16px 14px 14px;
+    background:linear-gradient(180deg,#fffdf5 0%,#f3e8cf 100%);
+    box-shadow:0 20px 44px rgba(0,0,0,.36),inset 0 0 0 1.5px rgba(226,190,110,.75);
+    animation:panelIn .22s ease-out;text-align:left;
+  }
+  .help-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;}
+  .help-head h2{margin:0;font-family:var(--font-display);font-weight:400;font-size:24px;color:#1d4d3e;}
+  .help-x{
+    width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(46,116,96,.3);
+    background:#fffdf6;color:#234a3d;font-weight:900;font-size:16px;cursor:pointer;flex:0 0 auto;
+  }
+  .help-lead{
+    margin:2px 0 8px;padding:8px 10px;border-radius:12px;
+    background:rgba(46,116,96,.09);border:1px solid rgba(46,116,96,.2);
+    font-size:12.5px;font-weight:800;color:#1c5545;line-height:1.45;text-align:center;
+  }
+  .help-section-t{font-size:11px;font-weight:900;color:var(--muted);margin:7px 2px 5px;}
+  .help-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+  .help-card{
+    border-radius:12px;padding:5px 4px 5px;background:rgba(255,253,246,.82);
+    border:1px solid rgba(150,120,70,.24);text-align:center;
+    box-shadow:inset 0 1px 0 #fff;
+  }
+  .help-card svg{width:100%;height:auto;display:block;margin-bottom:2px;}
+  .help-cap{font-size:10.5px;font-weight:900;color:#234a3d;line-height:1.25;}
+  .help-cap .yes{color:#1c7a50;}
+  .help-cap .no{color:#c2442f;}
+  .help-outer{
+    display:flex;align-items:center;gap:8px;margin-top:6px;padding:6px 8px;
+    border-radius:12px;background:rgba(255,253,246,.82);border:1px solid rgba(150,120,70,.24);
+  }
+  .help-outer svg{width:54%;height:auto;flex:0 1 auto;display:block;}
+  .help-outer span{flex:1 1 auto;font-size:11px;font-weight:900;color:#1c6b54;line-height:1.35;}
+  .help-rows{display:flex;flex-direction:column;gap:5px;margin-top:5px;}
+  .help-row{
+    display:flex;flex-direction:column;gap:1px;padding:6px 9px;border-radius:11px;
+    background:rgba(255,253,246,.78);border:1px solid rgba(150,120,70,.18);
+  }
+  .help-row b{font-size:11.5px;font-weight:900;color:#22304d;}
+  .help-row span{font-size:11px;font-weight:700;color:#6b6048;line-height:1.35;}
+  .help-close-btn{margin-top:10px;width:100%;flex:1 1 100%;min-height:46px;}
+
+  /* ============================================================
+     Web PWA only — live ranking & 1v1 battle
+     ============================================================ */
+  #topRight .nick-chip{max-width:78px;}
+  .sx-modal{padding:10px;}
+  .sx-box{
+    width:min(100%,400px);max-height:calc(100dvh - 20px);overflow-y:auto;
+    border-radius:22px;padding:16px 14px 14px;
+    background:linear-gradient(180deg,#fffdf5 0%,#f3e8cf 100%);
+    box-shadow:0 20px 44px rgba(0,0,0,.36),inset 0 0 0 1.5px rgba(226,190,110,.75);
+    animation:panelIn .22s ease-out;
+  }
+  .sx-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;}
+  .sx-head h2{margin:0;font-family:var(--font-display);font-weight:400;font-size:24px;color:#1d4d3e;}
+  .sx-x{
+    width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(46,116,96,.3);
+    background:#fffdf6;color:#234a3d;font-weight:900;font-size:16px;cursor:pointer;flex:0 0 auto;
+  }
+  .sx-x[hidden]{display:none !important;}
+  .sx-sub{margin:2px 0 10px;font-size:12.5px;font-weight:700;color:var(--muted);line-height:1.4;text-align:center;}
+  .sx-label{font-size:11px;font-weight:800;color:var(--muted);margin:2px 0 4px;}
+  .sx-chips{display:flex;gap:4px;margin-bottom:10px;}
+  .sx-chips button{
+    flex:1 1 0;min-width:0;min-height:40px;padding:0 1px;border-radius:10px;
+    border:1.5px solid rgba(46,116,96,.3);background:rgba(255,252,242,.8);
+    color:#3d5d50;font-weight:800;font-size:10.5px;line-height:1.12;cursor:pointer;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+  }
+  .sx-chips button.active{background:linear-gradient(180deg,#3b8a70,#24614f);color:#fff8e8;border-color:#1b4d3f;}
+  .sx-chips button:disabled{opacity:.45;cursor:default;}
+  .sx-main{width:100%;flex:none;min-height:48px;font-size:15px;}
+  .sx-queue{margin-top:8px;padding:10px;border-radius:13px;background:rgba(46,116,96,.09);border:1px solid rgba(46,116,96,.2);text-align:center;}
+  .sx-queue p{margin:0 0 8px;font-size:12.5px;font-weight:800;color:#1c5545;line-height:1.35;}
+  .sx-or{display:flex;align-items:center;gap:8px;margin:12px 0 8px;color:var(--muted);font-size:11px;font-weight:800;white-space:nowrap;}
+  .sx-or::before,.sx-or::after{content:"";flex:1;height:1px;background:rgba(150,120,70,.28);}
+  .sx-code-row{display:flex;gap:6px;margin-bottom:6px;}
+  .sx-code-row input{
+    flex:1 1 auto;min-width:0;min-height:44px;border-radius:12px;border:1.5px solid rgba(150,120,70,.42);
+    background:#fffdf4;color:#22304d;font:inherit;font-size:16px;font-weight:900;letter-spacing:1.5px;
+    text-transform:uppercase;padding:0 10px;
+  }
+  .sx-code-row input:focus{outline:none;border-color:#2e7460;box-shadow:0 0 0 3px rgba(46,116,96,.16);}
+  .sx-code-row .btn{flex:0 0 auto;min-width:92px;padding:0 10px;font-size:13px;min-height:44px;}
+  .sx-box .btn{min-height:44px;font-size:13.5px;}
+  .sx-box .btn.full{width:100%;flex:none;}
+  .sx-msg{margin:8px 0 0;min-height:1.1em;text-align:center;font-size:11.5px;font-weight:800;color:#a5381c;line-height:1.35;}
+  .sx-msg.ok{color:#1c6b54;}
+  .sx-room-code{
+    margin:4px auto 10px;padding:10px 16px;border-radius:14px;width:max-content;max-width:100%;
+    font-family:var(--font-display);font-size:34px;letter-spacing:6px;color:#1d4d3e;
+    background:#fffdf4;border:2px dashed rgba(46,116,96,.45);box-shadow:inset 0 1px 0 #fff;
+  }
+  .sx-prog{flex:1;height:9px;border-radius:99px;background:rgba(46,116,96,.16);overflow:hidden;}
+  .sx-prog i{display:block;height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#3b8a70,#6cc59a);transition:width .22s ease;}
+  .sx-prog.opp i{background:linear-gradient(90deg,#d08b39,#f0bf4a);}
+  .sx-wait-prog{display:flex;margin:8px 0 12px;}
+
+  /* rank modal */
+  .rank-tabs{display:flex;gap:3px;margin:6px 0 8px;}
+  .rank-tabs button{
+    flex:1 1 0;min-width:0;min-height:37px;padding:0 1px;border-radius:9px;border:1px solid rgba(46,116,96,.24);
+    background:rgba(255,253,246,.8);color:#3d5d50;font-weight:800;font-size:10.5px;cursor:pointer;
+  }
+  .rank-tabs button.active{background:#2e7460;color:#fff8e8;border-color:#1b4d3f;}
+  .rank-note{margin:0 0 6px;font-size:11px;font-weight:700;color:var(--muted);text-align:center;line-height:1.35;}
+  .rank-list{display:flex;flex-direction:column;gap:4px;max-height:46dvh;overflow-y:auto;padding-right:2px;}
+  .rank-row{
+    display:flex;align-items:center;gap:7px;padding:6px 8px;border-radius:10px;
+    background:rgba(255,253,246,.78);border:1px solid rgba(150,120,70,.18);
+  }
+  .rank-row.me{background:rgba(227,179,74,.2);border-color:rgba(184,132,42,.6);box-shadow:inset 0 0 0 1px rgba(255,224,138,.55);}
+  .rank-pos{width:30px;flex:0 0 auto;text-align:center;font-weight:900;font-size:13px;color:#7b6b4b;font-variant-numeric:tabular-nums;}
+  .rank-mid{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px;}
+  .rank-nick{font-size:13px;font-weight:800;color:#22304d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .rank-sub{font-size:9.5px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .rank-score{flex:0 0 auto;font-size:14px;font-weight:900;color:#1c5545;font-variant-numeric:tabular-nums;}
+  .rank-empty{padding:18px 8px;text-align:center;font-size:12px;font-weight:700;color:var(--muted);line-height:1.4;}
+  .rank-me-row{
+    margin:8px 0;padding:8px 10px;border-radius:11px;background:rgba(227,179,74,.16);
+    border:1.5px solid rgba(184,132,42,.5);font-size:12px;font-weight:800;color:#234a3d;
+    display:flex;justify-content:space-between;gap:8px;align-items:center;
+  }
+  .rank-me-row span:last-child{color:#1c5545;font-weight:900;white-space:nowrap;}
+  .rank-actions{display:flex;gap:6px;margin-top:6px;}
+  .rank-actions .btn{flex:1 1 0;}
+
+  /* in-game versus HUD */
+  .vs-hud{
+    flex:0 0 auto;display:flex;flex-direction:column;gap:3px;
+    padding:5px 7px 6px;border-radius:12px;
+    background:linear-gradient(180deg,rgba(255,253,246,.96),rgba(241,230,204,.96));
+    border:1.5px solid rgba(184,132,42,.55);
+    box-shadow:0 2px 0 rgba(120,95,50,.24),inset 0 1px 0 #fff;
+  }
+  .vs-hud.hidden{display:none !important;}
+  .vs-row{display:flex;align-items:center;justify-content:space-between;gap:4px;}
+  .vs-side{flex:1 1 0;min-width:0;display:flex;flex-direction:column;line-height:1.15;}
+  .vs-side.opp{text-align:right;}
+  .vs-side .nm{font-size:11px;font-weight:900;color:#22304d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .vs-side .meta{font-size:9.5px;font-weight:700;color:#6b6048;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums;}
+  .vs-quit{
+    flex:0 0 auto;min-height:32px;padding:0 7px;border-radius:9px;border:1px solid rgba(194,68,47,.35);
+    background:rgba(255,248,232,.9);color:#8f2c12;font-size:10.5px;font-weight:800;cursor:pointer;white-space:nowrap;
+  }
+  .vs-bars{display:flex;gap:4px;}
+  .vs-bars .sx-prog{height:7px;}
+
+  /* versus result */
+  .vs-result-stats{display:flex;flex-direction:column;gap:6px;margin:10px 0 12px;}
+  .vs-rs{
+    display:flex;align-items:center;justify-content:space-between;gap:6px;
+    padding:7px 10px;border-radius:11px;background:rgba(46,116,96,.08);border:1px solid rgba(46,116,96,.18);
+    font-size:12px;font-weight:800;color:#234a3d;
+  }
+  .vs-rs b{font-size:14px;color:#1c5545;font-variant-numeric:tabular-nums;}
+  .vs-result-btns{display:flex;gap:6px;flex-wrap:wrap;}
+  .vs-result-btns .btn{flex:1 1 110px;}
+  .vs-playing-stats{display:flex;flex-direction:column;gap:5px;margin:6px 0 12px;}
+  .vs-playing-stats div{font-size:12px;font-weight:800;color:#234a3d;background:rgba(46,116,96,.08);border-radius:10px;padding:7px 9px;}
+  @media (max-width:370px){
+    .brand h1{font-size:18px;}
+    .nick-chip{max-width:62px;}
+    .sx-room-code{font-size:29px;letter-spacing:4px;}
+  }
+
 </style>
 </head>
 <body>
@@ -536,7 +786,13 @@
       <h1>사천성 한판</h1>
       <span class="brand-sub">타일 짝맞추기</span>
     </div>
-    <button id="soundBtn" class="round-btn" type="button" aria-label="효과음 끄기" aria-pressed="true">🔊</button>
+    <div id="topRight">
+      <span id="nickChip" class="nick-chip" hidden title="닉네임은 변경할 수 없어요"></span>
+      <button id="helpBtn" class="round-btn" type="button" aria-label="게임 방법" title="게임 방법">❓</button>
+      <button id="rankBtn" class="round-btn" type="button" aria-label="실시간 랭킹" title="실시간 랭킹">🏆</button>
+      <button id="vsBtn" class="round-btn" type="button" aria-label="1v1 대결" title="1v1 대결">⚔️</button>
+      <button id="soundBtn" class="round-btn" type="button" aria-label="효과음 끄기" aria-pressed="true">🔊</button>
+    </div>
   </header>
 
   <section id="statBar" aria-label="기록">
@@ -546,7 +802,34 @@
     <div class="stat"><span class="k">콤보</span><b class="v" id="comboNow">–</b></div>
   </section>
 
+  <div id="goalBar" class="goal-bar" aria-label="목표 점수">
+    <span id="goalLabel">🎯 목표 0</span>
+    <span id="goalNow">현재 0점</span>
+    <span id="goalTrack"><i id="goalFill"></i></span>
+    <span id="goalDone">✓ 달성!</span>
+  </div>
+
   <nav id="stageBar" aria-label="스테이지"></nav>
+
+  <div id="vsHud" class="vs-hud hidden" aria-live="polite">
+    <div class="vs-row">
+      <div class="vs-side me">
+        <span class="nm" id="vsMeName">👤 나</span>
+        <span class="meta" id="vsMeMetaA">남은 패 – · 진행률 0%</span>
+        <span class="meta" id="vsMeMetaB">0점 · 콤보 –</span>
+      </div>
+      <button id="vsQuitBtn" class="vs-quit" type="button">🏳 기권</button>
+      <div class="vs-side opp">
+        <span class="nm" id="vsOppName">⚔ 상대</span>
+        <span class="meta" id="vsOppMetaA">남은 패 – · 진행률 0%</span>
+        <span class="meta" id="vsOppMetaB">0점 · 콤보 –</span>
+      </div>
+    </div>
+    <div class="vs-bars">
+      <div class="sx-prog"><i id="vsMeBar"></i></div>
+      <div class="sx-prog opp"><i id="vsOppBar"></i></div>
+    </div>
+  </div>
 
   <div id="boardWrap">
     <div id="boardStage">
@@ -574,6 +857,209 @@
 
 <div id="toast" role="status" aria-live="polite"></div>
 
+<div id="rankModal" class="modal sx-modal" hidden>
+  <div class="sx-box" role="dialog" aria-modal="true" aria-labelledby="rankTitle">
+    <div class="sx-head">
+      <h2 id="rankTitle">🏆 실시간 랭킹</h2>
+      <button id="rankClose" class="sx-x" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div id="rankTabs" class="rank-tabs" role="tablist">
+      <button type="button" data-rview="total" class="active">종합</button>
+      <button type="button" data-rview="1">1단계</button>
+      <button type="button" data-rview="2">2단계</button>
+      <button type="button" data-rview="3">3단계</button>
+      <button type="button" data-rview="4">4단계</button>
+      <button type="button" data-rview="5">5단계</button>
+      <button type="button" data-rview="6">6단계</button>
+      <button type="button" data-rview="7">7단계</button>
+    </div>
+    <p id="rankNote" class="rank-note">실시간 랭킹을 불러오는 중…</p>
+    <div id="rankList" class="rank-list"></div>
+    <div id="rankMe" class="rank-me-row"></div>
+    <div class="rank-actions">
+      <button id="rankRefresh" class="btn" type="button">🔄 새로고침</button>
+    </div>
+  </div>
+</div>
+
+<div id="vsModal" class="modal sx-modal" hidden>
+  <div class="sx-box" role="dialog" aria-modal="true" aria-labelledby="vsTitle">
+    <div class="sx-head">
+      <h2 id="vsTitle">⚔ 1v1 대결</h2>
+      <button id="vsClose" class="sx-x" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div id="vsLobby">
+      <p class="sx-sub">둘 다 똑같은 판에서 동시에 시작! 먼저 전부 비우거나 시간 종료 시 패를 더 많이 맞추면 승리해요.</p>
+      <div class="sx-label">스테이지 선택</div>
+      <div id="vsStageChips" class="sx-chips">
+        <button type="button" data-vs-stage="0" class="active">1<br>입문</button>
+        <button type="button" data-vs-stage="1">2<br>초급</button>
+        <button type="button" data-vs-stage="2">3<br>중급</button>
+        <button type="button" data-vs-stage="3">4<br>고급</button>
+        <button type="button" data-vs-stage="4">5<br>달인</button>
+        <button type="button" data-vs-stage="5">6<br>고수</button>
+        <button type="button" data-vs-stage="6">7<br>전설</button>
+      </div>
+      <button id="vsRandomBtn" class="btn primary sx-main" type="button">🎲 랜덤 매칭 시작</button>
+      <div id="vsQueueBox" class="sx-queue hidden">
+        <p id="vsQueueText">상대를 찾는 중…</p>
+        <button id="vsCancelQueue" class="btn full" type="button">✖ 매칭 취소</button>
+      </div>
+      <div class="sx-or">친구와 방 코드 대결</div>
+      <div class="sx-code-row">
+        <input id="vsCodeInput" type="text" maxlength="6" placeholder="방 코드 4~6자" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="방 코드">
+        <button id="vsJoinBtn" class="btn" type="button">들어가기</button>
+      </div>
+      <button id="vsCreateBtn" class="btn full" type="button">➕ 방 코드로 방 만들기</button>
+      <p id="vsLobbyMsg" class="sx-msg"></p>
+    </div>
+    <div id="vsWaiting" class="hidden">
+      <p class="sx-sub">이 코드를 친구에게 알려 주세요</p>
+      <div id="vsRoomCode" class="sx-room-code">-----</div>
+      <p id="vsWaitText" class="sx-msg ok">친구가 들어오기를 기다리는 중…</p>
+      <div class="sx-wait-prog"><div class="sx-prog"><i id="vsWaitBar" style="width:15%"></i></div></div>
+      <button id="vsHostCancel" class="btn full" type="button">방 닫기</button>
+    </div>
+    <div id="vsPlayingPanel" class="hidden">
+      <p class="sx-sub">지금 1v1 대결이 진행 중이에요!</p>
+      <div id="vsPlayingStats" class="vs-playing-stats"></div>
+      <button id="vsResignBtn" class="btn full" type="button">🏳 기권하기</button>
+    </div>
+  </div>
+</div>
+
+<div id="vsResultModal" class="modal sx-modal" hidden>
+  <div class="sx-box" role="dialog" aria-modal="true" aria-labelledby="vsResultTitle">
+    <div class="sx-head">
+      <h2 id="vsResultTitle">🏆 승리!</h2>
+      <button id="vsResultClose" class="sx-x" type="button" aria-label="닫기">✕</button>
+    </div>
+    <p id="vsResultSub" class="sx-sub"></p>
+    <div id="vsResultStats" class="vs-result-stats"></div>
+    <div class="vs-result-btns">
+      <button id="vsRematchBtn" class="btn primary" type="button">🎲 다시 대결</button>
+      <button id="vsLobbyBtn" class="btn" type="button">로비로</button>
+    </div>
+  </div>
+</div>
+
+
+<div id="helpModal" class="modal" hidden>
+  <div class="modal-box help-box" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="help-head">
+      <h2 id="helpTitle">❓ 게임 방법</h2>
+      <button id="helpCloseX" class="help-x" type="button" aria-label="닫기">✕</button>
+    </div>
+    <p class="help-lead">같은 그림 패 2장을 <b>2번 이하로 꺾이는 길</b>로 이어서<br>모두 없애면 승리!</p>
+    <div class="help-section-t">이렇게 이어요 (최대 2번 꺾임)</div>
+    <div class="help-grid">
+      <div class="help-card">
+        <svg viewBox="0 0 140 82" aria-hidden="true">
+          <g fill="#dcefe5" stroke="#b7d6c7" stroke-width="1">
+            <rect x="22" y="8" width="22" height="16" rx="3"/><rect x="48" y="8" width="22" height="16" rx="3"/><rect x="74" y="8" width="22" height="16" rx="3"/><rect x="100" y="8" width="22" height="16" rx="3"/>
+            <rect x="22" y="26" width="22" height="16" rx="3"/><rect x="48" y="26" width="22" height="16" rx="3"/><rect x="74" y="26" width="22" height="16" rx="3"/><rect x="100" y="26" width="22" height="16" rx="3"/>
+            <rect x="22" y="44" width="22" height="16" rx="3"/><rect x="48" y="44" width="22" height="16" rx="3"/><rect x="74" y="44" width="22" height="16" rx="3"/><rect x="100" y="44" width="22" height="16" rx="3"/>
+            <rect x="22" y="62" width="22" height="16" rx="3"/><rect x="48" y="62" width="22" height="16" rx="3"/><rect x="74" y="62" width="22" height="16" rx="3"/><rect x="100" y="62" width="22" height="16" rx="3"/>
+          </g>
+          <rect x="22" y="8" width="22" height="16" rx="3" fill="#fff4cc" stroke="#b8842a" stroke-width="1.5"/>
+          <rect x="22" y="62" width="22" height="16" rx="3" fill="#fff4cc" stroke="#b8842a" stroke-width="1.5"/>
+          <text x="33" y="20" text-anchor="middle" font-size="10" font-weight="900" fill="#8f2c12">패</text>
+          <text x="33" y="74" text-anchor="middle" font-size="10" font-weight="900" fill="#8f2c12">패</text>
+          <path d="M33 16 L33 70" fill="none" stroke="#1c9a63" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <div class="help-cap">직선 (0번 꺾임) <span class="yes">O</span></div>
+      </div>
+      <div class="help-card">
+        <svg viewBox="0 0 140 82" aria-hidden="true">
+          <g fill="#dcefe5" stroke="#b7d6c7" stroke-width="1">
+            <rect x="22" y="8" width="22" height="16" rx="3"/><rect x="48" y="8" width="22" height="16" rx="3"/><rect x="74" y="8" width="22" height="16" rx="3"/><rect x="100" y="8" width="22" height="16" rx="3"/>
+            <rect x="22" y="26" width="22" height="16" rx="3"/><rect x="48" y="26" width="22" height="16" rx="3"/><rect x="74" y="26" width="22" height="16" rx="3"/><rect x="100" y="26" width="22" height="16" rx="3"/>
+            <rect x="22" y="44" width="22" height="16" rx="3"/><rect x="48" y="44" width="22" height="16" rx="3"/><rect x="74" y="44" width="22" height="16" rx="3"/><rect x="100" y="44" width="22" height="16" rx="3"/>
+            <rect x="22" y="62" width="22" height="16" rx="3"/><rect x="48" y="62" width="22" height="16" rx="3"/><rect x="74" y="62" width="22" height="16" rx="3"/><rect x="100" y="62" width="22" height="16" rx="3"/>
+          </g>
+          <rect x="22" y="8" width="22" height="16" rx="3" fill="#fff4cc" stroke="#b8842a" stroke-width="1.5"/>
+          <rect x="100" y="62" width="22" height="16" rx="3" fill="#fff4cc" stroke="#b8842a" stroke-width="1.5"/>
+          <text x="33" y="20" text-anchor="middle" font-size="10" font-weight="900" fill="#8f2c12">패</text>
+          <text x="111" y="74" text-anchor="middle" font-size="10" font-weight="900" fill="#8f2c12">패</text>
+          <path d="M33 16 L111 16 L111 70" fill="none" stroke="#1c9a63" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="help-cap">한 번 꺾임 (1번) <span class="yes">O</span></div>
+      </div>
+      <div class="help-card">
+        <svg viewBox="0 0 140 82" aria-hidden="true">
+          <g fill="#dcefe5" stroke="#b7d6c7" stroke-width="1">
+            <rect x="22" y="8" width="22" height="16" rx="3"/><rect x="48" y="8" width="22" height="16" rx="3"/><rect x="74" y="8" width="22" height="16" rx="3"/><rect x="100" y="8" width="22" height="16" rx="3"/>
+            <rect x="22" y="26" width="22" height="16" rx="3"/><rect x="48" y="26" width="22" height="16" rx="3"/><rect x="74" y="26" width="22" height="16" rx="3"/><rect x="100" y="26" width="22" height="16" rx="3"/>
+            <rect x="22" y="44" width="22" height="16" rx="3"/><rect x="48" y="44" width="22" height="16" rx="3"/><rect x="74" y="44" width="22" height="16" rx="3"/><rect x="100" y="44" width="22" height="16" rx="3"/>
+            <rect x="22" y="62" width="22" height="16" rx="3"/><rect x="48" y="62" width="22" height="16" rx="3"/><rect x="74" y="62" width="22" height="16" rx="3"/><rect x="100" y="62" width="22" height="16" rx="3"/>
+          </g>
+          <rect x="22" y="8" width="22" height="16" rx="3" fill="#fff4cc" stroke="#b8842a" stroke-width="1.5"/>
+          <rect x="100" y="44" width="22" height="16" rx="3" fill="#fff4cc" stroke="#b8842a" stroke-width="1.5"/>
+          <text x="33" y="20" text-anchor="middle" font-size="10" font-weight="900" fill="#8f2c12">패</text>
+          <text x="111" y="56" text-anchor="middle" font-size="10" font-weight="900" fill="#8f2c12">패</text>
+          <path d="M33 16 L59 16 L59 52 L111 52" fill="none" stroke="#1c9a63" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="help-cap">두 번 꺾임 (2번) <span class="yes">O</span></div>
+      </div>
+      <div class="help-card">
+        <svg viewBox="0 0 140 82" aria-hidden="true">
+          <g fill="#dcefe5" stroke="#b7d6c7" stroke-width="1">
+            <rect x="22" y="8" width="22" height="16" rx="3"/><rect x="48" y="8" width="22" height="16" rx="3"/><rect x="74" y="8" width="22" height="16" rx="3"/><rect x="100" y="8" width="22" height="16" rx="3"/>
+            <rect x="22" y="26" width="22" height="16" rx="3"/><rect x="48" y="26" width="22" height="16" rx="3"/><rect x="74" y="26" width="22" height="16" rx="3"/><rect x="100" y="26" width="22" height="16" rx="3"/>
+            <rect x="22" y="44" width="22" height="16" rx="3"/><rect x="48" y="44" width="22" height="16" rx="3"/><rect x="74" y="44" width="22" height="16" rx="3"/><rect x="100" y="44" width="22" height="16" rx="3"/>
+            <rect x="22" y="62" width="22" height="16" rx="3"/><rect x="48" y="62" width="22" height="16" rx="3"/><rect x="74" y="62" width="22" height="16" rx="3"/><rect x="100" y="62" width="22" height="16" rx="3"/>
+          </g>
+          <rect x="22" y="8" width="22" height="16" rx="3" fill="#ffe5df" stroke="#c2442f" stroke-width="1.5"/>
+          <rect x="74" y="62" width="22" height="16" rx="3" fill="#ffe5df" stroke="#c2442f" stroke-width="1.5"/>
+          <text x="33" y="20" text-anchor="middle" font-size="10" font-weight="900" fill="#8f2c12">패</text>
+          <text x="85" y="74" text-anchor="middle" font-size="10" font-weight="900" fill="#8f2c12">패</text>
+          <path d="M33 16 L59 16 L59 34 L85 34 L85 70" fill="none" stroke="#c2442f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+        </svg>
+        <div class="help-cap">세 번 꺾임 (3번) <span class="no">X</span></div>
+      </div>
+    </div>
+    <div class="help-outer">
+      <svg viewBox="0 0 300 76" aria-hidden="true">
+        <g fill="#dcefe5" stroke="#b7d6c7" stroke-width="1">
+          <rect x="70" y="19" width="26" height="18" rx="3"/><rect x="98" y="19" width="26" height="18" rx="3"/><rect x="126" y="19" width="26" height="18" rx="3"/><rect x="154" y="19" width="26" height="18" rx="3"/><rect x="182" y="19" width="26" height="18" rx="3"/>
+          <rect x="70" y="39" width="26" height="18" rx="3"/><rect x="98" y="39" width="26" height="18" rx="3"/><rect x="126" y="39" width="26" height="18" rx="3"/><rect x="154" y="39" width="26" height="18" rx="3"/><rect x="182" y="39" width="26" height="18" rx="3"/>
+          <rect x="70" y="59" width="26" height="18" rx="3"/><rect x="98" y="59" width="26" height="18" rx="3"/><rect x="126" y="59" width="26" height="18" rx="3"/><rect x="154" y="59" width="26" height="18" rx="3"/><rect x="182" y="59" width="26" height="18" rx="3"/>
+        </g>
+        <rect x="70" y="19" width="26" height="18" rx="3" fill="#fff4cc" stroke="#b8842a" stroke-width="1.5"/>
+        <rect x="182" y="59" width="26" height="18" rx="3" fill="#fff4cc" stroke="#b8842a" stroke-width="1.5"/>
+        <text x="83" y="32" text-anchor="middle" font-size="10" font-weight="900" fill="#8f2c12">패</text>
+        <text x="195" y="72" text-anchor="middle" font-size="10" font-weight="900" fill="#8f2c12">패</text>
+        <path d="M83 28 L83 6 L195 6 L195 68" fill="none" stroke="#1c9a63" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M83 28 L83 19 M195 68 L195 59" fill="none" stroke="#1c9a63" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <span>바깥 테두리로<br>돌아가기도 OK!</span>
+    </div>
+    <div class="help-section-t">알아 두면 편해요</div>
+    <div class="help-rows" id="helpRows">
+      <div class="help-row"><b>💡 힌트 (판당 3회)</b><span>맞출 수 있는 패 2쌍을 반짝 알려 줘요.</span></div>
+      <div class="help-row"><b>🔀 섞기 (판당 3회)</b><span>막히면 무료로 자동 섞이고, 직접 섞을 수도 있어요.</span></div>
+      <div class="help-row"><b>🔥 콤보</b><span>4초 안에 연달아 맞추면 보너스 점수 + 2초 추가!</span></div>
+      <div class="help-row"><b>🎯 목표 점수</b><span>단계마다 정해진 목표 점수(콤보+시간 보너스 포함)를 넘겨야 별(★~★★★)과 함께 클리어!</span></div>
+    </div>
+    <button id="helpCloseBtn" class="btn primary full help-close-btn" type="button">확인! 이제 해 볼게요</button>
+  </div>
+</div>
+
+<div id="nickSetupModal" class="modal" hidden>
+  <div class="modal-box nick-box" role="dialog" aria-modal="true" aria-labelledby="nickTitle">
+    <h2 id="nickTitle">✏️ 닉네임 설정</h2>
+    <p class="nick-guide">한 번 정하면 바꿀 수 없어요. 랭킹·대결에 쓸 닉네임을 정해 주세요. (2~10자)</p>
+    <p class="nick-warn" id="nickWarn">⚠️ 닉네임은 한 번 정하면 바꿀 수 없어요!<span>신중하게 입력해 주세요.</span></p>
+    <input id="nickSetupInput" class="nick-input" type="text" maxlength="10" placeholder="예: 사천달인" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="닉네임 (2~10자)">
+    <p id="nickSetupError" class="nick-error" role="alert" aria-live="polite"></p>
+    <button id="btnNickRandom" type="button" class="btn-soft">🎲 랜덤 추천</button>
+    <div class="modal-actions">
+      <button id="btnNickSkip" type="button" class="btn">건너뛰기 (랜덤 고정)</button>
+      <button id="btnNickConfirm" type="button" class="btn primary">확정하기</button>
+    </div>
+  </div>
+</div>
+
 <div id="overlay" class="hidden">
   <div id="pausePanel" class="panel hidden">
     <h2 class="panel-title">⏸ 일시정지</h2>
@@ -586,6 +1072,8 @@
   <div id="resultPanel" class="panel hidden">
     <h2 class="panel-title" id="resultTitle">🎉 클리어!</h2>
     <p class="panel-sub" id="resultSub">모든 패를 맞췄어요!</p>
+    <div class="result-stars" id="resultStars"></div>
+    <div class="result-goal-line" id="resultGoalLine"></div>
     <div class="result-stats">
       <div class="rs"><span>점수</span><b id="resScore">0</b></div>
       <div class="rs"><span id="resTimeLabel">남은 시간</span><b id="resTime">00:00</b></div>
@@ -606,16 +1094,58 @@
      Constants
      ============================================================ */
   var STAGES = [
-    { id: 1, name: "입문", rows: 6, cols: 6, kinds: 9, time: 120 },
-    { id: 2, name: "초급", rows: 6, cols: 8, kinds: 12, time: 150 },
-    { id: 3, name: "중급", rows: 8, cols: 8, kinds: 16, time: 180 },
-    { id: 4, name: "고급", rows: 10, cols: 8, kinds: 20, time: 210 },
-    { id: 5, name: "달인", rows: 12, cols: 8, kinds: 24, time: 240 }
+    { id: 1, name: "입문", rows: 6, cols: 6, kinds: 9, time: 120, hints: 3, shuffles: 3, goals: [2500, 3800, 5000] },
+    { id: 2, name: "초급", rows: 6, cols: 8, kinds: 12, time: 150, hints: 3, shuffles: 3, goals: [3500, 5200, 6800] },
+    { id: 3, name: "중급", rows: 8, cols: 8, kinds: 16, time: 180, hints: 3, shuffles: 3, goals: [4800, 7000, 9000] },
+    { id: 4, name: "고급", rows: 10, cols: 8, kinds: 20, time: 210, hints: 3, shuffles: 3, goals: [6200, 8800, 11500] },
+    { id: 5, name: "달인", rows: 12, cols: 8, kinds: 24, time: 240, hints: 3, shuffles: 3, goals: [7800, 11000, 14000] },
+    { id: 6, name: "고수", rows: 12, cols: 8, kinds: 24, time: 200, hints: 2, shuffles: 2, goals: [9200, 12500, 15800] },
+    { id: 7, name: "전설", rows: 12, cols: 8, kinds: 24, time: 170, hints: 1, shuffles: 1, goals: [10800, 14500, 18000] }
   ];
 
   var SAVE_KEY = "sichuan_save_v1";
+  var NICK_KEY = "sichuan_nick";
+  var NICK_CONFIRMED_KEY = "sichuan_nick_confirmed";
+  var NICK_MIN = 2;
+  var NICK_MAX = 10;
+  var NICK_BAD = ["시발", "씨발", "병신", "존나", "개새", "새끼", "미친", "꺼져", "닥쳐", "애미", "애비",
+    "fuck", "shit", "bitch", "asshole", "dick", "cunt", "porn", "sex"];
+  var NICK_ADJ = ["번개", "쌍둥이", "불꽃", "황금", "달콤", "용감", "명랑", "반짝", "날쌘", "든든", "행운", "신비"];
+  var NICK_NOUN = ["타일", "패왕", "달인", "짝꿍", "고수", "한판", "콤보", "천재", "명수", "장인"];
+  function sanitizeNickname(raw) {
+    var t = String(raw == null ? "" : raw).replace(/[\u0000-\u001F\u007F\u200B-\u200D\uFEFF]/g, " ").replace(/\s+/g, " ").trim();
+    var chars = Array.from(t);
+    if (chars.length > NICK_MAX) t = chars.slice(0, NICK_MAX).join("");
+    return t;
+  }
+  function nickBadWord(n) {
+    var low = String(n || "").toLowerCase().replace(/\s+/g, "");
+    for (var i = 0; i < NICK_BAD.length; i++) if (low.indexOf(NICK_BAD[i]) >= 0) return true;
+    return false;
+  }
+  function nickProblem(raw) {
+    var v = sanitizeNickname(raw);
+    var len = Array.from(v).length;
+    if (!v) return "닉네임을 입력하거나 건너뛰기(랜덤)를 눌러 주세요.";
+    if (len < NICK_MIN) return "닉네임은 2자 이상 입력해 주세요.";
+    if (len > NICK_MAX) return "닉네임은 10자 이하로 입력해 주세요.";
+    if (nickBadWord(v)) return "사용할 수 없는 단어가 들어 있어요.";
+    return "";
+  }
+  function randomNickname() {
+    for (var i = 0; i < 20; i++) {
+      var a = NICK_ADJ[Math.floor(Math.random() * NICK_ADJ.length)];
+      var n = NICK_NOUN[Math.floor(Math.random() * NICK_NOUN.length)];
+      var num = 1 + Math.floor(Math.random() * 99);
+      var name = sanitizeNickname(a + n + num);
+      if (!nickProblem(name)) return name;
+    }
+    return "사천달인" + (1 + Math.floor(Math.random() * 99));
+  }
+  function readNick() { try { return sanitizeNickname(window.localStorage.getItem(NICK_KEY) || ""); } catch (e) { return ""; } }
+  function readNickConfirmed() { try { return window.localStorage.getItem(NICK_CONFIRMED_KEY) === "1"; } catch (e) { return false; } }
   var THEMES = { tile: "타일", fruit: "과일", animal: "동물" };
-  var PAD = 8;
+  var PAD = 0;
   var CELL_RATIO = 1.1; // cell height / cell width
   var COMBO_WINDOW_MS = 4000;
   var LINE_MS = 290;
@@ -665,17 +1195,44 @@
      Helpers
      ============================================================ */
   function $(id) { return document.getElementById(id); }
-  function shuffleInPlace(arr) {
+  function makeRnd(seed) {
+    var t = (Number(seed) || 0) >>> 0;
+    return function () {
+      t = (t + 0x6D2B79F5) >>> 0;
+      var r = Math.imul(t ^ (t >>> 15), 1 | t);
+      r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r;
+      return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function shuffleWith(arr, rand) {
+    var rf = typeof rand === "function" ? rand : Math.random;
     for (var i = arr.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1));
+      var j = Math.floor(rf() * (i + 1));
       var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
     }
     return arr;
   }
+  function shuffleInPlace(arr) { return shuffleWith(arr, Math.random); }
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
   function fmtTime(ms) {
     var s = Math.max(0, Math.ceil(ms / 1000));
     return pad2(Math.floor(s / 60)) + ":" + pad2(s % 60);
+  }
+  function fmtScore(n) {
+    return String(Math.max(0, Math.floor(Number(n) || 0))).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+  function starsForScore(st, score) {
+    var n = 0;
+    if (!st || !st.goals) return 0;
+    for (var i = 0; i < st.goals.length; i++) if (score >= st.goals[i]) n++;
+    return Math.max(0, Math.min(3, n));
+  }
+  function savedStars(stageId) {
+    var v = Number(save.stageStars && save.stageStars[stageId]);
+    if (isFinite(v) && v > 0) return Math.max(1, Math.min(3, Math.floor(v)));
+    // 기존 저장값(별 정보 없음) 호환: 이미 클리어한 단계는 ★1로 표시
+    if (save.clearedStage >= stageId) return 1;
+    return 0;
   }
 
   /* ============================================================
@@ -808,14 +1365,15 @@
     return out;
   }
 
-  function tryGreedySolve(grid, rows, cols) {
+  function tryGreedySolve(grid, rows, cols, rand) {
+    var rf = typeof rand === "function" ? rand : Math.random;
     var g = cloneGrid(grid);
     var remaining = 0;
     for (var r = 1; r <= rows; r++) for (var c = 1; c <= cols; c++) if (g[r][c] !== null) remaining++;
     while (remaining > 0) {
       var pairs = availablePairs(g, rows, cols);
       if (!pairs.length) return false;
-      var pick = pairs[Math.floor(Math.random() * pairs.length)];
+      var pick = pairs[Math.floor(rf() * pairs.length)];
       g[pick.a.r][pick.a.c] = null;
       g[pick.b.r][pick.b.c] = null;
       remaining -= 2;
@@ -837,7 +1395,7 @@
     return g;
   }
 
-  function dominoBoard(rows, cols, kinds) {
+  function dominoBoard(rows, cols, kinds, rand) {
     var positions = [];
     var r, c;
     for (r = 1; r <= rows; r++) for (c = 1; c <= cols; c++) positions.push({ r: r, c: c });
@@ -850,7 +1408,7 @@
     var kindsPool = [];
     for (var i = 0; i < pairs.length; i++) kindsPool.push(i % kinds);
     // each kind must appear an even number of times (2 tiles per pair)
-    shuffleInPlace(kindsPool);
+    shuffleWith(kindsPool, rand);
     var g = emptyGrid(rows, cols);
     for (var p = 0; p < pairs.length; p++) {
       var k = kindsPool[p];
@@ -860,7 +1418,9 @@
     return g;
   }
 
-  function generateBoard(rows, cols, kinds) {
+  function generateBoard(rows, cols, kinds, seed) {
+    var seeded = (typeof seed === "number" && isFinite(seed));
+    var rf = seeded ? makeRnd(seed) : Math.random;
     var positions = [];
     var r, c;
     for (r = 1; r <= rows; r++) for (c = 1; c <= cols; c++) positions.push({ r: r, c: c });
@@ -869,13 +1429,13 @@
     for (var attempt = 0; attempt < 90; attempt++) {
       var pool = [];
       for (var k = 0; k < kinds; k++) for (var i = 0; i < perKind; i++) pool.push(k);
-      shuffleInPlace(pool);
+      shuffleWith(pool, rf);
       var g = filledFromPool(pool, positions, rows, cols);
       var pairs = availablePairs(g, rows, cols);
       if (pairs.length < 3) continue;
-      if (tryGreedySolve(g, rows, cols)) return g;
+      if (tryGreedySolve(g, rows, cols, rf)) return g;
     }
-    return dominoBoard(rows, cols, kinds);
+    return dominoBoard(rows, cols, kinds, rf);
   }
 
   // Rearranges the current remaining tiles on their positions so that the rest
@@ -901,21 +1461,27 @@
   /* ============================================================
      Save data (localStorage, single key sichuan_save_v1)
      ============================================================ */
-  var DEFAULT_SAVE = { bestScore: 0, clearedStage: 0, bestCombo: 0, bestTime: {}, sound: true, theme: "tile" };
+  var DEFAULT_SAVE = { bestScore: 0, clearedStage: 0, bestCombo: 0, bestTime: {}, stageStars: {}, sound: true, theme: "tile" };
 
   function loadSave() {
-    var out = { bestScore: 0, clearedStage: 0, bestCombo: 0, bestTime: {}, sound: true, theme: "tile" };
+    var out = { bestScore: 0, clearedStage: 0, bestCombo: 0, bestTime: {}, stageStars: {}, sound: true, theme: "tile" };
     try {
       var raw = window.localStorage.getItem(SAVE_KEY);
       if (!raw) return out;
       var o = JSON.parse(raw);
       if (o && typeof o === "object") {
         if (typeof o.bestScore === "number" && isFinite(o.bestScore) && o.bestScore > 0) out.bestScore = Math.floor(o.bestScore);
-        if (typeof o.clearedStage === "number" && isFinite(o.clearedStage)) out.clearedStage = Math.max(0, Math.min(5, Math.floor(o.clearedStage)));
+        if (typeof o.clearedStage === "number" && isFinite(o.clearedStage)) out.clearedStage = Math.max(0, Math.min(7, Math.floor(o.clearedStage)));
         if (typeof o.bestCombo === "number" && isFinite(o.bestCombo)) out.bestCombo = Math.max(0, Math.floor(o.bestCombo));
         if (o.bestTime && typeof o.bestTime === "object") {
-          for (var i = 1; i <= 5; i++) {
+          for (var i = 1; i <= 7; i++) {
             if (typeof o.bestTime[i] === "number" && isFinite(o.bestTime[i]) && o.bestTime[i] > 0) out.bestTime[i] = Math.floor(o.bestTime[i]);
+          }
+        }
+        if (o.stageStars && typeof o.stageStars === "object") {
+          for (var si = 1; si <= 7; si++) {
+            var sv = Number(o.stageStars[si]);
+            if (isFinite(sv) && sv > 0) out.stageStars[si] = Math.max(1, Math.min(3, Math.floor(sv)));
           }
         }
         if (typeof o.sound === "boolean") out.sound = o.sound;
@@ -954,6 +1520,12 @@
   var resultPanel = $("resultPanel");
   var resultTitle = $("resultTitle");
   var resultSub = $("resultSub");
+  var resultStars = $("resultStars");
+  var resultGoalLine = $("resultGoalLine");
+  var goalBar = $("goalBar");
+  var goalLabel = $("goalLabel");
+  var goalNow = $("goalNow");
+  var goalFill = $("goalFill");
   var resScore = $("resScore");
   var resTime = $("resTime");
   var resTimeLabel = $("resTimeLabel");
@@ -965,6 +1537,12 @@
   var stageBar = $("stageBar");
   var themeBtns = Array.prototype.slice.call(document.querySelectorAll(".theme-btn"));
   var stageChips = [];
+  var nickChip = $("nickChip");
+  var nickSetupModal = $("nickSetupModal");
+  var nickSetupInput = $("nickSetupInput");
+  var nickSetupError = $("nickSetupError");
+  var nick = readNick();
+  var nickConfirmed = readNickConfirmed() && !!nick;
 
   var state = {
     stageIdx: 0,
@@ -977,8 +1555,32 @@
     timeLeftMs: 120000, started: false, paused: false, busy: false, ended: false,
     lastTickAt: 0,
     theme: save.theme,
-    sound: save.sound
+    sound: save.sound,
+    total: 36,
+    seed: null,
+    online: false,
+    lastMatchAtWall: 0,
+    helpOpen: false,
+    helpPausedByMe: false
   };
+  function emitHook(name, payload) {
+    try {
+      var h = window.SichuanHooks;
+      if (h && typeof h[name] === "function") h[name](payload);
+    } catch (e) {}
+  }
+  function progressSnapshot() {
+    var total = state.total || (state.rows * state.cols);
+    return {
+      stageIdx: state.stageIdx, stageId: STAGES[state.stageIdx] ? STAGES[state.stageIdx].id : state.stageIdx + 1,
+      rows: state.rows, cols: state.cols, total: total, remaining: state.remaining,
+      clearedCount: Math.max(0, total - state.remaining),
+      progress: total > 0 ? Math.round((Math.max(0, total - state.remaining) / total) * 100) : 0,
+      score: state.score, combo: state.combo, maxCombo: state.maxCombo,
+      timeLeftMs: state.timeLeftMs, started: state.started, ended: state.ended,
+      cleared: state.remaining <= 0, lastMatchAt: state.lastMatchAtWall
+    };
+  }
 
   var tileEls = [];
   var layout = { cw: 44, ch: 48, pad: PAD, W: 360, H: 420 };
@@ -1199,8 +1801,8 @@
 
   function layoutBoard() {
     if (!state.rows) return;
-    var availW = wrapEl.clientWidth - 2;
-    var availH = wrapEl.clientHeight - 2;
+    var availW = wrapEl.clientWidth;
+    var availH = wrapEl.clientHeight;
     if (availW < 80) availW = 80;
     if (availH < 80) availH = 80;
     var cwByW = (availW - 2 * PAD) / state.cols;
@@ -1266,15 +1868,33 @@
     soundBtn.textContent = state.sound ? "🔊" : "🔇";
     soundBtn.setAttribute("aria-label", state.sound ? "효과음 끄기" : "효과음 켜기");
     soundBtn.setAttribute("aria-pressed", state.sound ? "true" : "false");
+    updateGoalBar();
     for (var i = 0; i < stageChips.length; i++) {
+      var stars = savedStars(STAGES[i].id);
       stageChips[i].classList.toggle("active", i === state.stageIdx);
-      stageChips[i].classList.toggle("cleared", save.clearedStage >= STAGES[i].id);
+      stageChips[i].classList.toggle("cleared", stars > 0);
+      var starEl = stageChips[i].querySelector(".stars");
+      if (starEl) starEl.textContent = stars > 0 ? "★★★".slice(0, stars) : "";
       if (i === state.stageIdx) stageChips[i].setAttribute("aria-current", "true");
       else stageChips[i].removeAttribute("aria-current");
     }
     for (var j = 0; j < themeBtns.length; j++) {
       themeBtns[j].classList.toggle("active", themeBtns[j].dataset.theme === state.theme);
     }
+  }
+  function updateGoalBar() {
+    if (!goalBar) return;
+    if (state.online) { goalBar.classList.add("hidden"); return; }
+    goalBar.classList.remove("hidden");
+    var st = STAGES[state.stageIdx];
+    if (!st || !st.goals) return;
+    var target = st.goals[0];
+    var cur = state.score;
+    var pct = target > 0 ? Math.max(0, Math.min(100, (cur / target) * 100)) : 0;
+    if (goalLabel) goalLabel.textContent = "🎯 목표 " + fmtScore(target) + " ·";
+    if (goalNow) goalNow.textContent = "현재 " + fmtScore(cur) + "점";
+    if (goalFill) goalFill.style.width = pct.toFixed(1) + "%";
+    goalBar.classList.toggle("done", cur >= target);
   }
 
   /* ============================================================
@@ -1409,6 +2029,7 @@
       state.combo = 1;
     }
     state.lastMatchAt = now;
+    state.lastMatchAtWall = Date.now();
     if (state.combo > state.maxCombo) state.maxCombo = state.combo;
     var mult = Math.min(state.combo, 3);
     var gain = 100 * mult;
@@ -1427,6 +2048,7 @@
     state.grid[a.r][a.c] = null;
     state.grid[b.r][b.c] = null;
     state.remaining -= 2;
+    emitHook("onProgress", progressSnapshot());
 
     setTimeout(function () {
       if (elA && elA.parentNode) elA.parentNode.removeChild(elA);
@@ -1560,6 +2182,7 @@
 
   function pauseGame() {
     if (state.ended || state.paused) return;
+    if (state.online) { showToast("⚔ 대결 중에는 일시정지할 수 없어요!", 1800); return; }
     state.paused = true;
     stopTimer();
     getAudio();
@@ -1583,24 +2206,68 @@
     state.paused = false;
     stopTimer();
     state.combo = 0;
-    var cleared = state.stageIdx + 1;
-    if (cleared > save.clearedStage) save.clearedStage = cleared;
-    recordScore();
+    var st = STAGES[state.stageIdx];
+    var stageId = st.id;
     var remainSec = Math.ceil(state.timeLeftMs / 1000);
-    if (!save.bestTime[cleared] || remainSec > save.bestTime[cleared]) save.bestTime[cleared] = remainSec;
+    var baseScore = state.score;
+    // 남은 시간 보너스: 남은 초 × 30점 (1v1 대결은 기존 승패 규칙 유지 — 보너스 없음)
+    var timeBonus = state.online ? 0 : Math.max(0, remainSec) * 30;
+    var finalScore = baseScore + timeBonus;
+    state.score = finalScore;
+    var target = st.goals[0];
+    var passedGoal = state.online ? true : finalScore >= target;
+    var stars = state.online ? 0 : starsForScore(st, finalScore);
+    if (passedGoal && !state.online) {
+      if (stageId > save.clearedStage) save.clearedStage = stageId;
+      if (!save.stageStars) save.stageStars = {};
+      if (stars > (save.stageStars[stageId] || 0)) save.stageStars[stageId] = stars;
+      if (!save.bestTime[stageId] || remainSec > save.bestTime[stageId]) save.bestTime[stageId] = remainSec;
+    }
+    recordScore();
     persistSave();
     sfx.clear();
     updateHud();
+    var endSnap = progressSnapshot();
+    endSnap.cleared = true;
+    endSnap.goalCleared = passedGoal;
+    endSnap.stars = stars;
+    endSnap.target = target;
+    endSnap.baseScore = baseScore;
+    endSnap.timeBonus = timeBonus;
+    endSnap.finalScore = finalScore;
+    endSnap.score = finalScore;
+    endSnap.timedOut = false;
+    emitHook("onStageEnd", endSnap);
+    if (state.online) { closeOverlay(); return; }
 
-    resultTitle.textContent = "🎉 클리어!";
-    resultSub.textContent = "모든 패를 맞췄어요! " + STAGES[state.stageIdx].name + " 단계 완료";
-    resScore.textContent = String(state.score);
+    resScore.textContent = String(finalScore);
     resTimeLabel.textContent = "남은 시간";
     resTime.textContent = fmtTime(state.timeLeftMs);
     resCombo.textContent = state.maxCombo + "x";
-    nextStageBtn.classList.toggle("hidden", state.stageIdx >= STAGES.length - 1);
-    nextStageBtn.textContent = "다음 단계 ▶";
-    retryBtn.textContent = "다시 하기";
+    if (passedGoal) {
+      resultTitle.textContent = "🎉 " + stageId + "단계 클리어!";
+      resultSub.textContent = st.name + " 완료! 기본 " + fmtScore(baseScore) + " + 시간 보너스 " + fmtScore(timeBonus) + " = " + fmtScore(finalScore) + "점";
+      if (resultStars) resultStars.innerHTML = '<span class="on">' + "★★★".slice(0, stars) + '</span>' + "☆☆☆".slice(0, 3 - stars);
+      if (resultGoalLine) {
+        resultGoalLine.className = "result-goal-line";
+        if (stars < 3) resultGoalLine.textContent = "🎯 목표 " + fmtScore(target) + " 돌파! ★" + stars + " 달성 · 다음 별은 " + fmtScore(st.goals[stars]) + "점";
+        else resultGoalLine.textContent = "🎯 목표 " + fmtScore(target) + " 돌파! ★★★ 최고 별 달성!";
+      }
+      nextStageBtn.classList.toggle("hidden", state.stageIdx >= STAGES.length - 1);
+      nextStageBtn.textContent = "다음 단계 ▶";
+      retryBtn.textContent = "다시 하기";
+    } else {
+      var shortBy = Math.max(0, target - finalScore);
+      resultTitle.textContent = "😢 아쉬워요! 목표 점수 미달";
+      resultSub.textContent = st.name + " 완료 · 목표 " + fmtScore(target) + "점 / 최종 " + fmtScore(finalScore) + "점 · " + fmtScore(shortBy) + "점 부족";
+      if (resultStars) resultStars.innerHTML = "☆☆☆";
+      if (resultGoalLine) {
+        resultGoalLine.className = "result-goal-line bad";
+        resultGoalLine.textContent = "💡 4초 안 콤보나 빠른 클리어 보너스를 노려 보세요!";
+      }
+      nextStageBtn.classList.add("hidden");
+      retryBtn.textContent = "🔄 다시 도전";
+    }
     openOverlay("result");
   }
 
@@ -1615,13 +2282,27 @@
     persistSave();
     sfx.timeup();
     updateHud();
+    var endSnap = progressSnapshot();
+    endSnap.cleared = false;
+    endSnap.goalCleared = false;
+    endSnap.timedOut = true;
+    emitHook("onStageEnd", endSnap);
+    if (state.online) { closeOverlay(); return; }
 
+    var st = STAGES[state.stageIdx];
+    var target = st.goals[0];
     resultTitle.textContent = "⏰ 시간 종료";
     resultSub.textContent = "시간이 다 됐어요! 다시 도전해 보세요.";
     resScore.textContent = String(state.score);
     resTimeLabel.textContent = "남은 패";
     resTime.textContent = String(state.remaining) + "개";
     resCombo.textContent = state.maxCombo + "x";
+    if (resultStars) resultStars.innerHTML = "☆☆☆";
+    if (resultGoalLine) {
+      var lack = Math.max(0, target - state.score);
+      resultGoalLine.className = "result-goal-line bad";
+      resultGoalLine.textContent = "🎯 목표 " + fmtScore(target) + " · 최종 " + fmtScore(state.score) + "점" + (lack > 0 ? " · " + fmtScore(lack) + "점 부족" : " — 패를 모두 맞추면 클리어!") + " · 💡 콤보와 빠른 클리어 보너스를 노려 보세요!";
+    }
     nextStageBtn.classList.add("hidden");
     retryBtn.textContent = "다시 도전";
     openOverlay("result");
@@ -1630,7 +2311,8 @@
   /* ============================================================
      Stage start & theme / sound toggles
      ============================================================ */
-  function startStage(idx) {
+  function startStage(idx, opts) {
+    opts = opts || {};
     idx = Math.max(0, Math.min(STAGES.length - 1, idx | 0));
     var st = STAGES[idx];
     stopTimer();
@@ -1643,26 +2325,31 @@
     state.rows = st.rows;
     state.cols = st.cols;
     state.kinds = st.kinds;
-    state.grid = generateBoard(st.rows, st.cols, st.kinds);
+    state.total = st.rows * st.cols;
+    state.seed = (typeof opts.seed === "number" && isFinite(opts.seed)) ? opts.seed : null;
+    state.online = !!opts.online;
+    state.grid = generateBoard(st.rows, st.cols, st.kinds, state.seed);
     state.remaining = st.rows * st.cols;
     state.selected = null;
     state.score = 0;
     state.combo = 0;
     state.maxCombo = 0;
     state.lastMatchAt = 0;
-    state.hintsLeft = 3;
-    state.shufflesLeft = 3;
+    state.hintsLeft = (typeof st.hints === "number") ? st.hints : 3;
+    state.shufflesLeft = (typeof st.shuffles === "number") ? st.shuffles : 3;
     state.timeLeftMs = st.time * 1000;
     state.started = false;
     state.paused = false;
     state.busy = false;
     state.ended = false;
     state.lastTickAt = 0;
+    state.lastMatchAtWall = 0;
 
     closeOverlay();
     renderBoard();
     layoutBoard();
     updateHud();
+    emitHook("onStageStart", progressSnapshot());
   }
 
   function applyTheme(theme, persist) {
@@ -1682,6 +2369,99 @@
   }
 
   /* ============================================================
+     How to play — auto-pauses the timer while open
+     ============================================================ */
+  var helpModal = $("helpModal");
+  function openHelpModal() {
+    if (!helpModal || state.helpOpen) return;
+    state.helpOpen = true;
+    state.helpPausedByMe = false;
+    if (!state.paused && !state.ended) {
+      // pause only the running timer; the pause overlay is not shown over the guide
+      state.paused = true;
+      state.helpPausedByMe = true;
+      stopTimer();
+    }
+    helpModal.hidden = false;
+  }
+  function closeHelpModal() {
+    if (!helpModal || !state.helpOpen) return;
+    helpModal.hidden = true;
+    state.helpOpen = false;
+    if (state.helpPausedByMe) {
+      state.helpPausedByMe = false;
+      if (state.paused && !state.ended) {
+        state.paused = false;
+        if (state.started && !state.ended) resumeTimerLoop();
+      }
+    }
+  }
+
+  /* ============================================================
+     Nickname — one-time confirm, permanently locked
+     ============================================================ */
+  function renderNickChip() {
+    if (!nickChip) return;
+    if (nickConfirmed && nick) {
+      nickChip.textContent = "🔒 " + nick;
+      nickChip.hidden = false;
+      nickChip.title = "닉네임은 한 번 정하면 바꿀 수 없어요";
+    } else {
+      nickChip.hidden = true;
+      nickChip.textContent = "";
+    }
+  }
+  function setNickModalOpen(open) {
+    if (!nickSetupModal) return;
+    nickSetupModal.hidden = !open;
+    if (nickSetupInput) {
+      if (open) {
+        nickSetupInput.value = "";
+        if (nickSetupError) nickSetupError.textContent = "";
+        setTimeout(function () { try { nickSetupInput.focus(); } catch (e) {} }, 30);
+      }
+    }
+  }
+  function lockNick(raw) {
+    var clean = sanitizeNickname(raw);
+    if (!clean) return "";
+    nick = clean;
+    nickConfirmed = true;
+    try {
+      window.localStorage.setItem(NICK_KEY, nick);
+      window.localStorage.setItem(NICK_CONFIRMED_KEY, "1");
+    } catch (e) {}
+    renderNickChip();
+    setNickModalOpen(false);
+    return nick;
+  }
+  function submitNickSetup() {
+    if (nickConfirmed && nick) { setNickModalOpen(false); return; }
+    var raw = nickSetupInput ? nickSetupInput.value : "";
+    var clean = sanitizeNickname(raw);
+    var prob = nickProblem(clean);
+    if (prob) {
+      if (nickSetupError) nickSetupError.textContent = prob;
+      try { nickSetupInput.focus(); } catch (e) {}
+      return;
+    }
+    lockNick(clean);
+    showToast("닉네임을 「" + clean + "」(으)로 확정했어요! 이제 바꿀 수 없어요.", 3000);
+  }
+  function skipNickSetup() {
+    if (nickConfirmed && nick) { setNickModalOpen(false); return; }
+    var rnd = randomNickname();
+    lockNick(rnd);
+    showToast("랜덤 닉네임 「" + rnd + "」(으)로 확정했어요! 이제 바꿀 수 없어요.", 3000);
+  }
+  function openNickModalIfNeeded() {
+    renderNickChip();
+    if (nickConfirmed && nick) { setNickModalOpen(false); return; }
+    nickConfirmed = false;
+    setNickModalOpen(true);
+  }
+
+  /* ============================================================
      Events
      ============================================================ */
   (function buildStageBar() {
@@ -1693,9 +2473,12 @@
         b.className = "stage-chip";
         b.id = "stage" + st.id;
         b.dataset.stage = String(idx);
-        b.innerHTML = '<span class="num">' + st.id + '</span><span class="nm">' + st.name + '</span>';
+        b.innerHTML = '<span class="num">' + st.id + '</span><span class="nm">' + st.name + '</span><span class="stars"></span>';
         b.setAttribute("aria-label", st.id + "단계 " + st.name + " (" + st.cols + "×" + st.rows + ")");
-        b.addEventListener("click", function () { startStage(idx); });
+        b.addEventListener("click", function () {
+          if (state.online) { showToast("⚔ 대결 중에는 스테이지를 바꿀 수 없어요!", 1800); return; }
+          startStage(idx);
+        });
         stageBar.appendChild(b);
         stageChips.push(b);
       })(i);
@@ -1713,9 +2496,30 @@
   themeBtns.forEach(function (btn) {
     btn.addEventListener("click", function () { applyTheme(btn.dataset.theme, true); });
   });
+  $("helpBtn").addEventListener("click", openHelpModal);
+  $("helpCloseX").addEventListener("click", closeHelpModal);
+  $("helpCloseBtn").addEventListener("click", closeHelpModal);
+  helpModal.addEventListener("click", function (e) { if (e.target === helpModal) closeHelpModal(); });
+  $("btnNickRandom").addEventListener("click", function () {
+    if (nickConfirmed && nick) return;
+    if (nickSetupInput) {
+      nickSetupInput.value = randomNickname();
+      if (nickSetupError) nickSetupError.textContent = "";
+      try { nickSetupInput.focus(); } catch (e) {}
+    }
+  });
+  $("btnNickConfirm").addEventListener("click", submitNickSetup);
+  $("btnNickSkip").addEventListener("click", skipNickSetup);
+  if (nickSetupInput) {
+    nickSetupInput.addEventListener("input", function () { if (nickSetupError) nickSetupError.textContent = ""; });
+    nickSetupInput.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); submitNickSetup(); }
+    });
+  }
 
   document.addEventListener("keydown", function (ev) {
     if (ev.key === "Escape") {
+      if (state.helpOpen) { closeHelpModal(); return; }
       if (!overlayEl.classList.contains("hidden")) {
         if (!pausePanel.classList.contains("hidden")) resumeGame();
       }
@@ -1735,6 +2539,9 @@
      ============================================================ */
   window.SichuanCore = {
     STAGES: STAGES,
+    startStage: startStage,
+    getNick: function () { return nick; },
+    isNickConfirmed: function () { return !!(nickConfirmed && nick); },
     findPath: function (grid, r1, c1, r2, c2) {
       var rows = grid.length - 2, cols = grid[0].length - 2;
       return findPathRC(grid, rows, cols, r1, c1, r2, c2);
@@ -1761,6 +2568,11 @@
           remaining: state.remaining, timeLeftMs: state.timeLeftMs,
           started: state.started, paused: state.paused, ended: state.ended,
           theme: state.theme, sound: state.sound, busy: state.busy,
+          total: state.total, seed: state.seed, online: state.online,
+          lastMatchAt: state.lastMatchAtWall,
+          helpOpen: state.helpOpen, helpPausedByMe: state.helpPausedByMe,
+          targetScore: STAGES[state.stageIdx] ? STAGES[state.stageIdx].goals[0] : 0,
+          stars: STAGES[state.stageIdx] ? savedStars(STAGES[state.stageIdx].id) : 0,
           grid: cloneGrid(state.grid)
         };
       },
@@ -1790,7 +2602,17 @@
         resumeTimerLoop();
         updateTimeDisplay();
       },
-      checkStuck: checkStuck
+      checkStuck: checkStuck,
+      closeOverlay: closeOverlay,
+      progress: progressSnapshot,
+      openHelp: openHelpModal, closeHelp: closeHelpModal,
+      freeze: function () {
+        state.ended = true;
+        state.paused = true;
+        state.busy = false;
+        stopTimer();
+        clearSelectedClass();
+      }
     }
   };
 
@@ -1800,12 +2622,1285 @@
   function init() {
     var startIdx = Math.min(save.clearedStage, STAGES.length - 1);
     startStage(startIdx);
+    renderNickChip();
     // first layout after the browser settles fonts / sizes
     requestAnimationFrame(function () { layoutBoard(); });
+    openNickModalIfNeeded();
   }
 
   init();
 })();
+
+
+/* ============================================================
+   사천성 한판 웹 PWA v2 — 실시간 랭킹 & 1v1 대결 (REST only)
+   - 오직 /sichuan_leaderboard, /sichuan_rooms, /sichuan_queue 노드만 사용
+   - 기존 오목 노드·다른 경로는 절대 읽거나 쓰지 않는다
+   ============================================================ */
+(function () {
+  "use strict";
+
+  var FB_BASE = "https://fire-34a2c-default-rtdb.asia-southeast1.firebasedatabase.app";
+  var LB_PATH = "sichuan_leaderboard";
+  var ROOM_PATH = "sichuan_rooms";
+  var QUEUE_PATH = "sichuan_queue";
+  var STAGE_BEST_KEY = "sichuan_stage_best_v1";
+  var PLAYER_ID_KEY = "sichuan_player_id";
+  var POLL_MS = 1200;
+  var HB_MS = 2200;
+  var QUEUE_STALE_MS = 15000;
+  var DISCONNECT_MS = 30000;
+  var FINISH_GRACE_MS = 2600;
+  var RANDOM_START_DELAY_MS = 4200;
+  var FRIEND_START_DELAY_MS = 3200;
+  var CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+  function $(id) { return document.getElementById(id); }
+  function core() { return window.SichuanCore; }
+  function nowMs() { return Date.now(); }
+  function nice(n) { return Number(n || 0).toLocaleString("ko-KR"); }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function stageMeta(idx) { var last = Math.max(0, core().STAGES.length - 1); return core().STAGES[Math.max(0, Math.min(last, idx | 0))]; }
+  function totalTiles(idx) { var st = stageMeta(idx); return st.rows * st.cols; }
+
+  function toast(msg, ms) {
+    var el = $("toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    if (toast._t) clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.classList.remove("show"); }, ms || 2800);
+  }
+
+  function currentNick() {
+    try { return core().getNick() || "사천플레이어"; } catch (_) { return "사천플레이어"; }
+  }
+
+  function ensurePlayerId() {
+    var id = "";
+    try { id = localStorage.getItem(PLAYER_ID_KEY) || ""; } catch (_) { id = ""; }
+    if (!/^[A-Za-z0-9_-]{4,48}$/.test(id)) {
+      id = "sx" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+      try { localStorage.setItem(PLAYER_ID_KEY, id); } catch (_) {}
+    }
+    return id;
+  }
+
+  /* ---------- Firebase REST ---------- */
+  function fbUrl(path) {
+    return FB_BASE + "/" + String(path).replace(/^\/+/, "") + ".json";
+  }
+  async function fbReq(method, path, body, opts) {
+    opts = opts || {};
+    var headers = { "Accept": "application/json" };
+    if (body !== undefined) headers["Content-Type"] = "application/json";
+    if (opts.etag) headers["X-Firebase-ETag"] = "true";
+    if (opts.ifMatch) headers["If-Match"] = opts.ifMatch;
+    var init = { method: method, headers: headers };
+    if (body !== undefined) init.body = JSON.stringify(body);
+    var res = await fetch(fbUrl(path), init);
+    var text = "";
+    try { text = await res.text(); } catch (_) { text = ""; }
+    var data = null;
+    if (text) { try { data = JSON.parse(text); } catch (_) { data = text; } }
+    var etag = null;
+    try { etag = (res.headers && typeof res.headers.get === "function") ? res.headers.get("etag") : null; } catch (_) { etag = null; }
+    return { ok: !!res.ok, status: res.status, data: data, etag: etag };
+  }
+  function fbGet(path, opts) { return fbReq("GET", path, undefined, opts); }
+  function fbPut(path, body, opts) { return fbReq("PUT", path, body, opts); }
+  function fbPatch(path, body, opts) { return fbReq("PATCH", path, body, opts); }
+  function fbDelete(path) { return fbReq("DELETE", path); }
+
+  /* ============================================================
+     Ranking
+     ============================================================ */
+  var rankView = "total";
+  var rankCache = [];
+  var rankFetchSeq = 0;
+
+  function readStageBest() {
+    var out = {};
+    try {
+      var raw = localStorage.getItem(STAGE_BEST_KEY);
+      var o = raw ? JSON.parse(raw) : null;
+      if (o && typeof o === "object") {
+        for (var i = 1; i <= core().STAGES.length; i++) {
+          var v = Number(o[i]);
+          if (Number.isFinite(v) && v > 0) out[i] = Math.floor(v);
+        }
+      }
+    } catch (_) {}
+    return out;
+  }
+  function writeStageBest(o) {
+    try { localStorage.setItem(STAGE_BEST_KEY, JSON.stringify(o)); } catch (_) {}
+  }
+  function readSaveRaw() {
+    try {
+      var raw = localStorage.getItem("sichuan_save_v1");
+      var o = raw ? JSON.parse(raw) : null;
+      return (o && typeof o === "object") ? o : {};
+    } catch (_) { return {}; }
+  }
+  function totalOfBest(best) {
+    var t = 0;
+    for (var i = 1; i <= core().STAGES.length; i++) t += Number(best[i]) || 0;
+    return t;
+  }
+  function highestStageWithScore(best) {
+    var h = 0;
+    for (var i = 1; i <= core().STAGES.length; i++) if ((Number(best[i]) || 0) > 0) h = i;
+    return h;
+  }
+
+  function normalizeRankRecord(raw, keyId) {
+    if (!raw || typeof raw !== "object") return null;
+    var ss = {};
+    if (raw.stageScores && typeof raw.stageScores === "object") {
+      for (var i = 1; i <= core().STAGES.length; i++) {
+        var v = Number(raw.stageScores[i]);
+        if (Number.isFinite(v) && v > 0) ss[i] = Math.floor(v);
+      }
+    }
+    var total = Number(raw.total);
+    if (!Number.isFinite(total) || total < 0) total = totalOfBest(ss);
+    return {
+      id: (typeof raw.id === "string" && raw.id) ? raw.id : (keyId || ""),
+      nick: String(raw.nick || "사천플레이어").slice(0, 24),
+      total: Math.floor(total),
+      bestStage: Math.max(0, Math.min(core().STAGES.length, Math.floor(Number(raw.bestStage) || 0))),
+      maxCombo: Math.max(0, Math.floor(Number(raw.maxCombo) || 0)),
+      stageScores: ss,
+      updatedAt: Math.max(0, Math.floor(Number(raw.updatedAt) || 0))
+    };
+  }
+
+  async function submitRanking(snap) {
+    if (!snap || !(Number(snap.score) > 0)) return false;
+    var stageId = snap.stageId || (snap.stageIdx + 1);
+    var best = readStageBest();
+    if (!best[stageId] || snap.score > best[stageId]) best[stageId] = Math.floor(snap.score);
+    writeStageBest(best);
+    var sv = readSaveRaw();
+    var rec = {
+      id: ensurePlayerId(),
+      nick: currentNick(),
+      total: totalOfBest(best),
+      bestStage: Math.max(Number(sv.clearedStage) || 0, highestStageWithScore(best)),
+      maxCombo: Math.max(Number(sv.bestCombo) || 0, Number(snap.maxCombo) || 0),
+      stageScores: best,
+      updatedAt: nowMs()
+    };
+    try {
+      var res = await fbPut(LB_PATH + "/" + rec.id, rec);
+      if (res.ok) {
+        if (!VS.active || VS.phase !== "playing") {
+          toast("🏆 랭킹에 등록했어요! (" + stageId + "단계 " + nice(snap.score) + "점 · 종합 " + nice(rec.total) + "점)", 3000);
+        }
+        return true;
+      }
+    } catch (_) {}
+    toast("⚠️ 랭킹 등록에 실패했어요. 잠시 후 다시 시도해 주세요.", 3000);
+    return false;
+  }
+
+  function scoreOfRecord(rec, view) {
+    if (view === "total") return rec.total;
+    return Number(rec.stageScores && rec.stageScores[view]) || 0;
+  }
+  function sortRankRecords(arr, view) {
+    return arr.slice().sort(function (a, b) {
+      var d = scoreOfRecord(b, view) - scoreOfRecord(a, view);
+      if (d !== 0) return d;
+      if (a.updatedAt !== b.updatedAt) return a.updatedAt - b.updatedAt;
+      return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+    });
+  }
+
+  function renderRankList() {
+    var list = $("rankList");
+    var meBox = $("rankMe");
+    if (!list || !meBox) return;
+    list.textContent = "";
+    var all = sortRankRecords(rankCache, rankView).filter(function (r) { return scoreOfRecord(r, rankView) > 0; });
+    var myId = ensurePlayerId();
+    var myIdx = -1;
+    for (var i = 0; i < all.length; i++) if (all[i].id === myId) { myIdx = i; break; }
+    if (!all.length) {
+      var empty = document.createElement("div");
+      empty.className = "rank-empty";
+      empty.textContent = "아직 이 랭킹에 기록이 없어요.\n첫 스테이지를 완료하면 자동으로 등록돼요!";
+      list.appendChild(empty);
+    } else {
+      var top = all.slice(0, 30);
+      top.forEach(function (rec, idx) {
+        var row = document.createElement("div");
+        row.className = "rank-row" + (rec.id === myId ? " me" : "");
+        var pos = document.createElement("div");
+        pos.className = "rank-pos";
+        pos.textContent = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : String(idx + 1);
+        var mid = document.createElement("div");
+        mid.className = "rank-mid";
+        var nick = document.createElement("div");
+        nick.className = "rank-nick";
+        nick.textContent = rec.nick + (rec.id === myId ? " (나)" : "");
+        var sub = document.createElement("div");
+        sub.className = "rank-sub";
+        if (rankView === "total") {
+          sub.textContent = "최고 " + (rec.bestStage ? rec.bestStage + "단계" : "–") + " · 최대 콤보 " + rec.maxCombo + "x";
+        } else {
+          sub.textContent = "1~7단계 합계 " + nice(rec.total) + "점 · 최대 콤보 " + rec.maxCombo + "x";
+        }
+        mid.appendChild(nick);
+        mid.appendChild(sub);
+        var sc = document.createElement("div");
+        sc.className = "rank-score";
+        sc.textContent = nice(scoreOfRecord(rec, rankView)) + "점";
+        row.appendChild(pos);
+        row.appendChild(mid);
+        row.appendChild(sc);
+        list.appendChild(row);
+      });
+    }
+    meBox.textContent = "";
+    var label = document.createElement("span");
+    var val = document.createElement("span");
+    if (myIdx >= 0) {
+      var mine = all[myIdx];
+      label.textContent = "내 순위" + (rankView === "total" ? " · 종합" : " · " + rankView + "단계");
+      val.textContent = (myIdx + 1) + "위 · " + nice(scoreOfRecord(mine, rankView)) + "점";
+    } else {
+      label.textContent = "내 순위";
+      val.textContent = "아직 기록 없음";
+    }
+    meBox.appendChild(label);
+    meBox.appendChild(val);
+  }
+
+  async function refreshRanking() {
+    var seq = ++rankFetchSeq;
+    var note = $("rankNote");
+    if (note) note.textContent = "실시간 랭킹을 불러오는 중…";
+    try {
+      var res = await fbGet(LB_PATH);
+      if (seq !== rankFetchSeq) return;
+      if (!res.ok) throw new Error("http " + res.status);
+      var arr = [];
+      if (res.data && typeof res.data === "object") {
+        Object.keys(res.data).forEach(function (k) {
+          var rec = normalizeRankRecord(res.data[k], k);
+          if (rec) arr.push(rec);
+        });
+      }
+      rankCache = arr;
+      renderRankList();
+      if (note) {
+        note.textContent = rankView === "total"
+          ? "실시간 TOP 30 · 종합 = 1~7단계 최고점 합계"
+          : "실시간 TOP 30 · " + rankView + "단계 최고점 순";
+      }
+    } catch (_) {
+      if (seq !== rankFetchSeq) return;
+      rankCache = [];
+      renderRankList();
+      if (note) note.textContent = "⚠️ 랭킹을 불러오지 못했어요. 잠시 후 새로고침해 주세요.";
+    }
+  }
+
+  function openRankModal() {
+    var m = $("rankModal");
+    if (!m) return;
+    m.hidden = false;
+    refreshRanking();
+  }
+  function closeRankModal() {
+    var m = $("rankModal");
+    if (m) m.hidden = true;
+  }
+
+  /* ============================================================
+     Versus
+     ============================================================ */
+  var VS = {
+    active: false,
+    phase: "idle", // idle | queue | waiting | scheduled | playing | result
+    myId: ensurePlayerId(),
+    myNick: currentNick(),
+    oppId: "",
+    oppNick: "",
+    code: "",
+    roomId: "",
+    room: null,
+    isHost: false,
+    origin: "",
+    stageIdx: 0,
+    seed: 0,
+    timeLimitMs: 120000,
+    startAt: 0,
+    queueAt: 0,
+    lastHbAt: 0,
+    pollTimer: null,
+    pollBusy: false,
+    selfSnap: null,
+    localEnded: false,
+    finishedHandled: false,
+    resignArmedAt: 0,
+    queueMsg: "",
+    lobbyMsg: "",
+    lastError: ""
+  };
+
+  function setLobbyMsg(msg, ok) {
+    VS.lobbyMsg = msg || "";
+    var el = $("vsLobbyMsg");
+    if (el) {
+      el.textContent = VS.lobbyMsg;
+      el.classList.toggle("ok", !!ok);
+    }
+  }
+  function resetVsState(stageIdx) {
+    VS.active = false;
+    VS.phase = "idle";
+    VS.oppId = "";
+    VS.oppNick = "";
+    VS.code = "";
+    VS.roomId = "";
+    VS.room = null;
+    VS.isHost = false;
+    VS.origin = "";
+    VS.startAt = 0;
+    VS.queueAt = 0;
+    VS.selfSnap = null;
+    VS.localEnded = false;
+    VS.finishedHandled = false;
+    VS.resignArmedAt = 0;
+    VS.queueMsg = "";
+    VS.lastError = "";
+    if (typeof stageIdx === "number") VS.stageIdx = Math.max(0, Math.min(core().STAGES.length - 1, stageIdx | 0));
+    vsStopPoll();
+    hideVsHud();
+    var rm = $("vsResultModal");
+    if (rm) rm.hidden = true;
+  }
+  function restoreSoloBoard() {
+    try {
+      var st = core().debug.state();
+      if (st && st.online) {
+        core().startStage(Math.max(0, Math.min(core().STAGES.length - 1, VS.stageIdx)));
+      }
+    } catch (_) {}
+  }
+
+  function vsBlankPlayer(id, nick, stageIdx, now) {
+    var total = totalTiles(stageIdx);
+    var st = stageMeta(stageIdx);
+    return {
+      id: id, nick: nick || "사천플레이어",
+      score: 0, combo: 0, maxCombo: 0,
+      remaining: total, progress: 0,
+      cleared: false, ended: false,
+      clearedAt: 0, endedAt: 0, lastMatchAt: 0,
+      timeLeftMs: st.time * 1000, hb: now
+    };
+  }
+  function randomSeed() {
+    return 1 + Math.floor(Math.random() * 2000000000);
+  }
+  function randomRoomId() {
+    return "r" + nowMs().toString(36) + Math.random().toString(36).slice(2, 8);
+  }
+  function normalizeCode(v) {
+    return String(v || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6);
+  }
+  async function makeFriendCode() {
+    for (var attempt = 0; attempt < 10; attempt++) {
+      var c = "";
+      for (var i = 0; i < 5; i++) c += CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)];
+      try {
+        var got = await fbGet(ROOM_PATH + "/" + c);
+        if (got.ok && got.data === null) return c;
+      } catch (_) {}
+    }
+    return "";
+  }
+
+  function findOpponentId(room) {
+    if (!room || !room.players) return "";
+    var keys = Object.keys(room.players);
+    for (var i = 0; i < keys.length; i++) if (keys[i] !== VS.myId) return keys[i];
+    return "";
+  }
+  function oppRecord(room) {
+    var oid = findOpponentId(room);
+    return (oid && room && room.players && room.players[oid]) ? room.players[oid] : null;
+  }
+
+  async function vsCreateRoom() {
+    if (VS.phase === "queue" || VS.phase === "waiting" || VS.phase === "scheduled" || VS.phase === "playing") return;
+    setLobbyMsg("방을 만드는 중…", true);
+    var code = await makeFriendCode();
+    if (!code) { setLobbyMsg("방 코드를 만들지 못했어요. 다시 시도해 주세요."); return; }
+    var stageIdx = VS.stageIdx;
+    var now = nowMs();
+    var seed = randomSeed();
+    VS.myNick = currentNick();
+    var room = {
+      id: code, code: code, createdAt: now, status: "waiting",
+      stageIdx: stageIdx, seed: seed, timeLimitMs: stageMeta(stageIdx).time * 1000,
+      startAt: 0, hostId: VS.myId, guestId: "", random: false,
+      players: {},
+      hb: {},
+      finished: false, winnerId: "", reason: "", finishedAt: 0
+    };
+    room.players[VS.myId] = vsBlankPlayer(VS.myId, VS.myNick, stageIdx, now);
+    room.hb[VS.myId] = now;
+    try {
+      var res = await fbPut(ROOM_PATH + "/" + code, room);
+      if (!res.ok) { setLobbyMsg("방을 만들지 못했어요. 잠시 후 다시 시도해 주세요."); return; }
+    } catch (_) { setLobbyMsg("서버에 연결할 수 없어요. 잠시 후 다시 시도해 주세요."); return; }
+    VS.active = true; VS.phase = "waiting"; VS.isHost = true; VS.origin = "friend";
+    VS.room = room; VS.roomId = code; VS.code = code; VS.oppId = ""; VS.oppNick = "";
+    VS.startAt = 0; VS.lastHbAt = now; VS.finishedHandled = false; VS.localEnded = false;
+    setLobbyMsg("");
+    renderVsModal();
+    vsStartPoll();
+    vsPollTick();
+  }
+
+  async function vsJoinRoom() {
+    if (VS.phase === "queue" || VS.phase === "waiting" || VS.phase === "scheduled" || VS.phase === "playing") return;
+    var code = normalizeCode($("vsCodeInput") ? $("vsCodeInput").value : "");
+    if (!/^[A-Z0-9]{4,6}$/.test(code)) { setLobbyMsg("방 코드는 영문·숫자 4~6자로 입력해 주세요."); return; }
+    setLobbyMsg("방을 찾는 중…", true);
+    for (var attempt = 0; attempt < 4; attempt++) {
+      var got;
+      try { got = await fbGet(ROOM_PATH + "/" + code, { etag: true }); }
+      catch (_) { setLobbyMsg("서버에 연결할 수 없어요. 잠시 후 다시 시도해 주세요."); return; }
+      if (!got.ok) { setLobbyMsg("방을 확인하지 못했어요. 다시 시도해 주세요."); return; }
+      if (!got.data || typeof got.data !== "object") { setLobbyMsg("그 코드의 방을 찾을 수 없어요. 코드를 확인해 주세요."); return; }
+      var room = got.data;
+      if (room.finished) { setLobbyMsg("이미 끝난 대결 방이에요."); return; }
+      VS.myNick = currentNick();
+      if (room.players && room.players[VS.myId]) {
+        setLobbyMsg("");
+        vsEnterRoom(code, room, "friend");
+        return;
+      }
+      if (room.players && Object.keys(room.players).length >= 2) { setLobbyMsg("이미 두 명이 입장한 방이에요."); return; }
+      var now = nowMs();
+      room.players = room.players || {};
+      room.hb = room.hb || {};
+      room.players[VS.myId] = vsBlankPlayer(VS.myId, VS.myNick, room.stageIdx | 0, now);
+      room.hb[VS.myId] = now;
+      room.guestId = VS.myId;
+      room.startAt = now + FRIEND_START_DELAY_MS;
+      room.status = "scheduled";
+      var put;
+      try { put = await fbPut(ROOM_PATH + "/" + code, room, got.etag ? { ifMatch: got.etag } : undefined); }
+      catch (_) { setLobbyMsg("서버에 연결할 수 없어요. 잠시 후 다시 시도해 주세요."); return; }
+      if (put.ok) {
+        setLobbyMsg("");
+        vsEnterRoom(code, room, "friend");
+        return;
+      }
+      if (put.status === 412) { await new Promise(function (r) { setTimeout(r, 140); }); continue; }
+      setLobbyMsg("방에 입장하지 못했어요. 다른 사람이 먼저 들어갔거나 코드가 바뀌었어요.");
+      return;
+    }
+    setLobbyMsg("방 입장이 잠시 겹쳤어요. 한 번 더 눌러 주세요.");
+  }
+
+  function vsEnterRoom(roomId, room, origin) {
+    if (!room || typeof room !== "object") return false;
+    VS.active = true;
+    VS.roomId = roomId;
+    VS.code = room.code || roomId;
+    VS.room = room;
+    VS.origin = origin || (room.random ? "random" : "friend");
+    VS.isHost = room.hostId === VS.myId;
+    VS.stageIdx = Math.max(0, Math.min(core().STAGES.length - 1, room.stageIdx | 0));
+    VS.seed = Number(room.seed) || 0;
+    VS.timeLimitMs = Number(room.timeLimitMs) || stageMeta(VS.stageIdx).time * 1000;
+    VS.startAt = Number(room.startAt) || 0;
+    VS.oppId = findOpponentId(room);
+    VS.oppNick = (VS.oppId && room.players && room.players[VS.oppId]) ? room.players[VS.oppId].nick : "";
+    VS.lastHbAt = nowMs();
+    VS.finishedHandled = false;
+    VS.localEnded = false;
+    if (origin === "random") fbDelete(QUEUE_PATH + "/" + VS.myId).catch(function () {});
+    var count = room.players ? Object.keys(room.players).length : 0;
+    if (room.finished) {
+      VS.phase = "result";
+      vsHandleFinished(room);
+      return true;
+    }
+    if (count < 2 || !room.startAt) {
+      VS.phase = "waiting";
+    } else {
+      VS.phase = "scheduled";
+    }
+    renderVsModal();
+    vsStartPoll();
+    vsPollTick();
+    return true;
+  }
+
+  function vsOpenLobby() {
+    var m = $("vsModal");
+    if (!m) return;
+    VS.lobbyMsg = "";
+    m.hidden = false;
+    renderVsModal();
+  }
+
+  function renderVsStages() {
+    var chips = document.querySelectorAll("#vsStageChips button");
+    for (var i = 0; i < chips.length; i++) {
+      var on = Number(chips[i].dataset.vsStage) === VS.stageIdx;
+      chips[i].classList.toggle("active", on);
+      chips[i].disabled = (VS.phase === "queue");
+    }
+  }
+
+  function renderVsModal() {
+    var m = $("vsModal");
+    if (!m) return;
+    var lobby = $("vsLobby"), waiting = $("vsWaiting"), playing = $("vsPlayingPanel");
+    var queueBox = $("vsQueueBox"), randomBtn = $("vsRandomBtn"), closeBtn = $("vsClose");
+    if (VS.phase === "waiting" || VS.phase === "scheduled") {
+      lobby.classList.add("hidden");
+      playing.classList.add("hidden");
+      waiting.classList.remove("hidden");
+      closeBtn.hidden = true;
+      $("vsRoomCode").textContent = VS.code || "-----";
+      $("vsHostCancel").textContent = VS.isHost ? "방 닫기" : "나가기";
+      updateVsWaitText();
+    } else if (VS.phase === "playing") {
+      lobby.classList.add("hidden");
+      waiting.classList.add("hidden");
+      playing.classList.remove("hidden");
+      closeBtn.hidden = false;
+      renderVsPlayingPanel();
+    } else {
+      waiting.classList.add("hidden");
+      playing.classList.add("hidden");
+      lobby.classList.remove("hidden");
+      closeBtn.hidden = false;
+      renderVsStages();
+      var isQueue = VS.phase === "queue";
+      queueBox.classList.toggle("hidden", !isQueue);
+      randomBtn.classList.toggle("hidden", isQueue);
+      if (isQueue) updateVsQueueText();
+      var msg = $("vsLobbyMsg");
+      if (msg) { msg.textContent = VS.lobbyMsg || ""; msg.classList.toggle("ok", false); }
+    }
+  }
+
+  function updateVsQueueText() {
+    var el = $("vsQueueText");
+    if (!el) return;
+    var sec = VS.queueAt ? Math.max(0, Math.floor((nowMs() - VS.queueAt) / 1000)) : 0;
+    var st = stageMeta(VS.stageIdx);
+    el.textContent = "🎲 " + st.id + "단계 " + st.name + " · 상대를 찾는 중… (" + sec + "초)";
+  }
+  function updateVsWaitText() {
+    var el = $("vsWaitText");
+    if (!el) return;
+    var count = VS.room && VS.room.players ? Object.keys(VS.room.players).length : 0;
+    if (VS.phase === "waiting" || count < 2 || !VS.startAt) {
+      el.textContent = "친구가 들어오기를 기다리는 중…";
+      var bar0 = $("vsWaitBar"); if (bar0) bar0.style.width = "15%";
+      return;
+    }
+    var left = Math.max(0, Math.ceil((VS.startAt - nowMs()) / 1000));
+    el.textContent = left > 0 ? "곧 시작합니다! " + left + "초 후 출발 🚀" : "대결 시작!";
+    var bar = $("vsWaitBar"); if (bar) bar.style.width = "100%";
+  }
+
+  function renderVsPlayingPanel() {
+    var box = $("vsPlayingStats");
+    if (!box) return;
+    box.textContent = "";
+    var room = VS.room || {};
+    var me = room.players && room.players[VS.myId];
+    var opp = oppRecord(room);
+    function add(label, text) {
+      var d = document.createElement("div");
+      d.textContent = label + " · " + text;
+      box.appendChild(d);
+    }
+    if (me) add("나 (" + (me.nick || VS.myNick) + ")", "남은 패 " + me.remaining + " · " + nice(me.score) + "점 · 콤보 " + (me.combo > 1 ? me.combo + "x" : "–") + " · " + (me.progress || 0) + "%");
+    if (opp) add("상대 (" + (opp.nick || "상대") + ")", "남은 패 " + opp.remaining + " · " + nice(opp.score) + "점 · 콤보 " + (opp.combo > 1 ? opp.combo + "x" : "–") + " · " + (opp.progress || 0) + "%");
+    var rbtn = $("vsResignBtn");
+    if (rbtn) rbtn.textContent = VS.resignArmedAt ? "⚠️ 한 번 더 누르면 기권!" : "🏳 기권하기";
+  }
+
+  function showVsHud(show) {
+    var el = $("vsHud");
+    if (!el) return;
+    el.classList.toggle("hidden", !show);
+  }
+  function hideVsHud() {
+    var el = $("vsHud");
+    if (el) el.classList.add("hidden");
+  }
+
+  function updateVsHud(selfSnap, room) {
+    if (!VS.active) return;
+    showVsHud(true);
+    var snap = selfSnap || (core().debug ? core().debug.progress() : null);
+    var me = (room && room.players && room.players[VS.myId]) || null;
+    var opp = oppRecord(room);
+    var total = totalTiles(VS.stageIdx);
+    var myRem = snap ? snap.remaining : (me ? me.remaining : total);
+    var myScore = snap ? snap.score : (me ? me.score : 0);
+    var myCombo = snap ? (snap.combo || (me ? me.combo : 0)) : (me ? me.combo : 0);
+    var myProg = snap ? snap.progress : (me ? me.progress : 0);
+    var myName = $("vsMeName"), oppName = $("vsOppName");
+    if (myName) myName.textContent = "👤 " + VS.myNick;
+    if (oppName) oppName.textContent = "⚔ " + (opp && opp.nick ? opp.nick : (VS.oppNick || "상대"));
+    var a = $("vsMeMetaA"), b = $("vsMeMetaB");
+    if (a) a.textContent = "남은 패 " + myRem + " · 진행률 " + myProg + "%";
+    if (b) b.textContent = nice(myScore) + "점 · 콤보 " + (myCombo > 1 ? myCombo + "x" : "–");
+    var oa = $("vsOppMetaA"), ob = $("vsOppMetaB");
+    if (opp) {
+      if (oa) oa.textContent = "남은 패 " + opp.remaining + " · 진행률 " + (opp.progress || 0) + "%";
+      if (ob) ob.textContent = nice(opp.score) + "점 · 콤보 " + (opp.combo > 1 ? opp.combo + "x" : "–");
+    } else {
+      if (oa) oa.textContent = "남은 패 – · 진행률 0%";
+      if (ob) ob.textContent = "0점 · 콤보 –";
+    }
+    var barM = $("vsMeBar"), barO = $("vsOppBar");
+    if (barM) barM.style.width = Math.max(0, Math.min(100, myProg)) + "%";
+    if (barO) barO.style.width = Math.max(0, Math.min(100, opp ? opp.progress || 0 : 0)) + "%";
+    var qb = $("vsQuitBtn");
+    if (qb) qb.textContent = VS.resignArmedAt ? "⚠️ 한 번 더" : "🏳 기권";
+  }
+
+  function vsStartPoll() {
+    if (VS.pollTimer !== null) return;
+    VS.pollTimer = setInterval(function () { vsPollTick(); }, POLL_MS);
+  }
+  function vsStopPoll() {
+    if (VS.pollTimer !== null) { clearInterval(VS.pollTimer); VS.pollTimer = null; }
+  }
+  async function vsPollTick() {
+    if (VS.pollBusy || document.hidden || !VS.active) return false;
+    if (VS.phase === "result" || VS.phase === "idle") return false;
+    VS.pollBusy = true;
+    try {
+      if (VS.phase === "queue") await vsPollQueueOnce();
+      else if (VS.phase === "waiting" || VS.phase === "scheduled" || VS.phase === "playing") await vsPollRoomOnce();
+      return true;
+    } catch (_) {
+      VS.lastError = "network";
+      return false;
+    } finally {
+      VS.pollBusy = false;
+    }
+  }
+
+  async function vsStartRandom() {
+    if (!VS.active || VS.phase !== "idle") {
+      if (VS.phase === "queue") return;
+      VS.active = false;
+      VS.phase = "idle";
+    }
+    VS.myId = ensurePlayerId();
+    VS.myNick = currentNick();
+    VS.queueAt = nowMs();
+    VS.lastHbAt = VS.queueAt;
+    VS.active = true;
+    VS.phase = "queue";
+    VS.origin = "random";
+    VS.roomId = ""; VS.code = ""; VS.room = null; VS.oppId = ""; VS.oppNick = "";
+    VS.localEnded = false; VS.finishedHandled = false;
+    VS.lobbyMsg = "";
+    var entry = {
+      playerId: VS.myId, nick: VS.myNick,
+      stageIdx: VS.stageIdx, stage: VS.stageIdx + 1,
+      ts: VS.queueAt, hb: VS.queueAt, status: "waiting", roomId: ""
+    };
+    try {
+      var res = await fbPut(QUEUE_PATH + "/" + VS.myId, entry);
+      if (!res.ok) throw new Error("http " + res.status);
+    } catch (_) {
+      VS.active = false; VS.phase = "idle";
+      setLobbyMsg("⚠️ 실시간 서버에 연결할 수 없어요. 잠시 후 다시 시도해 주세요.");
+      renderVsModal();
+      return;
+    }
+    renderVsModal();
+    vsStartPoll();
+    vsPollTick();
+  }
+
+  function vsCancelQueue() {
+    var wasQueue = VS.phase === "queue";
+    vsStopPoll();
+    if (wasQueue) fbDelete(QUEUE_PATH + "/" + VS.myId).catch(function () {});
+    VS.phase = "idle";
+    VS.queueAt = 0;
+    VS.active = false;
+    VS.lobbyMsg = "매칭을 취소했어요.";
+    if ($("vsModal") && $("vsModal").hidden) return;
+    renderVsModal();
+  }
+
+  async function vsPollQueueOnce() {
+    if (VS.phase !== "queue" || !VS.myId) return;
+    var now = nowMs();
+    if (now - VS.lastHbAt >= HB_MS) {
+      VS.lastHbAt = now;
+      fbPatch(QUEUE_PATH + "/" + VS.myId, { hb: now }).catch(function () {});
+    }
+    var mineRes;
+    try { mineRes = await fbGet(QUEUE_PATH + "/" + VS.myId); } catch (_) { return; }
+    if (VS.phase !== "queue") return;
+    if (!mineRes.ok) return;
+    var mine = mineRes.data;
+    if (mine && typeof mine === "object" && mine.roomId && mine.status === "matched") {
+      await vsJoinRandomRoom(mine.roomId);
+      return;
+    }
+    var listRes;
+    try { listRes = await fbGet(QUEUE_PATH); } catch (_) { return; }
+    if (VS.phase !== "queue" || !listRes.ok || !listRes.data || typeof listRes.data !== "object") return;
+    var cands = [];
+    Object.keys(listRes.data).forEach(function (k) {
+      var e = listRes.data[k];
+      if (!e || typeof e !== "object") return;
+      var id = (typeof e.playerId === "string" && e.playerId) ? e.playerId : k;
+      if (id === VS.myId) return;
+      if (e.status !== "waiting" || e.roomId) return;
+      if (Number(e.stageIdx) !== VS.stageIdx) return;
+      if (!e.hb || now - Number(e.hb) > QUEUE_STALE_MS) return;
+      var ts = Number(e.ts) || 0;
+      if (ts < VS.queueAt || (ts === VS.queueAt && id < VS.myId)) {
+        cands.push({ id: id, nick: String(e.nick || "사천플레이어"), stageIdx: VS.stageIdx, ts: ts });
+      }
+    });
+    if (!cands.length) return;
+    cands.sort(function (a, b) { return a.ts - b.ts || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0); });
+    await vsClaimCandidate(cands[0], now);
+  }
+
+  async function vsClaimCandidate(cand, now) {
+    var got;
+    try { got = await fbGet(QUEUE_PATH + "/" + cand.id, { etag: true }); } catch (_) { return false; }
+    if (!got.ok || !got.data || typeof got.data !== "object") return false;
+    var cur = got.data;
+    if (cur.status !== "waiting" || cur.roomId) return false;
+    if (!cur.hb || now - Number(cur.hb) > QUEUE_STALE_MS) return false;
+    if (Number(cur.stageIdx) !== VS.stageIdx) return false;
+    var roomId = randomRoomId();
+    var stageIdx = VS.stageIdx;
+    var seed = randomSeed();
+    var startAt = now + RANDOM_START_DELAY_MS;
+    var room = {
+      id: roomId, code: roomId, createdAt: now, status: "scheduled",
+      stageIdx: stageIdx, seed: seed, timeLimitMs: stageMeta(stageIdx).time * 1000,
+      startAt: startAt, hostId: VS.myId, guestId: cand.id, random: true,
+      players: {}, hb: {},
+      finished: false, winnerId: "", reason: "", finishedAt: 0
+    };
+    room.players[VS.myId] = vsBlankPlayer(VS.myId, VS.myNick, stageIdx, now);
+    room.players[cand.id] = vsBlankPlayer(cand.id, cand.nick, stageIdx, now);
+    room.hb[VS.myId] = now;
+    room.hb[cand.id] = now;
+    var created;
+    try { created = await fbPut(ROOM_PATH + "/" + roomId, room); } catch (_) { return false; }
+    if (!created.ok) return false;
+    var claimBody = Object.assign({}, cur, { roomId: roomId, status: "matched", matchedBy: VS.myId, matchedAt: now });
+    var claim;
+    try { claim = await fbPut(QUEUE_PATH + "/" + cand.id, claimBody, got.etag ? { ifMatch: got.etag } : undefined); }
+    catch (_) { claim = { ok: false }; }
+    if (!claim.ok) {
+      fbDelete(ROOM_PATH + "/" + roomId).catch(function () {});
+      return false;
+    }
+    await fbPatch(QUEUE_PATH + "/" + VS.myId, { status: "matched", roomId: roomId, matchedAt: now }).catch(function () {});
+    vsEnterRoom(roomId, room, "random");
+    return true;
+  }
+
+  async function vsJoinRandomRoom(roomId) {
+    var res;
+    try { res = await fbGet(ROOM_PATH + "/" + roomId); } catch (_) { return false; }
+    if (!res.ok || !res.data || typeof res.data !== "object") return false;
+    return vsEnterRoom(roomId, res.data, "random");
+  }
+
+  async function vsPollRoomOnce() {
+    var code = VS.roomId;
+    if (!code) return;
+    var now = nowMs();
+    if (now - VS.lastHbAt >= HB_MS) {
+      VS.lastHbAt = now;
+      if (VS.phase !== "waiting") fbPut(ROOM_PATH + "/" + code + "/hb/" + VS.myId, now).catch(function () {});
+    }
+    var res;
+    try { res = await fbGet(ROOM_PATH + "/" + code); } catch (_) { return; }
+    if (VS.roomId !== code || VS.phase === "result" || VS.phase === "idle") return;
+    if (!res.ok) return;
+    var room = res.data;
+    if (!room || typeof room !== "object") {
+      vsAbort("대기방이 닫혔어요. 다시 매칭하거나 방을 만들어 주세요.");
+      return;
+    }
+    VS.room = room;
+    VS.oppId = findOpponentId(room);
+    var opp = oppRecord(room);
+    VS.oppNick = opp ? opp.nick : "";
+    var count = room.players ? Object.keys(room.players).length : 0;
+    if (VS.phase === "waiting") {
+      if (room.finished) { vsHandleFinished(room); return; }
+      if (count >= 2 && Number(room.startAt) > 0) {
+        VS.phase = "scheduled";
+        VS.startAt = Number(room.startAt);
+        renderVsModal();
+      }
+      return;
+    }
+    if (VS.phase === "scheduled") {
+      if (room.finished) { vsHandleFinished(room); return; }
+      if (count < 2) return;
+      var sa = Number(room.startAt) || 0;
+      if (!sa) return;
+      VS.startAt = sa;
+      if (now >= sa) { await vsBeginPlay(room); }
+      else updateVsWaitText();
+      return;
+    }
+    if (VS.phase === "playing") {
+      updateVsHud(VS.selfSnap, room);
+      if (room.finished) { vsHandleFinished(room); return; }
+      var oppHb = 0;
+      if (room.hb && room.hb[VS.oppId] !== undefined) oppHb = Math.max(oppHb, Number(room.hb[VS.oppId]) || 0);
+      if (opp) oppHb = Math.max(oppHb, Number(opp.hb) || 0, Number(opp.lastAt) || 0);
+      if (VS.oppId && oppHb > 0 && now - oppHb > DISCONNECT_MS) {
+        await vsFinishRoom(VS.myId, "disconnect");
+        return;
+      }
+      await vsEvaluateRoom(room, now);
+    }
+  }
+
+  function vsAbort(msg) {
+    vsStopPoll();
+    hideVsHud();
+    var wasOnline = false;
+    try { wasOnline = !!(core().debug.state() || {}).online; } catch (_) {}
+    resetVsState(VS.stageIdx);
+    if (wasOnline) restoreSoloBoard();
+    if ($("vsModal")) {
+      $("vsModal").hidden = false;
+      setLobbyMsg(msg || "대결이 종료되었어요.");
+      renderVsModal();
+    }
+  }
+
+  async function vsBeginPlay(room) {
+    if (VS.phase === "playing") return;
+    if (!room || !room.players || !room.players[VS.myId]) { vsAbort("대결 정보를 찾을 수 없어요."); return; }
+    VS.phase = "playing";
+    VS.room = room;
+    VS.oppId = findOpponentId(room);
+    var opp = oppRecord(room);
+    VS.oppNick = opp ? opp.nick : "상대";
+    VS.localEnded = false;
+    VS.finishedHandled = false;
+    VS.resignArmedAt = 0;
+    VS.stageIdx = Math.max(0, Math.min(core().STAGES.length - 1, room.stageIdx | 0));
+    VS.seed = Number(room.seed) || 0;
+    VS.startAt = Number(room.startAt) || nowMs();
+    var remainingMs = Math.max(1500, (Number(room.timeLimitMs) || stageMeta(VS.stageIdx).time * 1000) - (nowMs() - VS.startAt));
+    var modal = $("vsModal");
+    if (modal) modal.hidden = true;
+    try {
+      core().startStage(VS.stageIdx, { seed: VS.seed, online: true });
+      core().debug.expire(remainingMs);
+      VS.selfSnap = core().debug.progress();
+    } catch (_) {}
+    updateVsHud(VS.selfSnap, room);
+    toast("⚔ 대결 시작! " + VS.oppNick + "님과 같은 판이에요. 먼저 다 비우면 승리!", 3200);
+  }
+
+  function vsPatchPlayer(snap, extra) {
+    if (!VS.roomId || !VS.myId) return Promise.resolve();
+    var now = nowMs();
+    var p = {
+      score: Math.max(0, Math.floor(Number(snap.score) || 0)),
+      combo: Math.max(0, Math.floor(Number(snap.combo) || 0)),
+      maxCombo: Math.max(0, Math.floor(Number(snap.maxCombo) || 0)),
+      remaining: Math.max(0, Math.floor(Number(snap.remaining) || 0)),
+      progress: Math.max(0, Math.min(100, Math.floor(Number(snap.progress) || 0))),
+      lastMatchAt: Number(snap.lastMatchAt) || 0,
+      hb: now
+    };
+    if (extra) Object.assign(p, extra);
+    return fbPatch(ROOM_PATH + "/" + VS.roomId + "/players/" + VS.myId, p).catch(function () {});
+  }
+
+  function onCoreProgress(snap) {
+    if (!VS.active || VS.phase !== "playing" || VS.localEnded) return;
+    VS.selfSnap = snap;
+    updateVsHud(snap, VS.room);
+    vsPatchPlayer(snap, null);
+  }
+
+  async function onCoreStageEnd(snap) {
+    submitRanking(snap);
+    if (!VS.active || VS.phase !== "playing") return;
+    VS.localEnded = true;
+    VS.selfSnap = snap;
+    updateVsHud(snap, VS.room);
+    var now = nowMs();
+    var extra = {
+      cleared: !!snap.cleared,
+      ended: true,
+      endedAt: now,
+      clearedAt: snap.cleared ? now : 0,
+      lastMatchAt: Number(snap.lastMatchAt) || now,
+      timeLeftMs: Math.max(0, Math.round(Number(snap.timeLeftMs) || 0))
+    };
+    await vsPatchPlayer(snap, extra);
+    var got;
+    try { got = await fbGet(ROOM_PATH + "/" + VS.roomId); } catch (_) { return; }
+    if (got.ok && got.data && typeof got.data === "object") {
+      VS.room = got.data;
+      await vsEvaluateRoom(got.data, nowMs());
+    }
+  }
+
+  function decideTimeWinner(room) {
+    var me = room.players[VS.myId], opp = oppRecord(room);
+    if (!me || !opp) return VS.myId;
+    var total = totalTiles(room.stageIdx | 0);
+    var myRemoved = total - Math.max(0, Number(me.remaining) || 0);
+    var opRemoved = total - Math.max(0, Number(opp.remaining) || 0);
+    if (myRemoved !== opRemoved) return myRemoved > opRemoved ? VS.myId : VS.oppId;
+    var myScore = Number(me.score) || 0, opScore = Number(opp.score) || 0;
+    if (myScore !== opScore) return myScore > opScore ? VS.myId : VS.oppId;
+    var myTime = Number(me.lastMatchAt) || Number(me.endedAt) || Number.MAX_SAFE_INTEGER;
+    var opTime = Number(opp.lastMatchAt) || Number(opp.endedAt) || Number.MAX_SAFE_INTEGER;
+    if (myTime !== opTime) return myTime < opTime ? VS.myId : VS.oppId;
+    return "draw";
+  }
+
+  async function vsEvaluateRoom(room, now) {
+    if (!room || !room.players || room.finished) {
+      if (room && room.finished) vsHandleFinished(room);
+      return;
+    }
+    var me = room.players[VS.myId];
+    var opp = oppRecord(room);
+    if (!me || !opp) return;
+    if (me.cleared || opp.cleared) {
+      var winner;
+      if (me.cleared && opp.cleared) {
+        var mt = Number(me.clearedAt) || Number.MAX_SAFE_INTEGER;
+        var ot = Number(opp.clearedAt) || Number.MAX_SAFE_INTEGER;
+        if (mt !== ot) winner = mt < ot ? VS.myId : VS.oppId;
+        else {
+          var ms = Number(me.score) || 0, os = Number(opp.score) || 0;
+          if (ms !== os) winner = ms > os ? VS.myId : VS.oppId;
+          else winner = "draw";
+        }
+      } else {
+        winner = me.cleared ? VS.myId : VS.oppId;
+      }
+      await vsFinishRoom(winner, "clear");
+      return;
+    }
+    var meEnded = !!me.ended, opEnded = !!opp.ended;
+    if (!meEnded && !opEnded) return;
+    var firstEnd = Math.min(
+      meEnded ? (Number(me.endedAt) || 0) : Number.MAX_SAFE_INTEGER,
+      opEnded ? (Number(opp.endedAt) || 0) : Number.MAX_SAFE_INTEGER
+    );
+    if ((meEnded && opEnded) || (firstEnd < Number.MAX_SAFE_INTEGER && now - firstEnd > FINISH_GRACE_MS)) {
+      await vsFinishRoom(decideTimeWinner(room), "time");
+    }
+  }
+
+  async function vsFinishRoom(winnerId, reason) {
+    if (!VS.roomId || VS.phase === "result") return;
+    var rid = VS.roomId;
+    for (var attempt = 0; attempt < 5; attempt++) {
+      var got;
+      try { got = await fbGet(ROOM_PATH + "/" + rid, { etag: true }); } catch (_) { return; }
+      if (!got.ok || !got.data || typeof got.data !== "object") return;
+      var room = got.data;
+      if (room.finished) { VS.room = room; vsHandleFinished(room); return; }
+      room.finished = true;
+      room.status = "finished";
+      room.winnerId = winnerId;
+      room.reason = reason;
+      room.finishedAt = nowMs();
+      var put;
+      try { put = await fbPut(ROOM_PATH + "/" + rid, room, got.etag ? { ifMatch: got.etag } : undefined); } catch (_) { put = null; }
+      if (put && put.ok) {
+        VS.room = room;
+        vsHandleFinished(room);
+        return;
+      }
+    }
+    // 마지막 폴백: 다음 폴에서 finished 상태를 읽게 한다
+  }
+
+  function resultReasonText(room, iWon) {
+    var r = room.reason || "";
+    if (r === "clear") return "완클리어! 상대보다 먼저 모든 패를 비웠어요.";
+    if (r === "resign") return "기권으로 대결이 끝났어요.";
+    if (r === "disconnect") return "상대와 30초 동안 연결이 끊겨 대결이 끝났어요.";
+    if (r === "time") return "시간 종료! 남은 패 수 → 점수 → 빠른 기록 순으로 승부를 가렸어요.";
+    return "대결이 끝났어요.";
+  }
+
+  function vsHandleFinished(room) {
+    if (!room || VS.phase === "result") return;
+    if (VS.finishedHandled) return;
+    VS.finishedHandled = true;
+    VS.phase = "result";
+    VS.room = room;
+    vsStopPoll();
+    try { core().debug.freeze(); } catch (_) {}
+    updateVsHud(VS.selfSnap, room);
+    var modal = $("vsModal");
+    if (modal) modal.hidden = true;
+    var winId = room.winnerId || "";
+    var iWon = winId === VS.myId;
+    var draw = winId === "draw";
+    var title = $("vsResultTitle");
+    var sub = $("vsResultSub");
+    if (title) title.textContent = draw ? "🤝 무승부!" : (iWon ? "🏆 승리!" : "😢 패배…");
+    if (sub) sub.textContent = (draw ? "막상막하였어요! " : (iWon ? "축하해요! " : "다음엔 이길 수 있어요! ")) + resultReasonText(room, iWon);
+    var me = room.players && room.players[VS.myId];
+    var opp = oppRecord(room);
+    var box = $("vsResultStats");
+    if (box) {
+      box.textContent = "";
+      function row(label, myVal, oppVal) {
+        var d = document.createElement("div");
+        d.className = "vs-rs";
+        var s = document.createElement("span");
+        s.textContent = label;
+        var b = document.createElement("b");
+        b.textContent = "나 " + myVal + "  ·  상대 " + oppVal;
+        d.appendChild(s); d.appendChild(b); box.appendChild(d);
+      }
+      if (me && opp) {
+        row("점수", nice(me.score) + "점", nice(opp.score) + "점");
+        row("남은 패", String(me.remaining), String(opp.remaining));
+        row("최대 콤보", me.maxCombo + "x", opp.maxCombo + "x");
+      } else {
+        var d = document.createElement("div");
+        d.className = "vs-rs";
+        d.textContent = "대결 기록을 불러오지 못했어요.";
+        box.appendChild(d);
+      }
+    }
+    hideVsHud();
+    var rm = $("vsResultModal");
+    if (rm) rm.hidden = false;
+  }
+
+  function vsRequestResign() {
+    if (VS.phase !== "playing") return;
+    var now = nowMs();
+    if (VS.resignArmedAt && now - VS.resignArmedAt < 3000) {
+      VS.resignArmedAt = 0;
+      var oppId = VS.oppId || findOpponentId(VS.room);
+      if (!oppId) return;
+      VS.localEnded = true;
+      vsFinishRoom(oppId, "resign");
+      return;
+    }
+    VS.resignArmedAt = now;
+    updateVsHud(VS.selfSnap, VS.room);
+    renderVsPlayingPanel();
+    toast("🏳 한 번 더 누르면 기권으로 처리돼요!", 2200);
+    setTimeout(function () {
+      if (VS.resignArmedAt && nowMs() - VS.resignArmedAt >= 2950) {
+        VS.resignArmedAt = 0;
+        updateVsHud(VS.selfSnap, VS.room);
+        renderVsPlayingPanel();
+      }
+    }, 3100);
+  }
+
+  async function vsLeaveWaiting() {
+    var code = VS.roomId;
+    if (!code) { resetVsState(VS.stageIdx); if ($("vsModal")) { $("vsModal").hidden = false; renderVsModal(); } return; }
+    if (VS.isHost) {
+      fbDelete(ROOM_PATH + "/" + code).catch(function () {});
+    } else {
+      await fbDelete(ROOM_PATH + "/" + code + "/players/" + VS.myId).catch(function () {});
+      fbPatch(ROOM_PATH + "/" + code, { startAt: 0, status: "waiting", guestId: "" }).catch(function () {});
+    }
+    resetVsState(VS.stageIdx);
+    if ($("vsModal")) { $("vsModal").hidden = false; setLobbyMsg("대결 방에서 나왔어요.", true); renderVsModal(); }
+  }
+
+  function vsExitToLobby() {
+    var stage = VS.stageIdx;
+    resetVsState(stage);
+    restoreSoloBoard();
+    vsOpenLobby();
+  }
+  function vsRematch() {
+    var stage = VS.stageIdx;
+    resetVsState(stage);
+    restoreSoloBoard();
+    vsOpenLobby();
+    vsStartRandom();
+  }
+  function closeVsResult() {
+    var stage = VS.stageIdx;
+    resetVsState(stage);
+    restoreSoloBoard();
+  }
+
+  /* ---------- UI bindings ---------- */
+  function bindWebUI() {
+    // topbar buttons injected by build script
+    var rankBtn = $("rankBtn"), vsBtn = $("vsBtn");
+    if (rankBtn) rankBtn.addEventListener("click", openRankModal);
+    if (vsBtn) vsBtn.addEventListener("click", function () {
+      if (VS.active && (VS.phase === "waiting" || VS.phase === "scheduled" || VS.phase === "playing")) {
+        if ($("vsModal")) $("vsModal").hidden = false;
+        renderVsModal();
+      } else {
+        var st = core().debug.state();
+        VS.stageIdx = Math.max(0, Math.min(core().STAGES.length - 1, st.stageIdx | 0));
+        vsOpenLobby();
+      }
+    });
+    $("rankClose").addEventListener("click", closeRankModal);
+    $("rankRefresh").addEventListener("click", refreshRanking);
+    $("rankModal").addEventListener("click", function (e) { if (e.target === $("rankModal")) closeRankModal(); });
+    var tabs = document.querySelectorAll("#rankTabs button");
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].addEventListener("click", function () {
+        rankView = this.dataset.rview;
+        for (var j = 0; j < tabs.length; j++) tabs[j].classList.toggle("active", tabs[j] === this);
+        renderRankList();
+        var note = $("rankNote");
+        if (note) note.textContent = rankView === "total"
+          ? "실시간 TOP 30 · 종합 = 1~7단계 최고점 합계"
+          : "실시간 TOP 30 · " + rankView + "단계 최고점 순";
+      });
+    }
+
+    $("vsClose").addEventListener("click", function () {
+      if (VS.phase === "playing") { $("vsModal").hidden = true; return; }
+      if (VS.phase === "queue") return;
+      if (VS.phase === "waiting" || VS.phase === "scheduled") return;
+      $("vsModal").hidden = true;
+    });
+    $("vsModal").addEventListener("click", function (e) {
+      if (e.target === $("vsModal")) {
+        if (VS.phase === "idle" || VS.phase === "result") $("vsModal").hidden = true;
+        else if (VS.phase === "playing") $("vsModal").hidden = true;
+      }
+    });
+    var stageChips = document.querySelectorAll("#vsStageChips button");
+    for (var s = 0; s < stageChips.length; s++) {
+      stageChips[s].addEventListener("click", function () {
+        if (VS.phase === "queue" || VS.phase === "waiting" || VS.phase === "scheduled" || VS.phase === "playing") return;
+        VS.stageIdx = Number(this.dataset.vsStage) | 0;
+        renderVsStages();
+      });
+    }
+    $("vsRandomBtn").addEventListener("click", function () { setLobbyMsg(""); vsStartRandom(); });
+    $("vsCancelQueue").addEventListener("click", vsCancelQueue);
+    $("vsCreateBtn").addEventListener("click", function () { setLobbyMsg(""); vsCreateRoom(); });
+    $("vsJoinBtn").addEventListener("click", function () { setLobbyMsg(""); vsJoinRoom(); });
+    $("vsCodeInput").addEventListener("input", function () {
+      var v = normalizeCode(this.value);
+      if (this.value !== v) this.value = v;
+    });
+    $("vsCodeInput").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); setLobbyMsg(""); vsJoinRoom(); }
+    });
+    $("vsHostCancel").addEventListener("click", function () {
+      if (VS.phase === "queue") vsCancelQueue();
+      else vsLeaveWaiting();
+    });
+    $("vsQuitBtn").addEventListener("click", vsRequestResign);
+    $("vsResignBtn").addEventListener("click", vsRequestResign);
+    $("vsRematchBtn").addEventListener("click", vsRematch);
+    $("vsLobbyBtn").addEventListener("click", vsExitToLobby);
+    $("vsResultClose").addEventListener("click", closeVsResult);
+    $("vsResultModal").addEventListener("click", function (e) { if (e.target === $("vsResultModal")) closeVsResult(); });
+
+    // visibility: stop polling when hidden, resume when visible
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) {
+        vsStopPoll();
+      } else if (VS.active && (VS.phase === "queue" || VS.phase === "waiting" || VS.phase === "scheduled" || VS.phase === "playing")) {
+        vsStartPoll();
+        vsPollTick();
+      }
+    });
+
+    // periodic UI ticker (queue seconds / wait countdown)
+    setInterval(function () {
+      if (VS.phase === "queue") updateVsQueueText();
+      else if (VS.phase === "waiting" || VS.phase === "scheduled") updateVsWaitText();
+      if (VS.phase === "playing" && VS.resignArmedAt && nowMs() - VS.resignArmedAt > 3000) {
+        VS.resignArmedAt = 0;
+        updateVsHud(VS.selfSnap, VS.room);
+        renderVsPlayingPanel();
+      }
+    }, 500);
+  }
+
+  // hooks for core
+  window.SichuanHooks = {
+    onStageStart: function () {},
+    onProgress: onCoreProgress,
+    onStageEnd: onCoreStageEnd
+  };
+
+  // read-only debug state for verification
+  window.SichuanWeb = {
+    version: "v2",
+    debugState: function () {
+      return {
+        active: VS.active, phase: VS.phase, myId: VS.myId, myNick: VS.myNick,
+        oppId: VS.oppId, oppNick: VS.oppNick, code: VS.code, roomId: VS.roomId,
+        stageIdx: VS.stageIdx, seed: VS.seed, startAt: VS.startAt,
+        localEnded: VS.localEnded, finishedHandled: VS.finishedHandled,
+        room: VS.room, rankView: rankView, rankCount: rankCache.length
+      };
+    }
+  };
+
+  function initWeb() {
+    VS.myId = ensurePlayerId();
+    VS.myNick = currentNick();
+    // web-only extra line in the how-to-play guide
+    var helpRows = $("helpRows");
+    if (helpRows && !$("helpWebExtra")) {
+      var extra = document.createElement("div");
+      extra.id = "helpWebExtra";
+      extra.className = "help-row";
+      var eb = document.createElement("b");
+      eb.textContent = "🏆 랭킹 · ⚔ 대결";
+      var es = document.createElement("span");
+      es.textContent = "클리어 점수로 랭킹에 올리고, 같은 판으로 상대와 1v1 대결할 수 있어요!";
+      extra.appendChild(eb); extra.appendChild(es);
+      helpRows.appendChild(extra);
+    }
+    bindWebUI();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initWeb);
+  else initWeb();
+})();
+
 
 /* PWA: 사천성 한판 단독 서비스 워커 — GitHub Pages(https)에서만 등록한다.
    피클 미니앱 내부(외부 호스트 아님)에서는 serviceWorker 등록을 조용히 건너뛰어 오류가 나지 않는다. */
