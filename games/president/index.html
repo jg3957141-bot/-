@@ -63,8 +63,9 @@
   --f-serif:"Hahmlet", "Noto Serif KR", "Nanum Myeongjo", Georgia, serif;
   --f-num:"Bodoni Moda", Georgia, "Times New Roman", serif;
 }
-body[data-party="left"]{ --pt:#0d6376; --pt-soft:rgba(13,99,118,.13); --pt-ink:#0a4d5c; }
-body[data-party="right"]{ --pt:#8e2338; --pt-soft:rgba(142,35,56,.12); --pt-ink:#7a1c2f; }
+body[data-party="left"]{ --pt:#0f6e7d; --pt-soft:rgba(15,110,125,.13); --pt-ink:#0a4f5a; }
+body[data-party="right"]{ --pt:#9e2a45; --pt-soft:rgba(158,42,69,.12); --pt-ink:#7c1d34; }
+body[data-party="center"]{ --pt:#b88414; --pt-soft:rgba(184,132,20,.14); --pt-ink:#7c5a18; }
 
 *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
 html,body{ margin:0; padding:0; }
@@ -195,8 +196,9 @@ input{ font-family:inherit; }
   position:relative; overflow:hidden;
 }
 .party-card:active{ transform:scale(.985); }
-.party-card.left{ --pc:#0d6376; --pc-soft:rgba(13,99,118,.1); }
-.party-card.right{ --pc:#8e2338; --pc-soft:rgba(142,35,56,.09); }
+.party-card.left{ --pc:#0f6e7d; --pc-soft:rgba(15,110,125,.1); }
+.party-card.right{ --pc:#9e2a45; --pc-soft:rgba(158,42,69,.09); }
+.party-card.center{ --pc:#b88414; --pc-soft:rgba(184,132,20,.11); }
 .party-card::before{
   content:""; position:absolute; inset:0 0 auto 0; height:78px;
   background:linear-gradient(180deg, var(--pc-soft), transparent); pointer-events:none;
@@ -206,7 +208,8 @@ input{ font-family:inherit; }
 .pc-emblem svg{ width:44px; height:44px; display:block; }
 .pc-name-wrap{ min-width:0; }
 .pc-name{ font-family:var(--f-serif); font-weight:800; font-size:20px; letter-spacing:-.4px; color:#1a2440; line-height:1.2; }
-.pc-slogan{ font-size:12.5px; color:var(--muted); margin-top:2px; }
+.pc-tone{ display:inline-block; font-size:11px; font-weight:800; color:var(--pc); background:var(--pc-soft); border-radius:99px; padding:2px 8px; margin-top:3px; letter-spacing:-.1px; }
+.pc-slogan{ font-size:12.5px; color:var(--muted); margin-top:3px; }
 .pc-values{ display:flex; flex-wrap:wrap; gap:5px; position:relative; }
 .pc-values span{ font-size:11.5px; font-weight:700; color:var(--pc); background:var(--pc-soft); border-radius:99px; padding:3px 9px; }
 .pc-pledges{ list-style:none; margin:2px 0 0; padding:0; display:flex; flex-direction:column; gap:5px; position:relative; }
@@ -223,6 +226,8 @@ input{ font-family:inherit; }
 .vote-head{ padding:11px 13px 10px; }
 .vote-title h2{ font-family:var(--f-serif); font-size:18.5px; margin:1px 0 8px; letter-spacing:-.4px; }
 .vote-clock-row{ display:flex; gap:8px; }
+.vote-clock-row2{ margin-top:6px; }
+.vote-clock strong.small-num{ font-size:15px; letter-spacing:-.4px; }
 .vote-clock, .vote-turnout{ flex:1; background:#f7f0df; border:1px solid var(--line); border-radius:12px; padding:6px 10px; display:flex; align-items:baseline; justify-content:space-between; gap:6px; }
 .vote-clock .lbl, .vote-turnout .lbl{ font-size:11px; color:var(--muted); font-weight:700; }
 .vote-clock strong{ font-family:var(--f-num); font-size:26px; line-height:1.05; letter-spacing:-.4px; color:#16223f; font-variant-numeric:tabular-nums; }
@@ -230,9 +235,19 @@ input{ font-family:inherit; }
 .vote-prog{ height:6px; background:#e7dbc0; border-radius:99px; overflow:hidden; margin:8px 0 6px; }
 .vote-prog i{ display:block; height:100%; width:0%; background:linear-gradient(90deg, var(--pt), var(--gold-l)); border-radius:99px; transition:width .12s linear; }
 .vote-date{ font-size:11.5px; color:var(--muted); }
+.vote-date + .vote-date{ margin-top:2px; }
+.region-head{ display:flex; justify-content:space-between; align-items:baseline; gap:8px; margin:4px 2px 5px; font-size:11.5px; color:var(--muted); font-weight:700; }
+.region-head b{ color:#1c2744; font-size:12px; }
+.region-head span{ font-family:var(--f-num); color:var(--pt-ink); font-size:12px; font-variant-numeric:tabular-nums; }
+.region-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; margin-bottom:8px; }
+.region-card{ background:#fffaf0; border:1px solid var(--line); border-radius:10px; padding:5px 7px 6px; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:baseline; column-gap:4px; row-gap:3px; min-width:0; }
+.rc-name{ font-size:11px; font-weight:800; color:#2b3350; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.rc-pct{ font-family:var(--f-num); font-size:12.5px; color:var(--pt-ink); font-variant-numeric:tabular-nums; }
+.rc-bar{ grid-column:1 / -1; height:5px; border-radius:99px; background:#e9dec4; overflow:hidden; display:block; }
+.rc-bar i{ display:block; height:100%; width:0%; background:linear-gradient(90deg, var(--pt), var(--gold-l)); border-radius:99px; transition:width .12s linear; }
 
 .box-stage{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:10px 0 4px; min-height:0; }
-.ballot-box{ position:relative; width:min(292px, 78vw); height:342px; flex-shrink:0; }
+.ballot-box{ position:relative; width:min(292px, 78vw); height:300px; flex-shrink:0; }
 .box-lid{
   position:absolute; left:-8px; right:-8px; top:0; height:36px; z-index:6;
   background:linear-gradient(180deg, rgba(224,240,252,.78), rgba(160,196,226,.55));
@@ -339,8 +354,9 @@ input{ font-family:inherit; }
 .bp-head span:last-child{ font-size:11px; border:1px solid #6b4c22; padding:1px 6px; border-radius:3px; letter-spacing:2px; }
 .bp-rule{ height:2px; background:#5a4225; margin:6px 0 7px; opacity:.75; }
 .bp-row{ display:flex; align-items:center; gap:8px; padding:6px 8px; margin:5px 0; border:1px solid #a8997a; border-radius:4px; background:rgba(255,255,255,.5); position:relative; min-height:47px; }
-.bp-row[data-cand="left"]{ border-left:5px solid #0d6376; }
-.bp-row[data-cand="right"]{ border-left:5px solid #8e2338; }
+.bp-row[data-cand="left"]{ border-left:5px solid #0f6e7d; }
+.bp-row[data-cand="right"]{ border-left:5px solid #9e2a45; }
+.bp-row[data-cand="center"]{ border-left:5px solid #b88414; }
 .bp-no{ font-family:var(--f-num); font-size:21px; font-weight:700; width:20px; text-align:center; color:#3b2a18; }
 .bp-party{ font-family:var(--f-serif); font-weight:800; font-size:18px; letter-spacing:-.3px; color:#241a0c; flex:1; }
 .bp-box{ width:38px; height:38px; border:1.5px solid #8a7a5c; border-radius:3px; background:#fffdf6; display:flex; align-items:center; justify-content:center; position:relative; flex-shrink:0; }
@@ -375,32 +391,32 @@ input{ font-family:inherit; }
 .tally-lab{ font-size:12.5px; font-weight:800; color:#2b3350; display:flex; align-items:center; gap:5px; }
 .tally-lab b{ font-family:var(--f-num); font-size:15px; }
 .dot{ width:8px; height:8px; border-radius:50%; display:inline-block; }
-.dot.l{ background:#0d6376; } .dot.r{ background:#8e2338; }
 .tally-sub{ font-size:11px; color:var(--muted); font-family:var(--f-num); font-variant-numeric:tabular-nums; }
 .tally-bar{ grid-column:1 / -1; height:11px; border-radius:99px; background:#e9dec4; overflow:hidden; position:relative; }
 .tally-bar i{ display:block; height:100%; width:0%; border-radius:99px; transition:width .22s cubic-bezier(.3,1,.4,1); }
-.tally-row[data-p="left"] .tally-bar i{ background:linear-gradient(90deg, #0b4f60, #1d8aa3); }
-.tally-row[data-p="right"] .tally-bar i{ background:linear-gradient(90deg, #6f1a2b, #b8425a); }
-.tally-row[data-p="left"].lead .tally-lab::after{ content:"▲ 앞서는 중"; font-size:10px; color:#0b4f60; background:#d9eef2; border-radius:99px; padding:1px 6px; margin-left:2px; }
-.tally-row[data-p="right"].lead .tally-lab::after{ content:"▲ 앞서는 중"; font-size:10px; color:#7a1c2f; background:#f4dde2; border-radius:99px; padding:1px 6px; margin-left:2px; }
+.tally-row[data-p="left"] .tally-bar i{ background:linear-gradient(90deg, #0a4f5a, #1d8aa3); }
+.tally-row[data-p="right"] .tally-bar i{ background:linear-gradient(90deg, #7c1d34, #c04d66); }
+.tally-row[data-p="center"] .tally-bar i{ background:linear-gradient(90deg, #8a6208, #d6a125); }
+.tally-row.lead .tally-lab::after{ content:"▲ 앞서는 중"; font-size:10px; color:#5b4310; background:#f4e8c8; border-radius:99px; padding:1px 6px; margin-left:2px; }
 .tally-invalid{ font-size:11.5px; color:#6a655c; text-align:right; }
 .tally-invalid b{ font-family:var(--f-num); font-size:13px; color:#4a463f; }
 
-.trays{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-top:8px; }
+.trays{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px; }
 .tray{
-  appearance:none; border-radius:14px; padding:8px 4px 7px; min-height:66px;
+  appearance:none; border-radius:14px; padding:7px 4px 6px; min-height:58px;
   display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
   border:2px solid #cbbd9e; background:#fffbf0; box-shadow:0 3px 0 rgba(120,96,48,.18);
   transition:transform .07s ease, border-color .15s ease, background .15s ease;
   position:relative; overflow:hidden;
 }
 .tray:active{ transform:translateY(2px); box-shadow:0 1px 0 rgba(120,96,48,.18); }
-.tray-name{ font-size:12.5px; font-weight:800; letter-spacing:-.3px; }
+.tray-name{ font-size:13px; font-weight:800; letter-spacing:-.3px; }
 .tray-cnt{ font-family:var(--f-num); font-size:20px; font-weight:700; line-height:1.05; }
 .tray-sub{ font-size:9.5px; color:var(--muted); letter-spacing:.2px; }
-.tray.left{ border-color:#5c9aa8; color:#0a4453; background:linear-gradient(180deg,#f3fbfc,#e2f1f4); }
-.tray.right{ border-color:#c58694; color:#6e1a2b; background:linear-gradient(180deg,#fcf4f5,#f4e2e6); }
-.tray.invalid{ border-color:#b3a78e; color:#4d483f; background:linear-gradient(180deg,#faf7ee,#efe9da); }
+.tray.t-left{ border-color:#5c9aa8; color:#0a4453; background:linear-gradient(180deg,#f3fbfc,#e2f1f4); }
+.tray.t-right{ border-color:#c58694; color:#6e1a2b; background:linear-gradient(180deg,#fcf4f5,#f4e2e6); }
+.tray.t-center{ border-color:#d6b25e; color:#6a4a08; background:linear-gradient(180deg,#fdf8e8,#f5e9c8); }
+.tray.t-invalid{ border-color:#b3a78e; color:#4d483f; background:linear-gradient(180deg,#faf7ee,#efe9da); }
 .tray.flash{ animation:trayFlash .28s ease; }
 @keyframes trayFlash{ 0%,100%{ transform:none; } 30%{ transform:scale(.95); } 60%{ transform:scale(1.03); } }
 .tray.hint{ border-color:#e0a11f; box-shadow:0 3px 0 #b57d0c, 0 0 0 4px rgba(224,161,31,.22); }
@@ -698,7 +714,7 @@ input{ font-family:inherit; }
 .nick-card{ border-radius:22px; max-width:420px; text-align:center; padding:22px 18px 18px; }
 .nick-emblem{ font-size:40px; line-height:1; }
 .nick-card h2{ font-family:var(--f-serif); font-size:22px; margin:4px 0 8px; letter-spacing:-.4px; }
-.nick-warn{ display:inline-block; font-size:12.5px; font-weight:800; color:#8f1e17; background:#fbe5e2; border:1px solid #e3aaa3; border-radius:99px; padding:5px 12px; }
+.nick-tip{ display:inline-block; font-size:12.5px; font-weight:800; color:#5a4410; background:#fbf1d8; border:1px solid #e2c885; border-radius:99px; padding:5px 12px; }
 .nick-desc{ font-size:12.5px; color:var(--muted); margin:9px 0 10px; line-height:1.5; }
 .nick-input{ width:100%; min-height:50px; border:2px solid var(--line2); border-radius:13px; background:#fffdf7; padding:8px 14px; font-size:17px; font-weight:700; text-align:center; color:#1d2640; outline:none; }
 .nick-input:focus{ border-color:var(--gold); box-shadow:0 0 0 3px rgba(193,150,60,.22); }
@@ -735,8 +751,8 @@ input{ font-family:inherit; }
 /* ==========================================================================
    웹 PWA 전용 (랭킹)
    ========================================================================== */
-.rank-tabs{ display:flex; gap:6px; margin-bottom:10px; }
-.rank-tab{ flex:1; appearance:none; border:1.5px solid var(--line2); background:#f8f1e1; color:#4a4f63; border-radius:11px; padding:8px 4px; font-size:12.5px; font-weight:800; min-height:42px; }
+.rank-tabs{ display:flex; gap:5px; margin-bottom:10px; }
+.rank-tab{ flex:1 1 0; min-width:0; appearance:none; border:1.5px solid var(--line2); background:#f8f1e1; color:#4a4f63; border-radius:11px; padding:8px 2px; font-size:11.5px; font-weight:800; min-height:42px; white-space:nowrap; }
 .rank-tab.on{ background:#1b2949; color:#f3d98d; border-color:#1b2949; }
 .rank-list{ display:flex; flex-direction:column; gap:5px; }
 .rank-row{ display:flex; align-items:center; gap:8px; background:#faf4e6; border:1px solid var(--line); border-radius:11px; padding:7px 9px; font-size:12.5px; }
@@ -784,7 +800,7 @@ input{ font-family:inherit; }
       <div class="party-hero">
         <span class="kicker">제21대 한빛 공화국 대통령 선거</span>
         <h1>어느 당의 후보로<br>출마할까요?</h1>
-        <p>두 당 모두 저마다의 소망과 고민을 안고 있어요. 정답은 없습니다 — 당신의 결재로 만들어 가세요.</p>
+        <p>세 당 모두 저마다의 소망과 고민을 안고 있어요. 정답은 없습니다 — 당신의 결재로 만들어 가세요.</p>
       </div>
       <div class="party-list" id="partyList"></div>
       <div class="party-foot">이 게임의 국가·정당·인물·사건은 모두 가상이며, 실제 정치와 아무 관련이 없습니다.</div>
@@ -801,8 +817,13 @@ input{ font-family:inherit; }
           <div class="vote-clock"><span class="lbl">투표 시간</span><strong id="clockText">06:00</strong></div>
           <div class="vote-turnout"><span class="lbl">투표율</span><strong id="turnoutText">0.0%</strong></div>
         </div>
+        <div class="vote-clock-row vote-clock-row2">
+          <div class="vote-clock"><span class="lbl">투표수</span><strong id="votedText" class="small-num">0명</strong></div>
+          <div class="vote-clock"><span class="lbl">유권자</span><strong class="small-num">44,133,617명</strong></div>
+        </div>
         <div class="vote-prog"><i id="voteProgFill"></i></div>
         <div class="vote-date">한빛력 12월 25일 · 오전 6시 ~ 오후 6시 · 전국 투표소</div>
+        <div class="vote-date" id="voteElectorate">국내 유권자 44,133,617명 기준 (외국인·재외국민 제외) · 총인구 5,000만 명 · 총 투표 33,100,213표</div>
       </div>
       <div class="box-stage">
         <div class="ballot-box" id="ballotBox" aria-label="투명 아크릴 투표함">
@@ -818,6 +839,8 @@ input{ font-family:inherit; }
         </div>
         <div class="box-status" id="voteStatus">투표용지가 차오르고 있어요…</div>
       </div>
+      <div class="region-head"><b>권역별 실시간 투표율</b><span id="regionAvg">0.0% · 0명</span></div>
+      <div class="region-grid" id="regionGrid" aria-label="권역별 투표율"></div>
       <div class="vote-actions">
         <button id="skipVoteBtn" class="btn ghost" type="button">⏩ 바로 마감</button>
         <button id="unsealBtn" class="btn gold" type="button" hidden>🔒 봉인 해제</button>
@@ -832,39 +855,22 @@ input{ font-family:inherit; }
             <span class="kicker">개표소 · 한 장씩 수개표</span>
             <h2>용지를 펼쳐 확인해 주세요</h2>
           </div>
-          <div class="count-pill"><span id="countProgress">0 / 25</span></div>
+          <div class="count-pill"><span id="countProgress">0 / 100</span></div>
         </div>
-        <div class="count-note">대표 표본 <b>25장</b> · 각 1표 = <b>100만 표</b> 환산 · 투표율 78.4%</div>
+        <div class="count-note">대표 표본 <b>100장</b> · 1장 ≈ <b>33.1만 표</b> 환산 · 투표율 <b>75.0%</b> (국내 유권자 44,133,617명 기준 · 외국인·재외국민 제외 · 총 투표 33,100,213표)</div>
         <div class="paper-wrap">
           <div class="ballot-paper" id="ballotPaper">
             <div class="bp-watermark">한빛</div>
             <div class="bp-head"><span>제21대 한빛 공화국 대통령선거</span><span>투표용지</span></div>
             <div class="bp-rule"></div>
-            <div class="bp-row" data-cand="left"><span class="bp-no">1</span><span class="bp-party">좌파평등당</span><span class="bp-box"><span class="bp-mark">㉦</span></span></div>
-            <div class="bp-row" data-cand="right"><span class="bp-no">2</span><span class="bp-party">우파자유당</span><span class="bp-box"><span class="bp-mark">㉦</span></span></div>
+            <div id="bpRows"></div>
             <div class="bp-rule"></div>
             <div class="bp-foot">한빛 공화국 선거관리위원회</div>
             <div class="bp-invalid-stamp" id="bpInvalidStamp">무효</div>
           </div>
         </div>
-        <div class="tally">
-          <div class="tally-row" data-p="left">
-            <div class="tally-lab"><span class="dot l"></span>좌파평등당 <b id="tCountLeft">0표</b></div>
-            <div class="tally-sub"><span id="tPctLeft">0.0%</span> · <span id="tConvLeft">0만 표</span></div>
-            <div class="tally-bar"><i id="tBarLeft"></i></div>
-          </div>
-          <div class="tally-row" data-p="right">
-            <div class="tally-lab"><span class="dot r"></span>우파자유당 <b id="tCountRight">0표</b></div>
-            <div class="tally-sub"><span id="tPctRight">0.0%</span> · <span id="tConvRight">0만 표</span></div>
-            <div class="tally-bar"><i id="tBarRight"></i></div>
-          </div>
-          <div class="tally-invalid">무효 <b id="tCountInvalid">0표</b> · <span id="tPctInvalid">0.0%</span></div>
-        </div>
-        <div class="trays" role="group" aria-label="표 분류 트레이">
-          <button id="trayLeft" class="tray left" type="button"><span class="tray-name">좌파평등당</span><span class="tray-cnt" id="trayCountLeft">0</span><span class="tray-sub">탭해서 넣기</span></button>
-          <button id="trayRight" class="tray right" type="button"><span class="tray-name">우파자유당</span><span class="tray-cnt" id="trayCountRight">0</span><span class="tray-sub">탭해서 넣기</span></button>
-          <button id="trayInvalid" class="tray invalid" type="button"><span class="tray-name">무효표</span><span class="tray-cnt" id="trayCountInvalid">0</span><span class="tray-sub">탭해서 넣기</span></button>
-        </div>
+        <div class="tally" id="tallyBox"></div>
+        <div class="trays" id="trayBox" role="group" aria-label="표 분류 트레이"></div>
         <div class="count-actions">
           <button id="fastBtn" class="btn ghost" type="button" aria-pressed="false">⚡ 빠른 개표</button>
           <button id="instantBtn" class="btn ghost" type="button">⏩ 즉시 완료</button>
@@ -875,12 +881,8 @@ input{ font-family:inherit; }
         <div class="win-flag">🎉</div>
         <h2 class="win-title">제21대 한빛 공화국<br>대통령 당선!</h2>
         <div class="win-party"><span id="winPartyName">좌파평등당</span> 후보 <b id="winNick">한빛민</b></div>
-        <div class="win-board">
-          <div class="win-row" data-p="left"><span>좌파평등당</span><b id="winLeft">12표 · 1,200만 표 (48.0%)</b></div>
-          <div class="win-row" data-p="right"><span>우파자유당</span><b id="winRight">11표 · 1,100만 표 (44.0%)</b></div>
-          <div class="win-row small"><span>무효</span><b id="winInvalid">2표 (8.0%)</b></div>
-        </div>
-        <p class="win-note">1표 차 아슬아슬한 접전 끝에 당선이 확정되었습니다.</p>
+        <div class="win-board" id="winBoard"></div>
+        <p class="win-note" id="winNote">2표 차 아슬아슬한 접전 끝에 당선이 확정되었습니다.</p>
         <button id="toInaug" class="btn gold big" type="button">취임식으로 ▶</button>
       </div>
     </section>
@@ -973,20 +975,20 @@ input{ font-family:inherit; }
 
   <div id="toast" role="status" aria-live="polite"></div>
 
-  <!-- ============ 닉네임 모달 ============ -->
+  <!-- ============ 후보 이름 모달 (매 도전마다 새로 정한다) ============ -->
   <div id="nickModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="nickTitle">
     <div class="modal-card nick-card">
       <div class="nick-emblem" aria-hidden="true">🏛️</div>
-      <h2 id="nickTitle">닉네임을 정해 주세요</h2>
-      <div class="nick-warn">⚠️ 닉네임은 한 번 정하면 바꿀 수 없어요!</div>
-      <p class="nick-desc">닉네임은 취임식 명패, 퇴임식, 랭킹에 그대로 표시됩니다.</p>
-      <input id="nickInput" class="nick-input" type="text" maxlength="10" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="2~10자 (예: 한빛민)" aria-label="닉네임">
+      <h2 id="nickTitle">이번 임기 대통령 이름</h2>
+      <div class="nick-tip">🗳️ 새 임기마다 다른 이름으로 출마할 수 있어요!</div>
+      <p class="nick-desc">후보 이름 (2~3글자) — 취임식 명패, 퇴임식, 랭킹에 그대로 표시됩니다.</p>
+      <input id="nickInput" class="nick-input" type="text" maxlength="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="후보 이름 (2~3글자)" aria-label="후보 이름 (2~3글자)">
       <div id="nickError" class="nick-error" role="alert"></div>
       <div class="nick-row">
         <button id="nickRandom" class="btn ghost" type="button">🎲 랜덤 추천</button>
-        <button id="nickSkip" class="btn ghost" type="button">건너뛰기(랜덤 고정)</button>
+        <button id="nickSkip" class="btn ghost" type="button">건너뛰기(랜덤)</button>
       </div>
-      <button id="nickConfirm" class="btn gold big" type="button">확정하기 — 변경 불가</button>
+      <button id="nickConfirm" class="btn gold big" type="button">이 이름으로 출마하기</button>
     </div>
   </div>
 
@@ -997,9 +999,13 @@ input{ font-family:inherit; }
       <h2 id="howTitle" class="modal-title">❓ 플레이 방법</h2>
       <div class="how-steps">
         <div class="how-step"><span class="how-no">1</span><div><b>당일투표</b><p>아침 6시부터 저녁 6시까지, 투명 투표함에 한 표씩 차오릅니다.</p></div></div>
-        <div class="how-step"><span class="how-no">2</span><div><b>수개표</b><p>대표 표본 25장(1표 = 100만 표)을 한 장씩 펼쳐 보고, 세 트레이로 직접 분류합니다.</p></div></div>
+        <div class="how-step"><span class="how-no">2</span><div><b>수개표</b><p>대표 표본 100장(1장 ≈ 33.1만 표 환산, 총 투표 33,100,213표)을 한 장씩 펼쳐 보고, 3개 정당·무효표 트레이로 직접 분류합니다.</p></div></div>
         <div class="how-step"><span class="how-no">3</span><div><b>취임식</b><p>당선 확정 후 명패에 이름이 새겨지고, 영부인과 함께 선서와 임기가 시작됩니다.</p></div></div>
         <div class="how-step"><span class="how-no">4</span><div><b>5장 스토리</b><p>취임 첫 100일부터 마지막 해까지 17~18개 장면에서, 모든 질문을 세 가지 선택지로 결재합니다.</p></div></div>
+      </div>
+      <div class="how-box">
+        <b>새 도전마다 후보 이름을 새로!</b>
+        <p>임기를 마치고 <b>다시 출마하기</b>를 누르면 <b>2~3글자 후보 이름</b>을 새로 정해 새 임기를 시작할 수 있어요. 새 도전마다 후보 이름을 새로 정할 수 있어요!</p>
       </div>
       <div class="how-box">
         <b>4대 국정 지표</b>
@@ -1032,11 +1038,7 @@ input{ font-family:inherit; }
     <div class="modal-card">
       <button class="modal-close" data-close="rankModal" type="button" aria-label="닫기">✕</button>
       <h2 id="rankTitle" class="modal-title">🏆 실시간 국정 점수 랭킹</h2>
-      <div class="rank-tabs" role="tablist" aria-label="정당별 보기">
-        <button id="rankTabAll" class="rank-tab on" type="button" data-filter="all">전체</button>
-        <button id="rankTabLeft" class="rank-tab" type="button" data-filter="left">좌파평등당</button>
-        <button id="rankTabRight" class="rank-tab" type="button" data-filter="right">우파자유당</button>
-      </div>
+      <div class="rank-tabs" role="tablist" aria-label="정당별 보기" id="rankTabs"></div>
       <div class="rank-list" id="rankList"></div>
       <div class="rank-my" id="rankMy"></div>
       <button id="rankRefreshBtn" class="btn ghost rank-refresh" type="button">🔄 새로고침</button>
@@ -1064,7 +1066,10 @@ window.PRESIDENT_DATA = (function () {
     left: {
       key: "left",
       name: "좌파평등당",
+      short: "좌파",
       emblem: "scale",
+      color: "#0f6e7d",
+      tone: "진보 · 분배·복지",
       slogan: "함께 나누는 나라, 모두의 평등",
       values: ["복지", "분배", "공공성", "노동 보호"],
       worry: "재정 부담이 커지고 규제가 늘 수 있어요. 기업의 활력이 둔화될 수 있다는 고민도 함께 안고 있습니다.",
@@ -1072,12 +1077,16 @@ window.PRESIDENT_DATA = (function () {
         "공공의료와 돌봄을 전 국민으로 확대",
         "대기업·초고소득 공정 과세로 격차 완화",
         "노동시간 단축과 플랫폼 노동자 보호"
-      ]
+      ],
+      rivals: ["right", "center"]
     },
     right: {
       key: "right",
       name: "우파자유당",
+      short: "우파",
       emblem: "wing",
+      color: "#9e2a45",
+      tone: "보수 · 성장·자유시장",
       slogan: "힘차게 성장하는 나라, 자유로운 내일",
       values: ["성장", "감세", "자유시장", "규제 완화"],
       worry: "양극화가 깊어지고 복지가 줄 수 있어요. 개혁 과정에서 사회 갈등이 커질 수 있다는 고민도 함께 안고 있습니다.",
@@ -1085,7 +1094,25 @@ window.PRESIDENT_DATA = (function () {
         "중소기업·벤처 세부담 완화와 투자 확대",
         "규제 혁신으로 자유로운 시장 창출",
         "재정 건전성과 국민의 선택권 강화"
-      ]
+      ],
+      rivals: ["center", "left"]
+    },
+    center: {
+      key: "center",
+      name: "중도실용당",
+      short: "중도",
+      emblem: "bridge",
+      color: "#b88414",
+      tone: "중도 · 협치·실용",
+      slogan: "한 걸음씩, 함께 가는 실용 정치",
+      values: ["협치", "실용", "재정 균형", "현안 타결"],
+      worry: "선명한 색이 옅어 지지층이 흩어질 수 있어요. 양쪽 모두에게 실망을 줄 수 있다는 고민도 함께 안고 있습니다.",
+      pledges: [
+        "여야 공동 협의체로 현안을 연내 타결",
+        "허리띠 조임 없는 재정 균형과 중산층 세부담 완화",
+        "선택적 복지와 시장 활력의 실용적 조화"
+      ],
+      rivals: ["left", "right"]
     }
   };
 
@@ -1194,7 +1221,7 @@ window.PRESIDENT_DATA = (function () {
       ]
     },
 
-    c1_pledge_l: {
+    c1_pledge_left: {
       ch: 1, speaker: "econ", place: "대통령 집무실 · 취임 2일 차",
       title: "1호 핵심 공약 — 공공의료·돌봄 확대, 어떻게 시행할까요?",
       lines: [
@@ -1223,7 +1250,7 @@ window.PRESIDENT_DATA = (function () {
       ]
     },
 
-    c1_pledge_r: {
+    c1_pledge_right: {
       ch: 1, speaker: "econ", place: "대통령 집무실 · 취임 2일 차",
       title: "1호 핵심 공약 — 중소기업·벤처 감세, 어떻게 시행할까요?",
       lines: [
@@ -1248,6 +1275,35 @@ window.PRESIDENT_DATA = (function () {
           stamp: "절충", tag: "t-neu", tags: ["careful"],
           eff: { app: -3, eco: 4, sec: 0, par: 2 },
           news: { h: "‘선별 지원’으로 가닥… 감세 약속 후퇴 논란", s: "재정 안정에는 도움이 된다는 평가가 나왔지만, 지지층에서는 ‘증세 정부냐’는 비판이 터져 나왔다." }
+        }
+      ]
+    },
+
+    c1_pledge_center: {
+      ch: 1, speaker: "econ", place: "대통령 집무실 · 취임 2일 차",
+      title: "1호 핵심 공약 — 여야 공동 협의체, 어떻게 출범할까요?",
+      lines: [
+        "대통령님, 1호 공약인 ‘여야 공동 협의체’가 첫 시험대입니다.",
+        "양쪽 지도부는 아직 회의적입니다. 힘을 실으면 투명성이 걱정되고, 맡기면 지지층이 흔들립니다."
+      ],
+      choices: [
+        {
+          label: "야당 대표에게 협의체 공동 의장직을 즉시 제안한다",
+          stamp: "결단", tag: "t-go", tags: ["coop", "bold"],
+          eff: { app: 6, eco: -1, sec: 0, par: 8 },
+          news: { h: "‘야당에 공동 의장’ 파격 제안… 협치 실험 시작", s: "여론은 기대가 쏠렸지만, 당내 강성 지지층은 ‘주도권을 넘긴다’며 반발했다." }
+        },
+        {
+          label: "대통령이 직접 의장을 맡아 30일 안에 첫 합의안을 낸다",
+          stamp: "승인", tag: "t-win", tags: ["coop"],
+          eff: { app: 5, eco: 1, sec: 0, par: 4 },
+          news: { h: "‘30일 합의 시한’ 협의체 출범… 실용 정치 시동", s: "국회는 ‘현실적인 출발’이라 평가했지만, 야당은 ‘속도만 내는 쇼’라며 견제했다." }
+        },
+        {
+          label: "실무자 중심의 조용한 협의 채널부터 가동한다",
+          stamp: "절충", tag: "t-neu", tags: ["careful"],
+          eff: { app: -3, eco: 3, sec: 0, par: 6 },
+          news: { h: "‘조용한 실무 협의’부터… 속도보다 안정", s: "협상은 순조롭게 시작됐지만, 지지층은 ‘선명한 메시지가 없다’며 아쉬워했다." }
         }
       ]
     },
@@ -1739,11 +1795,15 @@ window.PRESIDENT_DATA = (function () {
     SCORE: SCORE,
     FIRST_LADY: FIRST_LADY,
     NICK: {
-      MIN: 2, MAX: 10,
+      MIN: 2, MAX: 3,
       BAD: ["시발", "씨발", "병신", "존나", "개새", "새끼", "미친", "꺼져", "닥쳐", "애미", "애비",
         "fuck", "shit", "bitch", "asshole", "dick", "cunt", "porn", "sex"],
-      ADJ: ["번개", "쌍둥이", "불꽃", "황금", "용감", "명랑", "반짝", "날쌘", "든든", "행운", "신비", "우뚝"],
-      NOUN: ["대통령", "지도자", "민심", "한빛", "집무실", "국정", "리더", "결재왕", "수석", "통치자"]
+      /* 후보 이름 랜덤 추천 — 실존 유명 정치인과 무관한 흔한 3글자 가상 한국 이름 */
+      NAMES: [
+        "한서진", "김도현", "이수빈", "박재우", "정하율", "최지호", "강서아", "윤태민",
+        "송지훈", "임채원", "서준호", "문가은", "장현수", "배수아", "고은찬", "남지우",
+        "오세린", "류건우", "심유진", "하민석"
+      ]
     }
   };
 })();
@@ -1762,8 +1822,21 @@ window.PRESIDENT_DATA = (function () {
   var K_NICKC = "president_nick_confirmed";
   var K_PID = "president_player_id";
   var ENDING_IDS = D.ENDINGS.map(function (e) { return e.id; });
-  var COUNT_ORDER = "BAABABBAABBXAABBAXABBBAAA"; /* 25장: A=플레이어 당 12, B=상대 11, X=무효 2 */
-  var TOTAL_BALLOTS = 25;
+  var PARTY_KEYS = Object.keys(D.PARTIES);
+  var BALLOT_PLAN = { A: 39, B: 35, C: 22, X: 4 }; /* 100장: A=플레이어 당 39, B=차순위 35, C=3위 22, X=무효 4 */
+  var TOTAL_BALLOTS = 100;
+  var TOTAL_VOTES = 33100213; /* 국내 유권자 44,133,617명 × 투표율 75.0% = 총 투표 33,100,213표 (외국인·재외국민 제외) */
+  var TURNOUT_FINAL = 75.0;
+  /* 6개 권역 — 유권자 합 44,133,617명, 최종 투표율 가중 평균 정확히 75.0% (합 33,100,213표) */
+  var REGIONS = [
+    { key: "seoul", name: "서울", electorate: 8606055, final: 74.6 },
+    { key: "gyeonggi", name: "경기·인천", electorate: 14564094, final: 74.1 },
+    { key: "chungcheong", name: "충청", electorate: 4634030, final: 76.2 },
+    { key: "honam", name: "호남", electorate: 4192694, final: 74.9 },
+    { key: "yeongnam", name: "영남", electorate: 9488728, final: 75.7 },
+    { key: "gangwon", name: "강원·제주", electorate: 2648016, final: 76.8 }
+  ];
+  function convertVotes(n) { return Math.round(n / TOTAL_BALLOTS * TOTAL_VOTES); }
   var NICK_BAD = D.NICK.BAD;
 
   /* ---------- localStorage helpers ---------- */
@@ -1860,12 +1933,15 @@ window.PRESIDENT_DATA = (function () {
     for (var i = 0; i < seq.length; i++) beep(seq[i][0], 0.18, "triangle", 0.08, seq[i][1]);
   }
 
-  /* ---------- nickname ---------- */
+  /* ---------- 후보 이름 (매 도전마다 새로 정한다) ----------
+     - 공백은 모두 제거하고, 한글 2~3글자만 허용한다.
+     - K_NICKC("1")는 '영구 잠금'이 아니라 '이번 도전의 이름을 정했다'는 표시다.
+       퇴임식(finishEnding)에서 "0"으로 풀리므로 다음 도전 때 다시 이름을 정한다. */
+  var NICK_ERR_LEN = "이름은 2~3글자로 입력해 주세요!";
   function sanitizeNick(raw) {
-    var t = String(raw == null ? "" : raw).replace(/[\u0000-\u001F\u007F\u200B-\u200D\uFEFF]/g, " ").replace(/\s+/g, " ").trim();
-    var chars = Array.from(t);
-    if (chars.length > D.NICK.MAX) t = chars.slice(0, D.NICK.MAX).join("");
-    return t;
+    return String(raw == null ? "" : raw)
+      .replace(/[\u0000-\u001F\u007F\u200B-\u200D\uFEFF]/g, "")
+      .replace(/\s+/g, "");
   }
   function nickBadWord(n) {
     var low = String(n || "").toLowerCase().replace(/\s+/g, "");
@@ -1875,29 +1951,28 @@ window.PRESIDENT_DATA = (function () {
   function nickProblem(raw) {
     var v = sanitizeNick(raw);
     var len = Array.from(v).length;
-    if (!v) return "닉네임을 입력하거나 건너뛰기(랜덤 고정)를 눌러 주세요.";
-    if (len < D.NICK.MIN) return "닉네임은 2자 이상 입력해 주세요.";
-    if (len > D.NICK.MAX) return "닉네임은 10자 이하로 입력해 주세요.";
-    if (nickBadWord(v)) return "사용할 수 없는 단어가 들어 있어요. 다른 닉네임을 지어 주세요.";
+    if (len < D.NICK.MIN || len > D.NICK.MAX) return NICK_ERR_LEN;
+    if (!/^[가-힣]+$/.test(v)) return NICK_ERR_LEN;
+    if (nickBadWord(v)) return "사용할 수 없는 단어가 들어 있어요. 다른 이름을 지어 주세요.";
     return "";
   }
   function randomNick() {
+    var names = D.NICK.NAMES;
     for (var i = 0; i < 30; i++) {
-      var a = D.NICK.ADJ[Math.floor(Math.random() * D.NICK.ADJ.length)];
-      var n = D.NICK.NOUN[Math.floor(Math.random() * D.NICK.NOUN.length)];
-      var num = 1 + Math.floor(Math.random() * 99);
-      var name = sanitizeNick(a + n + num);
+      var name = sanitizeNick(names[Math.floor(Math.random() * names.length)]);
       if (!nickProblem(name)) return name;
     }
-    return sanitizeNick("한빛대통령" + (1 + Math.floor(Math.random() * 99)));
+    return "한빛민";
   }
   function openNickModal() {
     $("nickModal").classList.add("open");
     $("nickError").textContent = "";
-    $("nickInput").value = "";
-    setTimeout(function () { try { $("nickInput").focus(); } catch (e) {} }, 120);
+    var inp = $("nickInput");
+    /* 직전 이름을 미리 채워 두고, 바로 새 이름을 덮어써 입력할 수 있게 한다. */
+    inp.value = sanitizeNick(storeGet(K_NICK) || state.nick || "");
+    setTimeout(function () { try { inp.focus(); inp.select(); } catch (e) {} }, 120);
   }
-  function confirmNick(value, skipped) {
+  function confirmNick(value) {
     var v = sanitizeNick(value);
     var err = nickProblem(v);
     if (err) { $("nickError").textContent = err; return; }
@@ -1952,7 +2027,7 @@ window.PRESIDENT_DATA = (function () {
   function partyEmblemSVG(kind) {
     if (kind === "scale") {
       return '<svg viewBox="0 0 64 64" aria-hidden="true">' +
-        '<circle cx="32" cy="32" r="30" fill="#0d6376"/>' +
+        '<circle cx="32" cy="32" r="30" fill="#0f6e7d"/>' +
         '<circle cx="32" cy="32" r="25.5" fill="none" stroke="#a9dbe3" stroke-width="1.6" opacity=".75"/>' +
         '<path d="M32 12v38M21 50h22" stroke="#f6efdd" stroke-width="3.4" stroke-linecap="round"/>' +
         '<path d="M13 23h38" stroke="#f6efdd" stroke-width="3.4" stroke-linecap="round"/>' +
@@ -1963,8 +2038,17 @@ window.PRESIDENT_DATA = (function () {
         '<circle cx="32" cy="12" r="3.2" fill="#eed08a"/>' +
         '</svg>';
     }
+    if (kind === "bridge") {
+      return '<svg viewBox="0 0 64 64" aria-hidden="true">' +
+        '<circle cx="32" cy="32" r="30" fill="#b88414"/>' +
+        '<circle cx="32" cy="32" r="25.5" fill="none" stroke="#f6e2ae" stroke-width="1.6" opacity=".75"/>' +
+        '<path d="M10 41h44M15 41c2-13 9-20 17-20s15 7 17 20" fill="none" stroke="#fff6df" stroke-width="3.2" stroke-linecap="round"/>' +
+        '<path d="M21 41v-7M32 41v-11M43 41v-7" stroke="#fff6df" stroke-width="2.4" stroke-linecap="round"/>' +
+        '<circle cx="32" cy="16" r="3" fill="#f6e2ae"/>' +
+        '</svg>';
+    }
     return '<svg viewBox="0 0 64 64" aria-hidden="true">' +
-      '<circle cx="32" cy="32" r="30" fill="#8e2338"/>' +
+      '<circle cx="32" cy="32" r="30" fill="#9e2a45"/>' +
       '<circle cx="32" cy="32" r="25.5" fill="none" stroke="#f1c3cc" stroke-width="1.6" opacity=".65"/>' +
       '<path d="M15 45l10-10 7 6 16-21" fill="none" stroke="#f8ecd2" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>' +
       '<path d="M39 19h10v10" fill="none" stroke="#eed08a" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>' +
@@ -2052,11 +2136,14 @@ window.PRESIDENT_DATA = (function () {
   function renderPartyCards() {
     var wrap = $("partyList");
     var html = "";
-    ["left", "right"].forEach(function (key) {
+    PARTY_KEYS.forEach(function (key) {
       var p = D.PARTIES[key];
-      html += '<button type="button" class="party-card ' + key + '" id="party' + (key === "left" ? "Left" : "Right") + '" data-party-key="' + key + '">' +
+      var id = "party" + key.charAt(0).toUpperCase() + key.slice(1);
+      html += '<button type="button" class="party-card ' + key + '" id="' + id + '" data-party-key="' + key + '" style="--pc:' + p.color + '">' +
         '<div class="pc-top"><span class="pc-emblem">' + partyEmblemSVG(p.emblem) + '</span>' +
-        '<div class="pc-name-wrap"><div class="pc-name">' + p.name + '</div><div class="pc-slogan">' + p.slogan + '</div></div></div>' +
+        '<div class="pc-name-wrap"><div class="pc-name">' + p.name + '</div>' +
+        '<div class="pc-tone">' + p.tone + '</div>' +
+        '<div class="pc-slogan">' + p.slogan + '</div></div></div>' +
         '<div class="pc-values">' + p.values.map(function (v) { return '<span>' + v + '</span>'; }).join("") + '</div>' +
         '<ul class="pc-pledges">' + p.pledges.map(function (t, i) { return '<li><b>' + (i + 1) + '</b><span>' + t + '</span></li>'; }).join("") + '</ul>' +
         '<div class="pc-worry"><b>고민은?</b> ' + p.worry + '</div>' +
@@ -2110,8 +2197,33 @@ window.PRESIDENT_DATA = (function () {
     var mins = Math.min(720, Math.floor(e * 72) * 10);
     var hh = 6 + Math.floor(mins / 60), mm = mins % 60;
     $("clockText").textContent = (hh < 10 ? "0" : "") + hh + ":" + (mm < 10 ? "0" : "") + mm;
-    $("turnoutText").textContent = (e * 78.4).toFixed(1) + "%";
+    $("turnoutText").textContent = (e * TURNOUT_FINAL).toFixed(1) + "%";
+    if ($("votedText")) $("votedText").textContent = Math.round(e * TOTAL_VOTES).toLocaleString() + "명";
     $("voteProgFill").style.width = (e * 100).toFixed(1) + "%";
+    /* 권역별 막대: 권역마다 살짝 다른 속도(lag·곡률)로 오르고 t=1에서 정확히 최종치에 도달 */
+    REGIONS.forEach(function (rg, i) {
+      var lag = i * 0.028;
+      var rt = Math.min(1, Math.max(0, (t - lag) / (1 - lag)));
+      var re = 1 - Math.pow(1 - rt, 1.65 + (i % 3) * 0.45);
+      var pct = rg.final * re;
+      var el = $("regionPct_" + i), bar = $("regionBar_" + i);
+      if (el) el.textContent = pct.toFixed(1) + "%";
+      if (bar) bar.style.width = pct + "%";
+    });
+    if ($("regionAvg")) $("regionAvg").textContent = (e * TURNOUT_FINAL).toFixed(1) + "% · " + Math.round(e * TOTAL_VOTES).toLocaleString() + "명";
+  }
+  function renderRegions() {
+    var box = $("regionGrid");
+    if (!box) return;
+    var html = "";
+    REGIONS.forEach(function (rg, i) {
+      html += '<div class="region-card" data-region="' + rg.key + '">' +
+        '<span class="rc-name">' + rg.name + '</span>' +
+        '<b class="rc-pct" id="regionPct_' + i + '">0.0%</b>' +
+        '<span class="rc-bar"><i id="regionBar_' + i + '"></i></span>' +
+        '</div>';
+    });
+    box.innerHTML = html;
   }
   function startVoteAnim() {
     var box = $("ballotBox");
@@ -2150,7 +2262,7 @@ window.PRESIDENT_DATA = (function () {
     voteTimers = [];
     $("ballotBox").classList.add("instant");
     setVoteClock(1);
-    $("voteStatus").textContent = "오후 6시 — 투표 마감 · 봉인이 완료되었습니다";
+    $("voteStatus").textContent = "오후 6시 — 투표 마감 · 최종 투표율 75.0% · 봉인이 완료되었습니다";
     $("voteStatus").classList.add("closed");
     $("skipVoteBtn").hidden = true;
     $("unsealBtn").hidden = false;
@@ -2172,9 +2284,22 @@ window.PRESIDENT_DATA = (function () {
   }
 
   /* ======================================================================
-     수개표 미니게임
+     수개표 미니게임 — 100장 표본 · 3개 정당 + 무효표
      ====================================================================== */
-  function otherParty(p) { return p === "left" ? "right" : "left"; }
+  function buildCountOrder() {
+    var arr = [];
+    Object.keys(BALLOT_PLAN).forEach(function (k) {
+      for (var i = 0; i < BALLOT_PLAN[k]; i++) arr.push(k);
+    });
+    for (var j = arr.length - 1; j > 0; j--) {
+      var r = Math.floor(Math.random() * (j + 1));
+      var t = arr[j]; arr[j] = arr[r]; arr[r] = t;
+    }
+    return arr.join("");
+  }
+  function rivalsOf(p) {
+    return (D.PARTIES[p].rivals || PARTY_KEYS.filter(function (k) { return k !== p; }));
+  }
   function labelOfCand(cand) {
     if (cand === "invalid") return "무효표";
     return D.PARTIES[cand].name + " 표";
@@ -2182,25 +2307,64 @@ window.PRESIDENT_DATA = (function () {
   function candFromChar(ch) {
     if (ch === "X") return "invalid";
     if (ch === "A") return state.party;
-    return otherParty(state.party);
+    var r = rivalsOf(state.party);
+    if (ch === "B") return r[0];
+    return r[1]; /* C = 3위 */
   }
-  function trayBtn(tray) {
-    return $(tray === "left" ? "trayLeft" : tray === "right" ? "trayRight" : "trayInvalid");
-  }
+  function trayBtn(tray) { return $("tray_" + tray); }
   function setTrays(enabled) {
-    $("trayLeft").disabled = !enabled;
-    $("trayRight").disabled = !enabled;
-    $("trayInvalid").disabled = !enabled;
+    var ts = document.querySelectorAll("#trayBox .tray");
+    for (var i = 0; i < ts.length; i++) ts[i].disabled = !enabled;
+  }
+  function renderBallotRows() {
+    var html = "";
+    PARTY_KEYS.forEach(function (k, i) {
+      html += '<div class="bp-row" data-cand="' + k + '"><span class="bp-no">' + (i + 1) + '</span><span class="bp-party">' + D.PARTIES[k].name + '</span><span class="bp-box"><span class="bp-mark">㉦</span></span></div>';
+    });
+    $("bpRows").innerHTML = html;
+  }
+  function renderTally() {
+    var html = "";
+    PARTY_KEYS.forEach(function (k) {
+      var p = D.PARTIES[k];
+      html += '<div class="tally-row" data-p="' + k + '">' +
+        '<div class="tally-lab"><span class="dot" style="background:' + p.color + '"></span>' + p.name + ' <b id="tCount_' + k + '">0표</b></div>' +
+        '<div class="tally-sub"><span id="tPct_' + k + '">0.0%</span> · <span id="tConv_' + k + '">0만 표</span></div>' +
+        '<div class="tally-bar"><i id="tBar_' + k + '"></i></div>' +
+        '</div>';
+    });
+    html += '<div class="tally-invalid">무효 <b id="tCountInvalid">0표</b> · <span id="tPctInvalid">0.0%</span> · <span id="tConvInvalid">0표</span></div>';
+    $("tallyBox").innerHTML = html;
+  }
+  function renderTrays() {
+    var html = "";
+    PARTY_KEYS.forEach(function (k, i) {
+      var p = D.PARTIES[k];
+      html += '<button type="button" class="tray t-' + k + '" id="tray_' + k + '" data-tray="' + k + '" style="--pc:' + p.color + '">' +
+        '<span class="tray-name">' + (i + 1) + ' ' + p.short + '</span>' +
+        '<span class="tray-cnt" id="trayCount_' + k + '">0</span>' +
+        '<span class="tray-sub">탭해서 넣기</span></button>';
+    });
+    html += '<button type="button" class="tray t-invalid" id="tray_invalid" data-tray="invalid">' +
+      '<span class="tray-name">무효표</span><span class="tray-cnt" id="trayCount_invalid">0</span><span class="tray-sub">탭해서 넣기</span></button>';
+    var box = $("trayBox");
+    box.innerHTML = html;
+    var ts = box.querySelectorAll(".tray");
+    for (var i = 0; i < ts.length; i++) {
+      ts[i].addEventListener("click", function () { classify(this.getAttribute("data-tray")); });
+    }
   }
   function gotoCount() {
-    state.count = { idx: 0, left: 0, right: 0, invalid: 0, current: null, done: false, fast: false, busy: false, autoTimer: 0, leader: 0 };
+    var counts = {};
+    PARTY_KEYS.forEach(function (k) { counts[k] = 0; });
+    state.count = { order: buildCountOrder(), idx: 0, counts: counts, invalid: 0, current: null, done: false, fast: false, busy: false, autoTimer: 0, leader: null };
     $("countMain").hidden = false;
     $("countResult").hidden = true;
     $("fastBtn").classList.remove("on");
     $("fastBtn").setAttribute("aria-pressed", "false");
     $("fastBtn").textContent = "⚡ 빠른 개표";
     setTrays(true);
-    $("countProgress").textContent = "0 / 25";
+    $("countProgress").textContent = "0 / " + TOTAL_BALLOTS;
     updateTally(true);
     showView("count");
     nextBallot();
@@ -2209,7 +2373,7 @@ window.PRESIDENT_DATA = (function () {
     var c = state.count;
     if (!c) return;
     if (c.idx >= TOTAL_BALLOTS) { finishCount(); return; }
-    var cand = candFromChar(COUNT_ORDER.charAt(c.idx));
+    var cand = candFromChar(c.order.charAt(c.idx));
     c.current = cand; c.busy = false;
     var paper = $("ballotPaper");
     paper.className = "ballot-paper";
@@ -2223,9 +2387,9 @@ window.PRESIDENT_DATA = (function () {
     } else {
       paper.querySelector('.bp-row[data-cand="' + cand + '"]').classList.add("stamped");
     }
-    $("countProgress").textContent = (c.idx + 1) + " / 25";
+    $("countProgress").textContent = (c.idx + 1) + " / " + TOTAL_BALLOTS;
     sfxFlip();
-    if (c.fast) c.autoTimer = setTimeout(autoClassify, 180);
+    if (c.fast) c.autoTimer = setTimeout(autoClassify, 45);
   }
   function autoClassify() {
     var c = state.count;
@@ -2248,42 +2412,47 @@ window.PRESIDENT_DATA = (function () {
     }
     c.busy = true;
     if (c.autoTimer) { clearTimeout(c.autoTimer); c.autoTimer = 0; }
-    c[tray] = c[tray] + 1;
+    if (tray === "invalid") c.invalid = c.invalid + 1;
+    else c.counts[tray] = c.counts[tray] + 1;
     c.idx = c.idx + 1;
     var b = trayBtn(tray);
     if (b) { b.classList.remove("flash"); void b.offsetWidth; b.classList.add("flash"); }
     paper.classList.remove("enter", "invalid");
-    paper.classList.add(tray === "invalid" ? "out-x" : (tray === "left" ? "out-l" : "out-r"));
+    paper.classList.add(tray === "invalid" ? "out-x" : (tray === "left" ? "out-l" : (tray === "right" ? "out-r" : "out-x")));
     sfxPaper();
     updateTally(false);
     if (c.idx >= TOTAL_BALLOTS) { setTimeout(function () { c.busy = false; finishCount(); }, 260); return; }
-    setTimeout(nextBallot, 205);
+    setTimeout(nextBallot, c.fast ? 40 : 150);
   }
   function updateTally(silent) {
     var c = state.count; if (!c) return;
-    var counted = c.left + c.right + c.invalid;
+    var counted = c.invalid;
+    PARTY_KEYS.forEach(function (k) { counted += c.counts[k]; });
     var pct = function (n) { return counted ? (n / counted * 100).toFixed(1) : "0.0"; };
-    $("tCountLeft").textContent = c.left + "표";
-    $("tCountRight").textContent = c.right + "표";
-    $("tPctLeft").textContent = pct(c.left) + "%";
-    $("tPctRight").textContent = pct(c.right) + "%";
-    $("tConvLeft").textContent = (c.left * 100).toLocaleString() + "만 표";
-    $("tConvRight").textContent = (c.right * 100).toLocaleString() + "만 표";
+    var maxKey = null, maxVal = 0, tie = false;
+    var convSum = 0;
+    PARTY_KEYS.forEach(function (k) {
+      var n = c.counts[k];
+      var cv = convertVotes(n);
+      convSum += cv;
+      $("tCount_" + k).textContent = n + "표";
+      $("tPct_" + k).textContent = pct(n) + "%";
+      $("tConv_" + k).textContent = cv.toLocaleString() + "표";
+      $("tBar_" + k).style.width = pct(n) + "%";
+      $("trayCount_" + k).textContent = n;
+      if (n > maxVal) { maxVal = n; maxKey = k; tie = false; }
+      else if (n === maxVal && n > 0) { tie = true; }
+    });
+    /* 100 / 100 완료 시에는 남은 잔여를 무효표에 보정해 합계가 총 투표 33,293,903표와 딱 맞는다. */
+    var invConv = (counted === TOTAL_BALLOTS) ? (TOTAL_VOTES - convSum) : convertVotes(c.invalid);
     $("tCountInvalid").textContent = c.invalid + "표";
     $("tPctInvalid").textContent = pct(c.invalid) + "%";
-    $("tBarLeft").style.width = pct(c.left) + "%";
-    $("tBarRight").style.width = pct(c.right) + "%";
-    $("trayCountLeft").textContent = c.left;
-    $("trayCountRight").textContent = c.right;
-    $("trayCountInvalid").textContent = c.invalid;
-    var leader = c.left > c.right ? 1 : (c.right > c.left ? -1 : 0);
-    var rl = document.querySelector('.tally-row[data-p="left"]');
-    var rr = document.querySelector('.tally-row[data-p="right"]');
-    rl.classList.toggle("lead", leader === 1);
-    rr.classList.toggle("lead", leader === -1);
-    if (!silent && leader !== 0 && c.leader !== 0 && leader !== c.leader && counted > 1) {
-      sfxFlipLead();
-    }
+    $("tConvInvalid").textContent = invConv.toLocaleString() + "표";
+    $("trayCount_invalid").textContent = c.invalid;
+    var leader = (maxVal > 0 && !tie) ? maxKey : null;
+    var rows = document.querySelectorAll("#tallyBox .tally-row");
+    for (var i = 0; i < rows.length; i++) rows[i].classList.toggle("lead", rows[i].getAttribute("data-p") === leader);
+    if (!silent && leader && c.leader && leader !== c.leader && counted > 1) sfxFlipLead();
     c.leader = leader;
   }
   function instantFinish() {
@@ -2296,11 +2465,12 @@ window.PRESIDENT_DATA = (function () {
     if (c.autoTimer) { clearTimeout(c.autoTimer); c.autoTimer = 0; }
     c.busy = true;
     for (var i = c.idx; i < TOTAL_BALLOTS; i++) {
-      var cand = candFromChar(COUNT_ORDER.charAt(i));
-      c[cand] = c[cand] + 1;
+      var cand = candFromChar(c.order.charAt(i));
+      if (cand === "invalid") c.invalid = c.invalid + 1;
+      else c.counts[cand] = c.counts[cand] + 1;
     }
     c.idx = TOTAL_BALLOTS; c.current = null;
-    $("countProgress").textContent = "25 / 25";
+    $("countProgress").textContent = TOTAL_BALLOTS + " / " + TOTAL_BALLOTS;
     updateTally(false);
     setTimeout(function () { c.busy = false; finishCount(); }, 230);
   }
@@ -2314,7 +2484,7 @@ window.PRESIDENT_DATA = (function () {
     btn.textContent = c.fast ? "⏸ 빠른 개표 중지" : "⚡ 빠른 개표";
     setTrays(!c.fast);
     if (c.fast) {
-      if (!c.busy && c.current && !c.autoTimer) c.autoTimer = setTimeout(autoClassify, 180);
+      if (!c.busy && c.current && !c.autoTimer) c.autoTimer = setTimeout(autoClassify, 45);
     } else if (c.autoTimer) {
       clearTimeout(c.autoTimer); c.autoTimer = 0;
     }
@@ -2324,19 +2494,28 @@ window.PRESIDENT_DATA = (function () {
     if (!c || c.done) return;
     c.done = true;
     if (c.autoTimer) { clearTimeout(c.autoTimer); c.autoTimer = 0; }
-    var player = state.party, other = otherParty(player);
-    var pv = c[player], ov = c[other], inv = c.invalid;
-    state.result = { playerVotes: pv, otherVotes: ov, invalid: inv, pct: pv / TOTAL_BALLOTS * 100, turnout: 78.4 };
-    $("countProgress").textContent = "25 / 25";
+    var player = state.party, rivals = rivalsOf(player);
+    var pv = c.counts[player], rv = c.counts[rivals[0]], inv = c.invalid;
+    var diff = pv - rv;
+    state.result = { playerVotes: pv, otherVotes: rv, invalid: inv, pct: pv / TOTAL_BALLOTS * 100, turnout: TURNOUT_FINAL, diff: diff, counts: JSON.parse(JSON.stringify(c.counts)) };
+    $("countProgress").textContent = TOTAL_BALLOTS + " / " + TOTAL_BALLOTS;
     $("countMain").hidden = true;
     $("countResult").hidden = false;
     $("winPartyName").textContent = D.PARTIES[player].name;
     $("winNick").textContent = state.nick;
-    $("winLeft").textContent = c.left + "표 · " + (c.left * 100).toLocaleString() + "만 표 (" + (c.left / TOTAL_BALLOTS * 100).toFixed(1) + "%)";
-    $("winRight").textContent = c.right + "표 · " + (c.right * 100).toLocaleString() + "만 표 (" + (c.right / TOTAL_BALLOTS * 100).toFixed(1) + "%)";
-    $("winInvalid").textContent = c.invalid + "표 (" + (c.invalid / TOTAL_BALLOTS * 100).toFixed(1) + "%)";
-    var rows = document.querySelectorAll("#countResult .win-row[data-p]");
-    for (var i = 0; i < rows.length; i++) rows[i].classList.toggle("win", rows[i].getAttribute("data-p") === player);
+    var order = PARTY_KEYS.slice().sort(function (a, b) { return c.counts[b] - c.counts[a]; });
+    var convSum = 0;
+    var conv = {};
+    PARTY_KEYS.forEach(function (k) { conv[k] = convertVotes(c.counts[k]); convSum += conv[k]; });
+    var invConv = TOTAL_VOTES - convSum; /* 잔여 보정 → 합계가 정확히 33,293,903표 */
+    var html = "";
+    order.forEach(function (k) {
+      var n = c.counts[k];
+      html += '<div class="win-row' + (k === player ? " win" : "") + '" data-p="' + k + '"><span>' + D.PARTIES[k].name + '</span><b>' + n + '표 = ' + conv[k].toLocaleString() + '표 (' + (n / TOTAL_BALLOTS * 100).toFixed(1) + '%)</b></div>';
+    });
+    html += '<div class="win-row small"><span>무효</span><b>' + inv + '표 = ' + invConv.toLocaleString() + '표 (' + (inv / TOTAL_BALLOTS * 100).toFixed(1) + '%)</b></div>';
+    $("winBoard").innerHTML = html;
+    if ($("winNote")) $("winNote").textContent = diff + "표 차 아슬아슬한 접전 끝에 당선이 확정되었습니다.";
     setTrays(false);
     sfxWin();
     window.scrollTo(0, 0);
@@ -2379,7 +2558,7 @@ window.PRESIDENT_DATA = (function () {
   function cloneTags() { return { welfare: 0, growth: 0, coop: 0, security: 0, reform: 0, bold: 0, careful: 0 }; }
 
   function resolveSceneId(id) {
-    if (id === "c1_pledge") return "c1_pledge_" + (state.party === "left" ? "l" : "r");
+    if (id === "c1_pledge") return "c1_pledge_" + state.party;
     return id;
   }
   function chapterSceneIds(chIdx) {
@@ -2599,8 +2778,10 @@ window.PRESIDENT_DATA = (function () {
     var base = sum * 2;
     var balance = Math.round((100 - (mx - mn)) * 1.3);
     var constBonus = Math.max(0, Math.min(60, Number(state.constitution) || 0));
-    var pct = state.result ? state.result.pct : 48;
-    var election = Math.round(pct * 1.25);
+    var pct = state.result ? state.result.pct : 40;
+    var diff = state.result ? state.result.diff : 0;
+    /* 3당 구도(표본 100장)에서는 당선 득표율이 약 39~40%이므로 60점 만점에 맞춰 환산한다. */
+    var election = Math.round(pct * 1.5);
     var total = base + balance + constBonus + election;
     var grade = total >= D.SCORE.sMin ? "S" : total >= D.SCORE.aMin ? "A" : total >= D.SCORE.bMin ? "B" : total >= D.SCORE.cMin ? "C" : "D";
     var eid = pickEnding();
@@ -2609,7 +2790,7 @@ window.PRESIDENT_DATA = (function () {
     return {
       base: base, sum: sum, balance: balance, gap: mx - mn, constBonus: constBonus, election: election,
       total: total, grade: grade, gradeWord: gradeWord, endingId: e.id, endingName: e.name, endingIcon: e.icon,
-      endingDesc: e.desc, pct: pct, stats: { app: s.app, eco: s.eco, sec: s.sec, par: s.par }, party: state.party
+      endingDesc: e.desc, pct: pct, diff: diff, stats: { app: s.app, eco: s.eco, sec: s.sec, par: s.par }, party: state.party
     };
   }
   var GRADE_RANK = { S: 5, A: 4, B: 3, C: 2, D: 1 };
@@ -2621,6 +2802,7 @@ window.PRESIDENT_DATA = (function () {
     else if (GRADE_RANK[res.grade] > (GRADE_RANK[save.bestGrade] || 0)) { save.bestGrade = res.grade; }
     save.plays = (Number(save.plays) || 0) + 1;
     writeSave();
+    storeSet(K_NICKC, "0"); /* 임기를 마쳤다 — 다음 도전은 후보 이름을 새로 정한다 */
     state.resultFull = res;
     renderEnding(res, isNew);
     renderBook();
@@ -2677,7 +2859,7 @@ window.PRESIDENT_DATA = (function () {
         '<div class="bd-row"><span>4대 지표 합계 (' + s.app + '+' + s.eco + '+' + s.sec + '+' + s.par + ') × 2</span><b>' + res.base + '</b></div>' +
         '<div class="bd-row"><span>균형 보너스 (최대−최소 격차 ' + res.gap + ')</span><b>+' + res.balance + '</b></div>' +
         '<div class="bd-row"><span>비상사태 헌법 준수</span><b>+' + res.constBonus + '</b></div>' +
-        '<div class="bd-row"><span>당선 기록 (득표율 ' + res.pct.toFixed(1) + '% · 1표 차)</span><b>+' + res.election + '</b></div>' +
+        '<div class="bd-row"><span>당선 기록 (득표율 ' + res.pct.toFixed(1) + '% · ' + res.diff + '표 차)</span><b>+' + res.election + '</b></div>' +
         '<div class="bd-row total"><span>국정 점수</span><b>' + res.total + '점</b></div>' +
       '</div>' +
       '<div class="end-stats">' + statHtml + '</div>' +
@@ -2685,7 +2867,7 @@ window.PRESIDENT_DATA = (function () {
       '<div class="book-grid" id="endBookGrid">' + tiles + '</div>' +
       '<div class="end-rank-wrap" id="endRankWrap" hidden><div class="rank-my" id="endRankStatus"></div><button id="endRankBtn" class="btn ghost big" type="button">🏆 실시간 랭킹 보기</button></div>' +
       '<div class="end-actions"><button id="replayBtn" class="btn gold big" type="button">다시 출마하기</button></div>' +
-      '<div class="how-note">닉네임은 고정되어 있어요. 다음 임기도 같은 이름으로 도전합니다.<br>이 게임의 국가·정당·인물·사건은 모두 가상입니다.</div>';
+      '<div class="how-note">다음 도전에서는 새 후보 이름(2~3글자)을 정할 수 있어요.<br>이 게임의 국가·정당·인물·사건은 모두 가상입니다.</div>';
     $("endingScroll").innerHTML = html;
     var rb = $("replayBtn");
     if (rb) rb.addEventListener("click", replay);
@@ -2707,7 +2889,12 @@ window.PRESIDENT_DATA = (function () {
     var was = window.PRESIDENT_WEB && window.PRESIDENT_WEB.onReplay;
     resetRun();
     if (typeof was === "function") { try { was(); } catch (e) {} }
+    /* 다시 출마하기 → 먼저 후보 이름을 새로 정한다 */
+    state.nick = "";
+    storeSet(K_NICKC, "0");
+    updateNickChip();
     gotoParty();
+    openNickModal();
   }
   function resetRun() {
     state.party = null; state.stats = null; state.tags = null;
@@ -2731,10 +2918,14 @@ window.PRESIDENT_DATA = (function () {
      ====================================================================== */
   function bindEvents() {
     $("nickRandom").addEventListener("click", function () { $("nickInput").value = randomNick(); $("nickError").textContent = ""; sfxClick(); });
-    $("nickSkip").addEventListener("click", function () { confirmNick(randomNick(), true); });
-    $("nickConfirm").addEventListener("click", function () { confirmNick($("nickInput").value, false); });
-    $("nickInput").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); confirmNick(this.value, false); } });
+    $("nickSkip").addEventListener("click", function () { confirmNick(randomNick()); });
+    $("nickConfirm").addEventListener("click", function () { confirmNick($("nickInput").value); });
+    $("nickInput").addEventListener("keydown", function (e) {
+      /* 한글 IME 조합 중 엔터는 조합 확정용이므로 제출하지 않는다 */
+      if (e.key === "Enter" && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); confirmNick(this.value); }
+    });
     $("nickInput").addEventListener("input", function () { $("nickError").textContent = ""; });
+    $("nickInput").addEventListener("compositionend", function () { $("nickError").textContent = ""; });
 
     $("howBtn").addEventListener("click", function () { sfxClick(); updateSoundUI(); openModal("howModal"); });
     $("bookBtn").addEventListener("click", function () { sfxClick(); renderBook(); openModal("bookModal"); });
@@ -2755,9 +2946,6 @@ window.PRESIDENT_DATA = (function () {
     $("skipVoteBtn").addEventListener("click", function () { sfxClick(); finishVote(); });
     $("unsealBtn").addEventListener("click", onUnseal);
 
-    $("trayLeft").addEventListener("click", function () { classify("left"); });
-    $("trayRight").addEventListener("click", function () { classify("right"); });
-    $("trayInvalid").addEventListener("click", function () { classify("invalid"); });
     $("fastBtn").addEventListener("click", function () { sfxClick(); toggleFast(); });
     $("instantBtn").addEventListener("click", function () { sfxClick(); instantFinish(); });
     $("toInaug").addEventListener("click", function () { sfxClick(); gotoInaug(); });
@@ -2777,9 +2965,15 @@ window.PRESIDENT_DATA = (function () {
   function init() {
     loadSave();
     renderPartyCards();
+    renderBallotRows();
+    renderTally();
+    renderTrays();
+    renderRegions();
     bindEvents();
     updateSoundUI();
     renderBook();
+    /* 첫 진입과 임기 종료 후: 후보 이름 입력 → 확정 → 정당 선택.
+       K_NICKC("1")는 이번 도전의 이름을 이미 정했다는 뜻이고, 퇴임식에서 풀린다. */
     var nick = sanitizeNick(storeGet(K_NICK) || "");
     var confirmed = storeGet(K_NICKC) === "1";
     if (nick && confirmed && !nickProblem(nick)) {
@@ -2798,7 +2992,11 @@ window.PRESIDENT_DATA = (function () {
     getParty: function () { return state.party; },
     getNickProblem: nickProblem,
     randomNick: randomNick,
-    COUNT_ORDER: COUNT_ORDER
+    getCountOrder: function () { return state.count ? state.count.order : ""; },
+    TOTAL_BALLOTS: TOTAL_BALLOTS,
+    TOTAL_VOTES: TOTAL_VOTES,
+    getRegions: function () { return REGIONS; },
+    getResult: function () { return state.result; }
   };
 
   init();
@@ -2850,6 +3048,17 @@ window.PRESIDENT_DATA = (function () {
     return { ok: !!res.ok, status: res.status, data: data };
   }
 
+  function partyKeys() {
+    try { return Object.keys(window.PRESIDENT_DATA.PARTIES); } catch (e) { return ["left", "right"]; }
+  }
+  function validParty(p) { return partyKeys().indexOf(p) >= 0 ? p : "left"; }
+  function partyNameOf(key) {
+    try {
+      var p = window.PRESIDENT_DATA.PARTIES[key];
+      if (p && p.name) return p.name;
+    } catch (e) {}
+    return key === "left" ? "좌파평등당" : (key === "right" ? "우파자유당" : (key === "center" ? "중도실용당" : key));
+  }
   function endingNameOf(id) {
     try {
       var list = window.PRESIDENT_DATA.ENDINGS;
@@ -2864,7 +3073,7 @@ window.PRESIDENT_DATA = (function () {
       var v = data[k];
       if (v && typeof v === "object" && typeof v.n === "string") {
         arr.push({
-          id: k, n: String(v.n).slice(0, 12), p: v.p === "left" ? "left" : "right",
+          id: k, n: String(v.n).slice(0, 12), p: validParty(v.p),
           s: Number(v.s) || 0, g: /^[SABCD]$/.test(String(v.g || "")) ? String(v.g) : "",
           e: String(v.e || ""), t: Number(v.t) || 0
         });
@@ -2890,10 +3099,16 @@ window.PRESIDENT_DATA = (function () {
     try {
       var cur = await fbReq("GET", LB_PATH + "/" + id);
       var best = cur.ok ? cur.data : null;
-      var put = false;
-      if (!best || typeof best !== "object" || (Number(best.s) || 0) < p.score) put = true;
-      if (put) {
-        var rec = { n: String(p.name).slice(0, 12), p: p.party === "left" ? "left" : "right", s: p.score, g: p.grade, e: p.ending, t: Date.now() };
+      var rec = { n: String(p.name).slice(0, 12), p: validParty(p.party), s: p.score, g: p.grade, e: p.ending, t: Date.now() };
+      var put = false, renamed = false;
+      if (!best || typeof best !== "object" || (Number(best.s) || 0) < p.score) {
+        put = true;
+      } else if (String(best.n || "") !== rec.n || validParty(best.p) !== rec.p) {
+        /* 최고 점수는 그대로 두고, 새 임기의 후보 이름·정당으로 랭킹 표시를 바꿔 등록한다. */
+        rec = { n: rec.n, p: rec.p, s: Number(best.s) || 0, g: String(best.g || rec.g), e: String(best.e || rec.e), t: Number(best.t) || rec.t };
+        renamed = true;
+      }
+      if (put || renamed) {
         var res = await fbReq("PUT", LB_PATH + "/" + id, rec);
         if (!res.ok) throw new Error("put " + res.status);
         best = rec;
@@ -2939,7 +3154,7 @@ window.PRESIDENT_DATA = (function () {
       top.forEach(function (r, i) {
         var mine = r.id === myId;
         var cls = "rank-row" + (mine ? " me" : "") + (i < 3 ? " top" + (i + 1) : "");
-        var pname = r.p === "left" ? "좌파평등당" : "우파자유당";
+        var pname = partyNameOf(r.p);
         var en = endingNameOf(r.e);
         html += '<div class="' + cls + '"><span class="rank-no">' + (i + 1) + '</span>' +
           '<span class="rank-name">' + esc(r.n) + '<small>' + pname + (en ? " · " + en : "") + '</small></span>' +
@@ -2989,10 +3204,15 @@ window.PRESIDENT_DATA = (function () {
     if (pendingSubmit) submitResult();
   }
 
-  function bind() {
-    var rb = $("rankBtn");
-    if (rb) rb.addEventListener("click", openRank);
-    var tabs = document.querySelectorAll(".rank-tab");
+  function buildTabs() {
+    var box = $("rankTabs");
+    if (!box) return;
+    var html = '<button id="rankTabAll" class="rank-tab on" type="button" data-filter="all">전체</button>';
+    partyKeys().forEach(function (k) {
+      html += '<button class="rank-tab" type="button" data-filter="' + k + '">' + esc(partyNameOf(k)) + '</button>';
+    });
+    box.innerHTML = html;
+    var tabs = box.querySelectorAll(".rank-tab");
     for (var i = 0; i < tabs.length; i++) {
       tabs[i].addEventListener("click", function () {
         rankFilter = this.getAttribute("data-filter") || "all";
@@ -3000,6 +3220,12 @@ window.PRESIDENT_DATA = (function () {
         renderRank();
       });
     }
+  }
+
+  function bind() {
+    buildTabs();
+    var rb = $("rankBtn");
+    if (rb) rb.addEventListener("click", openRank);
     var ref = $("rankRefreshBtn");
     if (ref) ref.addEventListener("click", function () { loadRank(); if (pendingSubmit) submitResult(); });
     document.addEventListener("click", function (e) {
