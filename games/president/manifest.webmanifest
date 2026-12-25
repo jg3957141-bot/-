@@ -1,0 +1,35 @@
+{
+  "id": "/-/games/president/",
+  "name": "내가 대통령이라면 — 가상 대통령 시뮬레이션",
+  "short_name": "내가 대통령이라면",
+  "description": "당일투표·수개표부터 취임식, 5장 국정 스토리까지! 모든 질문을 세 가지 선택지로 결재하는 한빛 공화국 가상 대통령 시뮬레이션 · S~D 등급, 엔딩 도감 8종, 실시간 랭킹",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4ecda",
+  "theme_color": "#15213b",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
