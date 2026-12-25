@@ -1021,6 +1021,127 @@ body[data-view="story"] .view{ min-height:0; }
 }
 .chapter-card{ min-height:0; overflow-y:auto; }
 
+/* ==========================================================================
+   v5 — 대통령 얼굴 15명 · 배우자 10명 선택 모달
+   ========================================================================== */
+.nick-card{ padding:14px 14px 13px; }
+.nick-emblem{ font-size:28px; }
+.nick-stepbar{ display:flex; justify-content:center; gap:6px; margin:2px 0 4px; }
+.nick-stepbar i{ width:24px; height:3px; border-radius:99px; background:#ddd0b1; }
+.nick-stepbar i.on{ background:#c1963c; }
+.nick-card h2{ margin:1px 0 4px; font-size:20px; }
+.nick-desc{ margin:3px 0 6px; font-size:11.5px; line-height:1.45; }
+.nick-input{ min-height:44px; font-size:16px; }
+.nick-error{ min-height:15px; margin:3px 0 0; font-size:11.5px; }
+.face-tabs{ display:flex; gap:5px; margin:2px 0 6px; }
+.face-tab{ flex:1 1 0; min-width:0; appearance:none; border:1.5px solid var(--line2); background:#f8f1e1; color:#4a4f63; border-radius:10px; padding:6px 2px; font-size:12px; font-weight:800; min-height:36px; white-space:nowrap; cursor:pointer; }
+.face-tab b{ font-family:var(--f-num); font-size:12px; color:#8a6a24; }
+.face-tab.on{ background:#1b2949; color:#f3d98d; border-color:#1b2949; }
+.face-tab.on b{ color:#f3d98d; }
+.face-grid{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:6px; max-height:min(286px, 36dvh); overflow-y:auto; padding:2px 3px 4px; -webkit-overflow-scrolling:touch; align-content:start; }
+.face-card{ position:relative; appearance:none; border:2px solid var(--line); background:#fffdf7; border-radius:12px; padding:0 0 4px; overflow:hidden; cursor:pointer; text-align:center; display:flex; flex-direction:column; min-width:0; }
+.face-card .fc-img{ display:block; width:100%; aspect-ratio:320/400; overflow:hidden; background:#e8dcc4; }
+.face-card .fc-img img{ width:100%; height:100%; display:block; object-fit:cover; object-position:50% 16%; }
+.face-card .fc-label{ display:block; font-size:10px; font-weight:800; color:#1c2744; padding:3px 2px 0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; letter-spacing:-.2px; }
+.face-card .fc-desc{ display:block; font-size:9px; font-weight:600; color:#7a7464; padding:0 2px 2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.face-card .fc-badge{ position:absolute; right:4px; top:4px; width:20px; height:20px; border-radius:50%; background:#c1963c; color:#fff8e2; font-size:12px; font-weight:900; display:none; align-items:center; justify-content:center; box-shadow:0 2px 5px rgba(0,0,0,.35); }
+.face-card.on{ border-color:#c1963c; box-shadow:0 0 0 2px rgba(193,150,60,.3); background:#fff9e8; }
+.face-card.on .fc-badge{ display:flex; }
+.face-card.on .fc-label{ color:#7a5610; }
+.spouse-picked{ display:flex; align-items:center; justify-content:center; gap:8px; font-size:12px; font-weight:800; color:#3a3f52; background:#f8f1e1; border:1px solid var(--line); border-radius:11px; padding:5px 8px; margin-bottom:6px; }
+.spouse-picked img{ width:30px; height:30px; border-radius:8px; object-fit:cover; object-position:50% 16%; border:1.5px solid #c1963c; }
+.spouse-picked .sp-arrow{ color:#a08a5c; font-weight:900; }
+.spouse-picked small{ display:block; font-size:9.5px; color:#7a7464; font-weight:700; }
+.spouse-grid{ max-height:none; overflow:visible; }
+.spouse-grid .fc-label{ font-size:11.5px; padding-top:4px; }
+.spouse-grid .fc-img{ aspect-ratio:320/390; }
+
+/* 취임식 — 중앙 연단의 주인공 대통령 */
+.cer-leader{ left:50%; transform:translateX(-50%); bottom:8px; z-index:3; }
+.cer-leader .cer-photo{ width:112px; height:146px; border-color:#f4d27e; filter:brightness(1.06) saturate(1.06);
+  box-shadow:0 12px 28px rgba(4,8,20,.6), 0 0 0 4px rgba(244,210,126,.4), 0 0 46px rgba(255,206,110,.72); }
+.cer-leader .cer-photo img{ object-position:50% 16%; }
+.cer-leader .cer-name{ font-size:11px; font-weight:900; color:#2b1f07; background:linear-gradient(180deg,#f6dd98,#dfb757); border:1px solid #8f6a1e; padding:3px 10px; box-shadow:0 3px 8px rgba(0,0,0,.4); }
+.ceremony[data-cer-step="2"] .cer-chief{ opacity:.55; }
+.ceremony[data-cer-step="3"] .cer-leader .cer-photo{ transform:scale(1.02); }
+.cer-twoshot{ display:flex; align-items:flex-end; justify-content:center; gap:12px; margin-top:1px; }
+.cer-shot{ display:flex; flex-direction:column; align-items:center; gap:2px; animation:plateIn .7s cubic-bezier(.2,1.3,.4,1) .4s both; }
+.cer-twoshot .fl-portrait{ width:60px; height:60px; border-radius:14px; }
+.cer-twoshot .fl-portrait img{ object-position:50% 16%; }
+.cer-shot-mark{ color:#e7c877; font-size:12px; padding-bottom:18px; opacity:.8; }
+.cer-rigged-ticker{ position:absolute; left:0; right:0; top:0; z-index:7; padding:4px 10px; font-size:10.5px; font-weight:800; letter-spacing:-.2px; color:#ffe1dc; background:linear-gradient(90deg, rgba(140,22,22,.94), rgba(90,14,20,.94)); border-bottom:1px solid rgba(255,160,150,.55); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.cer-rigged-ticker::before{ content:"● "; color:#ffb4a8; }
+.ceremony.rigged .cer-bg{ filter:saturate(.5) brightness(.72) contrast(1.08) hue-rotate(-14deg); }
+.ceremony.rigged .cer-bg::after{ background:linear-gradient(180deg, rgba(20,6,10,.5) 0%, rgba(30,8,12,.12) 30%, rgba(16,10,24,.3) 70%, #1c1626 100%); }
+.ceremony.rigged .cer-ui{ background:linear-gradient(180deg,#2a1d33 0%, #14101d 100%); }
+.ceremony.rigged .cer-ui .cer-kicker{ color:#f0a8a0; }
+
+/* 스토리 — 대통령 본인 화자: 둥근 메달리온 대신 선택한 실사 포트레이트 */
+.vn-actor[data-who="me"]{ height:68%; }
+.vn-actor[data-who="me"] .vn-frame{ aspect-ratio:3/4; border-radius:18px 18px 10px 10px; border-color:rgba(244,210,126,.8); box-shadow:0 12px 30px rgba(4,8,20,.55), 0 0 0 3px rgba(244,210,126,.26), 0 0 34px rgba(231,200,119,.3); }
+.vn-pres-photo{ object-position:50% 14%; }
+
+/* 개표 밤 · 선거 캠프 비밀 보고 */
+#view-camp{ padding:10px 12px calc(12px + env(safe-area-inset-bottom)); }
+.camp-stage{ position:relative; display:flex; flex-direction:column; gap:8px; padding:14px 12px 14px; border-radius:18px; overflow:hidden; color:#f4ead2;
+  background:radial-gradient(120% 80% at 50% 0%, #2a2a52 0%, #161630 52%, #0c0d1c 100%); box-shadow:0 8px 22px rgba(8,10,26,.4), inset 0 0 0 1px rgba(238,208,138,.28); }
+.camp-kicker{ font-size:10px; font-weight:800; letter-spacing:2px; color:#f0a8a0; text-align:center; }
+.camp-title{ font-family:var(--f-serif); font-size:20px; margin:0; text-align:center; letter-spacing:-.4px; color:#ffe9c2; }
+.camp-phone{ text-align:center; font-size:34px; line-height:1; filter:drop-shadow(0 0 14px rgba(255,120,90,.55)); animation:campRing 1.4s ease-in-out infinite; }
+@keyframes campRing{ 0%,100%{ transform:rotate(-6deg); } 50%{ transform:rotate(6deg); } }
+.camp-bubble{ background:rgba(8,10,24,.72); border:1px solid rgba(240,168,160,.4); border-radius:14px; padding:9px 11px; }
+.camp-who{ display:block; font-size:10.5px; font-weight:800; color:#f6b9ae; margin-bottom:2px; }
+.camp-bubble p{ margin:0; font-size:13px; line-height:1.6; color:#f6f1e2; word-break:keep-all; }
+.camp-sub{ margin:0; font-size:12px; color:#c7cbe0; line-height:1.5; text-align:center; word-break:keep-all; }
+.camp-choices{ display:flex; flex-direction:column; gap:6px; }
+.camp-choice{ width:100%; text-align:left; }
+.camp-react{ display:flex; flex-direction:column; gap:8px; }
+.camp-react p{ margin:0; background:rgba(8,10,24,.72); border:1px solid rgba(238,208,138,.32); border-radius:12px; padding:9px 11px; font-size:12.5px; line-height:1.6; color:#f6f1e2; word-break:keep-all; }
+.camp-news{ background:#f7f1e2; color:#1c1a18; border-radius:8px; padding:8px 11px; border-top:4px solid #1c1a18; }
+.camp-news b{ display:block; font-family:var(--f-serif); font-size:14px; line-height:1.3; }
+.camp-news span{ display:block; font-size:11px; color:#4a443c; margin-top:2px; line-height:1.45; }
+.camp-news em{ display:block; font-style:normal; font-size:9.5px; font-weight:900; letter-spacing:1.6px; color:#8e1f1a; margin-bottom:1px; }
+
+/* 특검 수사 · 체포·구속 (히든 루트) */
+#view-arrest{ padding:10px 12px calc(12px + env(safe-area-inset-bottom)); }
+.arrest-stage{ position:relative; display:flex; flex-direction:column; gap:9px; padding:12px; border-radius:18px; overflow:hidden; color:#f4ead2; min-height:520px;
+  background:radial-gradient(120% 90% at 50% 0%, #3a1e2a 0%, #1a1324 55%, #0b0a12 100%); box-shadow:0 8px 22px rgba(8,10,26,.45), inset 0 0 0 1px rgba(214,72,56,.4); }
+.arrest-bg{ position:absolute; inset:0; pointer-events:none; background:repeating-linear-gradient(115deg, transparent 0 26px, rgba(255,255,255,.025) 26px 28px), radial-gradient(80% 50% at 50% 100%, rgba(160,24,24,.34), transparent 70%); }
+.arrest-stage > *{ position:relative; z-index:1; }
+.arrest-kicker{ font-size:10px; letter-spacing:2px; font-weight:800; color:#ffb2a4; text-align:center; }
+.arrest-dots{ display:flex; justify-content:center; gap:5px; }
+.arrest-dots i{ width:22px; height:3px; border-radius:99px; background:rgba(255,178,164,.25); }
+.arrest-dots i.on{ background:#ff9b88; }
+.arrest-portrait{ align-self:center; position:relative; width:138px; aspect-ratio:3/4; border-radius:14px; overflow:hidden; border:2px solid rgba(255,170,150,.55); box-shadow:0 12px 30px rgba(0,0,0,.6), 0 0 30px rgba(200,40,30,.32); background:#140f1c; }
+.arrest-portrait img{ width:100%; height:100%; display:block; object-fit:cover; object-position:50% 16%; filter:brightness(.82) saturate(.72) contrast(1.08); }
+.arrest-portrait[data-mood="worried"] img{ filter:brightness(.76) saturate(.62) hue-rotate(-10deg); }
+.arrest-portrait[data-mood="serious"] img{ filter:contrast(1.14) brightness(.84) saturate(.78); }
+.arrest-mood{ position:absolute; left:6px; top:6px; font-size:9.5px; font-weight:800; padding:2px 7px; border-radius:99px; background:rgba(20,10,16,.7); color:#ffd7cf; border:1px solid rgba(255,170,150,.4); }
+.arrest-dialog{ background:rgba(8,8,16,.78); border:1px solid rgba(255,170,150,.38); border-radius:14px; padding:9px 11px; min-height:78px; }
+.arrest-name{ display:flex; align-items:baseline; gap:6px; margin-bottom:2px; }
+.arrest-name b{ font-family:var(--f-serif); font-size:13px; color:#ffd09a; }
+.arrest-name span{ font-size:10px; color:#b9a9bd; font-weight:700; }
+.arrest-dialog p{ margin:0; font-size:13px; line-height:1.6; color:#f7f0df; word-break:keep-all; }
+.arrest-warrant{ position:relative; background:linear-gradient(180deg,#fbf3df,#ecdfc4); color:#2a2416; border:2px solid #b18a36; border-radius:10px; padding:9px 12px 30px; text-align:center; box-shadow:0 8px 20px rgba(0,0,0,.5); }
+.aw-court{ font-size:10px; letter-spacing:2px; font-weight:800; color:#8f6a1e; }
+.aw-title{ font-family:var(--f-serif); font-size:22px; font-weight:900; letter-spacing:-.3px; margin:1px 0 2px; }
+.aw-no{ font-family:var(--f-num); font-size:11px; color:#6d5a2c; }
+.aw-detail{ margin:5px 0 0; font-size:11.5px; line-height:1.5; color:#3c3218; word-break:keep-all; }
+.arrest-stamp{ position:absolute; right:8px; bottom:6px; font-family:var(--f-serif); font-size:20px; font-weight:900; color:#b31c14; border:2.5px solid #b31c14; border-radius:8px; padding:2px 8px; transform:rotate(-8deg); opacity:.92; background:rgba(255,240,220,.55); animation:stampIn .5s cubic-bezier(.2,1.5,.4,1) both; }
+@keyframes stampIn{ 0%{ opacity:0; transform:rotate(-8deg) scale(2.6); } 100%{ opacity:.92; transform:rotate(-8deg) scale(1); } }
+.arrest-news{ background:#f7f1e2; color:#1c1a18; border-radius:8px; padding:8px 11px; border-top:4px solid #1c1a18; }
+.an-logo{ font-size:10px; letter-spacing:2px; font-weight:900; color:#8e1f1a; }
+.an-head{ font-family:var(--f-serif); font-size:16px; font-weight:900; line-height:1.3; margin-top:2px; }
+.an-sub{ font-size:11px; color:#4a443c; margin-top:2px; line-height:1.45; }
+.arrest-next{ width:100%; margin-top:auto; }
+
+/* 퇴임식 — 대통령 실사 + 배우자 공식 투샷 */
+.rs-pres{ display:flex; flex-direction:column; align-items:center; gap:2px; flex-shrink:0; }
+.rs-pres .rs-fl-pic{ width:46px; height:46px; border-radius:12px; }
+.rs-pres span{ font-size:10px; font-weight:700; color:#ffe9b8; white-space:nowrap; }
+.retire-stage.arrest-ending::before, .retire-stage.arrest-ending::after{ background:repeating-linear-gradient(90deg, rgba(30,30,42,.95) 0 6px, rgba(64,64,84,.95) 6px 11px); }
+.retire-stage.arrest-ending{ background:radial-gradient(120% 90% at 50% 0%, #3a1e2a 0%, #1b1626 55%, #0d0c14 100%); }
+
 /* 웹 PWA 전용 보강 */
 .end-rank-wrap{ display:flex; flex-direction:column; gap:8px; margin-top:2px; }
 .end-rank-wrap .rank-my{ margin-top:0; background:#f6eeda; border:1px solid #dcccab; border-radius:12px; padding:8px 10px; }
@@ -1133,7 +1254,54 @@ body[data-view="story"] .view{ min-height:0; }
       </div>
     </section>
 
-    <!-- ============ 4. 취임식 (시네마틱 3단계: 선서 → 영부인 귓속말·취임사 첫 마디 → 임기 명패) ============ -->
+    <!-- ============ 3.5 개표 밤 · 선거 캠프 비밀 보고 ============ -->
+    <section id="view-camp" class="view" aria-label="개표 밤 비밀 보고">
+      <div class="camp-stage" id="campStage">
+        <div class="camp-kicker" id="campKicker">개표 밤 · 선거 캠프 상황실</div>
+        <h2 class="camp-title" id="campTitle">집계에 이상 신호가 포착됐습니다</h2>
+        <div class="camp-phone" aria-hidden="true">📞</div>
+        <div class="camp-bubble">
+          <span class="camp-who" id="campWho">익명 제보 · 개표 상황실 관계자</span>
+          <p id="campLine">“개표 집계 일부에 이상이 포착됐습니다…”</p>
+        </div>
+        <p class="camp-sub" id="campSub"></p>
+        <div class="camp-choices" id="campChoices" role="group" aria-label="개표 밤 선택"></div>
+        <div class="camp-react" id="campReact" hidden>
+          <div class="camp-news" id="campNews" hidden></div>
+          <p id="campReactLine"></p>
+          <button id="campNext" class="btn gold big" type="button">취임식으로 ▶</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3.6 특검 수사 · 체포·구속 (히든 루트) ============ -->
+    <section id="view-arrest" class="view" aria-label="특검 수사 · 체포 구속">
+      <div class="arrest-stage" id="arrestStage" data-who="press">
+        <div class="arrest-bg" aria-hidden="true"></div>
+        <div class="arrest-kicker">한빛 특별검사팀 긴급 수사 · 긴급 속보</div>
+        <div class="arrest-dots" id="arrestDots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+        <div class="arrest-portrait"><img id="arrestPortraitImg" src="portraits/reporter.jpg" alt=""><span class="arrest-mood" id="arrestMood">진지</span></div>
+        <div class="arrest-dialog">
+          <div class="arrest-name"><b id="arrestName">문지우</b><span id="arrestRole"></span></div>
+          <p id="arrestLine"></p>
+        </div>
+        <div class="arrest-warrant" id="arrestWarrant" hidden>
+          <div class="aw-court" id="awCourt">한빛 중앙지방법원</div>
+          <div class="aw-title">체포·구속영장</div>
+          <div class="aw-no" id="awNo"></div>
+          <p class="aw-detail" id="awDetail"></p>
+          <div class="arrest-stamp" id="arrestStamp">⚖️ 구속</div>
+        </div>
+        <div class="arrest-news" id="arrestNews" hidden>
+          <div class="an-logo" id="anLogo">한빛일보 호외</div>
+          <div class="an-head" id="anHead"></div>
+          <div class="an-sub" id="anSub"></div>
+        </div>
+        <button id="arrestNext" class="btn gold big arrest-next" type="button">다음 ▶</button>
+      </div>
+    </section>
+
+    <!-- ============ 4. 취임식 (시네마틱 3단계: 선서 → 배우자 귓속말·취임사 첫 마디 → 임기 명패) ============ -->
     <section id="view-inaug" class="view" aria-label="취임식">
       <div class="ceremony" id="ceremony" data-cer-step="1">
         <div class="cer-stage" id="cerStage">
@@ -1261,11 +1429,16 @@ body[data-view="story"] .view{ min-height:0; }
               <div class="cer-photo"><img src="portraits/chief.jpg" alt=""></div>
               <span class="cer-name">비서실장 한정우</span>
             </div>
+            <div class="cer-person cer-leader" id="cerLeader">
+              <div class="cer-photo"><img id="cerLeaderImg" src="portraits/pres_2.jpg" alt=""></div>
+              <span class="cer-name" id="cerLeaderName">한빛민 대통령</span>
+            </div>
             <div class="cer-person cer-lady" id="cerLady">
-              <div class="cer-photo"><img src="portraits/firstlady.jpg" alt=""></div>
-              <span class="cer-name">영부인 서하윤</span>
+              <div class="cer-photo"><img id="cerLadyImg" src="portraits/firstlady.jpg" alt=""></div>
+              <span class="cer-name" id="cerLadyName">영부인 서하윤</span>
             </div>
           </div>
+          <div class="cer-rigged-ticker" id="cerRiggedTicker" hidden>한빛일보 단독 · 개표 집계 조작 의심 정황… 선관위 “확인 중”</div>
           <div class="cer-petals" id="cerPetals" aria-hidden="true"></div>
           <div class="cer-flash" id="cerFlash" aria-hidden="true"></div>
         </div>
@@ -1293,16 +1466,16 @@ body[data-view="story"] .view{ min-height:0; }
           <!-- Step 2 — 영부인 귓속말 & 취임사 첫 마디 3지선다 -->
           <div class="cer-step" id="cerStep2" hidden>
             <div class="cer-bubble lady">
-              <span class="cb-avatar"><img src="portraits/firstlady.jpg" alt=""></span>
+              <span class="cb-avatar"><img id="cerLadyAvatar" src="portraits/firstlady.jpg" alt=""></span>
               <div class="cb-body">
-                <div class="cb-name">서하윤 <span>영부인</span></div>
+                <div class="cb-name"><span id="cerLadyBubbleName" class="cb-nm">서하윤</span> <span id="cerLadyBubbleRole">영부인</span></div>
                 <p id="cerLadyLine">여보, 해냈어요. 저 수많은 박수 소리가… 이제 정말 시작이네요. 첫 마디, 어떻게 꺼낼까요?</p>
               </div>
             </div>
             <div class="cer-choices" id="cerChoices" role="group" aria-label="취임사 첫 마디 선택"></div>
           </div>
 
-          <!-- Step 3 — 임기 명패 & 공식 사진 -->
+          <!-- Step 3 — 임기 명패 & 공식 투샷 (대통령 + 배우자) -->
           <div class="cer-step" id="cerStep3" hidden>
             <div class="cer-plate-row">
               <div class="nameplate">
@@ -1310,9 +1483,16 @@ body[data-view="story"] .view{ min-height:0; }
                 <div class="np-top">한빛 공화국 대통령 집무실</div>
                 <div class="np-name"><span id="npName">한빛민</span> 대통령</div>
               </div>
-              <div class="cer-fl-badge">
+            </div>
+            <div class="cer-twoshot" id="cerTwoshot">
+              <div class="cer-shot">
+                <div class="fl-portrait cer-shot-p"><img class="photo-avatar" id="presPortraitInaug" src="portraits/pres_2.jpg" alt="대통령"></div>
+                <span class="fl-tag"><b id="presNameInaug">한빛민</b> 대통령</span>
+              </div>
+              <span class="cer-shot-mark" aria-hidden="true">✦</span>
+              <div class="cer-shot">
                 <div class="fl-portrait"><img class="photo-avatar" id="flPortraitInaug" src="portraits/firstlady.jpg" alt="영부인 서하윤"></div>
-                <span class="fl-tag">영부인 <b id="flNameInaug">서하윤</b></span>
+                <span class="fl-tag"><b id="flRoleInaug">영부인</b> <b id="flNameInaug">서하윤</b></span>
               </div>
             </div>
             <div class="cer-plate-party"><b id="inaugParty">중도실용당</b> 후보 · 제21대 한빛 공화국 대통령 당선</div>
@@ -1385,20 +1565,43 @@ body[data-view="story"] .view{ min-height:0; }
 
   <div id="toast" role="status" aria-live="polite"></div>
 
-  <!-- ============ 후보 이름 모달 (매 도전마다 새로 정한다) ============ -->
+  <!-- ============ 후보 이름 · 대통령 얼굴 · 배우자 선택 모달 ============ -->
   <div id="nickModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="nickTitle">
     <div class="modal-card nick-card">
       <div class="nick-emblem" aria-hidden="true">🏛️</div>
-      <h2 id="nickTitle">이번 임기 대통령 이름</h2>
-      <div class="nick-tip">🗳️ 새 임기마다 다른 이름으로 출마할 수 있어요!</div>
-      <p class="nick-desc">후보 이름 (2~3글자) — 취임식 명패, 퇴임식, 랭킹에 그대로 표시됩니다.</p>
-      <input id="nickInput" class="nick-input" type="text" maxlength="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="후보 이름 (2~3글자)" aria-label="후보 이름 (2~3글자)">
-      <div id="nickError" class="nick-error" role="alert"></div>
-      <div class="nick-row">
-        <button id="nickRandom" class="btn ghost" type="button">🎲 랜덤 추천</button>
-        <button id="nickSkip" class="btn ghost" type="button">건너뛰기(랜덤)</button>
+      <div class="nick-stepbar" aria-hidden="true"><i class="on"></i><i></i></div>
+
+      <!-- Step A: 이름 + 대통령 얼굴 15명 -->
+      <div id="nickStepA" class="nick-step">
+        <h2 id="nickTitle">이번 임기 대통령</h2>
+        <p class="nick-desc">후보 이름(2~3글자)과 취임식 연단에 설 <b>대통령 얼굴 15명</b> 중 한 명을 골라요.</p>
+        <input id="nickInput" class="nick-input" type="text" maxlength="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="후보 이름 (2~3글자)" aria-label="후보 이름 (2~3글자)">
+        <div id="nickError" class="nick-error" role="alert"></div>
+        <div class="face-tabs" id="faceTabs" role="tablist" aria-label="대통령 얼굴 성별 필터">
+          <button type="button" class="face-tab on" data-g="all" role="tab" aria-selected="true">전체 <b>15</b></button>
+          <button type="button" class="face-tab" data-g="m" role="tab" aria-selected="false">남성 <b>8</b></button>
+          <button type="button" class="face-tab" data-g="f" role="tab" aria-selected="false">여성 <b>7</b></button>
+        </div>
+        <div class="face-grid" id="faceGrid" role="radiogroup" aria-label="대통령 얼굴 선택"></div>
+        <div class="nick-row">
+          <button id="nickRandom" class="btn ghost" type="button">🎲 랜덤 추천</button>
+          <button id="nickSkip" class="btn ghost" type="button">건너뛰기(랜덤)</button>
+        </div>
+        <button id="nickNext" class="btn gold big" type="button">다음: 배우자 선택 →</button>
       </div>
-      <button id="nickConfirm" class="btn gold big" type="button">이 이름으로 출마하기</button>
+
+      <!-- Step B: 배우자 5명 (대통령 성별에 맞춰 자동 전환) -->
+      <div id="nickStepB" class="nick-step" hidden>
+        <h2 id="spouseTitle">영부인(아내) 5명</h2>
+        <p class="nick-desc" id="spouseSub">선택한 대통령과 함께 취임식·관저·퇴임식을 함께할 배우자예요.</p>
+        <div class="spouse-picked" id="spousePicked"></div>
+        <div class="face-grid spouse-grid" id="spouseGrid" role="radiogroup" aria-label="배우자 선택"></div>
+        <div class="nick-row">
+          <button id="spouseBack" class="btn ghost" type="button">← 대통령 다시 고르기</button>
+          <button id="spouseRandom" class="btn ghost" type="button">🎲 랜덤</button>
+        </div>
+        <button id="spouseConfirm" class="btn gold big" type="button">이 부부로 출마하기!</button>
+      </div>
     </div>
   </div>
 
@@ -1410,7 +1613,7 @@ body[data-view="story"] .view{ min-height:0; }
       <div class="how-steps">
         <div class="how-step"><span class="how-no">1</span><div><b>당일투표</b><p>아침 6시부터 저녁 6시까지, 투명 투표함에 한 표씩 차오릅니다.</p></div></div>
         <div class="how-step"><span class="how-no">2</span><div><b>수개표</b><p>대표 표본 100장(1장 ≈ 44.1만 표 환산, 총 투표 44,133,617표)을 한 장씩 펼쳐 보고, 3개 정당·무효표 트레이로 직접 분류합니다.</p></div></div>
-        <div class="how-step"><span class="how-no">3</span><div><b>취임식</b><p>당선 확정 후 봄 햇살의 취임식 광장에서 <b>취임 선서</b> → 영부인 서하윤의 귓속말과 <b>취임사 첫 마디</b> 선택 → <b>임기 명패</b> 순서로 진행됩니다.</p></div></div>
+        <div class="how-step"><span class="how-no">3</span><div><b>취임식</b><p>당선 확정 후 봄 햇살의 취임식 광장에서 <b>취임 선서</b> → 배우자의 귓속말과 <b>취임사 첫 마디</b> 선택 → <b>임기 명패</b> 순서로 진행됩니다.</p></div></div>
         <div class="how-step"><span class="how-no">4</span><div><b>드라마형 5장 스토리</b><p>취임 첫 100일부터 마지막 해까지 17~18개 장면. 대화창을 탭해 대사를 넘기고, 대통령의 한마디를 세 가지 중에서 고릅니다.</p></div></div>
       </div>
       <div class="how-box" style="background:#eef4fb;border-color:#b9cfe6">
@@ -1418,8 +1621,8 @@ body[data-view="story"] .view{ min-height:0; }
         <p>이름 확정부터 스토리 장면·대사·수개표 도중까지 <b>자동 저장</b>돼요. 앱을 나갔다 다시 열어도 ‘진행 중인 임기가 있어요!’에서 <b>▶ 이어서 하기</b>로 그 자리부터 계속할 수 있어요.</p>
       </div>
       <div class="how-box">
-        <b>새 도전마다 후보 이름을 새로!</b>
-        <p>임기를 마치고 <b>다시 출마하기</b>를 누르면 <b>2~3글자 후보 이름</b>을 새로 정해 새 임기를 시작할 수 있어요. 새 도전마다 후보 이름을 새로 정할 수 있어요!</p>
+        <b>새 도전마다 후보 이름·대통령 얼굴·배우자를 새로!</b>
+        <p>임기를 마치고 <b>다시 출마하기</b>를 누르면 <b>2~3글자 후보 이름</b>과 <b>대통령 얼굴 15명</b>, <b>배우자 10명</b>을 새로 정해 새 임기를 시작할 수 있어요. 개표 결과도 매번 달라집니다!</p>
       </div>
       <div class="how-box">
         <b>4대 국정 지표</b>
@@ -1456,7 +1659,7 @@ body[data-view="story"] .view{ min-height:0; }
   <div id="bookModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="bookTitle">
     <div class="modal-card">
       <button class="modal-close" data-close="bookModal" type="button" aria-label="닫기">✕</button>
-      <h2 id="bookTitle" class="modal-title">📖 엔딩 도감 <span id="bookCount" class="book-count">0 / 8</span></h2>
+      <h2 id="bookTitle" class="modal-title">📖 엔딩 도감 <span id="bookCount" class="book-count">0 / 9</span></h2>
       <div class="book-grid" id="bookGrid"></div>
       <div class="book-note">임기를 마치면 엔딩이 하나씩 도감에 영구 저장됩니다.</div>
     </div>
@@ -1604,6 +1807,91 @@ window.PRESIDENT_DATA = (function () {
     ]
   };
 
+  /* ======================================================================
+     선택 가능한 대통령 얼굴 15명 (남성 8 · 여성 7) — 100% 가상 실사 드라마 캐릭터
+     ====================================================================== */
+  var PRES_FACES = [
+    { id: "pres_1", gender: "m", label: "청년 개혁", desc: "30대 중반 · 또렷한 열정", img: "portraits/pres_1.jpg" },
+    { id: "pres_2", gender: "m", label: "부드러운 소통", desc: "40대 초반 · 온화한 미소", img: "portraits/pres_2.jpg" },
+    { id: "pres_3", gender: "m", label: "스마트 전략", desc: "40대 후반 · 은테 안경", img: "portraits/pres_3.jpg" },
+    { id: "pres_4", gender: "m", label: "카리스마 결단", desc: "50대 초반 · 묵직한 눈빛", img: "portraits/pres_4.jpg" },
+    { id: "pres_5", gender: "m", label: "민생 현장", desc: "50대 중반 · 따뜻한 노타이", img: "portraits/pres_5.jpg" },
+    { id: "pres_6", gender: "m", label: "경륜 원로", desc: "50대 후반 · 은발 클래식", img: "portraits/pres_6.jpg" },
+    { id: "pres_7", gender: "m", label: "강직한 원칙", desc: "40대 중반 · 반듯한 차콜", img: "portraits/pres_7.jpg" },
+    { id: "pres_8", gender: "m", label: "인자한 통합", desc: "60대 초반 · 부드러운 안경", img: "portraits/pres_8.jpg" },
+    { id: "pres_9", gender: "f", label: "미래 혁신", desc: "30대 중반 · 또렷한 패기", img: "portraits/pres_9.jpg" },
+    { id: "pres_10", gender: "f", label: "지적인 실용", desc: "40대 초반 · 깔끔한 단발", img: "portraits/pres_10.jpg" },
+    { id: "pres_11", gender: "f", label: "따뜻한 공감", desc: "40대 후반 · 온화한 미소", img: "portraits/pres_11.jpg" },
+    { id: "pres_12", gender: "f", label: "카리스마 리더", desc: "50대 초반 · 단호한 품격", img: "portraits/pres_12.jpg" },
+    { id: "pres_13", gender: "f", label: "원칙 수호", desc: "50대 중반 · 금테 안경", img: "portraits/pres_13.jpg" },
+    { id: "pres_14", gender: "f", label: "신뢰의 경륜", desc: "50대 후반 · 우아한 숏컷", img: "portraits/pres_14.jpg" },
+    { id: "pres_15", gender: "f", label: "품격 통합", desc: "60대 초반 · 단아한 인상", img: "portraits/pres_15.jpg" }
+  ];
+  var DEFAULT_FACE = "pres_2";
+
+  /* ======================================================================
+     선택 가능한 배우자 10명 — 남성 대통령이면 영부인(아내) 5명, 여성 대통령이면 부군(남편) 5명
+     ====================================================================== */
+  var SPOUSES = [
+    { id: "spouse_f1", gender: "f", name: "서하윤", roleShort: "영부인", role: "대통령 배우자 · 영부인", label: "온화한 품격", desc: "모던 한복 · 온화한 미소", img: "portraits/firstlady.jpg" },
+    { id: "spouse_f2", gender: "f", name: "한수연", roleShort: "영부인", role: "대통령 배우자 · 영부인", label: "세련된 외교형", desc: "아이보리 정장 · 단정한 업스타일", img: "portraits/spouse_f2.jpg" },
+    { id: "spouse_f3", gender: "f", name: "이채아", roleShort: "영부인", role: "대통령 배우자 · 영부인", label: "친근한 이웃형", desc: "크림 니트 · 밝은 미소", img: "portraits/spouse_f3.jpg" },
+    { id: "spouse_f4", gender: "f", name: "윤정민", roleShort: "영부인", role: "대통령 배우자 · 영부인", label: "지적인 전문가형", desc: "차콜 재킷 · 얇은 안경", img: "portraits/spouse_f4.jpg" },
+    { id: "spouse_f5", gender: "f", name: "문소희", roleShort: "영부인", role: "대통령 배우자 · 영부인", label: "경륜의 품격형", desc: "네이비 수트 · 우아한 숏컷", img: "portraits/spouse_f5.jpg" },
+    { id: "spouse_m1", gender: "m", name: "서지훈", roleShort: "부군", role: "대통령 배우자 · 부군", label: "다정한 듬직함", desc: "베이지 블레이저 · 따뜻한 미소", img: "portraits/spouse_m1.jpg" },
+    { id: "spouse_m2", gender: "m", name: "이도윤", roleShort: "부군", role: "대통령 배우자 · 부군", label: "지적인 교수형", desc: "네이비 정장 · 은테 안경", img: "portraits/spouse_m2.jpg" },
+    { id: "spouse_m3", gender: "m", name: "박준서", roleShort: "부군", role: "대통령 배우자 · 부군", label: "따뜻한 미소", desc: "니트 재킷 · 밝은 셔츠", img: "portraits/spouse_m3.jpg" },
+    { id: "spouse_m4", gender: "m", name: "조현성", roleShort: "부군", role: "대통령 배우자 · 부군", label: "차분한 듬직함", desc: "차콜 수트 · 뿔테 안경", img: "portraits/spouse_m4.jpg" },
+    { id: "spouse_m5", gender: "m", name: "강태준", roleShort: "부군", role: "대통령 배우자 · 부군", label: "중후한 포근함", desc: "트위드 재킷 · 은빛 헤어", img: "portraits/spouse_m5.jpg" }
+  ];
+
+  /* ======================================================================
+     개표 밤 비밀 보고 — 정직한 재검표 vs 은폐(부정선거 히든 루트)
+     ====================================================================== */
+  var CAMP = {
+    kicker: "개표 밤 · 선거 캠프 상황실",
+    title: "집계에 이상 신호가 포착됐습니다",
+    who: "익명 제보 · 개표 상황실 관계자",
+    line: "“개표 집계 일부에 이상이 포착됐습니다… 이대로 조용히 덮으면 확실히 당선입니다.”",
+    sub: "한빛일보에 제보가 들어오기 전에, 당신은 어떻게 하시겠습니까?",
+    choices: [
+      {
+        key: "honest", rigged: false, say: "“당장 선관위에 전수 공개하고 정직하게 재검표받겠습니다.”",
+        tag: "정직 · 클린 당선", hint: "여론 +3 · 의회 +2", eff: { app: 3, par: 2, eco: 0, sec: 0 },
+        react: "캠프 관계자들이 술렁였지만, 당신의 목소리는 단호했습니다. 당신은 밤새 투명하게 집계를 공개하고, 떳떳하게 취임식에 섭니다."
+      },
+      {
+        key: "audit", rigged: false, say: "“법정 절차대로 독립 감사단 확인을 기다리겠습니다.”",
+        tag: "원칙 · 클린 당선", hint: "안보 +2 · 의회 +2", eff: { app: 1, par: 2, sec: 2, eco: 0 },
+        react: "독립 감사단이 밤새 집계를 대조했습니다. 의혹은 깨끗이 해소됐고, 당신은 당당하게 취임식을 맞습니다."
+      },
+      {
+        key: "cover", rigged: true, say: "“……눈 한 번 감고, 이번만 넘깁시다.”",
+        tag: "은폐 · 위험한 선택", hint: "당선 확정 · 그러나…", eff: { app: 0, par: 0, eco: 0, sec: 0 },
+        react: "집계 서버가 조용히 닫혔습니다. 한빛일보 1면 구석에 작은 의혹 기사가 실렸지만, 아직 아무도 주목하지 않았습니다."
+      }
+    ]
+  };
+
+  /* ======================================================================
+     부정선거 히든 루트 — 한빛 특별검사팀 긴급 수사 (폭로 → 체포·구속)
+     ====================================================================== */
+  var ARREST = {
+    kicker: "한빛 특별검사팀 긴급 수사 · 긴급 속보",
+    news: { logo: "한빛일보 호외", headline: "대선 집계 조작 지시 녹취 폭로", sub: "특별검사팀, 청와대 집무실 압수수색… 법원 체포·구속영장 발부" },
+    beats: [
+      { who: "press", mood: "serious", line: "긴급 속보입니다! 지난 대선 집계 조작 지시 녹취가 폭로됐습니다!" },
+      { who: "spouse", mood: "worried", line: "여보… 이게 정말 당신이 한 일이에요…? 국민들이… 나를 어떻게 봐야 하죠…?" },
+      { who: "chief", mood: "worried", line: "대통령님… 법원에서 체포·구속영장이 발부됐습니다." },
+      { who: "pres", mood: "serious", line: "……모두 내 선택이었습니다. 법의 심판을 받겠습니다." }
+    ],
+    warrant: {
+      title: "체포·구속영장", court: "한빛 중앙지방법원", no: "2026-형제 4789호",
+      detail: "피의자 {name} 대통령 · 직권남용 및 공직선거법 위반(집계 조작) · 증거인멸 및 도주 우려"
+    },
+    stamp: "구속"
+  };
+
   /* 시네마틱 취임식 3단계 — 선서 → 영부인 귓속말·취임사 첫 마디 3지선다 → 임기 명패 */
   var INAUG = {
     chiefLine: "국민 여러분, 제21대 한빛 공화국 {name} 대통령의 취임 선서가 있겠습니다.",
@@ -1630,7 +1918,8 @@ window.PRESIDENT_DATA = (function () {
     { id: "coop", icon: "🕊️", name: "협치의 달인", desc: "야당과 국회를 끊임없이 설득했어요. 대화로 법을 만들고, 대화로 예산을 지켜낸 임기입니다." },
     { id: "crisis", icon: "🔥", name: "위기를 넘긴 결단가", desc: "위기가 왔을 때 흔들리지 않고 헌법과 국민 곁을 지켰어요. 가장 어두운 밤을 지나 새벽을 열었습니다." },
     { id: "pioneer", icon: "🧭", name: "논쟁 속의 개척자", desc: "누구도 가 보지 않은 길을 먼저 걸었어요. 논쟁은 많았지만, 나라는 한 걸음 앞으로 나아갔습니다." },
-    { id: "lesson", icon: "📚", name: "교훈을 남긴 임기", desc: "부족함이 있었지만, 그 실수는 다음 임기의 거울이 됩니다. 역사는 냉정하게, 그러나 끝까지 임기를 기록했습니다." }
+    { id: "lesson", icon: "📚", name: "교훈을 남긴 임기", desc: "부족함이 있었지만, 그 실수는 다음 임기의 거울이 됩니다. 역사는 냉정하게, 그러나 끝까지 임기를 기록했습니다." },
+    { id: "arrest", icon: "⚖️", name: "법의 심판 (부정선거 · 구속)", desc: "부정선거로 얻은 권좌는 오래가지 못했습니다. 집계 조작 지시 녹취가 폭로되고 특검 수사 끝에 체포·구속된 임기 — 역사는 이 일을 오래 기억할 것입니다." }
   ];
 
   /* 대사 한 줄 헬퍼: B(화자, 표정, 대사, 조건flags) */
@@ -1864,6 +2153,7 @@ window.PRESIDENT_DATA = (function () {
         B("press", "serious", "대통령님, 첫 질문부터 가겠습니다. ‘인사 검증 논란’ — 후보자를 다시 검증해야 한다는 목소리가 높습니다."),
         B("press", "worried", "방금 후보자 한 분이 언론 보도와 다른 이력을 제출하셨습니다. 오늘 답변 태도가 앞으로 5년, 언론과의 관계를 정합니다."),
         B("chief", "worried", "대통령님, 취재진 뒤에 플래시가 이미 터지고 있습니다. 짧게, 그러나 분명하게 가시죠."),
+        B("press", "worried", "대통령님, 마지막으로… 개표 집계 관련 익명 제보가 한빛일보에 들어왔습니다. 사실입니까?", { riggedElection: true }),
         B("me", "neutral", "첫 질문에 무엇을 보여 줄까. 방어인가, 솔직함인가.")
       ],
       choices: [
@@ -2194,7 +2484,7 @@ window.PRESIDENT_DATA = (function () {
         B("firstlady", "worried", "바우처 얘기, 거리에서 ‘속 빈 대책’이라는 말도 들었어요. 마음이 쓰였어요.", { marketPromise: "voucher" }),
         B("firstlady", "neutral", "추경한다는 뉴스에 상인분들이 좋아하시던데… 국회랑은 싸우지 마세요.", { budgetChoice: "appeal" }),
         B("firstlady", "smile", "그래서… 나, 어떤 영부인이 되면 좋을까요? 당신 마음부터 들려줘요."),
-        B("me", "neutral", "이 사람 앞에서는 대통령이 아니라 남편이어야 하는데.")
+        B("me", "neutral", "이 사람 앞에서는 대통령이 아니라 그저 남편이어야 하는데.")
       ],
       choices: [
         {
@@ -2643,6 +2933,11 @@ window.PRESIDENT_DATA = (function () {
     SCENES: SCENES,
     SCORE: SCORE,
     FIRST_LADY: FIRST_LADY,
+    PRES_FACES: PRES_FACES,
+    DEFAULT_FACE: DEFAULT_FACE,
+    SPOUSES: SPOUSES,
+    CAMP: CAMP,
+    ARREST: ARREST,
     INAUG: INAUG,
     NICK: {
       MIN: 2, MAX: 3,
@@ -2674,9 +2969,67 @@ window.PRESIDENT_DATA = (function () {
   var K_NICKC = "president_nick_confirmed";
   var K_PID = "president_player_id";
   var K_RUN = "president_run_v1";
+  var K_AVATAR = "president_avatar";
+  var K_SPOUSE = "president_spouse";
   var ENDING_IDS = D.ENDINGS.map(function (e) { return e.id; });
   var PARTY_KEYS = Object.keys(D.PARTIES);
-  var BALLOT_PLAN = { A: 39, B: 35, C: 22, X: 4 }; /* 100장: A=플레이어 당 39, B=차순위 35, C=3위 22, X=무효 4 */
+  var BALLOT_PLAN = { A: 39, B: 35, C: 22, X: 4 }; /* 기본값(v4 호환) — 실제 개표는 매 판 랜덤 프리셋으로 생성한다 */
+  /* 매 출마마다 달라지는 개표 결과 프리셋 — 플레이어 당(A)이 항상 1위, 100장 합계 정확히 100장 */
+  var VOTE_PRESETS = [
+    { key: "photo", name: "초박빙 신승", tail: "초박빙 접전 끝에 당선이 확정되었습니다.", plan: { A: 37, B: 36, C: 23, X: 4 } },
+    { key: "threeway", name: "3파전 접전", tail: "세 당이 치고받은 3파전 끝에 당선이 확정되었습니다.", plan: { A: 35, B: 33, C: 29, X: 3 } },
+    { key: "steady", name: "안정 승리", tail: "여유 있는 승리로 당선이 확정되었습니다.", plan: { A: 43, B: 32, C: 21, X: 4 } },
+    { key: "landslide", name: "압승", tail: "압도적인 지지 속에 당선이 확정되었습니다.", plan: { A: 51, B: 27, C: 18, X: 4 } },
+    { key: "invalid", name: "무효표 변수", tail: "무효표가 변수가 된 박빙 승부 끝에 당선이 확정되었습니다.", plan: { A: 38, B: 35, C: 22, X: 5 } }
+  ];
+  function votePresetByKey(key) {
+    for (var i = 0; i < VOTE_PRESETS.length; i++) if (VOTE_PRESETS[i].key === key) return VOTE_PRESETS[i];
+    return null;
+  }
+  function randomVotePreset() {
+    return VOTE_PRESETS[Math.floor(Math.random() * VOTE_PRESETS.length)];
+  }
+
+  /* ---------- 대통령 얼굴 · 배우자 헬퍼 ---------- */
+  function faceById(id) {
+    var list = D.PRES_FACES || [];
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+  function spouseById(id) {
+    var list = D.SPOUSES || [];
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+  function validFaceId(id) { return faceById(id) ? id : null; }
+  function faceGender(id) { var f = faceById(id); return f ? f.gender : "m"; }
+  function isFemalePres(id) { return faceGender(id || state.avatar) === "f"; }
+  function defaultSpouseIdFor(avatarId) { return isFemalePres(avatarId) ? "spouse_m1" : "spouse_f1"; }
+  function validSpouseFor(avatarId, spouseId) {
+    var s = spouseById(spouseId);
+    if (!s) return null;
+    var want = isFemalePres(avatarId) ? "m" : "f";
+    return s.gender === want ? s.id : null;
+  }
+  function currentFace() {
+    return faceById(state.avatar) || faceById(D.DEFAULT_FACE) || (D.PRES_FACES && D.PRES_FACES[0]);
+  }
+  function currentSpouse() {
+    var av = currentFace().id;
+    var s = spouseById(state.spouseId);
+    if (!s || !validSpouseFor(av, s.id)) s = spouseById(defaultSpouseIdFor(av));
+    return s || (D.SPOUSES && D.SPOUSES[0]);
+  }
+  /* 선택한 배우자에 맞춰 대사·뉴스·초상의 이름·호칭을 치환한다 (영부인 ↔ 부군, 서하윤 → 선택한 배우자 이름) */
+  function loc(text) {
+    if (text == null) return "";
+    var sp = currentSpouse();
+    var s = String(text);
+    s = s.replace(/서하윤/g, sp.name);
+    s = s.replace(/영부인/g, sp.roleShort);
+    s = s.replace(/그저 남편이어야/g, sp.gender === "f" ? "그저 남편이어야" : "그저 아내여야");
+    return s;
+  }
   var TOTAL_BALLOTS = 100;
   var TOTAL_VOTES = 44133617; /* 국내 유권자 44,133,617명 × 투표율 100.0% = 총 투표 44,133,617표 (외국인·재외국민 제외) */
   var TURNOUT_FINAL = 100.0;
@@ -2723,6 +3076,8 @@ window.PRESIDENT_DATA = (function () {
   var state = {
     view: "boot",
     nick: "",
+    avatar: D.DEFAULT_FACE || "pres_2",
+    spouseId: null,
     party: null,
     stats: null,
     tags: null,
@@ -2744,6 +3099,9 @@ window.PRESIDENT_DATA = (function () {
     runPhase: null,
     voteDone: false,
     inaugStep: 1,
+    ballotPlan: null,
+    planKey: null,
+    arrestBeat: 0,
     pendingRun: null,
     restoring: false
   };
@@ -2796,6 +3154,12 @@ window.PRESIDENT_DATA = (function () {
     var seq = [[523, 0], [659, 0.1], [784, 0.2], [1047, 0.32]];
     for (var i = 0; i < seq.length; i++) beep(seq[i][0], 0.18, "triangle", 0.08, seq[i][1]);
   }
+  /* 개표 밤 은폐 루트 — 낮게 깔리는 불안한 현악 같은 톤 */
+  function sfxOminous() {
+    var seq = [[196, 0], [185, 0.22], [147, 0.5], [110, 0.86]];
+    for (var i = 0; i < seq.length; i++) beep(seq[i][0], 0.5, "sawtooth", 0.028, seq[i][1], seq[i][0] * 0.86);
+    beep(73, 1.1, "sine", 0.06, 0);
+  }
   /* 취임 선서 순간 — 관중 함성(노이즈 버스트) + 금빛 팡파르 */
   function sfxCheer() {
     var c = audioCtx();
@@ -2832,9 +3196,11 @@ window.PRESIDENT_DATA = (function () {
     var inReact = vn.phase === "react";
     var inNews = vn.phase === "news";
     return {
-      v: 1,
+      v: 2,
       phase: state.runPhase || "party",
       nick: state.nick,
+      avatar: state.avatar,
+      spouseId: currentSpouse().id,
       party: state.party,
       voteDone: !!state.voteDone,
       inaugStep: state.inaugStep || 1,
@@ -2842,6 +3208,9 @@ window.PRESIDENT_DATA = (function () {
         order: c.order, idx: c.idx, counts: c.counts, invalid: c.invalid,
         fast: !!c.fast, done: !!c.done
       } : null,
+      plan: state.ballotPlan ? JSON.parse(JSON.stringify(state.ballotPlan)) : null,
+      planKey: state.planKey || null,
+      arrestBeat: Number(state.arrestBeat) || 0,
       result: state.result || null,
       chapter: state.chapter,
       sceneId: state.currentSceneId,
@@ -2872,7 +3241,7 @@ window.PRESIDENT_DATA = (function () {
   }
   function runValid(r) {
     if (!r || typeof r !== "object") return false;
-    if (["party", "vote", "count", "result", "inaug", "chapter", "story"].indexOf(r.phase) < 0) return false;
+    if (["party", "vote", "count", "result", "camp", "inaug", "chapter", "story", "arrest"].indexOf(r.phase) < 0) return false;
     if (typeof r.nick !== "string" || nickProblem(r.nick)) return false;
     if (r.phase !== "party" && PARTY_KEYS.indexOf(r.party) < 0) return false;
     if (r.phase === "count" || r.phase === "result") {
@@ -2890,6 +3259,8 @@ window.PRESIDENT_DATA = (function () {
     else if (r.phase === "vote") detail = r.voteDone ? "당일투표 마감 · 봉인 해제 대기" : "당일투표 진행 중";
     else if (r.phase === "count") detail = "수개표 " + Math.min(TOTAL_BALLOTS, Number(r.count && r.count.idx) || 0) + " / " + TOTAL_BALLOTS;
     else if (r.phase === "result") detail = "당선 확정 · 취임식 대기";
+    else if (r.phase === "camp") detail = (r.flags && r.flags.campChoice) ? "개표 밤 비밀 보고 완료 · 취임식 대기" : "개표 밤 · 캠프 상황실 비밀 보고";
+    else if (r.phase === "arrest") detail = "한빛 특검 수사 · 체포·구속 절차";
     else if (r.phase === "inaug") {
       var istep = Number(r.inaugStep) || 1;
       detail = istep === 1 ? "취임식 · 취임 선서 대기" : istep === 2 ? "취임식 · 취임사 첫 마디 선택" : "취임식 · 임기 명패";
@@ -2932,6 +3303,8 @@ window.PRESIDENT_DATA = (function () {
     state.runPhase = null;
     resetRun();
     state.nick = "";
+    state.avatar = validFaceId(storeGet(K_AVATAR)) || D.DEFAULT_FACE || "pres_2";
+    state.spouseId = validSpouseFor(state.avatar, storeGet(K_SPOUSE)) || defaultSpouseIdFor(state.avatar);
     storeSet(K_NICKC, "0");
     updateNickChip();
     gotoParty();
@@ -2941,6 +3314,17 @@ window.PRESIDENT_DATA = (function () {
     state.restoring = true;
     try {
       state.nick = r.nick; state.party = r.party || null; applyParty(state.party);
+      state.avatar = validFaceId(r.avatar) || D.DEFAULT_FACE || "pres_2";
+      state.spouseId = validSpouseFor(state.avatar, r.spouseId) || defaultSpouseIdFor(state.avatar);
+      if (r.plan && typeof r.plan === "object") {
+        state.ballotPlan = { A: Number(r.plan.A) || 0, B: Number(r.plan.B) || 0, C: Number(r.plan.C) || 0, X: Number(r.plan.X) || 0 };
+        state.planKey = r.planKey || null;
+      } else {
+        var pre = votePresetByKey(r.planKey);
+        state.ballotPlan = pre ? JSON.parse(JSON.stringify(pre.plan)) : null;
+        state.planKey = pre ? pre.key : null;
+      }
+      state.arrestBeat = Math.max(0, Number(r.arrestBeat) || 0);
       state.stats = r.stats ? { app: Number(r.stats.app), eco: Number(r.stats.eco), sec: Number(r.stats.sec), par: Number(r.stats.par) } : cloneStats();
       state.tags = r.tags ? JSON.parse(JSON.stringify(r.tags)) : cloneTags();
       state.flags = r.flags ? JSON.parse(JSON.stringify(r.flags)) : {};
@@ -2959,9 +3343,11 @@ window.PRESIDENT_DATA = (function () {
       if (r.phase === "vote") { restoreVote(r); return; }
       if (r.phase === "count") { restoreCount(r); return; }
       if (r.phase === "result") { restoreResult(r); return; }
+      if (r.phase === "camp") { gotoCamp(true); return; }
       if (r.phase === "inaug") { gotoInaug(); return; }
       if (r.phase === "chapter") { enterChapter(Number(r.chapter) || 0); return; }
       if (r.phase === "story") { showScene(r.sceneId, { restore: r }); return; }
+      if (r.phase === "arrest") { gotoArrest(state.arrestBeat, true); return; }
     } finally { state.restoring = false; }
   }
 
@@ -2996,33 +3382,140 @@ window.PRESIDENT_DATA = (function () {
     }
     return "한빛민";
   }
+  /* ---------- 후보 이름 + 대통령 얼굴 15명 + 배우자 10명 (2스텝 모달) ---------- */
+  var pick = { step: 1, face: D.DEFAULT_FACE || "pres_2", spouse: "spouse_f1", filter: "all" };
+
+  function renderFaceGrid() {
+    var box = $("faceGrid");
+    if (!box) return;
+    var list = (D.PRES_FACES || []).filter(function (f) { return pick.filter === "all" || f.gender === pick.filter; });
+    var html = "";
+    list.forEach(function (f) {
+      var on = f.id === pick.face;
+      html += '<button type="button" class="face-card' + (on ? " on" : "") + '" data-face="' + f.id + '" role="radio" aria-checked="' + (on ? "true" : "false") + '" aria-label="' + f.label + ' · ' + f.desc + '">' +
+        '<span class="fc-img"><img src="' + f.img + '" alt="' + f.label + '" loading="lazy"></span>' +
+        '<span class="fc-badge" aria-hidden="true">✓</span>' +
+        '<span class="fc-label">' + f.label + '</span>' +
+        '<span class="fc-desc">' + f.desc + '</span>' +
+        '</button>';
+    });
+    box.innerHTML = html;
+    var btns = box.querySelectorAll(".face-card");
+    for (var i = 0; i < btns.length; i++) btns[i].addEventListener("click", function () {
+      pick.face = this.getAttribute("data-face");
+      if (!validSpouseFor(pick.face, pick.spouse)) pick.spouse = defaultSpouseIdFor(pick.face);
+      sfxClick();
+      renderFaceGrid();
+    });
+    var tabs = document.querySelectorAll("#faceTabs .face-tab");
+    for (var j = 0; j < tabs.length; j++) {
+      var onTab = tabs[j].getAttribute("data-g") === pick.filter;
+      tabs[j].classList.toggle("on", onTab);
+      tabs[j].setAttribute("aria-selected", onTab ? "true" : "false");
+    }
+  }
+  function renderSpouseGrid() {
+    var box = $("spouseGrid");
+    if (!box) return;
+    var want = isFemalePres(pick.face) ? "m" : "f";
+    var list = (D.SPOUSES || []).filter(function (s) { return s.gender === want; });
+    if (!validSpouseFor(pick.face, pick.spouse)) pick.spouse = defaultSpouseIdFor(pick.face);
+    var title = $("spouseTitle"), sub = $("spouseSub");
+    if (title) title.textContent = want === "f" ? "영부인(아내) 5명" : "대통령 부군(남편) 5명";
+    if (sub) sub.textContent = want === "f" ? "남성 대통령과 함께 취임식·관저·퇴임식을 함께할 영부인을 골라요." : "여성 대통령과 함께 취임식·관저·퇴임식을 함께할 부군을 골라요.";
+    var pf = faceById(pick.face) || currentFace();
+    var ps = spouseById(pick.spouse) || {};
+    var picked = $("spousePicked");
+    if (picked) {
+      picked.innerHTML = '<span class="sp-item"><img src="' + pf.img + '" alt=""><span><small>대통령</small>' + pf.label + '</span></span>' +
+        '<span class="sp-arrow">＋</span>' +
+        '<span class="sp-item"><img src="' + (ps.img || "") + '" alt=""><span><small>' + (ps.roleShort || "") + '</small>' + (ps.name || "") + '</span></span>';
+    }
+    var html = "";
+    list.forEach(function (s) {
+      var on = s.id === pick.spouse;
+      html += '<button type="button" class="face-card' + (on ? " on" : "") + '" data-spouse="' + s.id + '" role="radio" aria-checked="' + (on ? "true" : "false") + '" aria-label="' + s.name + ' · ' + s.label + '">' +
+        '<span class="fc-img"><img src="' + s.img + '" alt="' + s.name + '"></span>' +
+        '<span class="fc-badge" aria-hidden="true">✓</span>' +
+        '<span class="fc-label">' + s.name + '</span>' +
+        '<span class="fc-desc">' + s.label + '</span>' +
+        '</button>';
+    });
+    box.innerHTML = html;
+    var btns = box.querySelectorAll(".face-card");
+    for (var i = 0; i < btns.length; i++) btns[i].addEventListener("click", function () {
+      pick.spouse = this.getAttribute("data-spouse");
+      sfxClick();
+      renderSpouseGrid();
+    });
+  }
+  function showNickStep(step) {
+    pick.step = step;
+    $("nickStepA").hidden = step !== 1;
+    $("nickStepB").hidden = step !== 2;
+    var bars = document.querySelectorAll(".nick-stepbar i");
+    for (var i = 0; i < bars.length; i++) bars[i].classList.toggle("on", i < step);
+    if (step === 1) renderFaceGrid(); else renderSpouseGrid();
+    var card = $("nickModal").querySelector(".modal-card");
+    if (card) card.scrollTop = 0;
+  }
   function openNickModal() {
     $("nickModal").classList.add("open");
     $("nickError").textContent = "";
     var inp = $("nickInput");
     /* 직전 이름을 미리 채워 두고, 바로 새 이름을 덮어써 입력할 수 있게 한다. */
     inp.value = sanitizeNick(storeGet(K_NICK) || state.nick || "");
+    pick.filter = "all";
+    pick.face = validFaceId(state.avatar) || validFaceId(storeGet(K_AVATAR)) || D.DEFAULT_FACE || "pres_2";
+    pick.spouse = validSpouseFor(pick.face, state.spouseId) || validSpouseFor(pick.face, storeGet(K_SPOUSE)) || defaultSpouseIdFor(pick.face);
+    showNickStep(1);
     setTimeout(function () { try { inp.focus(); inp.select(); } catch (e) {} }, 120);
   }
-  function confirmNick(value) {
-    var v = sanitizeNick(value);
+  function nextToSpouse() {
+    var v = sanitizeNick($("nickInput").value);
     var err = nickProblem(v);
     if (err) { $("nickError").textContent = err; return; }
+    $("nickError").textContent = "";
+    sfxClick();
+    showNickStep(2);
+  }
+  function confirmNick(value, avatarId, spouseId) {
+    var v = sanitizeNick(value);
+    var err = nickProblem(v);
+    if (err) { $("nickError").textContent = err; showNickStep(1); return; }
+    var av = faceById(avatarId) || faceById(pick.face) || faceById(D.DEFAULT_FACE) || D.PRES_FACES[0];
+    var sp = spouseById(spouseId) || spouseById(pick.spouse);
+    if (!sp || !validSpouseFor(av.id, sp.id)) sp = spouseById(defaultSpouseIdFor(av.id));
     storeSet(K_NICK, v);
     storeSet(K_NICKC, "1");
+    storeSet(K_AVATAR, av.id);
+    storeSet(K_SPOUSE, sp.id);
     state.nick = v;
+    state.avatar = av.id;
+    state.spouseId = sp.id;
     state.party = null;
     state.stats = null; state.tags = null; state.flags = {};
     state.hadLow = false; state.martial = false; state.constitution = 30;
     state.chapter = 0; state.currentSceneId = null; state.lastChoice = null; state.lastChoiceIdx = null;
     state.log = []; state.playedScenes = []; state.result = null; state.count = null; state.voteDone = false;
-    state.inaugStep = 1;
+    state.inaugStep = 1; state.ballotPlan = null; state.planKey = null; state.arrestBeat = 0;
     state.runPhase = "party";
     updateNickChip();
     $("nickModal").classList.remove("open");
     sfxClick();
     gotoParty();
     saveRun("party");
+  }
+  /* 원클릭 랜덤 출마 — 이름·대통령 얼굴·성별에 맞는 배우자까지 한 번에 */
+  function quickRandomStart() {
+    var name = randomNick();
+    var faces = D.PRES_FACES || [];
+    var f = faces[Math.floor(Math.random() * faces.length)];
+    var pool = (D.SPOUSES || []).filter(function (s) { return s.gender === (f.gender === "f" ? "m" : "f"); });
+    var sp = pool[Math.floor(Math.random() * pool.length)];
+    pick.face = f.id; pick.spouse = sp.id;
+    $("nickInput").value = name;
+    confirmNick(name, f.id, sp.id);
   }
   function updateNickChip() {
     var chip = $("nickChip");
@@ -3471,9 +3964,10 @@ window.PRESIDENT_DATA = (function () {
      수개표 미니게임 — 100장 표본 · 3개 정당 + 무효표
      ====================================================================== */
   function buildCountOrder() {
+    var plan = state.ballotPlan || BALLOT_PLAN;
     var arr = [];
-    Object.keys(BALLOT_PLAN).forEach(function (k) {
-      for (var i = 0; i < BALLOT_PLAN[k]; i++) arr.push(k);
+    Object.keys(plan).forEach(function (k) {
+      for (var i = 0; i < plan[k]; i++) arr.push(k);
     });
     for (var j = arr.length - 1; j > 0; j--) {
       var r = Math.floor(Math.random() * (j + 1));
@@ -3539,6 +4033,12 @@ window.PRESIDENT_DATA = (function () {
     }
   }
   function gotoCount() {
+    /* 매 출마마다 달라지는 랜덤 개표 프리셋 (100장 합계 100) — 이 판의 결과는 order와 함께 저장된다 */
+    if (!state.ballotPlan) {
+      var pre = randomVotePreset();
+      state.ballotPlan = JSON.parse(JSON.stringify(pre.plan));
+      state.planKey = pre.key;
+    }
     var counts = {};
     PARTY_KEYS.forEach(function (k) { counts[k] = 0; });
     state.count = { order: buildCountOrder(), idx: 0, counts: counts, invalid: 0, current: null, done: false, fast: false, busy: false, autoTimer: 0, leader: null };
@@ -3682,9 +4182,12 @@ window.PRESIDENT_DATA = (function () {
   function finalizeCount() {
     var c = state.count;
     var player = state.party, rivals = rivalsOf(player);
-    var pv = c.counts[player], rv = c.counts[rivals[0]], inv = c.invalid;
+    var pv = c.counts[player];
+    var rv = 0, rvKey = rivals[0];
+    rivals.forEach(function (k) { var n = Number(c.counts[k]) || 0; if (n > rv) { rv = n; rvKey = k; } });
+    var inv = c.invalid;
     var diff = pv - rv;
-    state.result = { playerVotes: pv, otherVotes: rv, invalid: inv, pct: pv / TOTAL_BALLOTS * 100, turnout: TURNOUT_FINAL, diff: diff, counts: JSON.parse(JSON.stringify(c.counts)) };
+    state.result = { playerVotes: pv, otherVotes: rv, rivalKey: rvKey, invalid: inv, pct: pv / TOTAL_BALLOTS * 100, turnout: TURNOUT_FINAL, diff: diff, counts: JSON.parse(JSON.stringify(c.counts)) };
     $("countProgress").textContent = TOTAL_BALLOTS + " / " + TOTAL_BALLOTS;
     $("countMain").hidden = true;
     $("countResult").hidden = false;
@@ -3702,7 +4205,9 @@ window.PRESIDENT_DATA = (function () {
     });
     html += '<div class="win-row small"><span>무효</span><b>' + inv + '표 = ' + invConv.toLocaleString() + '표 (' + (inv / TOTAL_BALLOTS * 100).toFixed(1) + '%)</b></div>';
     $("winBoard").innerHTML = html;
-    if ($("winNote")) $("winNote").textContent = diff + "표 차 아슬아슬한 접전 끝에 당선이 확정되었습니다.";
+    var pre = votePresetByKey(state.planKey);
+    var note = diff + "표 차(약 " + convertVotes(diff).toLocaleString() + "표 차)" + (pre ? " · " + pre.name + " — " + pre.tail : " — 당선이 확정되었습니다.");
+    if ($("winNote")) $("winNote").textContent = note;
     setTrays(false);
     sfxWin();
     window.scrollTo(0, 0);
@@ -3748,7 +4253,193 @@ window.PRESIDENT_DATA = (function () {
   }
 
   /* ======================================================================
-     취임식 — 시네마틱 3단계 (선서 → 영부인 귓속말·취임사 첫 마디 → 임기 명패)
+     개표 밤 · 선거 캠프 비밀 보고 — 정직한 재검표 vs 은폐(부정선거 히든 루트)
+     ====================================================================== */
+  function toInaugFlow() {
+    if (state.flags && state.flags.campChoice) gotoInaug();
+    else gotoCamp();
+  }
+  function renderCampChoices() {
+    var box = $("campChoices");
+    if (!box) return;
+    var C = D.CAMP;
+    var letters = ["가", "나", "다"];
+    var html = "";
+    C.choices.forEach(function (c, i) {
+      var tagCls = c.rigged ? "t-no" : (i === 0 ? "t-win" : "t-neu");
+      html += '<button type="button" class="choice vn-choice camp-choice" data-camp="' + c.key + '" style="--i:' + i + '">' +
+        '<span class="ch-no">' + letters[i] + '</span>' +
+        '<span class="ch-body"><span class="ch-say">' + c.say + '</span>' +
+        '<span class="ch-meta"><span class="ch-tag ' + tagCls + '">' + c.tag + '</span>' +
+        '<span class="ch-hint">' + c.hint + '</span></span></span></button>';
+    });
+    box.innerHTML = html;
+    var btns = box.querySelectorAll(".camp-choice");
+    for (var j = 0; j < btns.length; j++) btns[j].addEventListener("click", function () {
+      chooseCamp(this.getAttribute("data-camp"));
+    });
+  }
+  function renderCampResult() {
+    var C = D.CAMP;
+    var chosen = null;
+    C.choices.forEach(function (c) { if (c.key === (state.flags && state.flags.campChoice)) chosen = c; });
+    if (!chosen) return;
+    $("campChoices").hidden = true;
+    $("campChoices").innerHTML = "";
+    $("campReact").hidden = false;
+    var news = $("campNews");
+    if (chosen.rigged) {
+      news.hidden = false;
+      news.innerHTML = "<em>한빛일보 1면</em><b>개표 집계 ‘미세 조정’ 정황… 선관위 “해명 요구”</b><span>익명 제보를 근거로 한 작은 의혹 기사다. 아직 아무도 주목하지 않는다.</span>";
+    } else {
+      news.hidden = true; news.innerHTML = "";
+    }
+    $("campReactLine").textContent = chosen.react;
+  }
+  function gotoCamp(restoring) {
+    var C = D.CAMP;
+    if ($("campKicker")) $("campKicker").textContent = C.kicker;
+    if ($("campTitle")) $("campTitle").textContent = C.title;
+    if ($("campWho")) $("campWho").textContent = C.who;
+    if ($("campLine")) $("campLine").textContent = C.line;
+    if ($("campSub")) $("campSub").textContent = C.sub;
+    if (!(state.flags && state.flags.campChoice)) {
+      $("campChoices").hidden = false;
+      $("campReact").hidden = true;
+      renderCampChoices();
+    } else {
+      $("campChoices").hidden = false;
+      if (!$("campChoices").children.length) renderCampChoices();
+      renderCampResult();
+    }
+    showView("camp");
+    state.runPhase = "camp";
+    if (!restoring) saveRun("camp");
+  }
+  function chooseCamp(key) {
+    var C = D.CAMP, chosen = null;
+    C.choices.forEach(function (c) { if (c.key === key) chosen = c; });
+    if (!chosen) return;
+    if (!state.stats) state.stats = cloneStats();
+    if (!state.flags) state.flags = {};
+    var deltas = {};
+    D.STATS.forEach(function (st) {
+      var d = Number(chosen.eff && chosen.eff[st.key]) || 0;
+      deltas[st.key] = d;
+      state.stats[st.key] = Math.max(0, Math.min(100, state.stats[st.key] + d));
+    });
+    state.flags.campChoice = chosen.key;
+    state.flags.riggedElection = !!chosen.rigged;
+    state.log.push({ scene: "campsite_night", idx: chosen.key, label: chosen.say, deltas: deltas, flag: { campChoice: chosen.key, riggedElection: !!chosen.rigged } });
+    if (chosen.rigged) sfxBad(); else sfxDing();
+    renderCampResult();
+    saveRun("camp");
+  }
+
+  /* ======================================================================
+     히든 루트 — 한빛 특별검사팀 긴급 수사 (폭로 → 체포·구속)
+     ====================================================================== */
+  function arrestSpeaker(who) {
+    if (who === "press") { var p = D.PERSONS.press; return { name: p.name, role: p.role, img: p.img, mood: "serious" }; }
+    if (who === "chief") { var c = D.PERSONS.chief; return { name: c.name, role: c.role, img: c.img, mood: "worried" }; }
+    if (who === "spouse") { var sp = currentSpouse(); return { name: sp.name, role: sp.role, img: sp.img, mood: "worried" }; }
+    return { name: state.nick, role: "한빛 공화국 대통령", img: currentFace().img, mood: "serious" };
+  }
+  function renderArrestBeat() {
+    var A = D.ARREST;
+    var beats = A.beats;
+    var i = Math.max(0, Math.min(beats.length - 1, Number(state.arrestBeat) || 0));
+    state.arrestBeat = i;
+    var b = beats[i];
+    var sp = arrestSpeaker(b.who);
+    var stage = $("arrestStage");
+    if (stage) stage.setAttribute("data-who", b.who);
+    var img = $("arrestPortraitImg");
+    if (img) {
+      img.src = sp.img; img.alt = sp.name;
+      if (img.parentNode) img.parentNode.setAttribute("data-mood", sp.mood);
+    }
+    var mood = $("arrestMood");
+    if (mood) mood.textContent = (D.MOODS[sp.mood] || D.MOODS.neutral).label;
+    $("arrestName").textContent = sp.name;
+    $("arrestRole").textContent = sp.role;
+    $("arrestLine").textContent = b.line;
+    var dots = document.querySelectorAll("#arrestDots i");
+    for (var k = 0; k < dots.length; k++) dots[k].classList.toggle("on", k <= i);
+    var last = (i >= beats.length - 1);
+    var w = $("arrestWarrant"), n = $("arrestNews");
+    if (last) {
+      w.hidden = false;
+      n.hidden = false;
+      $("awCourt").textContent = A.warrant.court;
+      $("awNo").textContent = A.warrant.no;
+      $("awDetail").textContent = A.warrant.detail.replace("{name}", state.nick);
+      $("arrestStamp").textContent = "⚖️ " + A.stamp;
+      $("anLogo").textContent = A.news.logo;
+      $("anHead").textContent = A.news.headline;
+      $("anSub").textContent = A.news.sub;
+      $("arrestNext").textContent = "⚖️ 법의 심판 받기";
+    } else {
+      w.hidden = true; n.hidden = true;
+      $("arrestNext").textContent = "다음 ▶";
+    }
+  }
+  function gotoArrest(beat, restoring) {
+    state.runPhase = "arrest";
+    state.arrestBeat = Math.max(0, Number(beat) || 0);
+    state.currentSceneId = null;
+    renderArrestBeat();
+    showView("arrest");
+    if (restoring) sfxBad();
+    if (!state.restoring) saveRun("arrest");
+  }
+  function arrestNext() {
+    var beats = D.ARREST.beats;
+    var i = Number(state.arrestBeat) || 0;
+    if (i < beats.length - 1) {
+      state.arrestBeat = i + 1;
+      sfxClick();
+      if (state.arrestBeat === beats.length - 1) sfxStamp();
+      renderArrestBeat();
+      saveRun("arrest");
+    } else {
+      finishArrest();
+    }
+  }
+  function finishArrest() {
+    var isNew = save.endings.indexOf("arrest") < 0;
+    if (isNew) save.endings.push("arrest");
+    save.plays = (Number(save.plays) || 0) + 1;
+    writeSave();
+    storeSet(K_NICKC, "0");
+    removeRun();
+    state.runPhase = null;
+    var s = state.stats || cloneStats();
+    var endObj = D.ENDINGS.filter(function (x) { return x.id === "arrest"; })[0] || {};
+    var res = {
+      base: 0, sum: s.app + s.eco + s.sec + s.par, balance: 0, gap: 0, constBonus: 0, election: 0,
+      total: 0, grade: "F", gradeWord: "구속", endingId: "arrest", endingName: endObj.name || "법의 심판 (부정선거 · 구속)", endingIcon: endObj.icon || "⚖️",
+      endingDesc: endObj.desc || "",
+      pct: state.result ? state.result.pct : 0, diff: state.result ? state.result.diff : 0,
+      stats: { app: s.app, eco: s.eco, sec: s.sec, par: s.par }, party: state.party
+    };
+    state.resultFull = res;
+    renderEnding(res, isNew);
+    renderBook();
+    showView("ending");
+    sfxBad();
+    if (window.PRESIDENT_WEB && typeof window.PRESIDENT_WEB.finish === "function") {
+      try {
+        window.PRESIDENT_WEB.finish({
+          name: state.nick, party: state.party, partyName: D.PARTIES[state.party].name,
+          score: 0, grade: "F", ending: "arrest", endingName: res.endingName
+        });
+      } catch (e) {}
+    }
+  }
+
+  /* ======================================================================
+     취임식 — 시네마틱 3단계 (선서 → 배우자 귓속말·취임사 첫 마디 → 임기 명패)
      ====================================================================== */
   var cerPetalsTimer = 0;
 
@@ -3876,18 +4567,40 @@ window.PRESIDENT_DATA = (function () {
     if (!state.tags) state.tags = cloneTags();
     if (!state.flags) state.flags = {};
     state.runPhase = "inaug";
+    var av = currentFace();
+    var sp = currentSpouse();
+    var rigged = !!state.flags.riggedElection;
+    var cer = $("ceremony");
+    if (cer) {
+      cer.classList.toggle("rigged", rigged);
+      cer.setAttribute("data-rigged", rigged ? "1" : "0");
+    }
+    var ticker = $("cerRiggedTicker");
+    if (ticker) ticker.hidden = !rigged;
     var chief = $("cerChiefLine");
     if (chief) chief.textContent = String((D.INAUG && D.INAUG.chiefLine) || "").replace("{name}", state.nick);
     var oath = $("cerOathText");
     if (oath) oath.textContent = "“" + ((D.INAUG && D.INAUG.oath) || "") + "”";
+    /* 취임식 연단 중앙 — 선택한 대통령 얼굴 */
+    if ($("cerLeaderImg")) { $("cerLeaderImg").src = av.img; $("cerLeaderImg").alt = state.nick + " 대통령"; }
+    if ($("cerLeaderName")) $("cerLeaderName").textContent = state.nick + " 대통령";
+    /* 우측 배우자 초상·이름 — 영부인(아내) 또는 대통령 부군(남편) */
+    if ($("cerLadyImg")) { $("cerLadyImg").src = sp.img; $("cerLadyImg").alt = sp.roleShort + " " + sp.name; }
+    if ($("cerLadyName")) $("cerLadyName").textContent = sp.roleShort + " " + sp.name;
     var lady = $("cerLadyLine");
     if (lady) lady.textContent = (D.FIRST_LADY && (D.FIRST_LADY.inaugWhisper || D.FIRST_LADY.inaugLine)) || "";
+    if ($("cerLadyAvatar")) $("cerLadyAvatar").src = sp.img;
+    if ($("cerLadyBubbleName")) $("cerLadyBubbleName").textContent = sp.name;
+    if ($("cerLadyBubbleRole")) $("cerLadyBubbleRole").textContent = sp.roleShort;
     renderCerChoices();
     if ($("npName")) $("npName").textContent = state.nick;
     if ($("inaugParty")) $("inaugParty").textContent = (state.party && D.PARTIES[state.party]) ? D.PARTIES[state.party].name : "";
-    if ($("flNameInaug")) $("flNameInaug").textContent = D.FIRST_LADY.name;
-    var flImg = $("flPortraitInaug");
-    if (flImg && flImg.tagName === "IMG") flImg.src = D.FIRST_LADY.img;
+    /* Step 3 공식 투샷 — 대통령 + 배우자 */
+    if ($("presPortraitInaug")) { $("presPortraitInaug").src = av.img; $("presPortraitInaug").alt = "대통령 " + state.nick; }
+    if ($("presNameInaug")) $("presNameInaug").textContent = state.nick;
+    if ($("flPortraitInaug")) { $("flPortraitInaug").src = sp.img; $("flPortraitInaug").alt = sp.roleShort + " " + sp.name; }
+    if ($("flRoleInaug")) $("flRoleInaug").textContent = sp.roleShort;
+    if ($("flNameInaug")) $("flNameInaug").textContent = sp.name;
     if ($("cerRecordTurnout")) $("cerRecordTurnout").textContent = TURNOUT_FINAL.toFixed(1) + "%";
     if ($("cerRecordVotes")) $("cerRecordVotes").textContent = TOTAL_VOTES.toLocaleString() + "명";
     var step = state.restoring ? (Number(state.inaugStep) || 1) : 1;
@@ -3895,7 +4608,7 @@ window.PRESIDENT_DATA = (function () {
     clearCerAnimation(true);
     showView("inaug");
     setCerStep(step, { silent: !!state.restoring, noSave: true });
-    sfxFanfare();
+    if (rigged) sfxOminous(); else sfxFanfare();
     if (!state.restoring) saveRun("inaug");
   }
 
@@ -4012,8 +4725,13 @@ window.PRESIDENT_DATA = (function () {
 
   /* ---------- 화자 / 배우 / 표정 ---------- */
   function speakerOf(who, as, scene) {
-    if (who === "me") return { name: state.nick + " 대통령", role: "한빛 공화국 대통령", img: "", kind: "me" };
+    if (who === "me") return { name: state.nick + " 대통령", role: "한빛 공화국 대통령", img: currentFace().img, kind: "me" };
     if (who === "narr") return { name: "", role: "", img: "", kind: "narr" };
+    if (who === "firstlady") {
+      var sp = currentSpouse();
+      if (!as && scene && scene.as && who === scene.speaker) as = scene.as;
+      return { name: (as && as.name) || sp.name, role: (as && as.role) || sp.role, img: (as && as.img) || sp.img, kind: who };
+    }
     var p = D.PERSONS[who] || D.PERSONS.chief;
     if (!as && scene && scene.as && who === scene.speaker) as = scene.as;
     return { name: (as && as.name) || p.name, role: (as && as.role) || p.role, img: (as && as.img) || p.img, kind: who };
@@ -4033,7 +4751,10 @@ window.PRESIDENT_DATA = (function () {
     if (who === "narr") {
       frame.innerHTML = "";
     } else if (who === "me") {
-      if (changed || !frame.querySelector(".vn-emblem")) frame.innerHTML = '<div class="vn-emblem">' + EMBLEM_SVG + '</div>';
+      /* 대통령 본인 화자 — 선택한 대통령 실사 포트레이트를 메인 무대로 (표정 4종 연출 동일) */
+      if (changed || !frame.querySelector("img.vn-pres-photo")) {
+        frame.innerHTML = '<img class="vn-photo vn-pres-photo" src="' + img + '" alt="' + state.nick + ' 대통령 초상">';
+      }
     } else if (img) {
       if (changed || !frame.querySelector("img")) {
         frame.innerHTML = '<img class="vn-photo" src="' + img + '" alt="' + sp.name + ' 초상">';
@@ -4089,7 +4810,7 @@ window.PRESIDENT_DATA = (function () {
     dlg.classList.toggle("narr", b.who === "narr");
     dlg.classList.toggle("me", b.who === "me");
     $("vnNext").hidden = true;
-    typeLine(b.text, instant);
+    typeLine(loc(b.text), instant);
   }
   function beatAs(b) {
     if (b.who === "me" || b.who === "narr" || b.as) return b.as || null;
@@ -4192,9 +4913,9 @@ window.PRESIDENT_DATA = (function () {
     ss.choices.forEach(function (c, i) {
       html += '<button type="button" class="choice vn-choice" data-idx="' + i + '" style="--i:' + i + '">' +
         '<span class="ch-no">' + letters[i] + '</span>' +
-        '<span class="ch-body"><span class="ch-say">“' + c.say + '”</span>' +
+        '<span class="ch-body"><span class="ch-say">“' + loc(c.say) + '”</span>' +
         '<span class="ch-meta"><span class="ch-tag ' + tagClass(c.stamp) + '">' + c.stamp + '</span>' +
-        '<span class="ch-hint">' + (c.hint || "") + '</span></span></span></button>';
+        '<span class="ch-hint">' + loc(c.hint || "") + '</span></span></span></button>';
     });
     $("choices").innerHTML = html;
     var btns = $("choices").querySelectorAll(".choice");
@@ -4274,8 +4995,8 @@ window.PRESIDENT_DATA = (function () {
     if (!state.restoring) saveRun();
   }
   function showNewsCard(c) {
-    $("newsHeadline").textContent = c.news.h;
-    $("newsSub").textContent = c.news.s;
+    $("newsHeadline").textContent = loc(c.news.h);
+    $("newsSub").textContent = loc(c.news.s);
     $("newsCard").hidden = false;
     $("newsCard").classList.remove("up"); void $("newsCard").offsetWidth; $("newsCard").classList.add("up");
   }
@@ -4292,6 +5013,9 @@ window.PRESIDENT_DATA = (function () {
     var idx = list.indexOf(state.currentSceneId);
     if (idx >= 0 && idx < list.length - 1) {
       showScene(list[idx + 1]);
+    } else if (state.chapter === 1 && state.flags && state.flags.riggedElection && !state.flags.arrestDone) {
+      /* 부정선거 은폐 루트 — 제2장 말미, 한빛 특별검사팀 긴급 수사 */
+      gotoArrest(0);
     } else if (state.chapter < D.CHAPTERS.length - 1) {
       enterChapter(state.chapter + 1);
     } else {
@@ -4341,8 +5065,8 @@ window.PRESIDENT_DATA = (function () {
     var constBonus = Math.max(0, Math.min(60, Number(state.constitution) || 0));
     var pct = state.result ? state.result.pct : 40;
     var diff = state.result ? state.result.diff : 0;
-    /* 3당 구도(표본 100장)에서는 당선 득표율이 약 39~40%이므로 60점 만점에 맞춰 환산한다. */
-    var election = Math.round(pct * 1.5);
+    /* 3당 구도(표본 100장)에서는 당선 득표율이 35~51% 사이이므로 60점 만점으로 환산·상한한다. */
+    var election = Math.min(60, Math.round(pct * 1.5));
     var total = base + balance + constBonus + election;
     var grade = total >= D.SCORE.sMin ? "S" : total >= D.SCORE.aMin ? "A" : total >= D.SCORE.bMin ? "B" : total >= D.SCORE.cMin ? "C" : "D";
     var eid = pickEnding();
@@ -4406,39 +5130,76 @@ window.PRESIDENT_DATA = (function () {
       var v = s[st.key];
       statHtml += '<div class="end-stat' + (v <= 20 ? " low" : "") + '"><span class="n">' + st.icon + ' ' + st.name + '</span><div class="b"><i style="width:' + v + '%"></i></div><b>' + v + '</b></div>';
     });
-    var fl = D.FIRST_LADY;
+    var fl = currentSpouse();
+    var av = currentFace();
+    var isArrest = res.endingId === "arrest";
     var rb = retireLadyBeats();
     var retireHtml = "";
     rb.forEach(function (b) {
-      retireHtml += '<div class="rs-line-row" data-mood="' + (b.mood || "neutral") + '"><b>' + fl.name + '</b><span>' + b.text + '</span></div>';
+      retireHtml += '<div class="rs-line-row" data-mood="' + (b.mood || "neutral") + '"><b>' + fl.name + '</b><span>' + loc(b.text) + '</span></div>';
     });
-    var html =
-      '<div class="retire-stage">' +
-        '<div class="rs-kicker">퇴임식 · 제21대 한빛 공화국</div>' +
-        '<div class="rs-row">' +
-          '<div class="rs-plate"><span class="rs-plate-top">한빛 공화국 대통령 집무실</span><b>' + state.nick + ' 대통령</b></div>' +
-          '<div class="rs-fl"><div class="rs-fl-pic"><img class="photo-avatar" src="' + fl.img + '" alt="영부인 ' + fl.name + '"></div><span>영부인 ' + fl.name + '</span></div>' +
+    var retireStage = isArrest
+      ? '<div class="retire-stage arrest-ending">' +
+          '<div class="rs-kicker">한빛 특별검사팀 수사 · 제21대 한빛 공화국</div>' +
+          '<div class="rs-row">' +
+            '<div class="rs-plate"><span class="rs-plate-top">한빛 중앙지방법원 영장</span><b>' + state.nick + ' 대통령 구속</b></div>' +
+            '<div class="rs-pres"><div class="rs-fl-pic"><img class="photo-avatar" src="' + av.img + '" alt="대통령 ' + state.nick + '"></div><span>대통령 ' + state.nick + '</span></div>' +
+            '<div class="rs-fl"><div class="rs-fl-pic"><img class="photo-avatar" src="' + fl.img + '" alt="' + fl.roleShort + ' ' + fl.name + '"></div><span>' + fl.roleShort + ' ' + fl.name + '</span></div>' +
+          '</div>' +
+          '<div class="rs-dialog" id="flRetireDialog">' +
+            '<div class="rs-line-row" data-mood="worried"><b>' + fl.name + '</b><span>여보… 법정에서도 당신 편은 제가 서 있을게요. 꼭 돌아와요.</span></div>' +
+            '<div class="rs-line-row" data-mood="serious"><b>한빛 특별검사팀</b><span>피의자 ' + state.nick + ' 대통령을 공직선거법 위반(집계 조작)·직권남용 혐의로 체포·구속합니다.</span></div>' +
+          '</div>' +
+        '</div>'
+      : '<div class="retire-stage">' +
+          '<div class="rs-kicker">퇴임식 · 제21대 한빛 공화국</div>' +
+          '<div class="rs-row">' +
+            '<div class="rs-plate"><span class="rs-plate-top">한빛 공화국 대통령 집무실</span><b>' + state.nick + ' 대통령</b></div>' +
+            '<div class="rs-pres"><div class="rs-fl-pic"><img class="photo-avatar" src="' + av.img + '" alt="대통령 ' + state.nick + '"></div><span>대통령 ' + state.nick + '</span></div>' +
+            '<div class="rs-fl"><div class="rs-fl-pic"><img class="photo-avatar" src="' + fl.img + '" alt="' + fl.roleShort + ' ' + fl.name + '"></div><span>' + fl.roleShort + ' ' + fl.name + '</span></div>' +
+          '</div>' +
+          '<div class="rs-dialog" id="flRetireDialog">' + retireHtml + '</div>' +
+        '</div>';
+    var headHtml = isArrest
+      ? '<div class="end-head"><span class="kicker">법의 심판</span><h2>권좌는 끝났지만<br>법은 남았습니다</h2></div>'
+      : '<div class="end-head"><span class="kicker">임기를 마치며</span><h2>5년의 임기를 마치고<br>국민 앞에 서 있습니다</h2></div>';
+    var scoreHtml = isArrest
+      ? '<div class="grade-wrap">' +
+          '<div class="grade-ring"><span class="grade-letter">F</span><span class="grade-word">구속</span></div>' +
+          '<div class="score-line">국정 점수 <b>0</b>점 · <b>F</b> 등급</div>' +
         '</div>' +
-        '<div class="rs-dialog" id="flRetireDialog">' + retireHtml + '</div>' +
-      '</div>' +
-      '<div class="end-head"><span class="kicker">임기를 마치며</span><h2>5년의 임기를 마치고<br>국민 앞에 서 있습니다</h2></div>' +
-      '<div class="grade-wrap">' +
-        '<div class="grade-ring"><span class="grade-letter">' + res.grade + '</span><span class="grade-word">' + res.gradeWord + '</span></div>' +
-        '<div class="score-line">국정 점수 <b>' + res.total + '</b>점 · <b>' + res.grade + '</b> 등급</div>' +
-      '</div>' +
-      '<div class="ending-card">' +
-        '<div class="ec-icon">' + res.endingIcon + '</div>' +
-        '<div class="ec-label">당신의 엔딩' + (isNew ? ' <em class="new-badge">NEW</em>' : '') + '</div>' +
-        '<div class="ec-title">' + res.endingName + '</div>' +
-        '<p class="ec-desc">' + res.endingDesc + '</p>' +
-      '</div>' +
-      '<div class="breakdown">' +
-        '<div class="bd-row"><span>4대 지표 합계 (' + s.app + '+' + s.eco + '+' + s.sec + '+' + s.par + ') × 2</span><b>' + res.base + '</b></div>' +
-        '<div class="bd-row"><span>균형 보너스 (최대−최소 격차 ' + res.gap + ')</span><b>+' + res.balance + '</b></div>' +
-        '<div class="bd-row"><span>비상사태 헌법 준수</span><b>+' + res.constBonus + '</b></div>' +
-        '<div class="bd-row"><span>당선 기록 (득표율 ' + res.pct.toFixed(1) + '% · ' + res.diff + '표 차)</span><b>+' + res.election + '</b></div>' +
-        '<div class="bd-row total"><span>국정 점수</span><b>' + res.total + '점</b></div>' +
-      '</div>' +
+        '<div class="ending-card">' +
+          '<div class="ec-icon">' + res.endingIcon + '</div>' +
+          '<div class="ec-label">히든 엔딩' + (isNew ? ' <em class="new-badge">NEW</em>' : '') + '</div>' +
+          '<div class="ec-title">' + res.endingName + '</div>' +
+          '<p class="ec-desc">' + res.endingDesc + '</p>' +
+        '</div>' +
+        '<div class="breakdown">' +
+          '<div class="bd-row"><span>죄명 · 공직선거법 위반(집계 조작) · 직권남용</span><b>구속</b></div>' +
+          '<div class="bd-row"><span>한빛일보 폭로 · 한빛 특별검사팀 수사 · 법원 영장 발부</span><b>체포</b></div>' +
+          '<div class="bd-row total"><span>국정 점수 (부정선거 페널티)</span><b>0점</b></div>' +
+        '</div>'
+      : '<div class="grade-wrap">' +
+          '<div class="grade-ring"><span class="grade-letter">' + res.grade + '</span><span class="grade-word">' + res.gradeWord + '</span></div>' +
+          '<div class="score-line">국정 점수 <b>' + res.total + '</b>점 · <b>' + res.grade + '</b> 등급</div>' +
+        '</div>' +
+        '<div class="ending-card">' +
+          '<div class="ec-icon">' + res.endingIcon + '</div>' +
+          '<div class="ec-label">당신의 엔딩' + (isNew ? ' <em class="new-badge">NEW</em>' : '') + '</div>' +
+          '<div class="ec-title">' + res.endingName + '</div>' +
+          '<p class="ec-desc">' + res.endingDesc + '</p>' +
+        '</div>' +
+        '<div class="breakdown">' +
+          '<div class="bd-row"><span>4대 지표 합계 (' + s.app + '+' + s.eco + '+' + s.sec + '+' + s.par + ') × 2</span><b>' + res.base + '</b></div>' +
+          '<div class="bd-row"><span>균형 보너스 (최대−최소 격차 ' + res.gap + ')</span><b>+' + res.balance + '</b></div>' +
+          '<div class="bd-row"><span>비상사태 헌법 준수</span><b>+' + res.constBonus + '</b></div>' +
+          '<div class="bd-row"><span>당선 기록 (득표율 ' + res.pct.toFixed(1) + '% · ' + res.diff + '표 차)</span><b>+' + res.election + '</b></div>' +
+          '<div class="bd-row total"><span>국정 점수</span><b>' + res.total + '점</b></div>' +
+        '</div>';
+    var html =
+      retireStage +
+      headHtml +
+      scoreHtml +
       '<div class="end-stats">' + statHtml + '</div>' +
       '<div class="end-book-head"><b>📖 엔딩 도감</b><span>' + save.endings.length + ' / ' + D.ENDINGS.length + '</span></div>' +
       '<div class="book-grid" id="endBookGrid">' + tiles + '</div>' +
@@ -4481,6 +5242,7 @@ window.PRESIDENT_DATA = (function () {
     state.chapter = 0; state.currentSceneId = null; state.awaiting = false;
     state.lastChoice = null; state.lastChoiceIdx = null; state.result = null; state.count = null;
     state.log = []; state.playedScenes = []; state.resultFull = null; state.voteDone = false;
+    state.ballotPlan = null; state.planKey = null; state.arrestBeat = 0;
     state.runPhase = null; state.pendingRun = null;
     stopTyping(); vn.typing = false; vn.phase = ""; vn.scene = null; vn.sceneId = null;
     vn.intro = []; vn.react = []; vn.idx = 0; vn.ridx = 0; vn.chosenIdx = null;
@@ -4501,12 +5263,35 @@ window.PRESIDENT_DATA = (function () {
      이벤트 바인딩
      ====================================================================== */
   function bindEvents() {
-    $("nickRandom").addEventListener("click", function () { $("nickInput").value = randomNick(); $("nickError").textContent = ""; sfxClick(); });
-    $("nickSkip").addEventListener("click", function () { confirmNick(randomNick()); });
-    $("nickConfirm").addEventListener("click", function () { confirmNick($("nickInput").value); });
+    $("nickRandom").addEventListener("click", function () {
+      /* 이름과 대통령 얼굴을 함께 랜덤 추천 */
+      $("nickInput").value = randomNick();
+      $("nickError").textContent = "";
+      var faces = D.PRES_FACES || [];
+      var f = faces[Math.floor(Math.random() * faces.length)];
+      pick.face = f.id; pick.spouse = defaultSpouseIdFor(f.id); pick.filter = "all";
+      sfxClick();
+      renderFaceGrid();
+    });
+    $("nickSkip").addEventListener("click", function () { sfxClick(); quickRandomStart(); });
+    $("nickNext").addEventListener("click", nextToSpouse);
+    $("spouseBack").addEventListener("click", function () { sfxClick(); showNickStep(1); });
+    $("spouseRandom").addEventListener("click", function () {
+      var want = isFemalePres(pick.face) ? "m" : "f";
+      var pool = (D.SPOUSES || []).filter(function (s) { return s.gender === want; });
+      var s = pool[Math.floor(Math.random() * pool.length)];
+      pick.spouse = s.id; sfxClick(); renderSpouseGrid();
+    });
+    $("spouseConfirm").addEventListener("click", function () { confirmNick($("nickInput").value, pick.face, pick.spouse); });
+    var faceTabs = document.querySelectorAll("#faceTabs .face-tab");
+    for (var ti = 0; ti < faceTabs.length; ti++) faceTabs[ti].addEventListener("click", function () {
+      pick.filter = this.getAttribute("data-g") || "all";
+      sfxClick();
+      renderFaceGrid();
+    });
     $("nickInput").addEventListener("keydown", function (e) {
       /* 한글 IME 조합 중 엔터는 조합 확정용이므로 제출하지 않는다 */
-      if (e.key === "Enter" && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); confirmNick(this.value); }
+      if (e.key === "Enter" && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); nextToSpouse(); }
     });
     $("nickInput").addEventListener("input", function () { $("nickError").textContent = ""; });
     $("nickInput").addEventListener("compositionend", function () { $("nickError").textContent = ""; });
@@ -4535,7 +5320,9 @@ window.PRESIDENT_DATA = (function () {
 
     $("fastBtn").addEventListener("click", function () { sfxClick(); toggleFast(); });
     $("instantBtn").addEventListener("click", function () { sfxClick(); instantFinish(); });
-    $("toInaug").addEventListener("click", function () { sfxClick(); gotoInaug(); });
+    $("toInaug").addEventListener("click", function () { sfxClick(); toInaugFlow(); });
+    $("campNext").addEventListener("click", function () { sfxClick(); gotoInaug(); });
+    $("arrestNext").addEventListener("click", arrestNext);
     $("oathBtn").addEventListener("click", onOathClick);
     $("cerStartBtn").addEventListener("click", function () { sfxClick(); startStory(); });
 
@@ -4578,6 +5365,8 @@ window.PRESIDENT_DATA = (function () {
        K_NICKC("1")는 이번 도전의 이름을 이미 정했다는 뜻이고, 퇴임식에서 풀린다. */
     var nick = sanitizeNick(storeGet(K_NICK) || "");
     var confirmed = storeGet(K_NICKC) === "1";
+    state.avatar = validFaceId(storeGet(K_AVATAR)) || D.DEFAULT_FACE || "pres_2";
+    state.spouseId = validSpouseFor(state.avatar, storeGet(K_SPOUSE)) || defaultSpouseIdFor(state.avatar);
     if (nick && confirmed && !nickProblem(nick)) {
       state.nick = nick;
       updateNickChip();
@@ -4592,6 +5381,12 @@ window.PRESIDENT_DATA = (function () {
   window.PRESIDENT_APP = {
     getNick: function () { return state.nick; },
     getParty: function () { return state.party; },
+    getAvatar: function () { return state.avatar; },
+    getFace: function () { var f = currentFace(); return { id: f.id, label: f.label, img: f.img, gender: f.gender }; },
+    getSpouse: function () { var s = currentSpouse(); return { id: s.id, name: s.name, roleShort: s.roleShort, role: s.role, img: s.img, gender: s.gender }; },
+    getRunRaw: function () { return readRun(); },
+    getPlanKey: function () { return state.planKey; },
+    getArrestBeat: function () { return state.arrestBeat; },
     getNickProblem: nickProblem,
     randomNick: randomNick,
     getCountOrder: function () { return state.count ? state.count.order : ""; },
@@ -4684,7 +5479,7 @@ window.PRESIDENT_DATA = (function () {
       if (v && typeof v === "object" && typeof v.n === "string") {
         arr.push({
           id: k, n: String(v.n).slice(0, 12), p: validParty(v.p),
-          s: Number(v.s) || 0, g: /^[SABCD]$/.test(String(v.g || "")) ? String(v.g) : "",
+          s: Number(v.s) || 0, g: /^[SABCDF]$/.test(String(v.g || "")) ? String(v.g) : "",
           e: String(v.e || ""), t: Number(v.t) || 0
         });
       }
