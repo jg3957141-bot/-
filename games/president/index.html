@@ -446,32 +446,109 @@ input{ font-family:inherit; }
 .count-result .btn{ margin-top:4px; }
 
 /* ==========================================================================
-   취임식
+   취임식 — 시네마틱 3단계 (선서 → 영부인 귓속말·취임사 첫 마디 → 임기 명패)
    ========================================================================== */
-#view-inaug{ padding:0; }
-.hall{ position:relative; flex:1; overflow:hidden; background:
-  radial-gradient(130% 70% at 50% 0%, #33497a 0%, #1b2b4f 46%, #101b33 100%);
-  display:flex; flex-direction:column; min-height:0; }
-.curtain{ position:absolute; top:0; bottom:0; width:58px; z-index:1; pointer-events:none;
-  background:
-    repeating-linear-gradient(90deg, rgba(110,22,26,.95) 0 10px, rgba(155,34,38,.95) 10px 20px, rgba(80,14,18,.95) 20px 34px);
-  box-shadow:inset 0 0 30px rgba(0,0,0,.45);
+body[data-view="inaug"] #app{ height:100dvh; min-height:0; overflow:hidden; }
+body[data-view="inaug"] #stage{ min-height:0; overflow:hidden; }
+@media (min-width:700px){ body[data-view="inaug"] #app{ height:calc(100dvh - 52px); } }
+#view-inaug{ padding:8px 10px calc(10px + env(safe-area-inset-bottom)); min-height:0; }
+.ceremony{
+  position:relative; flex:1; min-height:0; display:flex; flex-direction:column; overflow:hidden;
+  border-radius:20px; background:linear-gradient(180deg, #162646 0%, #0e1830 100%);
+  box-shadow:0 10px 26px rgba(16,26,48,.30), inset 0 0 0 1px rgba(238,208,138,.32);
 }
-.curtain.left{ left:0; border-radius:0 22px 22px 0 / 0 40% 40% 0; }
-.curtain.right{ right:0; border-radius:22px 0 0 22px / 40% 0 0 40%; }
-.curtain::before{ content:""; position:absolute; left:0; right:0; top:0; height:46px; background:linear-gradient(180deg,#7e1b1f,#a02a2d); border-radius:0 0 50% 50%/0 0 40% 40%; box-shadow:0 4px 8px rgba(0,0,0,.3); }
-.confetti{ position:absolute; inset:0; z-index:2; pointer-events:none; overflow:hidden; }
-.confetti i{ position:absolute; top:-14px; width:8px; height:13px; border-radius:2px; opacity:.9; animation:confettiFall linear infinite; }
-@keyframes confettiFall{
-  0%{ transform:translateY(-20px) rotate(0deg); }
-  100%{ transform:translateY(830px) rotate(640deg); }
+.cer-stage{ position:relative; flex:0 0 auto; height:clamp(248px, 40vh, 350px); overflow:hidden; isolation:isolate; }
+.cer-bg{ position:absolute; inset:0; z-index:0; }
+.cer-bg svg{ width:100%; height:100%; display:block; }
+.cer-bg::after{ content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(180deg, rgba(10,16,32,.14) 0%, rgba(10,16,32,0) 26%, rgba(16,27,51,.04) 64%, #17284a 100%); }
+
+/* 무대 위 실사 인물 — 비서실장 한정우 · 영부인 서하윤 */
+.cer-people{ position:absolute; inset:0; z-index:2; pointer-events:none; }
+.cer-person{ position:absolute; bottom:5px; display:flex; flex-direction:column; align-items:center; gap:3px; transition:opacity .4s ease, transform .4s ease; }
+.cer-person .cer-photo{
+  position:relative; overflow:hidden; border-radius:16px 16px 8px 8px; background:#141d32;
+  border:2px solid rgba(238,208,138,.75);
+  box-shadow:0 10px 22px rgba(4,8,20,.5), 0 0 0 3px rgba(238,208,138,.14);
+  transition:filter .45s ease, box-shadow .45s ease, transform .5s cubic-bezier(.2,1.2,.4,1);
+  -webkit-mask-image:linear-gradient(180deg, #000 0%, #000 80%, rgba(0,0,0,.4) 95%, transparent 100%);
+  mask-image:linear-gradient(180deg, #000 0%, #000 80%, rgba(0,0,0,.4) 95%, transparent 100%);
 }
-.hall-inner{ position:relative; z-index:3; flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:22px 20px calc(24px + env(safe-area-inset-bottom)); gap:10px; min-height:0; }
-.emblem{ width:112px; height:112px; filter:drop-shadow(0 6px 14px rgba(0,0,0,.45)); animation:embIn .8s cubic-bezier(.2,1.2,.4,1) both; }
-.emblem svg{ width:100%; height:100%; display:block; }
-@keyframes embIn{ from{ opacity:0; transform:scale(.7) rotate(-12deg); } to{ opacity:1; transform:none; } }
-.inaug-kicker{ font-size:12px; letter-spacing:2.4px; color:#e7c877; font-weight:700; }
-.inaug-title{ font-family:var(--f-serif); color:#fbf1d8; font-size:30px; line-height:1.28; margin:0; letter-spacing:-.6px; text-shadow:0 2px 10px rgba(0,0,0,.4); }
+.cer-person .cer-photo img{ width:100%; height:100%; display:block; object-fit:cover; object-position:50% 20%; }
+.cer-person .cer-name{ font-size:10px; font-weight:800; color:#f4e3b6; background:rgba(9,15,30,.74); border:1px solid rgba(238,208,138,.4); border-radius:99px; padding:2px 8px; white-space:nowrap; }
+.cer-chief{ left:4%; }
+.cer-chief .cer-photo{ width:74px; height:96px; filter:brightness(.98) saturate(1.02); transform:rotate(-1.6deg); }
+.cer-lady{ right:4%; bottom:4px; }
+.cer-lady .cer-photo{ width:96px; height:126px; border-color:#f4d27e; filter:brightness(1.07) saturate(1.08) sepia(.04);
+  box-shadow:0 10px 24px rgba(4,8,20,.5), 0 0 0 3px rgba(244,210,126,.34), 0 0 34px rgba(255,196,92,.5); }
+.cer-lady .cer-photo img{ object-position:50% 16%; }
+.ceremony[data-cer-step="1"] .cer-chief .cer-photo{ box-shadow:0 10px 22px rgba(4,8,20,.5), 0 0 0 3px rgba(238,208,138,.3), 0 0 26px rgba(238,208,138,.34); }
+.ceremony[data-cer-step="2"] .cer-chief{ opacity:.72; }
+.ceremony[data-cer-step="2"] .cer-chief .cer-photo{ filter:brightness(.72) saturate(.8); transform:rotate(-1.6deg) scale(.95); }
+.ceremony[data-cer-step="2"] .cer-lady .cer-photo{ transform:scale(1.06) translateY(-4px);
+  box-shadow:0 12px 26px rgba(4,8,20,.5), 0 0 0 4px rgba(244,210,126,.42), 0 0 44px rgba(255,200,100,.72); }
+.ceremony[data-cer-step="3"] .cer-lady .cer-photo{ transform:scale(1.03); }
+.ceremony[data-cer-step="3"] .cer-chief{ opacity:.86; }
+
+/* 금빛 플래시 · 꽃가루/리본 폭죽 (순수 CSS 파티클) */
+.cer-flash{ position:absolute; inset:0; z-index:5; pointer-events:none; opacity:0;
+  background:radial-gradient(circle at 50% 46%, rgba(255,248,222,.98) 0%, rgba(255,216,124,.86) 36%, rgba(255,196,92,0) 74%); }
+.cer-flash.on{ animation:cerFlash 1.15s ease-out both; }
+@keyframes cerFlash{ 0%{ opacity:0; } 12%{ opacity:1; } 100%{ opacity:0; } }
+.cer-petals{ position:absolute; inset:0; z-index:4; pointer-events:none; overflow:hidden; }
+.cer-petals i{ position:absolute; top:-18px; display:block; border-radius:60% 40% 60% 40%; opacity:.95;
+  animation-name:petalFall; animation-timing-function:linear; animation-fill-mode:both; }
+.cer-petals i.ribbon{ border-radius:2px; }
+@keyframes petalFall{
+  0%{ transform:translate3d(0,-24px,0) rotate(0deg); opacity:1; }
+  78%{ opacity:1; }
+  100%{ transform:translate3d(var(--dx, 20px), 430px, 0) rotate(var(--rot, 540deg)); opacity:.08; }
+}
+
+/* 배경 SVG 미세 애니메이션 */
+.in-cloud{ animation:inCloud 16s ease-in-out infinite alternate; }
+@keyframes inCloud{ from{ transform:translateX(-7px); } to{ transform:translateX(9px); } }
+.in-flag{ transform-box:fill-box; transform-origin:left center; animation:inFlag 3.8s ease-in-out infinite; }
+.in-flag-r{ transform-origin:right center; }
+@keyframes inFlag{ 0%,100%{ transform:skewY(0deg); } 50%{ transform:skewY(-2.6deg); } }
+.in-bunting{ transform-box:fill-box; transform-origin:top center; animation:inFlag 5.2s ease-in-out infinite; }
+.in-blossom{ animation:inBlossom 5.4s ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
+@keyframes inBlossom{ 0%,100%{ transform:translate(0,0) rotate(0deg); opacity:.9; } 50%{ transform:translate(14px,26px) rotate(140deg); opacity:.5; } }
+
+/* 취임식 UI 패널 */
+.cer-ui{ position:relative; z-index:6; flex:1; min-height:0; overflow-y:auto; display:flex; flex-direction:column; gap:7px;
+  padding:9px 13px calc(13px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg, #17284a 0%, #0e1830 100%); color:#f6efdd; }
+.cer-kicker{ font-size:10.5px; letter-spacing:2px; font-weight:800; color:#e7c877; text-align:center; }
+.cer-progress{ display:flex; justify-content:center; gap:6px; }
+.cer-progress i{ width:26px; height:3px; border-radius:99px; background:rgba(238,208,138,.22); transition:background .3s ease; }
+.cer-progress i.on{ background:#e7c877; }
+.cer-step{ display:flex; flex-direction:column; gap:7px; margin-top:auto; margin-bottom:auto; flex-shrink:0; animation:cerStepIn .4s cubic-bezier(.2,1.15,.4,1) both; }
+@keyframes cerStepIn{ from{ opacity:0; transform:translateY(14px); } to{ opacity:1; transform:none; } }
+
+.cer-bubble{ position:relative; display:flex; align-items:flex-start; gap:8px; background:rgba(9,16,32,.72);
+  border:1px solid rgba(238,208,138,.32); border-radius:14px; padding:7px 9px; }
+.cer-bubble .cb-avatar{ width:36px; height:36px; border-radius:50%; overflow:hidden; border:1.5px solid #e7c877; flex-shrink:0; background:#141d32; }
+.cer-bubble .cb-avatar img{ width:100%; height:100%; display:block; object-fit:cover; object-position:50% 20%; }
+.cer-bubble .cb-body{ min-width:0; }
+.cer-bubble .cb-name{ display:flex; align-items:baseline; gap:5px; font-family:var(--f-serif); font-size:12.5px; font-weight:800; color:#f6dc9c; }
+.cer-bubble .cb-name span{ font-family:var(--f-sans); font-size:10px; font-weight:600; color:#a9b6d4; }
+.cer-bubble p{ margin:2px 0 0; font-size:12.5px; line-height:1.55; color:#f6f2e4; word-break:keep-all; }
+.cer-bubble.lady{ border-color:rgba(244,210,126,.55); box-shadow:0 0 20px rgba(255,196,92,.16); }
+
+.oath-card{ position:relative; background:linear-gradient(180deg, #fbf3df 0%, #efe1c2 100%); color:#2a2416;
+  border-radius:12px; padding:8px 13px 9px; border:1px solid #cdb682; text-align:center;
+  box-shadow:0 3px 0 rgba(80,60,20,.35), inset 0 0 0 3px rgba(255,255,255,.35); }
+.oath-card .oc-head{ font-family:var(--f-serif); font-size:11px; letter-spacing:4px; padding-left:4px; color:#8f6a1e; font-weight:800; }
+.oath-card p{ margin:4px 0 0; font-family:var(--f-serif); font-size:12px; line-height:1.6; color:#33290f; word-break:keep-all; }
+.cer-cta{ width:100%; min-height:48px; font-size:15px; flex-shrink:0; }
+.cer-ui .btn.gold.big{ min-height:48px; }
+
+.cer-choices{ display:flex; flex-direction:column; gap:6px; }
+.cer-choice{ min-height:50px; padding:7px 9px; }
+.cer-choice .ch-say{ font-size:13px; }
+
+.cer-plate-row{ display:flex; align-items:flex-end; justify-content:center; gap:10px; margin-top:2px; }
 .nameplate{
   position:relative; margin-top:6px; padding:13px 26px 12px; min-width:236px; max-width:92%;
   background:linear-gradient(180deg, #f3d98d 0%, #d3ab54 42%, #b18a36 100%);
@@ -484,17 +561,21 @@ input{ font-family:inherit; }
 .np-name{ font-family:var(--f-serif); font-weight:900; font-size:25px; letter-spacing:-.4px; color:#2b1f07; margin-top:1px; text-shadow:0 1px 0 rgba(255,247,214,.65); }
 .np-screw{ position:absolute; width:7px; height:7px; border-radius:50%; background:radial-gradient(circle at 35% 35%, #fff3c9, #8a661b); box-shadow:inset 0 0 0 1px rgba(70,50,10,.6); }
 .np-screw.tl{ left:7px; top:6px; } .np-screw.tr{ right:7px; top:6px; } .np-screw.bl{ left:7px; bottom:6px; } .np-screw.br{ right:7px; bottom:6px; }
-.oath{ color:#e8eefb; font-size:12.5px; line-height:1.6; margin:4px 0 2px; font-family:var(--f-serif); }
-.hall-inner .btn{ max-width:300px; }
-.couple-row{ display:flex; align-items:flex-end; justify-content:center; gap:10px; margin-top:4px; max-width:100%; }
-.couple-row .nameplate{ margin-top:0; padding:11px 18px 10px; min-width:0; flex:0 1 auto; }
-.couple-row .np-name{ font-size:22px; white-space:nowrap; }
-.fl-stand{ display:flex; flex-direction:column; align-items:center; gap:3px; flex-shrink:0; animation:plateIn .7s cubic-bezier(.2,1.3,.4,1) .4s both; }
-.fl-portrait{ width:62px; height:62px; border-radius:50%; overflow:hidden; border:2.5px solid #e7c877; box-shadow:0 4px 12px rgba(0,0,0,.4), 0 0 0 3px rgba(238,208,138,.18); background:#f4e6df; }
-.fl-portrait svg{ width:100%; height:100%; display:block; }
+.cer-plate-row .nameplate{ margin-top:0; padding:10px 16px 9px; min-width:0; flex:0 1 auto; text-align:center; }
+.cer-plate-row .np-name{ font-size:21px; white-space:nowrap; }
+.cer-fl-badge{ display:flex; flex-direction:column; align-items:center; gap:2px; flex-shrink:0; animation:plateIn .7s cubic-bezier(.2,1.3,.4,1) .35s both; }
+.fl-portrait{ width:54px; height:54px; border-radius:50%; overflow:hidden; border:2.5px solid #e7c877; box-shadow:0 4px 12px rgba(0,0,0,.4), 0 0 0 3px rgba(238,208,138,.18); background:#f4e6df; }
+.fl-portrait svg, .fl-portrait img{ width:100%; height:100%; display:block; }
 .fl-tag{ font-size:10.5px; font-weight:700; color:#f3dfae; letter-spacing:.2px; white-space:nowrap; }
 .fl-tag b{ color:#fff3d2; }
-.fl-line{ font-family:var(--f-serif); color:#f2d99f; font-size:12.5px; line-height:1.5; margin:2px 0 0; max-width:310px; }
+.cer-plate-party{ text-align:center; font-size:11.5px; font-weight:700; color:#c9d3e8; margin-top:-2px; }
+.cer-plate-party b{ color:#f6dc9c; }
+.cer-tone{ background:rgba(238,208,138,.12); border:1px dashed rgba(238,208,138,.5); border-radius:12px; padding:6px 10px; text-align:center;
+  font-family:var(--f-serif); font-size:12.5px; line-height:1.5; color:#fff3d6; word-break:keep-all; }
+.cer-tone small{ display:block; font-family:var(--f-sans); font-size:9.5px; letter-spacing:1.6px; color:#e7c877; font-weight:800; margin-bottom:1px; }
+.cer-deltas{ display:flex; justify-content:center; flex-wrap:wrap; gap:5px; }
+.cer-record{ background:rgba(9,16,32,.72); border:1px solid rgba(238,208,138,.32); border-radius:12px; padding:6px 10px; text-align:center; font-size:11.5px; color:#d9e1f2; line-height:1.5; }
+.cer-record b{ font-family:var(--f-num); font-size:15px; color:#ffe9b0; font-weight:700; }
 
 /* ==========================================================================
    스토리 — 드라마형 비주얼 노벨 무대 (상단 4지표 컴팩트 바 · 풀 비주얼 스테이지 · 대화창)
@@ -988,7 +1069,7 @@ body[data-view="story"] .view{ min-height:0; }
         </div>
         <div class="vote-prog"><i id="voteProgFill"></i></div>
         <div class="vote-date">한빛력 12월 25일 · 오전 6시 ~ 오후 6시 · 전국 투표소</div>
-        <div class="vote-date" id="voteElectorate">국내 유권자 44,133,617명 기준 (외국인·재외국민 제외) · 총인구 5,000만 명 · 총 투표 33,100,213표</div>
+        <div class="vote-date" id="voteElectorate">국내 유권자 44,133,617명 기준 (외국인·재외국민 제외) · 총인구 5,000만 명 · 총 투표 44,133,617표</div>
       </div>
       <div class="box-stage">
         <div class="ballot-box" id="ballotBox" aria-label="투명 아크릴 투표함">
@@ -1022,7 +1103,7 @@ body[data-view="story"] .view{ min-height:0; }
           </div>
           <div class="count-pill"><span id="countProgress">0 / 100</span></div>
         </div>
-        <div class="count-note">대표 표본 <b>100장</b> · 1장 ≈ <b>33.1만 표</b> 환산 · 투표율 <b>75.0%</b> (국내 유권자 44,133,617명 기준 · 외국인·재외국민 제외 · 총 투표 33,100,213표)</div>
+        <div class="count-note">대표 표본 <b>100장</b> · 1장 ≈ <b>44.1만 표</b> 환산 · 투표율 <b>100.0%</b> (국내 유권자 44,133,617명 기준 · 외국인·재외국민 제외 · 총 투표 44,133,617표)</div>
         <div class="paper-wrap">
           <div class="ballot-paper" id="ballotPaper">
             <div class="bp-watermark">한빛</div>
@@ -1052,48 +1133,194 @@ body[data-view="story"] .view{ min-height:0; }
       </div>
     </section>
 
-    <!-- ============ 4. 취임식 ============ -->
+    <!-- ============ 4. 취임식 (시네마틱 3단계: 선서 → 영부인 귓속말·취임사 첫 마디 → 임기 명패) ============ -->
     <section id="view-inaug" class="view" aria-label="취임식">
-      <div class="hall">
-        <div class="curtain left"></div><div class="curtain right"></div>
-        <div class="confetti" id="confetti" aria-hidden="true"></div>
-        <div class="hall-inner">
-          <div class="emblem" aria-hidden="true">
-            <svg viewBox="0 0 120 120">
+      <div class="ceremony" id="ceremony" data-cer-step="1">
+        <div class="cer-stage" id="cerStage">
+          <div class="cer-bg" aria-hidden="true">
+            <svg viewBox="0 0 390 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
               <defs>
-                <radialGradient id="embBg" cx="50%" cy="38%" r="70%">
-                  <stop offset="0%" stop-color="#31497c"/><stop offset="100%" stop-color="#14203a"/>
-                </radialGradient>
+                <linearGradient id="in-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6eaee8"/><stop offset=".5" stop-color="#b9dffa"/><stop offset="1" stop-color="#fff0d2"/></linearGradient>
+                <radialGradient id="in-sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fffce9" stop-opacity=".95"/><stop offset=".5" stop-color="#ffe9a8" stop-opacity=".5"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
+                <linearGradient id="in-dome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f7fc"/><stop offset="1" stop-color="#aebdd6"/></linearGradient>
+                <linearGradient id="in-stone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8eef7"/><stop offset="1" stop-color="#b3c1d8"/></linearGradient>
+                <linearGradient id="in-floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#aab7cf"/><stop offset="1" stop-color="#5f6d88"/></linearGradient>
+                <linearGradient id="in-carpet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cf3833"/><stop offset="1" stop-color="#8a1d1d"/></linearGradient>
+                <linearGradient id="in-podium" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34497a"/><stop offset="1" stop-color="#131f3a"/></linearGradient>
+                <linearGradient id="in-gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a9832f"/><stop offset=".5" stop-color="#f6de96"/><stop offset="1" stop-color="#a9832f"/></linearGradient>
               </defs>
-              <circle cx="60" cy="60" r="56" fill="url(#embBg)" stroke="#e7c877" stroke-width="3"/>
-              <circle cx="60" cy="60" r="49" fill="none" stroke="#e7c877" stroke-width="1.2" opacity=".7"/>
-              <path d="M60 32c14 0 24 10 24 23 0 11-8 19-19 19-9 0-15-5-15-12 0-6 4-10 10-10 5 0 8 3 8 7 0 3-2 5-5 5-2 0-4-1-4-3 0-1 1-2 2-2-4-1-8 2-8 7 0 6 5 11 13 11 10 0 17-7 17-16 0-11-9-18-21-18-10 0-18 5-21 13-1-1-2-3-2-5 0-11 9-19 21-19z" fill="#e7c877"/>
-              <path d="M60 88c-14 0-24-10-24-23 0-11 8-19 19-19 9 0 15 5 15 12 0 6-4 10-10 10-5 0-8-3-8-7 0-3 2-5 5-5 2 0 4 1 4 3 0 1-1 2-2 2 4 1 8-2 8-7 0-6-5-11-13-11-10 0-17 7-17 16 0 11 9 18 21 18 10 0 18-5 21-13 1 1 2 3 2 5 0 11-9 19-21 19z" fill="#f6efdd"/>
-              <circle cx="60" cy="60" r="4.6" fill="#b3261e"/>
-              <g fill="#e7c877">
-                <path d="M60 8l2.2 5.2 5.6.4-4.3 3.6 1.3 5.5L60 19.8l-4.8 2.9 1.3-5.5-4.3-3.6 5.6-.4z"/>
-                <circle cx="24" cy="22" r="2.4"/><circle cx="96" cy="22" r="2.4"/>
-                <circle cx="13" cy="60" r="2.4"/><circle cx="107" cy="60" r="2.4"/>
-                <circle cx="24" cy="98" r="2.4"/><circle cx="96" cy="98" r="2.4"/>
+
+              <!-- 맑은 봄 하늘 -->
+              <rect width="390" height="340" fill="url(#in-sky)"/>
+              <circle cx="318" cy="84" r="88" fill="url(#in-sun)"/>
+              <circle cx="318" cy="82" r="20" fill="#fffbe6" opacity=".9"/>
+              <g fill="#ffffff" opacity=".78">
+                <ellipse class="in-cloud" cx="58" cy="82" rx="44" ry="12"/>
+                <ellipse class="in-cloud" cx="86" cy="73" rx="26" ry="10"/>
+                <ellipse class="in-cloud" cx="268" cy="112" rx="48" ry="12" style="animation-delay:2s"/>
+                <ellipse class="in-cloud" cx="240" cy="120" rx="25" ry="9" style="animation-delay:2s"/>
+                <ellipse class="in-cloud" cx="150" cy="64" rx="32" ry="8" style="animation-delay:4s"/>
+              </g>
+
+              <!-- 봄 꽃나무 (벚꽃·개나리) -->
+              <g opacity=".95">
+                <path d="M12 200 C18 170 14 146 28 124 M20 152 C32 142 40 132 44 120 M16 172 C6 162 2 152 0 140" stroke="#6b4a2e" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <g fill="#f7c6d3"><circle cx="28" cy="118" r="15"/><circle cx="44" cy="114" r="13"/><circle cx="14" cy="132" r="12"/><circle cx="50" cy="132" r="11"/><circle cx="32" cy="100" r="10" opacity=".9"/></g>
+                <g fill="#fde3ea"><circle cx="24" cy="110" r="6"/><circle cx="42" cy="108" r="5"/><circle cx="14" cy="124" r="5"/><circle cx="48" cy="126" r="4"/></g>
+                <path d="M378 200 C372 170 376 146 362 124 M370 152 C358 142 350 132 346 120 M374 172 C384 162 388 152 390 140" stroke="#6b4a2e" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <g fill="#f7c6d3"><circle cx="362" cy="118" r="15"/><circle cx="346" cy="114" r="13"/><circle cx="376" cy="132" r="12"/><circle cx="340" cy="132" r="11"/><circle cx="358" cy="100" r="10" opacity=".9"/></g>
+                <g fill="#fde3ea"><circle cx="366" cy="110" r="6"/><circle cx="348" cy="108" r="5"/><circle cx="376" cy="124" r="5"/><circle cx="342" cy="126" r="4"/></g>
+              </g>
+
+              <!-- 의사당 돔 (가상 한빛 공화국) -->
+              <g>
+                <rect x="112" y="176" width="166" height="4" fill="#c3cfe1"/>
+                <rect x="120" y="172" width="150" height="4" fill="#cfd9e8"/>
+                <rect x="128" y="168" width="134" height="4" fill="#dbe4f0"/>
+                <rect x="134" y="132" width="122" height="36" fill="url(#in-stone)"/>
+                <g fill="#f7f9fd"><rect x="140" y="136" width="5" height="28"/><rect x="152" y="136" width="5" height="28"/><rect x="164" y="136" width="5" height="28"/><rect x="176" y="136" width="5" height="28"/><rect x="188" y="136" width="5" height="28"/><rect x="200" y="136" width="5" height="28"/><rect x="212" y="136" width="5" height="28"/><rect x="224" y="136" width="5" height="28"/><rect x="236" y="136" width="5" height="28"/><rect x="248" y="136" width="5" height="28"/></g>
+                <path d="M126 132 L195 102 L264 132 Z" fill="#e3ebf5"/>
+                <path d="M126 132 L195 102 L264 132" fill="none" stroke="#b7c5da" stroke-width="2"/>
+                <circle cx="195" cy="120" r="9" fill="#1d2d55" stroke="#e7c877" stroke-width="1.6"/>
+                <path d="M195 114 l1.8 4.2 4.6 .3 -3.5 3 1.1 4.5 -4 -2.5 -4 2.5 1.1-4.5 -3.5-3 4.6-.3z" fill="#e7c877"/>
+                <path d="M156 102 C156 78 172 62 195 62 C218 62 234 78 234 102 Z" fill="url(#in-dome)" stroke="#c3cfe1" stroke-width="1.4"/>
+                <g stroke="#9fb0ca" stroke-width="1.2" fill="none" opacity=".75"><path d="M195 62 V102"/><path d="M180 66 C172 78 168 88 168 102"/><path d="M210 66 C218 78 222 88 222 102"/><path d="M165 84 C176 76 214 76 225 84"/></g>
+                <rect x="190" y="46" width="10" height="16" fill="#e3ebf5"/>
+                <path d="M186 46 L195 36 L204 46 Z" fill="#d3deec"/>
+                <circle cx="195" cy="33" r="3" fill="#e7c877"/>
+                <rect x="98" y="146" width="36" height="22" fill="#d5dfec"/>
+                <rect x="256" y="146" width="36" height="22" fill="#d5dfec"/>
+                <g fill="#f2f5fa" opacity=".9"><rect x="102" y="150" width="4" height="16"/><rect x="112" y="150" width="4" height="16"/><rect x="122" y="150" width="4" height="16"/><rect x="262" y="150" width="4" height="16"/><rect x="272" y="150" width="4" height="16"/><rect x="282" y="150" width="4" height="16"/></g>
+              </g>
+
+              <!-- 취임식 광장 · 붉은 카펫 -->
+              <rect y="180" width="390" height="160" fill="url(#in-floor)"/>
+              <path d="M0 180 H390" stroke="#dfe7f3" stroke-width="2" opacity=".8"/>
+              <g stroke="#c4d0e2" stroke-width="1" opacity=".35"><path d="M0 204 H390"/><path d="M0 232 H390"/><path d="M0 266 H390"/><path d="M0 306 H390"/></g>
+              <polygon points="154,180 236,180 328,340 62,340" fill="url(#in-carpet)"/>
+              <path d="M154 180 L62 340 M236 180 L328 340" stroke="#e7c877" stroke-width="2" opacity=".9"/>
+              <path d="M162 180 L84 340 M228 180 L306 340" stroke="#f0a39c" stroke-width="1" opacity=".5"/>
+
+              <!-- 가상 한빛기 (실제 국가·정당 없음) -->
+              <g>
+                <rect x="36" y="74" width="3" height="140" fill="#d6dce8"/>
+                <circle cx="37.5" cy="72" r="4" fill="#e7c877"/>
+                <g class="in-flag"><path d="M39 78 C56 72 64 86 82 80 L82 112 C64 118 56 104 39 110 Z" fill="#1d2d55"/><circle cx="61" cy="95" r="10" fill="none" stroke="#e7c877" stroke-width="2"/><circle cx="61" cy="95" r="3.2" fill="#e7c877"/></g>
+                <rect x="351" y="74" width="3" height="140" fill="#d6dce8"/>
+                <circle cx="352.5" cy="72" r="4" fill="#e7c877"/>
+                <g class="in-flag in-flag-r"><path d="M351 78 C334 72 326 86 308 80 L308 112 C326 118 334 104 351 110 Z" fill="#1d2d55"/><circle cx="329" cy="95" r="10" fill="none" stroke="#e7c877" stroke-width="2"/><circle cx="329" cy="95" r="3.2" fill="#e7c877"/></g>
+              </g>
+
+              <!-- 리본·깃발 장식 -->
+              <g class="in-bunting">
+                <path d="M0 14 C42 30 86 36 132 40" fill="none" stroke="#e7c877" stroke-width="1.6"/>
+                <path d="M390 14 C348 30 304 36 258 40" fill="none" stroke="#e7c877" stroke-width="1.6"/>
+                <g>
+                  <polygon points="14,20 26,22 18,34" fill="#e7c877"/><polygon points="38,26 50,29 42,40" fill="#c8322f"/><polygon points="62,31 74,33 67,44" fill="#2f5272"/><polygon points="86,35 98,36 92,47" fill="#e7c877"/><polygon points="110,38 122,39 116,49" fill="#c8322f"/>
+                  <polygon points="376,20 364,22 372,34" fill="#e7c877"/><polygon points="352,26 340,29 348,40" fill="#c8322f"/><polygon points="328,31 316,33 323,44" fill="#2f5272"/><polygon points="304,35 292,36 298,47" fill="#e7c877"/><polygon points="280,38 268,39 274,49" fill="#c8322f"/>
+                </g>
+              </g>
+
+              <!-- 관중 실루엣 (광장 양옆) -->
+              <g fill="#1c2a47" opacity=".92">
+                <path d="M0 340 V246 C4 232 18 228 26 238 C30 218 48 214 56 230 C62 212 82 210 90 228 C98 220 108 224 112 238 V340 Z"/>
+                <path d="M390 340 V242 C386 230 372 228 364 238 C358 220 340 218 332 232 C324 214 304 214 296 230 C288 222 278 226 274 240 V340 Z"/>
+              </g>
+              <g fill="#2b3c5e" opacity=".9">
+                <circle cx="14" cy="242" r="12"/><circle cx="42" cy="226" r="12"/><circle cx="74" cy="222" r="12"/><circle cx="100" cy="234" r="10"/>
+                <circle cx="376" cy="238" r="12"/><circle cx="348" cy="226" r="12"/><circle cx="316" cy="222" r="12"/><circle cx="288" cy="234" r="10"/>
+              </g>
+              <g fill="#e7c877" opacity=".85">
+                <rect x="20" y="206" width="2" height="18"/><rect x="20" y="206" width="12" height="8"/>
+                <rect x="362" y="206" width="2" height="18"/><rect x="352" y="206" width="12" height="8"/>
+              </g>
+
+              <!-- 연단 (대통령 휘장 문양) -->
+              <g>
+                <path d="M152 340 L158 244 L232 244 L238 340 Z" fill="url(#in-podium)"/>
+                <rect x="154" y="236" width="82" height="8" rx="3" fill="url(#in-gold)"/>
+                <circle cx="195" cy="276" r="20" fill="#12203c" stroke="#e7c877" stroke-width="2.4"/>
+                <circle cx="195" cy="276" r="14.5" fill="none" stroke="#e7c877" stroke-width="1.1" opacity=".7"/>
+                <path d="M195 263 l3.4 8 8.6 .6 -6.6 5.6 2.1 8.4 -7.5-4.7 -7.5 4.7 2.1-8.4 -6.6-5.6 8.6-.6z" fill="#e7c877"/>
+                <g stroke="#c9d6ee" stroke-width="2.4" fill="none"><path d="M184 236 L180 210"/><path d="M195 236 L195 202"/><path d="M206 236 L210 210"/></g>
+                <g fill="#1a1a22"><ellipse cx="180" cy="206" rx="5" ry="7"/><ellipse cx="195" cy="198" rx="5" ry="7"/><ellipse cx="210" cy="206" rx="5" ry="7"/></g>
+                <g fill="#e7c877"><circle cx="180" cy="206" r="1.7"/><circle cx="195" cy="198" r="1.7"/><circle cx="210" cy="206" r="1.7"/></g>
+              </g>
+
+              <!-- 흩날리는 봄 꽃잎 -->
+              <g fill="#f9cdd8">
+                <ellipse class="in-blossom" cx="120" cy="96" rx="4" ry="2.4"/>
+                <ellipse class="in-blossom" cx="238" cy="140" rx="3.4" ry="2" style="animation-delay:1.6s"/>
+                <ellipse class="in-blossom" cx="150" cy="150" rx="3.8" ry="2.2" style="animation-delay:3.1s"/>
+                <ellipse class="in-blossom" cx="290" cy="86" rx="3.4" ry="2" style="animation-delay:4.4s"/>
               </g>
             </svg>
           </div>
-          <div class="inaug-kicker">제21대 한빛 공화국 대통령 취임식</div>
-          <h2 class="inaug-title">새로운 5년이<br>시작됩니다</h2>
-          <div class="couple-row">
-            <div class="nameplate">
-              <span class="np-screw tl"></span><span class="np-screw tr"></span><span class="np-screw bl"></span><span class="np-screw br"></span>
-              <div class="np-top">한빛 공화국 대통령 집무실</div>
-              <div class="np-name"><span id="npName">한빛민</span> 대통령</div>
+          <div class="cer-people" aria-hidden="true">
+            <div class="cer-person cer-chief" id="cerChief">
+              <div class="cer-photo"><img src="portraits/chief.jpg" alt=""></div>
+              <span class="cer-name">비서실장 한정우</span>
             </div>
-            <div class="fl-stand">
-              <div class="fl-portrait" id="flPortraitInaug"></div>
-              <div class="fl-tag">영부인 <b id="flNameInaug">서하윤</b></div>
+            <div class="cer-person cer-lady" id="cerLady">
+              <div class="cer-photo"><img src="portraits/firstlady.jpg" alt=""></div>
+              <span class="cer-name">영부인 서하윤</span>
             </div>
           </div>
-          <p class="fl-line" id="flLineInaug">“당신의 5년을 국민과 함께, 제가 곁에서 지켜보겠습니다.”</p>
-          <p class="oath">“나는 한빛 공화국의 헌법을 지키고,<br>국민의 삶을 먼저 살피며,<br>공정한 나라를 위해 이 임기를 바치겠습니다.”</p>
-          <button id="takeOath" class="btn gold big" type="button">선서하고 임기 시작 ▶</button>
+          <div class="cer-petals" id="cerPetals" aria-hidden="true"></div>
+          <div class="cer-flash" id="cerFlash" aria-hidden="true"></div>
+        </div>
+
+        <div class="cer-ui" id="cerUi">
+          <div class="cer-kicker">제21대 한빛 공화국 대통령 취임식</div>
+          <div class="cer-progress" id="cerProgress" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+
+          <!-- Step 1 — 취임 선서 -->
+          <div class="cer-step" id="cerStep1">
+            <div class="cer-bubble">
+              <span class="cb-avatar"><img src="portraits/chief.jpg" alt=""></span>
+              <div class="cb-body">
+                <div class="cb-name">한정우 <span>대통령 비서실장</span></div>
+                <p id="cerChiefLine">국민 여러분, 제21대 한빛 공화국 대통령의 취임 선서가 있겠습니다.</p>
+              </div>
+            </div>
+            <div class="oath-card">
+              <div class="oc-head">취임 선서</div>
+              <p id="cerOathText">“나는 헌법을 준수하고 국가를 보위하며, 국민의 자유와 복리의 증진에 노력하여 대통령으로서의 직책을 성실히 수행할 것을 국민 앞에 엄숙히 선서합니다.”</p>
+            </div>
+            <button id="oathBtn" class="btn gold big cer-cta" type="button">✋ 오른손 들고 선서하기</button>
+          </div>
+
+          <!-- Step 2 — 영부인 귓속말 & 취임사 첫 마디 3지선다 -->
+          <div class="cer-step" id="cerStep2" hidden>
+            <div class="cer-bubble lady">
+              <span class="cb-avatar"><img src="portraits/firstlady.jpg" alt=""></span>
+              <div class="cb-body">
+                <div class="cb-name">서하윤 <span>영부인</span></div>
+                <p id="cerLadyLine">여보, 해냈어요. 저 수많은 박수 소리가… 이제 정말 시작이네요. 첫 마디, 어떻게 꺼낼까요?</p>
+              </div>
+            </div>
+            <div class="cer-choices" id="cerChoices" role="group" aria-label="취임사 첫 마디 선택"></div>
+          </div>
+
+          <!-- Step 3 — 임기 명패 & 공식 사진 -->
+          <div class="cer-step" id="cerStep3" hidden>
+            <div class="cer-plate-row">
+              <div class="nameplate">
+                <span class="np-screw tl"></span><span class="np-screw tr"></span><span class="np-screw bl"></span><span class="np-screw br"></span>
+                <div class="np-top">한빛 공화국 대통령 집무실</div>
+                <div class="np-name"><span id="npName">한빛민</span> 대통령</div>
+              </div>
+              <div class="cer-fl-badge">
+                <div class="fl-portrait"><img class="photo-avatar" id="flPortraitInaug" src="portraits/firstlady.jpg" alt="영부인 서하윤"></div>
+                <span class="fl-tag">영부인 <b id="flNameInaug">서하윤</b></span>
+              </div>
+            </div>
+            <div class="cer-plate-party"><b id="inaugParty">중도실용당</b> 후보 · 제21대 한빛 공화국 대통령 당선</div>
+            <div class="cer-tone" id="cerTone" hidden></div>
+            <div class="cer-deltas" id="cerDeltas" hidden></div>
+            <div class="cer-record">당선 기록 · 투표율 <b id="cerRecordTurnout">100.0%</b> · <b id="cerRecordVotes">44,133,617명</b><br>국내 유권자 전원 투표 · 6개 권역 100.0%</div>
+            <button id="cerStartBtn" class="btn gold big cer-cta" type="button">▶ 제1장 · 취임과 첫 100일 시작</button>
+          </div>
         </div>
       </div>
     </section>
@@ -1182,8 +1409,8 @@ body[data-view="story"] .view{ min-height:0; }
       <h2 id="howTitle" class="modal-title">❓ 플레이 방법</h2>
       <div class="how-steps">
         <div class="how-step"><span class="how-no">1</span><div><b>당일투표</b><p>아침 6시부터 저녁 6시까지, 투명 투표함에 한 표씩 차오릅니다.</p></div></div>
-        <div class="how-step"><span class="how-no">2</span><div><b>수개표</b><p>대표 표본 100장(1장 ≈ 33.1만 표 환산, 총 투표 33,100,213표)을 한 장씩 펼쳐 보고, 3개 정당·무효표 트레이로 직접 분류합니다.</p></div></div>
-        <div class="how-step"><span class="how-no">3</span><div><b>취임식</b><p>당선 확정 후 명패에 이름이 새겨지고, 영부인과 함께 선서와 임기가 시작됩니다.</p></div></div>
+        <div class="how-step"><span class="how-no">2</span><div><b>수개표</b><p>대표 표본 100장(1장 ≈ 44.1만 표 환산, 총 투표 44,133,617표)을 한 장씩 펼쳐 보고, 3개 정당·무효표 트레이로 직접 분류합니다.</p></div></div>
+        <div class="how-step"><span class="how-no">3</span><div><b>취임식</b><p>당선 확정 후 봄 햇살의 취임식 광장에서 <b>취임 선서</b> → 영부인 서하윤의 귓속말과 <b>취임사 첫 마디</b> 선택 → <b>임기 명패</b> 순서로 진행됩니다.</p></div></div>
         <div class="how-step"><span class="how-no">4</span><div><b>드라마형 5장 스토리</b><p>취임 첫 100일부터 마지막 해까지 17~18개 장면. 대화창을 탭해 대사를 넘기고, 대통령의 한마디를 세 가지 중에서 고릅니다.</p></div></div>
       </div>
       <div class="how-box" style="background:#eef4fb;border-color:#b9cfe6">
@@ -1355,9 +1582,13 @@ window.PRESIDENT_DATA = (function () {
     role: "영부인",
     img: "portraits/firstlady.jpg",
     inaugLine: "“당신의 5년을 국민과 함께, 제가 곁에서 지켜보겠습니다.”",
+    inaugWhisper: "여보, 해냈어요. 저 수많은 박수 소리가… 이제 정말 시작이네요. 첫 마디, 어떻게 꺼낼까요?",
     retireLine: "“5년 동안 참 고생 많았어요. 이제는 국민의 곁으로, 당신의 곁으로 돌아가요.”",
     /* 퇴임식 여운 대화 — 앞 선택(flags)을 서하윤이 직접 회수한다 */
     retireBeats: [
+      { if: { inauguralTone: "unity" }, mood: "smile", text: "취임식 날 ‘어느 편이든 모두 같은 한빛 국민’이라던 첫 마디… 그 한마디에 광장이 조용해졌잖아요. 5년 내내 그 말을 지켰어요." },
+      { if: { inauguralTone: "livelihood" }, mood: "smile", text: "‘식탁과 월급부터’라던 취임사 첫 마디, 기억나요? 그날 광장에서 아저씨 아주머니들이 제일 먼저 박수를 쳤어요." },
+      { if: { inauguralTone: "principle" }, mood: "neutral", text: "‘흔들리지 않는 원칙의 나라’… 그 첫 마디가 5년을 지탱한 기둥이었어요." },
       { if: { martialLaw: "yes" }, mood: "worried", text: "그 계엄의 밤… 나는 아직도 그날 텔레비전 소리를 기억해요. 당신이 무너지지 않아서 다행이에요." },
       { if: { martialLaw: "no" }, mood: "smile", text: "국경 사태가 터졌던 날, 당신이 흔들리지 않고 절차를 지키는 걸 보며… 참 자랑스러웠어요." },
       { if: { firstLadyRole: "active" }, mood: "smile", text: "해외 순방에서 당신 옆에 서던 날들, 이제는 추억이 되었네요. 정말 많이 다녔죠." },
@@ -1370,6 +1601,17 @@ window.PRESIDENT_DATA = (function () {
       { if: { finalSpeech: "warm" }, mood: "smile", text: "‘약자를 먼저’라던 그 말, 끝까지 당신다웠어요." },
       { if: { finalSpeech: "proud" }, mood: "neutral", text: "‘약속을 지켰다’… 당신이 제일 좋아하는 문장이었죠." },
       { mood: "smile", text: "5년 동안 참 고생 많았어요. 이제는 국민의 곁으로, 당신의 곁으로 돌아가요." }
+    ]
+  };
+
+  /* 시네마틱 취임식 3단계 — 선서 → 영부인 귓속말·취임사 첫 마디 3지선다 → 임기 명패 */
+  var INAUG = {
+    chiefLine: "국민 여러분, 제21대 한빛 공화국 {name} 대통령의 취임 선서가 있겠습니다.",
+    oath: "나는 헌법을 준수하고 국가를 보위하며, 국민의 자유와 복리의 증진에 노력하여 대통령으로서의 직책을 성실히 수행할 것을 국민 앞에 엄숙히 선서합니다.",
+    tones: [
+      { key: "unity", tag: "통합", hint: "의회·여론 균형", say: "어느 편이든, 오늘부터 모두 같은 한빛 국민입니다.", eff: { app: 3, par: 3, eco: 0, sec: 0 } },
+      { key: "livelihood", tag: "민생", hint: "경제·여론 중심", say: "내일부터 당장, 여러분의 식탁과 월급부터 챙기겠습니다.", eff: { app: 3, eco: 3, sec: 0, par: 0 } },
+      { key: "principle", tag: "원칙", hint: "안보·여론 중심", say: "약속은 지킵니다. 흔들리지 않는 원칙의 나라를 세우겠습니다.", eff: { app: 3, sec: 3, eco: 0, par: 0 } }
     ]
   };
 
@@ -1444,6 +1686,9 @@ window.PRESIDENT_DATA = (function () {
       ch: 1, bg: "office", place: "대통령 집무실 · 취임 첫날 아침", speaker: "chief",
       title: "첫 내각, 누구의 얼굴을 세울까",
       beats: [
+        B("chief", "smile", "어제 취임식 날 첫 마디, ‘어느 편이든 모두 같은 한빛 국민’ — 그 한 문장이 여야 회의실 공기를 꽤 바꿔 놓았습니다.", { inauguralTone: "unity" }),
+        B("chief", "smile", "어제 취임식 날 첫 마디, ‘식탁과 월급부터’ — 오늘 아침부터 장바구니와 월급날 얘기가 먼저 나옵니다.", { inauguralTone: "livelihood" }),
+        B("chief", "neutral", "어제 취임식 날 첫 마디, ‘흔들리지 않는 원칙의 나라’ — 안보·법치 라인의 어깨가 한결 펴졌습니다.", { inauguralTone: "principle" }),
         B("chief", "smile", "대통령님, 아침입니다. 창밖 햇살이 벌써 집무실까지 들어왔네요. 취임 첫날이에요."),
         B("chief", "neutral", "국민은 오늘 첫 내각 명단을 보며 새 정부의 얼굴을 읽습니다. 세 갈래 안이 책상 위에 올라와 있습니다."),
         B("chief", "worried", "지지층은 ‘약속대로’를, 기업계는 ‘신호’를, 야당은 ‘협치’를 보고 있어요. 셋 다 만족시킬 방법은 없습니다."),
@@ -2245,6 +2490,9 @@ window.PRESIDENT_DATA = (function () {
         B("press", "neutral", "첫 회견에서 ‘검증 다시 받겠다’고 사과하셨죠. 그 솔직함이 마지막까지 이어졌으면 합니다.", { pressTone: "own" }),
         B("chief", "worried", "그 계엄의 밤을 아직도 기억하는 국민이 많습니다. 오늘 담화에서 그 얘기를 피해 가면… 도리어 더 커질 겁니다.", { martialLaw: "yes" }),
         B("chief", "neutral", "추경까지 하며 지킨 민생 예산, 마지막 담화에 담을까요?", { budgetChoice: "appeal" }),
+        B("chief", "neutral", "5년 전 취임식 날, ‘어느 편이든 모두 같은 한빛 국민’이라고 첫 마디를 꺼내셨죠. 오늘 그 약속을 마지막으로 증명하실 차례입니다.", { inauguralTone: "unity" }),
+        B("chief", "neutral", "5년 전 취임식 날, ‘식탁과 월급부터’라고 하셨죠. 마지막 담화에서 그 식탁이 어떻게 달라졌는지 말씀해 주십시오.", { inauguralTone: "livelihood" }),
+        B("chief", "neutral", "5년 전 취임식 날, ‘흔들리지 않는 원칙의 나라’라고 하셨죠. 마지막 담화도 그 원칙으로 닫아 주십시오.", { inauguralTone: "principle" }),
         B("me", "neutral", "마지막 말은, 가장 솔직해야 한다.")
       ],
       choices: [
@@ -2395,6 +2643,7 @@ window.PRESIDENT_DATA = (function () {
     SCENES: SCENES,
     SCORE: SCORE,
     FIRST_LADY: FIRST_LADY,
+    INAUG: INAUG,
     NICK: {
       MIN: 2, MAX: 3,
       BAD: ["시발", "씨발", "병신", "존나", "개새", "새끼", "미친", "꺼져", "닥쳐", "애미", "애비",
@@ -2429,16 +2678,16 @@ window.PRESIDENT_DATA = (function () {
   var PARTY_KEYS = Object.keys(D.PARTIES);
   var BALLOT_PLAN = { A: 39, B: 35, C: 22, X: 4 }; /* 100장: A=플레이어 당 39, B=차순위 35, C=3위 22, X=무효 4 */
   var TOTAL_BALLOTS = 100;
-  var TOTAL_VOTES = 33100213; /* 국내 유권자 44,133,617명 × 투표율 75.0% = 총 투표 33,100,213표 (외국인·재외국민 제외) */
-  var TURNOUT_FINAL = 75.0;
-  /* 6개 권역 — 유권자 합 44,133,617명, 최종 투표율 가중 평균 정확히 75.0% (합 33,100,213표) */
+  var TOTAL_VOTES = 44133617; /* 국내 유권자 44,133,617명 × 투표율 100.0% = 총 투표 44,133,617표 (외국인·재외국민 제외) */
+  var TURNOUT_FINAL = 100.0;
+  /* 6개 권역 — 유권자 합 44,133,617명, 최종 투표율 100.0% (합 44,133,617표) */
   var REGIONS = [
-    { key: "seoul", name: "서울", electorate: 8606055, final: 74.6 },
-    { key: "gyeonggi", name: "경기·인천", electorate: 14564094, final: 74.1 },
-    { key: "chungcheong", name: "충청", electorate: 4634030, final: 76.2 },
-    { key: "honam", name: "호남", electorate: 4192694, final: 74.9 },
-    { key: "yeongnam", name: "영남", electorate: 9488728, final: 75.7 },
-    { key: "gangwon", name: "강원·제주", electorate: 2648016, final: 76.8 }
+    { key: "seoul", name: "서울", electorate: 8606055, final: 100.0 },
+    { key: "gyeonggi", name: "경기·인천", electorate: 14564094, final: 100.0 },
+    { key: "chungcheong", name: "충청", electorate: 4634030, final: 100.0 },
+    { key: "honam", name: "호남", electorate: 4192694, final: 100.0 },
+    { key: "yeongnam", name: "영남", electorate: 9488728, final: 100.0 },
+    { key: "gangwon", name: "강원·제주", electorate: 2648016, final: 100.0 }
   ];
   function convertVotes(n) { return Math.round(n / TOTAL_BALLOTS * TOTAL_VOTES); }
   var NICK_BAD = D.NICK.BAD;
@@ -2494,6 +2743,7 @@ window.PRESIDENT_DATA = (function () {
     resultFull: null,
     runPhase: null,
     voteDone: false,
+    inaugStep: 1,
     pendingRun: null,
     restoring: false
   };
@@ -2546,6 +2796,28 @@ window.PRESIDENT_DATA = (function () {
     var seq = [[523, 0], [659, 0.1], [784, 0.2], [1047, 0.32]];
     for (var i = 0; i < seq.length; i++) beep(seq[i][0], 0.18, "triangle", 0.08, seq[i][1]);
   }
+  /* 취임 선서 순간 — 관중 함성(노이즈 버스트) + 금빛 팡파르 */
+  function sfxCheer() {
+    var c = audioCtx();
+    if (!c) return;
+    try {
+      var dur = 1.5;
+      var buf = c.createBuffer(1, Math.floor(c.sampleRate * dur), c.sampleRate);
+      var data = buf.getChannelData(0);
+      for (var i = 0; i < data.length; i++) {
+        var t = i / c.sampleRate;
+        var env = Math.min(1, t / 0.1) * Math.pow(1 - t / dur, 1.5);
+        data[i] = (Math.random() * 2 - 1) * env * 0.5;
+      }
+      var src = c.createBufferSource(); src.buffer = buf;
+      var bp = c.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 1300; bp.Q.value = 0.65;
+      var g = c.createGain(); g.gain.value = 0.26;
+      src.connect(bp); bp.connect(g); g.connect(c.destination); src.start();
+    } catch (e) {}
+    var notes = [523, 659, 784, 1047, 1319];
+    for (var j = 0; j < notes.length; j++) beep(notes[j], 0.24, "triangle", 0.052, 0.04 + j * 0.08);
+    beep(261, 0.5, "sine", 0.055, 0);
+  }
 
   /* ---------- 진행 중 임기 자동 저장 (president_run_v1) ---------- */
   function readRun() {
@@ -2565,6 +2837,7 @@ window.PRESIDENT_DATA = (function () {
       nick: state.nick,
       party: state.party,
       voteDone: !!state.voteDone,
+      inaugStep: state.inaugStep || 1,
       count: c ? {
         order: c.order, idx: c.idx, counts: c.counts, invalid: c.invalid,
         fast: !!c.fast, done: !!c.done
@@ -2617,7 +2890,10 @@ window.PRESIDENT_DATA = (function () {
     else if (r.phase === "vote") detail = r.voteDone ? "당일투표 마감 · 봉인 해제 대기" : "당일투표 진행 중";
     else if (r.phase === "count") detail = "수개표 " + Math.min(TOTAL_BALLOTS, Number(r.count && r.count.idx) || 0) + " / " + TOTAL_BALLOTS;
     else if (r.phase === "result") detail = "당선 확정 · 취임식 대기";
-    else if (r.phase === "inaug") detail = "취임식 진행 중";
+    else if (r.phase === "inaug") {
+      var istep = Number(r.inaugStep) || 1;
+      detail = istep === 1 ? "취임식 · 취임 선서 대기" : istep === 2 ? "취임식 · 취임사 첫 마디 선택" : "취임식 · 임기 명패";
+    }
     else if (r.phase === "chapter") {
       var ch = D.CHAPTERS[Number(r.chapter) || 0] || D.CHAPTERS[0];
       detail = "제" + ch.no + "장 " + ch.title + " 시작 전";
@@ -2675,6 +2951,7 @@ window.PRESIDENT_DATA = (function () {
       state.result = r.result || null;
       state.chapter = Number(r.chapter) || 0;
       state.voteDone = !!r.voteDone;
+      state.inaugStep = Math.max(1, Math.min(3, Number(r.inaugStep) || (r.flags && r.flags.inauguralTone ? 3 : 1)));
       state.runPhase = r.phase;
       state.currentSceneId = r.sceneId || null;
       updateNickChip();
@@ -2739,6 +3016,7 @@ window.PRESIDENT_DATA = (function () {
     state.hadLow = false; state.martial = false; state.constitution = 30;
     state.chapter = 0; state.currentSceneId = null; state.lastChoice = null; state.lastChoiceIdx = null;
     state.log = []; state.playedScenes = []; state.result = null; state.count = null; state.voteDone = false;
+    state.inaugStep = 1;
     state.runPhase = "party";
     updateNickChip();
     $("nickModal").classList.remove("open");
@@ -3157,7 +3435,7 @@ window.PRESIDENT_DATA = (function () {
     if (!$("boxPapers").children.length) buildPapers();
     $("ballotBox").classList.add("instant");
     setVoteClock(1);
-    $("voteStatus").textContent = "오후 6시 — 투표 마감 · 최종 투표율 75.0% · 봉인이 완료되었습니다";
+    $("voteStatus").textContent = "오후 6시 — 투표 마감 · 최종 투표율 " + TURNOUT_FINAL.toFixed(1) + "% · 봉인이 완료되었습니다";
     $("voteStatus").classList.add("closed");
     $("skipVoteBtn").hidden = true;
     $("unsealBtn").hidden = false;
@@ -3353,7 +3631,7 @@ window.PRESIDENT_DATA = (function () {
       if (n > maxVal) { maxVal = n; maxKey = k; tie = false; }
       else if (n === maxVal && n > 0) { tie = true; }
     });
-    /* 100 / 100 완료 시에는 남은 잔여를 무효표에 보정해 합계가 총 투표 33,100,213표와 딱 맞는다. */
+    /* 100 / 100 완료 시에는 남은 잔여를 무효표에 보정해 합계가 총 투표 44,133,617표와 딱 맞는다. */
     var invConv = (counted === TOTAL_BALLOTS) ? (TOTAL_VOTES - convSum) : convertVotes(c.invalid);
     $("tCountInvalid").textContent = c.invalid + "표";
     $("tPctInvalid").textContent = pct(c.invalid) + "%";
@@ -3416,7 +3694,7 @@ window.PRESIDENT_DATA = (function () {
     var convSum = 0;
     var conv = {};
     PARTY_KEYS.forEach(function (k) { conv[k] = convertVotes(c.counts[k]); convSum += conv[k]; });
-    var invConv = TOTAL_VOTES - convSum; /* 잔여 보정 → 합계가 정확히 33,100,213표 */
+    var invConv = TOTAL_VOTES - convSum; /* 잔여 보정 → 합계가 정확히 44,133,617표 */
     var html = "";
     order.forEach(function (k) {
       var n = c.counts[k];
@@ -3470,34 +3748,154 @@ window.PRESIDENT_DATA = (function () {
   }
 
   /* ======================================================================
-     취임식
+     취임식 — 시네마틱 3단계 (선서 → 영부인 귓속말·취임사 첫 마디 → 임기 명패)
      ====================================================================== */
-  function buildConfetti() {
-    var wrap = $("confetti");
-    if (wrap.getAttribute("data-built") === "1") return;
-    wrap.setAttribute("data-built", "1");
-    var colors = ["#e7c877", "#c1963c", "#f6efdd", "#b3261e", "#7fb0d8", "#f2a54a"];
+  var cerPetalsTimer = 0;
+
+  function inaugToneObj(key) {
+    var list = (D.INAUG && D.INAUG.tones) || [];
+    for (var i = 0; i < list.length; i++) if (list[i].key === key) return list[i];
+    return null;
+  }
+  function renderCerChoices() {
+    var box = $("cerChoices");
+    if (!box || box.getAttribute("data-built") === "1") return;
+    box.setAttribute("data-built", "1");
+    var letters = ["가", "나", "다"];
+    var tones = (D.INAUG && D.INAUG.tones) || [];
     var html = "";
-    for (var i = 0; i < 30; i++) {
+    tones.forEach(function (t, i) {
+      html += '<button type="button" class="choice vn-choice cer-choice" data-tone="' + t.key + '" data-idx="' + i + '" style="--i:' + i + '">' +
+        '<span class="ch-no">' + letters[i] + '</span>' +
+        '<span class="ch-body"><span class="ch-say">“' + t.say + '”</span>' +
+        '<span class="ch-meta"><span class="ch-tag ' + (i === 0 ? "t-win" : (i === 1 ? "t-neu" : "t-go")) + '">' + t.tag + '</span>' +
+        '<span class="ch-hint">' + t.hint + '</span></span></span></button>';
+    });
+    box.innerHTML = html;
+    var btns = box.querySelectorAll(".cer-choice");
+    for (var i = 0; i < btns.length; i++) btns[i].addEventListener("click", function () {
+      chooseInaugTone(this.getAttribute("data-tone"));
+    });
+  }
+  function fillCerStep3() {
+    var tone = inaugToneObj(state.flags && state.flags.inauguralTone);
+    var toneBox = $("cerTone");
+    if (toneBox) {
+      if (tone) {
+        toneBox.hidden = false;
+        toneBox.innerHTML = '<small>취임사 첫 마디 · ' + tone.tag + '</small>“' + tone.say + '”';
+      } else { toneBox.hidden = true; toneBox.innerHTML = ""; }
+    }
+    var box = $("cerDeltas");
+    if (box) {
+      var html = "";
+      if (tone && tone.eff) {
+        D.STATS.forEach(function (st) {
+          var d = Number(tone.eff[st.key]) || 0;
+          if (d) html += '<span class="delta-chip pos">' + st.icon + ' ' + st.name + ' +' + d + '</span>';
+        });
+      }
+      box.innerHTML = html;
+      box.hidden = !html;
+    }
+  }
+  function setCerStep(step, opts) {
+    opts = opts || {};
+    step = Math.max(1, Math.min(3, Number(step) || 1));
+    state.inaugStep = step;
+    for (var s = 1; s <= 3; s++) {
+      var el = $("cerStep" + s);
+      if (el) el.hidden = (s !== step);
+    }
+    var cer = $("ceremony");
+    if (cer) cer.setAttribute("data-cer-step", String(step));
+    var ticks = document.querySelectorAll("#cerProgress i");
+    for (var i = 0; i < ticks.length; i++) ticks[i].classList.toggle("on", i < step);
+    var ui = $("cerUi"); if (ui) ui.scrollTop = 0;
+    if (step === 3) fillCerStep3();
+    if (!opts.noSave && !state.restoring && state.runPhase === "inaug") saveRun("inaug");
+  }
+  function flashCeremony() {
+    var f = $("cerFlash");
+    if (!f) return;
+    f.classList.remove("on"); void f.offsetWidth; f.classList.add("on");
+  }
+  function burstPetals() {
+    var wrap = $("cerPetals");
+    if (!wrap) return;
+    var colors = ["#f6d878", "#e7c877", "#f3b8c4", "#fbe3ea", "#fff6dc", "#d9a441"];
+    var html = "";
+    for (var i = 0; i < 48; i++) {
       var left = (Math.random() * 100).toFixed(1);
-      var delay = (Math.random() * 4).toFixed(2);
-      var dur = (3.2 + Math.random() * 3).toFixed(2);
+      var delay = (Math.random() * 0.85).toFixed(2);
+      var dur = (1.9 + Math.random() * 1.8).toFixed(2);
+      var dx = (Math.random() * 100 - 50).toFixed(0);
+      var rot = (Math.random() * 900 - 300).toFixed(0);
+      var w = 5 + Math.floor(Math.random() * 5);
+      var h = 7 + Math.floor(Math.random() * 7);
       var col = colors[i % colors.length];
-      var w = 6 + Math.floor(Math.random() * 5);
-      var h = 9 + Math.floor(Math.random() * 7);
-      html += '<i style="left:' + left + '%;background:' + col + ';width:' + w + 'px;height:' + h + 'px;animation-delay:' + delay + 's;animation-duration:' + dur + 's"></i>';
+      var ribbon = (i % 4 === 0);
+      html += '<i class="' + (ribbon ? "ribbon" : "petal") + '" style="left:' + left + '%;width:' + w + 'px;height:' + h + 'px;background:' + col + ';--dx:' + dx + 'px;--rot:' + rot + 'deg;animation-delay:' + delay + 's;animation-duration:' + dur + 's"></i>';
     }
     wrap.innerHTML = html;
+    if (cerPetalsTimer) clearTimeout(cerPetalsTimer);
+    cerPetalsTimer = setTimeout(function () { if (wrap) wrap.innerHTML = ""; }, 5200);
+  }
+  function clearCerAnimation(flash) {
+    if (cerPetalsTimer) { clearTimeout(cerPetalsTimer); cerPetalsTimer = 0; }
+    var wrap = $("cerPetals"); if (wrap) wrap.innerHTML = "";
+    if (flash) { var f = $("cerFlash"); if (f) f.classList.remove("on"); }
+  }
+  function onOathClick() {
+    if (state.runPhase !== "inaug" || state.inaugStep !== 1) return;
+    flashCeremony();
+    burstPetals();
+    sfxCheer();
+    setCerStep(2);
+  }
+  function chooseInaugTone(key) {
+    if (state.runPhase !== "inaug" || state.inaugStep !== 2) return;
+    var tone = inaugToneObj(key);
+    if (!tone) return;
+    if (!state.stats) state.stats = cloneStats();
+    if (!state.tags) state.tags = cloneTags();
+    if (!state.flags) state.flags = {};
+    var deltas = {};
+    D.STATS.forEach(function (st) {
+      var d = Number(tone.eff && tone.eff[st.key]) || 0;
+      deltas[st.key] = d;
+      state.stats[st.key] = Math.max(0, Math.min(100, state.stats[st.key] + d));
+    });
+    state.flags.inauguralTone = tone.key;
+    state.log.push({ scene: "inauguration", idx: tone.key, label: tone.say, deltas: deltas, flag: { inauguralTone: tone.key } });
+    sfxDing();
+    setCerStep(3);
   }
   function gotoInaug() {
-    $("npName").textContent = state.nick;
-    if ($("flPortraitInaug")) $("flPortraitInaug").innerHTML = '<img class="photo-avatar" src="' + D.FIRST_LADY.img + '" alt="영부인 ' + D.FIRST_LADY.name + '">';
-    if ($("flNameInaug")) $("flNameInaug").textContent = D.FIRST_LADY.name;
-    if ($("flLineInaug")) $("flLineInaug").textContent = D.FIRST_LADY.inaugLine;
-    buildConfetti();
-    showView("inaug");
-    sfxFanfare();
+    if (!state.stats) state.stats = cloneStats();
+    if (!state.tags) state.tags = cloneTags();
+    if (!state.flags) state.flags = {};
     state.runPhase = "inaug";
+    var chief = $("cerChiefLine");
+    if (chief) chief.textContent = String((D.INAUG && D.INAUG.chiefLine) || "").replace("{name}", state.nick);
+    var oath = $("cerOathText");
+    if (oath) oath.textContent = "“" + ((D.INAUG && D.INAUG.oath) || "") + "”";
+    var lady = $("cerLadyLine");
+    if (lady) lady.textContent = (D.FIRST_LADY && (D.FIRST_LADY.inaugWhisper || D.FIRST_LADY.inaugLine)) || "";
+    renderCerChoices();
+    if ($("npName")) $("npName").textContent = state.nick;
+    if ($("inaugParty")) $("inaugParty").textContent = (state.party && D.PARTIES[state.party]) ? D.PARTIES[state.party].name : "";
+    if ($("flNameInaug")) $("flNameInaug").textContent = D.FIRST_LADY.name;
+    var flImg = $("flPortraitInaug");
+    if (flImg && flImg.tagName === "IMG") flImg.src = D.FIRST_LADY.img;
+    if ($("cerRecordTurnout")) $("cerRecordTurnout").textContent = TURNOUT_FINAL.toFixed(1) + "%";
+    if ($("cerRecordVotes")) $("cerRecordVotes").textContent = TOTAL_VOTES.toLocaleString() + "명";
+    var step = state.restoring ? (Number(state.inaugStep) || 1) : 1;
+    if (step < 3 && state.flags.inauguralTone) step = 3;
+    clearCerAnimation(true);
+    showView("inaug");
+    setCerStep(step, { silent: !!state.restoring, noSave: true });
+    sfxFanfare();
     if (!state.restoring) saveRun("inaug");
   }
 
@@ -3545,9 +3943,10 @@ window.PRESIDENT_DATA = (function () {
   }
 
   function startStory() {
-    state.stats = cloneStats();
-    state.tags = cloneTags();
-    state.flags = {};
+    /* 취임식에서 고른 취임사 첫 마디(flags.inauguralTone)와 초반 지표 보정은 그대로 이어 간다. */
+    if (!state.stats) state.stats = cloneStats();
+    if (!state.tags) state.tags = cloneTags();
+    if (!state.flags) state.flags = {};
     state.hadLow = false;
     state.martial = false;
     state.constitution = 30;
@@ -4088,6 +4487,8 @@ window.PRESIDENT_DATA = (function () {
     cancelAnimationFrame(voteAnim.raf);
     for (var i = 0; i < voteTimers.length; i++) clearTimeout(voteTimers[i]);
     voteTimers = [];
+    state.inaugStep = 1;
+    clearCerAnimation(true);
   }
 
   /* ======================================================================
@@ -4135,7 +4536,8 @@ window.PRESIDENT_DATA = (function () {
     $("fastBtn").addEventListener("click", function () { sfxClick(); toggleFast(); });
     $("instantBtn").addEventListener("click", function () { sfxClick(); instantFinish(); });
     $("toInaug").addEventListener("click", function () { sfxClick(); gotoInaug(); });
-    $("takeOath").addEventListener("click", function () { sfxClick(); startStory(); });
+    $("oathBtn").addEventListener("click", onOathClick);
+    $("cerStartBtn").addEventListener("click", function () { sfxClick(); startStory(); });
 
     $("chapterStart").addEventListener("click", function () {
       sfxClick();
@@ -4201,8 +4603,10 @@ window.PRESIDENT_DATA = (function () {
     getSave: function () { return { endings: save.endings.slice(), bestScore: save.bestScore, bestGrade: save.bestGrade, plays: save.plays, sound: save.sound }; },
     TOTAL_BALLOTS: TOTAL_BALLOTS,
     TOTAL_VOTES: TOTAL_VOTES,
+    TURNOUT_FINAL: TURNOUT_FINAL,
     getRegions: function () { return REGIONS; },
-    getResult: function () { return state.result; }
+    getResult: function () { return state.result; },
+    getInaugState: function () { return { step: state.inaugStep || 1, tone: (state.flags && state.flags.inauguralTone) || null }; }
   };
 
   init();
