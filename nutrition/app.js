@@ -20,7 +20,8 @@
     tag: null,
     favorites: loadFavorites(),
     compare: [],
-    showMore: false
+    showMore: false,
+    tagsOpen: false
   };
 
   function $(id) { return document.getElementById(id); }
@@ -284,6 +285,49 @@
       return '<button class="chip tag-chip" type="button" aria-pressed="' + (on ? "true" : "false") +
         '" data-tag="' + esc(tag) + '"><span class="hash">#</span>' + esc(tag) + '</button>';
     }).join("");
+    syncTagMore();
+  }
+
+  /* ---------------- 효능 태그 접기/펼치기 ----------------
+     기본은 두 줄만 보이고 '전체 보기 ▾'를 누르면 전체를 펼친다.
+     두 줄 안에 다 들어가는 화면 폭이면 접지 않고 토글도 숨긴다. */
+  var tagMoreTimer = null;
+  function tagClampLimit() {
+    var wrap = $("tag-chips");
+    var chip = wrap ? wrap.querySelector(".tag-chip") : null;
+    if (!chip) return 0;
+    var gap = parseFloat(window.getComputedStyle(wrap).rowGap) || 0;
+    return chip.offsetHeight * 2 + gap;
+  }
+
+  function syncTagMore() {
+    var wrap = $("tag-chips");
+    var more = $("tag-more");
+    if (!wrap || !more) return;
+    var limit = tagClampLimit();
+    wrap.classList.remove("is-clamped");
+    if (!limit || wrap.scrollHeight <= limit + 1) {
+      more.hidden = true;
+      more.setAttribute("aria-expanded", "true");
+      state.tagsOpen = false;
+      return;
+    }
+    more.hidden = false;
+    wrap.classList.toggle("is-clamped", !state.tagsOpen);
+    more.setAttribute("aria-expanded", state.tagsOpen ? "true" : "false");
+    more.textContent = state.tagsOpen ? "접기 ▴" : "전체 보기 ▾";
+  }
+
+  /* 접힌 두 줄 밖에 있는 태그를 골랐을 때는 펼쳐서 고른 태그가 보이게 한다 */
+  function revealActiveTag() {
+    var wrap = $("tag-chips");
+    if (!wrap || !wrap.classList.contains("is-clamped") || !state.tag) return;
+    var active = wrap.querySelector('.tag-chip[aria-pressed="true"]');
+    if (!active) return;
+    if (active.getBoundingClientRect().top - wrap.getBoundingClientRect().top >= tagClampLimit() - 1) {
+      state.tagsOpen = true;
+      syncTagMore();
+    }
   }
 
   /* ---------------- Render: cards ---------------- */
@@ -737,6 +781,7 @@
     state.category = "전체";
     state.tag = null;
     state.showMore = false;
+    state.tagsOpen = false;
     var input = $("search-input");
     if (input) input.value = "";
     var clear = $("search-clear");
@@ -783,8 +828,17 @@
       state.tag = state.tag === t ? null : t;
       state.showMore = false;
       renderTagChips();
+      revealActiveTag();
       renderCards();
     });
+
+    var tagMore = $("tag-more");
+    if (tagMore) {
+      tagMore.addEventListener("click", function () {
+        state.tagsOpen = !state.tagsOpen;
+        syncTagMore();
+      });
+    }
 
     $("reset-btn").addEventListener("click", resetFilters);
 
@@ -969,6 +1023,15 @@
     renderCompareBar();
     bindEvents();
     setupPWA();
+
+    window.addEventListener("load", syncTagMore);
+    window.addEventListener("resize", function () {
+      clearTimeout(tagMoreTimer);
+      tagMoreTimer = setTimeout(syncTagMore, 120);
+    });
+    if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+      document.fonts.ready.then(function () { syncTagMore(); });
+    }
 
     // 공유 링크(#food=grapefruit) 지원
     try {
