@@ -143,6 +143,16 @@
     return esc(f && f.emoji != null ? f.emoji : "");
   }
 
+  /* ---------------- 실사 사진 스프라이트 타일 (5×5 × 16장 = 400종, 오프라인 JPEG) ---------------- */
+  function foodPhotoHTML(f, extraClass) {
+    if (!f || typeof f.spIdx !== "number") return "";
+    var sheet = Math.floor(f.spIdx / 25);
+    var n = f.spIdx % 25;
+    var row = Math.floor(n / 5), col = n % 5;
+    var s = (sheet < 10 ? "0" : "") + sheet;
+    return '<span class="food-photo' + (extraClass ? " " + extraClass : "") + '" aria-hidden="true" style="background-image:url(\'sprites/sheet_' + s + '.jpg\');background-position:' + (col * 25) + '% ' + (row * 25) + '%"></span>';
+  }
+
   function loadFavorites() {
     try {
       var raw = localStorage.getItem(LS_FAV);
@@ -386,7 +396,7 @@
     return '' +
       '<article class="food-card" role="button" tabindex="0" data-open="' + esc(f.id) + '" aria-label="' + esc(f.name) + ' 상세 보기">' +
         '<div class="card-top">' +
-          '<span class="card-emoji" aria-hidden="true">' + foodIconHTML(f) + '</span>' +
+          foodPhotoHTML(f, "card-photo") +
           '<button class="fav-btn" type="button" data-fav="' + esc(f.id) + '" aria-pressed="' + (fav ? "true" : "false") +
             '" aria-label="' + esc(f.name) + ' 즐겨찾기">' + (fav ? "★" : "☆") + '</button>' +
         '</div>' +
@@ -501,7 +511,7 @@
       for (var i = 0; i < 2; i++) {
         var f = state.compare[i] ? byId(state.compare[i]) : null;
         if (f) {
-          html += '<div class="cmp-slot filled"><span aria-hidden="true">' + foodIconHTML(f) + '</span><span style="overflow:hidden;text-overflow:ellipsis">' +
+          html += '<div class="cmp-slot filled">' + foodPhotoHTML(f, "cmp-photo-sm") + '<span style="overflow:hidden;text-overflow:ellipsis">' +
             esc(f.name) + '</span><button class="x" type="button" data-cmp-remove="' + esc(f.id) + '" aria-label="' + esc(f.name) + ' 비교에서 빼기">✕</button></div>';
         } else {
           html += '<div class="cmp-slot">' + (i === 0 ? "첫 번째 식품" : "두 번째 식품") + " 선택</div>";
@@ -613,7 +623,7 @@
     return '' +
       '<div class="sheet-handle" aria-hidden="true"></div>' +
       '<div class="sheet-head">' +
-        '<span class="sheet-emoji" aria-hidden="true">' + foodIconHTML(f) + '</span>' +
+        foodPhotoHTML(f, "detail-photo") +
         '<div class="sheet-title-wrap">' +
           '<h2 class="sheet-title" id="detail-title">' + esc(f.name) + '</h2>' +
           '<p class="sheet-sub">' + esc(f.en) + ' · ' + esc(f.category) + '</p>' +
@@ -774,8 +784,8 @@
       '<div class="sheet-body">' +
         '<div class="cmp-head-grid">' +
           '<div></div>' +
-          '<div class="cmp-head"><span class="c-emoji" aria-hidden="true">' + foodIconHTML(a) + '</span><span class="c-name">' + esc(a.name) + '</span><span class="c-kcal">' + a.per100g.kcal + ' kcal</span></div>' +
-          '<div class="cmp-head"><span class="c-emoji" aria-hidden="true">' + foodIconHTML(b) + '</span><span class="c-name">' + esc(b.name) + '</span><span class="c-kcal">' + b.per100g.kcal + ' kcal</span></div>' +
+          '<div class="cmp-head">' + foodPhotoHTML(a, "cmp-photo") + '<span class="c-name">' + esc(a.name) + '</span><span class="c-kcal">' + a.per100g.kcal + ' kcal</span></div>' +
+          '<div class="cmp-head">' + foodPhotoHTML(b, "cmp-photo") + '<span class="c-name">' + esc(b.name) + '</span><span class="c-kcal">' + b.per100g.kcal + ' kcal</span></div>' +
         '</div>' +
         '<div class="cmp-table">' +
           cmpCell(a, b, "kcal") +

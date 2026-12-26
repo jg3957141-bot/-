@@ -1046,3 +1046,28 @@ body.locked { overflow: hidden; }
   -webkit-tap-highlight-color: transparent; touch-action: manipulation;
 }
 .dish-more-btn:active { background: #FDF1DC; }
+
+/* ---------- 실사 사진 스프라이트 타일 (5×5 × 16장 = 400종) ---------- */
+.food-photo {
+  display: block;
+  background-color: var(--bg-soft);
+  background-repeat: no-repeat;
+  background-size: 500% 500%;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.card-top { position: relative; }
+.card-photo { width: 100%; aspect-ratio: 1 / 1; border-radius: 13px; }
+.card-top .fav-btn {
+  position: absolute; top: 6px; right: 6px; margin: 0;
+  width: 38px; height: 38px; min-width: 38px; min-height: 38px;
+  background: rgba(255, 255, 255, 0.92); border: 1px solid var(--line);
+  border-radius: 999px; font-size: 18px;
+  box-shadow: 0 1px 5px rgba(20, 40, 26, 0.12);
+}
+.sheet-head .detail-photo {
+  width: 104px; height: 104px; flex: 0 0 104px;
+  border-radius: 16px; border-width: 1px;
+}
+.cmp-head .cmp-photo { width: 56px; height: 56px; margin: 0 auto; border-radius: 12px; }
+.cmp-slot .cmp-photo-sm { width: 22px; height: 22px; flex: 0 0 22px; border-radius: 6px; }

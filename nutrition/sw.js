@@ -1,7 +1,7 @@
 /* ==========================================================================
-   식탁 백과 — 독립 서비스 워커 (nutrition-v16 · 네트워크 우선)
+   식탁 백과 — 독립 서비스 워커 (nutrition-v17 · 네트워크 우선)
    - scope: ./nutrition/ 안에서만 동작 (피키 오락실 SW와 캐시·범위 분리)
-   - 모든 캐시 조회는 nutrition-v16 캐시 안에서만 한다.
+   - 모든 캐시 조회는 nutrition-v17 캐시 안에서만 한다.
      (상위 오락실 SW가 같은 출처의 /nutrition/ 파일을 자기 캐시에 넣어 둬도
       그 오래된 사본을 읽지 않도록)
    - 활성화 시 같은 앱의 구버전 캐시(nutrition-*)는 통째로 삭제하고,
@@ -10,9 +10,9 @@
    - 페이지 이동·앱 코드(index.html, style.css, app.js, data.js, recipes.js, manifest):
      네트워크 우선 — 온라인이면 항상 최신본을 받아 쓰고 성공 시 캐시 갱신,
      오프라인/실패 시에만 캐시 폴백
-   - 이미지(icons/*): 캐시 우선
+   - 이미지(icons/*, sprites/*): 캐시 우선
    ========================================================================== */
-const CACHE_NAME = "nutrition-v16";
+const CACHE_NAME = "nutrition-v17";
 const SCOPE = self.registration.scope;
 const SCOPE_PATH = new URL(SCOPE).pathname;
 
@@ -27,7 +27,23 @@ const PRECACHE_URLS = [
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",
-  "./icons/hero.jpg"
+  "./icons/hero.jpg",
+  "./sprites/sheet_00.jpg",
+  "./sprites/sheet_01.jpg",
+  "./sprites/sheet_02.jpg",
+  "./sprites/sheet_03.jpg",
+  "./sprites/sheet_04.jpg",
+  "./sprites/sheet_05.jpg",
+  "./sprites/sheet_06.jpg",
+  "./sprites/sheet_07.jpg",
+  "./sprites/sheet_08.jpg",
+  "./sprites/sheet_09.jpg",
+  "./sprites/sheet_10.jpg",
+  "./sprites/sheet_11.jpg",
+  "./sprites/sheet_12.jpg",
+  "./sprites/sheet_13.jpg",
+  "./sprites/sheet_14.jpg",
+  "./sprites/sheet_15.jpg"
 ];
 
 function inScope(url) {
@@ -35,10 +51,10 @@ function inScope(url) {
 }
 
 function isImage(url) {
-  return url.pathname.startsWith(SCOPE_PATH + "icons/");
+  return url.pathname.startsWith(SCOPE_PATH + "icons/") || url.pathname.startsWith(SCOPE_PATH + "sprites/");
 }
 
-// ?v=16 같은 버전 쿼리스트링은 떼고 경로만으로 캐시에 저장한다.
+// ?v=17 같은 버전 쿼리스트링은 떼고 경로만으로 캐시에 저장한다.
 function cacheKeyFor(url) {
   const u = new URL(url, self.location.href);
   return u.origin + u.pathname;

@@ -10,6 +10,7 @@ const FOODS = [
   /* ---------------- 채소 (111) ---------------- */
   {
     id: "broccoli", name: "브로콜리", en: "Broccoli", emoji: "🥦", category: "채소", season: "봄·가을",
+    spIdx: 0,
     summary: "비타민 C·엽산·식이섬유를 한 번에 담은 대표 십자화과 채소",
     per100g: { kcal: 32, carbs: 6.3, protein: 3.1, fat: 0.2, fiber: 3.1 },
     micros: [
@@ -40,6 +41,7 @@ const FOODS = [
 
   {
     id: "spinach", name: "시금치", en: "Spinach", emoji: "🥬", category: "채소", season: "봄·가을·겨울",
+    spIdx: 1,
     summary: "철·엽산·루테인·비타민 K가 풍부한 짙은 잎채소",
     per100g: { kcal: 29, carbs: 4.9, protein: 3.4, fat: 0.4, fiber: 3.1 },
     micros: [
@@ -70,6 +72,7 @@ const FOODS = [
 
   {
     id: "tomato", name: "토마토", en: "Tomato", emoji: "🍅", category: "채소", season: "여름",
+    spIdx: 2,
     summary: "라이코펜과 칼륨이 풍부한 여름 대표 과채",
     per100g: { kcal: 18, carbs: 3.9, protein: 0.9, fat: 0.2, fiber: 1.2 },
     micros: [
@@ -100,6 +103,7 @@ const FOODS = [
 
   {
     id: "carrot", name: "당근", en: "Carrot", emoji: "🥕", category: "채소", season: "가을·겨울",
+    spIdx: 3,
     summary: "베타카로틴이 풍부해 눈과 피부 건강에 좋은 뿌리채소",
     per100g: { kcal: 41, carbs: 9.6, protein: 0.9, fat: 0.2, fiber: 2.8 },
     micros: [
@@ -130,6 +134,7 @@ const FOODS = [
 
   {
     id: "cabbage", name: "양배추", en: "Cabbage", emoji: "🥬", category: "채소", season: "봄·가을·겨울",
+    spIdx: 4,
     summary: "비타민 C와 식이섬유가 든 아삭한 십자화과 잎채소",
     per100g: { kcal: 25, carbs: 5.8, protein: 1.3, fat: 0.1, fiber: 2.5 },
     micros: [
@@ -159,6 +164,7 @@ const FOODS = [
 
   {
     id: "garlic", name: "마늘", en: "Garlic", emoji: "🧄", category: "채소", season: "여름 수확",
+    spIdx: 5,
     summary: "알리신 성분이 면역과 혈압·혈행 관리에 관심을 모으는 향신채",
     per100g: { kcal: 149, carbs: 33.1, protein: 6.4, fat: 0.5, fiber: 2.1 },
     micros: [
@@ -188,6 +194,7 @@ const FOODS = [
 
   {
     id: "onion", name: "양파", en: "Onion", emoji: "🧅", category: "채소", season: "봄·여름",
+    spIdx: 6,
     summary: "케르세틴과 유황 화합물이 풍부한 매운맛 뿌리채소",
     per100g: { kcal: 40, carbs: 9.3, protein: 1.1, fat: 0.1, fiber: 1.7 },
     micros: [
@@ -217,6 +224,7 @@ const FOODS = [
 
   {
     id: "sweetpotato", name: "고구마", en: "Sweet Potato", emoji: "🍠", category: "채소", season: "가을·겨울",
+    spIdx: 7,
     summary: "식이섬유와 베타카로틴이 풍부한 구황작물",
     per100g: { kcal: 86, carbs: 20.1, protein: 1.6, fat: 0.1, fiber: 3 },
     micros: [
@@ -246,6 +254,7 @@ const FOODS = [
 
   {
     id: "potato", name: "감자", en: "Potato", emoji: "🥔", category: "채소", season: "여름·가을",
+    spIdx: 8,
     summary: "칼륨과 비타민 C가 의외로 많은 든든한 탄수화물 식품",
     per100g: { kcal: 77, carbs: 17.6, protein: 2, fat: 0.1, fiber: 2.2 },
     micros: [
@@ -275,6 +284,7 @@ const FOODS = [
 
   {
     id: "bellpepper", name: "파프리카", en: "Bell Pepper", emoji: "🫑", category: "채소", season: "여름·가을",
+    spIdx: 9,
     summary: "비타민 C가 레몬을 넘는 색색의 아삭한 과채",
     per100g: { kcal: 31, carbs: 6, protein: 1, fat: 0.3, fiber: 2.1 },
     micros: [
@@ -304,6 +314,7 @@ const FOODS = [
 
   {
     id: "cucumber", name: "오이", en: "Cucumber", emoji: "🥒", category: "채소", season: "여름",
+    spIdx: 10,
     summary: "수분 95%로 수분 보충과 체중 관리에 좋은 아삭한 채소",
     per100g: { kcal: 15, carbs: 3.6, protein: 0.7, fat: 0.1, fiber: 0.5 },
     micros: [
@@ -333,6 +344,7 @@ const FOODS = [
 
   {
     id: "zucchini", name: "애호박", en: "Zucchini", emoji: "🥒", category: "채소", season: "여름·가을",
+    spIdx: 11,
     summary: "부드럽고 소화가 잘 되는 여름 호박",
     per100g: { kcal: 17, carbs: 3.1, protein: 1.2, fat: 0.3, fiber: 1 },
     micros: [
@@ -362,6 +374,7 @@ const FOODS = [
 
   {
     id: "radish", name: "무", en: "Radish", emoji: "🥬", category: "채소", season: "가을·겨울",
+    spIdx: 12,
     summary: "수분과 소화 효소가 많은 아삭한 뿌리채소",
     per100g: { kcal: 18, carbs: 4.1, protein: 0.6, fat: 0.1, fiber: 1.6 },
     micros: [
@@ -391,6 +404,7 @@ const FOODS = [
 
   {
     id: "soysprout", name: "콩나물", en: "Soybean Sprouts", emoji: "🌱", category: "채소", season: "연중",
+    spIdx: 13,
     summary: "콩의 영양을 발아로 살린 저열량 고단백 나물",
     per100g: { kcal: 43, carbs: 3.4, protein: 4.7, fat: 1.2, fiber: 2.2 },
     micros: [
@@ -420,6 +434,7 @@ const FOODS = [
 
   {
     id: "shiitake", name: "표고버섯", en: "Shiitake Mushroom", emoji: "🍄", category: "채소", season: "봄·가을",
+    spIdx: 14,
     summary: "감칠맛과 베타글루칸이 풍부한 대표 식용버섯",
     per100g: { kcal: 22, carbs: 7.4, protein: 2.7, fat: 0.4, fiber: 5 },
     micros: [
@@ -449,6 +464,7 @@ const FOODS = [
 
   {
     id: "eggplant", name: "가지", en: "Eggplant", emoji: "🍆", category: "채소", season: "여름·가을",
+    spIdx: 15,
     summary: "보랏빛 껍질의 안토시아닌과 식이섬유를 담은 여름 채소",
     per100g: { kcal: 25, carbs: 5.9, protein: 1, fat: 0.2, fiber: 3 },
     micros: [
@@ -478,6 +494,7 @@ const FOODS = [
 
   {
     id: "perilla", name: "깻잎", en: "Perilla leaf", emoji: "🍃", category: "채소", season: "여름~가을",
+    spIdx: 16,
     summary: "들깨 향이 진한 잎채소 — 칼슘·베타카로틴·엽산이 풍부",
     per100g: { kcal: 47, carbs: 8.9, protein: 4.5, fat: 0.5, fiber: 5.7 },
     micros: [
@@ -508,6 +525,7 @@ const FOODS = [
 
   {
     id: "chives", name: "부추", en: "Chinese chive", emoji: "🌿", category: "채소", season: "봄·여름·가을",
+    spIdx: 17,
     summary: "알리신 계열 성분과 철·식이섬유가 있는 매콤한 잎채소",
     per100g: { kcal: 22, carbs: 4.1, protein: 1.8, fat: 0.3, fiber: 2.7 },
     micros: [
@@ -538,6 +556,7 @@ const FOODS = [
 
   {
     id: "waterdropwort", name: "미나리", en: "Water dropwort", emoji: "🌱", category: "채소", season: "봄~가을",
+    spIdx: 18,
     summary: "향긋한 수생 채소 — 간 기능과 숙취 해소에 전통적으로 쓰이는 채소",
     per100g: { kcal: 19, carbs: 4.4, protein: 1.8, fat: 0.2, fiber: 3.5 },
     micros: [
@@ -568,6 +587,7 @@ const FOODS = [
 
   {
     id: "celery", name: "셀러리", en: "Celery", emoji: "🥬", category: "채소", season: "연중",
+    spIdx: 19,
     summary: "아삭한 식감과 칼륨·비타민 K가 있는 저칼로리 줄기 채소",
     per100g: { kcal: 14, carbs: 3, protein: 0.7, fat: 0.2, fiber: 1.6 },
     micros: [
@@ -598,6 +618,7 @@ const FOODS = [
 
   {
     id: "beet", name: "비트", en: "Beet", emoji: "🍠", category: "채소", season: "봄·가을·겨울",
+    spIdx: 20,
     summary: "보랏빛 베타인·질산염이 풍부해 혈류와 혈압 관리에 도움",
     per100g: { kcal: 26, carbs: 5.3, protein: 1.6, fat: 0.1, fiber: 3.7 },
     micros: [
@@ -628,6 +649,7 @@ const FOODS = [
 
   {
     id: "bokchoy", name: "청경채", en: "Bok choy", emoji: "🥗", category: "채소", season: "연중",
+    spIdx: 21,
     summary: "아삭한 잎줄기 — 칼슘·비타민 C·비타민 K가 균형 잡힌 채소",
     per100g: { kcal: 10, carbs: 1.6, protein: 1.4, fat: 0.1, fiber: 1.2 },
     micros: [
@@ -658,6 +680,7 @@ const FOODS = [
 
   {
     id: "kale", name: "케일", en: "Kale", emoji: "🥦", category: "채소", season: "봄·가을·겨울",
+    spIdx: 22,
     summary: "짙은 잎채소 — 비타민 K·C·칼슘과 루테인이 풍부한 슈퍼푸드",
     per100g: { kcal: 35, carbs: 4.4, protein: 2.9, fat: 1.5, fiber: 4.1 },
     micros: [
@@ -688,6 +711,7 @@ const FOODS = [
 
   {
     id: "cauliflower", name: "콜리플라워", en: "Cauliflower", emoji: "🍥", category: "채소", season: "가을·겨울",
+    spIdx: 23,
     summary: "저칼로리 십자화과 채소 — 비타민 C와 식이섬유가 풍부",
     per100g: { kcal: 27, carbs: 5.2, protein: 3, fat: 0.1, fiber: 2.9 },
     micros: [
@@ -718,6 +742,7 @@ const FOODS = [
 
   {
     id: "lotusroot", name: "연근", en: "Lotus root", emoji: "🪷", category: "채소", season: "가을·겨울",
+    spIdx: 24,
     summary: "아삭한 뿌리채소 — 비타민 C·칼륨·식이섬유와 점성 성분",
     per100g: { kcal: 70, carbs: 16.4, protein: 2.1, fat: 0.1, fiber: 2.4 },
     micros: [
@@ -748,6 +773,7 @@ const FOODS = [
 
   {
     id: "burdock", name: "우엉", en: "Burdock root", emoji: "🥔", category: "채소", season: "가을·겨울",
+    spIdx: 25,
     summary: "이눌린·식이섬유가 풍부한 뿌리채소 — 장 건강과 혈당 관리에 도움",
     per100g: { kcal: 69, carbs: 15.3, protein: 2.6, fat: 0.1, fiber: 4.6 },
     micros: [
@@ -778,6 +804,7 @@ const FOODS = [
 
   {
     id: "mungbeansprout", name: "숙주나물", en: "Mung bean sprouts", emoji: "🌱", category: "채소", season: "연중",
+    spIdx: 26,
     summary: "아삭하고 가벼운 나물 — 수분·식이섬유와 부족하기 쉬운 엽산",
     per100g: { kcal: 13, carbs: 2.3, protein: 1.7, fat: 0.1, fiber: 1.7 },
     micros: [
@@ -808,6 +835,7 @@ const FOODS = [
 
   {
     id: "asparagus", name: "아스파라거스", en: "Asparagus", emoji: "🌿", category: "채소", season: "봄",
+    spIdx: 27,
     summary: "봄철 녹색 순 — 엽산·비타민 K·아스파라긴이 있는 고급 채소",
     per100g: { kcal: 21, carbs: 3.9, protein: 2.6, fat: 0.2, fiber: 1.8 },
     micros: [
@@ -838,6 +866,7 @@ const FOODS = [
 
   {
     id: "greenonion", name: "대파", en: "Green Onion", emoji: "🌿", category: "채소", season: "연중",
+    spIdx: 28,
     summary: "알리신과 비타민 K가 풍부한 국민 향신 채소",
     per100g: { kcal: 29, carbs: 5.5, protein: 1.9, fat: 0.3, fiber: 2.4 },
     micros: [
@@ -868,6 +897,7 @@ const FOODS = [
 
   {
     id: "scallion", name: "쪽파", en: "Scallion", emoji: "🌿", category: "채소", season: "연중",
+    spIdx: 29,
     summary: "향긋한 잎과 흰 뿌리가 매력적인 실파",
     per100g: { kcal: 27, carbs: 4.8, protein: 2.1, fat: 0.3, fiber: 2 },
     micros: [
@@ -898,6 +928,7 @@ const FOODS = [
 
   {
     id: "cheongyangpepper", name: "청양고추", en: "Cheongyang Pepper", emoji: "🌶️", category: "채소", season: "여름·가을",
+    spIdx: 30,
     summary: "캡사이신과 비타민 C가 풍부한 매운 고추",
     per100g: { kcal: 35, carbs: 6.5, protein: 1.8, fat: 0.5, fiber: 2.8 },
     micros: [
@@ -928,6 +959,7 @@ const FOODS = [
 
   {
     id: "napacabbage", name: "배추", en: "Napa Cabbage", emoji: "🥬", category: "채소", season: "가을·겨울",
+    spIdx: 31,
     summary: "수분과 식이섬유가 풍부한 겨울 대표 채소",
     per100g: { kcal: 15, carbs: 2.8, protein: 1.2, fat: 0.2, fiber: 1.2 },
     micros: [
@@ -958,6 +990,7 @@ const FOODS = [
 
   {
     id: "babycabbage", name: "알배추", en: "Baby Napa Cabbage", emoji: "🥬", category: "채소", season: "가을·겨울",
+    spIdx: 32,
     summary: "잎이 연하고 단단해 겉절이에 좋은 알배추",
     per100g: { kcal: 14, carbs: 2.5, protein: 1.2, fat: 0.2, fiber: 1.1 },
     micros: [
@@ -988,6 +1021,7 @@ const FOODS = [
 
   {
     id: "lettuce", name: "상추", en: "Lettuce", emoji: "🥬", category: "채소", season: "봄·여름",
+    spIdx: 33,
     summary: "락투카리움과 베타카로틴이 들어 있는 쌈 채소",
     per100g: { kcal: 14, carbs: 2.4, protein: 1.2, fat: 0.2, fiber: 1.3 },
     micros: [
@@ -1018,6 +1052,7 @@ const FOODS = [
 
   {
     id: "sweetpumpkin", name: "단호박", en: "Sweet Pumpkin", emoji: "🎃", category: "채소", season: "가을·겨울",
+    spIdx: 34,
     summary: "베타카로틴이 풍부하고 단맛이 좋은 단호박",
     per100g: { kcal: 66, carbs: 15.5, protein: 1.5, fat: 0.2, fiber: 2.8 },
     micros: [
@@ -1048,6 +1083,7 @@ const FOODS = [
 
   {
     id: "maturepumpkin", name: "늙은호박", en: "Mature Pumpkin", emoji: "🎃", category: "채소", season: "가을·겨울",
+    spIdx: 35,
     summary: "베타카로틴과 식이섬유가 풍부한 늙은호박",
     per100g: { kcal: 29, carbs: 6.6, protein: 1.1, fat: 0.1, fiber: 1.7 },
     micros: [
@@ -1078,6 +1114,7 @@ const FOODS = [
 
   {
     id: "corn", name: "옥수수", en: "Corn", emoji: "🌽", category: "채소", season: "여름·가을",
+    spIdx: 36,
     summary: "루테인과 식이섬유가 풍부한 알곡 채소",
     per100g: { kcal: 86, carbs: 19, protein: 3.2, fat: 1.2, fiber: 2.7 },
     micros: [
@@ -1108,6 +1145,7 @@ const FOODS = [
 
   {
     id: "kohlrabi", name: "콜라비", en: "Kohlrabi", emoji: "🥬", category: "채소", season: "봄·가을",
+    spIdx: 37,
     summary: "비타민 C가 풍부하고 아삭한 구근 채소",
     per100g: { kcal: 27, carbs: 6.2, protein: 1.7, fat: 0.1, fiber: 3.6 },
     micros: [
@@ -1138,6 +1176,7 @@ const FOODS = [
 
   {
     id: "enokimushroom", name: "팽이버섯", en: "Enoki Mushroom", emoji: "🍄", category: "채소", season: "연중",
+    spIdx: 38,
     summary: "베타글루칸과 식이섬유가 풍부한 가는 버섯",
     per100g: { kcal: 37, carbs: 7.5, protein: 2.7, fat: 0.3, fiber: 2.5 },
     micros: [
@@ -1168,6 +1207,7 @@ const FOODS = [
 
   {
     id: "kingoystermushroom", name: "새송이버섯", en: "King Oyster Mushroom", emoji: "🍄", category: "채소", season: "연중",
+    spIdx: 39,
     summary: "쫄깃한 식감과 베타글루칸이 매력인 버섯",
     per100g: { kcal: 32, carbs: 6.2, protein: 2.4, fat: 0.2, fiber: 2.2 },
     micros: [
@@ -1198,6 +1238,7 @@ const FOODS = [
 
   {
     id: "oystermushroom", name: "느타리버섯", en: "Oyster Mushroom", emoji: "🍄", category: "채소", season: "연중",
+    spIdx: 40,
     summary: "부드러운 식감과 베타글루칸이 풍부한 느타리",
     per100g: { kcal: 32, carbs: 5.7, protein: 2.9, fat: 0.4, fiber: 2.3 },
     micros: [
@@ -1228,6 +1269,7 @@ const FOODS = [
 
   {
     id: "buttonmushroom", name: "양송이버섯", en: "Button Mushroom", emoji: "🍄", category: "채소", season: "연중",
+    spIdx: 41,
     summary: "비타민 B2와 단백질이 들어 있는 서양식 버섯",
     per100g: { kcal: 24, carbs: 3.3, protein: 3.1, fat: 0.3, fiber: 1 },
     micros: [
@@ -1258,6 +1300,7 @@ const FOODS = [
 
   {
     id: "woodearmushroom", name: "목이버섯", en: "Wood Ear Mushroom", emoji: "🍄", category: "채소", season: "연중",
+    spIdx: 42,
     summary: "식이섬유와 뮤코다당류가 풍부한 쫄깃한 버섯",
     per100g: { kcal: 25, carbs: 6, protein: 1.5, fat: 0.2, fiber: 2.6 },
     micros: [
@@ -1288,6 +1331,7 @@ const FOODS = [
 
   {
     id: "bellflowerroot", name: "도라지", en: "Bellflower Root", emoji: "🌱", category: "채소", season: "봄·가을",
+    spIdx: 43,
     summary: "사포닌이 풍부한 기관지 보양 뿌리채소",
     per100g: { kcal: 43, carbs: 10, protein: 1, fat: 0.1, fiber: 3 },
     micros: [
@@ -1318,6 +1362,7 @@ const FOODS = [
 
   {
     id: "deodeok", name: "더덕", en: "Deodeok", emoji: "🌱", category: "채소", season: "봄·가을",
+    spIdx: 44,
     summary: "사포닌 향이 진한 산채 뿌리",
     per100g: { kcal: 56, carbs: 12.2, protein: 1.5, fat: 0.2, fiber: 3.5 },
     micros: [
@@ -1348,6 +1393,7 @@ const FOODS = [
 
   {
     id: "bracken", name: "고사리", en: "Bracken", emoji: "🌿", category: "채소", season: "봄·여름",
+    spIdx: 45,
     summary: "철분과 식이섬유가 풍부한 봄나물",
     per100g: { kcal: 37, carbs: 6.5, protein: 3.3, fat: 0.4, fiber: 4 },
     micros: [
@@ -1378,6 +1424,7 @@ const FOODS = [
 
   {
     id: "chwinamul", name: "취나물", en: "Aster Scaber", emoji: "🌿", category: "채소", season: "봄·가을",
+    spIdx: 46,
     summary: "베타카로틴과 칼슘이 풍부한 향긋한 나물",
     per100g: { kcal: 39, carbs: 6.8, protein: 3.1, fat: 0.5, fiber: 3.5 },
     micros: [
@@ -1408,6 +1455,7 @@ const FOODS = [
 
   {
     id: "shepherdspurse", name: "냉이", en: "Shepherd's Purse", emoji: "🌿", category: "채소", season: "봄",
+    spIdx: 47,
     summary: "비타민 A·C와 칼슘이 풍부한 봄나물",
     per100g: { kcal: 34, carbs: 5.5, protein: 3, fat: 0.4, fiber: 2.8 },
     micros: [
@@ -1438,6 +1486,7 @@ const FOODS = [
 
   {
     id: "wildchive", name: "달래", en: "Wild Chive", emoji: "🌿", category: "채소", season: "봄",
+    spIdx: 48,
     summary: "향미 성분이 풍부해 입맛을 돋우는 봄나물",
     per100g: { kcal: 31, carbs: 5.4, protein: 2.5, fat: 0.3, fiber: 2.2 },
     micros: [
@@ -1468,6 +1517,7 @@ const FOODS = [
 
   {
     id: "mugwort", name: "쑥", en: "Mugwort", emoji: "🌿", category: "채소", season: "봄",
+    spIdx: 49,
     summary: "비타민 A와 칼슘·철분이 풍부한 봄 쑥",
     per100g: { kcal: 39, carbs: 6.4, protein: 3.5, fat: 0.5, fiber: 3.3 },
     micros: [
@@ -1498,6 +1548,7 @@ const FOODS = [
 
   {
     id: "youngradish", name: "열무", en: "Young Radish", emoji: "🥬", category: "채소", season: "봄·여름",
+    spIdx: 50,
     summary: "수분과 비타민 C가 많아 시원한 여름 채소",
     per100g: { kcal: 16, carbs: 2.9, protein: 1.1, fat: 0.2, fiber: 1.4 },
     micros: [
@@ -1528,6 +1579,7 @@ const FOODS = [
 
   {
     id: "springcabbage", name: "봄동", en: "Spring Cabbage", emoji: "🥬", category: "채소", season: "겨울·봄",
+    spIdx: 51,
     summary: "겨울을 이겨낸 단맛과 비타민 C가 풍부한 봄동",
     per100g: { kcal: 20, carbs: 3.8, protein: 1.5, fat: 0.2, fiber: 1.6 },
     micros: [
@@ -1558,6 +1610,7 @@ const FOODS = [
 
   {
     id: "mallow", name: "아욱", en: "Mallow", emoji: "🌿", category: "채소", season: "봄·가을",
+    spIdx: 52,
     summary: "칼슘과 점질 성분이 풍부해 국으로 좋은 아욱",
     per100g: { kcal: 30, carbs: 4.8, protein: 2.7, fat: 0.4, fiber: 2.6 },
     micros: [
@@ -1588,6 +1641,7 @@ const FOODS = [
 
   {
     id: "swisschard", name: "근대", en: "Swiss Chard", emoji: "🥬", category: "채소", season: "봄·가을",
+    spIdx: 53,
     summary: "비타민 K와 베타카로틴이 풍부한 잎채소",
     per100g: { kcal: 19, carbs: 3.7, protein: 1.8, fat: 0.2, fiber: 1.6 },
     micros: [
@@ -1618,6 +1672,7 @@ const FOODS = [
 
   {
     id: "dureup", name: "두릅", en: "Fatsia Shoots", emoji: "🌿", category: "채소", season: "봄",
+    spIdx: 54,
     summary: "사포닌과 향긋함이 살아 있는 봄 산채",
     per100g: { kcal: 28, carbs: 4.7, protein: 2.6, fat: 0.3, fiber: 2.5 },
     micros: [
@@ -1648,6 +1703,7 @@ const FOODS = [
 
   {
     id: "sweetpotatostem", name: "고구마줄기", en: "Sweet Potato Stems", emoji: "🌿", category: "채소", season: "여름·가을",
+    spIdx: 55,
     summary: "식이섬유와 칼륨이 풍부한 아삭한 줄기 채소",
     per100g: { kcal: 29, carbs: 5.5, protein: 1.6, fat: 0.4, fiber: 2.1 },
     micros: [
@@ -1678,6 +1734,7 @@ const FOODS = [
 
   {
     id: "radishgreens", name: "무청", en: "Radish Greens", emoji: "🥬", category: "채소", season: "봄·가을·겨울",
+    spIdx: 56,
     summary: "무 잎과 줄기 — 칼슘·비타민 C·식이섬유가 뿌리보다 진한 잎채소",
     per100g: { kcal: 24, carbs: 4.2, protein: 2.0, fat: 0.3, fiber: 2.5 },
     micros: [
@@ -1708,6 +1765,7 @@ const FOODS = [
 
   {
     id: "siraegi", name: "시래기", en: "Dried Radish Greens", emoji: "🥬", category: "채소", season: "겨울·봄",
+    spIdx: 57,
     summary: "무청을 말려 묵은 채소 — 칼슘과 식이섬유가 농축된 국·찌개 재료",
     per100g: { kcal: 250, carbs: 45.0, protein: 12.0, fat: 2.5, fiber: 25.0 },
     micros: [
@@ -1738,6 +1796,7 @@ const FOODS = [
 
   {
     id: "ugeoji", name: "우거지", en: "Cabbage Outer Leaves", emoji: "🥬", category: "채소", season: "가을·겨울",
+    spIdx: 58,
     summary: "배추 겉잎 — 칼슘·철·식이섬유가 풍부해 국과 찌개에 잘 어울리는 겉절이 채소",
     per100g: { kcal: 28, carbs: 5.0, protein: 2.0, fat: 0.3, fiber: 2.6 },
     micros: [
@@ -1768,6 +1827,7 @@ const FOODS = [
 
   {
     id: "chamnamul", name: "참나물", en: "Chamnamul", emoji: "🌿", category: "채소", season: "봄·여름",
+    spIdx: 59,
     summary: "향긋한 산나물 — 베타카로틴·비타민 C가 풍부해 봄철 무침으로 인기",
     per100g: { kcal: 30, carbs: 4.5, protein: 2.5, fat: 0.4, fiber: 2.0 },
     micros: [
@@ -1798,6 +1858,7 @@ const FOODS = [
 
   {
     id: "gat", name: "갓", en: "Mustard Greens", emoji: "🥬", category: "채소", season: "봄·가을·겨울",
+    spIdx: 60,
     summary: "알싸한 매운맛의 겨자과 잎채소 — 갓김치로 유명한 비타민·칼슘 부자",
     per100g: { kcal: 30, carbs: 4.5, protein: 2.5, fat: 0.4, fiber: 2.2 },
     micros: [
@@ -1828,6 +1889,7 @@ const FOODS = [
 
   {
     id: "caper", name: "케이퍼", en: "Capers", emoji: "🌿", category: "채소", season: "사계절",
+    spIdx: 61,
     summary: "짭짤하고 향긋한 꽃봉오리 절임 — 파스타·샐러드에 풍미를 더하는 향신 채소",
     per100g: { kcal: 23, carbs: 4.9, protein: 2.4, fat: 0.9, fiber: 3.2 },
     micros: [
@@ -1858,6 +1920,7 @@ const FOODS = [
 
   {
     id: "dill", name: "딜", en: "Dill", emoji: "🌿", category: "채소", season: "봄·여름",
+    spIdx: 62,
     summary: "연어·피클에 어울리는 향긋한 허브 — 비타민 K·칼슘·항산화 성분이 풍부",
     per100g: { kcal: 43, carbs: 7.0, protein: 3.5, fat: 1.1, fiber: 2.1 },
     micros: [
@@ -1888,6 +1951,7 @@ const FOODS = [
 
   {
     id: "arugula", name: "루콜라", en: "Arugula", emoji: "🥬", category: "채소", season: "봄·가을",
+    spIdx: 63,
     summary: "톡 쏘는 겨자향의 샐러드 잎채소 — 비타민 K·칼슘·엽산이 풍부",
     per100g: { kcal: 25, carbs: 3.7, protein: 2.6, fat: 0.7, fiber: 1.6 },
     micros: [
@@ -1918,6 +1982,7 @@ const FOODS = [
 
   {
     id: "chayote", name: "차요테", en: "Chayote", emoji: "🥬", category: "채소", season: "가을·겨울",
+    spIdx: 64,
     summary: "수분 많고 아삭한 서양 박과 채소 — 저열량·저당질로 혈당 관리에 유리",
     per100g: { kcal: 19, carbs: 4.5, protein: 0.8, fat: 0.1, fiber: 1.7 },
     micros: [
@@ -1948,6 +2013,7 @@ const FOODS = [
 
   {
     id: "shallot", name: "샬롯", en: "Shallot", emoji: "🧅", category: "채소", season: "사계절",
+    spIdx: 65,
     summary: "작고 향긋한 양파 친척 — 부드러운 매운맛과 단맛으로 소스·볶음에 어울려요",
     per100g: { kcal: 72, carbs: 17.0, protein: 2.5, fat: 0.1, fiber: 3.2 },
     micros: [
@@ -1978,6 +2044,7 @@ const FOODS = [
 
   {
     id: "songimushroom", name: "송이버섯", en: "Pine Mushroom", emoji: "🍄", category: "채소", season: "가을",
+    spIdx: 66,
     summary: "은은한 솔향의 가을 귀한 버섯 — 구이·밥·전골에 어울리는 향미 버섯",
     per100g: { kcal: 25, carbs: 5.0, protein: 1.5, fat: 0.2, fiber: 2.0 },
     micros: [
@@ -2008,6 +2075,7 @@ const FOODS = [
 
   {
     id: "neungimushroom", name: "능이버섯", en: "Neungi Mushroom", emoji: "🍄", category: "채소", season: "가을",
+    spIdx: 67,
     summary: "닭백숙에 빠지지 않는 가을 산버섯 — 구수한 향과 식이섬유가 풍부",
     per100g: { kcal: 28, carbs: 5.0, protein: 2.0, fat: 0.3, fiber: 2.5 },
     micros: [
@@ -2038,6 +2106,7 @@ const FOODS = [
 
   {
     id: "lionsmanemushroom", name: "노루궁뎅이버섯", en: "Lion's Mane Mushroom", emoji: "🍄", category: "채소", season: "가을",
+    spIdx: 68,
     summary: "새하얀 털 뭉치 모양의 버섯 — 쫄깃한 식감으로 구이·볶음·탕에 좋아요",
     per100g: { kcal: 30, carbs: 5.5, protein: 2.5, fat: 0.3, fiber: 2.5 },
     micros: [
@@ -2068,6 +2137,7 @@ const FOODS = [
 
   {
     id: "gondre", name: "곤드레", en: "Gondre", emoji: "🌿", category: "채소", season: "봄·초여름",
+    spIdx: 69,
     summary: "강원도 대표 산나물 — 구수한 향과 끈적한 식감으로 곤드레밥에 딱",
     per100g: { kcal: 30, carbs: 4.5, protein: 2.5, fat: 0.4, fiber: 2.2 },
     micros: [
@@ -2097,6 +2167,7 @@ const FOODS = [
 
   {
     id: "gomchwi", name: "곰취", en: "Gomchwi", emoji: "🌿", category: "채소", season: "봄",
+    spIdx: 70,
     summary: "향이 진한 봄 산나물 — 쌈·무침·튀김으로 먹는 강원도 별미",
     per100g: { kcal: 32, carbs: 4.8, protein: 2.6, fat: 0.5, fiber: 2.4 },
     micros: [
@@ -2126,6 +2197,7 @@ const FOODS = [
 
   {
     id: "eolgari", name: "얼갈이배추", en: "Eolgari Cabbage", emoji: "🥬", category: "채소", season: "봄·가을·겨울",
+    spIdx: 71,
     summary: "잎이 부드러운 겨울 배추 — 국·겉절이·김치로 간편하게 먹어요",
     per100g: { kcal: 22, carbs: 3.8, protein: 1.8, fat: 0.2, fiber: 1.8 },
     micros: [
@@ -2155,6 +2227,7 @@ const FOODS = [
 
   {
     id: "vitamingreens", name: "비타민채", en: "Vitamin Greens", emoji: "🥬", category: "채소", season: "사계절",
+    spIdx: 72,
     summary: "부드럽고 아삭한 샐러드용 채소 — 비타민·미네랄이 풍부한 어린잎",
     per100g: { kcal: 24, carbs: 3.5, protein: 2.2, fat: 0.3, fiber: 1.7 },
     micros: [
@@ -2184,6 +2257,7 @@ const FOODS = [
 
   {
     id: "fennel", name: "펜넬", en: "Fennel", emoji: "🌿", category: "채소", season: "가을·겨울",
+    spIdx: 73,
     summary: "아니스 향이 은은한 서양 채소 — 생채·구이·수프에 어울려요",
     per100g: { kcal: 31, carbs: 7.3, protein: 1.2, fat: 0.2, fiber: 3.1 },
     micros: [
@@ -2213,6 +2287,7 @@ const FOODS = [
 
   {
     id: "artichoke", name: "아티초크", en: "Artichoke", emoji: "🌿", category: "채소", season: "봄·여름",
+    spIdx: 74,
     summary: "서양 꽃봉오리 채소 — 식이섬유와 엽산이 풍부한 지중해식 재료",
     per100g: { kcal: 47, carbs: 10.5, protein: 3.3, fat: 0.2, fiber: 5.4 },
     micros: [
@@ -2242,6 +2317,7 @@ const FOODS = [
 
   {
     id: "bambooshoot", name: "죽순", en: "Bamboo Shoot", emoji: "🎍", category: "채소", season: "봄",
+    spIdx: 75,
     summary: "아삭한 봄의 별미 — 식이섬유와 칼륨이 많아 국·조림에 어울려요",
     per100g: { kcal: 27, carbs: 4.8, protein: 2.6, fat: 0.2, fiber: 2.2 },
     micros: [
@@ -2271,6 +2347,7 @@ const FOODS = [
 
   {
     id: "taro", name: "토란", en: "Taro", emoji: "🥔", category: "채소", season: "가을",
+    spIdx: 76,
     summary: "알토란처럼 동그란 뿌리채소 — 녹말·칼륨이 많아 탕·조림에 좋아요",
     per100g: { kcal: 95, carbs: 21.0, protein: 1.5, fat: 0.2, fiber: 2.0 },
     micros: [
@@ -2300,6 +2377,7 @@ const FOODS = [
 
   {
     id: "yam", name: "마", en: "Yam", emoji: "🥔", category: "채소", season: "가을·겨울",
+    spIdx: 77,
     summary: "끈적한 점액질이 많은 뿌리채소 — 위를 편하게 하고 기력 보충에 좋아요",
     per100g: { kcal: 110, carbs: 24.5, protein: 2.3, fat: 0.2, fiber: 1.5 },
     micros: [
@@ -2329,6 +2407,7 @@ const FOODS = [
 
   {
     id: "turnip", name: "순무", en: "Turnip", emoji: "🥬", category: "채소", season: "봄·가을·겨울",
+    spIdx: 78,
     summary: "흰 뿌리와 잎까지 먹는 겨울 채소 — 비타민 C와 식이섬유가 많아요",
     per100g: { kcal: 25, carbs: 5.0, protein: 1.2, fat: 0.2, fiber: 2.0 },
     micros: [
@@ -2358,6 +2437,7 @@ const FOODS = [
 
   {
     id: "silpa", name: "실파", en: "Korean Chives", emoji: "🌿", category: "채소", season: "사계절",
+    spIdx: 79,
     summary: "가느다란 파 — 향이 좋아 무침·전·국에 마지막으로 넣어요",
     per100g: { kcal: 30, carbs: 5.0, protein: 2.0, fat: 0.3, fiber: 2.0 },
     micros: [
@@ -2387,6 +2467,7 @@ const FOODS = [
 
   {
     id: "beechmushroom", name: "만가닥버섯", en: "Beech Mushroom", emoji: "🍄", category: "채소", season: "사계절",
+    spIdx: 80,
     summary: "작고 아삭한 슈퍼마켓 단골 버섯 — 볶음·국·전에 잘 어울려요",
     per100g: { kcal: 28, carbs: 5.0, protein: 2.2, fat: 0.3, fiber: 2.5 },
     micros: [
@@ -2416,6 +2497,7 @@ const FOODS = [
 
   {
     id: "seaweedstem", name: "미역줄기", en: "Seaweed Stem", emoji: "🌿", category: "채소", season: "봄·여름",
+    spIdx: 81,
     summary: "아삭하게 씹히는 미역의 줄기 — 볶음·무침 반찬으로 인기",
     per100g: { kcal: 35, carbs: 6.0, protein: 1.5, fat: 0.4, fiber: 2.5 },
     micros: [
@@ -2445,6 +2527,7 @@ const FOODS = [
 
   {
     id: "hijiki", name: "톳", en: "Hijiki", emoji: "🌿", category: "채소", season: "봄·여름",
+    spIdx: 82,
     summary: "검은빛 해조 — 철분·칼슘이 풍부해 무침·밥에 잘 어울려요",
     per100g: { kcal: 40, carbs: 8.0, protein: 1.5, fat: 0.3, fiber: 3.0 },
     micros: [
@@ -2474,6 +2557,7 @@ const FOODS = [
 
   {
     id: "seastaghorn", name: "청각", en: "Sea Staghorn", emoji: "🌿", category: "채소", season: "봄·여름",
+    spIdx: 83,
     summary: "사슴뿔 모양의 초록 해조 — 아삭한 무침·냉국으로 여름 별미",
     per100g: { kcal: 30, carbs: 5.0, protein: 1.2, fat: 0.2, fiber: 2.8 },
     micros: [
@@ -2503,6 +2587,7 @@ const FOODS = [
 
   {
     id: "agarweed", name: "우뭇가사리", en: "Agar Seaweed", emoji: "🌿", category: "채소", season: "여름·가을",
+    spIdx: 84,
     summary: "우무·양갱의 원료 해조 — 수용성 식이섬유 아가로스가 가득",
     per100g: { kcal: 25, carbs: 5.0, protein: 0.5, fat: 0.1, fiber: 4.0 },
     micros: [
@@ -2532,6 +2617,7 @@ const FOODS = [
 
   {
     id: "soybeanleaf", name: "콩잎", en: "Soybean Leaf", emoji: "🌿", category: "채소", season: "여름·가을",
+    spIdx: 85,
     summary: "구수한 콩 향의 잎 — 장아찌·쌈·된장국으로 든든한 단백질 반찬",
     per100g: { kcal: 35, carbs: 5.0, protein: 3.0, fat: 0.5, fiber: 2.5 },
     micros: [
@@ -2561,6 +2647,7 @@ const FOODS = [
 
   {
     id: "chilileaf", name: "고춧잎", en: "Chili Leaf", emoji: "🌿", category: "채소", season: "여름·가을",
+    spIdx: 86,
     summary: "고추의 잎 — 된장국·장아찌로 먹는 칼슘·베타카로틴 풍부한 잎채소",
     per100g: { kcal: 30, carbs: 4.5, protein: 2.5, fat: 0.4, fiber: 2.0 },
     micros: [
@@ -2590,6 +2677,7 @@ const FOODS = [
 
   {
     id: "butterbur", name: "머위", en: "Butterbur", emoji: "🌿", category: "채소", season: "봄",
+    spIdx: 87,
     summary: "쌉싸름한 봄나물 — 향과 쌉싸름한 맛으로 된장국·쌈에 제격",
     per100g: { kcal: 25, carbs: 4.0, protein: 2.0, fat: 0.3, fiber: 1.8 },
     micros: [
@@ -2619,6 +2707,7 @@ const FOODS = [
 
   {
     id: "bangpung", name: "방풍나물", en: "Bangpung", emoji: "🌿", category: "채소", season: "봄",
+    spIdx: 88,
     summary: "바닷바람 맞고 자란 봄나물 — 향긋하고 쌉싸름해 무침·전에 좋아요",
     per100g: { kcal: 28, carbs: 4.5, protein: 2.2, fat: 0.4, fiber: 2.0 },
     micros: [
@@ -2648,6 +2737,7 @@ const FOODS = [
 
   {
     id: "dolnamul", name: "돌나물", en: "Sedum", emoji: "🌿", category: "채소", season: "봄·여름",
+    spIdx: 89,
     summary: "아삭하고 새콤한 봄나물 — 초고추장 무침으로 잘 알려진 돌나물",
     per100g: { kcal: 22, carbs: 3.5, protein: 1.8, fat: 0.3, fiber: 1.5 },
     micros: [
@@ -2677,6 +2767,7 @@ const FOODS = [
 
   {
     id: "amaranthgreens", name: "비름나물", en: "Amaranth Greens", emoji: "🌿", category: "채소", season: "여름",
+    spIdx: 90,
     summary: "여름철 시금치 대용 잎채소 — 철분·칼슘·베타카로틴이 풍부",
     per100g: { kcal: 30, carbs: 4.2, protein: 3.0, fat: 0.5, fiber: 2.3 },
     micros: [
@@ -2706,6 +2797,7 @@ const FOODS = [
 
   {
     id: "iceberg", name: "양상추", en: "Iceberg Lettuce", emoji: "🥬", category: "채소", season: "사계절",
+    spIdx: 91,
     summary: "아삭한 물결 잎 — 샐러드·샌드위치·쌈에 두루 쓰는 저열량 채소",
     per100g: { kcal: 14, carbs: 2.6, protein: 0.9, fat: 0.1, fiber: 1.2 },
     micros: [
@@ -2735,6 +2827,7 @@ const FOODS = [
 
   {
     id: "romaine", name: "로메인상추", en: "Romaine Lettuce", emoji: "🥬", category: "채소", season: "봄·가을",
+    spIdx: 92,
     summary: "길쭉한 잎의 로메인 — 아삭해 샐러드·쌈·구이에 어울려요",
     per100g: { kcal: 17, carbs: 3.3, protein: 1.2, fat: 0.3, fiber: 2.1 },
     micros: [
@@ -2764,6 +2857,7 @@ const FOODS = [
 
   {
     id: "redcabbage", name: "적양배추", en: "Red Cabbage", emoji: "🥬", category: "채소", season: "가을·겨울",
+    spIdx: 93,
     summary: "보랏빛 양배추 — 안토시아닌이 풍부해 샐러드·피클로 인기",
     per100g: { kcal: 31, carbs: 7.4, protein: 1.4, fat: 0.2, fiber: 2.1 },
     micros: [
@@ -2793,6 +2887,7 @@ const FOODS = [
 
   {
     id: "cherrytomato", name: "방울토마토", en: "Cherry Tomato", emoji: "🍅", category: "채소", season: "여름",
+    spIdx: 94,
     summary: "한입 크기 토마토 — 리코펜·비타민 C를 간편하게 챙기는 간식 채소",
     per100g: { kcal: 22, carbs: 4.5, protein: 1.0, fat: 0.3, fiber: 1.2 },
     micros: [
@@ -2822,6 +2917,7 @@ const FOODS = [
 
   {
     id: "jalapeno", name: "할라피뇨", en: "Jalapeno", emoji: "🌶️", category: "채소", season: "여름·가을",
+    spIdx: 95,
     summary: "알싸한 멕시칸 고추 — 피클·토핑으로 풍미를 더하는 매콤 채소",
     per100g: { kcal: 29, carbs: 6.5, protein: 0.9, fat: 0.4, fiber: 2.8 },
     micros: [
@@ -2851,6 +2947,7 @@ const FOODS = [
 
   {
     id: "greenchili", name: "풋고추", en: "Green Chili", emoji: "🌶️", category: "채소", season: "여름·가을",
+    spIdx: 96,
     summary: "초록빛 생고추 — 쌈·된장국·멸치볶음에 향과 매운맛을 더해요",
     per100g: { kcal: 30, carbs: 5.0, protein: 1.8, fat: 0.4, fiber: 2.0 },
     micros: [
@@ -2880,6 +2977,7 @@ const FOODS = [
 
   {
     id: "shishito", name: "꽈리고추", en: "Shishito Pepper", emoji: "🌶️", category: "채소", season: "여름·가을",
+    spIdx: 97,
     summary: "주름진 고추 — 은은한 매운맛으로 멸치볶음·구이에 단골",
     per100g: { kcal: 28, carbs: 5.5, protein: 1.5, fat: 0.3, fiber: 2.2 },
     micros: [
@@ -2909,6 +3007,7 @@ const FOODS = [
 
   {
     id: "cucumberpepper", name: "오이고추", en: "Cucumber Pepper", emoji: "🌶️", category: "채소", season: "여름·가을",
+    spIdx: 98,
     summary: "아삭한 오이처럼 먹는 고추 — 맵지 않아 쌈·장아찌로 인기",
     per100g: { kcal: 20, carbs: 4.0, protein: 1.0, fat: 0.2, fiber: 1.8 },
     micros: [
@@ -2938,6 +3037,7 @@ const FOODS = [
 
   {
     id: "garlicscape", name: "마늘종", en: "Garlic Scape", emoji: "🌿", category: "채소", season: "봄·초여름",
+    spIdx: 99,
     summary: "마늘의 꽃대 — 향긋하고 아삭해 볶음·장아찌에 제격",
     per100g: { kcal: 35, carbs: 6.0, protein: 2.0, fat: 0.3, fiber: 2.5 },
     micros: [
@@ -2967,6 +3067,7 @@ const FOODS = [
 
   {
     id: "redonion", name: "적양파", en: "Red Onion", emoji: "🧅", category: "채소", season: "사계절",
+    spIdx: 100,
     summary: "보랏빛 양파 — 쿼르세틴·안토시아닌이 많아 샐러드·피클에 좋아요",
     per100g: { kcal: 40, carbs: 9.3, protein: 1.1, fat: 0.1, fiber: 1.7 },
     micros: [
@@ -2996,6 +3097,7 @@ const FOODS = [
 
   {
     id: "driedradish", name: "무말랭이", en: "Dried Radish", emoji: "🥬", category: "채소", season: "겨울",
+    spIdx: 101,
     summary: "무를 말려 쫄깃하게 — 식이섬유·칼슘이 농축된 무침·반찬 재료",
     per100g: { kcal: 290, carbs: 65.0, protein: 4.0, fat: 0.5, fiber: 12.0 },
     micros: [
@@ -3025,6 +3127,7 @@ const FOODS = [
 
   {
     id: "chonggak", name: "총각무", en: "Ponytail Radish", emoji: "🥬", category: "채소", season: "봄·가을·겨울",
+    spIdx: 102,
     summary: "잎 달린 작은 무 — 알타리김치로 사랑받는 아삭한 무",
     per100g: { kcal: 23, carbs: 4.0, protein: 1.5, fat: 0.2, fiber: 1.8 },
     micros: [
@@ -3054,6 +3157,7 @@ const FOODS = [
 
   {
     id: "cauliflowerfungus", name: "꽃송이버섯", en: "Cauliflower Mushroom", emoji: "🍄", category: "채소", season: "가을",
+    spIdx: 103,
     summary: "꽃처럼 피는 버섯 — 베타글루칸이 풍부해 면역에 좋은 식감 버섯",
     per100g: { kcal: 30, carbs: 6.0, protein: 1.8, fat: 0.2, fiber: 3.0 },
     micros: [
@@ -3083,6 +3187,7 @@ const FOODS = [
 
   {
     id: "maesaengi", name: "매생이", en: "Maesaengi", emoji: "🌿", category: "채소", season: "겨울·봄",
+    spIdx: 104,
     summary: "실처럼 가는 겨울 해조 — 굴·된장과 끓이면 칼슘 가득 매생이국",
     per100g: { kcal: 25, carbs: 4.0, protein: 2.0, fat: 0.3, fiber: 2.5 },
     micros: [
@@ -3112,6 +3217,7 @@ const FOODS = [
 
   {
     id: "gamtae", name: "감태", en: "Gamtae", emoji: "🌿", category: "채소", season: "겨울·봄",
+    spIdx: 105,
     summary: "향이 진한 김 — 폴리페놀·칼슘이 풍부한 밥 구이·쌈용 해조",
     per100g: { kcal: 30, carbs: 5.0, protein: 2.0, fat: 0.4, fiber: 3.0 },
     micros: [
@@ -3141,6 +3247,7 @@ const FOODS = [
 
   {
     id: "crowndaisy", name: "쑥갓", en: "Crown Daisy", emoji: "🌿", category: "채소", season: "봄·가을",
+    spIdx: 106,
     summary: "향긋한 국거리·쌈 채소 — 베타카로틴이 많은 부드러운 잎",
     per100g: { kcal: 22, carbs: 3.2, protein: 2.0, fat: 0.3, fiber: 1.5 },
     micros: [
@@ -3170,6 +3277,7 @@ const FOODS = [
 
   {
     id: "chicory", name: "치커리", en: "Chicory", emoji: "🥬", category: "채소", season: "사계절",
+    spIdx: 107,
     summary: "쌉싸름한 샐러드 채소 — 이눌린이 풍부해 장 건강에 좋아요",
     per100g: { kcal: 20, carbs: 4.0, protein: 1.3, fat: 0.2, fiber: 1.6 },
     micros: [
@@ -3199,6 +3307,7 @@ const FOODS = [
 
   {
     id: "brussels", name: "방울양배추", en: "Brussels Sprouts", emoji: "🥬", category: "채소", season: "가을·겨울",
+    spIdx: 108,
     summary: "작은 양배추 — 비타민 C·K가 풍부해 구이·볶음에 좋아요",
     per100g: { kcal: 43, carbs: 9.0, protein: 3.4, fat: 0.3, fiber: 3.8 },
     micros: [
@@ -3228,6 +3337,7 @@ const FOODS = [
 
   {
     id: "ramps", name: "명이나물", en: "Ramps", emoji: "🌿", category: "채소", season: "봄",
+    spIdx: 109,
     summary: "마늘 향이 나는 산나물 — 절임·쌈으로 유명한 강원도 봄 별미",
     per100g: { kcal: 30, carbs: 4.5, protein: 2.4, fat: 0.4, fiber: 2.0 },
     micros: [
@@ -3257,6 +3367,7 @@ const FOODS = [
 
   {
     id: "sprouts", name: "새싹채소", en: "Sprout Mix", emoji: "🌱", category: "채소", season: "사계절",
+    spIdx: 110,
     summary: "무·알팔파·브로콜리 어린싹 — 샐러드·토핑으로 간편한 비타민 공급",
     per100g: { kcal: 23, carbs: 3.5, protein: 2.0, fat: 0.3, fiber: 1.8 },
     micros: [
@@ -3286,6 +3397,7 @@ const FOODS = [
   /* ---------------- 과일 (65) ---------------- */
   {
     id: "apple", name: "사과", en: "Apple", emoji: "🍎", category: "과일", season: "가을",
+    spIdx: 111,
     summary: "펙틴과 항산화 성분이 풍부한 가장 흔한 과일",
     per100g: { kcal: 52, carbs: 13.8, protein: 0.3, fat: 0.2, fiber: 2.4 },
     micros: [
@@ -3315,6 +3427,7 @@ const FOODS = [
 
   {
     id: "banana", name: "바나나", en: "Banana", emoji: "🍌", category: "과일", season: "연중(수입)",
+    spIdx: 112,
     summary: "칼륨과 비타민 B6가 풍부해 운동 전후에 사랑받는 과일",
     per100g: { kcal: 89, carbs: 22.8, protein: 1.1, fat: 0.3, fiber: 2.6 },
     micros: [
@@ -3344,6 +3457,7 @@ const FOODS = [
 
   {
     id: "blueberry", name: "블루베리", en: "Blueberry", emoji: "🫐", category: "과일", season: "여름",
+    spIdx: 113,
     summary: "안토시아닌이 풍부해 눈 건강과 항산화에 주목받는 베리",
     per100g: { kcal: 57, carbs: 14.5, protein: 0.7, fat: 0.3, fiber: 2.4 },
     micros: [
@@ -3373,6 +3487,7 @@ const FOODS = [
 
   {
     id: "orange", name: "오렌지", en: "Orange", emoji: "🍊", category: "과일", season: "겨울·봄",
+    spIdx: 114,
     summary: "비타민 C가 풍부한 겨울 대표 감귤류",
     per100g: { kcal: 47, carbs: 11.8, protein: 0.9, fat: 0.1, fiber: 2.4 },
     micros: [
@@ -3402,6 +3517,7 @@ const FOODS = [
 
   {
     id: "kiwi", name: "키위", en: "Kiwi", emoji: "🥝", category: "과일", season: "가을·겨울",
+    spIdx: 115,
     summary: "비타민 C가 오렌지보다 많고 소화 효소도 풍부한 과일",
     per100g: { kcal: 61, carbs: 14.7, protein: 1.1, fat: 0.5, fiber: 3 },
     micros: [
@@ -3431,6 +3547,7 @@ const FOODS = [
 
   {
     id: "strawberry", name: "딸기", en: "Strawberry", emoji: "🍓", category: "과일", season: "봄",
+    spIdx: 116,
     summary: "열량 대비 비타민 C가 높은 봄 과일",
     per100g: { kcal: 32, carbs: 7.7, protein: 0.7, fat: 0.3, fiber: 2 },
     micros: [
@@ -3460,6 +3577,7 @@ const FOODS = [
 
   {
     id: "grape", name: "포도", en: "Grape", emoji: "🍇", category: "과일", season: "여름·가을",
+    spIdx: 117,
     summary: "껍질과 씨앗의 항산화 성분이 풍부한 달콤한 과일",
     per100g: { kcal: 69, carbs: 18.1, protein: 0.7, fat: 0.2, fiber: 0.9 },
     micros: [
@@ -3489,6 +3607,7 @@ const FOODS = [
 
   {
     id: "watermelon", name: "수박", en: "Watermelon", emoji: "🍉", category: "과일", season: "여름",
+    spIdx: 118,
     summary: "수분 90% 이상에 라이코펜·시트룰린이 든 여름 수분 보충 과일",
     per100g: { kcal: 30, carbs: 7.8, protein: 0.8, fat: 0.1, fiber: 0.2 },
     micros: [
@@ -3518,6 +3637,7 @@ const FOODS = [
 
   {
     id: "avocado", name: "아보카도", en: "Avocado", emoji: "🥑", category: "과일", season: "연중(수입)",
+    spIdx: 119,
     summary: "불포화지방과 식이섬유가 풍부한 크리미한 과일",
     per100g: { kcal: 160, carbs: 8.5, protein: 2, fat: 14.7, fiber: 6.7 },
     micros: [
@@ -3547,6 +3667,7 @@ const FOODS = [
 
   {
     id: "lemon", name: "레몬", en: "Lemon", emoji: "🍋", category: "과일", season: "겨울·봄",
+    spIdx: 120,
     summary: "구연산과 비타민 C가 풍부한 신선한 감귤류",
     per100g: { kcal: 29, carbs: 9.3, protein: 1.1, fat: 0.3, fiber: 2.8 },
     micros: [
@@ -3576,6 +3697,7 @@ const FOODS = [
 
   {
     id: "grapefruit", name: "자몽", en: "Grapefruit", emoji: "🍊", category: "과일", season: "겨울·봄",
+    spIdx: 121,
     summary: "비타민 C와 쓴맛 성분이 든 상큼한 감귤류 — 약물 상호작용 주의",
     per100g: { kcal: 32, carbs: 7.9, protein: 0.8, fat: 0.1, fiber: 1.2 },
     micros: [
@@ -3605,6 +3727,7 @@ const FOODS = [
 
   {
     id: "peach", name: "복숭아", en: "Peach", emoji: "🍑", category: "과일", season: "여름",
+    spIdx: 122,
     summary: "수분과 식이섬유가 풍부한 여름 대표 과일",
     per100g: { kcal: 39, carbs: 9.5, protein: 0.9, fat: 0.3, fiber: 1.5 },
     micros: [
@@ -3634,6 +3757,7 @@ const FOODS = [
 
   {
     id: "pear", name: "배", en: "Pear", emoji: "🍐", category: "과일", season: "가을",
+    spIdx: 123,
     summary: "식이섬유와 수분이 많아 목과 장에 좋은 가을 과일",
     per100g: { kcal: 57, carbs: 15.2, protein: 0.4, fat: 0.1, fiber: 3.1 },
     micros: [
@@ -3663,6 +3787,7 @@ const FOODS = [
 
   {
     id: "persimmon", name: "단감", en: "Sweet Persimmon", emoji: "🟠", category: "과일", season: "가을·겨울",
+    spIdx: 124,
     summary: "비타민 C가 풍부한 가을·겨울 대표 단감",
     per100g: { kcal: 57, carbs: 15.1, protein: 0.4, fat: 0.1, fiber: 1.9 },
     micros: [
@@ -3692,6 +3817,7 @@ const FOODS = [
 
   {
     id: "mango", name: "망고", en: "Mango", emoji: "🥭", category: "과일", season: "여름(수입)",
+    spIdx: 125,
     summary: "달콤하고 카로티노이드가 풍부한 열대 과일",
     per100g: { kcal: 60, carbs: 15, protein: 0.8, fat: 0.4, fiber: 1.6 },
     micros: [
@@ -3721,6 +3847,7 @@ const FOODS = [
 
   {
     id: "cherry", name: "체리", en: "Cherry", emoji: "🍒", category: "과일", season: "여름",
+    spIdx: 126,
     summary: "안토시아닌과 멜라토닌 관련 성분이 있는 여름 베리류",
     per100g: { kcal: 63, carbs: 16, protein: 1.1, fat: 0.2, fiber: 2.1 },
     micros: [
@@ -3750,6 +3877,7 @@ const FOODS = [
 
   {
     id: "orientalmelon", name: "참외", en: "Korean melon", emoji: "🍈", category: "과일", season: "여름",
+    spIdx: 127,
     summary: "여름철 대표 과채 — 엽산·비타민 C·칼륨이 많은 수분 가득 과일",
     per100g: { kcal: 32, carbs: 8.2, protein: 0.9, fat: 0.3, fiber: 0.9 },
     micros: [
@@ -3780,6 +3908,7 @@ const FOODS = [
 
   {
     id: "plum", name: "자두", en: "Plum", emoji: "🍑", category: "과일", season: "여름",
+    spIdx: 128,
     summary: "새콤달콤한 여름 과일 — 펙틴·안토시아닌과 칼륨이 있는 과일",
     per100g: { kcal: 26, carbs: 5.3, protein: 0.5, fat: 0.6, fiber: 2.2 },
     micros: [
@@ -3810,6 +3939,7 @@ const FOODS = [
 
   {
     id: "apricot", name: "살구", en: "Apricot", emoji: "🍑", category: "과일", season: "여름",
+    spIdx: 129,
     summary: "베타카로틴이 풍부한 주황색 과일 — 눈·피부 건강에 도움",
     per100g: { kcal: 48, carbs: 11.1, protein: 1.4, fat: 0.4, fiber: 2.4 },
     micros: [
@@ -3840,6 +3970,7 @@ const FOODS = [
 
   {
     id: "pineapple", name: "파인애플", en: "Pineapple", emoji: "🍍", category: "과일", season: "연중·봄~여름",
+    spIdx: 130,
     summary: "브로멜라인 소화 효소와 비타민 C가 있는 새콤한 열대 과일",
     per100g: { kcal: 50, carbs: 13.1, protein: 0.5, fat: 0.1, fiber: 1.4 },
     micros: [
@@ -3870,6 +4001,7 @@ const FOODS = [
 
   {
     id: "fig", name: "무화과", en: "Fig", emoji: "🍐", category: "과일", season: "여름~가을",
+    spIdx: 131,
     summary: "달콤하고 쫀득한 과일 — 식이섬유와 칼슘·칼륨, 피신 효소",
     per100g: { kcal: 54, carbs: 14.3, protein: 0.6, fat: 0.1, fiber: 1.9 },
     micros: [
@@ -3900,6 +4032,7 @@ const FOODS = [
 
   {
     id: "pomegranate", name: "석류", en: "Pomegranate", emoji: "🍎", category: "과일", season: "가을~겨울",
+    spIdx: 132,
     summary: "붉은 알갱이에 엘라그산·안토시아닌이 풍부한 항산화 과일",
     per100g: { kcal: 77, carbs: 20.7, protein: 0.3, fat: 0.2, fiber: 5.8 },
     micros: [
@@ -3930,6 +4063,7 @@ const FOODS = [
 
   {
     id: "melon", name: "멜론", en: "Melon", emoji: "🍈", category: "과일", season: "여름",
+    spIdx: 133,
     summary: "수분·칼륨·비타민 C가 풍부한 달콤한 여름 과일",
     per100g: { kcal: 34, carbs: 8.2, protein: 0.8, fat: 0.2, fiber: 0.9 },
     micros: [
@@ -3960,6 +4094,7 @@ const FOODS = [
 
   {
     id: "maesil", name: "매실", en: "Maesil (green plum)", emoji: "🍏", category: "과일", season: "초여름(5~7월)",
+    spIdx: 134,
     summary: "신맛의 유기산과 철분이 풍부한 전통 과일 — 생것은 독성 주의",
     per100g: { kcal: 34, carbs: 7.8, protein: 1.1, fat: 1.1, fiber: 2.9 },
     micros: [
@@ -3991,6 +4126,7 @@ const FOODS = [
 
   {
     id: "mandarin", name: "감귤", en: "Mandarin", emoji: "🍊", category: "과일", season: "겨울",
+    spIdx: 135,
     summary: "비타민 C가 풍부하고 껍질째 활용하는 겨울 감귤",
     per100g: { kcal: 40, carbs: 9.9, protein: 0.8, fat: 0.3, fiber: 1.4 },
     micros: [
@@ -4021,6 +4157,7 @@ const FOODS = [
 
   {
     id: "hallabong", name: "한라봉", en: "Hallabong", emoji: "🍊", category: "과일", season: "겨울·봄",
+    spIdx: 136,
     summary: "감귤보다 크고 단맛과 비타민 C가 풍부한 한라봉",
     per100g: { kcal: 47, carbs: 11.5, protein: 0.8, fat: 0.2, fiber: 1.5 },
     micros: [
@@ -4051,6 +4188,7 @@ const FOODS = [
 
   {
     id: "yuzu", name: "유자", en: "Yuzu", emoji: "🍋", category: "과일", season: "가을·겨울",
+    spIdx: 137,
     summary: "상큼한 향과 비타민 C가 풍부한 유자",
     per100g: { kcal: 42, carbs: 10.9, protein: 0.7, fat: 0.3, fiber: 3.6 },
     micros: [
@@ -4081,6 +4219,7 @@ const FOODS = [
 
   {
     id: "lime", name: "라임", en: "Lime", emoji: "🍋", category: "과일", season: "연중(수입)",
+    spIdx: 138,
     summary: "상큼한 산미와 비타민 C가 살아 있는 라임",
     per100g: { kcal: 30, carbs: 10.5, protein: 0.7, fat: 0.2, fiber: 2.8 },
     micros: [
@@ -4111,6 +4250,7 @@ const FOODS = [
 
   {
     id: "jujube", name: "대추", en: "Jujube", emoji: "🫐", category: "과일", season: "가을",
+    spIdx: 139,
     summary: "비타민 C와 당질이 풍부한 가을 열매",
     per100g: { kcal: 79, carbs: 20.2, protein: 1.2, fat: 0.2, fiber: 1.6 },
     micros: [
@@ -4141,6 +4281,7 @@ const FOODS = [
 
   {
     id: "raspberry", name: "라즈베리", en: "Raspberry", emoji: "🫐", category: "과일", season: "여름",
+    spIdx: 140,
     summary: "안토시아닌과 식이섬유가 풍부한 베리",
     per100g: { kcal: 52, carbs: 11.9, protein: 1.2, fat: 0.7, fiber: 6.5 },
     micros: [
@@ -4171,6 +4312,7 @@ const FOODS = [
 
   {
     id: "blackberry", name: "블랙베리", en: "Blackberry", emoji: "🫐", category: "과일", season: "여름",
+    spIdx: 141,
     summary: "안토시아닌과 식이섬유가 풍부한 검은 베리",
     per100g: { kcal: 43, carbs: 9.6, protein: 1.4, fat: 0.5, fiber: 5.3 },
     micros: [
@@ -4201,6 +4343,7 @@ const FOODS = [
 
   {
     id: "cranberry", name: "크랜베리", en: "Cranberry", emoji: "🫐", category: "과일", season: "가을·겨울(수입)",
+    spIdx: 142,
     summary: "요로 건강으로 알려진 새콤한 베리",
     per100g: { kcal: 46, carbs: 12.2, protein: 0.4, fat: 0.1, fiber: 4.6 },
     micros: [
@@ -4231,6 +4374,7 @@ const FOODS = [
 
   {
     id: "papaya", name: "파파야", en: "Papaya", emoji: "🥭", category: "과일", season: "연중(수입)",
+    spIdx: 143,
     summary: "파파인 효소와 비타민 C가 풍부한 열대 과일",
     per100g: { kcal: 43, carbs: 10.8, protein: 0.5, fat: 0.3, fiber: 1.7 },
     micros: [
@@ -4261,6 +4405,7 @@ const FOODS = [
 
   {
     id: "dragonfruit", name: "용과", en: "Dragon Fruit", emoji: "🐉", category: "과일", season: "여름·가을(수입)",
+    spIdx: 144,
     summary: "수분과 식이섬유가 풍부한 열대 과일",
     per100g: { kcal: 60, carbs: 13, protein: 1.2, fat: 0.4, fiber: 2.9 },
     micros: [
@@ -4291,6 +4436,7 @@ const FOODS = [
 
   {
     id: "lychee", name: "리치", en: "Lychee", emoji: "🍒", category: "과일", season: "여름(수입)",
+    spIdx: 145,
     summary: "비타민 C가 풍부한 향긋한 열대 과일",
     per100g: { kcal: 66, carbs: 16.5, protein: 0.8, fat: 0.4, fiber: 1.3 },
     micros: [
@@ -4321,6 +4467,7 @@ const FOODS = [
 
   {
     id: "passionfruit", name: "패션프루트", en: "Passion Fruit", emoji: "🥭", category: "과일", season: "연중(수입)",
+    spIdx: 146,
     summary: "식이섬유와 비타민 C가 풍부한 향긋한 열대 과일",
     per100g: { kcal: 97, carbs: 23.4, protein: 2.2, fat: 0.7, fiber: 10.4 },
     micros: [
@@ -4351,6 +4498,7 @@ const FOODS = [
 
   {
     id: "guava", name: "구아바", en: "Guava", emoji: "🍐", category: "과일", season: "여름·가을(수입)",
+    spIdx: 147,
     summary: "비타민 C가 매우 풍부한 열대 과일",
     per100g: { kcal: 68, carbs: 14.3, protein: 2.6, fat: 1, fiber: 5.4 },
     micros: [
@@ -4381,6 +4529,7 @@ const FOODS = [
 
   {
     id: "kumquat", name: "금귤", en: "Kumquat", emoji: "🍊", category: "과일", season: "겨울",
+    spIdx: 148,
     summary: "껍질째 먹는 작은 감귤 — 비타민 C와 섬유질이 풍부",
     per100g: { kcal: 71, carbs: 15.9, protein: 1.9, fat: 0.9, fiber: 6.5 },
     micros: [
@@ -4411,6 +4560,7 @@ const FOODS = [
 
   {
     id: "quince", name: "모과", en: "Quince", emoji: "🍐", category: "과일", season: "가을",
+    spIdx: 149,
     summary: "향이 진하고 비타민 C가 들어 있는 가을 과일",
     per100g: { kcal: 57, carbs: 15.3, protein: 0.4, fat: 0.1, fiber: 1.9 },
     micros: [
@@ -4441,6 +4591,7 @@ const FOODS = [
 
   {
     id: "koreancherry", name: "앵두", en: "Korean Cherry", emoji: "🍒", category: "과일", season: "초여름(5~6월)",
+    spIdx: 150,
     summary: "새콤달콤해 초여름에 먹는 작은 열매",
     per100g: { kcal: 47, carbs: 11.2, protein: 0.9, fat: 0.2, fiber: 1.6 },
     micros: [
@@ -4471,6 +4622,7 @@ const FOODS = [
 
   {
     id: "durian", name: "두리안", en: "Durian", emoji: "🥭", category: "과일", season: "연중(수입)",
+    spIdx: 151,
     summary: "향이 강하고 탄수화물과 칼륨이 풍부한 열대 과일",
     per100g: { kcal: 147, carbs: 27.1, protein: 1.5, fat: 5.3, fiber: 3.8 },
     micros: [
@@ -4501,6 +4653,7 @@ const FOODS = [
 
   {
     id: "coconut", name: "코코넛", en: "Coconut", emoji: "🥥", category: "과일", season: "연중(수입)",
+    spIdx: 152,
     summary: "포화지방과 식이섬유가 풍부한 열대 과일",
     per100g: { kcal: 354, carbs: 15.2, protein: 3.3, fat: 33.5, fiber: 9 },
     micros: [
@@ -4531,6 +4684,7 @@ const FOODS = [
 
   {
     id: "gotgam", name: "곶감", en: "Dried Persimmon", emoji: "🟠", category: "과일", season: "겨울",
+    spIdx: 153,
     summary: "감을 말려 단맛과 식이섬유를 농축한 겨울 간식 — 변비·눈 건강에 좋아요",
     per100g: { kcal: 250, carbs: 62.0, protein: 1.9, fat: 0.5, fiber: 5.0 },
     micros: [
@@ -4561,6 +4715,7 @@ const FOODS = [
 
   {
     id: "omija", name: "오미자", en: "Omija", emoji: "🫐", category: "과일", season: "가을",
+    spIdx: 154,
     summary: "단·신·쓴·짠·매운 다섯 맛의 빨간 열매 — 여름차·화채로 사랑받는 항산화 베리",
     per100g: { kcal: 240, carbs: 55.0, protein: 3.0, fat: 2.0, fiber: 8.0 },
     micros: [
@@ -4591,6 +4746,7 @@ const FOODS = [
 
   {
     id: "sansuyu", name: "산수유", en: "Cornelian Cherry", emoji: "🍒", category: "과일", season: "가을",
+    spIdx: 155,
     summary: "붉고 길쭉한 열매 — 시고 떫은 맛으로 차·청을 만들어 신장·기력 관리에 쓰여요",
     per100g: { kcal: 300, carbs: 70.0, protein: 3.0, fat: 1.5, fiber: 9.0 },
     micros: [
@@ -4621,6 +4777,7 @@ const FOODS = [
 
   {
     id: "cheonggyul", name: "청귤", en: "Green Mandarin", emoji: "🍊", category: "과일", season: "여름·가을",
+    spIdx: 156,
     summary: "덜 익은 초록빛 귤 — 껍질째 청으로 만들어 새콤한 향과 비타민 C를 담아요",
     per100g: { kcal: 42, carbs: 10.0, protein: 0.8, fat: 0.2, fiber: 2.0 },
     micros: [
@@ -4651,6 +4808,7 @@ const FOODS = [
 
   {
     id: "redhyang", name: "레드향", en: "Redhyang", emoji: "🍊", category: "과일", season: "겨울",
+    spIdx: 157,
     summary: "한라봉과 감귤을 교배한 겨울 만감류 — 향이 진하고 당도·비타민 C가 높아요",
     per100g: { kcal: 50, carbs: 12.5, protein: 0.8, fat: 0.2, fiber: 1.8 },
     micros: [
@@ -4681,6 +4839,7 @@ const FOODS = [
 
   {
     id: "olive", name: "올리브", en: "Olive", emoji: "🫒", category: "과일", season: "가을·겨울",
+    spIdx: 158,
     summary: "식용 올리브 열매 — 올레산·비타민 E·폴리페놀이 풍부한 지중해식 식재료",
     per100g: { kcal: 145, carbs: 6.0, protein: 1.0, fat: 13.0, fiber: 3.0 },
     micros: [
@@ -4711,6 +4870,7 @@ const FOODS = [
 
   {
     id: "goldhyang", name: "황금향", en: "Gold Hyang", emoji: "🍊", category: "과일", season: "겨울·봄",
+    spIdx: 159,
     summary: "노란빛 겨울 만감류 — 산뜻한 단맛과 진한 향, 비타민 C가 풍부해요",
     per100g: { kcal: 52, carbs: 13.0, protein: 0.8, fat: 0.2, fiber: 1.6 },
     micros: [
@@ -4741,6 +4901,7 @@ const FOODS = [
 
   {
     id: "shinemuscat", name: "샤인머스캣", en: "Shine Muscat", emoji: "🍇", category: "과일", season: "가을",
+    spIdx: 160,
     summary: "향긋하고 아삭한 대표 청포도 — 씨 없이 껍질째 먹는 단맛 가득 포도",
     per100g: { kcal: 69, carbs: 18.0, protein: 0.6, fat: 0.2, fiber: 0.8 },
     micros: [
@@ -4771,6 +4932,7 @@ const FOODS = [
 
   {
     id: "goldkiwi", name: "키위골드", en: "Gold Kiwi", emoji: "🥝", category: "과일", season: "겨울·봄",
+    spIdx: 161,
     summary: "노란 속살의 달콤한 키위 — 비타민 C가 풍부해 한 개로 하루치를 채워요",
     per100g: { kcal: 63, carbs: 14.5, protein: 0.8, fat: 0.3, fiber: 1.4 },
     micros: [
@@ -4801,6 +4963,7 @@ const FOODS = [
 
   {
     id: "hongsi", name: "홍시", en: "Soft Persimmon", emoji: "🟠", category: "과일", season: "가을",
+    spIdx: 162,
     summary: "말랑하게 익은 감 — 단맛이 진하고 식이섬유·비타민 C가 많아요",
     per100g: { kcal: 66, carbs: 15.7, protein: 0.6, fat: 0.2, fiber: 2.0 },
     micros: [
@@ -4830,6 +4993,7 @@ const FOODS = [
 
   {
     id: "daebong", name: "대봉감", en: "Daebong Persimmon", emoji: "🟠", category: "과일", season: "가을·겨울",
+    spIdx: 163,
     summary: "크고 단단한 감 — 단감보다 늦게 익어 겨울까지 먹는 감",
     per100g: { kcal: 60, carbs: 14.5, protein: 0.6, fat: 0.2, fiber: 2.2 },
     micros: [
@@ -4859,6 +5023,7 @@ const FOODS = [
 
   {
     id: "cheonhyehyang", name: "천혜향", en: "Cheonhyehyang", emoji: "🍊", category: "과일", season: "겨울·봄",
+    spIdx: 164,
     summary: "향이 진한 만감류 — 당도와 비타민 C가 높은 겨울 과일",
     per100g: { kcal: 52, carbs: 13.0, protein: 0.8, fat: 0.2, fiber: 1.5 },
     micros: [
@@ -4888,6 +5053,7 @@ const FOODS = [
 
   {
     id: "campbellgrape", name: "캠벨포도", en: "Campbell Early Grape", emoji: "🍇", category: "과일", season: "여름·가을",
+    spIdx: 165,
     summary: "새콤달콤 보랏빛 포도 — 껍질에 레스베라트롤이 풍부",
     per100g: { kcal: 60, carbs: 15.0, protein: 0.6, fat: 0.2, fiber: 1.0 },
     micros: [
@@ -4917,6 +5083,7 @@ const FOODS = [
 
   {
     id: "geobong", name: "거봉", en: "Geobong Grape", emoji: "🍇", category: "과일", season: "가을",
+    spIdx: 166,
     summary: "큼직한 씨 있는 포도 — 알이 크고 달짝지근해 가을 간식으로",
     per100g: { kcal: 62, carbs: 15.5, protein: 0.7, fat: 0.2, fiber: 1.1 },
     micros: [
@@ -4946,6 +5113,7 @@ const FOODS = [
 
   {
     id: "starfruit", name: "스타프루트", en: "Starfruit", emoji: "🍋", category: "과일", season: "겨울·봄",
+    spIdx: 167,
     summary: "별 모양 단면의 열대 과일 — 새콤달콤하고 식이섬유가 많아요",
     per100g: { kcal: 31, carbs: 6.7, protein: 1.0, fat: 0.3, fiber: 2.8 },
     micros: [
@@ -4975,6 +5143,7 @@ const FOODS = [
 
   {
     id: "raisin", name: "건포도", en: "Raisin", emoji: "🍇", category: "과일", season: "사계절",
+    spIdx: 168,
     summary: "말린 포도 — 철분·칼륨이 농축된 달콤한 간식·베이킹 재료",
     per100g: { kcal: 300, carbs: 79.0, protein: 3.1, fat: 0.5, fiber: 3.7 },
     micros: [
@@ -5004,6 +5173,7 @@ const FOODS = [
 
   {
     id: "date", name: "대추야자", en: "Medjool Date", emoji: "🌴", category: "과일", season: "사계절",
+    spIdx: 169,
     summary: "중동의 달콤한 열매 — 식이섬유·칼륨이 풍부해 천연 단맛 간식",
     per100g: { kcal: 280, carbs: 75.0, protein: 2.0, fat: 0.4, fiber: 8.0 },
     micros: [
@@ -5033,6 +5203,7 @@ const FOODS = [
 
   {
     id: "blackcurrant", name: "블랙커런트", en: "Blackcurrant", emoji: "🫐", category: "과일", season: "여름",
+    spIdx: 170,
     summary: "비타민 C가 레몬의 3배인 베리 — 새콤하고 진한 보랏빛 열매",
     per100g: { kcal: 63, carbs: 15.4, protein: 1.4, fat: 0.4, fiber: 4.3 },
     micros: [
@@ -5062,6 +5233,7 @@ const FOODS = [
 
   {
     id: "acai", name: "아사이베리", en: "Acai Berry", emoji: "🫐", category: "과일", season: "사계절",
+    spIdx: 171,
     summary: "아마존의 보랏빛 베리 — 안토시아닌과 좋은 지방이 들어 있는 슈퍼푸드",
     per100g: { kcal: 70, carbs: 4.0, protein: 1.0, fat: 5.0, fiber: 3.0 },
     micros: [
@@ -5091,6 +5263,7 @@ const FOODS = [
 
   {
     id: "mangosteen", name: "망고스틴", en: "Mangosteen", emoji: "🟣", category: "과일", season: "여름",
+    spIdx: 172,
     summary: "보랏빛 껍질의 열대 여왕 — 하얀 속살이 새콤달콤한 과일",
     per100g: { kcal: 73, carbs: 18.0, protein: 0.4, fat: 0.6, fiber: 1.8 },
     micros: [
@@ -5120,6 +5293,7 @@ const FOODS = [
 
   {
     id: "meoru", name: "머루", en: "Wild Grape", emoji: "🍇", category: "과일", season: "가을",
+    spIdx: 173,
     summary: "산에서 나는 작은 야생 포도 — 진한 색과 새콤한 맛이 특징",
     per100g: { kcal: 58, carbs: 14.0, protein: 0.7, fat: 0.3, fiber: 1.5 },
     micros: [
@@ -5149,6 +5323,7 @@ const FOODS = [
 
   {
     id: "bokbunja", name: "복분자", en: "Korean Black Raspberry", emoji: "🫐", category: "과일", season: "여름",
+    spIdx: 174,
     summary: "붉은빛 산딸기 — 안토시아닌이 풍부해 항산화·간 건강에 쓰이는 열매",
     per100g: { kcal: 55, carbs: 12.0, protein: 1.2, fat: 0.5, fiber: 3.0 },
     micros: [
@@ -5178,6 +5353,7 @@ const FOODS = [
 
   {
     id: "mulberry", name: "오디", en: "Mulberry", emoji: "🫐", category: "과일", season: "봄·초여름",
+    spIdx: 175,
     summary: "뽕나무 열매 — 진한 보랏빛과 새콤달콤한 맛, 안토시아닌이 풍부",
     per100g: { kcal: 50, carbs: 11.5, protein: 1.4, fat: 0.4, fiber: 2.5 },
     micros: [
@@ -5207,6 +5383,7 @@ const FOODS = [
   /* ---------------- 견과·곡류 (45) ---------------- */
   {
     id: "almond", name: "아몬드", en: "Almond", emoji: "🥜", category: "견과·곡류", season: "가을",
+    spIdx: 176,
     summary: "비타민 E와 마그네슘이 풍부한 견과류 대표주자",
     per100g: { kcal: 579, carbs: 21.6, protein: 21.2, fat: 49.9, fiber: 12.5 },
     micros: [
@@ -5236,6 +5413,7 @@ const FOODS = [
 
   {
     id: "walnut", name: "호두", en: "Walnut", emoji: "🥜", category: "견과·곡류", season: "가을",
+    spIdx: 177,
     summary: "식물성 오메가3(ALA)가 풍부한 뇌·심혈관 건강 견과",
     per100g: { kcal: 688, carbs: 7.9, protein: 15.5, fat: 72, fiber: 6.7 },
     micros: [
@@ -5265,6 +5443,7 @@ const FOODS = [
 
   {
     id: "oats", name: "귀리", en: "Oatmeal", emoji: "🌾", category: "견과·곡류", season: "연중(수입)",
+    spIdx: 178,
     summary: "베타글루칸이 풍부해 콜레스테롤·혈당 관리에 좋은 통곡물",
     per100g: { kcal: 382, carbs: 64.9, protein: 13.2, fat: 8.2, fiber: 18.8 },
     micros: [
@@ -5294,6 +5473,7 @@ const FOODS = [
 
   {
     id: "brownrice", name: "현미", en: "Brown Rice", emoji: "🍚", category: "견과·곡류", season: "가을",
+    spIdx: 179,
     summary: "껍질과 배아를 남긴 통곡물로 식이섬유·B1이 풍부",
     per100g: { kcal: 370, carbs: 77.2, protein: 7.9, fat: 2.9, fiber: 3.5 },
     micros: [
@@ -5323,6 +5503,7 @@ const FOODS = [
 
   {
     id: "blackbean", name: "검은콩", en: "Black Soybean", emoji: "🫘", category: "견과·곡류", season: "가을",
+    spIdx: 180,
     summary: "껍질 안토시아닌과 식물성 단백질이 풍부한 서리태",
     per100g: { kcal: 413, carbs: 30.5, protein: 38.7, fat: 15.9, fiber: 20.8 },
     micros: [
@@ -5352,6 +5533,7 @@ const FOODS = [
 
   {
     id: "chickpea", name: "병아리콩", en: "Chickpea", emoji: "🫘", category: "견과·곡류", season: "연중(수입)",
+    spIdx: 181,
     summary: "엽산과 식이섬유가 풍부한 중동식 대표 콩",
     per100g: { kcal: 364, carbs: 60.7, protein: 19.3, fat: 6, fiber: 17.4 },
     micros: [
@@ -5381,6 +5563,7 @@ const FOODS = [
 
   {
     id: "tofu", name: "두부", en: "Tofu", emoji: "🍲", category: "견과·곡류", season: "연중",
+    spIdx: 182,
     summary: "식물성 단백질과 칼슘이 풍부한 저열량 고단백 식품",
     per100g: { kcal: 97, carbs: 3.8, protein: 9.6, fat: 4.6, fiber: 2.9 },
     micros: [
@@ -5410,6 +5593,7 @@ const FOODS = [
 
   {
     id: "chiaseed", name: "치아씨드", en: "Chia Seeds", emoji: "⚫", category: "견과·곡류", season: "연중",
+    spIdx: 183,
     summary: "식이섬유와 식물성 오메가3·칼슘이 뛰어난 작은 씨앗",
     per100g: { kcal: 486, carbs: 42.1, protein: 16.5, fat: 30.7, fiber: 34.4 },
     micros: [
@@ -5439,6 +5623,7 @@ const FOODS = [
 
   {
     id: "peanut", name: "땅콩", en: "Peanut", emoji: "🥜", category: "견과·곡류", season: "가을",
+    spIdx: 184,
     summary: "단백질과 나이아신이 풍부한 견과(콩)류",
     per100g: { kcal: 567, carbs: 16.1, protein: 25.8, fat: 49.2, fiber: 8.5 },
     micros: [
@@ -5468,6 +5653,7 @@ const FOODS = [
 
   {
     id: "sesame", name: "참깨", en: "Sesame Seeds", emoji: "🌾", category: "견과·곡류", season: "여름·가을",
+    spIdx: 185,
     summary: "칼슘과 철분이 풍부한 고지방 씨앗",
     per100g: { kcal: 573, carbs: 23.4, protein: 17.7, fat: 49.7, fiber: 11.8 },
     micros: [
@@ -5497,6 +5683,7 @@ const FOODS = [
 
   {
     id: "adlay", name: "율무", en: "Adlay (Job's tears)", emoji: "🌾", category: "견과·곡류", season: "연중",
+    spIdx: 186,
     summary: "단백질·지방·비타민 B1과 루테인이 있는 예로부터의 약곡",
     per100g: { kcal: 380, carbs: 67.6, protein: 15, fat: 5.3, fiber: 4.7 },
     micros: [
@@ -5527,6 +5714,7 @@ const FOODS = [
 
   {
     id: "barley", name: "보리", en: "Barley", emoji: "🌾", category: "견과·곡류", season: "연중(수확 5~6월)",
+    spIdx: 187,
     summary: "베타글루칸이 풍부한 국민 잡곡 — 식이섬유·혈당 관리에 도움",
     per100g: { kcal: 334, carbs: 73, protein: 12, fat: 2.3, fiber: 17.9 },
     micros: [
@@ -5557,6 +5745,7 @@ const FOODS = [
 
   {
     id: "redbean", name: "팥", en: "Red bean (adzuki)", emoji: "🫘", category: "견과·곡류", season: "연중(수확 10월)",
+    spIdx: 188,
     summary: "철·칼륨·식이섬유가 많은 콩류 — 붓기와 변비에 도움",
     per100g: { kcal: 356, carbs: 68.4, protein: 19.3, fat: 0.1, fiber: 12.2 },
     micros: [
@@ -5587,6 +5776,7 @@ const FOODS = [
 
   {
     id: "mungbean", name: "녹두", en: "Mung bean", emoji: "🫘", category: "견과·곡류", season: "연중",
+    spIdx: 189,
     summary: "비타민 B군·엽산·철분과 해독 성분이 있는 녹색 콩",
     per100g: { kcal: 352, carbs: 60.1, protein: 24.5, fat: 1.5, fiber: 22.4 },
     micros: [
@@ -5617,6 +5807,7 @@ const FOODS = [
 
   {
     id: "pinenut", name: "잣", en: "Pine nut", emoji: "🫘", category: "견과·곡류", season: "가을~겨울",
+    spIdx: 190,
     summary: "소나무 씨 — 마그네슘·아연·철과 불포화지방이 많은 견과",
     per100g: { kcal: 673, carbs: 13.1, protein: 13.7, fat: 68.4, fiber: 3.7 },
     micros: [
@@ -5647,6 +5838,7 @@ const FOODS = [
 
   {
     id: "cashew", name: "캐슈넛", en: "Cashew", emoji: "🥜", category: "견과·곡류", season: "연중(수확 3~5월)",
+    spIdx: 191,
     summary: "고소하고 부드러운 견과 — 마그네슘·구리·아연이 풍부",
     per100g: { kcal: 553, carbs: 30.2, protein: 18.2, fat: 43.9, fiber: 3.3 },
     micros: [
@@ -5677,6 +5869,7 @@ const FOODS = [
 
   {
     id: "brazilnut", name: "브라질너트", en: "Brazil nut", emoji: "🥜", category: "견과·곡류", season: "연중",
+    spIdx: 192,
     summary: "셀레늄이 압도적으로 많은 견과 — 하루 1~2알이면 충분",
     per100g: { kcal: 659, carbs: 11.7, protein: 14.3, fat: 67.1, fiber: 7.5 },
     micros: [
@@ -5707,6 +5900,7 @@ const FOODS = [
 
   {
     id: "sunflowerseed", name: "해바라기씨", en: "Sunflower seed", emoji: "🌻", category: "견과·곡류", season: "가을",
+    spIdx: 193,
     summary: "비타민 E와 불포화지방이 풍부한 씨앗 간식",
     per100g: { kcal: 584, carbs: 20, protein: 20.8, fat: 51.5, fiber: 8.6 },
     micros: [
@@ -5737,6 +5931,7 @@ const FOODS = [
 
   {
     id: "whiterice", name: "백미", en: "White Rice", emoji: "🍚", category: "견과·곡류", season: "가을",
+    spIdx: 194,
     summary: "소화가 잘 되는 대표 탄수화물 — 에너지원 쌀",
     per100g: { kcal: 360, carbs: 79, protein: 6.6, fat: 0.8, fiber: 0.5 },
     micros: [
@@ -5767,6 +5962,7 @@ const FOODS = [
 
   {
     id: "blackrice", name: "흑미", en: "Black Rice", emoji: "🍚", category: "견과·곡류", season: "가을",
+    spIdx: 195,
     summary: "안토시아닌이 풍부한 검은 쌀",
     per100g: { kcal: 355, carbs: 75.5, protein: 8.5, fat: 2.5, fiber: 3.5 },
     micros: [
@@ -5797,6 +5993,7 @@ const FOODS = [
 
   {
     id: "glutinousrice", name: "찹쌀", en: "Glutinous Rice", emoji: "🍚", category: "견과·곡류", season: "가을",
+    spIdx: 196,
     summary: "쫄깃한 식감이 좋은 끈기 있는 쌀",
     per100g: { kcal: 356, carbs: 78.5, protein: 7, fat: 1, fiber: 0.6 },
     micros: [
@@ -5827,6 +6024,7 @@ const FOODS = [
 
   {
     id: "sorghum", name: "수수", en: "Sorghum", emoji: "🌾", category: "견과·곡류", season: "가을",
+    spIdx: 197,
     summary: "폴리페놀과 식이섬유가 풍부한 고대 곡물",
     per100g: { kcal: 349, carbs: 72, protein: 10.4, fat: 3.1, fiber: 6 },
     micros: [
@@ -5857,6 +6055,7 @@ const FOODS = [
 
   {
     id: "foxtailmillet", name: "조", en: "Foxtail Millet", emoji: "🌾", category: "견과·곡류", season: "가을",
+    spIdx: 198,
     summary: "철분과 식이섬유가 풍부한 작은 알곡",
     per100g: { kcal: 351, carbs: 73, protein: 10.5, fat: 3, fiber: 6.5 },
     micros: [
@@ -5887,6 +6086,7 @@ const FOODS = [
 
   {
     id: "buckwheat", name: "메밀", en: "Buckwheat", emoji: "🌾", category: "견과·곡류", season: "가을",
+    spIdx: 199,
     summary: "루틴과 식이섬유가 풍부한 메밀",
     per100g: { kcal: 343, carbs: 71.5, protein: 13.3, fat: 3.4, fiber: 10 },
     micros: [
@@ -5917,6 +6117,7 @@ const FOODS = [
 
   {
     id: "quinoa", name: "퀴노아", en: "Quinoa", emoji: "🌾", category: "견과·곡류", season: "연중(수입)",
+    spIdx: 200,
     summary: "완전 단백질에 가까운 식이섬유 풍부 곡물",
     per100g: { kcal: 368, carbs: 64.2, protein: 14.1, fat: 6.1, fiber: 7 },
     micros: [
@@ -5947,6 +6148,7 @@ const FOODS = [
 
   {
     id: "lentil", name: "렌틸콩", en: "Lentil", emoji: "🫘", category: "견과·곡류", season: "연중(수입)",
+    spIdx: 201,
     summary: "단백질과 철분이 풍부해 수프로 좋은 콩",
     per100g: { kcal: 352, carbs: 63.4, protein: 24.6, fat: 1.1, fiber: 10.7 },
     micros: [
@@ -5977,6 +6179,7 @@ const FOODS = [
 
   {
     id: "pea", name: "완두콩", en: "Pea", emoji: "🫘", category: "견과·곡류", season: "봄·여름",
+    spIdx: 202,
     summary: "식이섬유와 단백질이 풍부한 마른 완두콩",
     per100g: { kcal: 345, carbs: 62.4, protein: 22, fat: 2, fiber: 12 },
     micros: [
@@ -6007,6 +6210,7 @@ const FOODS = [
 
   {
     id: "pistachio", name: "피스타치오", en: "Pistachio", emoji: "🥜", category: "견과·곡류", season: "가을",
+    spIdx: 203,
     summary: "루테인과 단백질이 풍부한 견과",
     per100g: { kcal: 560, carbs: 27.2, protein: 20.2, fat: 45.3, fiber: 10.3 },
     micros: [
@@ -6037,6 +6241,7 @@ const FOODS = [
 
   {
     id: "macadamia", name: "마카다미아", en: "Macadamia", emoji: "🥜", category: "견과·곡류", season: "연중(수입)",
+    spIdx: 204,
     summary: "단일불포화지방이 풍부한 고소한 견과",
     per100g: { kcal: 718, carbs: 13.8, protein: 7.9, fat: 75.8, fiber: 8.6 },
     micros: [
@@ -6067,6 +6272,7 @@ const FOODS = [
 
   {
     id: "pecan", name: "피칸", en: "Pecan", emoji: "🥜", category: "견과·곡류", season: "가을",
+    spIdx: 205,
     summary: "식이섬유와 아연이 풍부한 고소한 견과",
     per100g: { kcal: 691, carbs: 13.9, protein: 9.2, fat: 72, fiber: 9.6 },
     micros: [
@@ -6097,6 +6303,7 @@ const FOODS = [
 
   {
     id: "chestnut", name: "밤", en: "Chestnut", emoji: "🌰", category: "견과·곡류", season: "가을",
+    spIdx: 206,
     summary: "포슬한 탄수화물과 비타민 C가 함께 든 알싸한 가을 간식",
     per100g: { kcal: 153, carbs: 33.5, protein: 3.2, fat: 0.7, fiber: 6 },
     micros: [
@@ -6127,6 +6334,7 @@ const FOODS = [
 
   {
     id: "ginkgo", name: "은행", en: "Ginkgo Nut", emoji: "🥜", category: "견과·곡류", season: "가을",
+    spIdx: 207,
     summary: "노란 껍질의 가을 열매 — 구이·밥에 넣는 은은한 고소함의 견과",
     per100g: { kcal: 180, carbs: 38.0, protein: 4.3, fat: 1.7, fiber: 1.5 },
     micros: [
@@ -6156,6 +6364,7 @@ const FOODS = [
 
   {
     id: "acorn", name: "도토리", en: "Acorn", emoji: "🥜", category: "견과·곡류", season: "가을",
+    spIdx: 208,
     summary: "참나무 열매 — 묵·전·수제비로 만드는 구수한 가을 견과",
     per100g: { kcal: 126, carbs: 27.3, protein: 3.0, fat: 0.8, fiber: 3.0 },
     micros: [
@@ -6185,6 +6394,7 @@ const FOODS = [
 
   {
     id: "seoritae", name: "서리태", en: "Seoritae Black Soybean", emoji: "🫘", category: "견과·곡류", season: "가을",
+    spIdx: 209,
     summary: "속이 파란 검은콩 — 안토시아닌·단백질이 풍부한 우리 콩",
     per100g: { kcal: 400, carbs: 30.0, protein: 36.0, fat: 16.0, fiber: 10.0 },
     micros: [
@@ -6214,6 +6424,7 @@ const FOODS = [
 
   {
     id: "whitetae", name: "백태", en: "White Soybean", emoji: "🫘", category: "견과·곡류", season: "가을",
+    spIdx: 210,
     summary: "흰 콩 — 콩국수·된장·두부의 기본이 되는 단백질 콩",
     per100g: { kcal: 370, carbs: 30.0, protein: 34.0, fat: 15.0, fiber: 9.0 },
     micros: [
@@ -6243,6 +6454,7 @@ const FOODS = [
 
   {
     id: "swordbean", name: "작두콩", en: "Sword Bean", emoji: "🫘", category: "견과·곡류", season: "가을",
+    spIdx: 211,
     summary: "칼처럼 큰 콩 — 차·밥으로 목감기·부종 관리에 쓰이는 전통 콩",
     per100g: { kcal: 330, carbs: 55.0, protein: 24.0, fat: 2.5, fiber: 15.0 },
     micros: [
@@ -6272,6 +6484,7 @@ const FOODS = [
 
   {
     id: "kidneybean", name: "강낭콩", en: "Kidney Bean", emoji: "🫘", category: "견과·곡류", season: "여름·가을",
+    spIdx: 212,
     summary: "콩팥 모양의 콩 — 밥·샐러드·스튜에 넣는 식이섬유 부자",
     per100g: { kcal: 330, carbs: 60.0, protein: 22.0, fat: 1.5, fiber: 15.0 },
     micros: [
@@ -6301,6 +6514,7 @@ const FOODS = [
 
   {
     id: "millet", name: "기장", en: "Proso Millet", emoji: "🌾", category: "견과·곡류", season: "가을",
+    spIdx: 213,
     summary: "작고 노란 알곡 — 밥·죽에 넣는 소화가 편한 잡곡",
     per100g: { kcal: 350, carbs: 73.0, protein: 9.5, fat: 2.5, fiber: 3.5 },
     micros: [
@@ -6330,6 +6544,7 @@ const FOODS = [
 
   {
     id: "flaxseed", name: "아마씨", en: "Flaxseed", emoji: "🌾", category: "견과·곡류", season: "가을",
+    spIdx: 214,
     summary: "오메가3와 리그난이 풍부한 씨앗 — 갈아서 요거트·오트밀에",
     per100g: { kcal: 500, carbs: 29.0, protein: 18.0, fat: 36.0, fiber: 27.0 },
     micros: [
@@ -6359,6 +6574,7 @@ const FOODS = [
 
   {
     id: "hempseed", name: "햄프씨드", en: "Hemp Seed", emoji: "🌾", category: "견과·곡류", season: "사계절",
+    spIdx: 215,
     summary: "고소한 대마씨 — 단백질·마그네슘이 풍부한 슈퍼푸드 씨앗",
     per100g: { kcal: 550, carbs: 8.0, protein: 31.0, fat: 45.0, fiber: 4.0 },
     micros: [
@@ -6388,6 +6604,7 @@ const FOODS = [
 
   {
     id: "pumpkinseed", name: "호박씨", en: "Pumpkin Seed", emoji: "🌻", category: "견과·곡류", season: "가을",
+    spIdx: 216,
     summary: "납작한 녹색 씨앗 — 아연·마그네슘이 풍부해 간식·토핑으로",
     per100g: { kcal: 560, carbs: 11.0, protein: 30.0, fat: 45.0, fiber: 6.0 },
     micros: [
@@ -6417,6 +6634,7 @@ const FOODS = [
 
   {
     id: "perillaseed", name: "들깨", en: "Perilla Seed", emoji: "🌾", category: "견과·곡류", season: "가을",
+    spIdx: 217,
     summary: "고소한 한국의 씨앗 — 오메가3·칼슘이 많아 죽·수제비·나물에",
     per100g: { kcal: 560, carbs: 20.0, protein: 20.0, fat: 45.0, fiber: 20.0 },
     micros: [
@@ -6446,6 +6664,7 @@ const FOODS = [
 
   {
     id: "hazelnut", name: "헤이즐넛", en: "Hazelnut", emoji: "🥜", category: "견과·곡류", season: "가을",
+    spIdx: 218,
     summary: "고소하고 달콤한 견과 — 비타민 E가 풍부해 초콜릿·커피와 찰떡",
     per100g: { kcal: 630, carbs: 17.0, protein: 15.0, fat: 61.0, fiber: 10.0 },
     micros: [
@@ -6475,6 +6694,7 @@ const FOODS = [
 
   {
     id: "glutinousbarley", name: "찰보리", en: "Glutinous Barley", emoji: "🌾", category: "견과·곡류", season: "봄·여름",
+    spIdx: 219,
     summary: "찰진 보리 — 밥·죽·보리밥에 넣는 식이섬유 풍부 잡곡",
     per100g: { kcal: 350, carbs: 74.0, protein: 9.0, fat: 2.0, fiber: 9.0 },
     micros: [
@@ -6504,6 +6724,7 @@ const FOODS = [
 
   {
     id: "blacksesame", name: "흑참깨", en: "Black Sesame", emoji: "🌾", category: "견과·곡류", season: "가을",
+    spIdx: 220,
     summary: "검은 참깨 — 칼슘·철분이 풍부해 죽·밥·무침에 고소한 영양을",
     per100g: { kcal: 570, carbs: 20.0, protein: 18.0, fat: 48.0, fiber: 11.0 },
     micros: [
@@ -6533,6 +6754,7 @@ const FOODS = [
   /* ---------------- 단백질·해산물 (103) ---------------- */
   {
     id: "egg", name: "달걀", en: "Egg", emoji: "🥚", category: "단백질·해산물", season: "연중",
+    spIdx: 221,
     summary: "완전 단백질과 콜린·루테인이 든 가장 저렴한 영양 식품",
     per100g: { kcal: 140, carbs: 1.1, protein: 12.9, fat: 8.5, fiber: 0 },
     micros: [
@@ -6562,6 +6784,7 @@ const FOODS = [
 
   {
     id: "chickenbreast", name: "닭가슴살", en: "Chicken Breast", emoji: "🍗", category: "단백질·해산물", season: "연중",
+    spIdx: 222,
     summary: "지방이 적고 단백질이 높아 다이어트·근력 운동에 인기",
     per100g: { kcal: 106, carbs: 0, protein: 23, fat: 1, fiber: 0 },
     micros: [
@@ -6591,6 +6814,7 @@ const FOODS = [
 
   {
     id: "salmon", name: "연어", en: "Salmon", emoji: "🐟", category: "단백질·해산물", season: "가을",
+    spIdx: 223,
     summary: "EPA·DHA와 비타민 D가 풍부한 대표 오메가3 생선 (양식, 생것)",
     per100g: { kcal: 208, carbs: 0, protein: 20.4, fat: 13.4, fiber: 0 },
     micros: [
@@ -6620,6 +6844,7 @@ const FOODS = [
 
   {
     id: "mackerel", name: "고등어", en: "Mackerel", emoji: "🐟", category: "단백질·해산물", season: "가을·겨울",
+    spIdx: 224,
     summary: "EPA·DHA와 비타민 B12·D가 풍부한 등푸른생선",
     per100g: { kcal: 183, carbs: 0, protein: 20.2, fat: 10.4, fiber: 0 },
     micros: [
@@ -6649,6 +6874,7 @@ const FOODS = [
 
   {
     id: "squid", name: "오징어", en: "Squid", emoji: "🦑", category: "단백질·해산물", season: "여름·가을",
+    spIdx: 225,
     summary: "타우린이 풍부한 저지방 고단백 해산물",
     per100g: { kcal: 94, carbs: 0.2, protein: 18.8, fat: 1.4, fiber: 0 },
     micros: [
@@ -6678,6 +6904,7 @@ const FOODS = [
 
   {
     id: "shrimp", name: "새우", en: "Shrimp", emoji: "🦐", category: "단백질·해산물", season: "봄·가을",
+    spIdx: 226,
     summary: "지방이 적고 단백질·셀레늄이 풍부한 해산물",
     per100g: { kcal: 98, carbs: 0, protein: 21.2, fat: 0.9, fiber: 0 },
     micros: [
@@ -6707,6 +6934,7 @@ const FOODS = [
 
   {
     id: "anchovy", name: "멸치", en: "Dried Anchovy", emoji: "🐟", category: "단백질·해산물", season: "봄·가을",
+    spIdx: 227,
     summary: "칼슘과 단백질이 압도적으로 높은 국민 건어물",
     per100g: { kcal: 310, carbs: 1, protein: 60.3, fat: 5.4, fiber: 0 },
     micros: [
@@ -6736,6 +6964,7 @@ const FOODS = [
 
   {
     id: "beef", name: "소고기 안심", en: "Beef Tenderloin", emoji: "🥩", category: "단백질·해산물", season: "연중",
+    spIdx: 228,
     summary: "헴철과 고품질 단백질·B12가 풍부한 붉은 고기",
     per100g: { kcal: 205, carbs: 0, protein: 19.2, fat: 13.1, fiber: 0 },
     micros: [
@@ -6765,6 +6994,7 @@ const FOODS = [
 
   {
     id: "seamustard", name: "미역", en: "Sea Mustard", emoji: "🌿", category: "단백질·해산물", season: "봄·여름",
+    spIdx: 229,
     summary: "요오드·칼슘·알긴산이 풍부한 저열량 해조류",
     per100g: { kcal: 12, carbs: 3.7, protein: 1.7, fat: 0.3, fiber: 3.6 },
     micros: [
@@ -6794,6 +7024,7 @@ const FOODS = [
 
   {
     id: "laver", name: "김", en: "Dried Laver", emoji: "🍙", category: "단백질·해산물", season: "겨울·봄",
+    spIdx: 230,
     summary: "단백질·철분·요오드가 농축된 마른 해조류",
     per100g: { kcal: 165, carbs: 40.3, protein: 38.6, fat: 1.7, fiber: 30 },
     micros: [
@@ -6823,6 +7054,7 @@ const FOODS = [
 
   {
     id: "oyster", name: "굴", en: "Oyster", emoji: "🦪", category: "단백질·해산물", season: "겨울~초봄",
+    spIdx: 231,
     summary: "아연·철·타우린·비타민 B12가 풍부한 '바다의 우유'",
     per100g: { kcal: 84, carbs: 5.1, protein: 10.5, fat: 2.4, fiber: 0 },
     micros: [
@@ -6853,6 +7085,7 @@ const FOODS = [
 
   {
     id: "abalone", name: "전복", en: "Abalone", emoji: "🐚", category: "단백질·해산물", season: "가을~봄",
+    spIdx: 232,
     summary: "저지방 고단백 — 타우린·철·칼슘과 비타민 B1이 있는 해산물",
     per100g: { kcal: 91, carbs: 5.1, protein: 15, fat: 0.7, fiber: 0 },
     micros: [
@@ -6883,6 +7116,7 @@ const FOODS = [
 
   {
     id: "octopus", name: "문어", en: "Octopus", emoji: "🐙", category: "단백질·해산물", season: "가을~겨울",
+    spIdx: 233,
     summary: "저지방 고단백 — 타우린과 마그네슘·철이 있는 해산물",
     per100g: { kcal: 70, carbs: 0.1, protein: 16.4, fat: 0.7, fiber: 0 },
     micros: [
@@ -6913,6 +7147,7 @@ const FOODS = [
 
   {
     id: "manilacl", name: "바지락", en: "Manila clam", emoji: "🐚", category: "단백질·해산물", season: "연중(봄~여름)",
+    spIdx: 234,
     summary: "비타민 B12·철·타우린과 EPA·DHA가 풍부한 조개",
     per100g: { kcal: 74, carbs: 3.2, protein: 12.3, fat: 0.9, fiber: 0 },
     micros: [
@@ -6943,6 +7178,7 @@ const FOODS = [
 
   {
     id: "porktenderloin", name: "돼지고기 안심", en: "Pork tenderloin", emoji: "🥩", category: "단백질·해산물", season: "연중",
+    spIdx: 235,
     summary: "지방이 적고 단백질·비타민 B1이 풍부한 돼지고기 부위",
     per100g: { kcal: 123, carbs: 0, protein: 22.2, fat: 3.1, fiber: 0 },
     micros: [
@@ -6973,6 +7209,7 @@ const FOODS = [
 
   {
     id: "duck", name: "오리고기", en: "Duck meat", emoji: "🦆", category: "단백질·해산물", season: "연중",
+    spIdx: 236,
     summary: "살코기 기준 단백질·철·나이아신이 풍부한 붉은살",
     per100g: { kcal: 117, carbs: 0, protein: 21, fat: 3.1, fiber: 0 },
     micros: [
@@ -7003,6 +7240,7 @@ const FOODS = [
 
   {
     id: "soymilk", name: "두유", en: "Soy milk", emoji: "🥛", category: "단백질·해산물", season: "연중",
+    spIdx: 237,
     summary: "콩을 갈아 만든 식물성 음료 — 단백질·칼슘과 이소플라본",
     per100g: { kcal: 39, carbs: 2.6, protein: 3.2, fat: 1.7, fiber: 0 },
     micros: [
@@ -7033,6 +7271,7 @@ const FOODS = [
 
   {
     id: "saury", name: "꽁치", en: "Pacific saury", emoji: "🐟", category: "단백질·해산물", season: "가을~겨울",
+    spIdx: 238,
     summary: "등푸른 생선 — 단백질·DHA·EPA가 풍부한 가을 제철 생선",
     per100g: { kcal: 142, carbs: 0.4, protein: 22.7, fat: 4.7, fiber: 0 },
     micros: [
@@ -7063,6 +7302,7 @@ const FOODS = [
 
   {
     id: "galchi", name: "갈치", en: "Cutlassfish", emoji: "🐟", category: "단백질·해산물", season: "가을·겨울",
+    spIdx: 239,
     summary: "DHA·EPA와 단백질이 풍부한 가을·겨울 대표 생선",
     per100g: { kcal: 136, carbs: 0, protein: 17.8, fat: 7.4, fiber: 0 },
     micros: [
@@ -7093,6 +7333,7 @@ const FOODS = [
 
   {
     id: "samchi", name: "삼치", en: "Spanish Mackerel", emoji: "🐟", category: "단백질·해산물", season: "가을·겨울",
+    spIdx: 240,
     summary: "DHA와 비타민 D가 풍부한 고단백 등푸른 생선",
     per100g: { kcal: 153, carbs: 0, protein: 19.5, fat: 8.5, fiber: 0 },
     micros: [
@@ -7123,6 +7364,7 @@ const FOODS = [
 
   {
     id: "jogi", name: "조기", en: "Yellow Croaker", emoji: "🐟", category: "단백질·해산물", season: "가을·봄",
+    spIdx: 241,
     summary: "담백한 살과 부드러운 고소함이 어울리는 조기",
     per100g: { kcal: 108, carbs: 0, protein: 17.6, fat: 3.9, fiber: 0 },
     micros: [
@@ -7153,6 +7395,7 @@ const FOODS = [
 
   {
     id: "myeongtae", name: "명태", en: "Pollock", emoji: "🐟", category: "단백질·해산물", season: "겨울·봄",
+    spIdx: 242,
     summary: "살이 부드럽고 지방이 적어 소화가 편한 흰살 생선",
     per100g: { kcal: 73, carbs: 0, protein: 16.6, fat: 0.8, fiber: 0 },
     micros: [
@@ -7183,6 +7426,7 @@ const FOODS = [
 
   {
     id: "gwangeo", name: "광어", en: "Flatfish", emoji: "🐟", category: "단백질·해산물", season: "연중",
+    spIdx: 243,
     summary: "쫄깃한 흰살과 낮은 지방, 담백한 맛의 광어",
     per100g: { kcal: 84, carbs: 0, protein: 18, fat: 1.3, fiber: 0 },
     micros: [
@@ -7213,6 +7457,7 @@ const FOODS = [
 
   {
     id: "ureok", name: "우럭", en: "Rockfish", emoji: "🐟", category: "단백질·해산물", season: "가을·겨울",
+    spIdx: 244,
     summary: "쫄깃한 살과 담백한 국물이 좋은 우럭",
     per100g: { kcal: 92, carbs: 0, protein: 19.4, fat: 1.6, fiber: 0 },
     micros: [
@@ -7243,6 +7488,7 @@ const FOODS = [
 
   {
     id: "jangeo", name: "장어", en: "Eel", emoji: "🐟", category: "단백질·해산물", season: "여름",
+    spIdx: 245,
     summary: "비타민 A·D와 오메가-3가 풍부한 기력 보양 생선",
     per100g: { kcal: 236, carbs: 0.5, protein: 17.6, fat: 17.8, fiber: 0 },
     micros: [
@@ -7273,6 +7519,7 @@ const FOODS = [
 
   {
     id: "daegu", name: "대구", en: "Cod", emoji: "🐟", category: "단백질·해산물", season: "겨울·봄",
+    spIdx: 246,
     summary: "살이 희고 담백해 국물 요리에 좋은 대구",
     per100g: { kcal: 72, carbs: 0, protein: 16.4, fat: 0.7, fiber: 0 },
     micros: [
@@ -7303,6 +7550,7 @@ const FOODS = [
 
   {
     id: "gajami", name: "가자미", en: "Flounder", emoji: "🐟", category: "단백질·해산물", season: "겨울·봄",
+    spIdx: 247,
     summary: "살이 얇고 담백해 구이로 좋은 가자미",
     per100g: { kcal: 86, carbs: 0, protein: 18.2, fat: 1.4, fiber: 0 },
     micros: [
@@ -7333,6 +7581,7 @@ const FOODS = [
 
   {
     id: "agwi", name: "아귀", en: "Monkfish", emoji: "🐟", category: "단백질·해산물", season: "겨울·봄",
+    spIdx: 248,
     summary: "쫄깃한 살과 담백한 맛으로 매운탕에 좋은 아귀",
     per100g: { kcal: 78, carbs: 0, protein: 16, fat: 1.5, fiber: 0 },
     micros: [
@@ -7363,6 +7612,7 @@ const FOODS = [
 
   {
     id: "byeongeo", name: "병어", en: "Pomfret", emoji: "🐟", category: "단백질·해산물", season: "봄·가을",
+    spIdx: 249,
     summary: "부드러운 살과 고소한 맛이 일품인 병어",
     per100g: { kcal: 122, carbs: 0, protein: 18.3, fat: 5.4, fiber: 0 },
     micros: [
@@ -7393,6 +7643,7 @@ const FOODS = [
 
   {
     id: "chamchi", name: "참치", en: "Tuna", emoji: "🐟", category: "단백질·해산물", season: "연중",
+    spIdx: 250,
     summary: "고단백·저지방 생참치 — 셀레늄과 B12가 풍부",
     per100g: { kcal: 110, carbs: 0, protein: 24.4, fat: 0.5, fiber: 0 },
     micros: [
@@ -7423,6 +7674,7 @@ const FOODS = [
 
   {
     id: "imyeonsu", name: "임연수어", en: "Atka Mackerel", emoji: "🐟", category: "단백질·해산물", season: "가을·겨울",
+    spIdx: 251,
     summary: "고소한 기름기와 담백한 살이 어울리는 임연수어",
     per100g: { kcal: 116, carbs: 0, protein: 19, fat: 4.2, fiber: 0 },
     micros: [
@@ -7453,6 +7705,7 @@ const FOODS = [
 
   {
     id: "songeo", name: "송어", en: "Trout", emoji: "🐟", category: "단백질·해산물", season: "봄·가을",
+    spIdx: 252,
     summary: "오메가-3와 비타민 D가 풍부한 민물 송어",
     per100g: { kcal: 141, carbs: 0, protein: 20.5, fat: 6.2, fiber: 0 },
     micros: [
@@ -7483,6 +7736,7 @@ const FOODS = [
 
   {
     id: "bangeo", name: "방어", en: "Yellowtail", emoji: "🐟", category: "단백질·해산물", season: "겨울",
+    spIdx: 253,
     summary: "기름진 살과 DHA가 풍부한 겨울 대표 생선",
     per100g: { kcal: 175, carbs: 0, protein: 20.5, fat: 9.8, fiber: 0 },
     micros: [
@@ -7513,6 +7767,7 @@ const FOODS = [
 
   {
     id: "jeoneo", name: "전어", en: "Gizzard Shad", emoji: "🐟", category: "단백질·해산물", season: "가을",
+    spIdx: 254,
     summary: "가을 별미 — 뼈째 구워 칼슘과 DHA를 챙겨요",
     per100g: { kcal: 132, carbs: 0, protein: 18.8, fat: 6.2, fiber: 0 },
     micros: [
@@ -7543,6 +7798,7 @@ const FOODS = [
 
   {
     id: "domi", name: "도미", en: "Sea Bream", emoji: "🐟", category: "단백질·해산물", season: "봄·가을",
+    spIdx: 255,
     summary: "담백한 흰살과 타우린이 풍부한 도미",
     per100g: { kcal: 118, carbs: 0, protein: 19.6, fat: 3.9, fiber: 0 },
     micros: [
@@ -7573,6 +7829,7 @@ const FOODS = [
 
   {
     id: "nakji", name: "낙지", en: "Small Octopus", emoji: "🐙", category: "단백질·해산물", season: "연중",
+    spIdx: 256,
     summary: "타우린과 단백질이 풍부한 쫄깃한 낙지",
     per100g: { kcal: 54, carbs: 2, protein: 11.7, fat: 0.6, fiber: 0 },
     micros: [
@@ -7603,6 +7860,7 @@ const FOODS = [
 
   {
     id: "jukkumi", name: "주꾸미", en: "Webfoot Octopus", emoji: "🐙", category: "단백질·해산물", season: "봄·가을",
+    spIdx: 257,
     summary: "봄철 별미 — 쫄깃한 살과 타우린이 풍부한 주꾸미",
     per100g: { kcal: 57, carbs: 1.8, protein: 12.8, fat: 0.6, fiber: 0 },
     micros: [
@@ -7633,6 +7891,7 @@ const FOODS = [
 
   {
     id: "kkotge", name: "꽃게", en: "Blue Crab", emoji: "🦀", category: "단백질·해산물", season: "봄·가을",
+    spIdx: 258,
     summary: "단백질·칼슘·아연이 풍부한 봄·가을 꽃게",
     per100g: { kcal: 79, carbs: 0.5, protein: 16, fat: 1.3, fiber: 0 },
     micros: [
@@ -7663,6 +7922,7 @@ const FOODS = [
 
   {
     id: "daegae", name: "대게", en: "Snow Crab", emoji: "🦀", category: "단백질·해산물", season: "겨울·봄",
+    spIdx: 259,
     summary: "다리살이 달콤하고 담백한 겨울·봄 대게",
     per100g: { kcal: 72, carbs: 0.8, protein: 15.4, fat: 1, fiber: 0 },
     micros: [
@@ -7693,6 +7953,7 @@ const FOODS = [
 
   {
     id: "kkolmak", name: "꼬막", en: "Cockle", emoji: "🐚", category: "단백질·해산물", season: "겨울·봄",
+    spIdx: 260,
     summary: "철분과 단백질이 풍부한 겨울·봄 조개",
     per100g: { kcal: 68, carbs: 2.5, protein: 12.6, fat: 1.1, fiber: 0 },
     micros: [
@@ -7723,6 +7984,7 @@ const FOODS = [
 
   {
     id: "honghap", name: "홍합", en: "Mussel", emoji: "🐚", category: "단백질·해산물", season: "연중",
+    spIdx: 261,
     summary: "철분과 타우린이 많은 겨울·봄 홍합",
     per100g: { kcal: 67, carbs: 2.7, protein: 11.5, fat: 1.8, fiber: 0 },
     micros: [
@@ -7753,6 +8015,7 @@ const FOODS = [
 
   {
     id: "garibi", name: "가리비", en: "Scallop", emoji: "🐚", category: "단백질·해산물", season: "겨울·봄",
+    spIdx: 262,
     summary: "단맛이 살아 있는 살과 비타민 B12가 풍부한 가리비",
     per100g: { kcal: 78, carbs: 3, protein: 14.5, fat: 1.3, fiber: 0 },
     micros: [
@@ -7783,6 +8046,7 @@ const FOODS = [
 
   {
     id: "kijogae", name: "키조개", en: "Pen Shell", emoji: "🐚", category: "단백질·해산물", season: "연중",
+    spIdx: 263,
     summary: "큼직한 관자살이 쫄깃하고 담백한 키조개",
     per100g: { kcal: 68, carbs: 3, protein: 12, fat: 1.2, fiber: 0 },
     micros: [
@@ -7813,6 +8077,7 @@ const FOODS = [
 
   {
     id: "sora", name: "소라", en: "Turbo Shell", emoji: "🐚", category: "단백질·해산물", season: "봄·여름",
+    spIdx: 264,
     summary: "쫄깃한 식감과 타우린이 풍부한 소라",
     per100g: { kcal: 83, carbs: 4.1, protein: 14.4, fat: 1, fiber: 0 },
     micros: [
@@ -7843,6 +8108,7 @@ const FOODS = [
 
   {
     id: "meongge", name: "멍게", en: "Sea Squirt", emoji: "🐚", category: "단백질·해산물", season: "봄·여름",
+    spIdx: 265,
     summary: "향긋한 바다 향과 아연이 풍부한 멍게",
     per100g: { kcal: 32, carbs: 3, protein: 4.7, fat: 0.2, fiber: 0 },
     micros: [
@@ -7873,6 +8139,7 @@ const FOODS = [
 
   {
     id: "haesam", name: "해삼", en: "Sea Cucumber", emoji: "🐚", category: "단백질·해산물", season: "겨울·봄",
+    spIdx: 266,
     summary: "쫄깃한 식감과 단백질이 특징인 해삼",
     per100g: { kcal: 46, carbs: 1, protein: 10.4, fat: 0.3, fiber: 0 },
     micros: [
@@ -7903,6 +8170,7 @@ const FOODS = [
 
   {
     id: "dasima", name: "다시마", en: "Kelp", emoji: "🌿", category: "단백질·해산물", season: "연중",
+    spIdx: 267,
     summary: "알긴산과 요오드가 풍부한 육수 재료 다시마",
     per100g: { kcal: 13, carbs: 3.1, protein: 1.2, fat: 0.1, fiber: 3.5 },
     micros: [
@@ -7933,6 +8201,7 @@ const FOODS = [
 
   {
     id: "parae", name: "파래", en: "Sea Lettuce", emoji: "🌿", category: "단백질·해산물", season: "봄·겨울",
+    spIdx: 268,
     summary: "철분과 칼슘이 풍부한 짙은 녹색 해조류",
     per100g: { kcal: 26, carbs: 3.4, protein: 2.9, fat: 0.3, fiber: 3 },
     micros: [
@@ -7963,6 +8232,7 @@ const FOODS = [
 
   {
     id: "beef_sirloin", name: "소고기 등심", en: "Beef Sirloin", emoji: "🥩", category: "단백질·해산물", season: "연중",
+    spIdx: 269,
     summary: "마블링과 단백질·철분이 풍부한 소고기 등심",
     per100g: { kcal: 254, carbs: 0, protein: 18.6, fat: 19.6, fiber: 0 },
     micros: [
@@ -7993,6 +8263,7 @@ const FOODS = [
 
   {
     id: "pork_neck", name: "돼지 목살", en: "Pork Neck", emoji: "🥩", category: "단백질·해산물", season: "연중",
+    spIdx: 270,
     summary: "고소한 지방과 단백질이 균형 잡힌 돼지 목살",
     per100g: { kcal: 176, carbs: 0, protein: 18.5, fat: 11, fiber: 0 },
     micros: [
@@ -8023,6 +8294,7 @@ const FOODS = [
 
   {
     id: "chickenleg", name: "닭다리", en: "Chicken Leg", emoji: "🍗", category: "단백질·해산물", season: "사계절",
+    spIdx: 271,
     summary: "쫄깃한 닭 다리살 — 구이·조림·튀김에 두루 쓰는 든든한 단백질",
     per100g: { kcal: 180, carbs: 0.0, protein: 17.0, fat: 12.0, fiber: 0.0 },
     micros: [
@@ -8052,6 +8324,7 @@ const FOODS = [
 
   {
     id: "chickenwing", name: "닭날개", en: "Chicken Wing", emoji: "🍗", category: "단백질·해산물", season: "사계절",
+    spIdx: 272,
     summary: "쫄깃한 날개살 — 구이·튀김·간장조림으로 인기 있는 부위",
     per100g: { kcal: 190, carbs: 0.0, protein: 18.0, fat: 13.0, fiber: 0.0 },
     micros: [
@@ -8081,6 +8354,7 @@ const FOODS = [
 
   {
     id: "chickentender", name: "닭안심", en: "Chicken Tender", emoji: "🍗", category: "단백질·해산물", season: "사계절",
+    spIdx: 273,
     summary: "부드럽고 담백한 닭 안심 — 저지방 고단백 스테이크·샐러드용",
     per100g: { kcal: 108, carbs: 0.0, protein: 22.0, fat: 2.0, fiber: 0.0 },
     micros: [
@@ -8110,6 +8384,7 @@ const FOODS = [
 
   {
     id: "chickengizzard", name: "닭근위", en: "Chicken Gizzard", emoji: "🍗", category: "단백질·해산물", season: "사계절",
+    spIdx: 274,
     summary: "오돌오돌 씹히는 닭똥집 — 저지방·고단백 술안주·볶음 재료",
     per100g: { kcal: 95, carbs: 0.5, protein: 17.0, fat: 2.5, fiber: 0.0 },
     micros: [
@@ -8139,6 +8414,7 @@ const FOODS = [
 
   {
     id: "chickenfeet", name: "닭발", en: "Chicken Feet", emoji: "🍗", category: "단백질·해산물", season: "사계절",
+    spIdx: 275,
     summary: "쫄깃한 콜라겐 부위 — 매운 무침·조림으로 즐기는 별미",
     per100g: { kcal: 215, carbs: 0.0, protein: 19.0, fat: 14.0, fiber: 0.0 },
     micros: [
@@ -8168,6 +8444,7 @@ const FOODS = [
 
   {
     id: "smokedduck", name: "오리훈제", en: "Smoked Duck", emoji: "🦆", category: "단백질·해산물", season: "사계절",
+    spIdx: 276,
     summary: "훈연 향이 좋은 오리 — 썰어 샐러드·쌈·덮밥에 간편하게",
     per100g: { kcal: 300, carbs: 2.0, protein: 18.0, fat: 25.0, fiber: 0.0 },
     micros: [
@@ -8197,6 +8474,7 @@ const FOODS = [
 
   {
     id: "lamb", name: "양고기", en: "Lamb", emoji: "🥩", category: "단백질·해산물", season: "가을·겨울",
+    spIdx: 277,
     summary: "특유의 향과 부드러운 살 — 구이·스테이크·찜에 쓰는 고단백 고기",
     per100g: { kcal: 230, carbs: 0.0, protein: 17.0, fat: 18.0, fiber: 0.0 },
     micros: [
@@ -8226,6 +8504,7 @@ const FOODS = [
 
   {
     id: "beefrib", name: "소갈비", en: "Beef Short Rib", emoji: "🥩", category: "단백질·해산물", season: "사계절",
+    spIdx: 278,
     summary: "마블링 좋은 갈비 부위 — 구이·찜·탕으로 든든한 한 끼",
     per100g: { kcal: 280, carbs: 0.0, protein: 17.0, fat: 23.0, fiber: 0.0 },
     micros: [
@@ -8255,6 +8534,7 @@ const FOODS = [
 
   {
     id: "beefshank", name: "소사태", en: "Beef Shank", emoji: "🥩", category: "단백질·해산물", season: "사계절",
+    spIdx: 279,
     summary: "결이 곱고 살코기 많은 부위 — 장조림·탕·수육에 잘 어울려요",
     per100g: { kcal: 190, carbs: 0.0, protein: 20.0, fat: 12.0, fiber: 0.0 },
     micros: [
@@ -8284,6 +8564,7 @@ const FOODS = [
 
   {
     id: "chadol", name: "차돌박이", en: "Beef Brisket (Chadol)", emoji: "🥩", category: "단백질·해산물", season: "사계절",
+    spIdx: 280,
     summary: "얇게 썬 양지머리 — 샤브샤브·구이·된장국에 감칠맛을 더해요",
     per100g: { kcal: 350, carbs: 0.0, protein: 15.0, fat: 32.0, fiber: 0.0 },
     micros: [
@@ -8313,6 +8594,7 @@ const FOODS = [
 
   {
     id: "beefbrisket", name: "양지", en: "Beef Brisket", emoji: "🥩", category: "단백질·해산물", season: "사계절",
+    spIdx: 281,
     summary: "국물 요리의 단골 부위 — 오래 끓일수록 깊은 감칠맛이 나요",
     per100g: { kcal: 210, carbs: 0.0, protein: 19.0, fat: 15.0, fiber: 0.0 },
     micros: [
@@ -8342,6 +8624,7 @@ const FOODS = [
 
   {
     id: "porkbelly", name: "돼지삼겹살", en: "Pork Belly", emoji: "🥩", category: "단백질·해산물", season: "사계절",
+    spIdx: 282,
     summary: "겹겹이 지방과 살이 있는 부위 — 구이·수육·김치찌개에 좋아요",
     per100g: { kcal: 380, carbs: 0.0, protein: 14.0, fat: 36.0, fiber: 0.0 },
     micros: [
@@ -8371,6 +8654,7 @@ const FOODS = [
 
   {
     id: "porkshoulder", name: "돼지앞다리", en: "Pork Shoulder", emoji: "🥩", category: "단백질·해산물", season: "사계절",
+    spIdx: 283,
     summary: "살코기와 지방이 알맞은 부위 — 불고기·찌개·볶음에 두루 쓰여요",
     per100g: { kcal: 160, carbs: 0.0, protein: 19.0, fat: 9.0, fiber: 0.0 },
     micros: [
@@ -8400,6 +8684,7 @@ const FOODS = [
 
   {
     id: "porkjowl", name: "돼지항정살", en: "Pork Jowl", emoji: "🥩", category: "단백질·해산물", season: "사계절",
+    spIdx: 284,
     summary: "고소하고 쫄깃한 목살 옆 부위 — 구이·스테이크로 인기",
     per100g: { kcal: 280, carbs: 0.0, protein: 16.0, fat: 24.0, fiber: 0.0 },
     micros: [
@@ -8429,6 +8714,7 @@ const FOODS = [
 
   {
     id: "porkrib", name: "돼지갈비", en: "Pork Rib", emoji: "🥩", category: "단백질·해산물", season: "사계절",
+    spIdx: 285,
     summary: "양념갈비·탕의 대표 부위 — 구이·찜으로 든든한 한 끼",
     per100g: { kcal: 270, carbs: 0.0, protein: 17.0, fat: 22.0, fiber: 0.0 },
     micros: [
@@ -8458,6 +8744,7 @@ const FOODS = [
 
   {
     id: "bacon", name: "베이컨", en: "Bacon", emoji: "🥓", category: "단백질·해산물", season: "사계절",
+    spIdx: 286,
     summary: "훈연 향의 삼겹살 — 아침 반찬·파스타·샐러드 토핑으로",
     per100g: { kcal: 400, carbs: 1.5, protein: 13.0, fat: 38.0, fiber: 0.0 },
     micros: [
@@ -8487,6 +8774,7 @@ const FOODS = [
 
   {
     id: "quailegg", name: "메추리알", en: "Quail Egg", emoji: "🥚", category: "단백질·해산물", season: "사계절",
+    spIdx: 287,
     summary: "작고 알찬 알 — 장조림·꼬치·만두에 넣는 한입 단백질",
     per100g: { kcal: 158, carbs: 0.5, protein: 13.0, fat: 11.0, fiber: 0.0 },
     micros: [
@@ -8516,6 +8804,7 @@ const FOODS = [
 
   {
     id: "sundubu", name: "순두부", en: "Soft Tofu (Sundubu)", emoji: "🍲", category: "단백질·해산물", season: "사계절",
+    spIdx: 288,
     summary: "물컹하고 부드러운 두부 — 순두부찌개·국으로 뜨끈한 한 끼",
     per100g: { kcal: 47, carbs: 2.0, protein: 5.0, fat: 2.4, fiber: 0.5 },
     micros: [
@@ -8545,6 +8834,7 @@ const FOODS = [
 
   {
     id: "silkentofu", name: "연두부", en: "Silken Tofu", emoji: "🍲", category: "단백질·해산물", season: "사계절",
+    spIdx: 289,
     summary: "매끈하고 부드러운 두부 — 냉두부·샐러드·스프로 가볍게",
     per100g: { kcal: 54, carbs: 2.2, protein: 5.5, fat: 3.0, fiber: 0.4 },
     micros: [
@@ -8574,6 +8864,7 @@ const FOODS = [
 
   {
     id: "yubu", name: "유부", en: "Fried Tofu Pouch", emoji: "🍢", category: "단백질·해산물", season: "사계절",
+    spIdx: 290,
     summary: "튀긴 두부 주머니 — 유부초밥·우동·찌개에 감칠맛을 더해요",
     per100g: { kcal: 380, carbs: 10.0, protein: 20.0, fat: 29.0, fiber: 1.5 },
     micros: [
@@ -8603,6 +8894,7 @@ const FOODS = [
 
   {
     id: "biji", name: "비지", en: "Soy Pulp (Biji)", emoji: "🍲", category: "단백질·해산물", season: "사계절",
+    spIdx: 291,
     summary: "두부를 만들고 남은 콩 찌꺼기 — 식이섬유·단백질이 풍부한 찌개 재료",
     per100g: { kcal: 90, carbs: 8.0, protein: 9.0, fat: 3.0, fiber: 2.5 },
     micros: [
@@ -8632,6 +8924,7 @@ const FOODS = [
 
   {
     id: "milk", name: "우유", en: "Milk", emoji: "🥛", category: "단백질·해산물", season: "사계절",
+    spIdx: 292,
     summary: "칼슘·단백질의 대표 식품 — 한 잔으로 뼈 건강과 포만감을",
     per100g: { kcal: 66, carbs: 4.8, protein: 3.3, fat: 3.8, fiber: 0.0 },
     micros: [
@@ -8661,6 +8954,7 @@ const FOODS = [
 
   {
     id: "fishcake", name: "어묵", en: "Fish Cake", emoji: "🍢", category: "단백질·해산물", season: "사계절",
+    spIdx: 293,
     summary: "생선 살 반죽을 쪄낸 어묵 — 국·떡볶이·볶음으로 간편한 단백질",
     per100g: { kcal: 120, carbs: 10.0, protein: 10.0, fat: 4.0, fiber: 0.5 },
     micros: [
@@ -8690,6 +8984,7 @@ const FOODS = [
 
   {
     id: "kkolttugi", name: "꼴뚜기", en: "Baby Squid", emoji: "🦑", category: "단백질·해산물", season: "가을·겨울",
+    spIdx: 294,
     summary: "작고 부드러운 어린 오징어 — 무침·젓갈·볶음에 감칠맛 가득",
     per100g: { kcal: 65, carbs: 1.5, protein: 13.0, fat: 0.9, fiber: 0.0 },
     micros: [
@@ -8719,6 +9014,7 @@ const FOODS = [
 
   {
     id: "hanchi", name: "한치", en: "Mitre Squid", emoji: "🦑", category: "단백질·해산물", season: "여름·가을",
+    spIdx: 295,
     summary: "제주 별미 한치 — 부드러운 살과 쫄깃한 식감의 여름 오징어",
     per100g: { kcal: 72, carbs: 1.2, protein: 15.0, fat: 0.8, fiber: 0.0 },
     micros: [
@@ -8748,6 +9044,7 @@ const FOODS = [
 
   {
     id: "cuttlefish", name: "갑오징어", en: "Cuttlefish", emoji: "🦑", category: "단백질·해산물", season: "봄·여름",
+    spIdx: 296,
     summary: "뼈가 있는 두툼한 오징어 — 볶음·구이·숙회로 쫄깃한 식감",
     per100g: { kcal: 75, carbs: 1.4, protein: 15.5, fat: 0.9, fiber: 0.0 },
     micros: [
@@ -8777,6 +9074,7 @@ const FOODS = [
 
   {
     id: "mideodeok", name: "미더덕", en: "Mideodeok", emoji: "🐚", category: "단백질·해산물", season: "겨울·봄",
+    spIdx: 297,
     summary: "꼬리가 달린 바다 멍게류 — 쫄깃한 식감의 된장국·찜 재료",
     per100g: { kcal: 45, carbs: 3.0, protein: 7.0, fat: 0.6, fiber: 0.0 },
     micros: [
@@ -8806,6 +9104,7 @@ const FOODS = [
 
   {
     id: "croaker", name: "민어", en: "Croaker", emoji: "🐟", category: "단백질·해산물", season: "여름",
+    spIdx: 298,
     summary: "여름 대표 고급 생선 — 부드러운 살과 담백한 맛의 구이·탕",
     per100g: { kcal: 110, carbs: 0.0, protein: 20.0, fat: 3.0, fiber: 0.0 },
     micros: [
@@ -8835,6 +9134,7 @@ const FOODS = [
 
   {
     id: "seabass", name: "농어", en: "Sea Bass", emoji: "🐟", category: "단백질·해산물", season: "가을·겨울",
+    spIdx: 299,
     summary: "쫄깃한 흰살 생선 — 구이·매운탕·찜으로 담백하게",
     per100g: { kcal: 105, carbs: 0.0, protein: 19.0, fat: 3.0, fiber: 0.0 },
     micros: [
@@ -8864,6 +9164,7 @@ const FOODS = [
 
   {
     id: "dongtae", name: "동태", en: "Frozen Pollack", emoji: "🐟", category: "단백질·해산물", season: "겨울",
+    spIdx: 300,
     summary: "얼린 명태 — 담백한 살로 동태탕·찜·전에 쓰는 겨울 생선",
     per100g: { kcal: 80, carbs: 0.0, protein: 17.5, fat: 0.7, fiber: 0.0 },
     micros: [
@@ -8893,6 +9194,7 @@ const FOODS = [
 
   {
     id: "hwangtae", name: "황태", en: "Dried Pollack", emoji: "🐟", category: "단백질·해산물", season: "겨울",
+    spIdx: 301,
     summary: "얼렸다 말린 명태 — 구수한 향의 해장국·구이·무침 재료",
     per100g: { kcal: 300, carbs: 0.0, protein: 68.0, fat: 2.5, fiber: 0.0 },
     micros: [
@@ -8922,6 +9224,7 @@ const FOODS = [
 
   {
     id: "bugeo", name: "북어", en: "Bugeo (Dried Pollack)", emoji: "🐟", category: "단백질·해산물", season: "사계절",
+    spIdx: 302,
     summary: "말린 명태 — 북어국으로 사랑받는 단백질 농축 건어물",
     per100g: { kcal: 290, carbs: 0.0, protein: 66.0, fat: 2.0, fiber: 0.0 },
     micros: [
@@ -8951,6 +9254,7 @@ const FOODS = [
 
   {
     id: "kodari", name: "코다리", en: "Semi-dried Pollack", emoji: "🐟", category: "단백질·해산물", season: "겨울",
+    spIdx: 303,
     summary: "반쯤 말린 명태 — 쫄깃한 살로 코다리찜·강정·구이에 제격",
     per100g: { kcal: 120, carbs: 0.0, protein: 24.0, fat: 2.0, fiber: 0.0 },
     micros: [
@@ -8980,6 +9284,7 @@ const FOODS = [
 
   {
     id: "pufferfish", name: "복어", en: "Pufferfish", emoji: "🐡", category: "단백질·해산물", season: "겨울·봄",
+    spIdx: 304,
     summary: "담백한 흰살의 별미 — 지리·탕·껍질무침으로 쓰이는 고단백 생선",
     per100g: { kcal: 85, carbs: 0.0, protein: 18.0, fat: 0.6, fiber: 0.0 },
     micros: [
@@ -9009,6 +9314,7 @@ const FOODS = [
 
   {
     id: "loach", name: "미꾸라지", en: "Loach", emoji: "🐟", category: "단백질·해산물", season: "가을·겨울",
+    spIdx: 305,
     summary: "추어탕의 주인공 — 부드러운 살과 철분·칼슘이 풍부한 민물고기",
     per100g: { kcal: 95, carbs: 0.5, protein: 17.0, fat: 2.5, fiber: 0.0 },
     micros: [
@@ -9038,6 +9344,7 @@ const FOODS = [
 
   {
     id: "daseulgi", name: "다슬기", en: "Freshwater Snail", emoji: "🐚", category: "단백질·해산물", season: "봄·여름",
+    spIdx: 306,
     summary: "민물 조개 — 해장국·수제비로 시원하게 즐기는 철분 풍부한 식재료",
     per100g: { kcal: 60, carbs: 2.0, protein: 11.0, fat: 1.0, fiber: 0.0 },
     micros: [
@@ -9067,6 +9374,7 @@ const FOODS = [
 
   {
     id: "jaecheop", name: "재첩", en: "Marsh Clam", emoji: "🐚", category: "단백질·해산물", season: "봄·여름",
+    spIdx: 307,
     summary: "작은 민물 조개 — 재첩국으로 시원한 속풀이에 좋은 철분 식재료",
     per100g: { kcal: 55, carbs: 3.0, protein: 9.0, fat: 0.8, fiber: 0.0 },
     micros: [
@@ -9096,6 +9404,7 @@ const FOODS = [
 
   {
     id: "seasnail", name: "골뱅이", en: "Sea Snail", emoji: "🐚", category: "단백질·해산물", season: "봄·여름",
+    spIdx: 308,
     summary: "쫄깃한 바다 고둥 — 새콤매콤 무침과 소면으로 유명한 식재료",
     per100g: { kcal: 80, carbs: 3.0, protein: 15.0, fat: 1.0, fiber: 0.0 },
     micros: [
@@ -9125,6 +9434,7 @@ const FOODS = [
 
   {
     id: "mosijogae", name: "모시조개", en: "Manila Clam (Mosi)", emoji: "🐚", category: "단백질·해산물", season: "봄·여름·가을",
+    spIdx: 309,
     summary: "시원한 국물의 조개 — 모시조개탕·된장국·술찜에 잘 어울려요",
     per100g: { kcal: 60, carbs: 2.5, protein: 10.0, fat: 0.8, fiber: 0.0 },
     micros: [
@@ -9154,6 +9464,7 @@ const FOODS = [
 
   {
     id: "dongjuk", name: "동죽", en: "Dongjuk Clam", emoji: "🐚", category: "단백질·해산물", season: "봄·여름·가을",
+    spIdx: 310,
     summary: "동그란 조개 — 동죽탕·된장국으로 시원한 국물을 내요",
     per100g: { kcal: 58, carbs: 2.5, protein: 10.0, fat: 0.8, fiber: 0.0 },
     micros: [
@@ -9183,6 +9494,7 @@ const FOODS = [
 
   {
     id: "baekhap", name: "백합", en: "Hard Clam (Baekhap)", emoji: "🐚", category: "단백질·해산물", season: "봄·여름·가을",
+    spIdx: 311,
     summary: "두툼한 큰 조개 — 백합탕·찜·죽으로 쫄깃한 식감을",
     per100g: { kcal: 70, carbs: 3.0, protein: 12.0, fat: 1.0, fiber: 0.0 },
     micros: [
@@ -9212,6 +9524,7 @@ const FOODS = [
 
   {
     id: "uni", name: "성게알", en: "Sea Urchin Roe", emoji: "🐚", category: "단백질·해산물", season: "봄·여름",
+    spIdx: 312,
     summary: "바다의 노른자 — 고소하고 부드러운 성게알, 김·덮밥에 잘 어울려요",
     per100g: { kcal: 120, carbs: 3.0, protein: 13.0, fat: 6.0, fiber: 0.0 },
     micros: [
@@ -9241,6 +9554,7 @@ const FOODS = [
 
   {
     id: "tobiko", name: "날치알", en: "Flying Fish Roe", emoji: "🐟", category: "단백질·해산물", season: "사계절",
+    spIdx: 313,
     summary: "톡톡 터지는 알 — 초밥·덮밥·샐러드 토핑으로 씹는 재미",
     per100g: { kcal: 90, carbs: 3.0, protein: 15.0, fat: 2.0, fiber: 0.0 },
     micros: [
@@ -9270,6 +9584,7 @@ const FOODS = [
 
   {
     id: "salmonroe", name: "연어알", en: "Salmon Roe", emoji: "🐟", category: "단백질·해산물", season: "가을",
+    spIdx: 314,
     summary: "이쿠라 — 짭짤하고 톡톡 터지는 연어 알, 덮밥·초밥에 인기",
     per100g: { kcal: 160, carbs: 3.0, protein: 22.0, fat: 6.0, fiber: 0.0 },
     micros: [
@@ -9299,6 +9614,7 @@ const FOODS = [
 
   {
     id: "redcrab", name: "홍게", en: "Red Snow Crab", emoji: "🦀", category: "단백질·해산물", season: "겨울·봄",
+    spIdx: 315,
     summary: "붉은 다리와 달큰한 살 — 찜·탕·볶음밥으로 겨울 별미",
     per100g: { kcal: 85, carbs: 1.0, protein: 17.0, fat: 1.5, fiber: 0.0 },
     micros: [
@@ -9328,6 +9644,7 @@ const FOODS = [
 
   {
     id: "kingcrab", name: "킹크랩", en: "King Crab", emoji: "🦀", category: "단백질·해산물", season: "겨울·봄",
+    spIdx: 316,
     summary: "다리가 긴 대형 게 — 두툼한 살로 찜·구이·탕에 제격",
     per100g: { kcal: 90, carbs: 1.0, protein: 18.0, fat: 1.5, fiber: 0.0 },
     micros: [
@@ -9357,6 +9674,7 @@ const FOODS = [
 
   {
     id: "daetaeh", name: "대하", en: "Kuruma Prawn", emoji: "🦐", category: "단백질·해산물", season: "가을·겨울",
+    spIdx: 317,
     summary: "큼직한 새우 — 구이·튀김·찜으로 씹는 맛이 좋은 가을 별미",
     per100g: { kcal: 85, carbs: 1.5, protein: 17.0, fat: 1.0, fiber: 0.0 },
     micros: [
@@ -9386,6 +9704,7 @@ const FOODS = [
 
   {
     id: "sweetshrimp", name: "보리새우", en: "Sweet Shrimp", emoji: "🦐", category: "단백질·해산물", season: "봄·여름",
+    spIdx: 318,
     summary: "작고 달큰한 새우 — 보리새우젓·볶음·튀김으로 감칠맛을",
     per100g: { kcal: 80, carbs: 1.5, protein: 16.0, fat: 0.9, fiber: 0.0 },
     micros: [
@@ -9415,6 +9734,7 @@ const FOODS = [
 
   {
     id: "squidstrip", name: "오징어채", en: "Dried Squid Strips", emoji: "🦑", category: "단백질·해산물", season: "사계절",
+    spIdx: 319,
     summary: "말린 오징어 채 — 쫄깃한 식감의 술안주·반찬·간식",
     per100g: { kcal: 320, carbs: 60.0, protein: 22.0, fat: 3.0, fiber: 0.0 },
     micros: [
@@ -9444,6 +9764,7 @@ const FOODS = [
 
   {
     id: "jwipo", name: "쥐포", en: "Dried Filefish", emoji: "🐟", category: "단백질·해산물", season: "사계절",
+    spIdx: 320,
     summary: "말린 쥐치 — 달짝지근하고 쫄깃한 구이·안주용 건어물",
     per100g: { kcal: 300, carbs: 55.0, protein: 25.0, fat: 3.0, fiber: 0.0 },
     micros: [
@@ -9473,6 +9794,7 @@ const FOODS = [
 
   {
     id: "catfish", name: "메기", en: "Catfish", emoji: "🐟", category: "단백질·해산물", season: "여름·가을",
+    spIdx: 321,
     summary: "민물고기 — 매운탕·구이·찜으로 쫄깃한 살을 즐겨요",
     per100g: { kcal: 110, carbs: 0.0, protein: 18.0, fat: 4.0, fiber: 0.0 },
     micros: [
@@ -9502,6 +9824,7 @@ const FOODS = [
 
   {
     id: "stingray", name: "가오리", en: "Stingray", emoji: "🐟", category: "단백질·해산물", season: "사계절",
+    spIdx: 322,
     summary: "쫄깃한 날개살 — 찜·회·구이로 먹는 담백한 바다 생선",
     per100g: { kcal: 95, carbs: 0.0, protein: 20.0, fat: 1.5, fiber: 0.0 },
     micros: [
@@ -9531,6 +9854,7 @@ const FOODS = [
 
   {
     id: "hongeo", name: "홍어", en: "Skate", emoji: "🐟", category: "단백질·해산물", season: "겨울·봄",
+    spIdx: 323,
     summary: "삭힌 홍어 — 전라도 별미, 홍어삼합·회·찜으로 유명",
     per100g: { kcal: 100, carbs: 0.0, protein: 21.0, fat: 1.5, fiber: 0.0 },
     micros: [
@@ -9560,6 +9884,7 @@ const FOODS = [
   /* ---------------- 발효·건강식품 (76) ---------------- */
   {
     id: "kimchi", name: "김치", en: "Baechu Kimchi", emoji: "🥬", category: "발효·건강식품", season: "겨울",
+    spIdx: 324,
     summary: "유산균과 식이섬유가 풍부한 발효 채소 반찬",
     per100g: { kcal: 38, carbs: 6.5, protein: 2, fat: 0.4, fiber: 2.5 },
     micros: [
@@ -9589,6 +9914,7 @@ const FOODS = [
 
   {
     id: "greekyogurt", name: "그릭요거트", en: "Greek Yogurt", emoji: "🥛", category: "발효·건강식품", season: "연중",
+    spIdx: 325,
     summary: "고단백·저지방에 유산균이 풍부한 발효 유제품",
     per100g: { kcal: 59, carbs: 3.6, protein: 10.3, fat: 0.4, fiber: 0 },
     micros: [
@@ -9618,6 +9944,7 @@ const FOODS = [
 
   {
     id: "natto", name: "낫또", en: "Natto", emoji: "🫘", category: "발효·건강식품", season: "연중",
+    spIdx: 326,
     summary: "나토키나아제와 비타민 K2·유산균이 있는 일본 발효콩",
     per100g: { kcal: 184, carbs: 12.1, protein: 16.5, fat: 10, fiber: 9.5 },
     micros: [
@@ -9647,6 +9974,7 @@ const FOODS = [
 
   {
     id: "doenjang", name: "된장", en: "Doenjang", emoji: "🍲", category: "발효·건강식품", season: "연중",
+    spIdx: 327,
     summary: "대두를 발효한 한국 대표 장 — 이소플라본과 감칠맛 (재래된장 기준)",
     per100g: { kcal: 142, carbs: 7.3, protein: 13.6, fat: 6.9, fiber: 4.8 },
     micros: [
@@ -9676,6 +10004,7 @@ const FOODS = [
 
   {
     id: "greenteapowder", name: "녹차가루", en: "Green Tea Powder", emoji: "🍵", category: "발효·건강식품", season: "연중",
+    spIdx: 328,
     summary: "카테킨(EGCG)과 L-테아닌이 농축된 녹차 분말",
     per100g: { kcal: 379, carbs: 66.9, protein: 22.4, fat: 2.5, fiber: 40.4 },
     micros: [
@@ -9705,6 +10034,7 @@ const FOODS = [
 
   {
     id: "ginger", name: "생강", en: "Ginger", emoji: "🫚", category: "발효·건강식품", season: "가을·겨울",
+    spIdx: 329,
     summary: "진저롤 성분이 소화와 냉증·면역에 좋은 뿌리 향신료",
     per100g: { kcal: 42, carbs: 9.8, protein: 1, fat: 0.2, fiber: 2.6 },
     micros: [
@@ -9734,6 +10064,7 @@ const FOODS = [
 
   {
     id: "turmeric", name: "강황", en: "Turmeric", emoji: "🧂", category: "발효·건강식품", season: "연중(수입)",
+    spIdx: 330,
     summary: "커큐민이 든 노란 향신료 — 후추·기름과 함께 흡수 ↑ (가루 기준)",
     per100g: { kcal: 331, carbs: 74.3, protein: 6.7, fat: 3.2, fiber: 17.9 },
     micros: [
@@ -9764,6 +10095,7 @@ const FOODS = [
 
   {
     id: "honey", name: "꿀", en: "Honey", emoji: "🍯", category: "발효·건강식품", season: "연중",
+    spIdx: 331,
     summary: "천연 감미료 — 항균·항산화 성분이 있지만 당류는 여전히 당",
     per100g: { kcal: 304, carbs: 82.4, protein: 0.3, fat: 0, fiber: 0.2 },
     micros: [
@@ -9793,6 +10125,7 @@ const FOODS = [
 
   {
     id: "cheonggukjang", name: "청국장", en: "Cheonggukjang", emoji: "🍲", category: "발효·건강식품", season: "연중",
+    spIdx: 332,
     summary: "삶은 콩을 고초균으로 발효한 한국 발효콩 — 바실러스균·나또키나아제",
     per100g: { kcal: 217, carbs: 12.8, protein: 20.8, fat: 9.6, fiber: 8.8 },
     micros: [
@@ -9823,6 +10156,7 @@ const FOODS = [
 
   {
     id: "vinegar", name: "현미식초", en: "Brown rice vinegar", emoji: "🍶", category: "발효·건강식품", season: "연중",
+    spIdx: 333,
     summary: "현미를 발효시킨 천연발효식초 — 식초산과 미량 아미노산",
     per100g: { kcal: 17, carbs: 4.2, protein: 0.1, fat: 0, fiber: 0 },
     micros: [
@@ -9853,6 +10187,7 @@ const FOODS = [
 
   {
     id: "cinnamon", name: "계피", en: "Cinnamon", emoji: "🪵", category: "발효·건강식품", season: "연중",
+    spIdx: 334,
     summary: "향신료 — 신남알데하이드와 망간이 풍부한 계피가루",
     per100g: { kcal: 247, carbs: 80.6, protein: 4, fat: 1.2, fiber: 53.1 },
     micros: [
@@ -9883,6 +10218,7 @@ const FOODS = [
 
   {
     id: "blackgarlic", name: "흑마늘", en: "Black garlic", emoji: "🧄", category: "발효·건강식품", season: "연중",
+    spIdx: 335,
     summary: "마늘을 60~80℃에서 숙성한 흑마늘 — S-알릴시스테인과 항산화 폴리페놀",
     per100g: { kcal: 210, carbs: 43, protein: 8.3, fat: 0.5, fiber: 4 },
     micros: [
@@ -9913,6 +10249,7 @@ const FOODS = [
 
   {
     id: "gochujang", name: "고추장", en: "Gochujang", emoji: "🌶️", category: "발효·건강식품", season: "연중",
+    spIdx: 336,
     summary: "발효 매운맛 양념 — 캡사이신과 유기산이 들어 있어요",
     per100g: { kcal: 240, carbs: 48, protein: 6, fat: 2, fiber: 3 },
     micros: [
@@ -9943,6 +10280,7 @@ const FOODS = [
 
   {
     id: "soysauce", name: "양조간장", en: "Brewed Soy Sauce", emoji: "🍶", category: "발효·건강식품", season: "연중",
+    spIdx: 337,
     summary: "콩을 발효해 만든 기본 양념 간장",
     per100g: { kcal: 64, carbs: 8, protein: 7, fat: 0.1, fiber: 0 },
     micros: [
@@ -9973,6 +10311,7 @@ const FOODS = [
 
   {
     id: "perillaoil", name: "들기름", en: "Perilla Oil", emoji: "🌿", category: "발효·건강식품", season: "연중",
+    spIdx: 338,
     summary: "알파리놀렌산이 풍부한 고소한 오메가-3 기름",
     per100g: { kcal: 884, carbs: 0, protein: 0, fat: 100, fiber: 0 },
     micros: [
@@ -10003,6 +10342,7 @@ const FOODS = [
 
   {
     id: "oliveoil", name: "올리브유", en: "Olive Oil", emoji: "🫒", category: "발효·건강식품", season: "연중",
+    spIdx: 339,
     summary: "단일불포화지방과 폴리페놀이 풍부한 기름",
     per100g: { kcal: 884, carbs: 0, protein: 0, fat: 100, fiber: 0 },
     micros: [
@@ -10033,6 +10373,7 @@ const FOODS = [
 
   {
     id: "sesameoil", name: "참기름", en: "Sesame Oil", emoji: "🫗", category: "발효·건강식품", season: "연중",
+    spIdx: 340,
     summary: "세사몰린과 비타민 E가 들어 있는 고소한 기름",
     per100g: { kcal: 884, carbs: 0, protein: 0, fat: 100, fiber: 0 },
     micros: [
@@ -10063,6 +10404,7 @@ const FOODS = [
 
   {
     id: "flaxseedoil", name: "아마씨유", en: "Flaxseed Oil", emoji: "🌾", category: "발효·건강식품", season: "연중",
+    spIdx: 341,
     summary: "알파리놀렌산이 많은 오메가-3 기름",
     per100g: { kcal: 884, carbs: 0, protein: 0, fat: 100, fiber: 0 },
     micros: [
@@ -10093,6 +10435,7 @@ const FOODS = [
 
   {
     id: "cacaonibs", name: "카카오닙스", en: "Cacao Nibs", emoji: "🍫", category: "발효·건강식품", season: "연중(수입)",
+    spIdx: 342,
     summary: "플라바놀과 마그네슘이 풍부한 카카오 알갱이",
     per100g: { kcal: 540, carbs: 42, protein: 13.5, fat: 36, fiber: 20 },
     micros: [
@@ -10123,6 +10466,7 @@ const FOODS = [
 
   {
     id: "propolis", name: "프로폴리스", en: "Propolis", emoji: "🍯", category: "발효·건강식품", season: "연중",
+    spIdx: 343,
     summary: "플라보노이드가 풍부한 벌집 유래 건강식품",
     per100g: { kcal: 300, carbs: 70, protein: 3, fat: 2, fiber: 1 },
     micros: [
@@ -10153,6 +10497,7 @@ const FOODS = [
 
   {
     id: "spirulina", name: "스피룰리나", en: "Spirulina", emoji: "🍵", category: "발효·건강식품", season: "연중",
+    spIdx: 344,
     summary: "단백질과 철분이 매우 풍부한 미세조류",
     per100g: { kcal: 290, carbs: 23.9, protein: 57.5, fat: 7.7, fiber: 3.6 },
     micros: [
@@ -10183,6 +10528,7 @@ const FOODS = [
 
   {
     id: "redginseng", name: "홍삼", en: "Red Ginseng", emoji: "🌿", category: "발효·건강식품", season: "연중",
+    spIdx: 345,
     summary: "진세노사이드가 풍부한 기력 보양 건강식품",
     per100g: { kcal: 290, carbs: 65, protein: 4, fat: 0.5, fiber: 3 },
     micros: [
@@ -10213,6 +10559,7 @@ const FOODS = [
 
   {
     id: "ssamjang", name: "쌈장", en: "Seasoned Soybean Paste", emoji: "🍲", category: "발효·건강식품", season: "사계절",
+    spIdx: 346,
     summary: "된장·고추장에 마늘·참기름을 더한 쌈 양념 — 채소 쌈에 필수",
     per100g: { kcal: 150, carbs: 20.0, protein: 8.0, fat: 4.0, fiber: 3.0 },
     micros: [
@@ -10242,6 +10589,7 @@ const FOODS = [
 
   {
     id: "makjang", name: "막장", en: "Makjang", emoji: "🍲", category: "발효·건강식품", season: "사계절",
+    spIdx: 347,
     summary: "메줏가루에 고춧가루를 섞어 담근 된장 — 구수하고 칼칼한 양념",
     per100g: { kcal: 160, carbs: 25.0, protein: 9.0, fat: 3.0, fiber: 5.0 },
     micros: [
@@ -10271,6 +10619,7 @@ const FOODS = [
 
   {
     id: "chunjang", name: "춘장", en: "Chunjang (Black Bean Paste)", emoji: "🍲", category: "발효·건강식품", season: "사계절",
+    spIdx: 348,
     summary: "짜장면의 검은 콩 된장 — 볶아서 짜장 소스로 쓰는 양념",
     per100g: { kcal: 210, carbs: 30.0, protein: 9.0, fat: 6.0, fiber: 4.0 },
     micros: [
@@ -10300,6 +10649,7 @@ const FOODS = [
 
   {
     id: "anchovysauce", name: "멸치액젓", en: "Anchovy Fish Sauce", emoji: "🍶", category: "발효·건강식품", season: "사계절",
+    spIdx: 349,
     summary: "멸치를 소금에 삭힌 액젓 — 김치·국물의 감칠맛을 내는 양념",
     per100g: { kcal: 50, carbs: 5.0, protein: 9.0, fat: 0.5, fiber: 0.0 },
     micros: [
@@ -10329,6 +10679,7 @@ const FOODS = [
 
   {
     id: "saeujeot", name: "새우젓", en: "Salted Shrimp", emoji: "🦐", category: "발효·건강식품", season: "사계절",
+    spIdx: 350,
     summary: "소금에 삭힌 새우 — 김치·찌개·무침에 감칠맛과 단백질을",
     per100g: { kcal: 45, carbs: 3.0, protein: 9.0, fat: 0.5, fiber: 0.0 },
     micros: [
@@ -10358,6 +10709,7 @@ const FOODS = [
 
   {
     id: "myeongran", name: "명란젓", en: "Salted Pollack Roe", emoji: "🐟", category: "발효·건강식품", season: "사계절",
+    spIdx: 351,
     summary: "명태 알을 소금에 절인 젓갈 — 짭짤하고 고소한 밥반찬",
     per100g: { kcal: 80, carbs: 5.0, protein: 13.0, fat: 1.5, fiber: 0.0 },
     micros: [
@@ -10387,6 +10739,7 @@ const FOODS = [
 
   {
     id: "changran", name: "창란젓", en: "Salted Pollack Intestine", emoji: "🐟", category: "발효·건강식품", season: "사계절",
+    spIdx: 352,
     summary: "명태 내장으로 담근 젓갈 — 쫄깃한 식감의 짭짤한 밥반찬",
     per100g: { kcal: 70, carbs: 4.0, protein: 12.0, fat: 1.2, fiber: 0.0 },
     micros: [
@@ -10416,6 +10769,7 @@ const FOODS = [
 
   {
     id: "eoriguljeot", name: "어리굴젓", en: "Salted Oyster", emoji: "🦪", category: "발효·건강식품", season: "겨울·봄",
+    spIdx: 353,
     summary: "굴을 고춧가루에 버무려 담근 젓갈 — 겨울 밥반찬으로 인기",
     per100g: { kcal: 85, carbs: 5.0, protein: 10.0, fat: 2.5, fiber: 0.0 },
     micros: [
@@ -10445,6 +10799,7 @@ const FOODS = [
 
   {
     id: "applecider", name: "사과식초", en: "Apple Cider Vinegar", emoji: "🍶", category: "발효·건강식품", season: "사계절",
+    spIdx: 354,
     summary: "사과를 발효한 식초 — 상큼한 산미로 샐러드 드레싱·음료에",
     per100g: { kcal: 20, carbs: 4.0, protein: 0.1, fat: 0.0, fiber: 0.0 },
     micros: [
@@ -10474,6 +10829,7 @@ const FOODS = [
 
   {
     id: "balsamic", name: "발사믹식초", en: "Balsamic Vinegar", emoji: "🍶", category: "발효·건강식품", season: "사계절",
+    spIdx: 355,
     summary: "포도즙을 발효·숙성한 식초 — 진하고 달콤한 풍미의 드레싱",
     per100g: { kcal: 90, carbs: 17.0, protein: 0.5, fat: 0.0, fiber: 0.0 },
     micros: [
@@ -10503,6 +10859,7 @@ const FOODS = [
 
   {
     id: "avocadooil", name: "아보카도오일", en: "Avocado Oil", emoji: "🫒", category: "발효·건강식품", season: "사계절",
+    spIdx: 356,
     summary: "아보카도에서 짠 기름 — 올레산이 풍부해 고온 조리·드레싱에",
     per100g: { kcal: 880, carbs: 0.0, protein: 0.0, fat: 100.0, fiber: 0.0 },
     micros: [
@@ -10532,6 +10889,7 @@ const FOODS = [
 
   {
     id: "coconutoil", name: "코코넛오일", en: "Coconut Oil", emoji: "🥥", category: "발효·건강식품", season: "사계절",
+    spIdx: 357,
     summary: "코코넛 과육에서 짠 기름 — 중쇄지방산이 있어 볶음·베이킹에",
     per100g: { kcal: 860, carbs: 0.0, protein: 0.0, fat: 100.0, fiber: 0.0 },
     micros: [
@@ -10561,6 +10919,7 @@ const FOODS = [
 
   {
     id: "jocheong", name: "조청", en: "Grain Syrup", emoji: "🍯", category: "발효·건강식품", season: "사계절",
+    spIdx: 358,
     summary: "곡식을 엿기름으로 삭혀 졸인 전통 단맛 — 조림·강정에 윤기를",
     per100g: { kcal: 300, carbs: 75.0, protein: 0.5, fat: 0.0, fiber: 0.0 },
     micros: [
@@ -10590,6 +10949,7 @@ const FOODS = [
 
   {
     id: "maesilextract", name: "매실액", en: "Plum Extract", emoji: "🍶", category: "발효·건강식품", season: "여름",
+    spIdx: 359,
     summary: "매실을 설탕에 절여 우려낸 원액 — 새콤달콤한 음료·양념",
     per100g: { kcal: 240, carbs: 60.0, protein: 0.5, fat: 0.0, fiber: 0.0 },
     micros: [
@@ -10619,6 +10979,7 @@ const FOODS = [
 
   {
     id: "bellflowercheong", name: "도라지청", en: "Bellflower Root Syrup", emoji: "🍯", category: "발효·건강식품", season: "사계절",
+    spIdx: 360,
     summary: "도라지를 꿀·설탕에 절여 우린 청 — 기침·목 불편에 차로",
     per100g: { kcal: 250, carbs: 62.0, protein: 0.8, fat: 0.0, fiber: 1.0 },
     micros: [
@@ -10648,6 +11009,7 @@ const FOODS = [
 
   {
     id: "gingercheong", name: "생강청", en: "Ginger Syrup", emoji: "🍯", category: "발효·건강식품", season: "사계절",
+    spIdx: 361,
     summary: "생강을 꿀·설탕에 절인 청 — 따뜻한 생강차로 손발을 데워요",
     per100g: { kcal: 240, carbs: 60.0, protein: 0.5, fat: 0.0, fiber: 0.5 },
     micros: [
@@ -10677,6 +11039,7 @@ const FOODS = [
 
   {
     id: "yuzucheong", name: "유자청", en: "Yuzu Preserve", emoji: "🍯", category: "발효·건강식품", season: "가을·겨울",
+    spIdx: 362,
     summary: "유자를 꿀·설탕에 절인 청 — 향긋하고 새콤한 유자차",
     per100g: { kcal: 250, carbs: 62.0, protein: 0.5, fat: 0.0, fiber: 1.0 },
     micros: [
@@ -10706,6 +11069,7 @@ const FOODS = [
 
   {
     id: "oystersauce", name: "굴소스", en: "Oyster Sauce", emoji: "🍶", category: "발효·건강식품", season: "사계절",
+    spIdx: 363,
     summary: "굴을 끓여 졸인 중국식 양념 — 청경채·볶음에 감칠맛을",
     per100g: { kcal: 120, carbs: 20.0, protein: 5.0, fat: 2.0, fiber: 0.0 },
     micros: [
@@ -10735,6 +11099,7 @@ const FOODS = [
 
   {
     id: "ketchup", name: "케첩", en: "Ketchup", emoji: "🍅", category: "발효·건강식품", season: "사계절",
+    spIdx: 364,
     summary: "토마토를 졸여 만든 붉은 소스 — 달콤새콤해 감자·달걀 요리에",
     per100g: { kcal: 110, carbs: 26.0, protein: 1.2, fat: 0.1, fiber: 0.5 },
     micros: [
@@ -10764,6 +11129,7 @@ const FOODS = [
 
   {
     id: "mayonnaise", name: "마요네즈", en: "Mayonnaise", emoji: "🥚", category: "발효·건강식품", season: "사계절",
+    spIdx: 365,
     summary: "달걀노른자와 식용유로 만든 소스 — 샐러드·샌드위치에 풍미",
     per100g: { kcal: 700, carbs: 2.0, protein: 1.0, fat: 75.0, fiber: 0.0 },
     micros: [
@@ -10793,6 +11159,7 @@ const FOODS = [
 
   {
     id: "mustard", name: "머스터드", en: "Mustard", emoji: "🌶️", category: "발효·건강식품", season: "사계절",
+    spIdx: 366,
     summary: "겨자씨로 만든 알싸한 소스 — 소시지·샌드위치·고기에 알맞게",
     per100g: { kcal: 100, carbs: 8.0, protein: 4.0, fat: 5.0, fiber: 2.0 },
     micros: [
@@ -10822,6 +11189,7 @@ const FOODS = [
 
   {
     id: "mirin", name: "미림", en: "Mirin", emoji: "🍶", category: "발효·건강식품", season: "사계절",
+    spIdx: 367,
     summary: "쌀을 발효한 달콤한 맛술 — 조림·볶음의 잡내를 잡고 윤기를",
     per100g: { kcal: 240, carbs: 40.0, protein: 2.5, fat: 0.0, fiber: 0.0 },
     micros: [
@@ -10851,6 +11219,7 @@ const FOODS = [
 
   {
     id: "syrup", name: "물엿", en: "Corn Syrup", emoji: "🍯", category: "발효·건강식품", season: "사계절",
+    spIdx: 368,
     summary: "전분을 당화한 조청 형태의 감미료 — 조림·튀김옷에 윤기를",
     per100g: { kcal: 300, carbs: 76.0, protein: 0.0, fat: 0.0, fiber: 0.0 },
     micros: [
@@ -10880,6 +11249,7 @@ const FOODS = [
 
   {
     id: "butter", name: "버터", en: "Butter", emoji: "🧈", category: "발효·건강식품", season: "사계절",
+    spIdx: 369,
     summary: "우유 지방을 응고시킨 유제품 — 고소한 향으로 구이·베이킹에",
     per100g: { kcal: 720, carbs: 0.5, protein: 0.9, fat: 80.0, fiber: 0.0 },
     micros: [
@@ -10909,6 +11279,7 @@ const FOODS = [
 
   {
     id: "creamcheese", name: "크림치즈", en: "Cream Cheese", emoji: "🧀", category: "발효·건강식품", season: "사계절",
+    spIdx: 370,
     summary: "부드럽고 고소한 유제품 — 베이글·딸기·토스트에 잘 어울려요",
     per100g: { kcal: 340, carbs: 4.0, protein: 6.0, fat: 34.0, fiber: 0.0 },
     micros: [
@@ -10938,6 +11309,7 @@ const FOODS = [
 
   {
     id: "mozzarella", name: "모짜렐라", en: "Mozzarella", emoji: "🧀", category: "발효·건강식품", season: "사계절",
+    spIdx: 371,
     summary: "쭉 늘어나는 치즈 — 토마토·샐러드·그라탕에 잘 어울려요",
     per100g: { kcal: 280, carbs: 3.0, protein: 22.0, fat: 21.0, fiber: 0.0 },
     micros: [
@@ -10967,6 +11339,7 @@ const FOODS = [
 
   {
     id: "cheddar", name: "체다치즈", en: "Cheddar Cheese", emoji: "🧀", category: "발효·건강식품", season: "사계절",
+    spIdx: 372,
     summary: "진하고 짭짤한 치즈 — 샌드위치·버거·과일과 잘 어울려요",
     per100g: { kcal: 400, carbs: 1.3, protein: 25.0, fat: 33.0, fiber: 0.0 },
     micros: [
@@ -10996,6 +11369,7 @@ const FOODS = [
 
   {
     id: "ricotta", name: "리코타", en: "Ricotta", emoji: "🧀", category: "발효·건강식품", season: "사계절",
+    spIdx: 373,
     summary: "부드럽고 담백한 치즈 — 파스타·토스트·샐러드에 가볍게",
     per100g: { kcal: 170, carbs: 3.0, protein: 11.0, fat: 13.0, fiber: 0.0 },
     micros: [
@@ -11025,6 +11399,7 @@ const FOODS = [
 
   {
     id: "kefir", name: "케피어", en: "Kefir", emoji: "🥛", category: "발효·건강식품", season: "사계절",
+    spIdx: 374,
     summary: "유산균 발효 우유 — 새콤하고 부드러운 발효유로 장 건강에",
     per100g: { kcal: 55, carbs: 4.5, protein: 3.3, fat: 3.0, fiber: 0.0 },
     micros: [
@@ -11054,6 +11429,7 @@ const FOODS = [
 
   {
     id: "goatmilk", name: "산양유", en: "Goat Milk", emoji: "🥛", category: "발효·건강식품", season: "사계절",
+    spIdx: 375,
     summary: "염소 젖 — 우유보다 알갱이가 작아 소화가 편한 유제품",
     per100g: { kcal: 69, carbs: 4.5, protein: 3.6, fat: 4.1, fiber: 0.0 },
     micros: [
@@ -11083,6 +11459,7 @@ const FOODS = [
 
   {
     id: "cream", name: "생크림", en: "Heavy Cream", emoji: "🥛", category: "발효·건강식품", season: "사계절",
+    spIdx: 376,
     summary: "우유 지방을 모은 크림 — 수프·파스타·디저트에 고소한 풍미",
     per100g: { kcal: 320, carbs: 3.0, protein: 2.5, fat: 34.0, fiber: 0.0 },
     micros: [
@@ -11112,6 +11489,7 @@ const FOODS = [
 
   {
     id: "greentea", name: "녹차", en: "Green Tea", emoji: "🍵", category: "발효·건강식품", season: "봄·여름",
+    spIdx: 377,
     summary: "어린 찻잎을 덖어 만든 차 — 카테킨이 풍부해 항산화에 좋아요",
     per100g: { kcal: 320, carbs: 50.0, protein: 25.0, fat: 4.0, fiber: 20.0 },
     micros: [
@@ -11141,6 +11519,7 @@ const FOODS = [
 
   {
     id: "matcha", name: "말차", en: "Matcha", emoji: "🍵", category: "발효·건강식품", season: "봄·여름",
+    spIdx: 378,
     summary: "가루로 마시는 녹차 — 진한 카테킨·루테인, 라떼·디저트에",
     per100g: { kcal: 300, carbs: 45.0, protein: 25.0, fat: 4.0, fiber: 25.0 },
     micros: [
@@ -11170,6 +11549,7 @@ const FOODS = [
 
   {
     id: "puerh", name: "보이차", en: "Pu-erh Tea", emoji: "🍵", category: "발효·건강식품", season: "사계절",
+    spIdx: 379,
     summary: "발효시킨 차 — 구수하고 깊은 맛으로 기름진 식사 뒤에",
     per100g: { kcal: 250, carbs: 45.0, protein: 15.0, fat: 2.0, fiber: 15.0 },
     micros: [
@@ -11199,6 +11579,7 @@ const FOODS = [
 
   {
     id: "rooibos", name: "루이보스", en: "Rooibos", emoji: "🍵", category: "발효·건강식품", season: "사계절",
+    spIdx: 380,
     summary: "남아프리카의 붉은 차 — 카페인이 없어 저녁에도 부담 없어요",
     per100g: { kcal: 200, carbs: 40.0, protein: 10.0, fat: 1.0, fiber: 15.0 },
     micros: [
@@ -11228,6 +11609,7 @@ const FOODS = [
 
   {
     id: "hibiscus", name: "히비스커스", en: "Hibiscus", emoji: "🌺", category: "발효·건강식품", season: "사계절",
+    spIdx: 381,
     summary: "새콤한 분홍빛 차 — 안토시아닌이 풍부해 상큼한 에이드로",
     per100g: { kcal: 180, carbs: 38.0, protein: 6.0, fat: 1.0, fiber: 12.0 },
     micros: [
@@ -11257,6 +11639,7 @@ const FOODS = [
 
   {
     id: "chamomile", name: "카모마일", en: "Chamomile", emoji: "🌼", category: "발효·건강식품", season: "사계절",
+    spIdx: 382,
     summary: "사과 향의 부드러운 차 — 잠자기 전 한 잔으로 편안하게",
     per100g: { kcal: 150, carbs: 30.0, protein: 5.0, fat: 1.0, fiber: 10.0 },
     micros: [
@@ -11286,6 +11669,7 @@ const FOODS = [
 
   {
     id: "peppermint", name: "페퍼민트", en: "Peppermint", emoji: "🌿", category: "발효·건강식품", season: "사계절",
+    spIdx: 383,
     summary: "시원한 멘톨향의 차 — 식후 소화와 입 냄새 관리에",
     per100g: { kcal: 160, carbs: 32.0, protein: 6.0, fat: 1.0, fiber: 12.0 },
     micros: [
@@ -11315,6 +11699,7 @@ const FOODS = [
 
   {
     id: "blackpepper", name: "후추", en: "Black Pepper", emoji: "🧂", category: "발효·건강식품", season: "사계절",
+    spIdx: 384,
     summary: "알싸한 향신료 — 고기·수프의 잡내를 잡고 피페린이 흡수를 도와요",
     per100g: { kcal: 250, carbs: 64.0, protein: 10.0, fat: 3.0, fiber: 25.0 },
     micros: [
@@ -11344,6 +11729,7 @@ const FOODS = [
 
   {
     id: "staranise", name: "팔각", en: "Star Anise", emoji: "⭐", category: "발효·건강식품", season: "가을·겨울",
+    spIdx: 385,
     summary: "별 모양의 향신료 — 중국식 조림·오향의 깊은 향을 내요",
     per100g: { kcal: 337, carbs: 50.0, protein: 18.0, fat: 16.0, fiber: 15.0 },
     micros: [
@@ -11373,6 +11759,7 @@ const FOODS = [
 
   {
     id: "rosemary", name: "로즈마리", en: "Rosemary", emoji: "🌿", category: "발효·건강식품", season: "사계절",
+    spIdx: 386,
     summary: "솔향의 허브 — 양고기·감자·치킨 구이에 향을 더해요",
     per100g: { kcal: 130, carbs: 21.0, protein: 3.3, fat: 5.9, fiber: 14.0 },
     micros: [
@@ -11402,6 +11789,7 @@ const FOODS = [
 
   {
     id: "basil", name: "바질", en: "Basil", emoji: "🌿", category: "발효·건강식품", season: "여름",
+    spIdx: 387,
     summary: "토마토·모짜렐라의 단짝 허브 — 상큼한 향이 풍미를 살려요",
     per100g: { kcal: 23, carbs: 2.6, protein: 3.2, fat: 0.6, fiber: 1.6 },
     micros: [
@@ -11431,6 +11819,7 @@ const FOODS = [
 
   {
     id: "thyme", name: "타임", en: "Thyme", emoji: "🌿", category: "발효·건강식품", season: "사계절",
+    spIdx: 388,
     summary: "흙향과 감칠 향의 허브 — 고기·스튜·버섯 요리에 어울려요",
     per100g: { kcal: 100, carbs: 24.0, protein: 5.6, fat: 1.7, fiber: 14.0 },
     micros: [
@@ -11460,6 +11849,7 @@ const FOODS = [
 
   {
     id: "oregano", name: "오레가노", en: "Oregano", emoji: "🌿", category: "발효·건강식품", season: "사계절",
+    spIdx: 389,
     summary: "피자·토마토 소스의 허브 — 말리면 향이 더 진해져요",
     per100g: { kcal: 265, carbs: 69.0, protein: 9.0, fat: 4.3, fiber: 42.0 },
     micros: [
@@ -11489,6 +11879,7 @@ const FOODS = [
 
   {
     id: "cilantro", name: "고수", en: "Cilantro", emoji: "🌿", category: "발효·건강식품", season: "봄·가을",
+    spIdx: 390,
     summary: "호불호 갈리는 향의 허브 — 국·쌀국수·샐러드에 향긋하게",
     per100g: { kcal: 23, carbs: 3.7, protein: 2.1, fat: 0.5, fiber: 2.8 },
     micros: [
@@ -11518,6 +11909,7 @@ const FOODS = [
 
   {
     id: "parsley", name: "파슬리", en: "Parsley", emoji: "🌿", category: "발효·건강식품", season: "사계절",
+    spIdx: 391,
     summary: "상큼한 향의 장식 허브 — 비타민 C·K가 풍부해 샐러드에",
     per100g: { kcal: 36, carbs: 6.3, protein: 3.0, fat: 0.8, fiber: 3.3 },
     micros: [
@@ -11547,6 +11939,7 @@ const FOODS = [
 
   {
     id: "mint", name: "민트", en: "Mint", emoji: "🌿", category: "발효·건강식품", season: "봄·여름",
+    spIdx: 392,
     summary: "청량한 향의 허브 — 요거트·음료·디저트에 상쾌함을 더해요",
     per100g: { kcal: 44, carbs: 8.0, protein: 3.3, fat: 0.7, fiber: 6.8 },
     micros: [
@@ -11576,6 +11969,7 @@ const FOODS = [
 
   {
     id: "gojiberry", name: "구기자", en: "Goji Berry", emoji: "🍒", category: "발효·건강식품", season: "여름·가을",
+    spIdx: 393,
     summary: "붉은 마른 열매 — 베타카로틴·루테인 풍부한 눈 건강 차 재료",
     per100g: { kcal: 300, carbs: 62.0, protein: 12.0, fat: 2.0, fiber: 10.0 },
     micros: [
@@ -11605,6 +11999,7 @@ const FOODS = [
 
   {
     id: "astragalus", name: "황기", en: "Astragalus Root", emoji: "🌿", category: "발효·건강식품", season: "가을",
+    spIdx: 394,
     summary: "한방 보양 뿌리 — 닭백숙·차로 기력과 면역 관리에 쓰여요",
     per100g: { kcal: 280, carbs: 60.0, protein: 12.0, fat: 1.5, fiber: 15.0 },
     micros: [
@@ -11634,6 +12029,7 @@ const FOODS = [
 
   {
     id: "danggyui", name: "당귀", en: "Danggyui (Angelica)", emoji: "🌿", category: "발효·건강식품", season: "가을·겨울",
+    spIdx: 395,
     summary: "한방 향이 진한 뿌리 — 닭백숙·차로 혈액 순환 보양에 쓰여요",
     per100g: { kcal: 300, carbs: 55.0, protein: 10.0, fat: 3.0, fiber: 15.0 },
     micros: [
@@ -11663,6 +12059,7 @@ const FOODS = [
 
   {
     id: "ginseng", name: "인삼", en: "Ginseng", emoji: "🌿", category: "발효·건강식품", season: "가을",
+    spIdx: 396,
     summary: "한국 대표 보양 뿌리 — 사포닌이 풍부해 기력·면역 관리에",
     per100g: { kcal: 270, carbs: 60.0, protein: 4.0, fat: 0.5, fiber: 7.0 },
     micros: [
@@ -11692,6 +12089,7 @@ const FOODS = [
 
   {
     id: "freshginseng", name: "수삼", en: "Fresh Ginseng", emoji: "🌿", category: "발효·건강식품", season: "가을·겨울",
+    spIdx: 397,
     summary: "캐낸 그대로의 생인삼 — 아삭한 식감으로 절임·샐러드·꿀첨에",
     per100g: { kcal: 90, carbs: 20.0, protein: 2.0, fat: 0.2, fiber: 2.0 },
     micros: [
@@ -11721,6 +12119,7 @@ const FOODS = [
 
   {
     id: "licorice", name: "감초", en: "Licorice", emoji: "🌿", category: "발효·건강식품", season: "사계절",
+    spIdx: 398,
     summary: "달콤한 한방 약재 — 차·한약에 넣어 맛을 조화롭게 해요",
     per100g: { kcal: 330, carbs: 70.0, protein: 8.0, fat: 1.0, fiber: 20.0 },
     micros: [
@@ -11750,6 +12149,7 @@ const FOODS = [
 
   {
     id: "chlorella", name: "클로렐라", en: "Chlorella", emoji: "🍵", category: "발효·건강식품", season: "사계절",
+    spIdx: 399,
     summary: "녹조 미세조류 — 단백질·엽록소가 풍부한 건강 보조 식품",
     per100g: { kcal: 390, carbs: 25.0, protein: 55.0, fat: 8.0, fiber: 15.0 },
     micros: [
