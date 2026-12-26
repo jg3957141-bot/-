@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>식탁 백과 — 식품별 영양성분·효능·부작용 사전</title>
-  <meta name="description" content="201가지 식품의 100g당 영양성분·효능·주의할 부작용·궁합을 한눈에. 검색·효능 태그·즐겨찾기·궁합·추천 요리·2개 식품 나란히 비교까지 무료로 쓰는 영양 사전.">
+  <meta name="description" content="400가지 식품의 100g당 영양성분·효능·주의할 부작용·궁합을 한눈에. 검색·효능 태그·즐겨찾기·궁합·추천 레시피 2,000개·2개 식품 나란히 비교까지 무료로 쓰는 영양 사전.">
   <meta name="theme-color" content="#2E6F40">
   <meta name="color-scheme" content="light">
 
@@ -12,20 +12,20 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="식탁 백과">
   <meta property="og:title" content="식탁 백과 — 식품별 영양성분·효능·부작용 사전">
-  <meta property="og:description" content="식탁 백과 — 어디에 좋은지 매번 찾고 다니기 귀찮죠? 이제 201가지 식품의 영양성분·효능·부작용·궁합·추천 요리까지 여기서 한 번에 찾아보세요.">
+  <meta property="og:description" content="식탁 백과 — 어디에 좋은지 매번 찾고 다니기 귀찮죠? 이제 400가지 식품의 영양성분·효능·부작용·궁합·추천 레시피 2,000개까지 여기서 한 번에 찾아보세요.">
   <meta property="og:url" content="https://jg3957141-bot.github.io/-/nutrition/">
   <meta property="og:image" content="https://jg3957141-bot.github.io/-/nutrition/icons/hero.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="201종 식품 사전 식탁 백과 — 연어·소고기·달걀·두부·잡곡밥·김치·된장국과 브로콜리·토마토·과일·견과가 놓인 식탁">
+  <meta property="og:image:alt" content="400종 식품 사전 식탁 백과 — 연어·소고기·달걀·두부·잡곡밥·김치·된장국과 브로콜리·토마토·과일·견과가 놓인 식탁">
   <meta property="og:locale" content="ko_KR">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="식탁 백과 — 식품별 영양성분·효능·부작용 사전">
-  <meta name="twitter:description" content="식탁 백과 — 201가지 식품의 영양성분·효능·부작용·궁합을 검색하고 2개를 나란히 비교하는 무료 영양 사전.">
+  <meta name="twitter:description" content="식탁 백과 — 400가지 식품의 영양성분·효능·부작용·궁합과 추천 레시피 2,000개를 검색하고 2개를 나란히 비교하는 무료 영양 사전.">
   <meta name="twitter:image" content="https://jg3957141-bot.github.io/-/nutrition/icons/hero.jpg">
-  <meta name="twitter:image:alt" content="201종 식품 사전 식탁 백과 — 연어·소고기·달걀·두부·잡곡밥·김치·된장국과 브로콜리·토마토·과일·견과가 놓인 식탁">
+  <meta name="twitter:image:alt" content="400종 식품 사전 식탁 백과 — 연어·소고기·달걀·두부·잡곡밥·김치·된장국과 브로콜리·토마토·과일·견과가 놓인 식탁">
   <meta name="twitter:image:width" content="1200">
   <meta name="twitter:image:height" content="630">
 
@@ -39,7 +39,7 @@
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="style.css?v=15">
+  <link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
   <header class="site-header">
@@ -47,7 +47,7 @@
       <span class="brand-mark" aria-hidden="true">🥦</span>
       <div class="brand-text">
         <h1 class="brand-title">식탁 백과</h1>
-        <p class="brand-sub">식품별 영양성분·효능·부작용 사전 · 201종</p>
+        <p class="brand-sub">식품별 영양성분·효능·부작용 사전 · 400종 · 2,000레시피</p>
       </div>
       <div class="header-actions">
         <button class="icon-btn" id="top-fav-btn" type="button" aria-label="즐겨찾기 보기" data-top-fav>★</button>
@@ -64,25 +64,34 @@
 
   <main>
     <section class="hero-banner" aria-label="식탁 백과 소개">
-      <img src="icons/hero.jpg" alt="201종 식품 사전 식탁 백과 — 연어·소고기·달걀·두부·잡곡밥·김치·된장국과 브로콜리·토마토·과일·견과가 놓인 식탁" width="1200" height="630" loading="eager" fetchpriority="high" decoding="async">
+      <img src="icons/hero.jpg" alt="400종 식품 사전 식탁 백과 — 연어·소고기·달걀·두부·잡곡밥·김치·된장국과 브로콜리·토마토·과일·견과가 놓인 식탁" width="1200" height="630" loading="eager" fetchpriority="high" decoding="async">
       <div class="hero-caption">
         <strong>오늘 식탁, 식탁 백과</strong>
-        <span>201가지 식품의 영양·궁합·🍳 추천 요리</span>
+        <span>400가지 식품의 영양·궁합·🍳 추천 요리</span>
       </div>
     </section>
 
     <section class="intro-lead" aria-label="소개">
       <p class="intro-title">어디에 좋은지 매번 찾고 다니기 귀찮죠?</p>
-      <p class="intro-sub">이제 201가지 식품의 영양성분·효능·부작용·궁합·추천 요리까지 <strong>여기서 한 번에</strong> 찾아보세요.</p>
+      <p class="intro-sub">이제 400가지 식품의 영양성분·효능·부작용·궁합·추천 요리까지 <strong>여기서 한 번에</strong> 찾아보세요.</p>
     </section>
 
     <section class="search-wrap" aria-label="검색">
       <div class="search-box">
         <span class="search-icon" aria-hidden="true">🔍</span>
         <label class="sr-only" for="search-input">식품 검색</label>
-        <input id="search-input" type="search" placeholder="식품명·요리명·효능·궁합·부작용 키워드로 검색" autocomplete="off" enterkeyhint="search">
+        <input id="search-input" type="search" placeholder="식품명·초성(ㄱㅊ)·요리명·효능 키워드로 검색" autocomplete="off" enterkeyhint="search">
         <button class="clear-btn" id="search-clear" type="button" aria-label="검색어 지우기" hidden>✕</button>
       </div>
+      <div class="search-hints" id="search-hints" aria-label="빠른 검색">
+        <span class="hint-label">빠른 검색</span>
+        <button class="hint-chip" type="button" data-hint="밤">밤</button>
+        <button class="hint-chip" type="button" data-hint="두부">두부</button>
+        <button class="hint-chip" type="button" data-hint="고등어">고등어</button>
+        <button class="hint-chip" type="button" data-hint="시래기">시래기</button>
+        <button class="hint-chip" type="button" data-hint="ㄱㅊ">초성 ㄱㅊ</button>
+      </div>
+      <div class="search-suggest" id="search-suggest" role="listbox" aria-label="자동완성" hidden></div>
     </section>
 
     <section class="filter-block" aria-label="카테고리">
@@ -148,8 +157,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js?v=15"></script>
-  <script src="recipes.js?v=15"></script>
-  <script src="app.js?v=15"></script>
+  <script src="data.js?v=16"></script>
+  <script src="recipes.js?v=16"></script>
+  <script src="app.js?v=16"></script>
 </body>
 </html>

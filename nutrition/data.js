@@ -1,12 +1,13 @@
 /* ==========================================================================
-   식탁 백과 — 식품별 영양성분·효능·부작용·궁합·추천 요리 사전 (201종)
+   식탁 백과 — 식품별 영양성분·효능·부작용·궁합·추천 요리 사전 (400종)
    - 100g당 영양성분은 생것·가식부 기준 대표값(소수 반올림)
    - 출처: 농촌진흥청 국가표준식품성분 DB 10.4, USDA FoodData Central(SR Legacy),
            식약처 식품영양성분 DB, 표준수산물성분표(2023), 일본 식품표준성분표(八訂)
    - 표본·품종·산지·조리 상태에 따라 실제 값은 달라질 수 있음
+   - 추천 요리 2,000개(400종 × 5개) · 검색: 이름·초성·영문·효능·요리명
    ========================================================================== */
 const FOODS = [
-  /* ---------------- 채소 (56) ---------------- */
+  /* ---------------- 채소 (111) ---------------- */
   {
     id: "broccoli", name: "브로콜리", en: "Broccoli", emoji: "🥦", category: "채소", season: "봄·가을",
     summary: "비타민 C·엽산·식이섬유를 한 번에 담은 대표 십자화과 채소",
@@ -30,10 +31,13 @@ const FOODS = [
     dishes: [
       { name: "브로콜리 새우 볶음", tip: "새우 단백질과 함께 올리브유로 볶아 베타카로틴 흡수 ↑" },
       { name: "브로콜리 크림수프", tip: "삶아 갈면 부드러워 소화가 편하고 껍질째 먹기 좋아요" },
-      { name: "브로콜리 두부무침", tip: "1분 이내만 데쳐 비타민 C 손실을 줄여요" }
+      { name: "브로콜리 두부무침", tip: "1분 이내만 데쳐 비타민 C 손실을 줄여요" },
+      { name: "브로콜리 치즈구이", tip: "에어프라이어를 쓰면 기름을 크게 줄일 수 있어요" },
+      { name: "브로콜리 된장국", tip: "간은 마지막에 봐서 짜지 않게 해요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4('21) · USDA FoodData Central"
   },
+
   {
     id: "spinach", name: "시금치", en: "Spinach", emoji: "🥬", category: "채소", season: "봄·가을·겨울",
     summary: "철·엽산·루테인·비타민 K가 풍부한 짙은 잎채소",
@@ -57,10 +61,13 @@ const FOODS = [
     dishes: [
       { name: "시금치 된장국", tip: "데친 시금치로 옥살산을 줄이고 국물로 부담 없이" },
       { name: "시금치 나물", tip: "참기름에 무쳐 지용성 베타카로틴 흡수 ↑" },
-      { name: "시금치 달걀말이", tip: "철·엽산에 달걀 단백질과 비타민 D를 더해요" }
+      { name: "시금치 달걀말이", tip: "철·엽산에 달걀 단백질과 비타민 D를 더해요" },
+      { name: "시금치 베이컨 볶음", tip: "철 손실을 줄이려 센 불에 짧게 볶아요" },
+      { name: "시금치 스무디", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4('14) · USDA FoodData Central"
   },
+
   {
     id: "tomato", name: "토마토", en: "Tomato", emoji: "🍅", category: "채소", season: "여름",
     summary: "라이코펜과 칼륨이 풍부한 여름 대표 과채",
@@ -84,10 +91,13 @@ const FOODS = [
     dishes: [
       { name: "토마토 달걀볶음", tip: "기름에 볶아 지용성 리코펜 흡수 ↑" },
       { name: "토마토 파스타", tip: "올리브유로 조리하고 설탕·소금은 적게" },
-      { name: "토마토 카프레제", tip: "생으로 먹어 비타민 C와 수분을 그대로" }
+      { name: "토마토 카프레제", tip: "생으로 먹어 비타민 C와 수분을 그대로" },
+      { name: "토마토 수프", tip: "우유·생크림은 약불에서 넣어야 분리되지 않아요" },
+      { name: "토마토 카레", tip: "카레가루는 불을 줄인 뒤 풀어야 뭉치지 않아요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · USDA FoodData Central"
   },
+
   {
     id: "carrot", name: "당근", en: "Carrot", emoji: "🥕", category: "채소", season: "가을·겨울",
     summary: "베타카로틴이 풍부해 눈과 피부 건강에 좋은 뿌리채소",
@@ -111,10 +121,13 @@ const FOODS = [
     dishes: [
       { name: "당근 라페", tip: "채 썰어 식초·올리브유에 무쳐 β-카로틴 흡수 ↑" },
       { name: "당근 감자조림", tip: "기름에 살짝 볶은 뒤 조려 지용성 비타민 흡수 ↑" },
-      { name: "당근 오렌지 주스", tip: "우유·두유와 갈면 지방과 함께 흡수율이 올라가요" }
+      { name: "당근 오렌지 주스", tip: "우유·두유와 갈면 지방과 함께 흡수율이 올라가요" },
+      { name: "당근 수프", tip: "우유·생크림은 약불에서 넣어야 분리되지 않아요" },
+      { name: "당근 볶음밥", tip: "채소를 듬뿍 넣으면 한 그릇 식사가 돼요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · USDA FoodData Central"
   },
+
   {
     id: "cabbage", name: "양배추", en: "Cabbage", emoji: "🥬", category: "채소", season: "봄·가을·겨울",
     summary: "비타민 C와 식이섬유가 든 아삭한 십자화과 잎채소",
@@ -137,10 +150,13 @@ const FOODS = [
     dishes: [
       { name: "양배추 쌈밥", tip: "생으로 씹어 비타민 U·C를 그대로" },
       { name: "양배추 된장국", tip: "데쳐 소화 부담을 줄이고 간은 싱겁게" },
-      { name: "양배추 달걀부침", tip: "채 썬 양배추와 달걀로 단백질까지 보충" }
+      { name: "양배추 달걀부침", tip: "채 썬 양배추와 달걀로 단백질까지 보충" },
+      { name: "양배추 피클", tip: "간이 짜면 물에 헹구거나 채소를 더해요" },
+      { name: "양배추 새우 볶음", tip: "기름에 볶으면 지용성 영양소 흡수 ↑" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · USDA FoodData Central"
   },
+
   {
     id: "garlic", name: "마늘", en: "Garlic", emoji: "🧄", category: "채소", season: "여름 수확",
     summary: "알리신 성분이 면역과 혈압·혈행 관리에 관심을 모으는 향신채",
@@ -163,10 +179,13 @@ const FOODS = [
     dishes: [
       { name: "마늘 간장 장아찌", tip: "익혀 매운맛을 줄여 오래 두고 반찬으로" },
       { name: "알리오 올리오", tip: "다진 마늘을 올리브유에 볶아 알리신·향을 살려요" },
-      { name: "마늘 닭백숙", tip: "닭과 함께 삶아 마늘 영양을 국물로도" }
+      { name: "마늘 닭백숙", tip: "닭과 함께 삶아 마늘 영양을 국물로도" },
+      { name: "마늘 구이", tip: "센 불에 짧게 굽는 것이 육즙을 지켜요" },
+      { name: "마늘 감자 수프", tip: "핸드블렌더로 곱게 갈면 부드러운 식감이 돼요" }
     ],
     source: "USDA FoodData Central · 농촌진흥청 국가표준식품성분 DB"
   },
+
   {
     id: "onion", name: "양파", en: "Onion", emoji: "🧅", category: "채소", season: "봄·여름",
     summary: "케르세틴과 유황 화합물이 풍부한 매운맛 뿌리채소",
@@ -189,14 +208,17 @@ const FOODS = [
     dishes: [
       { name: "양파 장아찌", tip: "식초와 함께 숙성해 매운맛 ↓" },
       { name: "양파 수프", tip: "오래 볶아 단맛을 내되 버터는 적게" },
-      { name: "양파 달걀부침", tip: "채 썬 양파와 달걀로 간단한 단백질 반찬" }
+      { name: "양파 달걀부침", tip: "채 썬 양파와 달걀로 간단한 단백질 반찬" },
+      { name: "양파 볶음밥", tip: "식은밥을 쓰면 밥알이 뭉치지 않아요" },
+      { name: "양파 카레", tip: "카레가루는 불을 줄인 뒤 풀어야 뭉치지 않아요" }
     ],
     source: "USDA FoodData Central · 농촌진흥청 국가표준식품성분 DB"
   },
+
   {
     id: "sweetpotato", name: "고구마", en: "Sweet Potato", emoji: "🍠", category: "채소", season: "가을·겨울",
     summary: "식이섬유와 베타카로틴이 풍부한 구황작물",
-    per100g: { kcal: 86, carbs: 20.1, protein: 1.6, fat: 0.1, fiber: 3.0 },
+    per100g: { kcal: 86, carbs: 20.1, protein: 1.6, fat: 0.1, fiber: 3 },
     micros: [
       { name: "베타카로틴", amount: "8509", unit: "µg" },
       { name: "칼륨", amount: "337", unit: "mg" },
@@ -215,14 +237,17 @@ const FOODS = [
     dishes: [
       { name: "군고구마", tip: "껍질째 구워 식이섬유를 그대로" },
       { name: "고구마 경단", tip: "삶아 으깨 동그랗게 빚어 씹기 쉬운 간식" },
-      { name: "고구마 잔멸치 조림", tip: "멸치와 함께 조려 칼슘·단백질 보충" }
+      { name: "고구마 잔멸치 조림", tip: "멸치와 함께 조려 칼슘·단백질 보충" },
+      { name: "고구마 라떼", tip: "베타카로틴을 음료로 간편하게 챙겨요" },
+      { name: "고구마 치즈구이", tip: "기름을 적게 써서 베타카로틴을 그대로 챙겨요" }
     ],
     source: "USDA FoodData Central · 농촌진흥청 국가표준식품성분 DB"
   },
+
   {
     id: "potato", name: "감자", en: "Potato", emoji: "🥔", category: "채소", season: "여름·가을",
     summary: "칼륨과 비타민 C가 의외로 많은 든든한 탄수화물 식품",
-    per100g: { kcal: 77, carbs: 17.6, protein: 2.0, fat: 0.1, fiber: 2.2 },
+    per100g: { kcal: 77, carbs: 17.6, protein: 2, fat: 0.1, fiber: 2.2 },
     micros: [
       { name: "칼륨", amount: "425", unit: "mg" },
       { name: "비타민 C", amount: "19.7", unit: "mg" },
@@ -241,14 +266,17 @@ const FOODS = [
     dishes: [
       { name: "감자채전", tip: "채 썰어 기름은 얇게 둘러 바삭하게" },
       { name: "감자 샐러드", tip: "마요네즈 대신 그릭요거트로 지방 ↓" },
-      { name: "감자 된장국", tip: "담백하게 끓이고 국물은 적게 먹어요" }
+      { name: "감자 된장국", tip: "담백하게 끓이고 국물은 적게 먹어요" },
+      { name: "감자 수프", tip: "우유·생크림은 약불에서 넣어야 분리되지 않아요" },
+      { name: "감자 그라탕", tip: "육수를 내면 감칠맛과 영양이 더해져요" }
     ],
     source: "USDA FoodData Central · 농촌진흥청 국가표준식품성분 DB"
   },
+
   {
     id: "bellpepper", name: "파프리카", en: "Bell Pepper", emoji: "🫑", category: "채소", season: "여름·가을",
     summary: "비타민 C가 레몬을 넘는 색색의 아삭한 과채",
-    per100g: { kcal: 31, carbs: 6.0, protein: 1.0, fat: 0.3, fiber: 2.1 },
+    per100g: { kcal: 31, carbs: 6, protein: 1, fat: 0.3, fiber: 2.1 },
     micros: [
       { name: "비타민 C", amount: "127.7", unit: "mg" },
       { name: "베타카로틴", amount: "1624", unit: "µg" },
@@ -267,10 +295,13 @@ const FOODS = [
     dishes: [
       { name: "파프리카 달걀볶음", tip: "오일로 볶아 비타민 C·카로티노이드 흡수 ↑" },
       { name: "파프리카 샐러드", tip: "생으로 채 썰어 색별 영양을 그대로" },
-      { name: "파프리카 잡채", tip: "기름에 볶아 당면·채소와 함께" }
+      { name: "파프리카 잡채", tip: "기름에 볶아 당면·채소와 함께" },
+      { name: "파프리카 구이", tip: "기름을 적게 써서 비타민 C을 그대로 챙겨요" },
+      { name: "파프리카 비빔밥", tip: "나물을 색색이 올리면 비타민 C을 고루 챙겨요" }
     ],
     source: "USDA FoodData Central"
   },
+
   {
     id: "cucumber", name: "오이", en: "Cucumber", emoji: "🥒", category: "채소", season: "여름",
     summary: "수분 95%로 수분 보충과 체중 관리에 좋은 아삭한 채소",
@@ -293,14 +324,17 @@ const FOODS = [
     dishes: [
       { name: "오이 무침", tip: "새콤하게 무쳐 수분·칼륨 보충" },
       { name: "오이지", tip: "짠 오이지는 물에 헹궈 나트륨을 줄여요" },
-      { name: "오이 냉국", tip: "차게 끓여 여름철 수분 보충" }
+      { name: "오이 냉국", tip: "차게 끓여 여름철 수분 보충" },
+      { name: "오이 소박이", tip: "유산균이 살아 있게 차갑게 보관해요" },
+      { name: "오이 샐러드", tip: "드레싱은 먹기 직전에 뿌려야 아삭해요" }
     ],
     source: "USDA FoodData Central"
   },
+
   {
     id: "zucchini", name: "애호박", en: "Zucchini", emoji: "🥒", category: "채소", season: "여름·가을",
     summary: "부드럽고 소화가 잘 되는 여름 호박",
-    per100g: { kcal: 17, carbs: 3.1, protein: 1.2, fat: 0.3, fiber: 1.0 },
+    per100g: { kcal: 17, carbs: 3.1, protein: 1.2, fat: 0.3, fiber: 1 },
     micros: [
       { name: "베타카로틴", amount: "120", unit: "µg" },
       { name: "칼륨", amount: "261", unit: "mg" },
@@ -319,10 +353,13 @@ const FOODS = [
     dishes: [
       { name: "애호박전", tip: "얇게 썰어 부쳐 아이 반찬으로" },
       { name: "애호박 된장찌개", tip: "된장과 함께 끓여 베타카로틴·단백질" },
-      { name: "애호박 새우젓볶음", tip: "기름은 적게, 젓갈 간은 소량으로" }
+      { name: "애호박 새우젓볶음", tip: "기름은 적게, 젓갈 간은 소량으로" },
+      { name: "애호박 구이", tip: "에어프라이어를 쓰면 기름을 크게 줄일 수 있어요" },
+      { name: "애호박 볶음밥", tip: "간은 마지막에 간장으로만 살짝 해요" }
     ],
     source: "USDA FoodData Central"
   },
+
   {
     id: "radish", name: "무", en: "Radish", emoji: "🥬", category: "채소", season: "가을·겨울",
     summary: "수분과 소화 효소가 많은 아삭한 뿌리채소",
@@ -345,10 +382,13 @@ const FOODS = [
     dishes: [
       { name: "무국", tip: "무를 볶아 맑게 끓여 소화 편하게" },
       { name: "무생채", tip: "채 썰어 식초·고춧가루로 새콤하게" },
-      { name: "무 막김치", tip: "얇게 썰어 소금은 적게, 바로 무쳐 먹기" }
+      { name: "무 막김치", tip: "얇게 썰어 소금은 적게, 바로 무쳐 먹기" },
+      { name: "무 장아찌", tip: "절임물은 한 번 끓여 식혀야 오래 간답니다" },
+      { name: "무전", tip: "부친 뒤 키친타월로 기름을 빼면 좋아요" }
     ],
     source: "USDA FoodData Central"
   },
+
   {
     id: "soysprout", name: "콩나물", en: "Soybean Sprouts", emoji: "🌱", category: "채소", season: "연중",
     summary: "콩의 영양을 발아로 살린 저열량 고단백 나물",
@@ -371,14 +411,17 @@ const FOODS = [
     dishes: [
       { name: "콩나물국", tip: "끓는 물에 5분 내외, 간은 싱겁게" },
       { name: "콩나물무침", tip: "살짝 데쳐 아삭하게, 기름·소금은 적게" },
-      { name: "콩나물 잡채", tip: "채소·당면과 볶아 식이섬유 보충" }
+      { name: "콩나물 잡채", tip: "채소·당면과 볶아 식이섬유 보충" },
+      { name: "콩나물밥", tip: "밥에 넣으면 엽산을 함께 챙길 수 있어요" },
+      { name: "콩나물 된장국", tip: "끓이면 될수록 구수한 맛이 깊어져요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4('23)"
   },
+
   {
     id: "shiitake", name: "표고버섯", en: "Shiitake Mushroom", emoji: "🍄", category: "채소", season: "봄·가을",
     summary: "감칠맛과 베타글루칸이 풍부한 대표 식용버섯",
-    per100g: { kcal: 22, carbs: 7.4, protein: 2.7, fat: 0.4, fiber: 5.0 },
+    per100g: { kcal: 22, carbs: 7.4, protein: 2.7, fat: 0.4, fiber: 5 },
     micros: [
       { name: "에르고스테롤(비타민 D 전구체)", amount: "풍부", unit: "" },
       { name: "비타민 B2", amount: "0.23", unit: "mg" },
@@ -397,14 +440,17 @@ const FOODS = [
     dishes: [
       { name: "표고버섯 밥", tip: "불린 물로 밥을 지어 구아닐산·향을 살려요" },
       { name: "표고버섯 볶음", tip: "기름에 볶아 식이섬유와 에리타데닌" },
-      { name: "표고버섯 들깨탕", tip: "들깨와 끓여 고소하고 지방산 보충" }
+      { name: "표고버섯 들깨탕", tip: "들깨와 끓여 고소하고 지방산 보충" },
+      { name: "표고버섯전", tip: "초간장 대신 식초를 살짝 써도 맛있어요" },
+      { name: "표고버섯 장조림", tip: "조려도 에르고스테롤(비타민 D 전구체)은 남아 있어요. 짜지 않게 간을" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4('18)"
   },
+
   {
     id: "eggplant", name: "가지", en: "Eggplant", emoji: "🍆", category: "채소", season: "여름·가을",
     summary: "보랏빛 껍질의 안토시아닌과 식이섬유를 담은 여름 채소",
-    per100g: { kcal: 25, carbs: 5.9, protein: 1.0, fat: 0.2, fiber: 3.0 },
+    per100g: { kcal: 25, carbs: 5.9, protein: 1, fat: 0.2, fiber: 3 },
     micros: [
       { name: "나스닌(안토시아닌)", amount: "풍부", unit: "" },
       { name: "칼륨", amount: "229", unit: "mg" },
@@ -423,10 +469,13 @@ const FOODS = [
     dishes: [
       { name: "가지구이", tip: "기름 적게 굽고 간장·들깨로 양념" },
       { name: "가지 밥", tip: "나물처럼 볶아 밥에 비벼 식이섬유" },
-      { name: "가지전", tip: "얇게 썰어 기름은 적게, 부드러운 반찬" }
+      { name: "가지전", tip: "얇게 썰어 기름은 적게, 부드러운 반찬" },
+      { name: "가지 볶음", tip: "기름에 볶으면 지용성 영양소 흡수 ↑" },
+      { name: "가지 덮밥", tip: "간장 양을 줄여도 양파 단맛이 살아나요" }
     ],
     source: "USDA FoodData Central"
   },
+
   {
     id: "perilla", name: "깻잎", en: "Perilla leaf", emoji: "🍃", category: "채소", season: "여름~가을",
     summary: "들깨 향이 진한 잎채소 — 칼슘·베타카로틴·엽산이 풍부",
@@ -450,10 +499,13 @@ const FOODS = [
     dishes: [
       { name: "깻잎 쌈", tip: "생으로 싸 먹어 비타민·베타카로틴 손실 최소화" },
       { name: "깻잎 장아찌", tip: "된장·간장에 절여 오래 두고 밥반찬으로" },
-      { name: "깻잎 두부무침", tip: "두부와 무쳐 칼슘·식물성 단백질 보완" }
+      { name: "깻잎 두부무침", tip: "두부와 무쳐 칼슘·식물성 단백질 보완" },
+      { name: "깻잎 달걀부침", tip: "초간장 대신 식초를 살짝 써도 맛있어요" },
+      { name: "깻잎 주먹밥", tip: "밥에 넣으면 칼슘을 함께 챙길 수 있어요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · USDA FoodData Central"
   },
+
   {
     id: "chives", name: "부추", en: "Chinese chive", emoji: "🌿", category: "채소", season: "봄·여름·가을",
     summary: "알리신 계열 성분과 철·식이섬유가 있는 매콤한 잎채소",
@@ -477,10 +529,13 @@ const FOODS = [
     dishes: [
       { name: "부추 달걀부침", tip: "달걀과 부쳐 철·단백질 보충, 기름은 적게" },
       { name: "부추 겉절이", tip: "생부추를 매콤하게 무쳐 비타민 손실 ↓" },
-      { name: "부추 잡채", tip: "당면·채소와 볶아 식이섬유 보충" }
+      { name: "부추 잡채", tip: "당면·채소와 볶아 식이섬유 보충" },
+      { name: "부추 만두", tip: "만두소에 물기를 빼야 피가 질척하지 않아요" },
+      { name: "부추 무침", tip: "데치는 시간을 짧게 해 영양소 손실을 줄여요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
   },
+
   {
     id: "waterdropwort", name: "미나리", en: "Water dropwort", emoji: "🌱", category: "채소", season: "봄~가을",
     summary: "향긋한 수생 채소 — 간 기능과 숙취 해소에 전통적으로 쓰이는 채소",
@@ -504,14 +559,17 @@ const FOODS = [
     dishes: [
       { name: "미나리전", tip: "생미나리와 달걀물을 부쳐 비타민 손실 ↓" },
       { name: "미나리 삼겹살 구이", tip: "고기와 함께 쌈으로 지방·비타민 균형" },
-      { name: "미나리 국", tip: "멸치·채소와 맑게 끓여 칼륨·수분 보충" }
+      { name: "미나리 국", tip: "멸치·채소와 맑게 끓여 칼륨·수분 보충" },
+      { name: "미나리 무침", tip: "먹기 직전 무쳐 아삭함을 살려요" },
+      { name: "미나리 볶음", tip: "기름에 볶으면 지용성 영양소 흡수 ↑" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4(2016)"
   },
+
   {
     id: "celery", name: "셀러리", en: "Celery", emoji: "🥬", category: "채소", season: "연중",
     summary: "아삭한 식감과 칼륨·비타민 K가 있는 저칼로리 줄기 채소",
-    per100g: { kcal: 14, carbs: 3.0, protein: 0.7, fat: 0.2, fiber: 1.6 },
+    per100g: { kcal: 14, carbs: 3, protein: 0.7, fat: 0.2, fiber: 1.6 },
     micros: [
       { name: "비타민 K", amount: "29.3", unit: "µg" },
       { name: "칼륨", amount: "260", unit: "mg" },
@@ -531,10 +589,13 @@ const FOODS = [
     dishes: [
       { name: "셀러리 스틱", tip: "생으로 아삭하게 씹어 비타민 K·식이섬유 그대로" },
       { name: "셀러리 달걀 볶음", tip: "달걀과 함께 볶아 단백질·식이섬유 보충" },
-      { name: "셀러리 주스", tip: "사과·오이와 갈아 칼륨·수분 보충" }
+      { name: "셀러리 주스", tip: "사과·오이와 갈아 칼륨·수분 보충" },
+      { name: "셀러리 수프", tip: "핸드블렌더로 곱게 갈면 부드러운 식감이 돼요" },
+      { name: "셀러리 피클", tip: "간이 짜면 물에 헹구거나 채소를 더해요" }
     ],
     source: "USDA FoodData Central · 농촌진흥청 국가표준식품성분 DB"
   },
+
   {
     id: "beet", name: "비트", en: "Beet", emoji: "🍠", category: "채소", season: "봄·가을·겨울",
     summary: "보랏빛 베타인·질산염이 풍부해 혈류와 혈압 관리에 도움",
@@ -558,10 +619,13 @@ const FOODS = [
     dishes: [
       { name: "비트 겉절이", tip: "얇게 썰어 식초에 무쳐 비타민 손실 ↓" },
       { name: "비트 주스", tip: "사과·당근과 갈아 질산염·베타인 보충" },
-      { name: "비트 구이", tip: "오븐에 구워 올리브유·후추로 단맛 살리기" }
+      { name: "비트 구이", tip: "오븐에 구워 올리브유·후추로 단맛 살리기" },
+      { name: "비트 수프", tip: "우유·생크림은 약불에서 넣어야 분리되지 않아요" },
+      { name: "비트 샐러드", tip: "드레싱은 먹기 직전에 뿌려야 아삭해요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4('18)"
   },
+
   {
     id: "bokchoy", name: "청경채", en: "Bok choy", emoji: "🥗", category: "채소", season: "연중",
     summary: "아삭한 잎줄기 — 칼슘·비타민 C·비타민 K가 균형 잡힌 채소",
@@ -585,10 +649,13 @@ const FOODS = [
     dishes: [
       { name: "청경채 된장국", tip: "끓는 물에 짧게 넣어 비타민 C·칼슘 보존" },
       { name: "청경채 굴소스 볶음", tip: "센 불에 1~2분 볶아 아삭한 식감 살리기" },
-      { name: "청경채 두부무침", tip: "두부·들깨와 무쳐 칼슘 보충" }
+      { name: "청경채 두부무침", tip: "두부·들깨와 무쳐 칼슘 보충" },
+      { name: "청경채 겉절이", tip: "바로 먹으면 겉절이, 익히면 익은김치가 돼요" },
+      { name: "청경채 우동", tip: "면은 삶은 뒤 찬물에 헹궈 아삭함을 살려요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4('14)"
   },
+
   {
     id: "kale", name: "케일", en: "Kale", emoji: "🥦", category: "채소", season: "봄·가을·겨울",
     summary: "짙은 잎채소 — 비타민 K·C·칼슘과 루테인이 풍부한 슈퍼푸드",
@@ -612,14 +679,17 @@ const FOODS = [
     dishes: [
       { name: "케일 스무디", tip: "사과·바나나와 갈아 생으로 비타민 C·K" },
       { name: "케일칩", tip: "오븐에 바삭하게 구워 기름·소금 적게" },
-      { name: "케일 달걀 볶음", tip: "올리브유에 볶아 지용성 비타민 흡수 ↑" }
+      { name: "케일 달걀 볶음", tip: "올리브유에 볶아 지용성 비타민 흡수 ↑" },
+      { name: "케일 샐러드", tip: "생으로 먹어 비타민 K 손실이 적어요" },
+      { name: "케일 볶음밥", tip: "간은 마지막에 간장으로만 살짝 해요" }
     ],
     source: "USDA FoodData Central · 농촌진흥청 국가표준식품성분 DB"
   },
+
   {
     id: "cauliflower", name: "콜리플라워", en: "Cauliflower", emoji: "🍥", category: "채소", season: "가을·겨울",
     summary: "저칼로리 십자화과 채소 — 비타민 C와 식이섬유가 풍부",
-    per100g: { kcal: 27, carbs: 5.2, protein: 3.0, fat: 0.1, fiber: 2.9 },
+    per100g: { kcal: 27, carbs: 5.2, protein: 3, fat: 0.1, fiber: 2.9 },
     micros: [
       { name: "비타민 C", amount: "81", unit: "mg" },
       { name: "칼륨", amount: "410", unit: "mg" },
@@ -639,10 +709,13 @@ const FOODS = [
     dishes: [
       { name: "콜리플라워 수프", tip: "삶아 갈아 크림 대신 두유로 담백하게" },
       { name: "콜리플라워 볶음밥", tip: "밥 대신 잘게 잘라 볶아 탄수화물 ↓" },
-      { name: "콜리플라워 피클", tip: "식초에 절여 아삭한 반찬으로" }
+      { name: "콜리플라워 피클", tip: "식초에 절여 아삭한 반찬으로" },
+      { name: "콜리플라워 구이", tip: "에어프라이어를 쓰면 기름을 크게 줄일 수 있어요" },
+      { name: "콜리플라워 커리", tip: "채소를 먼저 볶으면 단맛이 살아나요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · 일본 식품표준성분표(八訂)"
   },
+
   {
     id: "lotusroot", name: "연근", en: "Lotus root", emoji: "🪷", category: "채소", season: "가을·겨울",
     summary: "아삭한 뿌리채소 — 비타민 C·칼륨·식이섬유와 점성 성분",
@@ -666,10 +739,13 @@ const FOODS = [
     dishes: [
       { name: "연근 조림", tip: "간장·설탕을 적게 넣어 쫀득하게" },
       { name: "연근 데쳐 초무침", tip: "1~2분 데쳐 식초에 무쳐 비타민 C 보존" },
-      { name: "연근 튀김", tip: "얇게 썰어 기름은 적게, 바삭한 간식" }
+      { name: "연근 튀김", tip: "얇게 썰어 기름은 적게, 바삭한 간식" },
+      { name: "연근 칩", tip: "먹기 좋은 크기로 나눠 보관해요" },
+      { name: "연근전", tip: "부친 뒤 키친타월로 기름을 빼면 좋아요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4('15)"
   },
+
   {
     id: "burdock", name: "우엉", en: "Burdock root", emoji: "🥔", category: "채소", season: "가을·겨울",
     summary: "이눌린·식이섬유가 풍부한 뿌리채소 — 장 건강과 혈당 관리에 도움",
@@ -693,10 +769,13 @@ const FOODS = [
     dishes: [
       { name: "우엉 조림", tip: "얇게 채 썰어 간장에 조려 식이섬유 챙기기" },
       { name: "우엉 차", tip: "얇게 말려 끓여 카페인 없이 수분·칼륨 보충" },
-      { name: "우엉 잡채", tip: "당근·버섯과 볶아 식이섬유 풍부한 반찬" }
+      { name: "우엉 잡채", tip: "당근·버섯과 볶아 식이섬유 풍부한 반찬" },
+      { name: "우엉 튀김", tip: "키친타월에 올려 기름을 충분히 빼요" },
+      { name: "우엉 샐러드", tip: "드레싱은 먹기 직전에 뿌려야 아삭해요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4('15)"
   },
+
   {
     id: "mungbeansprout", name: "숙주나물", en: "Mung bean sprouts", emoji: "🌱", category: "채소", season: "연중",
     summary: "아삭하고 가벼운 나물 — 수분·식이섬유와 부족하기 쉬운 엽산",
@@ -720,10 +799,13 @@ const FOODS = [
     dishes: [
       { name: "숙주나물무침", tip: "끓는 물에 1~2분 데쳐 참기름·소금으로" },
       { name: "숙주국", tip: "된장·멸치 육수에 마지막에 넣어 아삭하게" },
-      { name: "숙주 잡채", tip: "고기·채소와 볶아 단백질·식이섬유 보충" }
+      { name: "숙주 잡채", tip: "고기·채소와 볶아 단백질·식이섬유 보충" },
+      { name: "숙주 볶음", tip: "간은 마지막에 해야 수분이 덜 생겨요" },
+      { name: "숙주 덮밥", tip: "국물이 자작할 때 불을 꺼야 밥이 불지 않아요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4('14)"
   },
+
   {
     id: "asparagus", name: "아스파라거스", en: "Asparagus", emoji: "🌿", category: "채소", season: "봄",
     summary: "봄철 녹색 순 — 엽산·비타민 K·아스파라긴이 있는 고급 채소",
@@ -747,10 +829,13 @@ const FOODS = [
     dishes: [
       { name: "아스파라거스 구이", tip: "올리브유·소금으로 살짝 구워 영양 보존" },
       { name: "아스파라거스 베이컨말이", tip: "얇게 말아 팬 구이, 기름은 적게" },
-      { name: "아스파라거스 냉채", tip: "데쳐 식초·겨자 드레싱으로" }
+      { name: "아스파라거스 냉채", tip: "데쳐 식초·겨자 드레싱으로" },
+      { name: "아스파라거스 수프", tip: "핸드블렌더로 곱게 갈면 부드러운 식감이 돼요" },
+      { name: "아스파라거스 달걀말이", tip: "칼에 참기름을 발라 썰면 깔끔해요" }
     ],
     source: "일본 식품표준성분표(八訂) · 농촌진흥청 국가표준식품성분 DB"
   },
+
   {
     id: "greenonion", name: "대파", en: "Green Onion", emoji: "🌿", category: "채소", season: "연중",
     summary: "알리신과 비타민 K가 풍부한 국민 향신 채소",
@@ -774,14 +859,17 @@ const FOODS = [
     dishes: [
       { name: "대파 소고기국", tip: "대파를 듬뿍 넣어 맑고 향긋한 국" },
       { name: "대파 제육볶음", tip: "대파와 고추장 양념으로 매콤하게 볶아요" },
-      { name: "대파 달걀말이", tip: "대파의 향과 달걀 단백질을 함께" }
+      { name: "대파 달걀말이", tip: "대파의 향과 달걀 단백질을 함께" },
+      { name: "대파전", tip: "부친 뒤 키친타월로 기름을 빼면 좋아요" },
+      { name: "대파 해물찌개", tip: "비타민 K을 함께 챙기는 보양 한 그릇이에요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · USDA FoodData Central"
   },
+
   {
     id: "scallion", name: "쪽파", en: "Scallion", emoji: "🌿", category: "채소", season: "연중",
     summary: "향긋한 잎과 흰 뿌리가 매력적인 실파",
-    per100g: { kcal: 27, carbs: 4.8, protein: 2.1, fat: 0.3, fiber: 2.0 },
+    per100g: { kcal: 27, carbs: 4.8, protein: 2.1, fat: 0.3, fiber: 2 },
     micros: [
       { name: "비타민 C", amount: "25", unit: "mg" },
       { name: "칼륨", amount: "250", unit: "mg" },
@@ -801,10 +889,13 @@ const FOODS = [
     dishes: [
       { name: "쪽파 무침", tip: "새콤달콤한 양념에 아삭하게 무쳐요" },
       { name: "쪽파 달걀전", tip: "쪽파를 듬뿍 넣어 노릇하게 부쳐요" },
-      { name: "쪽파 겉절이", tip: "매콤새콤한 겉절이로 밥에 곁들여요" }
+      { name: "쪽파 겉절이", tip: "매콤새콤한 겉절이로 밥에 곁들여요" },
+      { name: "쪽파 김치", tip: "바로 먹으면 겉절이, 익히면 익은김치가 돼요" },
+      { name: "쪽파 장아찌", tip: "간이 짜면 물에 헹구거나 채소를 더해요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · USDA FoodData Central"
   },
+
   {
     id: "cheongyangpepper", name: "청양고추", en: "Cheongyang Pepper", emoji: "🌶️", category: "채소", season: "여름·가을",
     summary: "캡사이신과 비타민 C가 풍부한 매운 고추",
@@ -828,10 +919,13 @@ const FOODS = [
     dishes: [
       { name: "청양고추 장아찌", tip: "간장 양념에 절여 오래 두고 먹는 반찬" },
       { name: "청양고추 멸치볶음", tip: "매콤달콤하게 볶아 밥반찬으로" },
-      { name: "청양고추 매콤찜닭", tip: "청양고추로 맛을 낸 매콤한 찜닭" }
+      { name: "청양고추 매콤찜닭", tip: "청양고추로 맛을 낸 매콤한 찜닭" },
+      { name: "청양고추 피클", tip: "절임물은 한 번 끓여 식혀야 오래 간답니다" },
+      { name: "청양고추 어묵볶음", tip: "간은 마지막에 해야 수분이 덜 생겨요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · USDA FoodData Central"
   },
+
   {
     id: "napacabbage", name: "배추", en: "Napa Cabbage", emoji: "🥬", category: "채소", season: "가을·겨울",
     summary: "수분과 식이섬유가 풍부한 겨울 대표 채소",
@@ -855,10 +949,13 @@ const FOODS = [
     dishes: [
       { name: "배추 겉절이", tip: "양념을 가볍게 해 아삭하게 무쳐요" },
       { name: "배추 된장국", tip: "된장 국물에 배추를 넣어 구수하게" },
-      { name: "배추 전", tip: "배추와 부침가루로 담백하게 부쳐요" }
+      { name: "배추 전", tip: "배추와 부침가루로 담백하게 부쳐요" },
+      { name: "배추 김치", tip: "유산균이 살아 있게 차갑게 보관해요" },
+      { name: "배추 만두", tip: "남은 만두는 냉동 보관해 두고 삶아 먹어요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · USDA FoodData Central"
   },
+
   {
     id: "babycabbage", name: "알배추", en: "Baby Napa Cabbage", emoji: "🥬", category: "채소", season: "가을·겨울",
     summary: "잎이 연하고 단단해 겉절이에 좋은 알배추",
@@ -882,10 +979,13 @@ const FOODS = [
     dishes: [
       { name: "알배추 겉절이", tip: "알배추의 아삭함을 살린 새콤한 겉절이" },
       { name: "알배추 돼지불고기쌈", tip: "구운 돼지고기를 알배추에 싸 먹어요" },
-      { name: "알배추 초무침", tip: "식초와 꿀로 상큼하게 무쳐요" }
+      { name: "알배추 초무침", tip: "식초와 꿀로 상큼하게 무쳐요" },
+      { name: "알배추 샐러드", tip: "생으로 먹어 비타민 C 손실이 적어요" },
+      { name: "알배추 피클", tip: "절임물은 한 번 끓여 식혀야 오래 간답니다" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · USDA FoodData Central"
   },
+
   {
     id: "lettuce", name: "상추", en: "Lettuce", emoji: "🥬", category: "채소", season: "봄·여름",
     summary: "락투카리움과 베타카로틴이 들어 있는 쌈 채소",
@@ -909,10 +1009,13 @@ const FOODS = [
     dishes: [
       { name: "상추 겉절이", tip: "매콤새콤하게 무쳐 고기와 곁들여요" },
       { name: "상추 쌈밥", tip: "된장 소스와 상추로 만드는 쌈밥" },
-      { name: "상추 참깨무침", tip: "고소한 참깨 양념으로 담백하게" }
+      { name: "상추 참깨무침", tip: "고소한 참깨 양념으로 담백하게" },
+      { name: "상추 샐러드", tip: "드레싱은 먹기 직전에 뿌려야 아삭해요" },
+      { name: "상추 비빔밥", tip: "참기름을 살짝 두르면 고소해져요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · USDA FoodData Central"
   },
+
   {
     id: "sweetpumpkin", name: "단호박", en: "Sweet Pumpkin", emoji: "🎃", category: "채소", season: "가을·겨울",
     summary: "베타카로틴이 풍부하고 단맛이 좋은 단호박",
@@ -936,10 +1039,13 @@ const FOODS = [
     dishes: [
       { name: "단호박 찜", tip: "껍질째 쪄서 단맛을 그대로 즐겨요" },
       { name: "단호박 크림스프", tip: "두유로 부드럽게 만든 크림스프" },
-      { name: "단호박 샐러드", tip: "채소와 함께 가볍게 버무려요" }
+      { name: "단호박 샐러드", tip: "채소와 함께 가볍게 버무려요" },
+      { name: "단호박 구이", tip: "기름을 적게 써서 베타카로틴을 그대로 챙겨요" },
+      { name: "단호박 라떼", tip: "베타카로틴을 음료로 간편하게 챙겨요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · USDA FoodData Central"
   },
+
   {
     id: "maturepumpkin", name: "늙은호박", en: "Mature Pumpkin", emoji: "🎃", category: "채소", season: "가을·겨울",
     summary: "베타카로틴과 식이섬유가 풍부한 늙은호박",
@@ -963,14 +1069,17 @@ const FOODS = [
     dishes: [
       { name: "늙은호박죽", tip: "삶아 으깬 호박에 찹쌀을 넣어 끓인 죽" },
       { name: "늙은호박 부침", tip: "삶은 호박을 반죽에 섞어 노릇하게 부쳐요" },
-      { name: "늙은호박 조림", tip: "간장 양념으로 밥반찬에 좋게 조려요" }
+      { name: "늙은호박 조림", tip: "간장 양념으로 밥반찬에 좋게 조려요" },
+      { name: "늙은호박 수프", tip: "우유·생크림은 약불에서 넣어야 분리되지 않아요" },
+      { name: "늙은호박 차", tip: "꿀·설탕 양을 줄이면 담백하게 마실 수 있어요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
   },
+
   {
     id: "corn", name: "옥수수", en: "Corn", emoji: "🌽", category: "채소", season: "여름·가을",
     summary: "루테인과 식이섬유가 풍부한 알곡 채소",
-    per100g: { kcal: 86, carbs: 19.0, protein: 3.2, fat: 1.2, fiber: 2.7 },
+    per100g: { kcal: 86, carbs: 19, protein: 3.2, fat: 1.2, fiber: 2.7 },
     micros: [
       { name: "루테인·제아잔틴", amount: "300", unit: "µg" },
       { name: "식이섬유", amount: "2.7", unit: "g" },
@@ -990,10 +1099,13 @@ const FOODS = [
     dishes: [
       { name: "찐옥수수", tip: "그대로 쪄서 알맹이의 단맛을 살려요" },
       { name: "옥수수 콘치즈", tip: "옥수수와 치즈로 고소한 반찬" },
-      { name: "옥수수 버터밥", tip: "옥수수와 버터로 고소한 한 그릇" }
+      { name: "옥수수 버터밥", tip: "옥수수와 버터로 고소한 한 그릇" },
+      { name: "옥수수 수프", tip: "우유·생크림은 약불에서 넣어야 분리되지 않아요" },
+      { name: "옥수수전", tip: "초간장 대신 식초를 살짝 써도 맛있어요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · USDA FoodData Central"
   },
+
   {
     id: "kohlrabi", name: "콜라비", en: "Kohlrabi", emoji: "🥬", category: "채소", season: "봄·가을",
     summary: "비타민 C가 풍부하고 아삭한 구근 채소",
@@ -1017,10 +1129,13 @@ const FOODS = [
     dishes: [
       { name: "콜라비 샐러드", tip: "얇게 썰어 아삭하게 즐기는 샐러드" },
       { name: "콜라비 피클", tip: "식초물에 절여 아삭한 반찬" },
-      { name: "콜라비 볶음", tip: "채 썰어 고소하게 볶는 밥반찬" }
+      { name: "콜라비 볶음", tip: "채 썰어 고소하게 볶는 밥반찬" },
+      { name: "콜라비 구이", tip: "에어프라이어를 쓰면 기름을 크게 줄일 수 있어요" },
+      { name: "콜라비 무침", tip: "데치는 시간을 짧게 해 영양소 손실을 줄여요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · USDA FoodData Central"
   },
+
   {
     id: "enokimushroom", name: "팽이버섯", en: "Enoki Mushroom", emoji: "🍄", category: "채소", season: "연중",
     summary: "베타글루칸과 식이섬유가 풍부한 가는 버섯",
@@ -1044,10 +1159,13 @@ const FOODS = [
     dishes: [
       { name: "팽이버섯 국", tip: "맑은 국물에 팽이버섯을 듬뿍 넣어요" },
       { name: "팽이버섯 전", tip: "버섯을 곁들여 부쳐낸 노릇한 전" },
-      { name: "팽이버섯 버터구이", tip: "버터에 구워 고소한 버섯 구이" }
+      { name: "팽이버섯 버터구이", tip: "버터에 구워 고소한 버섯 구이" },
+      { name: "팽이버섯 무침", tip: "참기름과 함께 먹으면 흡수율이 올라가요" },
+      { name: "팽이버섯 베이컨말이", tip: "김발로 단단히 말아야 썰 때 풀리지 않아요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
   },
+
   {
     id: "kingoystermushroom", name: "새송이버섯", en: "King Oyster Mushroom", emoji: "🍄", category: "채소", season: "연중",
     summary: "쫄깃한 식감과 베타글루칸이 매력인 버섯",
@@ -1071,10 +1189,13 @@ const FOODS = [
     dishes: [
       { name: "새송이버섯 구이", tip: "두툼하게 썰어 노릇하게 구워요" },
       { name: "새송이버섯 밥", tip: "버섯과 간장으로 밥솥에 지은 밥" },
-      { name: "새송이버섯 볶음", tip: "간장 양념으로 고소하게 볶아요" }
+      { name: "새송이버섯 볶음", tip: "간장 양념으로 고소하게 볶아요" },
+      { name: "새송이버섯 스테이크", tip: "굽고 나서 2분 쉬면 베타글루칸·육즙이 살아나요" },
+      { name: "새송이버섯 파스타", tip: "면은 삶은 뒤 찬물에 헹궈 아삭함을 살려요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
   },
+
   {
     id: "oystermushroom", name: "느타리버섯", en: "Oyster Mushroom", emoji: "🍄", category: "채소", season: "연중",
     summary: "부드러운 식감과 베타글루칸이 풍부한 느타리",
@@ -1098,14 +1219,17 @@ const FOODS = [
     dishes: [
       { name: "느타리버섯 된장국", tip: "된장 국물에 버섯을 넣어 구수하게" },
       { name: "느타리버섯 무침", tip: "삶은 버섯을 고소하게 무쳐요" },
-      { name: "느타리버섯전", tip: "버섯과 쪽파를 넣어 노릇하게 부쳐요" }
+      { name: "느타리버섯전", tip: "버섯과 쪽파를 넣어 노릇하게 부쳐요" },
+      { name: "느타리버섯 볶음", tip: "기름에 볶으면 지용성 영양소 흡수 ↑" },
+      { name: "느타리버섯 덮밥", tip: "국물이 자작할 때 불을 꺼야 밥이 불지 않아요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
   },
+
   {
     id: "buttonmushroom", name: "양송이버섯", en: "Button Mushroom", emoji: "🍄", category: "채소", season: "연중",
     summary: "비타민 B2와 단백질이 들어 있는 서양식 버섯",
-    per100g: { kcal: 24, carbs: 3.3, protein: 3.1, fat: 0.3, fiber: 1.0 },
+    per100g: { kcal: 24, carbs: 3.3, protein: 3.1, fat: 0.3, fiber: 1 },
     micros: [
       { name: "판토텐산", amount: "1.5", unit: "mg" },
       { name: "셀레늄", amount: "12", unit: "µg" },
@@ -1125,14 +1249,17 @@ const FOODS = [
     dishes: [
       { name: "양송이버섯 스테이크", tip: "버터에 구워 고소한 버섯 스테이크" },
       { name: "양송이버섯 크림수프", tip: "우유와 버섯으로 부드럽게 끓여요" },
-      { name: "양송이버섯 달걀볶음", tip: "버섯과 달걀을 함께 볶아 부드럽게" }
+      { name: "양송이버섯 달걀볶음", tip: "버섯과 달걀을 함께 볶아 부드럽게" },
+      { name: "양송이버섯 파스타", tip: "면은 삶은 뒤 찬물에 헹궈 아삭함을 살려요" },
+      { name: "양송이버섯 그라탕", tip: "육수를 내면 감칠맛과 영양이 더해져요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · USDA FoodData Central"
   },
+
   {
     id: "woodearmushroom", name: "목이버섯", en: "Wood Ear Mushroom", emoji: "🍄", category: "채소", season: "연중",
     summary: "식이섬유와 뮤코다당류가 풍부한 쫄깃한 버섯",
-    per100g: { kcal: 25, carbs: 6.0, protein: 1.5, fat: 0.2, fiber: 2.6 },
+    per100g: { kcal: 25, carbs: 6, protein: 1.5, fat: 0.2, fiber: 2.6 },
     micros: [
       { name: "식이섬유", amount: "2.6", unit: "g" },
       { name: "철", amount: "2.0", unit: "mg" },
@@ -1152,14 +1279,17 @@ const FOODS = [
     dishes: [
       { name: "목이버섯 초무침", tip: "새콤한 초장에 버섯과 오이를 버무려요" },
       { name: "목이버섯 잡채", tip: "쫄깃한 목이버섯과 채소로 만든 잡채" },
-      { name: "목이버섯 달걀볶음", tip: "식감이 살아 있는 달걀 볶음" }
+      { name: "목이버섯 달걀볶음", tip: "식감이 살아 있는 달걀 볶음" },
+      { name: "목이버섯 냉채", tip: "드레싱은 먹기 직전에 뿌려야 아삭해요" },
+      { name: "목이버섯 만두", tip: "남은 만두는 냉동 보관해 두고 삶아 먹어요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
   },
+
   {
     id: "bellflowerroot", name: "도라지", en: "Bellflower Root", emoji: "🌱", category: "채소", season: "봄·가을",
     summary: "사포닌이 풍부한 기관지 보양 뿌리채소",
-    per100g: { kcal: 43, carbs: 10.0, protein: 1.0, fat: 0.1, fiber: 3.0 },
+    per100g: { kcal: 43, carbs: 10, protein: 1, fat: 0.1, fiber: 3 },
     micros: [
       { name: "사포닌", amount: "풍부", unit: "" },
       { name: "칼륨", amount: "300", unit: "mg" },
@@ -1179,10 +1309,13 @@ const FOODS = [
     dishes: [
       { name: "도라지 무침", tip: "생도라지를 매콤새콤하게 무쳐요" },
       { name: "도라지 튀김", tip: "튀김옷 입혀 바삭하게 부쳐요" },
-      { name: "도라지 배숙", tip: "도라지와 배를 끓인 달콤한 차" }
+      { name: "도라지 배숙", tip: "도라지와 배를 끓인 달콤한 차" },
+      { name: "도라지청", tip: "설탕 양을 줄이면 냉장 보관 기간이 짧아져요" },
+      { name: "도라지전", tip: "기름은 얇게, 반죽은 얇게 부쳐야 담백해요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
   },
+
   {
     id: "deodeok", name: "더덕", en: "Deodeok", emoji: "🌱", category: "채소", season: "봄·가을",
     summary: "사포닌 향이 진한 산채 뿌리",
@@ -1206,14 +1339,17 @@ const FOODS = [
     dishes: [
       { name: "더덕 구이", tip: "고추장 양념을 발라 구운 향긋한 구이" },
       { name: "더덕 무침", tip: "매콤새콤한 양념으로 아삭하게 무쳐요" },
-      { name: "더덕 튀김", tip: "바삭하게 튀긴 더덕으로 아이 반찬에 인기" }
+      { name: "더덕 튀김", tip: "바삭하게 튀긴 더덕으로 아이 반찬에 인기" },
+      { name: "더덕 장아찌", tip: "간이 짜면 물에 헹구거나 채소를 더해요" },
+      { name: "더덕전", tip: "초간장 대신 식초를 살짝 써도 맛있어요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
   },
+
   {
     id: "bracken", name: "고사리", en: "Bracken", emoji: "🌿", category: "채소", season: "봄·여름",
     summary: "철분과 식이섬유가 풍부한 봄나물",
-    per100g: { kcal: 37, carbs: 6.5, protein: 3.3, fat: 0.4, fiber: 4.0 },
+    per100g: { kcal: 37, carbs: 6.5, protein: 3.3, fat: 0.4, fiber: 4 },
     micros: [
       { name: "철", amount: "3.0", unit: "mg" },
       { name: "식이섬유", amount: "4.0", unit: "g" },
@@ -1233,10 +1369,13 @@ const FOODS = [
     dishes: [
       { name: "고사리 나물", tip: "삶아 물에 담근 고사리를 간장에 무쳐요" },
       { name: "고사리 된장국", tip: "된장 국물에 고사리를 넣어 구수하게" },
-      { name: "고사리 볶음", tip: "채소와 함께 볶아 밥반찬으로 좋아요" }
+      { name: "고사리 볶음", tip: "채소와 함께 볶아 밥반찬으로 좋아요" },
+      { name: "고사리 잡채", tip: "철 손실을 줄이려 센 불에 짧게 볶아요" },
+      { name: "고사리 들깨탕", tip: "국물은 1~2그릇 정도로 조절해요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
   },
+
   {
     id: "chwinamul", name: "취나물", en: "Aster Scaber", emoji: "🌿", category: "채소", season: "봄·가을",
     summary: "베타카로틴과 칼슘이 풍부한 향긋한 나물",
@@ -1260,14 +1399,17 @@ const FOODS = [
     dishes: [
       { name: "취나물 밥", tip: "데친 취나물을 넣어 지은 향긋한 밥" },
       { name: "취나물 무침", tip: "고소한 들기름에 무치는 봄나물" },
-      { name: "취나물 된장국", tip: "된장 국물에 향긋한 취나물을 넣어요" }
+      { name: "취나물 된장국", tip: "된장 국물에 향긋한 취나물을 넣어요" },
+      { name: "취나물전", tip: "초간장 대신 식초를 살짝 써도 맛있어요" },
+      { name: "취나물 비빔밥", tip: "나물을 색색이 올리면 비타민 A을 고루 챙겨요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
   },
+
   {
     id: "shepherdspurse", name: "냉이", en: "Shepherd's Purse", emoji: "🌿", category: "채소", season: "봄",
     summary: "비타민 A·C와 칼슘이 풍부한 봄나물",
-    per100g: { kcal: 34, carbs: 5.5, protein: 3.0, fat: 0.4, fiber: 2.8 },
+    per100g: { kcal: 34, carbs: 5.5, protein: 3, fat: 0.4, fiber: 2.8 },
     micros: [
       { name: "비타민 A", amount: "350", unit: "µg RAE" },
       { name: "칼슘", amount: "130", unit: "mg" },
@@ -1287,10 +1429,13 @@ const FOODS = [
     dishes: [
       { name: "냉이 된장국", tip: "봄철 대표 국 — 된장에 냉이 향이 살아요" },
       { name: "냉이 달걀전", tip: "냉이를 달걀물에 부쳐 노릇하게" },
-      { name: "냉이 나물", tip: "데친 냉이를 고소하게 무쳐요" }
+      { name: "냉이 나물", tip: "데친 냉이를 고소하게 무쳐요" },
+      { name: "냉이 만두", tip: "남은 만두는 냉동 보관해 두고 삶아 먹어요" },
+      { name: "냉이 칼국수", tip: "면수로 농도를 맞추면 소스가 잘 붙어요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
   },
+
   {
     id: "wildchive", name: "달래", en: "Wild Chive", emoji: "🌿", category: "채소", season: "봄",
     summary: "향미 성분이 풍부해 입맛을 돋우는 봄나물",
@@ -1314,10 +1459,13 @@ const FOODS = [
     dishes: [
       { name: "달래 된장무침", tip: "된장 양념에 달래를 버무린 봄 반찬" },
       { name: "달래 달걀부침", tip: "달래의 향과 달걀을 함께 부쳐요" },
-      { name: "달래 겉절이", tip: "매콤새콤하게 무쳐 밥에 곁들여요" }
+      { name: "달래 겉절이", tip: "매콤새콤하게 무쳐 밥에 곁들여요" },
+      { name: "달래 장아찌", tip: "소독한 병에 담아야 오래 보관할 수 있어요" },
+      { name: "달래 국", tip: "비타민 C이 국물에 우러나요. 간은 싱겁게" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
   },
+
   {
     id: "mugwort", name: "쑥", en: "Mugwort", emoji: "🌿", category: "채소", season: "봄",
     summary: "비타민 A와 칼슘·철분이 풍부한 봄 쑥",
@@ -1341,10 +1489,13 @@ const FOODS = [
     dishes: [
       { name: "쑥 된장국", tip: "향긋한 쑥을 된장 국물에 넣어 끓여요" },
       { name: "쑥 떡", tip: "쑥을 넣어 쫄깃하게 찐 떡" },
-      { name: "쑥 달걀말이", tip: "쑥을 다져 달걀말이에 넣어요" }
+      { name: "쑥 달걀말이", tip: "쑥을 다져 달걀말이에 넣어요" },
+      { name: "쑥 라떼", tip: "꿀·설탕 양을 줄이면 담백하게 마실 수 있어요" },
+      { name: "쑥전", tip: "기름은 얇게, 반죽은 얇게 부쳐야 담백해요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
   },
+
   {
     id: "youngradish", name: "열무", en: "Young Radish", emoji: "🥬", category: "채소", season: "봄·여름",
     summary: "수분과 비타민 C가 많아 시원한 여름 채소",
@@ -1368,10 +1519,13 @@ const FOODS = [
     dishes: [
       { name: "열무김치", tip: "여름에 시원하게 담그는 물김치" },
       { name: "열무된장국", tip: "된장 국물에 열무를 넣어 시원하게" },
-      { name: "열무비빔밥", tip: "열무김치와 밥을 비벼 먹는 여름 한 그릇" }
+      { name: "열무비빔밥", tip: "열무김치와 밥을 비벼 먹는 여름 한 그릇" },
+      { name: "열무 냉국수", tip: "비타민 C을 면과 함께 한 그릇에 챙겨요" },
+      { name: "열무 된장찌개", tip: "국물 양을 조절하면 나트륨을 줄일 수 있어요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
   },
+
   {
     id: "springcabbage", name: "봄동", en: "Spring Cabbage", emoji: "🥬", category: "채소", season: "겨울·봄",
     summary: "겨울을 이겨낸 단맛과 비타민 C가 풍부한 봄동",
@@ -1395,10 +1549,13 @@ const FOODS = [
     dishes: [
       { name: "봄동 겉절이", tip: "단맛이 있는 봄동을 아삭하게 무쳐요" },
       { name: "봄동 된장국", tip: "봄동을 넣어 구수한 된장국" },
-      { name: "봄동 비빔밥", tip: "봄동 겉절이와 밥을 비벼 먹어요" }
+      { name: "봄동 비빔밥", tip: "봄동 겉절이와 밥을 비벼 먹어요" },
+      { name: "봄동 김치", tip: "바로 먹으면 겉절이, 익히면 익은김치가 돼요" },
+      { name: "봄동 쌈밥", tip: "쌈장은 조금만 얹어 나트륨을 줄여요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
   },
+
   {
     id: "mallow", name: "아욱", en: "Mallow", emoji: "🌿", category: "채소", season: "봄·가을",
     summary: "칼슘과 점질 성분이 풍부해 국으로 좋은 아욱",
@@ -1422,10 +1579,13 @@ const FOODS = [
     dishes: [
       { name: "아욱 된장국", tip: "점질 성분이 살아 있는 구수한 된장국" },
       { name: "아욱 무침", tip: "데친 아욱을 고소하게 무쳐요" },
-      { name: "아욱 수제비", tip: "아욱을 넣어 끓인 담백한 수제비" }
+      { name: "아욱 수제비", tip: "아욱을 넣어 끓인 담백한 수제비" },
+      { name: "아욱죽", tip: "저어 가며 끓이면 바닥이 눌지 않아요" },
+      { name: "아욱 된장찌개", tip: "칼슘을 함께 챙기는 보양 한 그릇이에요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
   },
+
   {
     id: "swisschard", name: "근대", en: "Swiss Chard", emoji: "🥬", category: "채소", season: "봄·가을",
     summary: "비타민 K와 베타카로틴이 풍부한 잎채소",
@@ -1449,10 +1609,13 @@ const FOODS = [
     dishes: [
       { name: "근대 된장국", tip: "근대를 넣어 구수하게 끓인 된장국" },
       { name: "근대 나물", tip: "데쳐서 고소하게 무치는 기본 나물" },
-      { name: "근대 달걀말이", tip: "근대를 다져 달걀말이에 넣어요" }
+      { name: "근대 달걀말이", tip: "근대를 다져 달걀말이에 넣어요" },
+      { name: "근대 쌈밥", tip: "채소 양을 늘리면 포만감이 오래가요" },
+      { name: "근대 볶음", tip: "기름에 볶으면 지용성 영양소 흡수 ↑" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
   },
+
   {
     id: "dureup", name: "두릅", en: "Fatsia Shoots", emoji: "🌿", category: "채소", season: "봄",
     summary: "사포닌과 향긋함이 살아 있는 봄 산채",
@@ -1476,10 +1639,13 @@ const FOODS = [
     dishes: [
       { name: "두릅 숙회", tip: "데쳐서 초고추장에 찍어 먹는 두릅" },
       { name: "두릅 달걀전", tip: "두릅을 달걀물에 부쳐 향긋하게" },
-      { name: "두릅 무침", tip: "데친 두릅을 매콤새콤하게 무쳐요" }
+      { name: "두릅 무침", tip: "데친 두릅을 매콤새콤하게 무쳐요" },
+      { name: "두릅 장아찌", tip: "간이 짜면 물에 헹구거나 채소를 더해요" },
+      { name: "두릅 튀김", tip: "에어프라이어로 하면 기름을 아낄 수 있어요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
   },
+
   {
     id: "sweetpotatostem", name: "고구마줄기", en: "Sweet Potato Stems", emoji: "🌿", category: "채소", season: "여름·가을",
     summary: "식이섬유와 칼륨이 풍부한 아삭한 줄기 채소",
@@ -1503,11 +1669,1621 @@ const FOODS = [
     dishes: [
       { name: "고구마줄기 볶음", tip: "껍질을 벗겨 마늘과 함께 볶아요" },
       { name: "고구마줄기 나물", tip: "데쳐서 고소하게 무치는 나물" },
-      { name: "고구마줄기 된장국", tip: "된장 국물에 줄기를 넣어 구수하게" }
+      { name: "고구마줄기 된장국", tip: "된장 국물에 줄기를 넣어 구수하게" },
+      { name: "고구마줄기 무침", tip: "데치는 시간을 짧게 해 영양소 손실을 줄여요" },
+      { name: "고구마줄기 김치", tip: "유산균이 살아 있게 차갑게 보관해요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
   },
-  /* ---------------- 과일 (42) ---------------- */
+
+  {
+    id: "radishgreens", name: "무청", en: "Radish Greens", emoji: "🥬", category: "채소", season: "봄·가을·겨울",
+    summary: "무 잎과 줄기 — 칼슘·비타민 C·식이섬유가 뿌리보다 진한 잎채소",
+    per100g: { kcal: 24, carbs: 4.2, protein: 2.0, fat: 0.3, fiber: 2.5 },
+    micros: [
+      { name: "비타민 C", amount: "55", unit: "mg" },
+      { name: "칼슘", amount: "180", unit: "mg" },
+      { name: "비타민 K", amount: "300", unit: "µg" }
+    ],
+    tags: ["면역", "근육·뼈", "항산화", "눈건강"],
+    benefits: "무청은 칼슘과 비타민 K가 풍부해 뼈 건강에 도움을 주고, 비타민 C와 베타카로틴이 면역과 항산화 방어를 돕습니다. 식이섬유가 장 운동을 촉진하고, 무 특유의 소화 효소가 소화를 편하게 합니다.",
+    cautions: "생무청은 매운맛과 거친 섬유질이 있어 위가 약한 사람은 데쳐 먹는 편이 좋습니다. 국이나 나물로 먹을 때 간장·소금을 많이 넣으면 나트륨 섭취가 늘어나니 싱겁게 조리하세요.",
+    daily: "하루 50~100g(데쳐서 나물·국으로)",
+    goodPairs: [
+      { name: "된장", why: "된장국에 넣으면 칼슘과 단백질을 함께 보충합니다" },
+      { name: "들기름", why: "지용성 비타민 K·베타카로틴 흡수를 높입니다" }
+    ],
+    badPairs: [
+      { name: "갑상선약(레보티록신)", why: "십자화과 잎채소를 대량으로 먹으면 요오드 흡수를 방해할 수 있습니다" }
+    ],
+    dishes: [
+      { name: "무청 된장국", tip: "된장으로 면역에 좋은 발효 콩을 함께 챙겨요" },
+      { name: "무청 나물", tip: "참기름과 함께 먹으면 흡수율이 올라가요" },
+      { name: "무청 김치", tip: "소금·젓갈 양을 줄이면 싱겁게 담을 수 있어요" },
+      { name: "무청전", tip: "부친 뒤 키친타월로 기름을 빼면 좋아요" },
+      { name: "무청 비빔밥", tip: "고추장은 반 큰술만 넣어도 맛있어요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "siraegi", name: "시래기", en: "Dried Radish Greens", emoji: "🥬", category: "채소", season: "겨울·봄",
+    summary: "무청을 말려 묵은 채소 — 칼슘과 식이섬유가 농축된 국·찌개 재료",
+    per100g: { kcal: 250, carbs: 45.0, protein: 12.0, fat: 2.5, fiber: 25.0 },
+    micros: [
+      { name: "칼슘", amount: "700", unit: "mg" },
+      { name: "철", amount: "12", unit: "mg" },
+      { name: "식이섬유", amount: "25", unit: "g" }
+    ],
+    tags: ["근육·뼈", "장건강", "항산화", "혈압"],
+    benefits: "말린 무청인 시래기는 수분이 빠지며 칼슘·철·식이섬유가 농축돼 뼈와 장 건강에 좋습니다. 된장국·찌개에 넣으면 구수한 국물과 함께 묵은 채소의 식이섬유를 챙길 수 있습니다.",
+    cautions: "건조 상태로는 단단하므로 충분히 불리고 삶아 부드럽게 익혀야 합니다. 불림·삶기 과정에서 녹아 나온 수용성 성분과 나트륨은 국물 양을 조절해 섭취하세요.",
+    daily: "하루 30~50g(불린 것 기준 100~150g)",
+    goodPairs: [
+      { name: "된장", why: "된장국·찌개에 넣으면 칼슘과 구수한 맛을 함께 얻습니다" },
+      { name: "청국장", why: "발효 콩 단백질과 식이섬유를 함께 보충합니다" }
+    ],
+    badPairs: [
+      { name: "짠 국물 과량", why: "국물을 많이 먹으면 나트륨 섭취가 늘어 혈압 관리에 불리합니다" }
+    ],
+    dishes: [
+      { name: "시래기 된장국", tip: "끓이면 될수록 구수한 맛이 깊어져요" },
+      { name: "시래기 된장찌개", tip: "채소를 넉넉히 넣으면 영양이 균형 잡혀요" },
+      { name: "시래기 나물", tip: "참기름과 함께 먹으면 흡수율이 올라가요" },
+      { name: "시래기밥", tip: "밥에 넣으면 칼슘을 함께 챙길 수 있어요" },
+      { name: "시래기 국수", tip: "면은 삶은 뒤 찬물에 헹궈 아삭함을 살려요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "ugeoji", name: "우거지", en: "Cabbage Outer Leaves", emoji: "🥬", category: "채소", season: "가을·겨울",
+    summary: "배추 겉잎 — 칼슘·철·식이섬유가 풍부해 국과 찌개에 잘 어울리는 겉절이 채소",
+    per100g: { kcal: 28, carbs: 5.0, protein: 2.0, fat: 0.3, fiber: 2.6 },
+    micros: [
+      { name: "비타민 C", amount: "40", unit: "mg" },
+      { name: "칼슘", amount: "120", unit: "mg" },
+      { name: "비타민 K", amount: "150", unit: "µg" }
+    ],
+    tags: ["면역", "근육·뼈", "장건강", "항산화"],
+    benefits: "우거지는 배추의 바깥 잎으로 칼슘·철·식이섬유가 속잎보다 진합니다. 비타민 C와 항산화 성분이 면역을 돕고, 구수한 감칠맛이 있어 갈비탕·된장국·찌개에 넣으면 국물 맛을 살립니다.",
+    cautions: "잎이 두껍고 섬유질이 많아 질긴 경우가 있으므로 오래 끓이거나 삶아 부드럽게 조리하세요. 겉잎에 붙은 흙·벌레는 한 장씩 떼어 깨끗이 씻고, 국물의 짠맛은 줄이는 것이 좋습니다.",
+    daily: "하루 50~100g(국·찌개·나물)",
+    goodPairs: [
+      { name: "된장", why: "된장국에 우거지를 넣으면 칼슘과 구수한 감칠맛이 어울립니다" },
+      { name: "소고기 안심", why: "철분과 단백질을 함께 보충해 국물 영양이 풍부해집니다" }
+    ],
+    badPairs: [
+      { name: "짠 국물 과량", why: "국물 위주로 먹으면 나트륨 섭취가 늘어 혈압에 부담이 됩니다" }
+    ],
+    dishes: [
+      { name: "우거지 된장국", tip: "끓이면 될수록 구수한 맛이 깊어져요" },
+      { name: "우거지 갈비탕", tip: "비타민 C이 국물에 우러나요. 간은 싱겁게" },
+      { name: "우거지 나물", tip: "참기름과 함께 먹으면 흡수율이 올라가요" },
+      { name: "우거지 김치", tip: "바로 먹으면 겉절이, 익히면 익은김치가 돼요" },
+      { name: "우거지 국수", tip: "면수로 농도를 맞추면 소스가 잘 붙어요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "chamnamul", name: "참나물", en: "Chamnamul", emoji: "🌿", category: "채소", season: "봄·여름",
+    summary: "향긋한 산나물 — 베타카로틴·비타민 C가 풍부해 봄철 무침으로 인기",
+    per100g: { kcal: 30, carbs: 4.5, protein: 2.5, fat: 0.4, fiber: 2.0 },
+    micros: [
+      { name: "비타민 C", amount: "30", unit: "mg" },
+      { name: "베타카로틴", amount: "3500", unit: "µg" },
+      { name: "칼슘", amount: "90", unit: "mg" }
+    ],
+    tags: ["눈건강", "항산화", "면역", "피부"],
+    benefits: "참나물은 향이 좋아 적은 양념으로도 맛이 나며, 베타카로틴과 비타민 C가 눈 건강과 피부·면역에 도움을 줍니다. 칼슘과 식이섬유도 들어 있어 봄나물 무침으로 부담 없이 챙길 수 있습니다.",
+    cautions: "데치면 향이 날아가므로 무침은 생으로 쓰거나 아주 짧게 데칩니다. 비슷하게 생긴 독초가 섞일 수 있으니 시장에서 식용 참나물로 확인해 구입하고, 잎이 시들거나 누렇게 변한 것은 버리세요.",
+    daily: "하루 30~60g(생으로 무치거나 살짝 데쳐서)",
+    goodPairs: [
+      { name: "참기름", why: "지용성 베타카로틴 흡수를 돕고 향을 살립니다" },
+      { name: "두부", why: "부족하기 쉬운 단백질을 함께 보충합니다" }
+    ],
+    badPairs: [
+      { name: "오래 데치기", why: "향과 비타민 C가 물에 녹아 나가 아까워요" }
+    ],
+    dishes: [
+      { name: "참나물 무침", tip: "데치는 시간을 짧게 해 영양소 손실을 줄여요" },
+      { name: "참나물 겉절이", tip: "소금·젓갈 양을 줄이면 싱겁게 담을 수 있어요" },
+      { name: "참나물 주먹밥", tip: "뜸을 10분 들이면 밥이 고슬고슬해요" },
+      { name: "참나물전", tip: "부친 뒤 키친타월로 기름을 빼면 좋아요" },
+      { name: "참나물 파스타", tip: "비타민 C을 면과 함께 한 그릇에 챙겨요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "gat", name: "갓", en: "Mustard Greens", emoji: "🥬", category: "채소", season: "봄·가을·겨울",
+    summary: "알싸한 매운맛의 겨자과 잎채소 — 갓김치로 유명한 비타민·칼슘 부자",
+    per100g: { kcal: 30, carbs: 4.5, protein: 2.5, fat: 0.4, fiber: 2.2 },
+    micros: [
+      { name: "비타민 C", amount: "70", unit: "mg" },
+      { name: "비타민 K", amount: "250", unit: "µg" },
+      { name: "칼슘", amount: "130", unit: "mg" }
+    ],
+    tags: ["면역", "항산화", "근육·뼈", "눈건강"],
+    benefits: "갓의 알싸한 맛은 겨자 배당체에서 나오며 식욕을 돋웁니다. 비타민 C·비타민 K·칼슘이 풍부해 면역과 뼈 건강, 항산화에 도움을 주고, 식이섬유가 장 운동을 돕습니다.",
+    cautions: "갓김치처럼 절여 먹으면 소금 섭취가 많아지므로 상대적으로 싱거운 갓김치를 고르고 국물은 적게 먹으세요. 위산이 많은 사람은 공복에 매운 갓을 많이 먹지 않는 것이 좋습니다.",
+    daily: "하루 30~60g(생이나 갓김치로 소량)",
+    goodPairs: [
+      { name: "고등어", why: "생선 단백질과 비타민 C·칼슘을 함께 보충합니다" },
+      { name: "들기름", why: "지용성 비타민 K·베타카로틴 흡수를 높입니다" }
+    ],
+    badPairs: [
+      { name: "짠 갓김치 과량", why: "절임 염도가 높아 나트륨·혈압 관리에 불리합니다" }
+    ],
+    dishes: [
+      { name: "갓김치", tip: "바로 먹으면 겉절이, 익히면 익은김치가 돼요" },
+      { name: "갓 된장국", tip: "간은 마지막에 봐서 짜지 않게 해요" },
+      { name: "갓 나물", tip: "먹기 직전 무쳐 아삭함을 살려요" },
+      { name: "갓 장아찌", tip: "간이 짜면 물에 헹구거나 채소를 더해요" },
+      { name: "갓 비빔밥", tip: "나물을 색색이 올리면 비타민 C을 고루 챙겨요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "caper", name: "케이퍼", en: "Capers", emoji: "🌿", category: "채소", season: "사계절",
+    summary: "짭짤하고 향긋한 꽃봉오리 절임 — 파스타·샐러드에 풍미를 더하는 향신 채소",
+    per100g: { kcal: 23, carbs: 4.9, protein: 2.4, fat: 0.9, fiber: 3.2 },
+    micros: [
+      { name: "비타민 K", amount: "25", unit: "µg" },
+      { name: "철", amount: "0.3", unit: "mg" },
+      { name: "식이섬유", amount: "3.2", unit: "g" }
+    ],
+    tags: ["항산화", "장건강", "체중관리"],
+    benefits: "케이퍼는 케르세틴·루틴 같은 플라보노이드가 들어 있어 항산화에 도움을 주며, 향미가 강해 소량만 넣어도 짠맛·감칠맛을 살려 나트륨을 줄이는 데 기여합니다. 식이섬유도 들어 있습니다.",
+    cautions: "염장·절임 제품은 나트륨 함량이 높으니 사용 전에 물에 헹구고 양을 아껴 쓰세요. 향이 강하므로 임신 중이거나 위가 민감한 사람은 소량만 사용하는 것이 좋습니다.",
+    daily: "하루 5~10g(물에 헹궈 소량)",
+    goodPairs: [
+      { name: "토마토", why: "산뜻한 토마토 요리에 짭짤한 풍미를 더해 줍니다" },
+      { name: "올리브유", why: "지중해식 샐러드·파스타의 풍미를 살립니다" }
+    ],
+    badPairs: [
+      { name: "고혈압 시 과량", why: "절임 케이퍼는 나트륨이 높아 과량 섭취를 피해야 합니다" }
+    ],
+    dishes: [
+      { name: "케이퍼 파스타", tip: "면수로 농도를 맞추면 소스가 잘 붙어요" },
+      { name: "케이퍼 샐러드", tip: "올리브유를 쓰면 지용성 영양 흡수 ↑" },
+      { name: "케이퍼 토스트", tip: "빵을 바삭하게 구우면 맛이 살아나요" },
+      { name: "케이퍼 피클", tip: "절임물은 한 번 끓여 식혀야 오래 간답니다" },
+      { name: "케이퍼 소스", tip: "소금·식초 양은 맛을 보며 조절해요" }
+    ],
+    source: "USDA FoodData Central · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "dill", name: "딜", en: "Dill", emoji: "🌿", category: "채소", season: "봄·여름",
+    summary: "연어·피클에 어울리는 향긋한 허브 — 비타민 K·칼슘·항산화 성분이 풍부",
+    per100g: { kcal: 43, carbs: 7.0, protein: 3.5, fat: 1.1, fiber: 2.1 },
+    micros: [
+      { name: "비타민 K", amount: "65", unit: "µg" },
+      { name: "칼슘", amount: "208", unit: "mg" },
+      { name: "비타민 C", amount: "85", unit: "mg" }
+    ],
+    tags: ["항산화", "근육·뼈", "면역"],
+    benefits: "딜은 특유의 향으로 생선 비린내를 잡고, 비타민 K·칼슘·비타민 C와 플라보노이드가 뼈 건강과 항산화에 도움을 줍니다. 향이 강해 소금을 적게 쓰고도 요리의 맛을 살릴 수 있습니다.",
+    cautions: "향이 강하므로 기호에 따라 소량씩 넣고, 생으로는 잘 씻어 먹습니다. 비타민 K 함량이 높아 와파린을 복용하는 경우 섭취량을 갑자기 늘리지 않는 것이 안전합니다.",
+    daily: "하루 5~15g(생 잎·씨앗 소량)",
+    goodPairs: [
+      { name: "연어", why: "연어구이·샐러드에 딜을 더하면 비린내가 줄고 풍미가 살아납니다" },
+      { name: "오이", why: "오이 피클에 딜을 넣으면 향긋하고 산뜻해집니다" }
+    ],
+    badPairs: [
+      { name: "와파린", why: "비타민 K 함량이 높아 섭취량 변화가 약효에 영향을 줄 수 있습니다" }
+    ],
+    dishes: [
+      { name: "딜 샐러드", tip: "생으로 먹어 비타민 K 손실이 적어요" },
+      { name: "딜 감자 수프", tip: "핸드블렌더로 곱게 갈면 부드러운 식감이 돼요" },
+      { name: "딜 연어구이", tip: "기름을 적게 써서 비타민 K을 그대로 챙겨요" },
+      { name: "딜 오이 피클", tip: "절임물은 한 번 끓여 식혀야 오래 간답니다" },
+      { name: "딜 연어 샌드위치", tip: "소스는 소량만 발라 담백하게" }
+    ],
+    source: "USDA FoodData Central · 농촌진흥청 국가표준식품성분 DB 10.4"
+  },
+
+  {
+    id: "arugula", name: "루콜라", en: "Arugula", emoji: "🥬", category: "채소", season: "봄·가을",
+    summary: "톡 쏘는 겨자향의 샐러드 잎채소 — 비타민 K·칼슘·엽산이 풍부",
+    per100g: { kcal: 25, carbs: 3.7, protein: 2.6, fat: 0.7, fiber: 1.6 },
+    micros: [
+      { name: "비타민 K", amount: "109", unit: "µg" },
+      { name: "칼슘", amount: "160", unit: "mg" },
+      { name: "엽산", amount: "97", unit: "µg" }
+    ],
+    tags: ["근육·뼈", "항산화", "눈건강", "면역"],
+    benefits: "루콜라는 톡 쏘는 향으로 소량의 올리브유만으로도 샐러드 맛이 나며, 비타민 K·칼슘·엽산과 베타카로틴이 뼈·눈 건강과 항산화에 도움을 줍니다. 열량이 낮아 체중 관리에도 좋습니다.",
+    cautions: "생으로 많이 먹으면 위가 민감한 사람은 속이 쓰릴 수 있으니 데치거나 파스타·토스트에 곁들여 양을 조절하세요. 비타민 K가 많아 와파린 복용자는 섭취량을 일정하게 유지하는 것이 좋습니다.",
+    daily: "하루 20~50g(샐러드·토핑)",
+    goodPairs: [
+      { name: "올리브유", why: "지용성 비타민 K·베타카로틴 흡수를 높입니다" },
+      { name: "토마토", why: "산뜻한 샐러드로 비타민 C와 항산화 성분을 함께 챙깁니다" }
+    ],
+    badPairs: [
+      { name: "와파린", why: "비타민 K 함량이 높아 섭취량 변화가 약효에 영향을 줄 수 있습니다" }
+    ],
+    dishes: [
+      { name: "루콜라 샐러드", tip: "드레싱은 먹기 직전에 뿌려야 아삭해요" },
+      { name: "루콜라 파스타", tip: "면수로 농도를 맞추면 소스가 잘 붙어요" },
+      { name: "루콜라 토스트", tip: "치즈·채소를 곁들이면 한 끼로 든든해요" },
+      { name: "루콜라 페스토", tip: "소금·식초 양은 맛을 보며 조절해요" },
+      { name: "루콜라 스무디", tip: "꿀·설탕 양을 줄이면 담백하게 마실 수 있어요" }
+    ],
+    source: "USDA FoodData Central · 농촌진흥청 국가표준식품성분 DB 10.4"
+  },
+
+  {
+    id: "chayote", name: "차요테", en: "Chayote", emoji: "🥬", category: "채소", season: "가을·겨울",
+    summary: "수분 많고 아삭한 서양 박과 채소 — 저열량·저당질로 혈당 관리에 유리",
+    per100g: { kcal: 19, carbs: 4.5, protein: 0.8, fat: 0.1, fiber: 1.7 },
+    micros: [
+      { name: "비타민 C", amount: "7.7", unit: "mg" },
+      { name: "엽산", amount: "93", unit: "µg" },
+      { name: "칼륨", amount: "125", unit: "mg" }
+    ],
+    tags: ["혈당", "장건강", "체중관리", "혈압"],
+    benefits: "차요테는 100g당 20kcal 안팎의 저열량 채소로 수분과 식이섬유가 많아 포만감을 주고 혈당 부담이 적습니다. 엽산과 칼륨이 들어 있어 혈압·장 건강 관리에 도움이 됩니다.",
+    cautions: "껍질이 질긴 편이라 잘 벗겨 조리하거나 어린 것은 껍질째 씻어 이용합니다. 생으로 먹을 때는 잘 씻고, 과량 먹으면 복부 팽만이 생길 수 있어 적당량이 좋습니다.",
+    daily: "하루 50~100g",
+    goodPairs: [
+      { name: "올리브유", why: "샐러드에 곁들이면 지용성 성분 흡수를 돕습니다" },
+      { name: "레몬", why: "새콤한 드레싱과 어울려 아삭한 식감을 살립니다" }
+    ],
+    badPairs: [
+      { name: "과량 생식", why: "식이섬유가 많아 한 번에 많이 먹으면 배가 부를 수 있습니다" }
+    ],
+    dishes: [
+      { name: "차요테 샐러드", tip: "올리브유를 쓰면 지용성 영양 흡수 ↑" },
+      { name: "차요테 볶음", tip: "비타민 C 손실을 줄이려 센 불에 짧게 볶아요" },
+      { name: "차요테 피클", tip: "절임물은 한 번 끓여 식혀야 오래 간답니다" },
+      { name: "차요테 수프", tip: "우유·생크림은 약불에서 넣어야 분리되지 않아요" },
+      { name: "차요테 구이", tip: "기름을 적게 써서 비타민 C을 그대로 챙겨요" }
+    ],
+    source: "USDA FoodData Central · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "shallot", name: "샬롯", en: "Shallot", emoji: "🧅", category: "채소", season: "사계절",
+    summary: "작고 향긋한 양파 친척 — 부드러운 매운맛과 단맛으로 소스·볶음에 어울려요",
+    per100g: { kcal: 72, carbs: 17.0, protein: 2.5, fat: 0.1, fiber: 3.2 },
+    micros: [
+      { name: "비타민 B6", amount: "0.3", unit: "mg" },
+      { name: "철", amount: "1.2", unit: "mg" },
+      { name: "칼륨", amount: "334", unit: "mg" }
+    ],
+    tags: ["면역", "항산화", "혈압", "혈당"],
+    benefits: "샬롯은 양파와 같은 알리움 채소로 쿼르세틴·유기황 화합물이 항산화와 면역에 도움을 줍니다. 단맛이 진하고 매운맛이 부드러워 드레싱·수프·볶음에 넣으면 설탕을 덜 써도 감칠맛이 납니다.",
+    cautions: "자극적인 냄새 성분이 있어 위가 약한 사람은 익혀 먹는 편이 좋습니다. 소량으로도 향이 강하니 조리 중 눈·기도 자극에 주의하고, 껍질은 말라붙은 부분을 떼어 씻습니다.",
+    daily: "하루 20~50g",
+    goodPairs: [
+      { name: "소고기 안심", why: "고기 볶음에 샬롯을 넣으면 향과 단맛이 어우러집니다" },
+      { name: "토마토", why: "산뜻한 소스·샐러드에 향긋한 단맛을 더합니다" }
+    ],
+    badPairs: [
+      { name: "위염·역류성 식도염", why: "자극적인 매운맛이 위산 역류를 유발할 수 있어 익혀 소량만 드세요" }
+    ],
+    dishes: [
+      { name: "샬롯 볶음밥", tip: "식은밥을 쓰면 밥알이 뭉치지 않아요" },
+      { name: "샬롯 수프", tip: "소금·후추는 마지막에 간을 맞춰요" },
+      { name: "샬롯 드레싱", tip: "소금·식초 양은 맛을 보며 조절해요" },
+      { name: "샬롯 볶음", tip: "간은 마지막에 해야 수분이 덜 생겨요" },
+      { name: "샬롯 피클", tip: "소독한 병에 담아야 오래 보관할 수 있어요" }
+    ],
+    source: "USDA FoodData Central · 농촌진흥청 국가표준식품성분 DB 10.4"
+  },
+
+  {
+    id: "songimushroom", name: "송이버섯", en: "Pine Mushroom", emoji: "🍄", category: "채소", season: "가을",
+    summary: "은은한 솔향의 가을 귀한 버섯 — 구이·밥·전골에 어울리는 향미 버섯",
+    per100g: { kcal: 25, carbs: 5.0, protein: 1.5, fat: 0.2, fiber: 2.0 },
+    micros: [
+      { name: "에르고티오네인", amount: "풍부", unit: "" },
+      { name: "비타민 D", amount: "2", unit: "µg" },
+      { name: "칼륨", amount: "320", unit: "mg" }
+    ],
+    tags: ["면역", "항산화", "혈당"],
+    benefits: "송이버섯은 향이 좋아 소금·간장을 적게 써도 맛이 살며, 에르고티오네인 같은 항산화 성분과 식이섬유가 면역과 산화 스트레스 방어에 도움을 줍니다. 열량이 낮아 체중 관리에도 좋습니다.",
+    cautions: "향이 날아가지 않도록 너무 오래 익히지 말고, 겉면의 솔잎·흙은 마른 붓으로 털어내되 물에 오래 담그지 않습니다. 생으로 먹기보다는 구이·밥·전골처럼 익혀 먹는 것이 안전합니다.",
+    daily: "하루 30~80g",
+    goodPairs: [
+      { name: "찹쌀", why: "송이버섯밥으로 향과 탄수화물을 함께 즐깁니다" },
+      { name: "참기름", why: "구이·무침에 참기름을 살짝 더하면 향이 살아납니다" }
+    ],
+    badPairs: [
+      { name: "자극적인 양념", why: "고추장·마늘에 묻히면 송이의 은은한 향을 느낄 수 없어요" }
+    ],
+    dishes: [
+      { name: "송이버섯밥", tip: "밥에 넣으면 에르고티오네인을 함께 챙길 수 있어요" },
+      { name: "송이버섯 구이", tip: "센 불에 짧게 굽는 것이 육즙을 지켜요" },
+      { name: "송이버섯 전골", tip: "국물은 1~2그릇 정도로 조절해요" },
+      { name: "송이버섯 파스타", tip: "면은 삶은 뒤 찬물에 헹궈 아삭함을 살려요" },
+      { name: "송이버섯 만두", tip: "찜기 바닥에 김이나 채소를 깔면 붙지 않아요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · USDA FoodData Central"
+  },
+
+  {
+    id: "neungimushroom", name: "능이버섯", en: "Neungi Mushroom", emoji: "🍄", category: "채소", season: "가을",
+    summary: "닭백숙에 빠지지 않는 가을 산버섯 — 구수한 향과 식이섬유가 풍부",
+    per100g: { kcal: 28, carbs: 5.0, protein: 2.0, fat: 0.3, fiber: 2.5 },
+    micros: [
+      { name: "에르고티오네인", amount: "풍부", unit: "" },
+      { name: "아연", amount: "0.8", unit: "mg" },
+      { name: "칼륨", amount: "300", unit: "mg" }
+    ],
+    tags: ["면역", "항산화", "피로회복"],
+    benefits: "능이버섯은 독특한 구수한 향으로 백숙·찜·탕의 맛을 살리고, 식이섬유와 항산화 성분이 면역과 피로 회복에 도움을 줄 수 있습니다. 아연 등 미네랄도 들어 있습니다.",
+    cautions: "끓는 물에 데치거나 충분히 익혀 먹고, 생으로 먹지 않습니다. 비슷하게 생긴 야생 버섯과 혼동하지 않도록 시장에서 식용으로 확인된 것만 사고, 끓는물 데칠 때 나오는 거품은 걷어내세요.",
+    daily: "하루 30~60g(익혀서)",
+    goodPairs: [
+      { name: "닭다리", why: "능이버섯백숙으로 구수한 향과 단백질을 함께 챙깁니다" },
+      { name: "찹쌀", why: "닭백숙에 찹쌀을 더하면 든든한 보양식이 됩니다" }
+    ],
+    badPairs: [
+      { name: "생식", why: "익히지 않은 산버섯은 복통·설사를 일으킬 수 있습니다" }
+    ],
+    dishes: [
+      { name: "능이버섯 닭백숙", tip: "국물은 1~2그릇 정도로 조절해요" },
+      { name: "능이버섯 구이", tip: "기름을 적게 써서 에르고티오네인을 그대로 챙겨요" },
+      { name: "능이버섯밥", tip: "밥에 넣으면 에르고티오네인을 함께 챙길 수 있어요" },
+      { name: "능이버섯 볶음", tip: "에르고티오네인 손실을 줄이려 센 불에 짧게 볶아요" },
+      { name: "능이버섯 파스타", tip: "면수로 농도를 맞추면 소스가 잘 붙어요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "lionsmanemushroom", name: "노루궁뎅이버섯", en: "Lion's Mane Mushroom", emoji: "🍄", category: "채소", season: "가을",
+    summary: "새하얀 털 뭉치 모양의 버섯 — 쫄깃한 식감으로 구이·볶음·탕에 좋아요",
+    per100g: { kcal: 30, carbs: 5.5, protein: 2.5, fat: 0.3, fiber: 2.5 },
+    micros: [
+      { name: "헤리세논", amount: "풍부", unit: "" },
+      { name: "비타민 D", amount: "1.5", unit: "µg" },
+      { name: "칼륨", amount: "280", unit: "mg" }
+    ],
+    tags: ["수면·집중", "면역", "항산화", "장건강"],
+    benefits: "노루궁뎅이버섯은 헤리세논 등 버섯 고유 성분이 들어 있어 신경·집중력 관련 건강 보조로 연구되고 있습니다. 식이섬유와 항산화 성분이 면역·장 건강에 도움을 주고, 식감이 쫄깃해 고기 대용으로도 좋습니다.",
+    cautions: "신경 건강에 좋다는 효능은 주로 세포·동물 연구 단계여서 사람에게 확인된 치료 효과는 아닙니다. 익혀 먹고, 버섯 알레르기가 있거나 약을 복용 중이면 전문가와 상의하세요.",
+    daily: "하루 30~80g(익혀서)",
+    goodPairs: [
+      { name: "두부", why: "볶음·탕에 두부를 더하면 단백질을 보완합니다" },
+      { name: "들기름", why: "구이·볶음에 들기름을 두르면 고소한 향이 살아납니다" }
+    ],
+    badPairs: [
+      { name: "항응고제", why: "버섯 섭취 시 약물 상호작용 가능성이 있어 전문가와 상의하세요" }
+    ],
+    dishes: [
+      { name: "노루궁뎅이버섯 볶음", tip: "간은 마지막에 해야 수분이 덜 생겨요" },
+      { name: "노루궁뎅이버섯 구이", tip: "기름을 적게 써서 헤리세논을 그대로 챙겨요" },
+      { name: "노루궁뎅이버섯탕", tip: "육수를 내면 감칠맛과 영양이 더해져요" },
+      { name: "노루궁뎅이버섯전", tip: "초간장 대신 식초를 살짝 써도 맛있어요" },
+      { name: "노루궁뎅이버섯 파스타", tip: "면수로 농도를 맞추면 소스가 잘 붙어요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · USDA FoodData Central"
+  },
+
+  {
+    id: "gondre", name: "곤드레", en: "Gondre", emoji: "🌿", category: "채소", season: "봄·초여름",
+    summary: "강원도 대표 산나물 — 구수한 향과 끈적한 식감으로 곤드레밥에 딱",
+    per100g: { kcal: 30, carbs: 4.5, protein: 2.5, fat: 0.4, fiber: 2.2 },
+    micros: [
+      { name: "칼슘", amount: "180", unit: "mg" },
+      { name: "베타카로틴", amount: "2800", unit: "µg" },
+      { name: "비타민 C", amount: "25", unit: "mg" }
+    ],
+    tags: ["눈건강", "근육·뼈", "항산화"],
+    benefits: "곤드레는 구수한 향과 부드러운 식감으로 밥·된장국에 잘 어울리는 산나물입니다. 칼슘과 베타카로틴이 들어 있어 뼈·눈 건강과 항산화에 도움을 주고, 식이섬유가 장 운동을 돕습니다.",
+    cautions: "데치면 밥이 걸쭉해질 만큼 점액질이 나오므로 물기를 짜서 씁니다. 섬유질이 질긴 줄기는 떼어 내고, 위가 약한 사람은 부드럽게 익혀 소량만 먹는 것이 좋습니다.",
+    daily: "하루 30~60g(데쳐서 밥·나물로)",
+    goodPairs: [
+      { name: "들기름", why: "지용성 베타카로틴 흡수를 높이고 구수한 향을 살립니다" }
+    ],
+    badPairs: [
+      { name: "짠 간장 과량", why: "간장을 많이 넣으면 나트륨 섭취가 늘어 혈압에 부담이 됩니다" }
+    ],
+    dishes: [
+      { name: "곤드레밥", tip: "잡곡 비율을 조절하면 식감이 좋아져요" },
+      { name: "곤드레 된장국", tip: "끓이면 될수록 구수한 맛이 깊어져요" },
+      { name: "곤드레 나물", tip: "먹기 직전 무쳐 아삭함을 살려요" },
+      { name: "곤드레 만두", tip: "찜기 바닥에 김이나 채소를 깔면 붙지 않아요" },
+      { name: "곤드레 볶음밥", tip: "간은 마지막에 간장으로만 살짝 해요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "gomchwi", name: "곰취", en: "Gomchwi", emoji: "🌿", category: "채소", season: "봄",
+    summary: "향이 진한 봄 산나물 — 쌈·무침·튀김으로 먹는 강원도 별미",
+    per100g: { kcal: 32, carbs: 4.8, protein: 2.6, fat: 0.5, fiber: 2.4 },
+    micros: [
+      { name: "칼슘", amount: "150", unit: "mg" },
+      { name: "베타카로틴", amount: "3000", unit: "µg" },
+      { name: "비타민 C", amount: "30", unit: "mg" }
+    ],
+    tags: ["눈건강", "항산화", "면역"],
+    benefits: "곰취는 특유의 향이 좋아 데쳐서 쌈·무침·튀김으로 먹으며, 베타카로틴과 비타민 C가 눈 건강과 면역·항산화에 도움을 줍니다. 칼슘과 식이섬유도 들어 있어 봄나물로 부담 없습니다.",
+    cautions: "향이 강하고 섬유질이 있어 생으로 많이 먹으면 위가 부담스러울 수 있으니 데쳐서 먹는 것이 좋습니다. 끓는 물에 소금을 약간 넣고 짧게 데쳐 쓴맛을 줄이고 찬물에 헹굽니다.",
+    daily: "하루 30~60g(데쳐서)",
+    goodPairs: [
+      { name: "참기름", why: "지용성 성분 흡수를 돕고 향을 부드럽게 합니다" }
+    ],
+    badPairs: [
+      { name: "생채 과량", why: "익히지 않은 채 많이 먹으면 배탈·복부 불편이 생길 수 있습니다" }
+    ],
+    dishes: [
+      { name: "곰취 쌈", tip: "쌈을 넉넉히 준비해 싱겁게 즐겨요" },
+      { name: "곰취 무침", tip: "참기름과 함께 먹으면 흡수율이 올라가요" },
+      { name: "곰취 튀김", tip: "키친타월에 올려 기름을 충분히 빼요" },
+      { name: "곰취 장아찌", tip: "간이 짜면 물에 헹구거나 채소를 더해요" },
+      { name: "곰취 부침", tip: "부친 뒤 키친타월로 기름을 빼면 좋아요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "eolgari", name: "얼갈이배추", en: "Eolgari Cabbage", emoji: "🥬", category: "채소", season: "봄·가을·겨울",
+    summary: "잎이 부드러운 겨울 배추 — 국·겉절이·김치로 간편하게 먹어요",
+    per100g: { kcal: 22, carbs: 3.8, protein: 1.8, fat: 0.2, fiber: 1.8 },
+    micros: [
+      { name: "비타민 C", amount: "45", unit: "mg" },
+      { name: "칼슘", amount: "100", unit: "mg" },
+      { name: "비타민 K", amount: "120", unit: "µg" }
+    ],
+    tags: ["면역", "근육·뼈", "항산화"],
+    benefits: "얼갈이배추는 속이 단단하지 않아 잎이 부드럽고 빠르게 익어 국·겉절이·김치에 두루 쓰입니다. 비타민 C와 칼슘, 비타민 K가 면역과 뼈 건강에 도움을 줍니다.",
+    cautions: "생으로 겉절이를 만들 때는 씻은 뒤 물기를 잘 털어야 아삭함이 오래갑니다. 십자화과 채소를 대량으로 먹으면 갑상선약 흡수를 방해할 수 있어 약 복용자는 양을 일정하게 유지하세요.",
+    daily: "하루 50~100g",
+    goodPairs: [
+      { name: "된장", why: "된장국·찌개에 넣으면 칼슘과 구수한 맛을 함께 얻습니다" }
+    ],
+    badPairs: [
+      { name: "갑상선약(레보티록신)", why: "생십자화과 대량 섭취를 피하고 복약과 시간을 두세요" }
+    ],
+    dishes: [
+      { name: "얼갈이 된장국", tip: "된장으로 면역에 좋은 발효 콩을 함께 챙겨요" },
+      { name: "얼갈이 겉절이", tip: "유산균이 살아 있게 차갑게 보관해요" },
+      { name: "얼갈이 김치", tip: "소금·젓갈 양을 줄이면 싱겁게 담을 수 있어요" },
+      { name: "얼갈이 비빔밥", tip: "고추장은 반 큰술만 넣어도 맛있어요" },
+      { name: "얼갈이 국수", tip: "면수로 농도를 맞추면 소스가 잘 붙어요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "vitamingreens", name: "비타민채", en: "Vitamin Greens", emoji: "🥬", category: "채소", season: "사계절",
+    summary: "부드럽고 아삭한 샐러드용 채소 — 비타민·미네랄이 풍부한 어린잎",
+    per100g: { kcal: 24, carbs: 3.5, protein: 2.2, fat: 0.3, fiber: 1.7 },
+    micros: [
+      { name: "베타카로틴", amount: "2500", unit: "µg" },
+      { name: "비타민 C", amount: "40", unit: "mg" },
+      { name: "칼슘", amount: "110", unit: "mg" }
+    ],
+    tags: ["눈건강", "면역", "근육·뼈"],
+    benefits: "비타민채는 어린잎 채소로 쓴맛이 적고 아삭해 샐러드·무침·쌈에 쓰기 좋습니다. 베타카로틴과 비타민 C, 칼슘이 눈·뼈 건강과 면역에 도움을 줍니다.",
+    cautions: "잎이 작고 연하므로 오래 데치지 말고 샐러드로 생식하거나 30초만 데칩니다. 씻을 때 흐르는 물에 가볍게 헹궈 물기가 남지 않도록 털어 주세요.",
+    daily: "하루 30~60g",
+    goodPairs: [
+      { name: "참기름", why: "지용성 베타카로틴 흡수를 높입니다" }
+    ],
+    badPairs: [
+      { name: "오래 데치기", why: "어린잎이라 오래 익히면 비타민 C가 물에 녹아 나갑니다" }
+    ],
+    dishes: [
+      { name: "비타민채 샐러드", tip: "생으로 먹어 베타카로틴 손실이 적어요" },
+      { name: "비타민채 무침", tip: "데치는 시간을 짧게 해 영양소 손실을 줄여요" },
+      { name: "비타민채 겉절이", tip: "유산균이 살아 있게 차갑게 보관해요" },
+      { name: "비타민채 주먹밥", tip: "뜸을 10분 들이면 밥이 고슬고슬해요" },
+      { name: "비타민채 스무디", tip: "베타카로틴을 음료로 간편하게 챙겨요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "fennel", name: "펜넬", en: "Fennel", emoji: "🌿", category: "채소", season: "가을·겨울",
+    summary: "아니스 향이 은은한 서양 채소 — 생채·구이·수프에 어울려요",
+    per100g: { kcal: 31, carbs: 7.3, protein: 1.2, fat: 0.2, fiber: 3.1 },
+    micros: [
+      { name: "비타민 C", amount: "12", unit: "mg" },
+      { name: "칼륨", amount: "414", unit: "mg" },
+      { name: "식이섬유", amount: "3.1", unit: "g" }
+    ],
+    tags: ["장건강", "혈압", "항산화"],
+    benefits: "펜넬은 은은한 아니스 향과 아삭한 식감으로 샐러드·구이·수프에 쓰이며, 식이섬유와 칼륨이 장 건강과 혈압 관리에 도움을 줍니다. 열량이 낮아 체중 관리에도 좋습니다.",
+    cautions: "향이 강하므로 처음에는 소량만 사용하고, 구이·수프로 익히면 향이 부드러워집니다. 잎·줄기·구근 모두 먹을 수 있으나 단단한 심은 잘라 내세요.",
+    daily: "하루 30~80g",
+    goodPairs: [
+      { name: "연어", why: "펜넬구이·샐러드가 생선 요리와 잘 어울립니다" }
+    ],
+    badPairs: [
+      { name: "과량 생식", why: "향 성분이 강해 한 번에 많이 먹으면 속이 불편할 수 있습니다" }
+    ],
+    dishes: [
+      { name: "펜넬 샐러드", tip: "생으로 먹어 비타민 C 손실이 적어요" },
+      { name: "펜넬 구이", tip: "센 불에 짧게 굽는 것이 육즙을 지켜요" },
+      { name: "펜넬 수프", tip: "우유·생크림은 약불에서 넣어야 분리되지 않아요" },
+      { name: "펜넬 피클", tip: "절임물은 한 번 끓여 식혀야 오래 간답니다" },
+      { name: "펜넬 연어구이", tip: "에어프라이어를 쓰면 기름을 크게 줄일 수 있어요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "artichoke", name: "아티초크", en: "Artichoke", emoji: "🌿", category: "채소", season: "봄·여름",
+    summary: "서양 꽃봉오리 채소 — 식이섬유와 엽산이 풍부한 지중해식 재료",
+    per100g: { kcal: 47, carbs: 10.5, protein: 3.3, fat: 0.2, fiber: 5.4 },
+    micros: [
+      { name: "식이섬유", amount: "5.4", unit: "g" },
+      { name: "엽산", amount: "68", unit: "µg" },
+      { name: "비타민 K", amount: "14.8", unit: "µg" }
+    ],
+    tags: ["장건강", "간건강", "혈당"],
+    benefits: "아티초크는 식이섬유가 풍부해 포만감과 장 건강에 좋고, 엽산과 항산화 성분이 간·혈당 관리에 도움을 줄 수 있습니다. 삶거나 구워 잎을 떼어 먹는 지중해식 채소입니다.",
+    cautions: "잎끝에 뾰족한 가시가 있어 장갑을 끼고 다듬고, 단단한 심은 껍질을 벗겨 삶아 먹습니다. 통조림 제품은 소금이 많으니 헹궈 양을 조절하세요.",
+    daily: "하루 50~100g(삶거나 구워서)",
+    goodPairs: [
+      { name: "올리브유", why: "구운 아티초크에 올리브유를 곁들이면 풍미와 흡수가 좋아집니다" }
+    ],
+    badPairs: [
+      { name: "과량 섭취", why: "식이섬유가 많아 한 번에 많이 먹으면 복부 팽만·가스가 생길 수 있습니다" }
+    ],
+    dishes: [
+      { name: "아티초크 샐러드", tip: "생으로 먹어 식이섬유 손실이 적어요" },
+      { name: "아티초크 구이", tip: "센 불에 짧게 굽는 것이 육즙을 지켜요" },
+      { name: "아티초크 파스타", tip: "식이섬유을 면과 함께 한 그릇에 챙겨요" },
+      { name: "아티초크 수프", tip: "핸드블렌더로 곱게 갈면 부드러운 식감이 돼요" },
+      { name: "아티초크 피클", tip: "간이 짜면 물에 헹구거나 채소를 더해요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "bambooshoot", name: "죽순", en: "Bamboo Shoot", emoji: "🎍", category: "채소", season: "봄",
+    summary: "아삭한 봄의 별미 — 식이섬유와 칼륨이 많아 국·조림에 어울려요",
+    per100g: { kcal: 27, carbs: 4.8, protein: 2.6, fat: 0.2, fiber: 2.2 },
+    micros: [
+      { name: "칼륨", amount: "300", unit: "mg" },
+      { name: "식이섬유", amount: "2.2", unit: "g" },
+      { name: "비타민 B6", amount: "0.15", unit: "mg" }
+    ],
+    tags: ["장건강", "체중관리", "혈압"],
+    benefits: "죽순은 아삭한 식감과 구수한 맛으로 국·조림·볶음에 잘 어울리며, 식이섬유와 칼륨이 장 건강과 혈압 관리에 도움을 줍니다. 열량이 낮아 체중 관리에도 좋습니다.",
+    cautions: "생죽순은 옥살산과 아미그달린이 있어 끓는 물에 충분히 삶아 쓴맛·독을 제거한 뒤 사용합니다. 통풍 환자는 푸린 함량이 있어 국물을 많이 먹지 않도록 주의하세요.",
+    daily: "하루 50~100g(삶아서)",
+    goodPairs: [
+      { name: "된장", why: "죽순 된장국·찌개로 구수하게 즐깁니다" }
+    ],
+    badPairs: [
+      { name: "통풍 시 과량", why: "푸린이 있어 통풍 환자는 조림·국물을 많이 먹지 않도록 주의하세요" }
+    ],
+    dishes: [
+      { name: "죽순 된장국", tip: "된장으로 장건강에 좋은 발효 콩을 함께 챙겨요" },
+      { name: "죽순 조림", tip: "국물을 졸일수록 윤기와 감칠맛이 살아나요" },
+      { name: "죽순 볶음", tip: "칼륨 손실을 줄이려 센 불에 짧게 볶아요" },
+      { name: "죽순밥", tip: "밥에 넣으면 칼륨을 함께 챙길 수 있어요" },
+      { name: "죽순 전골", tip: "칼륨이 국물에 우러나요. 간은 싱겁게" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "taro", name: "토란", en: "Taro", emoji: "🥔", category: "채소", season: "가을",
+    summary: "알토란처럼 동그란 뿌리채소 — 녹말·칼륨이 많아 탕·조림에 좋아요",
+    per100g: { kcal: 95, carbs: 21.0, protein: 1.5, fat: 0.2, fiber: 2.0 },
+    micros: [
+      { name: "칼륨", amount: "520", unit: "mg" },
+      { name: "칼슘", amount: "40", unit: "mg" },
+      { name: "비타민 B6", amount: "0.2", unit: "mg" }
+    ],
+    tags: ["장건강", "혈압", "근육·뼈"],
+    benefits: "토란은 부드러운 녹말과 식이섬유, 칼륨이 풍부해 탕·조림에 넣으면 국물이 걸쭉해지고 포만감을 줍니다. 칼륨이 혈압 관리에 도움을 주고, 알칼리성 식재료로 위를 편하게 합니다.",
+    cautions: "생토란의 껍질에는 옥살산 칼슘이 있어 맨손으로 만지면 가려울 수 있으니 장갑을 끼고 벗기세요. 반드시 익혀 먹고, 위가 약하면 부드럽게 삶아 소량만 먹는 것이 좋습니다.",
+    daily: "하루 50~100g(익혀서)",
+    goodPairs: [
+      { name: "소고기 안심", why: "토란탕·조림에 소고기를 넣으면 단백질을 보충합니다" }
+    ],
+    badPairs: [
+      { name: "생토란 접촉", why: "껍질의 옥살산 칼슘이 피부 가려움을 일으키므로 장갑 없이 만지지 마세요" }
+    ],
+    dishes: [
+      { name: "토란탕", tip: "국물은 1~2그릇 정도로 조절해요" },
+      { name: "토란 조림", tip: "물엿 대신 조청을 쓰면 은은한 단맛이 나요" },
+      { name: "토란 수프", tip: "소금·후추는 마지막에 간을 맞춰요" },
+      { name: "토란밥", tip: "잡곡 비율을 조절하면 식감이 좋아져요" },
+      { name: "토란전", tip: "초간장 대신 식초를 살짝 써도 맛있어요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "yam", name: "마", en: "Yam", emoji: "🥔", category: "채소", season: "가을·겨울",
+    summary: "끈적한 점액질이 많은 뿌리채소 — 위를 편하게 하고 기력 보충에 좋아요",
+    per100g: { kcal: 110, carbs: 24.5, protein: 2.3, fat: 0.2, fiber: 1.5 },
+    micros: [
+      { name: "칼륨", amount: "600", unit: "mg" },
+      { name: "점액질(뮤신)", amount: "풍부", unit: "" },
+      { name: "비타민 C", amount: "8", unit: "mg" }
+    ],
+    tags: ["장건강", "피로회복", "혈당"],
+    benefits: "마는 점액질인 뮤신이 위 점막을 보호하고 소화를 돕는 뿌리채소로, 칼륨과 식이섬유가 장 건강과 혈당 관리에 도움을 줍니다. 갈아서 생식하거나 구이·전으로 즐깁니다.",
+    cautions: "껍질을 벗기면 미끄럽고 접촉성 가려움이 생길 수 있으니 장갑을 끼거나 식초물에 씻어 껍질을 벗기세요. 생으로 많이 먹으면 배가 더부룩할 수 있어 적당량만 드세요.",
+    daily: "하루 50~100g",
+    goodPairs: [
+      { name: "들깨", why: "마 구이·전에 들깨가루를 묻히면 고소한 맛이 어우러집니다" }
+    ],
+    badPairs: [
+      { name: "생식 과량", why: "점액질과 녹말이 많아 한 번에 많이 먹으면 속이 더부룩합니다" }
+    ],
+    dishes: [
+      { name: "마 구이", tip: "기름을 적게 써서 칼륨을 그대로 챙겨요" },
+      { name: "마전", tip: "기름은 얇게, 반죽은 얇게 부쳐야 담백해요" },
+      { name: "마 샐러드", tip: "생으로 먹어 칼륨 손실이 적어요" },
+      { name: "마밥", tip: "잡곡 비율을 조절하면 식감이 좋아져요" },
+      { name: "마 주스", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "turnip", name: "순무", en: "Turnip", emoji: "🥬", category: "채소", season: "봄·가을·겨울",
+    summary: "흰 뿌리와 잎까지 먹는 겨울 채소 — 비타민 C와 식이섬유가 많아요",
+    per100g: { kcal: 25, carbs: 5.0, protein: 1.2, fat: 0.2, fiber: 2.0 },
+    micros: [
+      { name: "비타민 C", amount: "25", unit: "mg" },
+      { name: "칼슘", amount: "90", unit: "mg" },
+      { name: "칼륨", amount: "280", unit: "mg" }
+    ],
+    tags: ["면역", "장건강", "혈압"],
+    benefits: "순무는 뿌리와 잎을 모두 먹을 수 있는 겨울 채소로 비타민 C와 식이섬유, 칼륨이 풍부해 면역과 장 건강, 혈압 관리에 도움을 줍니다. 김치·국·생채로 두루 이용합니다.",
+    cautions: "알싸한 매운맛이 있으므로 생으로 많이 먹지 말고, 국·김치로 익혀 먹으면 부드럽습니다. 잎은 칼슘이 많아 데쳐 나물로도 좋으나 십자화과 대량 섭취 시 갑상선약 복용에 주의하세요.",
+    daily: "하루 50~100g",
+    goodPairs: [
+      { name: "된장", why: "순무 된장국·청국장에 넣으면 구수함이 살아납니다" }
+    ],
+    badPairs: [
+      { name: "갑상선약(레보티록신)", why: "생십자화과 대량 섭취를 피하고 복약과 시간을 두세요" }
+    ],
+    dishes: [
+      { name: "순무 된장국", tip: "간은 마지막에 봐서 짜지 않게 해요" },
+      { name: "순무 김치", tip: "유산균이 살아 있게 차갑게 보관해요" },
+      { name: "순무 샐러드", tip: "드레싱은 먹기 직전에 뿌려야 아삭해요" },
+      { name: "순무전", tip: "초간장 대신 식초를 살짝 써도 맛있어요" },
+      { name: "순무 잡채", tip: "기름에 볶으면 지용성 영양소 흡수 ↑" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "silpa", name: "실파", en: "Korean Chives", emoji: "🌿", category: "채소", season: "사계절",
+    summary: "가느다란 파 — 향이 좋아 무침·전·국에 마지막으로 넣어요",
+    per100g: { kcal: 30, carbs: 5.0, protein: 2.0, fat: 0.3, fiber: 2.0 },
+    micros: [
+      { name: "비타민 K", amount: "200", unit: "µg" },
+      { name: "비타민 C", amount: "30", unit: "mg" },
+      { name: "칼슘", amount: "80", unit: "mg" }
+    ],
+    tags: ["면역", "항산화", "근육·뼈"],
+    benefits: "실파는 향이 좋아 생채·무침·전·국에 잘 어울리고, 비타민 K와 비타민 C, 칼슘이 뼈 건강과 면역에 도움을 줍니다. 식이섬유와 알리신 계열 성분도 들어 있습니다.",
+    cautions: "열에 약해 국·찌개에는 불을 끄기 직전에 넣어 향을 살립니다. 생으로 무칠 때는 흙을 잘 씻어 물기를 빼고, 위가 약한 사람은 공복에 자극이 되지 않도록 적당량만 먹습니다.",
+    daily: "하루 20~50g",
+    goodPairs: [
+      { name: "달걀", why: "실파 달걀전·달걀말이로 단백질과 향을 함께 챙깁니다" }
+    ],
+    badPairs: [
+      { name: "위염 시 과량", why: "자극적인 매운맛 성분이 위 점막에 부담을 줄 수 있습니다" }
+    ],
+    dishes: [
+      { name: "실파 달걀전", tip: "초간장 대신 식초를 살짝 써도 맛있어요" },
+      { name: "실파 무침", tip: "참기름과 함께 먹으면 흡수율이 올라가요" },
+      { name: "실파국", tip: "국물은 1~2그릇 정도로 조절해요" },
+      { name: "실파 겉절이", tip: "소금·젓갈 양을 줄이면 싱겁게 담을 수 있어요" },
+      { name: "실파 비빔밥", tip: "참기름을 살짝 두르면 고소해져요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "beechmushroom", name: "만가닥버섯", en: "Beech Mushroom", emoji: "🍄", category: "채소", season: "사계절",
+    summary: "작고 아삭한 슈퍼마켓 단골 버섯 — 볶음·국·전에 잘 어울려요",
+    per100g: { kcal: 28, carbs: 5.0, protein: 2.2, fat: 0.3, fiber: 2.5 },
+    micros: [
+      { name: "식이섬유", amount: "2.5", unit: "g" },
+      { name: "비타민 D", amount: "0.8", unit: "µg" },
+      { name: "칼륨", amount: "300", unit: "mg" }
+    ],
+    tags: ["면역", "장건강", "혈당"],
+    benefits: "만가닥버섯은 작고 탱글한 식감으로 볶음·국·전에 부담 없이 넣을 수 있습니다. 식이섬유와 비타민 D, β-글루칸이 면역과 장 건강에 도움을 줍니다.",
+    cautions: "밑동을 잘라 흩어 놓고 물에 오래 담그지 말고 흐르는 물에 가볍게 씻습니다. 생으로 먹기보다 볶거나 끓여 익혀 먹고, 버섯 알레르기가 있으면 피하세요.",
+    daily: "하루 50~100g",
+    goodPairs: [
+      { name: "두부", why: "버섯두부국·볶음으로 단백질과 식이섬유를 함께 챙깁니다" }
+    ],
+    badPairs: [
+      { name: "생식", why: "익히지 않은 버섯은 소화에 부담이 될 수 있습니다" }
+    ],
+    dishes: [
+      { name: "만가닥버섯 볶음", tip: "간은 마지막에 해야 수분이 덜 생겨요" },
+      { name: "만가닥버섯국", tip: "육수를 내면 감칠맛과 영양이 더해져요" },
+      { name: "만가닥버섯전", tip: "초간장 대신 식초를 살짝 써도 맛있어요" },
+      { name: "만가닥버섯 덮밥", tip: "간장 양을 줄여도 양파 단맛이 살아나요" },
+      { name: "만가닥버섯 샐러드", tip: "생으로 먹어 식이섬유 손실이 적어요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "seaweedstem", name: "미역줄기", en: "Seaweed Stem", emoji: "🌿", category: "채소", season: "봄·여름",
+    summary: "아삭하게 씹히는 미역의 줄기 — 볶음·무침 반찬으로 인기",
+    per100g: { kcal: 35, carbs: 6.0, protein: 1.5, fat: 0.4, fiber: 2.5 },
+    micros: [
+      { name: "요오드", amount: "풍부", unit: "" },
+      { name: "칼슘", amount: "150", unit: "mg" },
+      { name: "식이섬유", amount: "2.5", unit: "g" }
+    ],
+    tags: ["장건강", "근육·뼈", "혈압"],
+    benefits: "미역줄기는 아삭한 식감으로 된장볶음·초무침에 쓰이며, 식이섬유와 칼슘, 요오드가 장 건강과 뼈 건강에 도움을 줍니다. 지방이 적어 체중 관리에도 좋습니다.",
+    cautions: "염장 미역줄기는 소금이 많으니 물에 충분히 헹구거나 담가 짠맛을 뺀 뒤 조리합니다. 요오드 함량이 높아 갑상선 질환이 있으면 과량 섭취를 피하고 전문가와 상의하세요.",
+    daily: "하루 30~60g(불려서)",
+    goodPairs: [
+      { name: "참기름", why: "미역줄기 볶음에 참기름을 두르면 식이섬유와 풍미를 함께 챙깁니다" }
+    ],
+    badPairs: [
+      { name: "갑상선질환 시 과량", why: "요오드 함량이 높아 갑상선 질환이 있으면 과량 섭취를 피하세요" }
+    ],
+    dishes: [
+      { name: "미역줄기 볶음", tip: "간은 마지막에 해야 수분이 덜 생겨요" },
+      { name: "미역줄기 초무침", tip: "참기름과 함께 먹으면 흡수율이 올라가요" },
+      { name: "미역줄기 장아찌", tip: "간이 짜면 물에 헹구거나 채소를 더해요" },
+      { name: "미역줄기 주먹밥", tip: "뜸을 10분 들이면 밥이 고슬고슬해요" },
+      { name: "미역줄기국", tip: "육수를 내면 감칠맛과 영양이 더해져요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "hijiki", name: "톳", en: "Hijiki", emoji: "🌿", category: "채소", season: "봄·여름",
+    summary: "검은빛 해조 — 철분·칼슘이 풍부해 무침·밥에 잘 어울려요",
+    per100g: { kcal: 40, carbs: 8.0, protein: 1.5, fat: 0.3, fiber: 3.0 },
+    micros: [
+      { name: "철", amount: "2.5", unit: "mg" },
+      { name: "칼슘", amount: "180", unit: "mg" },
+      { name: "요오드", amount: "풍부", unit: "" }
+    ],
+    tags: ["장건강", "근육·뼈", "항산화"],
+    benefits: "톳은 철분과 칼슘, 식이섬유가 풍부한 갈색 해조로 무침·밥·국에 넣어 먹습니다. 식이섬유가 장 운동을 돕고, 칼슘이 뼈 건강에 도움을 줍니다.",
+    cautions: "요오드가 많아 갑상선 질환이 있는 경우 과량 섭취를 피하세요. 말린 톳은 불려 여러 번 헹궈 염분과 불순물을 뺀 뒤 무치거나 볶습니다.",
+    daily: "하루 10~30g(불려서)",
+    goodPairs: [
+      { name: "두부", why: "톳두부무침으로 칼슘과 단백질을 함께 보충합니다" }
+    ],
+    badPairs: [
+      { name: "갑상선질환 시 과량", why: "요오드 함량이 높아 갑상선 질환이 있으면 과량 섭취를 피하세요" }
+    ],
+    dishes: [
+      { name: "톳 무침", tip: "데치는 시간을 짧게 해 영양소 손실을 줄여요" },
+      { name: "톳밥", tip: "밥에 넣으면 철을 함께 챙길 수 있어요" },
+      { name: "톳 두부무침", tip: "데치는 시간을 짧게 해 영양소 손실을 줄여요" },
+      { name: "톳 주먹밥", tip: "뜸을 10분 들이면 밥이 고슬고슬해요" },
+      { name: "톳국", tip: "철이 국물에 우러나요. 간은 싱겁게" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "seastaghorn", name: "청각", en: "Sea Staghorn", emoji: "🌿", category: "채소", season: "봄·여름",
+    summary: "사슴뿔 모양의 초록 해조 — 아삭한 무침·냉국으로 여름 별미",
+    per100g: { kcal: 30, carbs: 5.0, protein: 1.2, fat: 0.2, fiber: 2.8 },
+    micros: [
+      { name: "칼슘", amount: "200", unit: "mg" },
+      { name: "철", amount: "2.0", unit: "mg" },
+      { name: "요오드", amount: "풍부", unit: "" }
+    ],
+    tags: ["근육·뼈", "장건강", "혈압"],
+    benefits: "청각은 아삭한 식감이 좋아 초무침·냉국으로 먹는 해조류로, 칼슘과 철분, 식이섬유가 뼈 건강과 장 운동에 도움을 줍니다. 열량이 낮아 여름 반찬으로 부담이 없습니다.",
+    cautions: "말린 청각은 찬물에 불려 여러 번 헹군 뒤 끓는 물에 살짝 데쳐 사용합니다. 요오드가 많은 해조이므로 갑상선 질환이 있으면 과량 섭취하지 않도록 주의하세요.",
+    daily: "하루 20~50g(불려서)",
+    goodPairs: [
+      { name: "고추장", why: "청각 초무침에 고추장을 풀면 새콤매콤해 잘 어울립니다" }
+    ],
+    badPairs: [
+      { name: "갑상선질환 시 과량", why: "요오드 함량이 높아 갑상선 질환이 있으면 과량 섭취를 피하세요" }
+    ],
+    dishes: [
+      { name: "청각 초무침", tip: "참기름과 함께 먹으면 흡수율이 올라가요" },
+      { name: "청각 냉국", tip: "육수를 내면 감칠맛과 영양이 더해져요" },
+      { name: "청각 무침", tip: "참기름과 함께 먹으면 흡수율이 올라가요" },
+      { name: "청각 주먹밥", tip: "뜸을 10분 들이면 밥이 고슬고슬해요" },
+      { name: "청각전", tip: "기름은 얇게, 반죽은 얇게 부쳐야 담백해요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "agarweed", name: "우뭇가사리", en: "Agar Seaweed", emoji: "🌿", category: "채소", season: "여름·가을",
+    summary: "우무·양갱의 원료 해조 — 수용성 식이섬유 아가로스가 가득",
+    per100g: { kcal: 25, carbs: 5.0, protein: 0.5, fat: 0.1, fiber: 4.0 },
+    micros: [
+      { name: "식이섬유", amount: "4.0", unit: "g" },
+      { name: "칼슘", amount: "120", unit: "mg" },
+      { name: "철", amount: "1.5", unit: "mg" }
+    ],
+    tags: ["장건강", "혈당", "체중관리"],
+    benefits: "우뭇가사리는 아가로스라는 수용성 식이섬유가 풍부해 우무·양갱으로 만들면 장 운동과 포만감에 도움을 줍니다. 열량이 낮고 당질 흡수를 늦춰 혈당 관리에도 쓰입니다.",
+    cautions: "우무는 수분이 많아 변이 묽어질 수 있으므로 한 번에 많이 먹지 않습니다. 말린 우뭇가사리는 잘 씻어 불리고 끓여 식혀 굳힌 뒤 사용하며, 무침은 양념을 싱겁게 합니다.",
+    daily: "하루 50~150g(우무 기준)",
+    goodPairs: [
+      { name: "유자", why: "우무유자청 무침으로 새콤달콤하게 즐깁니다" }
+    ],
+    badPairs: [
+      { name: "과량 섭취", why: "수용성 식이섬유가 많아 한 번에 많이 먹으면 복부 팽만·묽은 변이 생길 수 있습니다" }
+    ],
+    dishes: [
+      { name: "우뭇가사리 무침", tip: "참기름과 함께 먹으면 흡수율이 올라가요" },
+      { name: "우뭇가사리 냉국", tip: "육수를 내면 감칠맛과 영양이 더해져요" },
+      { name: "우뭇가사리 젤리", tip: "오븐 온도는 예열한 뒤 넣어야 잘 구워져요" },
+      { name: "우뭇가사리 샐러드", tip: "드레싱은 먹기 직전에 뿌려야 아삭해요" },
+      { name: "우뭇가사리 화채", tip: "꿀·설탕 양을 줄이면 담백하게 마실 수 있어요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "soybeanleaf", name: "콩잎", en: "Soybean Leaf", emoji: "🌿", category: "채소", season: "여름·가을",
+    summary: "구수한 콩 향의 잎 — 장아찌·쌈·된장국으로 든든한 단백질 반찬",
+    per100g: { kcal: 35, carbs: 5.0, protein: 3.0, fat: 0.5, fiber: 2.5 },
+    micros: [
+      { name: "단백질", amount: "3.0", unit: "g" },
+      { name: "칼슘", amount: "150", unit: "mg" },
+      { name: "베타카로틴", amount: "2000", unit: "µg" }
+    ],
+    tags: ["근육·뼈", "눈건강", "항산화"],
+    benefits: "콩잎은 잎채소 중 단백질과 칼슘이 많은 편으로 장아찌·쌈·된장국에 넣어 먹습니다. 베타카로틴과 식이섬유가 눈 건강과 장 운동에 도움을 줍니다.",
+    cautions: "잎의 잔털이 거칠 수 있어 끓는 물에 살짝 데치거나 간장에 절여 부드럽게 만듭니다. 장아찌는 간장·소금이 많아 짠 국물은 적게 먹고, 통풍이 있으면 콩잎도 양을 조절하세요.",
+    daily: "하루 30~60g",
+    goodPairs: [
+      { name: "된장", why: "콩잎 된장국·쌈으로 구수한 콩 향을 즐깁니다" }
+    ],
+    badPairs: [
+      { name: "통풍 시 과량", why: "푸린 함량이 있어 통풍 환자는 양을 조절하세요" }
+    ],
+    dishes: [
+      { name: "콩잎 장아찌", tip: "간이 짜면 물에 헹구거나 채소를 더해요" },
+      { name: "콩잎 된장국", tip: "간은 마지막에 봐서 짜지 않게 해요" },
+      { name: "콩잎 쌈", tip: "채소 양을 늘리면 포만감이 오래가요" },
+      { name: "콩잎밥", tip: "잡곡 비율을 조절하면 식감이 좋아져요" },
+      { name: "콩잎 무침", tip: "참기름과 함께 먹으면 흡수율이 올라가요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "chilileaf", name: "고춧잎", en: "Chili Leaf", emoji: "🌿", category: "채소", season: "여름·가을",
+    summary: "고추의 잎 — 된장국·장아찌로 먹는 칼슘·베타카로틴 풍부한 잎채소",
+    per100g: { kcal: 30, carbs: 4.5, protein: 2.5, fat: 0.4, fiber: 2.0 },
+    micros: [
+      { name: "베타카로틴", amount: "3000", unit: "µg" },
+      { name: "비타민 C", amount: "60", unit: "mg" },
+      { name: "칼슘", amount: "140", unit: "mg" }
+    ],
+    tags: ["눈건강", "면역", "항산화"],
+    benefits: "고춧잎은 베타카로틴과 비타민 C, 칼슘이 풍부한 여름 잎채소로 된장국·장아찌·무침으로 먹습니다. 식이섬유가 장 운동을 돕고, 항산화 성분이 산화 스트레스 방어에 기여합니다.",
+    cautions: "잎이 부드러울 때 따서 데쳐야 질기지 않으므로 끓는 물에 1분 정도 데쳐 찬물에 헹굽니다. 장아찌는 짜지 않게 간장을 줄이고, 위가 약한 사람은 매운 품종을 피하세요.",
+    daily: "하루 30~60g",
+    goodPairs: [
+      { name: "된장", why: "고춧잎 된장국으로 칼슘과 구수한 맛을 함께 챙깁니다" }
+    ],
+    badPairs: [
+      { name: "위염 시 과량", why: "매운 고춧잎을 많이 먹으면 위 점막을 자극할 수 있습니다" }
+    ],
+    dishes: [
+      { name: "고춧잎 된장국", tip: "된장으로 눈건강에 좋은 발효 콩을 함께 챙겨요" },
+      { name: "고춧잎 장아찌", tip: "절임물은 한 번 끓여 식혀야 오래 간답니다" },
+      { name: "고춧잎 무침", tip: "먹기 직전 무쳐 아삭함을 살려요" },
+      { name: "고춧잎 비빔밥", tip: "나물을 색색이 올리면 베타카로틴을 고루 챙겨요" },
+      { name: "고춧잎전", tip: "기름은 얇게, 반죽은 얇게 부쳐야 담백해요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "butterbur", name: "머위", en: "Butterbur", emoji: "🌿", category: "채소", season: "봄",
+    summary: "쌉싸름한 봄나물 — 향과 쌉싸름한 맛으로 된장국·쌈에 제격",
+    per100g: { kcal: 25, carbs: 4.0, protein: 2.0, fat: 0.3, fiber: 1.8 },
+    micros: [
+      { name: "칼륨", amount: "350", unit: "mg" },
+      { name: "칼슘", amount: "120", unit: "mg" },
+      { name: "베타카로틴", amount: "2200", unit: "µg" }
+    ],
+    tags: ["눈건강", "근육·뼈", "혈압"],
+    benefits: "머위는 특유의 향과 쌉싸름한 맛이 좋아 데쳐서 된장국·무침·쌈으로 먹습니다. 베타카로틴과 칼륨, 칼슘이 눈 건강과 혈압 관리에 도움을 줍니다.",
+    cautions: "생머위는 피롤리지딘 알칼로이드가 있어 반드시 데쳐 물에 우려내고 소량만 먹는 것이 안전합니다. 임신·수유부와 간 질환이 있으면 섭취를 피하거나 전문가와 상의하세요.",
+    daily: "하루 20~50g(데쳐서)",
+    goodPairs: [
+      { name: "된장", why: "머위 된장국으로 구수한 봄 향을 즐깁니다" }
+    ],
+    badPairs: [
+      { name: "생식·과량", why: "생머위의 알칼로이드가 간에 부담을 줄 수 있어 데쳐 소량만 먹습니다" }
+    ],
+    dishes: [
+      { name: "머위 된장국", tip: "간은 마지막에 봐서 짜지 않게 해요" },
+      { name: "머위 무침", tip: "데치는 시간을 짧게 해 영양소 손실을 줄여요" },
+      { name: "머위 쌈", tip: "채소 양을 늘리면 포만감이 오래가요" },
+      { name: "머위전", tip: "기름은 얇게, 반죽은 얇게 부쳐야 담백해요" },
+      { name: "머위 장아찌", tip: "절임물은 한 번 끓여 식혀야 오래 간답니다" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "bangpung", name: "방풍나물", en: "Bangpung", emoji: "🌿", category: "채소", season: "봄",
+    summary: "바닷바람 맞고 자란 봄나물 — 향긋하고 쌉싸름해 무침·전에 좋아요",
+    per100g: { kcal: 28, carbs: 4.5, protein: 2.2, fat: 0.4, fiber: 2.0 },
+    micros: [
+      { name: "비타민 C", amount: "35", unit: "mg" },
+      { name: "칼슘", amount: "130", unit: "mg" },
+      { name: "베타카로틴", amount: "2000", unit: "µg" }
+    ],
+    tags: ["면역", "항산화", "근육·뼈"],
+    benefits: "방풍나물은 향긋하고 쌉싸름한 봄나물로 무침·겉절이·전에 쓰이며, 비타민 C와 칼슘, 베타카로틴이 면역과 뼈 건강에 도움을 줍니다.",
+    cautions: "잎이 질기면 줄기의 껍질을 벗기고 데쳐 사용합니다. 생으로 많이 먹으면 위가 불편할 수 있으니 데쳐서 먹거나 전으로 부쳐 양을 조절하세요.",
+    daily: "하루 30~60g",
+    goodPairs: [
+      { name: "참기름", why: "방풍나물 무침에 참기름을 두르면 향과 흡수가 좋아집니다" }
+    ],
+    badPairs: [
+      { name: "생식 과량", why: "향·매운맛 성분이 있어 위가 약한 사람은 생으로 많이 먹지 마세요" }
+    ],
+    dishes: [
+      { name: "방풍나물 무침", tip: "데치는 시간을 짧게 해 영양소 손실을 줄여요" },
+      { name: "방풍나물 겉절이", tip: "소금·젓갈 양을 줄이면 싱겁게 담을 수 있어요" },
+      { name: "방풍나물전", tip: "부친 뒤 키친타월로 기름을 빼면 좋아요" },
+      { name: "방풍나물 만두", tip: "남은 만두는 냉동 보관해 두고 삶아 먹어요" },
+      { name: "방풍나물 비빔밥", tip: "참기름을 살짝 두르면 고소해져요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "dolnamul", name: "돌나물", en: "Sedum", emoji: "🌿", category: "채소", season: "봄·여름",
+    summary: "아삭하고 새콤한 봄나물 — 초고추장 무침으로 잘 알려진 돌나물",
+    per100g: { kcal: 22, carbs: 3.5, protein: 1.8, fat: 0.3, fiber: 1.5 },
+    micros: [
+      { name: "비타민 C", amount: "40", unit: "mg" },
+      { name: "칼슘", amount: "110", unit: "mg" },
+      { name: "칼륨", amount: "300", unit: "mg" }
+    ],
+    tags: ["면역", "항산화", "근육·뼈"],
+    benefits: "돌나물은 아삭하고 새콤한 잎나물로 초고추장 무침·샐러드로 먹습니다. 비타민 C와 칼슘, 칼륨이 면역과 뼈 건강, 혈압 관리에 도움을 줍니다.",
+    cautions: "생으로 먹으므로 흐르는 물에 흙·모래를 여러 번 씻어야 합니다. 신맛 성분이 있어 위산이 많은 사람은 공복에 많이 먹지 말고, 양념의 고추장·설탕 양을 조절하세요.",
+    daily: "하루 30~60g",
+    goodPairs: [
+      { name: "고추장", why: "돌나물 초고추장 무침이 새콤달콤하게 어울립니다" }
+    ],
+    badPairs: [
+      { name: "위산 과다 시 공복 생식", why: "신맛이 강해 빈속에 많이 먹으면 속이 쓰릴 수 있습니다" }
+    ],
+    dishes: [
+      { name: "돌나물 무침", tip: "참기름과 함께 먹으면 흡수율이 올라가요" },
+      { name: "돌나물 겉절이", tip: "유산균이 살아 있게 차갑게 보관해요" },
+      { name: "돌나물 비빔밥", tip: "참기름을 살짝 두르면 고소해져요" },
+      { name: "돌나물 주먹밥", tip: "밥에 넣으면 비타민 C을 함께 챙길 수 있어요" },
+      { name: "돌나물 물김치", tip: "유산균이 살아 있게 차갑게 보관해요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "amaranthgreens", name: "비름나물", en: "Amaranth Greens", emoji: "🌿", category: "채소", season: "여름",
+    summary: "여름철 시금치 대용 잎채소 — 철분·칼슘·베타카로틴이 풍부",
+    per100g: { kcal: 30, carbs: 4.2, protein: 3.0, fat: 0.5, fiber: 2.3 },
+    micros: [
+      { name: "철", amount: "3.0", unit: "mg" },
+      { name: "칼슘", amount: "180", unit: "mg" },
+      { name: "베타카로틴", amount: "2500", unit: "µg" }
+    ],
+    tags: ["근육·뼈", "눈건강", "항산화"],
+    benefits: "비름나물은 여름철 부드러운 잎채소로 나물·된장국·비빔밥에 쓰이며, 철분과 칼슘, 베타카로틴이 빈혈 예방과 뼈·눈 건강에 도움을 줍니다.",
+    cautions: "옥살산이 있어 데쳐 물에 헹군 뒤 먹는 것이 좋습니다. 신장 결석 병력이 있거나 옥살산을 제한해야 하는 경우 과량 섭취를 피하고, 끓는 물에 짧게 데쳐요.",
+    daily: "하루 50~100g(데쳐서)",
+    goodPairs: [
+      { name: "들기름", why: "베타카로틴과 철분 흡수를 돕고 고소한 맛을 더합니다" }
+    ],
+    badPairs: [
+      { name: "신장결석 시 과량", why: "옥살산이 있어 결석 병력이 있으면 데쳐 양을 조절하세요" }
+    ],
+    dishes: [
+      { name: "비름나물 무침", tip: "참기름과 함께 먹으면 흡수율이 올라가요" },
+      { name: "비름나물 된장국", tip: "간은 마지막에 봐서 짜지 않게 해요" },
+      { name: "비름나물 비빔밥", tip: "참기름을 살짝 두르면 고소해져요" },
+      { name: "비름나물 만두", tip: "남은 만두는 냉동 보관해 두고 삶아 먹어요" },
+      { name: "비름나물전", tip: "부친 뒤 키친타월로 기름을 빼면 좋아요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "iceberg", name: "양상추", en: "Iceberg Lettuce", emoji: "🥬", category: "채소", season: "사계절",
+    summary: "아삭한 물결 잎 — 샐러드·샌드위치·쌈에 두루 쓰는 저열량 채소",
+    per100g: { kcal: 14, carbs: 2.6, protein: 0.9, fat: 0.1, fiber: 1.2 },
+    micros: [
+      { name: "비타민 C", amount: "6", unit: "mg" },
+      { name: "칼륨", amount: "140", unit: "mg" },
+      { name: "엽산", amount: "40", unit: "µg" }
+    ],
+    tags: ["체중관리", "혈압", "장건강"],
+    benefits: "양상추는 수분이 많고 열량이 낮아 샐러드·쌈·샌드위치에 부담 없이 넣을 수 있습니다. 칼륨과 식이섬유, 엽산이 혈압과 장 건강에 도움을 줍니다.",
+    cautions: "잎이 연하므로 먹기 직전에 씻어 물기를 털고, 드레싱은 소량만 사용해 열량이 높아지지 않도록 합니다. 겉잎은 상했기 쉬우니 떼어 내고 차갑게 보관하세요.",
+    daily: "하루 50~100g",
+    goodPairs: [
+      { name: "닭가슴살", why: "양상추 샐러드에 닭가슴살을 더하면 단백질을 보충합니다" }
+    ],
+    badPairs: [
+      { name: "과량 드레싱", why: "마요네즈·시저 드레싱을 많이 쓰면 열량이 크게 늘어납니다" }
+    ],
+    dishes: [
+      { name: "양상추 샐러드", tip: "드레싱은 먹기 직전에 뿌려야 아삭해요" },
+      { name: "양상추 샌드위치", tip: "치즈·채소를 곁들이면 한 끼로 든든해요" },
+      { name: "양상추 쌈밥", tip: "쌈을 넉넉히 준비해 싱겁게 즐겨요" },
+      { name: "양상추 겉절이", tip: "바로 먹으면 겉절이, 익히면 익은김치가 돼요" },
+      { name: "양상추 주먹밥", tip: "잡곡 비율을 조절하면 식감이 좋아져요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "romaine", name: "로메인상추", en: "Romaine Lettuce", emoji: "🥬", category: "채소", season: "봄·가을",
+    summary: "길쭉한 잎의 로메인 — 아삭해 샐러드·쌈·구이에 어울려요",
+    per100g: { kcal: 17, carbs: 3.3, protein: 1.2, fat: 0.3, fiber: 2.1 },
+    micros: [
+      { name: "비타민 K", amount: "100", unit: "µg" },
+      { name: "엽산", amount: "136", unit: "µg" },
+      { name: "비타민 C", amount: "20", unit: "mg" }
+    ],
+    tags: ["근육·뼈", "눈건강", "항산화"],
+    benefits: "로메인상추는 길쭉한 잎이 아삭해 시저 샐러드·쌈·구이에 잘 어울립니다. 비타민 K와 엽산, 베타카로틴이 뼈·눈 건강과 항산화에 도움을 줍니다.",
+    cautions: "비타민 K 함량이 높아 와파린을 복용하는 경우 섭취량을 갑자기 늘리지 않도록 합니다. 잎에 흙이 남기 쉬우니 한 장씩 떼어 씻고, 물기가 남지 않게 말려야 아삭함이 유지됩니다.",
+    daily: "하루 50~100g",
+    goodPairs: [
+      { name: "올리브유", why: "로메인 샐러드에 올리브유 드레싱을 곁들이면 흡수가 좋아집니다" }
+    ],
+    badPairs: [
+      { name: "와파린", why: "비타민 K 함량이 높아 섭취량 변화가 약효에 영향을 줄 수 있습니다" }
+    ],
+    dishes: [
+      { name: "로메인상추 샐러드", tip: "올리브유를 쓰면 지용성 영양 흡수 ↑" },
+      { name: "로메인상추 쌈", tip: "쌈장은 조금만 얹어 나트륨을 줄여요" },
+      { name: "로메인상추 구이", tip: "기름을 적게 써서 비타민 K을 그대로 챙겨요" },
+      { name: "로메인상추 샌드위치", tip: "치즈·채소를 곁들이면 한 끼로 든든해요" },
+      { name: "로메인상추 비빔밥", tip: "참기름을 살짝 두르면 고소해져요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "redcabbage", name: "적양배추", en: "Red Cabbage", emoji: "🥬", category: "채소", season: "가을·겨울",
+    summary: "보랏빛 양배추 — 안토시아닌이 풍부해 샐러드·피클로 인기",
+    per100g: { kcal: 31, carbs: 7.4, protein: 1.4, fat: 0.2, fiber: 2.1 },
+    micros: [
+      { name: "안토시아닌", amount: "풍부", unit: "" },
+      { name: "비타민 C", amount: "57", unit: "mg" },
+      { name: "식이섬유", amount: "2.1", unit: "g" }
+    ],
+    tags: ["항산화", "장건강", "면역"],
+    benefits: "적양배추는 보랏빛 안토시아닌과 비타민 C가 풍부해 항산화와 면역에 도움을 줍니다. 아삭한 식이섬유가 장 운동을 돕고, 샐러드·피클·볶음으로 두루 먹습니다.",
+    cautions: "생으로 많이 먹으면 가스가 찰 수 있어 데쳐 볶거나 소량씩 먹습니다. 십자화과 채소는 갑상선약 흡수에 영향을 줄 수 있어 약 복용 중이면 대량 섭취를 피하세요.",
+    daily: "하루 50~100g",
+    goodPairs: [
+      { name: "올리브유", why: "적양배추 샐러드에 올리브유를 두르면 지용성 성분 흡수가 좋아집니다" }
+    ],
+    badPairs: [
+      { name: "갑상선약(레보티록신)", why: "생십자화과 대량 섭취를 피하고 복약과 시간을 두세요" }
+    ],
+    dishes: [
+      { name: "적양배추 샐러드", tip: "드레싱은 먹기 직전에 뿌려야 아삭해요" },
+      { name: "적양배추 피클", tip: "절임물은 한 번 끓여 식혀야 오래 간답니다" },
+      { name: "적양배추 볶음", tip: "간은 마지막에 해야 수분이 덜 생겨요" },
+      { name: "적양배추 주먹밥", tip: "잡곡 비율을 조절하면 식감이 좋아져요" },
+      { name: "적양배추 겉절이", tip: "바로 먹으면 겉절이, 익히면 익은김치가 돼요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "cherrytomato", name: "방울토마토", en: "Cherry Tomato", emoji: "🍅", category: "채소", season: "여름",
+    summary: "한입 크기 토마토 — 리코펜·비타민 C를 간편하게 챙기는 간식 채소",
+    per100g: { kcal: 22, carbs: 4.5, protein: 1.0, fat: 0.3, fiber: 1.2 },
+    micros: [
+      { name: "리코펜", amount: "풍부", unit: "" },
+      { name: "비타민 C", amount: "25", unit: "mg" },
+      { name: "칼륨", amount: "240", unit: "mg" }
+    ],
+    tags: ["항산화", "피부", "눈건강"],
+    benefits: "방울토마토는 한입 크기로 리코펜과 비타민 C, 칼륨이 들어 있어 항산화와 피부·눈 건강에 도움을 줍니다. 열량이 낮아 간식·샐러드로 부담이 없습니다.",
+    cautions: "위산이 많은 사람은 공복에 많이 먹지 말고, 씻을 때 꼭지 부분까지 깨끗이 헹굽니다. 리코펜은 기름과 함께 조리하면 흡수가 높아지므로 볶음·구이도 좋습니다.",
+    daily: "하루 10~15알(100~150g)",
+    goodPairs: [
+      { name: "올리브유", why: "리코펜은 기름에 익히면 흡수율이 높아집니다" }
+    ],
+    badPairs: [
+      { name: "위산 과다 시 공복 과량", why: "신맛이 있어 빈속에 많이 먹으면 속이 쓰릴 수 있습니다" }
+    ],
+    dishes: [
+      { name: "방울토마토 샐러드", tip: "생으로 먹어 리코펜 손실이 적어요" },
+      { name: "방울토마토 파스타", tip: "리코펜을 면과 함께 한 그릇에 챙겨요" },
+      { name: "방울토마토 구이", tip: "기름을 적게 써서 리코펜을 그대로 챙겨요" },
+      { name: "방울토마토 피클", tip: "간이 짜면 물에 헹구거나 채소를 더해요" },
+      { name: "방울토마토 카프레제", tip: "생으로 먹어 리코펜 손실이 적어요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "jalapeno", name: "할라피뇨", en: "Jalapeno", emoji: "🌶️", category: "채소", season: "여름·가을",
+    summary: "알싸한 멕시칸 고추 — 피클·토핑으로 풍미를 더하는 매콤 채소",
+    per100g: { kcal: 29, carbs: 6.5, protein: 0.9, fat: 0.4, fiber: 2.8 },
+    micros: [
+      { name: "캡사이신", amount: "풍부", unit: "" },
+      { name: "비타민 C", amount: "60", unit: "mg" },
+      { name: "비타민 K", amount: "18", unit: "µg" }
+    ],
+    tags: ["면역", "체중관리", "항산화"],
+    benefits: "할라피뇨는 적당한 매운맛과 향으로 피클·나초·샐러드 토핑에 쓰이며, 캡사이신과 비타민 C가 신진대사와 면역에 도움을 줍니다. 식이섬유도 들어 있습니다.",
+    cautions: "매운맛에 위가 약하거나 역류성 식도염이 있으면 피하고, 자를 때 씨·속을 제거하면 매운맛을 줄일 수 있습니다. 피클 제품은 나트륨이 높으니 양을 조절하세요.",
+    daily: "하루 10~30g",
+    goodPairs: [
+      { name: "치즈", why: "할라피뇨와 치즈는 매운맛과 고소함이 잘 어울립니다" }
+    ],
+    badPairs: [
+      { name: "위염·역류성 식도염", why: "캡사이신이 위 점막을 자극해 속쓰림이 심해질 수 있습니다" }
+    ],
+    dishes: [
+      { name: "할라피뇨 피클", tip: "간이 짜면 물에 헹구거나 채소를 더해요" },
+      { name: "할라피뇨 토스트", tip: "소스는 소량만 발라 담백하게" },
+      { name: "할라피뇨 볶음밥", tip: "식은밥을 쓰면 밥알이 뭉치지 않아요" },
+      { name: "할라피뇨 샐러드", tip: "올리브유를 쓰면 지용성 영양 흡수 ↑" },
+      { name: "할라피뇨 소스", tip: "캡사이신이 들어간 소스로 샐러드·구이에 활용해요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "greenchili", name: "풋고추", en: "Green Chili", emoji: "🌶️", category: "채소", season: "여름·가을",
+    summary: "초록빛 생고추 — 쌈·된장국·멸치볶음에 향과 매운맛을 더해요",
+    per100g: { kcal: 30, carbs: 5.0, protein: 1.8, fat: 0.4, fiber: 2.0 },
+    micros: [
+      { name: "비타민 C", amount: "80", unit: "mg" },
+      { name: "캡사이신", amount: "풍부", unit: "" },
+      { name: "베타카로틴", amount: "1500", unit: "µg" }
+    ],
+    tags: ["면역", "체중관리", "항산화"],
+    benefits: "풋고추는 생으로 쌈에 곁들이거나 된장국·멸치볶음에 넣어 향과 매운맛을 냅니다. 비타민 C와 베타카로틴, 캡사이신이 면역과 항산화, 신진대사에 도움을 줍니다.",
+    cautions: "매운 고추는 위가 약한 사람에게 부담이 되므로 씨와 속을 덜어 매운맛을 줄이세요. 생으로 먹을 때는 꼭지와 씻은 물기를 털고, 위가 쓰리면 우유·요거트와 함께 먹으면 편합니다.",
+    daily: "하루 10~30g",
+    goodPairs: [
+      { name: "된장", why: "풋고추 된장국·쌈으로 구수함과 매운맛이 어우러집니다" }
+    ],
+    badPairs: [
+      { name: "위염 시 과량", why: "캡사이신이 위 점막을 자극해 속쓰림이 생길 수 있습니다" }
+    ],
+    dishes: [
+      { name: "풋고추 된장국", tip: "된장으로 면역에 좋은 발효 콩을 함께 챙겨요" },
+      { name: "풋고추 멸치볶음", tip: "기름에 볶으면 지용성 영양소 흡수 ↑" },
+      { name: "풋고추 장아찌", tip: "절임물은 한 번 끓여 식혀야 오래 간답니다" },
+      { name: "풋고추 쌈", tip: "채소 양을 늘리면 포만감이 오래가요" },
+      { name: "풋고추전", tip: "기름은 얇게, 반죽은 얇게 부쳐야 담백해요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "shishito", name: "꽈리고추", en: "Shishito Pepper", emoji: "🌶️", category: "채소", season: "여름·가을",
+    summary: "주름진 고추 — 은은한 매운맛으로 멸치볶음·구이에 단골",
+    per100g: { kcal: 28, carbs: 5.5, protein: 1.5, fat: 0.3, fiber: 2.2 },
+    micros: [
+      { name: "비타민 C", amount: "70", unit: "mg" },
+      { name: "비타민 K", amount: "20", unit: "µg" },
+      { name: "칼륨", amount: "250", unit: "mg" }
+    ],
+    tags: ["면역", "항산화", "체중관리"],
+    benefits: "꽈리고추는 주름진 모양과 은은한 매운맛으로 멸치볶음·된장무침·구이에 잘 어울립니다. 비타민 C와 식이섬유, 칼륨이 면역과 혈압 관리에 도움을 줍니다.",
+    cautions: "매운맛이 강한 것이 섞여 있으니 데쳐서 매운맛을 줄이거나 구이·볶음으로 익혀 먹습니다. 꼭지는 떼되 터지지 않게 조심하고, 위가 약한 사람은 양을 조절하세요.",
+    daily: "하루 20~50g",
+    goodPairs: [
+      { name: "멸치", why: "꽈리고추 멸치볶음으로 칼슘과 풍미를 함께 챙깁니다" }
+    ],
+    badPairs: [
+      { name: "위염 시 과량", why: "매운맛 성분이 위 점막에 부담을 줄 수 있습니다" }
+    ],
+    dishes: [
+      { name: "꽈리고추 멸치볶음", tip: "비타민 C 손실을 줄이려 센 불에 짧게 볶아요" },
+      { name: "꽈리고추 된장무침", tip: "참기름과 함께 먹으면 흡수율이 올라가요" },
+      { name: "꽈리고추 구이", tip: "에어프라이어를 쓰면 기름을 크게 줄일 수 있어요" },
+      { name: "꽈리고추 장아찌", tip: "절임물은 한 번 끓여 식혀야 오래 간답니다" },
+      { name: "꽈리고추전", tip: "기름은 얇게, 반죽은 얇게 부쳐야 담백해요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "cucumberpepper", name: "오이고추", en: "Cucumber Pepper", emoji: "🌶️", category: "채소", season: "여름·가을",
+    summary: "아삭한 오이처럼 먹는 고추 — 맵지 않아 쌈·장아찌로 인기",
+    per100g: { kcal: 20, carbs: 4.0, protein: 1.0, fat: 0.2, fiber: 1.8 },
+    micros: [
+      { name: "비타민 C", amount: "50", unit: "mg" },
+      { name: "수분", amount: "92", unit: "g" },
+      { name: "칼륨", amount: "220", unit: "mg" }
+    ],
+    tags: ["체중관리", "면역", "혈압"],
+    benefits: "오이고추는 아삭한 식감과 부드러운 맛으로 생으로 쌈·초장 무침·장아찌에 잘 어울립니다. 수분과 비타민 C, 칼륨이 많고 열량이 낮아 체중 관리에 좋습니다.",
+    cautions: "생으로 먹을 때는 꼭지·씨를 잘 씻어 물기를 털고, 장아찌는 간장 양을 줄여 짜지 않게 만듭니다. 위가 약하면 공복에 생으로 많이 먹지 않도록 하세요.",
+    daily: "하루 30~60g",
+    goodPairs: [
+      { name: "된장", why: "오이고추를 쌈장에 찍어 구수하게 즐깁니다" }
+    ],
+    badPairs: [
+      { name: "위산 과다 시 과량", why: "생으로 많이 먹으면 속이 불편할 수 있습니다" }
+    ],
+    dishes: [
+      { name: "오이고추 무침", tip: "참기름과 함께 먹으면 흡수율이 올라가요" },
+      { name: "오이고추 장아찌", tip: "절임물은 한 번 끓여 식혀야 오래 간답니다" },
+      { name: "오이고추 쌈", tip: "쌈을 넉넉히 준비해 싱겁게 즐겨요" },
+      { name: "오이고추 피클", tip: "절임물은 한 번 끓여 식혀야 오래 간답니다" },
+      { name: "오이고추 비빔밥", tip: "참기름을 살짝 두르면 고소해져요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "garlicscape", name: "마늘종", en: "Garlic Scape", emoji: "🌿", category: "채소", season: "봄·초여름",
+    summary: "마늘의 꽃대 — 향긋하고 아삭해 볶음·장아찌에 제격",
+    per100g: { kcal: 35, carbs: 6.0, protein: 2.0, fat: 0.3, fiber: 2.5 },
+    micros: [
+      { name: "식이섬유", amount: "2.5", unit: "g" },
+      { name: "비타민 C", amount: "30", unit: "mg" },
+      { name: "칼륨", amount: "300", unit: "mg" }
+    ],
+    tags: ["면역", "장건강", "혈압"],
+    benefits: "마늘종은 마늘의 꽃대로 마늘 향이 은은하고 아삭해 고기 볶음·장아찌·된장국에 잘 어울립니다. 식이섬유와 비타민 C, 알리신 계열 성분이 면역과 장 건강에 도움을 줍니다.",
+    cautions: "질긴 부분은 잘라 내고 끓는 물에 살짝 데치면 색이 선명해지고 부드러워집니다. 마늘 향이 강해 위가 약한 사람은 익혀서 소량만 먹도록 하세요.",
+    daily: "하루 30~60g",
+    goodPairs: [
+      { name: "돼지고기 안심", why: "마늘종과 고기를 함께 볶으면 향과 단백질이 어우러집니다" }
+    ],
+    badPairs: [
+      { name: "위가 약하면 생식 과량", why: "알리신 계열 성분이 위를 자극할 수 있어 익혀 드세요" }
+    ],
+    dishes: [
+      { name: "마늘종 볶음", tip: "간은 마지막에 해야 수분이 덜 생겨요" },
+      { name: "마늘종 장아찌", tip: "간이 짜면 물에 헹구거나 채소를 더해요" },
+      { name: "마늘종 된장국", tip: "간은 마지막에 봐서 짜지 않게 해요" },
+      { name: "마늘종 겉절이", tip: "소금·젓갈 양을 줄이면 싱겁게 담을 수 있어요" },
+      { name: "마늘종전", tip: "기름은 얇게, 반죽은 얇게 부쳐야 담백해요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "redonion", name: "적양파", en: "Red Onion", emoji: "🧅", category: "채소", season: "사계절",
+    summary: "보랏빛 양파 — 쿼르세틴·안토시아닌이 많아 샐러드·피클에 좋아요",
+    per100g: { kcal: 40, carbs: 9.3, protein: 1.1, fat: 0.1, fiber: 1.7 },
+    micros: [
+      { name: "쿼르세틴", amount: "풍부", unit: "" },
+      { name: "비타민 C", amount: "7", unit: "mg" },
+      { name: "칼륨", amount: "146", unit: "mg" }
+    ],
+    tags: ["항산화", "혈압", "혈당"],
+    benefits: "적양파는 보랏빛 안토시아닌과 쿼르세틴이 풍부해 항산화와 혈압·혈당 관리에 도움을 줍니다. 아삭하고 달짝지근해 생으로 샐러드·피클·쌈에 잘 어울립니다.",
+    cautions: "매운 성분이 있어 위가 약한 사람은 생으로 많이 먹지 말고 익혀 먹습니다. 생으로 먹을 때는 찬물에 잠깐 담가 매운맛을 줄이고 물기를 털어 사용하세요.",
+    daily: "하루 30~80g",
+    goodPairs: [
+      { name: "토마토", why: "적양파와 토마토 샐러드로 항산화 성분을 함께 챙깁니다" }
+    ],
+    badPairs: [
+      { name: "위염 시 생식 과량", why: "생양파의 매운 성분이 위 점막을 자극할 수 있습니다" }
+    ],
+    dishes: [
+      { name: "적양파 샐러드", tip: "올리브유를 쓰면 지용성 영양 흡수 ↑" },
+      { name: "적양파 피클", tip: "절임물은 한 번 끓여 식혀야 오래 간답니다" },
+      { name: "적양파 볶음밥", tip: "간은 마지막에 간장으로만 살짝 해요" },
+      { name: "적양파 카레", tip: "카레가루는 불을 줄인 뒤 풀어야 뭉치지 않아요" },
+      { name: "적양파 장아찌", tip: "절임물은 한 번 끓여 식혀야 오래 간답니다" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "driedradish", name: "무말랭이", en: "Dried Radish", emoji: "🥬", category: "채소", season: "겨울",
+    summary: "무를 말려 쫄깃하게 — 식이섬유·칼슘이 농축된 무침·반찬 재료",
+    per100g: { kcal: 290, carbs: 65.0, protein: 4.0, fat: 0.5, fiber: 12.0 },
+    micros: [
+      { name: "식이섬유", amount: "12", unit: "g" },
+      { name: "칼슘", amount: "250", unit: "mg" },
+      { name: "칼륨", amount: "1200", unit: "mg" }
+    ],
+    tags: ["장건강", "근육·뼈", "혈압"],
+    benefits: "무말랭이는 말린 무로 식이섬유와 칼슘, 칼륨이 농축되어 장 운동과 뼈 건강에 도움을 줍니다. 쫄깃한 식감으로 고추장 무침·장아찌·반찬에 잘 어울립니다.",
+    cautions: "말린 상태로는 단단하므로 물에 불려 사용하고, 무침 양념의 고추장·간장·설탕은 짜지 않게 조절합니다. 소금에 절인 무말랭이는 헹궈 염분을 줄인 뒤 드세요.",
+    daily: "하루 20~40g(불린 것 50~80g)",
+    goodPairs: [
+      { name: "고추장", why: "무말랭이 고추장 무침으로 새콤달콤하게 즐깁니다" }
+    ],
+    badPairs: [
+      { name: "짠 간장 과량", why: "간장·고추장을 많이 넣으면 나트륨 섭취가 늘어 혈압에 부담이 됩니다" }
+    ],
+    dishes: [
+      { name: "무말랭이 무침", tip: "먹기 직전 무쳐 아삭함을 살려요" },
+      { name: "무말랭이 장아찌", tip: "간이 짜면 물에 헹구거나 채소를 더해요" },
+      { name: "무말랭이 볶음밥", tip: "간은 마지막에 간장으로만 살짝 해요" },
+      { name: "무말랭이 주먹밥", tip: "잡곡 비율을 조절하면 식감이 좋아져요" },
+      { name: "무말랭이 비빔밥", tip: "나물을 색색이 올리면 식이섬유을 고루 챙겨요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "chonggak", name: "총각무", en: "Ponytail Radish", emoji: "🥬", category: "채소", season: "봄·가을·겨울",
+    summary: "잎 달린 작은 무 — 알타리김치로 사랑받는 아삭한 무",
+    per100g: { kcal: 23, carbs: 4.0, protein: 1.5, fat: 0.2, fiber: 1.8 },
+    micros: [
+      { name: "비타민 C", amount: "35", unit: "mg" },
+      { name: "칼슘", amount: "80", unit: "mg" },
+      { name: "칼륨", amount: "300", unit: "mg" }
+    ],
+    tags: ["면역", "장건강", "체중관리"],
+    benefits: "총각무는 잎과 뿌리를 함께 김치·국·생채로 먹는 작은 무입니다. 비타민 C와 식이섬유, 칼륨이 면역과 장 건강, 혈압 관리에 도움을 줍니다.",
+    cautions: "김치로 담그면 소금·젓갈이 많아지므로 싱겁게 담그고 국물은 적게 먹습니다. 잎은 칼슘이 많아 데쳐 나물로도 좋으며, 십자화과 대량 섭취 시 갑상선약 복용에 주의하세요.",
+    daily: "하루 50~100g",
+    goodPairs: [
+      { name: "된장", why: "총각무 된장국·청국장으로 구수하게 즐깁니다" }
+    ],
+    badPairs: [
+      { name: "갑상선약(레보티록신)", why: "생십자화과 대량 섭취를 피하고 복약과 시간을 두세요" }
+    ],
+    dishes: [
+      { name: "총각무 김치", tip: "소금·젓갈 양을 줄이면 싱겁게 담을 수 있어요" },
+      { name: "총각무 된장국", tip: "간은 마지막에 봐서 짜지 않게 해요" },
+      { name: "총각무 생채", tip: "참기름과 함께 먹으면 흡수율이 올라가요" },
+      { name: "총각무전", tip: "부친 뒤 키친타월로 기름을 빼면 좋아요" },
+      { name: "총각무 물김치", tip: "바로 먹으면 겉절이, 익히면 익은김치가 돼요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "cauliflowerfungus", name: "꽃송이버섯", en: "Cauliflower Mushroom", emoji: "🍄", category: "채소", season: "가을",
+    summary: "꽃처럼 피는 버섯 — 베타글루칸이 풍부해 면역에 좋은 식감 버섯",
+    per100g: { kcal: 30, carbs: 6.0, protein: 1.8, fat: 0.2, fiber: 3.0 },
+    micros: [
+      { name: "베타글루칸", amount: "풍부", unit: "" },
+      { name: "비타민 D", amount: "1.0", unit: "µg" },
+      { name: "칼륨", amount: "300", unit: "mg" }
+    ],
+    tags: ["면역", "장건강", "항산화"],
+    benefits: "꽃송이버섯은 베타글루칸이 풍부해 면역 기능과 장 건강에 도움을 줄 수 있는 버섯입니다. 결대로 찢으면 닭고기 같은 식감이 나 볶음·탕·구이에 잘 어울립니다.",
+    cautions: "익혀 먹고, 생으로는 먹지 않습니다. 버섯 알레르기나 항응고제 복용 중에는 전문가와 상의하고, 끓는 물에 짧게 데쳐 물기를 짠 뒤 조리하면 잡냄새가 줄어듭니다.",
+    daily: "하루 50~100g",
+    goodPairs: [
+      { name: "들기름", why: "꽃송이버섯 볶음에 들기름을 두르면 고소함이 살아납니다" }
+    ],
+    badPairs: [
+      { name: "항응고제", why: "버섯 섭취 시 약물 상호작용 가능성이 있어 전문가와 상의하세요" }
+    ],
+    dishes: [
+      { name: "꽃송이버섯 볶음", tip: "베타글루칸 손실을 줄이려 센 불에 짧게 볶아요" },
+      { name: "꽃송이버섯탕", tip: "베타글루칸이 국물에 우러나요. 간은 싱겁게" },
+      { name: "꽃송이버섯 구이", tip: "기름을 적게 써서 베타글루칸을 그대로 챙겨요" },
+      { name: "꽃송이버섯밥", tip: "잡곡 비율을 조절하면 식감이 좋아져요" },
+      { name: "꽃송이버섯 파스타", tip: "베타글루칸을 면과 함께 한 그릇에 챙겨요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "maesaengi", name: "매생이", en: "Maesaengi", emoji: "🌿", category: "채소", season: "겨울·봄",
+    summary: "실처럼 가는 겨울 해조 — 굴·된장과 끓이면 칼슘 가득 매생이국",
+    per100g: { kcal: 25, carbs: 4.0, protein: 2.0, fat: 0.3, fiber: 2.5 },
+    micros: [
+      { name: "칼슘", amount: "200", unit: "mg" },
+      { name: "철", amount: "3.0", unit: "mg" },
+      { name: "요오드", amount: "풍부", unit: "" }
+    ],
+    tags: ["근육·뼈", "면역", "장건강"],
+    benefits: "매생이는 가는 실 모양의 겨울 해조로 굴·된장과 함께 끓이면 칼슘과 철분을 챙길 수 있는 국이 됩니다. 식이섬유가 장 운동을 돕고 열량이 낮아 부담이 없습니다.",
+    cautions: "매생이는 열에 약해 오래 끓이지 말고 국물이 끓으면 바로 넣어 1~2분만 익히세요. 요오드가 많아 갑상선 질환이 있으면 과량 섭취를 피하고, 국 간은 싱겁게 합니다.",
+    daily: "하루 20~50g(생 기준)",
+    goodPairs: [
+      { name: "굴", why: "매생이굴국으로 칼슘·철분과 단백질을 함께 보충합니다" }
+    ],
+    badPairs: [
+      { name: "갑상선질환 시 과량", why: "요오드 함량이 높아 갑상선 질환이 있으면 과량 섭취를 피하세요" }
+    ],
+    dishes: [
+      { name: "매생이국", tip: "육수를 내면 감칠맛과 영양이 더해져요" },
+      { name: "매생이 굴국", tip: "육수를 내면 감칠맛과 영양이 더해져요" },
+      { name: "매생이전", tip: "부친 뒤 키친타월로 기름을 빼면 좋아요" },
+      { name: "매생이죽", tip: "저어 가며 끓이면 바닥이 눌지 않아요" },
+      { name: "매생이 샐러드", tip: "올리브유를 쓰면 지용성 영양 흡수 ↑" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "gamtae", name: "감태", en: "Gamtae", emoji: "🌿", category: "채소", season: "겨울·봄",
+    summary: "향이 진한 김 — 폴리페놀·칼슘이 풍부한 밥 구이·쌈용 해조",
+    per100g: { kcal: 30, carbs: 5.0, protein: 2.0, fat: 0.4, fiber: 3.0 },
+    micros: [
+      { name: "칼슘", amount: "250", unit: "mg" },
+      { name: "폴리페놀", amount: "풍부", unit: "" },
+      { name: "요오드", amount: "풍부", unit: "" }
+    ],
+    tags: ["항산화", "근육·뼈", "장건강"],
+    benefits: "감태는 김보다 향이 진하고 폴리페놀·칼슘이 풍부한 해조로 구이·쌈·밥에 잘 어울립니다. 식이섬유가 장 운동을 돕고, 항산화 성분이 산화 스트레스 방어에 기여합니다.",
+    cautions: "기름을 발라 구우면 고소하지만 열량이 늘어나므로 적은 양을 얇게 구워 드세요. 요오드가 많아 갑상선 질환이 있으면 과량 섭취를 피하고, 짠 조미김은 나트륨을 확인하세요.",
+    daily: "하루 3~5g(구운 김 기준)",
+    goodPairs: [
+      { name: "참기름", why: "감태구이에 참기름을 살짝 발라 고소한 향을 살립니다" }
+    ],
+    badPairs: [
+      { name: "갑상선질환 시 과량", why: "요오드 함량이 높아 갑상선 질환이 있으면 과량 섭취를 피하세요" }
+    ],
+    dishes: [
+      { name: "감태구이", tip: "센 불에 짧게 굽는 것이 육즙을 지켜요" },
+      { name: "감태 주먹밥", tip: "밥에 넣으면 칼슘을 함께 챙길 수 있어요" },
+      { name: "감태 샐러드", tip: "생으로 먹어 칼슘 손실이 적어요" },
+      { name: "감태 국수", tip: "면은 삶은 뒤 찬물에 헹궈 아삭함을 살려요" },
+      { name: "감태 부각", tip: "에어프라이어로 하면 기름을 아낄 수 있어요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "crowndaisy", name: "쑥갓", en: "Crown Daisy", emoji: "🌿", category: "채소", season: "봄·가을",
+    summary: "향긋한 국거리·쌈 채소 — 베타카로틴이 많은 부드러운 잎",
+    per100g: { kcal: 22, carbs: 3.2, protein: 2.0, fat: 0.3, fiber: 1.5 },
+    micros: [
+      { name: "베타카로틴", amount: "2200", unit: "µg" },
+      { name: "비타민 C", amount: "30", unit: "mg" },
+      { name: "칼슘", amount: "110", unit: "mg" }
+    ],
+    tags: ["눈건강", "항산화", "면역"],
+    benefits: "쑥갓은 향긋한 향과 부드러운 잎으로 국·찌개·무침·쌈에 잘 어울립니다. 베타카로틴과 비타민 C, 칼슘이 눈 건강과 면역에 도움을 줍니다.",
+    cautions: "향이 날아가지 않도록 국·찌개에는 불을 끄기 직전에 넣습니다. 데치면 부피가 많이 줄어 양을 넉넉히 준비하고, 오래 끓이면 색이 누래지니 짧게 익히세요.",
+    daily: "하루 30~60g",
+    goodPairs: [
+      { name: "참기름", why: "쑥갓 무침에 참기름을 두르면 지용성 성분 흡수와 향이 좋아집니다" }
+    ],
+    badPairs: [
+      { name: "오래 데치기", why: "오래 익히면 향과 비타민 C가 줄어듭니다" }
+    ],
+    dishes: [
+      { name: "쑥갓 겉절이", tip: "유산균이 살아 있게 차갑게 보관해요" },
+      { name: "쑥갓 무침", tip: "참기름과 함께 먹으면 흡수율이 올라가요" },
+      { name: "쑥갓국", tip: "국물은 1~2그릇 정도로 조절해요" },
+      { name: "쑥갓 비빔밥", tip: "나물을 색색이 올리면 베타카로틴을 고루 챙겨요" },
+      { name: "쑥갓전", tip: "기름은 얇게, 반죽은 얇게 부쳐야 담백해요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "chicory", name: "치커리", en: "Chicory", emoji: "🥬", category: "채소", season: "사계절",
+    summary: "쌉싸름한 샐러드 채소 — 이눌린이 풍부해 장 건강에 좋아요",
+    per100g: { kcal: 20, carbs: 4.0, protein: 1.3, fat: 0.2, fiber: 1.6 },
+    micros: [
+      { name: "이눌린", amount: "풍부", unit: "" },
+      { name: "비타민 K", amount: "30", unit: "µg" },
+      { name: "엽산", amount: "60", unit: "µg" }
+    ],
+    tags: ["장건강", "혈당", "항산화"],
+    benefits: "치커리는 쌉싸름한 맛으로 샐러드·쌈에 쓰이며, 이눌린이라는 수용성 식이섬유가 장내 유익균과 혈당 관리에 도움을 줄 수 있습니다. 비타민 K와 엽산도 들어 있습니다.",
+    cautions: "쓴맛이 강하므로 찬물에 담가 줄이거나 드레싱과 곁들여 먹습니다. 비타민 K 함량이 높아 와파린 복용자는 섭취량을 갑자기 늘리지 않도록 주의하세요.",
+    daily: "하루 30~60g",
+    goodPairs: [
+      { name: "올리브유", why: "치커리 샐러드에 올리브유 드레싱을 곁들이면 쓴맛이 부드러워집니다" }
+    ],
+    badPairs: [
+      { name: "와파린", why: "비타민 K 함량이 높아 섭취량 변화가 약효에 영향을 줄 수 있습니다" }
+    ],
+    dishes: [
+      { name: "치커리 샐러드", tip: "올리브유를 쓰면 지용성 영양 흡수 ↑" },
+      { name: "치커리 쌈", tip: "쌈장은 조금만 얹어 나트륨을 줄여요" },
+      { name: "치커리 겉절이", tip: "소금·젓갈 양을 줄이면 싱겁게 담을 수 있어요" },
+      { name: "치커리 주스", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" },
+      { name: "치커리 무침", tip: "데치는 시간을 짧게 해 영양소 손실을 줄여요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "brussels", name: "방울양배추", en: "Brussels Sprouts", emoji: "🥬", category: "채소", season: "가을·겨울",
+    summary: "작은 양배추 — 비타민 C·K가 풍부해 구이·볶음에 좋아요",
+    per100g: { kcal: 43, carbs: 9.0, protein: 3.4, fat: 0.3, fiber: 3.8 },
+    micros: [
+      { name: "비타민 C", amount: "85", unit: "mg" },
+      { name: "비타민 K", amount: "140", unit: "µg" },
+      { name: "식이섬유", amount: "3.8", unit: "g" }
+    ],
+    tags: ["면역", "근육·뼈", "항산화"],
+    benefits: "방울양배추는 작은 크기에 비타민 C·K와 식이섬유가 풍부해 반으로 갈라 구이나 볶음으로 먹으면 아삭하고 고소합니다. 십자화과 성분이 항산화와 해독에 도움을 줍니다.",
+    cautions: "오래 삶으면 특유의 냄새가 나므로 끓는 물에 5분 이내로 데치거나 오븐·팬에 구워 드세요. 갑상선약 복용자는 생으로 대량 섭취하지 않도록 합니다.",
+    daily: "하루 50~100g",
+    goodPairs: [
+      { name: "올리브유", why: "방울양배추 구이에 올리브유를 발라 노릇하게 굽습니다" }
+    ],
+    badPairs: [
+      { name: "갑상선약(레보티록신)", why: "생십자화과 대량 섭취를 피하고 복약과 시간을 두세요" }
+    ],
+    dishes: [
+      { name: "방울양배추 구이", tip: "기름을 적게 써서 비타민 C을 그대로 챙겨요" },
+      { name: "방울양배추 볶음", tip: "간은 마지막에 해야 수분이 덜 생겨요" },
+      { name: "방울양배추 샐러드", tip: "드레싱은 먹기 직전에 뿌려야 아삭해요" },
+      { name: "방울양배추 피클", tip: "간이 짜면 물에 헹구거나 채소를 더해요" },
+      { name: "방울양배추 수프", tip: "소금·후추는 마지막에 간을 맞춰요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "ramps", name: "명이나물", en: "Ramps", emoji: "🌿", category: "채소", season: "봄",
+    summary: "마늘 향이 나는 산나물 — 절임·쌈으로 유명한 강원도 봄 별미",
+    per100g: { kcal: 30, carbs: 4.5, protein: 2.4, fat: 0.4, fiber: 2.0 },
+    micros: [
+      { name: "베타카로틴", amount: "2600", unit: "µg" },
+      { name: "비타민 C", amount: "35", unit: "mg" },
+      { name: "칼슘", amount: "120", unit: "mg" }
+    ],
+    tags: ["눈건강", "면역", "항산화"],
+    benefits: "명이나물은 마늘향이 은은한 봄 산나물로 절임·쌈·무침에 쓰이며, 베타카로틴과 비타민 C, 칼슘이 눈 건강과 면역에 도움을 줍니다.",
+    cautions: "생으로는 향과 매운 성분이 강하니 간장에 절이거나 데쳐서 먹습니다. 절임은 소금·간장을 줄여 짜지 않게 하고, 위가 약한 사람은 소량만 드세요.",
+    daily: "하루 20~50g(절임은 2~3장)",
+    goodPairs: [
+      { name: "참기름", why: "명이나물 무침에 참기름을 두르면 향과 흡수가 좋아집니다" }
+    ],
+    badPairs: [
+      { name: "짠 절임 과량", why: "간장·소금에 절인 명이나물은 나트륨이 높아 과량 섭취를 피하세요" }
+    ],
+    dishes: [
+      { name: "명이나물 장아찌", tip: "간이 짜면 물에 헹구거나 채소를 더해요" },
+      { name: "명이나물 무침", tip: "먹기 직전 무쳐 아삭함을 살려요" },
+      { name: "명이나물 쌈밥", tip: "채소 양을 늘리면 포만감이 오래가요" },
+      { name: "명이나물전", tip: "기름은 얇게, 반죽은 얇게 부쳐야 담백해요" },
+      { name: "명이나물 비빔밥", tip: "고추장은 반 큰술만 넣어도 맛있어요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "sprouts", name: "새싹채소", en: "Sprout Mix", emoji: "🌱", category: "채소", season: "사계절",
+    summary: "무·알팔파·브로콜리 어린싹 — 샐러드·토핑으로 간편한 비타민 공급",
+    per100g: { kcal: 23, carbs: 3.5, protein: 2.0, fat: 0.3, fiber: 1.8 },
+    micros: [
+      { name: "비타민 C", amount: "20", unit: "mg" },
+      { name: "엽산", amount: "70", unit: "µg" },
+      { name: "베타카로틴", amount: "1200", unit: "µg" }
+    ],
+    tags: ["면역", "항산화", "체중관리"],
+    benefits: "새싹채소는 어린싹으로 향과 아삭함이 있어 샐러드·샌드위치·밥 위 토핑으로 비타민 C와 엽산을 간편하게 챙길 수 있습니다. 열량이 낮아 체중 관리에도 좋습니다.",
+    cautions: "싹 채소는 생으로 먹으므로 흐르는 물에 충분히 씻고 물기를 말려야 위생상 안전합니다. 싹이 시들거나 물러진 것은 버리고, 면역이 매우 약한 사람은 익혀 먹거나 전문가와 상의하세요.",
+    daily: "하루 20~50g",
+    goodPairs: [
+      { name: "아보카도", why: "새싹채소 샐러드에 아보카도를 더하면 좋은 지방과 함께 흡수가 좋아집니다" }
+    ],
+    badPairs: [
+      { name: "세척 소홀", why: "생으로 먹는 만큼 흐르는 물에 충분히 씻지 않으면 위생에 주의가 필요합니다" }
+    ],
+    dishes: [
+      { name: "새싹채소 샐러드", tip: "올리브유를 쓰면 지용성 영양 흡수 ↑" },
+      { name: "새싹채소 토스트", tip: "소스는 소량만 발라 담백하게" },
+      { name: "새싹채소 비빔밥", tip: "고추장은 반 큰술만 넣어도 맛있어요" },
+      { name: "새싹채소 주먹밥", tip: "밥에 넣으면 비타민 C을 함께 챙길 수 있어요" },
+      { name: "새싹채소 스무디", tip: "꿀·설탕 양을 줄이면 담백하게 마실 수 있어요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+  /* ---------------- 과일 (65) ---------------- */
   {
     id: "apple", name: "사과", en: "Apple", emoji: "🍎", category: "과일", season: "가을",
     summary: "펙틴과 항산화 성분이 풍부한 가장 흔한 과일",
@@ -1530,10 +3306,13 @@ const FOODS = [
     dishes: [
       { name: "사과 샐러드", tip: "껍질째 얇게 썰어 펙틴·폴리페놀 그대로" },
       { name: "사과 돼지고기 조림", tip: "사과 단맛으로 설탕을 줄여요" },
-      { name: "사과 차", tip: "껍질째 끓여 향과 폴리페놀을 우려내요" }
+      { name: "사과 차", tip: "껍질째 끓여 향과 폴리페놀을 우려내요" },
+      { name: "사과 잼", tip: "레몬즙을 넣으면 색과 맛이 선명해져요" },
+      { name: "사과 파이", tip: "오븐 온도는 예열한 뒤 넣어야 잘 구워져요" }
     ],
     source: "USDA FoodData Central · 농촌진흥청 국가표준식품성분 DB"
   },
+
   {
     id: "banana", name: "바나나", en: "Banana", emoji: "🍌", category: "과일", season: "연중(수입)",
     summary: "칼륨과 비타민 B6가 풍부해 운동 전후에 사랑받는 과일",
@@ -1556,10 +3335,13 @@ const FOODS = [
     dishes: [
       { name: "바나나 오트밀", tip: "오트밀·우유와 함께 칼륨·식이섬유 보충" },
       { name: "바나나 셰이크", tip: "우유·두유와 갈아 운동 후 에너지 보충" },
-      { name: "바나나 달걀 팬케이크", tip: "밀가루 없이 바나나+달걀로 간단히" }
+      { name: "바나나 달걀 팬케이크", tip: "밀가루 없이 바나나+달걀로 간단히" },
+      { name: "바나나 쿠키", tip: "당을 줄이고 칼륨을 챙기는 간식이에요" },
+      { name: "바나나 아이스크림", tip: "오븐 온도는 예열한 뒤 넣어야 잘 구워져요" }
     ],
     source: "USDA FoodData Central · 농촌진흥청 국가표준식품성분 DB"
   },
+
   {
     id: "blueberry", name: "블루베리", en: "Blueberry", emoji: "🫐", category: "과일", season: "여름",
     summary: "안토시아닌이 풍부해 눈 건강과 항산화에 주목받는 베리",
@@ -1582,10 +3364,13 @@ const FOODS = [
     dishes: [
       { name: "블루베리 요거트", tip: "그릭요거트와 함께 안토시아닌·단백질" },
       { name: "블루베리 오트밀", tip: "데운 오트밀에 올려 항산화와 식이섬유" },
-      { name: "블루베리 샐러드", tip: "신선한 채소 위에 뿌려 부담 없이" }
+      { name: "블루베리 샐러드", tip: "신선한 채소 위에 뿌려 부담 없이" },
+      { name: "블루베리 잼", tip: "소독한 병에 담아야 오래 보관할 수 있어요" },
+      { name: "블루베리 팬케이크", tip: "부친 뒤 키친타월로 기름을 빼면 좋아요" }
     ],
     source: "USDA FoodData Central"
   },
+
   {
     id: "orange", name: "오렌지", en: "Orange", emoji: "🍊", category: "과일", season: "겨울·봄",
     summary: "비타민 C가 풍부한 겨울 대표 감귤류",
@@ -1608,14 +3393,17 @@ const FOODS = [
     dishes: [
       { name: "오렌지 주스", tip: "과육째 갈아 비타민 C·식이섬유 보존" },
       { name: "오렌지 샐러드", tip: "얇게 썰어 비타민 C·헤스페리딘" },
-      { name: "오렌지 껍질청", tip: "껍질을 잘 씻어 말린 뒤 차로 우려내요" }
+      { name: "오렌지 껍질청", tip: "껍질을 잘 씻어 말린 뒤 차로 우려내요" },
+      { name: "오렌지 잼", tip: "소독한 병에 담아야 오래 보관할 수 있어요" },
+      { name: "오렌지 타르트", tip: "당을 줄이고 비타민 C을 챙기는 간식이에요" }
     ],
     source: "USDA FoodData Central"
   },
+
   {
     id: "kiwi", name: "키위", en: "Kiwi", emoji: "🥝", category: "과일", season: "가을·겨울",
     summary: "비타민 C가 오렌지보다 많고 소화 효소도 풍부한 과일",
-    per100g: { kcal: 61, carbs: 14.7, protein: 1.1, fat: 0.5, fiber: 3.0 },
+    per100g: { kcal: 61, carbs: 14.7, protein: 1.1, fat: 0.5, fiber: 3 },
     micros: [
       { name: "비타민 C", amount: "92.7", unit: "mg" },
       { name: "비타민 K", amount: "40.3", unit: "µg" },
@@ -1634,14 +3422,17 @@ const FOODS = [
     dishes: [
       { name: "키위 샐러드", tip: "얇게 썰어 키위낵틴 소화 효소와 비타민 C" },
       { name: "키위 요거트", tip: "그릭요거트에 얹어 단백질·비타민 C" },
-      { name: "키위 주스", tip: "생으로 갈아 식후 소화 부담 ↓" }
+      { name: "키위 주스", tip: "생으로 갈아 식후 소화 부담 ↓" },
+      { name: "키위 잼", tip: "설탕 양을 줄이면 냉장 보관 기간이 짧아져요" },
+      { name: "키위 화채", tip: "꿀·설탕 양을 줄이면 담백하게 마실 수 있어요" }
     ],
     source: "USDA FoodData Central"
   },
+
   {
     id: "strawberry", name: "딸기", en: "Strawberry", emoji: "🍓", category: "과일", season: "봄",
     summary: "열량 대비 비타민 C가 높은 봄 과일",
-    per100g: { kcal: 32, carbs: 7.7, protein: 0.7, fat: 0.3, fiber: 2.0 },
+    per100g: { kcal: 32, carbs: 7.7, protein: 0.7, fat: 0.3, fiber: 2 },
     micros: [
       { name: "비타민 C", amount: "58.8", unit: "mg" },
       { name: "엽산", amount: "24", unit: "µg" },
@@ -1660,10 +3451,13 @@ const FOODS = [
     dishes: [
       { name: "딸기 우유", tip: "생 딸기와 우유(또는 두유)로 칼슘·비타민 C" },
       { name: "딸기 샐러드", tip: "채소 위에 올려 안토시아닌·식이섬유" },
-      { name: "딸기 요거트볼", tip: "그릭요거트에 딸기·견과를 토핑" }
+      { name: "딸기 요거트볼", tip: "그릭요거트에 딸기·견과를 토핑" },
+      { name: "딸기 잼", tip: "레몬즙을 넣으면 색과 맛이 선명해져요" },
+      { name: "딸기 케이크", tip: "오븐 온도는 예열한 뒤 넣어야 잘 구워져요" }
     ],
     source: "USDA FoodData Central"
   },
+
   {
     id: "grape", name: "포도", en: "Grape", emoji: "🍇", category: "과일", season: "여름·가을",
     summary: "껍질과 씨앗의 항산화 성분이 풍부한 달콤한 과일",
@@ -1686,10 +3480,13 @@ const FOODS = [
     dishes: [
       { name: "포도 샐러드", tip: "껍질째 잘 씻어 레스베라트롤 그대로" },
       { name: "포도 화채", tip: "차가운 배·포도로 수분 보충" },
-      { name: "포도 닭가슴살 샐러드", tip: "닭가슴살과 함께 단백질·폴리페놀" }
+      { name: "포도 닭가슴살 샐러드", tip: "닭가슴살과 함께 단백질·폴리페놀" },
+      { name: "포도 주스", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" },
+      { name: "포도 젤리", tip: "오븐 온도는 예열한 뒤 넣어야 잘 구워져요" }
     ],
     source: "USDA FoodData Central"
   },
+
   {
     id: "watermelon", name: "수박", en: "Watermelon", emoji: "🍉", category: "과일", season: "여름",
     summary: "수분 90% 이상에 라이코펜·시트룰린이 든 여름 수분 보충 과일",
@@ -1712,14 +3509,17 @@ const FOODS = [
     dishes: [
       { name: "수박 화채", tip: "오이·수박으로 수분·칼륨 보충" },
       { name: "수박 주스", tip: "갈아서 리코펜·시트룰린을 그대로" },
-      { name: "수박 껍질 무침", tip: "하얀 껍질을 아삭하게 무쳐 식이섬유" }
+      { name: "수박 껍질 무침", tip: "하얀 껍질을 아삭하게 무쳐 식이섬유" },
+      { name: "수박 샐러드", tip: "올리브유를 쓰면 지용성 영양 흡수 ↑" },
+      { name: "수박 젤리", tip: "당을 줄이고 라이코펜을 챙기는 간식이에요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 9개정('16) · USDA FoodData Central"
   },
+
   {
     id: "avocado", name: "아보카도", en: "Avocado", emoji: "🥑", category: "과일", season: "연중(수입)",
     summary: "불포화지방과 식이섬유가 풍부한 크리미한 과일",
-    per100g: { kcal: 160, carbs: 8.5, protein: 2.0, fat: 14.7, fiber: 6.7 },
+    per100g: { kcal: 160, carbs: 8.5, protein: 2, fat: 14.7, fiber: 6.7 },
     micros: [
       { name: "칼륨", amount: "485", unit: "mg" },
       { name: "엽산", amount: "81", unit: "µg" },
@@ -1738,10 +3538,13 @@ const FOODS = [
     dishes: [
       { name: "아보카도 토스트", tip: "통곡물 빵에 올려 좋은 지방·식이섬유" },
       { name: "아보카도 달걀 샐러드", tip: "달걀과 으깨 비벼 단백질 보충" },
-      { name: "아보카도 과카몰리", tip: "토마토·양파와 섞어 지방·항산화" }
+      { name: "아보카도 과카몰리", tip: "토마토·양파와 섞어 지방·항산화" },
+      { name: "아보카도 스무디", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" },
+      { name: "아보카도 비빔밥", tip: "고추장은 반 큰술만 넣어도 맛있어요" }
     ],
     source: "USDA FoodData Central"
   },
+
   {
     id: "lemon", name: "레몬", en: "Lemon", emoji: "🍋", category: "과일", season: "겨울·봄",
     summary: "구연산과 비타민 C가 풍부한 신선한 감귤류",
@@ -1764,10 +3567,13 @@ const FOODS = [
     dishes: [
       { name: "레몬 물", tip: "따뜻한 물에 몇 방울, 수분·비타민 C" },
       { name: "레몬 드레싱 샐러드", tip: "올리브유·레몬즙으로 철 흡수 ↑" },
-      { name: "레몬청", tip: "껍질째 설탕에 절여 물에 타서 소량" }
+      { name: "레몬청", tip: "껍질째 설탕에 절여 물에 타서 소량" },
+      { name: "레몬 에이드", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" },
+      { name: "레몬 케이크", tip: "먹기 좋은 크기로 나눠 보관해요" }
     ],
     source: "USDA FoodData Central"
   },
+
   {
     id: "grapefruit", name: "자몽", en: "Grapefruit", emoji: "🍊", category: "과일", season: "겨울·봄",
     summary: "비타민 C와 쓴맛 성분이 든 상큼한 감귤류 — 약물 상호작용 주의",
@@ -1790,10 +3596,13 @@ const FOODS = [
     dishes: [
       { name: "자몽 샐러드", tip: "생으로 얇게 썰어 비타민 C·수분" },
       { name: "자몽 주스", tip: "약 복용 중이면 상호작용을 먼저 확인해요" },
-      { name: "자몽 요거트볼", tip: "그릭요거트에 올려 단백질·비타민 C" }
+      { name: "자몽 요거트볼", tip: "그릭요거트에 올려 단백질·비타민 C" },
+      { name: "자몽 에이드", tip: "비타민 C을 음료로 간편하게 챙겨요" },
+      { name: "자몽 잼", tip: "설탕 양을 줄이면 냉장 보관 기간이 짧아져요" }
     ],
     source: "식약처 식품영양성분 DB(농진청 '23) · USDA FoodData Central"
   },
+
   {
     id: "peach", name: "복숭아", en: "Peach", emoji: "🍑", category: "과일", season: "여름",
     summary: "수분과 식이섬유가 풍부한 여름 대표 과일",
@@ -1816,10 +3625,13 @@ const FOODS = [
     dishes: [
       { name: "복숭아 화채", tip: "차갑게 썰어 수분·칼륨 보충" },
       { name: "복숭아 요거트 스무디", tip: "요거트와 갈아 식이섬유·단백질" },
-      { name: "복숭아 구이", tip: "반으로 썰어 살짝 구워 단맛을 살려요" }
+      { name: "복숭아 구이", tip: "반으로 썰어 살짝 구워 단맛을 살려요" },
+      { name: "복숭아 잼", tip: "레몬즙을 넣으면 색과 맛이 선명해져요" },
+      { name: "복숭아 타르트", tip: "오븐 온도는 예열한 뒤 넣어야 잘 구워져요" }
     ],
     source: "USDA FoodData Central"
   },
+
   {
     id: "pear", name: "배", en: "Pear", emoji: "🍐", category: "과일", season: "가을",
     summary: "식이섬유와 수분이 많아 목과 장에 좋은 가을 과일",
@@ -1842,10 +3654,13 @@ const FOODS = [
     dishes: [
       { name: "배생채", tip: "채 썰어 무쳐 고기와 함께 소화를 도와요" },
       { name: "배 갈비조림", tip: "배를 갈아 넣어 고기를 부드럽게, 설탕은 적게" },
-      { name: "배차", tip: "배를 썰어 끓여 목 보습에" }
+      { name: "배차", tip: "배를 썰어 끓여 목 보습에" },
+      { name: "배 샐러드", tip: "생으로 먹어 칼륨 손실이 적어요" },
+      { name: "배 주스", tip: "꿀·설탕 양을 줄이면 담백하게 마실 수 있어요" }
     ],
     source: "USDA FoodData Central · 농촌진흥청 국가표준식품성분 DB"
   },
+
   {
     id: "persimmon", name: "단감", en: "Sweet Persimmon", emoji: "🟠", category: "과일", season: "가을·겨울",
     summary: "비타민 C가 풍부한 가을·겨울 대표 단감",
@@ -1868,14 +3683,17 @@ const FOODS = [
     dishes: [
       { name: "단감 샐러드", tip: "얇게 썰어 상추·호두와 함께" },
       { name: "감말랭이", tip: "반건조로 꼬들하게 말려 간식으로" },
-      { name: "단감 요거트", tip: "잘게 썰어 요거트에 얹어 식이섬유" }
+      { name: "단감 요거트", tip: "잘게 썰어 요거트에 얹어 식이섬유" },
+      { name: "단감 파이", tip: "당을 줄이고 비타민 C을 챙기는 간식이에요" },
+      { name: "단감 스무디", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4('23)"
   },
+
   {
     id: "mango", name: "망고", en: "Mango", emoji: "🥭", category: "과일", season: "여름(수입)",
     summary: "달콤하고 카로티노이드가 풍부한 열대 과일",
-    per100g: { kcal: 60, carbs: 15.0, protein: 0.8, fat: 0.4, fiber: 1.6 },
+    per100g: { kcal: 60, carbs: 15, protein: 0.8, fat: 0.4, fiber: 1.6 },
     micros: [
       { name: "비타민 C", amount: "36.4", unit: "mg" },
       { name: "비타민 A", amount: "54", unit: "µg RAE" },
@@ -1894,14 +3712,17 @@ const FOODS = [
     dishes: [
       { name: "망고 스무디", tip: "요거트·우유와 갈아 비타민 A·C" },
       { name: "망고 살사", tip: "잘게 썰어 채소·닭고기에 곁들임" },
-      { name: "망고 새우 샐러드", tip: "새우·채소와 함께 단백질·비타민 C" }
+      { name: "망고 새우 샐러드", tip: "새우·채소와 함께 단백질·비타민 C" },
+      { name: "망고 잼", tip: "설탕 양을 줄이면 냉장 보관 기간이 짧아져요" },
+      { name: "망고 아이스크림", tip: "먹기 좋은 크기로 나눠 보관해요" }
     ],
     source: "USDA FoodData Central"
   },
+
   {
     id: "cherry", name: "체리", en: "Cherry", emoji: "🍒", category: "과일", season: "여름",
     summary: "안토시아닌과 멜라토닌 관련 성분이 있는 여름 베리류",
-    per100g: { kcal: 63, carbs: 16.0, protein: 1.1, fat: 0.2, fiber: 2.1 },
+    per100g: { kcal: 63, carbs: 16, protein: 1.1, fat: 0.2, fiber: 2.1 },
     micros: [
       { name: "안토시아닌", amount: "풍부", unit: "" },
       { name: "비타민 C", amount: "7", unit: "mg" },
@@ -1920,10 +3741,13 @@ const FOODS = [
     dishes: [
       { name: "체리 요거트", tip: "씨 뺀 체리와 요거트로 안토시아닌·단백질" },
       { name: "체리 샐러드", tip: "시금치·치즈와 곁들여 항산화" },
-      { name: "체리 주스", tip: "생 체리를 갈아 비타민 C·칼륨" }
+      { name: "체리 주스", tip: "생 체리를 갈아 비타민 C·칼륨" },
+      { name: "체리 잼", tip: "레몬즙을 넣으면 색과 맛이 선명해져요" },
+      { name: "체리 타르트", tip: "먹기 좋은 크기로 나눠 보관해요" }
     ],
     source: "USDA FoodData Central"
   },
+
   {
     id: "orientalmelon", name: "참외", en: "Korean melon", emoji: "🍈", category: "과일", season: "여름",
     summary: "여름철 대표 과채 — 엽산·비타민 C·칼륨이 많은 수분 가득 과일",
@@ -1947,10 +3771,13 @@ const FOODS = [
     dishes: [
       { name: "참외 샐러드", tip: "껍질째 얇게 썰어 요거트·견과와" },
       { name: "참외 화채", tip: "오이·매실청을 아주 조금 넣어 시원하게" },
-      { name: "참외 스무디", tip: "우유·요거트와 갈아 엽산·칼륨 보충" }
+      { name: "참외 스무디", tip: "우유·요거트와 갈아 엽산·칼륨 보충" },
+      { name: "참외 피클", tip: "간이 짜면 물에 헹구거나 채소를 더해요" },
+      { name: "참외 주스", tip: "꿀·설탕 양을 줄이면 담백하게 마실 수 있어요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · 농사로"
   },
+
   {
     id: "plum", name: "자두", en: "Plum", emoji: "🍑", category: "과일", season: "여름",
     summary: "새콤달콤한 여름 과일 — 펙틴·안토시아닌과 칼륨이 있는 과일",
@@ -1974,10 +3801,13 @@ const FOODS = [
     dishes: [
       { name: "자두 샐러드", tip: "얇게 썰어 새콤하게 샐러드에" },
       { name: "자두 주스", tip: "씨를 뺀 자두를 갈아 시원하게" },
-      { name: "자두 절임", tip: "식초·소량의 꿀에 절여 후식으로" }
+      { name: "자두 절임", tip: "식초·소량의 꿀에 절여 후식으로" },
+      { name: "자두 잼", tip: "레몬즙을 넣으면 색과 맛이 선명해져요" },
+      { name: "자두 타르트", tip: "먹기 좋은 크기로 나눠 보관해요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4"
   },
+
   {
     id: "apricot", name: "살구", en: "Apricot", emoji: "🍑", category: "과일", season: "여름",
     summary: "베타카로틴이 풍부한 주황색 과일 — 눈·피부 건강에 도움",
@@ -2001,10 +3831,13 @@ const FOODS = [
     dishes: [
       { name: "살구 요거트볼", tip: "잘게 썰어 그릭요거트에 올려 베타카로틴" },
       { name: "살구 구이", tip: "반으로 썰어 살짝 구워 단맛 ↑" },
-      { name: "살구 주스", tip: "씨를 빼고 갈아 비타민 A·칼륨 보충" }
+      { name: "살구 주스", tip: "씨를 빼고 갈아 비타민 A·칼륨 보충" },
+      { name: "살구 잼", tip: "소독한 병에 담아야 오래 보관할 수 있어요" },
+      { name: "살구 타르트", tip: "먹기 좋은 크기로 나눠 보관해요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4"
   },
+
   {
     id: "pineapple", name: "파인애플", en: "Pineapple", emoji: "🍍", category: "과일", season: "연중·봄~여름",
     summary: "브로멜라인 소화 효소와 비타민 C가 있는 새콤한 열대 과일",
@@ -2028,10 +3861,13 @@ const FOODS = [
     dishes: [
       { name: "파인애플 샐러드", tip: "얇게 썰어 닭가슴살·채소와 함께" },
       { name: "파인애플 스무디", tip: "요거트와 갈아 비타민 C·단백질" },
-      { name: "파인애플 불고기", tip: "고기를 재워 부드럽게, 소스 당은 줄이기" }
+      { name: "파인애플 불고기", tip: "고기를 재워 부드럽게, 소스 당은 줄이기" },
+      { name: "파인애플 볶음밥", tip: "간은 마지막에 간장으로만 살짝 해요" },
+      { name: "파인애플 구이", tip: "에어프라이어를 쓰면 기름을 크게 줄일 수 있어요" }
     ],
     source: "USDA FoodData Central · 농촌진흥청 국가표준식품성분 DB"
   },
+
   {
     id: "fig", name: "무화과", en: "Fig", emoji: "🍐", category: "과일", season: "여름~가을",
     summary: "달콤하고 쫀득한 과일 — 식이섬유와 칼슘·칼륨, 피신 효소",
@@ -2055,10 +3891,13 @@ const FOODS = [
     dishes: [
       { name: "무화과 요거트", tip: "반으로 갈라 요거트에 올려 식이섬유" },
       { name: "무화과 샐러드", tip: "얇게 썰어 채소·치즈와 함께" },
-      { name: "무화과 잼", tip: "설탕을 적게 끓여 토스트에 소량" }
+      { name: "무화과 잼", tip: "설탕을 적게 끓여 토스트에 소량" },
+      { name: "무화과 토스트", tip: "소스는 소량만 발라 담백하게" },
+      { name: "무화과 타르트", tip: "먹기 좋은 크기로 나눠 보관해요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · 농촌진흥청"
   },
+
   {
     id: "pomegranate", name: "석류", en: "Pomegranate", emoji: "🍎", category: "과일", season: "가을~겨울",
     summary: "붉은 알갱이에 엘라그산·안토시아닌이 풍부한 항산화 과일",
@@ -2082,10 +3921,13 @@ const FOODS = [
     dishes: [
       { name: "석류 알갱이 샐러드", tip: "알갱이를 채소·치즈 위에 뿌려 항산화" },
       { name: "석류 주스", tip: "생 알갱이를 갈아 거르고 소량씩" },
-      { name: "석류 요거트볼", tip: "그릭요거트에 알갱이를 올려" }
+      { name: "석류 요거트볼", tip: "그릭요거트에 알갱이를 올려" },
+      { name: "석류 에이드", tip: "비타민 C을 음료로 간편하게 챙겨요" },
+      { name: "석류 젤리", tip: "당을 줄이고 비타민 C을 챙기는 간식이에요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · 일본 식품표준성분표(八訂)"
   },
+
   {
     id: "melon", name: "멜론", en: "Melon", emoji: "🍈", category: "과일", season: "여름",
     summary: "수분·칼륨·비타민 C가 풍부한 달콤한 여름 과일",
@@ -2109,10 +3951,13 @@ const FOODS = [
     dishes: [
       { name: "멜론 샐러드", tip: "잘게 썰어 요거트·민트와 가볍게" },
       { name: "멜론 스무디", tip: "두유·요거트와 갈아 수분·칼륨 보충" },
-      { name: "멜론 화채", tip: "수박·참외와 함께 차게" }
+      { name: "멜론 화채", tip: "수박·참외와 함께 차게" },
+      { name: "멜론 아이스크림", tip: "당을 줄이고 비타민 C을 챙기는 간식이에요" },
+      { name: "멜론 주스", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" }
     ],
     source: "USDA FoodData Central · 농촌진흥청 국가표준식품성분 DB"
   },
+
   {
     id: "maesil", name: "매실", en: "Maesil (green plum)", emoji: "🍏", category: "과일", season: "초여름(5~7월)",
     summary: "신맛의 유기산과 철분이 풍부한 전통 과일 — 생것은 독성 주의",
@@ -2137,10 +3982,13 @@ const FOODS = [
     dishes: [
       { name: "매실차", tip: "매실청을 따뜻한 물에 풀어 소량씩" },
       { name: "매실 장아찌", tip: "절인 매실을 간장에 담가 밥반찬으로 소량" },
-      { name: "매실 효소청", tip: "설탕에 숙성해 두고 물에 희석, 저당으로" }
+      { name: "매실 효소청", tip: "설탕에 숙성해 두고 물에 희석, 저당으로" },
+      { name: "매실 주스", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" },
+      { name: "매실 젤리", tip: "당을 줄이고 철을 챙기는 간식이에요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · 농사로"
   },
+
   {
     id: "mandarin", name: "감귤", en: "Mandarin", emoji: "🍊", category: "과일", season: "겨울",
     summary: "비타민 C가 풍부하고 껍질째 활용하는 겨울 감귤",
@@ -2164,10 +4012,13 @@ const FOODS = [
     dishes: [
       { name: "감귤청", tip: "감귤을 꿀에 절여 차·요거트에 활용해요" },
       { name: "감귤 샐러드", tip: "상큼한 드레싱에 감귤과 채소를 버무려요" },
-      { name: "감귤 요거트볼", tip: "감귤과 요거트로 가볍게 즐기는 간식" }
+      { name: "감귤 요거트볼", tip: "감귤과 요거트로 가볍게 즐기는 간식" },
+      { name: "감귤 주스", tip: "꿀·설탕 양을 줄이면 담백하게 마실 수 있어요" },
+      { name: "감귤 젤리", tip: "오븐 온도는 예열한 뒤 넣어야 잘 구워져요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · USDA FoodData Central"
   },
+
   {
     id: "hallabong", name: "한라봉", en: "Hallabong", emoji: "🍊", category: "과일", season: "겨울·봄",
     summary: "감귤보다 크고 단맛과 비타민 C가 풍부한 한라봉",
@@ -2191,10 +4042,13 @@ const FOODS = [
     dishes: [
       { name: "한라봉청", tip: "한라봉을 꿀에 절여 향긋하게 즐겨요" },
       { name: "한라봉 샐러드", tip: "한라봉과 채소를 상큼하게 버무려요" },
-      { name: "한라봉 요거트", tip: "한라봉을 올린 새콤한 요거트 한 그릇" }
+      { name: "한라봉 요거트", tip: "한라봉을 올린 새콤한 요거트 한 그릇" },
+      { name: "한라봉 주스", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" },
+      { name: "한라봉 타르트", tip: "당을 줄이고 비타민 C을 챙기는 간식이에요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · USDA FoodData Central"
   },
+
   {
     id: "yuzu", name: "유자", en: "Yuzu", emoji: "🍋", category: "과일", season: "가을·겨울",
     summary: "상큼한 향과 비타민 C가 풍부한 유자",
@@ -2218,10 +4072,13 @@ const FOODS = [
     dishes: [
       { name: "유자청", tip: "유자와 꿀을 절여 차·드레싱으로 활용해요" },
       { name: "유자차", tip: "따뜻한 물에 유자청을 풀어 마시는 차" },
-      { name: "유자 샐러드", tip: "유자 드레싱으로 상큼하게 버무려요" }
+      { name: "유자 샐러드", tip: "유자 드레싱으로 상큼하게 버무려요" },
+      { name: "유자 에이드", tip: "비타민 C을 음료로 간편하게 챙겨요" },
+      { name: "유자 드레싱", tip: "비타민 C이 들어간 소스로 샐러드·구이에 활용해요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · USDA FoodData Central"
   },
+
   {
     id: "lime", name: "라임", en: "Lime", emoji: "🍋", category: "과일", season: "연중(수입)",
     summary: "상큼한 산미와 비타민 C가 살아 있는 라임",
@@ -2245,10 +4102,13 @@ const FOODS = [
     dishes: [
       { name: "라임 에이드", tip: "라임을 짜서 넣은 상큼한 에이드" },
       { name: "라임 피클", tip: "라임을 절여 고기·생선 요리에 곁들여요" },
-      { name: "라임 샐러드 드레싱", tip: "라임으로 만드는 상큼한 드레싱" }
+      { name: "라임 샐러드 드레싱", tip: "라임으로 만드는 상큼한 드레싱" },
+      { name: "라임 주스", tip: "비타민 C을 음료로 간편하게 챙겨요" },
+      { name: "라임 소스", tip: "소금·식초 양은 맛을 보며 조절해요" }
     ],
     source: "USDA FoodData Central · 식약처 식품영양성분 DB"
   },
+
   {
     id: "jujube", name: "대추", en: "Jujube", emoji: "🫐", category: "과일", season: "가을",
     summary: "비타민 C와 당질이 풍부한 가을 열매",
@@ -2272,10 +4132,13 @@ const FOODS = [
     dishes: [
       { name: "대추차", tip: "대추를 끓여 만드는 달콤한 차" },
       { name: "대추밥", tip: "대추를 넣어 지은 달콤한 밥" },
-      { name: "대추 꿀절임", tip: "대추를 꿀에 절여 간식으로 먹어요" }
+      { name: "대추 꿀절임", tip: "대추를 꿀에 절여 간식으로 먹어요" },
+      { name: "대추 케이크", tip: "먹기 좋은 크기로 나눠 보관해요" },
+      { name: "대추 강정", tip: "오븐 온도는 예열한 뒤 넣어야 잘 구워져요" }
     ],
     source: "USDA FoodData Central · 식약처 식품영양성분 DB"
   },
+
   {
     id: "raspberry", name: "라즈베리", en: "Raspberry", emoji: "🫐", category: "과일", season: "여름",
     summary: "안토시아닌과 식이섬유가 풍부한 베리",
@@ -2299,10 +4162,13 @@ const FOODS = [
     dishes: [
       { name: "라즈베리 요거트볼", tip: "라즈베리와 요거트로 가볍게 먹는 간식" },
       { name: "라즈베리 잼", tip: "라즈베리를 졸여 만든 새콤한 잼" },
-      { name: "라즈베리 스무디", tip: "라즈베리와 요거트를 갈아 만든 스무디" }
+      { name: "라즈베리 스무디", tip: "라즈베리와 요거트를 갈아 만든 스무디" },
+      { name: "라즈베리 타르트", tip: "당을 줄이고 식이섬유을 챙기는 간식이에요" },
+      { name: "라즈베리 소스", tip: "소금·식초 양은 맛을 보며 조절해요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · USDA FoodData Central"
   },
+
   {
     id: "blackberry", name: "블랙베리", en: "Blackberry", emoji: "🫐", category: "과일", season: "여름",
     summary: "안토시아닌과 식이섬유가 풍부한 검은 베리",
@@ -2326,10 +4192,13 @@ const FOODS = [
     dishes: [
       { name: "블랙베리 잼", tip: "블랙베리를 졸여 진한 색의 잼을 만들어요" },
       { name: "블랙베리 요거트볼", tip: "블랙베리와 견과를 올린 요거트볼" },
-      { name: "블랙베리 스무디", tip: "블랙베리와 우유를 갈아 만든 스무디" }
+      { name: "블랙베리 스무디", tip: "블랙베리와 우유를 갈아 만든 스무디" },
+      { name: "블랙베리 파이", tip: "오븐 온도는 예열한 뒤 넣어야 잘 구워져요" },
+      { name: "블랙베리 에이드", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · USDA FoodData Central"
   },
+
   {
     id: "cranberry", name: "크랜베리", en: "Cranberry", emoji: "🫐", category: "과일", season: "가을·겨울(수입)",
     summary: "요로 건강으로 알려진 새콤한 베리",
@@ -2353,10 +4222,13 @@ const FOODS = [
     dishes: [
       { name: "크랜베리 소스", tip: "고기 요리에 곁들이는 새콤한 소스" },
       { name: "크랜베리 오트밀", tip: "크랜베리를 올린 아침 오트밀" },
-      { name: "크랜베리 샐러드", tip: "크랜베리와 채소로 만드는 상큼한 샐러드" }
+      { name: "크랜베리 샐러드", tip: "크랜베리와 채소로 만드는 상큼한 샐러드" },
+      { name: "크랜베리 쿠키", tip: "오븐 온도는 예열한 뒤 넣어야 잘 구워져요" },
+      { name: "크랜베리 주스", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" }
     ],
     source: "USDA FoodData Central · 식약처 식품영양성분 DB"
   },
+
   {
     id: "papaya", name: "파파야", en: "Papaya", emoji: "🥭", category: "과일", season: "연중(수입)",
     summary: "파파인 효소와 비타민 C가 풍부한 열대 과일",
@@ -2380,14 +4252,17 @@ const FOODS = [
     dishes: [
       { name: "파파야 스무디", tip: "파파야와 우유를 갈아 만든 스무디" },
       { name: "파파야 샐러드", tip: "파파야와 채소를 상큼하게 버무려요" },
-      { name: "파파야 요거트볼", tip: "파파야를 올린 부드러운 요거트볼" }
+      { name: "파파야 요거트볼", tip: "파파야를 올린 부드러운 요거트볼" },
+      { name: "파파야 주스", tip: "꿀·설탕 양을 줄이면 담백하게 마실 수 있어요" },
+      { name: "파파야 잼", tip: "소독한 병에 담아야 오래 보관할 수 있어요" }
     ],
     source: "USDA FoodData Central · 식약처 식품영양성분 DB"
   },
+
   {
     id: "dragonfruit", name: "용과", en: "Dragon Fruit", emoji: "🐉", category: "과일", season: "여름·가을(수입)",
     summary: "수분과 식이섬유가 풍부한 열대 과일",
-    per100g: { kcal: 60, carbs: 13.0, protein: 1.2, fat: 0.4, fiber: 2.9 },
+    per100g: { kcal: 60, carbs: 13, protein: 1.2, fat: 0.4, fiber: 2.9 },
     micros: [
       { name: "식이섬유", amount: "2.9", unit: "g" },
       { name: "철", amount: "0.7", unit: "mg" },
@@ -2407,10 +4282,13 @@ const FOODS = [
     dishes: [
       { name: "용과 스무디", tip: "용과와 우유를 갈아 만든 색다른 스무디" },
       { name: "용과 샐러드", tip: "용과와 채소를 시원하게 버무려요" },
-      { name: "용과 요거트볼", tip: "용과를 올린 새콤한 요거트볼" }
+      { name: "용과 요거트볼", tip: "용과를 올린 새콤한 요거트볼" },
+      { name: "용과 주스", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" },
+      { name: "용과 젤리", tip: "먹기 좋은 크기로 나눠 보관해요" }
     ],
     source: "USDA FoodData Central · 식약처 식품영양성분 DB"
   },
+
   {
     id: "lychee", name: "리치", en: "Lychee", emoji: "🍒", category: "과일", season: "여름(수입)",
     summary: "비타민 C가 풍부한 향긋한 열대 과일",
@@ -2434,10 +4312,13 @@ const FOODS = [
     dishes: [
       { name: "리치 샐러드", tip: "리치와 채소를 상큼하게 버무려요" },
       { name: "리치 스무디", tip: "리치를 갈아 만든 달콤한 스무디" },
-      { name: "리치 젤리", tip: "리치와 젤라틴으로 만든 쫄깃한 젤리" }
+      { name: "리치 젤리", tip: "리치와 젤라틴으로 만든 쫄깃한 젤리" },
+      { name: "리치 주스", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" },
+      { name: "리치 아이스크림", tip: "먹기 좋은 크기로 나눠 보관해요" }
     ],
     source: "USDA FoodData Central · 식약처 식품영양성분 DB"
   },
+
   {
     id: "passionfruit", name: "패션프루트", en: "Passion Fruit", emoji: "🥭", category: "과일", season: "연중(수입)",
     summary: "식이섬유와 비타민 C가 풍부한 향긋한 열대 과일",
@@ -2461,14 +4342,17 @@ const FOODS = [
     dishes: [
       { name: "패션프루트 주스", tip: "패션프루트를 갈아 만드는 향긋한 주스" },
       { name: "패션프루트 요거트", tip: "패션프루트를 올린 새콤한 요거트" },
-      { name: "패션프루트 샐러드 드레싱", tip: "패션프루트로 만든 향긋한 드레싱" }
+      { name: "패션프루트 샐러드 드레싱", tip: "패션프루트로 만든 향긋한 드레싱" },
+      { name: "패션프루트 에이드", tip: "식이섬유을 음료로 간편하게 챙겨요" },
+      { name: "패션프루트 잼", tip: "레몬즙을 넣으면 색과 맛이 선명해져요" }
     ],
     source: "USDA FoodData Central · 식약처 식품영양성분 DB"
   },
+
   {
     id: "guava", name: "구아바", en: "Guava", emoji: "🍐", category: "과일", season: "여름·가을(수입)",
     summary: "비타민 C가 매우 풍부한 열대 과일",
-    per100g: { kcal: 68, carbs: 14.3, protein: 2.6, fat: 1.0, fiber: 5.4 },
+    per100g: { kcal: 68, carbs: 14.3, protein: 2.6, fat: 1, fiber: 5.4 },
     micros: [
       { name: "비타민 C", amount: "228", unit: "mg" },
       { name: "식이섬유", amount: "5.4", unit: "g" },
@@ -2488,10 +4372,13 @@ const FOODS = [
     dishes: [
       { name: "구아바 주스", tip: "구아바를 갈아 만드는 향긋한 주스" },
       { name: "구아바 샐러드", tip: "구아바와 채소를 상큼하게 버무려요" },
-      { name: "구아바 잼", tip: "구아바를 졸여 만든 향긋한 잼" }
+      { name: "구아바 잼", tip: "구아바를 졸여 만든 향긋한 잼" },
+      { name: "구아바 스무디", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" },
+      { name: "구아바 젤리", tip: "오븐 온도는 예열한 뒤 넣어야 잘 구워져요" }
     ],
     source: "USDA FoodData Central · 식약처 식품영양성분 DB"
   },
+
   {
     id: "kumquat", name: "금귤", en: "Kumquat", emoji: "🍊", category: "과일", season: "겨울",
     summary: "껍질째 먹는 작은 감귤 — 비타민 C와 섬유질이 풍부",
@@ -2515,10 +4402,13 @@ const FOODS = [
     dishes: [
       { name: "금귤 청", tip: "금귤을 꿀에 절여 차로 마셔요" },
       { name: "금귤 샐러드", tip: "금귤을 통째로 썰어 올린 샐러드" },
-      { name: "금귤 화채", tip: "금귤과 배를 띄운 시원한 화채" }
+      { name: "금귤 화채", tip: "금귤과 배를 띄운 시원한 화채" },
+      { name: "금귤 잼", tip: "레몬즙을 넣으면 색과 맛이 선명해져요" },
+      { name: "금귤 주스", tip: "비타민 C을 음료로 간편하게 챙겨요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · USDA FoodData Central"
   },
+
   {
     id: "quince", name: "모과", en: "Quince", emoji: "🍐", category: "과일", season: "가을",
     summary: "향이 진하고 비타민 C가 들어 있는 가을 과일",
@@ -2542,10 +4432,13 @@ const FOODS = [
     dishes: [
       { name: "모과차", tip: "모과를 얇게 썰어 끓인 향긋한 차" },
       { name: "모과청", tip: "모과를 꿀에 절여 차로 마셔요" },
-      { name: "모과 조림", tip: "모과를 간장·꿀로 조린 향긋한 반찬" }
+      { name: "모과 조림", tip: "모과를 간장·꿀로 조린 향긋한 반찬" },
+      { name: "모과 잼", tip: "소독한 병에 담아야 오래 보관할 수 있어요" },
+      { name: "모과 주스", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · USDA FoodData Central"
   },
+
   {
     id: "koreancherry", name: "앵두", en: "Korean Cherry", emoji: "🍒", category: "과일", season: "초여름(5~6월)",
     summary: "새콤달콤해 초여름에 먹는 작은 열매",
@@ -2569,10 +4462,13 @@ const FOODS = [
     dishes: [
       { name: "앵두 화채", tip: "앵두를 띄운 시원한 여름 화채" },
       { name: "앵두청", tip: "앵두를 꿀에 절여 만든 청" },
-      { name: "앵두 샐러드", tip: "앵두와 채소를 새콤하게 버무려요" }
+      { name: "앵두 샐러드", tip: "앵두와 채소를 새콤하게 버무려요" },
+      { name: "앵두 주스", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" },
+      { name: "앵두 잼", tip: "레몬즙을 넣으면 색과 맛이 선명해져요" }
     ],
     source: "USDA FoodData Central · 식약처 식품영양성분 DB"
   },
+
   {
     id: "durian", name: "두리안", en: "Durian", emoji: "🥭", category: "과일", season: "연중(수입)",
     summary: "향이 강하고 탄수화물과 칼륨이 풍부한 열대 과일",
@@ -2596,14 +4492,17 @@ const FOODS = [
     dishes: [
       { name: "두리안 스무디", tip: "두리안과 우유를 갈아 만든 스무디" },
       { name: "두리안 요거트볼", tip: "두리안을 올린 진한 요거트볼" },
-      { name: "두리안 빙수", tip: "우유얼음에 두리안을 올린 빙수" }
+      { name: "두리안 빙수", tip: "우유얼음에 두리안을 올린 빙수" },
+      { name: "두리안 아이스크림", tip: "당을 줄이고 칼륨을 챙기는 간식이에요" },
+      { name: "두리안 케이크", tip: "먹기 좋은 크기로 나눠 보관해요" }
     ],
     source: "USDA FoodData Central · 식약처 식품영양성분 DB"
   },
+
   {
     id: "coconut", name: "코코넛", en: "Coconut", emoji: "🥥", category: "과일", season: "연중(수입)",
     summary: "포화지방과 식이섬유가 풍부한 열대 과일",
-    per100g: { kcal: 354, carbs: 15.2, protein: 3.3, fat: 33.5, fiber: 9.0 },
+    per100g: { kcal: 354, carbs: 15.2, protein: 3.3, fat: 33.5, fiber: 9 },
     micros: [
       { name: "망간", amount: "1.5", unit: "mg" },
       { name: "식이섬유", amount: "9.0", unit: "g" },
@@ -2623,11 +4522,689 @@ const FOODS = [
     dishes: [
       { name: "코코넛 밀크", tip: "코코넛 과육과 물을 갈아 만든 음료" },
       { name: "코코넛 요거트볼", tip: "코코넛을 올린 고소한 요거트볼" },
-      { name: "코코넛 쿠키", tip: "코코넛 과육을 넣어 구운 고소한 쿠키" }
+      { name: "코코넛 쿠키", tip: "코코넛 과육을 넣어 구운 고소한 쿠키" },
+      { name: "코코넛 라떼", tip: "꿀·설탕 양을 줄이면 담백하게 마실 수 있어요" },
+      { name: "코코넛 아이스크림", tip: "당을 줄이고 망간을 챙기는 간식이에요" }
     ],
     source: "USDA FoodData Central · 식약처 식품영양성분 DB"
   },
-  /* ---------------- 견과·곡류 (31) ---------------- */
+
+  {
+    id: "gotgam", name: "곶감", en: "Dried Persimmon", emoji: "🟠", category: "과일", season: "겨울",
+    summary: "감을 말려 단맛과 식이섬유를 농축한 겨울 간식 — 변비·눈 건강에 좋아요",
+    per100g: { kcal: 250, carbs: 62.0, protein: 1.9, fat: 0.5, fiber: 5.0 },
+    micros: [
+      { name: "베타카로틴", amount: "1600", unit: "µg" },
+      { name: "칼륨", amount: "800", unit: "mg" },
+      { name: "식이섬유", amount: "5.0", unit: "g" }
+    ],
+    tags: ["장건강", "눈건강", "피부", "혈압"],
+    benefits: "곶감은 수분이 빠지며 식이섬유와 칼륨, 베타카로틴이 농축돼 장 운동과 눈·피부 건강에 도움을 줍니다. 부드러운 단맛으로 겨울 간식이나 죽·약밥 재료로 잘 어울립니다.",
+    cautions: "당분이 많아 한 번에 여러 개를 먹으면 혈당이 오르기 쉽고, 말리면서 표면에 하얀 당분(당화분)이 생기니 곰팡이와 구분하세요. 유당·단맛 과민이나 당뇨 관리 중이면 1~2개로 양을 조절합니다.",
+    daily: "하루 2~3개(약 40~60g)",
+    goodPairs: [
+      { name: "호두", why: "곶감에 호두를 넣으면 단맛과 불포화지방을 함께 챙깁니다" },
+      { name: "찹쌀", why: "곶감 찹쌀떡·약밥으로 든든한 간식이 됩니다" }
+    ],
+    badPairs: [
+      { name: "당뇨약·혈당 관리", why: "당분 함량이 높아 과량 섭취 시 혈당이 급상승할 수 있습니다" }
+    ],
+    dishes: [
+      { name: "곶감 스낵", tip: "당을 줄이고 베타카로틴을 챙기는 간식이에요" },
+      { name: "곶감죽", tip: "간은 싱겁게 해야 영양을 살려요" },
+      { name: "곶감 찹쌀떡", tip: "콩고물 대신 깨·견과를 묻혀도 좋아요" },
+      { name: "곶감 샐러드", tip: "올리브유를 쓰면 지용성 영양 흡수 ↑" },
+      { name: "곶감 차", tip: "베타카로틴을 음료로 간편하게 챙겨요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "omija", name: "오미자", en: "Omija", emoji: "🫐", category: "과일", season: "가을",
+    summary: "단·신·쓴·짠·매운 다섯 맛의 빨간 열매 — 여름차·화채로 사랑받는 항산화 베리",
+    per100g: { kcal: 240, carbs: 55.0, protein: 3.0, fat: 2.0, fiber: 8.0 },
+    micros: [
+      { name: "안토시아닌", amount: "풍부", unit: "" },
+      { name: "비타민 C", amount: "21", unit: "mg" },
+      { name: "칼륨", amount: "450", unit: "mg" }
+    ],
+    tags: ["항산화", "피부", "수면·집중", "간건강"],
+    benefits: "오미자는 안토시아닌·리그난 등 항산화 성분이 풍부해 산화 스트레스 방어와 피부·간 건강에 도움을 줄 수 있습니다. 사포닌이 들어 있어 기력 보충·수면 관련 한방 차로도 쓰이며, 신맛이 청량감을 줍니다.",
+    cautions: "신맛이 강해 공복에 진하게 마시면 속이 쓰리거나 치아 법랑질을 상하게 할 수 있습니다. 임신 중이거나 위가 약하면 농도를 낮춰 소량만 마시고, 당뇨 관리 중이면 청·차의 설탕 양을 확인하세요.",
+    daily: "하루 오미자차 1~2잔(오미자 5~10g 우려서)",
+    goodPairs: [
+      { name: "꿀", why: "신맛을 부드럽게 하고 목을 편하게 합니다" },
+      { name: "대추", why: "오미자차에 대추를 더하면 은은한 단맛이 어우러집니다" }
+    ],
+    badPairs: [
+      { name: "공복 음용", why: "신맛이 강해 빈속에 마시면 위 점막을 자극할 수 있습니다" }
+    ],
+    dishes: [
+      { name: "오미자차", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" },
+      { name: "오미자 화채", tip: "안토시아닌을 음료로 간편하게 챙겨요" },
+      { name: "오미자청", tip: "설탕 양을 줄이면 냉장 보관 기간이 짧아져요" },
+      { name: "오미자 젤리", tip: "오븐 온도는 예열한 뒤 넣어야 잘 구워져요" },
+      { name: "오미자 에이드", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "sansuyu", name: "산수유", en: "Cornelian Cherry", emoji: "🍒", category: "과일", season: "가을",
+    summary: "붉고 길쭉한 열매 — 시고 떫은 맛으로 차·청을 만들어 신장·기력 관리에 쓰여요",
+    per100g: { kcal: 300, carbs: 70.0, protein: 3.0, fat: 1.5, fiber: 9.0 },
+    micros: [
+      { name: "모로니사이드", amount: "풍부", unit: "" },
+      { name: "비타민 C", amount: "15", unit: "mg" },
+      { name: "칼륨", amount: "500", unit: "mg" }
+    ],
+    tags: ["항산화", "혈압", "피로회복", "간건강"],
+    benefits: "산수유는 붉은 색소 성분과 항산화 물질이 풍부해 산화 스트레스 방어와 기력 회복에 도움을 줄 수 있습니다. 한방에서는 차·청으로 우려 마시며, 시고 떫은 맛이 입맛을 돋웁니다.",
+    cautions: "떫은맛 성분이 있어 위가 약하거나 변비가 있는 사람은 소량만 마시고, 열이 많거나 소변을 자주 보는 경우 장기간 다량 섭취를 피하세요. 시판 청은 당분이 많으니 양을 조절합니다.",
+    daily: "하루 산수유차 1잔(건열매 5~10g)",
+    goodPairs: [
+      { name: "생강", why: "산수유차에 생강을 더하면 몸을 따뜻하게 해 줍니다" },
+      { name: "꿀", why: "시고 떫은 맛을 부드럽게 해 마시기 좋습니다" }
+    ],
+    badPairs: [
+      { name: "변비·위염 시 과량", why: "떫은맛 성분이 위를 자극하고 변비를 악화시킬 수 있습니다" }
+    ],
+    dishes: [
+      { name: "산수유차", tip: "모로니사이드을 음료로 간편하게 챙겨요" },
+      { name: "산수유청", tip: "소독한 병에 담아야 오래 보관할 수 있어요" },
+      { name: "산수유 주스", tip: "모로니사이드을 음료로 간편하게 챙겨요" },
+      { name: "산수유 젤리", tip: "당을 줄이고 모로니사이드을 챙기는 간식이에요" },
+      { name: "산수유 요거트볼", tip: "요거트와 함께 모로니사이드을 챙기는 한 그릇" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 한방 식품 문헌"
+  },
+
+  {
+    id: "cheonggyul", name: "청귤", en: "Green Mandarin", emoji: "🍊", category: "과일", season: "여름·가을",
+    summary: "덜 익은 초록빛 귤 — 껍질째 청으로 만들어 새콤한 향과 비타민 C를 담아요",
+    per100g: { kcal: 42, carbs: 10.0, protein: 0.8, fat: 0.2, fiber: 2.0 },
+    micros: [
+      { name: "비타민 C", amount: "35", unit: "mg" },
+      { name: "헤스페리딘", amount: "풍부", unit: "" },
+      { name: "식이섬유", amount: "2.0", unit: "g" }
+    ],
+    tags: ["면역", "항산화", "피부", "혈압"],
+    benefits: "청귤은 덜 익은 귤로 신맛이 강하고 껍질에 헤스페리딘·플라보노이드가 풍부해 항산화와 혈관 건강에 도움을 줄 수 있습니다. 비타민 C가 들어 있어 면역·피부 관리에 좋고 청으로 만들어 두고 마시기 편합니다.",
+    cautions: "신맛이 강해 공복에 진하게 마시지 말고, 청을 만들 때 넣는 설탕·꿀 양이 많으면 당분 섭취가 늘어납니다. 귤 알레르기가 있으면 피하고, 껍질은 깨끗이 씻어 사용하세요.",
+    daily: "하루 청 1~2큰술(물에 희석해 1잔)",
+    goodPairs: [
+      { name: "꿀", why: "청귤청에 꿀을 더하면 신맛이 부드러워집니다" },
+      { name: "생강", why: "청귤차에 생강을 넣으면 몸이 따뜻해집니다" }
+    ],
+    badPairs: [
+      { name: "설탕 과량", why: "청에 설탕을 많이 넣으면 혈당·체중 관리에 불리합니다" }
+    ],
+    dishes: [
+      { name: "청귤청", tip: "레몬즙을 넣으면 색과 맛이 선명해져요" },
+      { name: "청귤차", tip: "비타민 C을 음료로 간편하게 챙겨요" },
+      { name: "청귤 에이드", tip: "꿀·설탕 양을 줄이면 담백하게 마실 수 있어요" },
+      { name: "청귤 젤리", tip: "먹기 좋은 크기로 나눠 보관해요" },
+      { name: "청귤 샐러드", tip: "드레싱은 먹기 직전에 뿌려야 아삭해요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 제주 농업기술원 자료"
+  },
+
+  {
+    id: "redhyang", name: "레드향", en: "Redhyang", emoji: "🍊", category: "과일", season: "겨울",
+    summary: "한라봉과 감귤을 교배한 겨울 만감류 — 향이 진하고 당도·비타민 C가 높아요",
+    per100g: { kcal: 50, carbs: 12.5, protein: 0.8, fat: 0.2, fiber: 1.8 },
+    micros: [
+      { name: "비타민 C", amount: "45", unit: "mg" },
+      { name: "베타크립토잔틴", amount: "풍부", unit: "" },
+      { name: "칼륨", amount: "170", unit: "mg" }
+    ],
+    tags: ["면역", "피부", "항산화", "눈건강"],
+    benefits: "레드향은 당도가 높고 향이 진해 그대로 먹기 좋은 겨울 과일이며, 비타민 C와 베타크립토잔틴이 면역·피부·눈 건강에 도움을 줍니다. 칼륨과 식이섬유도 들어 있어 간식으로 챙기기 좋습니다.",
+    cautions: "당도가 높아 한 번에 많이 먹으면 혈당이 오르기 쉬우니 하루 1개 정도가 알맞습니다. 신장 질환으로 칼륨을 제한해야 하는 경우나 복용 약(일부 고혈압약·스타틴)에 따라 상의하세요.",
+    daily: "하루 1개(약 150~200g)",
+    goodPairs: [
+      { name: "요거트", why: "레드향과 요거트를 함께 먹으면 단맛이 부드럽고 단백질을 보충합니다" },
+      { name: "아몬드", why: "견과와 함께 먹으면 포만감이 오래갑니다" }
+    ],
+    badPairs: [
+      { name: "당뇨 관리 중 과량", why: "당도가 높아 여러 개를 먹으면 혈당이 급상승할 수 있습니다" }
+    ],
+    dishes: [
+      { name: "레드향청", tip: "설탕 양을 줄이면 냉장 보관 기간이 짧아져요" },
+      { name: "레드향 주스", tip: "꿀·설탕 양을 줄이면 담백하게 마실 수 있어요" },
+      { name: "레드향 샐러드", tip: "드레싱은 먹기 직전에 뿌려야 아삭해요" },
+      { name: "레드향 젤리", tip: "오븐 온도는 예열한 뒤 넣어야 잘 구워져요" },
+      { name: "레드향 타르트", tip: "먹기 좋은 크기로 나눠 보관해요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 제주 농업기술원 자료"
+  },
+
+  {
+    id: "olive", name: "올리브", en: "Olive", emoji: "🫒", category: "과일", season: "가을·겨울",
+    summary: "식용 올리브 열매 — 올레산·비타민 E·폴리페놀이 풍부한 지중해식 식재료",
+    per100g: { kcal: 145, carbs: 6.0, protein: 1.0, fat: 13.0, fiber: 3.0 },
+    micros: [
+      { name: "올레산", amount: "풍부", unit: "" },
+      { name: "비타민 E", amount: "1.6", unit: "mg" },
+      { name: "식이섬유", amount: "3.0", unit: "g" }
+    ],
+    tags: ["혈압", "항산화", "피부", "체중관리"],
+    benefits: "올리브는 단일불포화지방(올레산)·비타민 E·폴리페놀이 풍부해 혈압·콜레스테롤 관리와 항산화에 도움을 줍니다. 식이섬유도 있어 샐러드·토스트에 몇 알만 곁들여도 포만감이 오래갑니다.",
+    cautions: "절임 올리브는 나트륨 함량이 높으니 물에 헹궈 먹거나 하루 몇 알로 조절하세요. 열량이 있으므로 간식처럼 많이 먹기보다 식사 토핑으로 쓰는 것이 좋습니다.",
+    daily: "하루 5~10알(약 20~40g)",
+    goodPairs: [
+      { name: "토마토", why: "토마토 샐러드에 올리브를 더하면 올레산이 리코펜 흡수를 돕습니다" },
+      { name: "치즈", why: "치즈 플래터·카나페로 잘 어울립니다" }
+    ],
+    badPairs: [
+      { name: "짠 절임 과량", why: "절임 올리브는 나트륨이 높아 혈압 관리에 불리할 수 있습니다" }
+    ],
+    dishes: [
+      { name: "올리브 피클", tip: "소독한 병에 담아야 오래 보관할 수 있어요" },
+      { name: "올리브 샐러드", tip: "드레싱은 먹기 직전에 뿌려야 아삭해요" },
+      { name: "올리브 토스트", tip: "치즈·채소를 곁들이면 한 끼로 든든해요" },
+      { name: "올리브 파스타", tip: "면수로 농도를 맞추면 소스가 잘 붙어요" },
+      { name: "올리브 소스", tip: "올레산이 들어간 소스로 샐러드·구이에 활용해요" }
+    ],
+    source: "USDA FoodData Central · 농촌진흥청 국가표준식품성분 DB 10.4"
+  },
+
+  {
+    id: "goldhyang", name: "황금향", en: "Gold Hyang", emoji: "🍊", category: "과일", season: "겨울·봄",
+    summary: "노란빛 겨울 만감류 — 산뜻한 단맛과 진한 향, 비타민 C가 풍부해요",
+    per100g: { kcal: 52, carbs: 13.0, protein: 0.8, fat: 0.2, fiber: 1.6 },
+    micros: [
+      { name: "비타민 C", amount: "40", unit: "mg" },
+      { name: "헤스페리딘", amount: "풍부", unit: "" },
+      { name: "칼륨", amount: "180", unit: "mg" }
+    ],
+    tags: ["면역", "피부", "항산화", "혈압"],
+    benefits: "황금향은 껍질째 먹을 수 있는 겨울 감귤류로, 비타민 C와 헤스페리딘·베타카로틴이 면역·피부·혈관 건강에 도움을 줍니다. 진한 향과 산뜻한 단맛으로 그대로 먹거나 청·샐러드에 잘 어울립니다.",
+    cautions: "당도가 높아 과량 섭취 시 혈당이 오를 수 있으니 하루 1개 정도로 조절합니다. 껍질째 먹을 때는 표면을 잘 씻고, 신장 질환으로 칼륨을 제한하는 경우 양을 확인하세요.",
+    daily: "하루 1개(약 150g)",
+    goodPairs: [
+      { name: "요거트", why: "상큼한 과일과 요거트의 단백질이 잘 어울립니다" },
+      { name: "시금치", why: "샐러드로 함께 먹으면 비타민 C가 철분 흡수를 돕습니다" }
+    ],
+    badPairs: [
+      { name: "당뇨 관리 중 과량", why: "당도가 높아 여러 개를 먹으면 혈당 부담이 커집니다" }
+    ],
+    dishes: [
+      { name: "황금향청", tip: "소독한 병에 담아야 오래 보관할 수 있어요" },
+      { name: "황금향 주스", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" },
+      { name: "황금향 젤리", tip: "먹기 좋은 크기로 나눠 보관해요" },
+      { name: "황금향 타르트", tip: "먹기 좋은 크기로 나눠 보관해요" },
+      { name: "황금향 샐러드", tip: "생으로 먹어 비타민 C 손실이 적어요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 제주 농업기술원 자료"
+  },
+
+  {
+    id: "shinemuscat", name: "샤인머스캣", en: "Shine Muscat", emoji: "🍇", category: "과일", season: "가을",
+    summary: "향긋하고 아삭한 대표 청포도 — 씨 없이 껍질째 먹는 단맛 가득 포도",
+    per100g: { kcal: 69, carbs: 18.0, protein: 0.6, fat: 0.2, fiber: 0.8 },
+    micros: [
+      { name: "비타민 K", amount: "15", unit: "µg" },
+      { name: "칼륨", amount: "190", unit: "mg" },
+      { name: "폴리페놀", amount: "풍부", unit: "" }
+    ],
+    tags: ["항산화", "피부", "혈압", "눈건강"],
+    benefits: "샤인머스캣은 껍질째 먹을 수 있어 껍질의 폴리페놀과 식이섬유를 함께 챙길 수 있고, 칼륨과 비타민 K가 혈압·뼈 건강에 도움을 줍니다. 향긋한 단맛으로 간식·디저트에 잘 어울립니다.",
+    cautions: "포도당·과당이 많은 편이라 한 송이를 한 번에 다 먹으면 혈당이 크게 오릅니다. 당뇨 관리 중이거나 체중 관리 중이면 한 번에 10~15알로 나눠 드세요.",
+    daily: "하루 10~15알(약 100g)",
+    goodPairs: [
+      { name: "치즈", why: "치즈와 함께 먹으면 단맛이 조화롭고 단백질을 보충합니다" },
+      { name: "요거트", why: "요거트볼로 디저트처럼 즐기면 포만감이 오래갑니다" }
+    ],
+    badPairs: [
+      { name: "고당 디저트와 동시 섭취", why: "단 음식과 겹치면 혈당·열량 부담이 커집니다" }
+    ],
+    dishes: [
+      { name: "샤인머스캣 샐러드", tip: "올리브유를 쓰면 지용성 영양 흡수 ↑" },
+      { name: "샤인머스캣 주스", tip: "꿀·설탕 양을 줄이면 담백하게 마실 수 있어요" },
+      { name: "샤인머스캣 젤리", tip: "오븐 온도는 예열한 뒤 넣어야 잘 구워져요" },
+      { name: "샤인머스캣 요거트볼", tip: "그래놀라는 먹기 직전에 올려야 바삭해요" },
+      { name: "샤인머스캣 타르트", tip: "당을 줄이고 비타민 K을 챙기는 간식이에요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "goldkiwi", name: "키위골드", en: "Gold Kiwi", emoji: "🥝", category: "과일", season: "겨울·봄",
+    summary: "노란 속살의 달콤한 키위 — 비타민 C가 풍부해 한 개로 하루치를 채워요",
+    per100g: { kcal: 63, carbs: 14.5, protein: 0.8, fat: 0.3, fiber: 1.4 },
+    micros: [
+      { name: "비타민 C", amount: "105", unit: "mg" },
+      { name: "비타민 E", amount: "1.5", unit: "mg" },
+      { name: "칼륨", amount: "300", unit: "mg" }
+    ],
+    tags: ["면역", "피부", "눈건강", "장건강"],
+    benefits: "키위골드는 비타민 C가 100g당 100mg을 넘어 한 개로 하루 권장량을 채울 정도이고, 액티니딘 효소가 단백질 소화를 돕습니다. 비타민 E·칼륨·식이섬유도 있어 면역·피부·장 건강에 좋습니다.",
+    cautions: "산과 효소가 있어 입 주변이 따갑거나 알레르기(두드러기·입 가려움)가 생기는 사람은 피하세요. 위가 약하면 공복에 먹지 말고, 철분·아연 보충제와는 시간을 두고 먹는 것이 좋습니다.",
+    daily: "하루 1개(약 80~100g)",
+    goodPairs: [
+      { name: "요거트", why: "키위의 비타민 C가 요거트의 단백질 소화와 철 흡수를 돕습니다" },
+      { name: "시금치", why: "비타민 C가 시금치의 철분 흡수를 높여 줍니다" }
+    ],
+    badPairs: [
+      { name: "키위 알레르기", why: "입 가려움·두드러기가 생기는 사람은 피해야 합니다" }
+    ],
+    dishes: [
+      { name: "키위골드 샐러드", tip: "드레싱은 먹기 직전에 뿌려야 아삭해요" },
+      { name: "키위골드 주스", tip: "비타민 C을 음료로 간편하게 챙겨요" },
+      { name: "키위골드 요거트볼", tip: "그래놀라는 먹기 직전에 올려야 바삭해요" },
+      { name: "키위골드 잼", tip: "소독한 병에 담아야 오래 보관할 수 있어요" },
+      { name: "키위골드 스무디", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · USDA FoodData Central"
+  },
+
+  {
+    id: "hongsi", name: "홍시", en: "Soft Persimmon", emoji: "🟠", category: "과일", season: "가을",
+    summary: "말랑하게 익은 감 — 단맛이 진하고 식이섬유·비타민 C가 많아요",
+    per100g: { kcal: 66, carbs: 15.7, protein: 0.6, fat: 0.2, fiber: 2.0 },
+    micros: [
+      { name: "베타카로틴", amount: "900", unit: "µg" },
+      { name: "비타민 C", amount: "40", unit: "mg" },
+      { name: "칼륨", amount: "180", unit: "mg" }
+    ],
+    tags: ["장건강", "눈건강", "피부"],
+    benefits: "홍시는 완전히 익어 말랑한 감으로 단맛이 진하고 베타카로틴과 식이섬유가 장·눈 건강에 도움을 줍니다. 비타민 C도 들어 있어 삼키기 쉬운 과일 간식입니다.",
+    cautions: "당도가 높아 한 번에 여러 개 먹으면 혈당이 오르기 쉬우니 하루 1~2개로 조절합니다. 공복에 과량 먹으면 위석·복통이 생길 수 있으므로 식후에 먹는 것이 좋습니다.",
+    daily: "하루 1~2개",
+    goodPairs: [
+      { name: "그릭요거트", why: "홍시와 요거트를 함께 먹으면 단맛이 부드럽고 단백질을 보충합니다" }
+    ],
+    badPairs: [
+      { name: "당뇨 관리 중 과량", why: "당도가 높아 여러 개를 먹으면 혈당이 급상승할 수 있습니다" }
+    ],
+    dishes: [
+      { name: "홍시 스무디", tip: "베타카로틴을 음료로 간편하게 챙겨요" },
+      { name: "홍시 샐러드", tip: "드레싱은 먹기 직전에 뿌려야 아삭해요" },
+      { name: "홍시 요거트볼", tip: "그래놀라는 먹기 직전에 올려야 바삭해요" },
+      { name: "홍시 잼", tip: "소독한 병에 담아야 오래 보관할 수 있어요" },
+      { name: "홍시 타르트", tip: "먹기 좋은 크기로 나눠 보관해요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "daebong", name: "대봉감", en: "Daebong Persimmon", emoji: "🟠", category: "과일", season: "가을·겨울",
+    summary: "크고 단단한 감 — 단감보다 늦게 익어 겨울까지 먹는 감",
+    per100g: { kcal: 60, carbs: 14.5, protein: 0.6, fat: 0.2, fiber: 2.2 },
+    micros: [
+      { name: "베타카로틴", amount: "1000", unit: "µg" },
+      { name: "칼륨", amount: "190", unit: "mg" },
+      { name: "비타민 C", amount: "35", unit: "mg" }
+    ],
+    tags: ["눈건강", "장건강", "혈압"],
+    benefits: "대봉감은 크고 단단한 감으로 아삭할 때 먹거나 두어서 홍시처럼 말랑해졌을 때 먹습니다. 베타카로틴과 식이섬유, 칼륨이 눈·장 건강과 혈압 관리에 도움을 줍니다.",
+    cautions: "덜 익으면 떫은맛이 강하므로 충분히 익힌 뒤 먹고, 공복에 많이 먹으면 위석이 생길 수 있어 식후에 1~2개로 제한합니다. 당뇨 관리 중이면 양을 줄이세요.",
+    daily: "하루 1개",
+    goodPairs: [
+      { name: "호두", why: "대봉감에 호두를 곁들이면 단맛과 불포화지방을 함께 챙깁니다" }
+    ],
+    badPairs: [
+      { name: "공복 과량", why: "떫은맛 성분이 공복에 뭉쳐 위석·복통을 일으킬 수 있습니다" }
+    ],
+    dishes: [
+      { name: "대봉감 샐러드", tip: "올리브유를 쓰면 지용성 영양 흡수 ↑" },
+      { name: "대봉감 차", tip: "베타카로틴을 음료로 간편하게 챙겨요" },
+      { name: "대봉감 요거트볼", tip: "요거트와 함께 베타카로틴을 챙기는 한 그릇" },
+      { name: "대봉감 잼", tip: "설탕 양을 줄이면 냉장 보관 기간이 짧아져요" },
+      { name: "대봉감 파이", tip: "오븐 온도는 예열한 뒤 넣어야 잘 구워져요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "cheonhyehyang", name: "천혜향", en: "Cheonhyehyang", emoji: "🍊", category: "과일", season: "겨울·봄",
+    summary: "향이 진한 만감류 — 당도와 비타민 C가 높은 겨울 과일",
+    per100g: { kcal: 52, carbs: 13.0, protein: 0.8, fat: 0.2, fiber: 1.5 },
+    micros: [
+      { name: "비타민 C", amount: "48", unit: "mg" },
+      { name: "칼륨", amount: "170", unit: "mg" },
+      { name: "헤스페리딘", amount: "풍부", unit: "" }
+    ],
+    tags: ["면역", "피부", "항산화"],
+    benefits: "천혜향은 진한 향과 높은 당도가 특징인 겨울 감귤류로, 비타민 C와 헤스페리딘이 면역·피부·혈관 건강에 도움을 줍니다. 껍질째 먹으면 식이섬유도 챙길 수 있습니다.",
+    cautions: "당도가 높아 하루 1개 정도로 조절하고, 껍질째 먹을 때는 표면을 깨끗이 씻습니다. 신장 질환으로 칼륨을 제한하거나 당뇨 관리 중이면 양을 확인하세요.",
+    daily: "하루 1개",
+    goodPairs: [
+      { name: "그릭요거트", why: "천혜향과 요거트는 상큼한 단맛과 단백질이 잘 어울립니다" }
+    ],
+    badPairs: [
+      { name: "당뇨 관리 중 과량", why: "당도가 높아 여러 개를 먹으면 혈당 부담이 커집니다" }
+    ],
+    dishes: [
+      { name: "천혜향청", tip: "설탕 양을 줄이면 냉장 보관 기간이 짧아져요" },
+      { name: "천혜향 주스", tip: "꿀·설탕 양을 줄이면 담백하게 마실 수 있어요" },
+      { name: "천혜향 샐러드", tip: "생으로 먹어 비타민 C 손실이 적어요" },
+      { name: "천혜향 젤리", tip: "먹기 좋은 크기로 나눠 보관해요" },
+      { name: "천혜향 에이드", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "campbellgrape", name: "캠벨포도", en: "Campbell Early Grape", emoji: "🍇", category: "과일", season: "여름·가을",
+    summary: "새콤달콤 보랏빛 포도 — 껍질에 레스베라트롤이 풍부",
+    per100g: { kcal: 60, carbs: 15.0, protein: 0.6, fat: 0.2, fiber: 1.0 },
+    micros: [
+      { name: "레스베라트롤", amount: "풍부", unit: "" },
+      { name: "칼륨", amount: "170", unit: "mg" },
+      { name: "비타민 K", amount: "10", unit: "µg" }
+    ],
+    tags: ["항산화", "혈압", "피부"],
+    benefits: "캠벨포도는 알이 굵고 새콤달콤해 여름·초가을에 즐기는 포도입니다. 껍질의 레스베라트롤과 안토시아닌이 항산화와 혈관 건강에 도움을 주고, 칼륨이 들어 있습니다.",
+    cautions: "포도당·과당이 많아 한 송이를 한 번에 다 먹으면 혈당이 오릅니다. 당뇨 관리 중이면 한 번에 10~15알로 나누고, 껍질째 먹을 때는 흐르는 물에 잘 씻으세요.",
+    daily: "하루 10~15알(약 100g)",
+    goodPairs: [
+      { name: "치즈", why: "포도와 치즈는 달콤함과 짭짤함이 잘 어울리는 조합입니다" }
+    ],
+    badPairs: [
+      { name: "당뇨 관리 중 과량", why: "당분이 많아 과량 섭취 시 혈당이 급상승할 수 있습니다" }
+    ],
+    dishes: [
+      { name: "캠벨포도 주스", tip: "꿀·설탕 양을 줄이면 담백하게 마실 수 있어요" },
+      { name: "캠벨포도 잼", tip: "설탕 양을 줄이면 냉장 보관 기간이 짧아져요" },
+      { name: "캠벨포도 젤리", tip: "먹기 좋은 크기로 나눠 보관해요" },
+      { name: "캠벨포도 샐러드", tip: "올리브유를 쓰면 지용성 영양 흡수 ↑" },
+      { name: "캠벨포도 화채", tip: "레스베라트롤을 음료로 간편하게 챙겨요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "geobong", name: "거봉", en: "Geobong Grape", emoji: "🍇", category: "과일", season: "가을",
+    summary: "큼직한 씨 있는 포도 — 알이 크고 달짝지근해 가을 간식으로",
+    per100g: { kcal: 62, carbs: 15.5, protein: 0.7, fat: 0.2, fiber: 1.1 },
+    micros: [
+      { name: "레스베라트롤", amount: "풍부", unit: "" },
+      { name: "칼륨", amount: "180", unit: "mg" },
+      { name: "비타민 C", amount: "4", unit: "mg" }
+    ],
+    tags: ["항산화", "피부", "혈압"],
+    benefits: "거봉은 알이 크고 탱글한 대립종 포도로 달짝지근한 맛이 좋습니다. 껍질의 레스베라트롤과 칼륨이 항산화·혈압 관리에 도움을 줍니다.",
+    cautions: "씨가 있어 어린아이·삼킴 장애가 있는 사람은 주의가 필요합니다. 당분이 많아 당뇨 관리 중에는 10~15알로 양을 제한하고, 흐르는 물에 씻어 물기를 털어 드세요.",
+    daily: "하루 10~15알(약 100g)",
+    goodPairs: [
+      { name: "아몬드", why: "거봉과 견과를 함께 먹으면 포만감이 오래갑니다" }
+    ],
+    badPairs: [
+      { name: "당뇨 관리 중 과량", why: "당분이 많아 과량 섭취 시 혈당이 급상승할 수 있습니다" }
+    ],
+    dishes: [
+      { name: "거봉 주스", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" },
+      { name: "거봉 샐러드", tip: "드레싱은 먹기 직전에 뿌려야 아삭해요" },
+      { name: "거봉 젤리", tip: "먹기 좋은 크기로 나눠 보관해요" },
+      { name: "거봉 요거트볼", tip: "꿀은 1작은술만 넣어 단맛을 살펴요" },
+      { name: "거봉 화채", tip: "레스베라트롤을 음료로 간편하게 챙겨요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "starfruit", name: "스타프루트", en: "Starfruit", emoji: "🍋", category: "과일", season: "겨울·봄",
+    summary: "별 모양 단면의 열대 과일 — 새콤달콤하고 식이섬유가 많아요",
+    per100g: { kcal: 31, carbs: 6.7, protein: 1.0, fat: 0.3, fiber: 2.8 },
+    micros: [
+      { name: "비타민 C", amount: "34", unit: "mg" },
+      { name: "식이섬유", amount: "2.8", unit: "g" },
+      { name: "칼륨", amount: "130", unit: "mg" }
+    ],
+    tags: ["면역", "장건강", "항산화"],
+    benefits: "스타프루트는 별 모양 단면이 예쁜 열대 과일로 새콤달콤하고 식이섬유와 비타민 C가 들어 있어 장 건강과 면역에 도움을 줍니다. 얇게 썰어 샐러드·화채로 즐깁니다.",
+    cautions: "옥살산이 들어 있어 신장 결석 병력이나 신장 질환이 있는 사람은 섭취를 피하는 것이 안전합니다. 껍질의 갈색 날카로운 모서리는 다듬어 내고, 잘 익은 노란 것을 골라 드세요.",
+    daily: "하루 1/2~1개",
+    goodPairs: [
+      { name: "그릭요거트", why: "스타프루트 슬라이스를 요거트 위에 올려 상큼하게 즐깁니다" }
+    ],
+    badPairs: [
+      { name: "신장질환 시 과량", why: "옥살산이 있어 신장 질환이 있으면 섭취를 피하는 것이 안전합니다" }
+    ],
+    dishes: [
+      { name: "스타프루트 샐러드", tip: "생으로 먹어 비타민 C 손실이 적어요" },
+      { name: "스타프루트 주스", tip: "꿀·설탕 양을 줄이면 담백하게 마실 수 있어요" },
+      { name: "스타프루트 젤리", tip: "당을 줄이고 비타민 C을 챙기는 간식이에요" },
+      { name: "스타프루트 에이드", tip: "비타민 C을 음료로 간편하게 챙겨요" },
+      { name: "스타프루트 화채", tip: "꿀·설탕 양을 줄이면 담백하게 마실 수 있어요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "raisin", name: "건포도", en: "Raisin", emoji: "🍇", category: "과일", season: "사계절",
+    summary: "말린 포도 — 철분·칼륨이 농축된 달콤한 간식·베이킹 재료",
+    per100g: { kcal: 300, carbs: 79.0, protein: 3.1, fat: 0.5, fiber: 3.7 },
+    micros: [
+      { name: "칼륨", amount: "750", unit: "mg" },
+      { name: "철", amount: "1.9", unit: "mg" },
+      { name: "식이섬유", amount: "3.7", unit: "g" }
+    ],
+    tags: ["혈압", "장건강", "피로회복"],
+    benefits: "건포도는 포도를 말려 철분과 칼륨, 식이섬유가 농축된 간식으로, 철분과 칼륨이 빈혈·혈압 관리에 도움을 줍니다. 베이킹·샐러드·요거트 토핑으로 잘 어울립니다.",
+    cautions: "당분이 농축되어 있어 한 줌을 넘게 먹으면 혈당이 오르기 쉬우니 하루 1~2큰술로 제한합니다. 치아에 달라붙을 수 있어 먹은 뒤 물을 마시거나 양치하는 것이 좋습니다.",
+    daily: "하루 1~2큰술(약 15~30g)",
+    goodPairs: [
+      { name: "아몬드", why: "건포도와 아몬드를 함께 먹으면 단맛과 불포화지방·포만감을 함께 챙깁니다" }
+    ],
+    badPairs: [
+      { name: "당뇨 관리 중 과량", why: "당분이 농축되어 있어 과량 섭취 시 혈당이 급상승할 수 있습니다" }
+    ],
+    dishes: [
+      { name: "건포도 쿠키", tip: "당을 줄이고 칼륨을 챙기는 간식이에요" },
+      { name: "건포도 오트밀", tip: "간은 싱겁게 해야 영양을 살려요" },
+      { name: "건포도 요거트볼", tip: "요거트와 함께 칼륨을 챙기는 한 그릇" },
+      { name: "건포도 샐러드", tip: "생으로 먹어 칼륨 손실이 적어요" },
+      { name: "건포도 잼", tip: "설탕 양을 줄이면 냉장 보관 기간이 짧아져요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "date", name: "대추야자", en: "Medjool Date", emoji: "🌴", category: "과일", season: "사계절",
+    summary: "중동의 달콤한 열매 — 식이섬유·칼륨이 풍부해 천연 단맛 간식",
+    per100g: { kcal: 280, carbs: 75.0, protein: 2.0, fat: 0.4, fiber: 8.0 },
+    micros: [
+      { name: "칼륨", amount: "650", unit: "mg" },
+      { name: "식이섬유", amount: "8.0", unit: "g" },
+      { name: "마그네슘", amount: "50", unit: "mg" }
+    ],
+    tags: ["장건강", "혈압", "피로회복"],
+    benefits: "대추야자는 캐러멜 같은 천연 단맛이 있어 설탕 대신 간식·스무디·에너지볼에 쓰이며, 식이섬유와 칼륨, 마그네슘이 장 건강과 혈압 관리에 도움을 줍니다.",
+    cautions: "당분이 많아 하루 1~2개로 제한하고, 당뇨 관리 중이면 특히 양을 조절하세요. 씨가 있으므로 쪼개 씨를 제거해 먹고, 표면이 끈적하거나 곰팡이가 보이면 버립니다.",
+    daily: "하루 1~2개",
+    goodPairs: [
+      { name: "우유", why: "대추야자 밀크스무디로 천연 단맛과 단백질을 함께 챙깁니다" }
+    ],
+    badPairs: [
+      { name: "당뇨 관리 중 과량", why: "당분이 많아 과량 섭취 시 혈당이 급상승할 수 있습니다" }
+    ],
+    dishes: [
+      { name: "대추야자 스무디", tip: "꿀·설탕 양을 줄이면 담백하게 마실 수 있어요" },
+      { name: "대추야자 에너지볼", tip: "당을 줄이고 칼륨을 챙기는 간식이에요" },
+      { name: "대추야자 쿠키", tip: "당을 줄이고 칼륨을 챙기는 간식이에요" },
+      { name: "대추야자 요거트볼", tip: "요거트와 함께 칼륨을 챙기는 한 그릇" },
+      { name: "대추야자 밀크", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "blackcurrant", name: "블랙커런트", en: "Blackcurrant", emoji: "🫐", category: "과일", season: "여름",
+    summary: "비타민 C가 레몬의 3배인 베리 — 새콤하고 진한 보랏빛 열매",
+    per100g: { kcal: 63, carbs: 15.4, protein: 1.4, fat: 0.4, fiber: 4.3 },
+    micros: [
+      { name: "비타민 C", amount: "180", unit: "mg" },
+      { name: "안토시아닌", amount: "풍부", unit: "" },
+      { name: "칼륨", amount: "320", unit: "mg" }
+    ],
+    tags: ["항산화", "면역", "눈건강"],
+    benefits: "블랙커런트는 비타민 C가 100g당 180mg 안팎으로 매우 풍부하고 안토시아닌이 들어 있어 항산화와 면역·눈 건강에 도움을 줍니다. 새콤한 맛으로 잼·주스·요거트에 잘 어울립니다.",
+    cautions: "신맛이 강해 공복에 많이 먹지 않도록 하고, 알레르기가 있으면 피하세요. 잼·주스로 만들 때 설탕을 많이 넣으면 당분 섭취가 늘어나니 양을 조절합니다.",
+    daily: "하루 30~50g",
+    goodPairs: [
+      { name: "그릭요거트", why: "블랙커런트와 요거트로 항산화 성분과 단백질을 함께 챙깁니다" }
+    ],
+    badPairs: [
+      { name: "위산 과다 시 공복 과량", why: "신맛이 강해 빈속에 많이 먹으면 속이 쓰릴 수 있습니다" }
+    ],
+    dishes: [
+      { name: "블랙커런트 잼", tip: "설탕 양을 줄이면 냉장 보관 기간이 짧아져요" },
+      { name: "블랙커런트 주스", tip: "꿀·설탕 양을 줄이면 담백하게 마실 수 있어요" },
+      { name: "블랙커런트 요거트볼", tip: "꿀은 1작은술만 넣어 단맛을 살펴요" },
+      { name: "블랙커런트 스무디", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" },
+      { name: "블랙커런트 타르트", tip: "먹기 좋은 크기로 나눠 보관해요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "acai", name: "아사이베리", en: "Acai Berry", emoji: "🫐", category: "과일", season: "사계절",
+    summary: "아마존의 보랏빛 베리 — 안토시아닌과 좋은 지방이 들어 있는 슈퍼푸드",
+    per100g: { kcal: 70, carbs: 4.0, protein: 1.0, fat: 5.0, fiber: 3.0 },
+    micros: [
+      { name: "안토시아닌", amount: "풍부", unit: "" },
+      { name: "칼슘", amount: "60", unit: "mg" },
+      { name: "비타민 E", amount: "2.0", unit: "mg" }
+    ],
+    tags: ["항산화", "피부", "혈압"],
+    benefits: "아사이베리는 진한 보랏빛 안토시아닌과 불포화지방, 식이섬유가 들어 있어 항산화와 피부·혈관 건강에 도움을 줄 수 있습니다. 냉동 퓨레·분말로 스무디볼에 주로 씁니다.",
+    cautions: "주로 가공·냉동 제품으로 유통되므로 당이 첨가된 제품은 영양표시를 확인해 양을 조절합니다. 생과는 위생상 드물고, 알레르기 반응이 있으면 섭취를 멈추세요.",
+    daily: "하루 30~50g(퓨레 기준)",
+    goodPairs: [
+      { name: "바나나", why: "아사이베리 스무디볼에 바나나를 더하면 단맛과 포만감이 좋아집니다" }
+    ],
+    badPairs: [
+      { name: "당이 첨가된 제품 과량", why: "설탕을 더한 퓨레·분말은 당분 섭취가 늘어날 수 있습니다" }
+    ],
+    dishes: [
+      { name: "아사이베리 스무디", tip: "안토시아닌을 음료로 간편하게 챙겨요" },
+      { name: "아사이베리 요거트볼", tip: "꿀은 1작은술만 넣어 단맛을 살펴요" },
+      { name: "아사이베리 샐러드", tip: "올리브유를 쓰면 지용성 영양 흡수 ↑" },
+      { name: "아사이베리 젤리", tip: "당을 줄이고 안토시아닌을 챙기는 간식이에요" },
+      { name: "아사이베리 쿠키", tip: "먹기 좋은 크기로 나눠 보관해요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "mangosteen", name: "망고스틴", en: "Mangosteen", emoji: "🟣", category: "과일", season: "여름",
+    summary: "보랏빛 껍질의 열대 여왕 — 하얀 속살이 새콤달콤한 과일",
+    per100g: { kcal: 73, carbs: 18.0, protein: 0.4, fat: 0.6, fiber: 1.8 },
+    micros: [
+      { name: "잔톤", amount: "풍부", unit: "" },
+      { name: "비타민 C", amount: "6", unit: "mg" },
+      { name: "칼륨", amount: "200", unit: "mg" }
+    ],
+    tags: ["항산화", "장건강", "피부"],
+    benefits: "망고스틴은 보랏빛 껍질 안의 하얀 속살이 새콤달콤하고 부드러운 열대 과일입니다. 잔톤 등 항산화 성분과 식이섬유가 장 건강과 산화 스트레스 방어에 도움을 줄 수 있습니다.",
+    cautions: "껍질이 두꺼워 속살만 먹으며, 껍질·씨 주변의 떫은 부분은 먹지 않습니다. 열대 과일은 시원하게 보관하고, 처음 먹는 경우 소량부터 시작해 알레르기 반응을 살피세요.",
+    daily: "하루 1~2개",
+    goodPairs: [
+      { name: "그릭요거트", why: "망고스틴을 요거트에 올리면 상큼하고 부드러운 디저트가 됩니다" }
+    ],
+    badPairs: [
+      { name: "과량 섭취", why: "처음 먹는 열대 과일은 소량부터 시작해 알레르기 반응을 살피세요" }
+    ],
+    dishes: [
+      { name: "망고스틴 샐러드", tip: "올리브유를 쓰면 지용성 영양 흡수 ↑" },
+      { name: "망고스틴 주스", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" },
+      { name: "망고스틴 젤리", tip: "오븐 온도는 예열한 뒤 넣어야 잘 구워져요" },
+      { name: "망고스틴 요거트볼", tip: "요거트와 함께 잔톤을 챙기는 한 그릇" },
+      { name: "망고스틴 타르트", tip: "오븐 온도는 예열한 뒤 넣어야 잘 구워져요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "meoru", name: "머루", en: "Wild Grape", emoji: "🍇", category: "과일", season: "가을",
+    summary: "산에서 나는 작은 야생 포도 — 진한 색과 새콤한 맛이 특징",
+    per100g: { kcal: 58, carbs: 14.0, protein: 0.7, fat: 0.3, fiber: 1.5 },
+    micros: [
+      { name: "안토시아닌", amount: "풍부", unit: "" },
+      { name: "칼륨", amount: "180", unit: "mg" },
+      { name: "비타민 C", amount: "5", unit: "mg" }
+    ],
+    tags: ["항산화", "혈압", "피부"],
+    benefits: "머루는 산에서 자라는 작은 야생 포도로 진한 보랏빛 안토시아닌이 풍부해 항산화와 혈관 건강에 도움을 줍니다. 새콤한 맛으로 생으로 먹거나 주스·잼·화채로 즐깁니다.",
+    cautions: "씨가 크고 신맛이 있어 위가 약한 사람은 양을 조절합니다. 덜 익은 것은 떫으므로 충분히 익은 것을 고르고, 흐르는 물에 씻어 물기를 털어 드세요.",
+    daily: "하루 10~15알(약 100g)",
+    goodPairs: [
+      { name: "치즈", why: "머루와 치즈는 새콤함과 고소함이 잘 어울립니다" }
+    ],
+    badPairs: [
+      { name: "당뇨 관리 중 과량", why: "당분이 있어 과량 섭취 시 혈당이 오를 수 있습니다" }
+    ],
+    dishes: [
+      { name: "머루 주스", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" },
+      { name: "머루 잼", tip: "소독한 병에 담아야 오래 보관할 수 있어요" },
+      { name: "머루 샐러드", tip: "올리브유를 쓰면 지용성 영양 흡수 ↑" },
+      { name: "머루 젤리", tip: "당을 줄이고 안토시아닌을 챙기는 간식이에요" },
+      { name: "머루 화채", tip: "꿀·설탕 양을 줄이면 담백하게 마실 수 있어요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "bokbunja", name: "복분자", en: "Korean Black Raspberry", emoji: "🫐", category: "과일", season: "여름",
+    summary: "붉은빛 산딸기 — 안토시아닌이 풍부해 항산화·간 건강에 쓰이는 열매",
+    per100g: { kcal: 55, carbs: 12.0, protein: 1.2, fat: 0.5, fiber: 3.0 },
+    micros: [
+      { name: "안토시아닌", amount: "풍부", unit: "" },
+      { name: "비타민 C", amount: "25", unit: "mg" },
+      { name: "칼륨", amount: "200", unit: "mg" }
+    ],
+    tags: ["항산화", "간건강", "피부"],
+    benefits: "복분자는 붉은빛 안토시아닌과 항산화 성분이 풍부해 간 건강과 피부·항산화에 도움을 줄 수 있는 베리입니다. 새콤달콤해 생으로 먹거나 요거트·청·주스로 즐깁니다.",
+    cautions: "신맛과 떫은맛이 있으므로 공복에 많이 먹지 말고, 잼·청으로 만들 때 설탕을 많이 넣지 않도록 합니다. 복분자주 같은 술은 과량 섭취를 피하고, 임신 중에는 전문가와 상의하세요.",
+    daily: "하루 30~50g",
+    goodPairs: [
+      { name: "그릭요거트", why: "복분자와 요거트로 항산화 성분과 단백질을 함께 챙깁니다" }
+    ],
+    badPairs: [
+      { name: "위산 과다 시 공복 과량", why: "신맛이 강해 빈속에 많이 먹으면 속이 쓰릴 수 있습니다" }
+    ],
+    dishes: [
+      { name: "복분자 주스", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" },
+      { name: "복분자 잼", tip: "레몬즙을 넣으면 색과 맛이 선명해져요" },
+      { name: "복분자 요거트볼", tip: "요거트와 함께 안토시아닌을 챙기는 한 그릇" },
+      { name: "복분자 젤리", tip: "먹기 좋은 크기로 나눠 보관해요" },
+      { name: "복분자 스무디", tip: "안토시아닌을 음료로 간편하게 챙겨요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "mulberry", name: "오디", en: "Mulberry", emoji: "🫐", category: "과일", season: "봄·초여름",
+    summary: "뽕나무 열매 — 진한 보랏빛과 새콤달콤한 맛, 안토시아닌이 풍부",
+    per100g: { kcal: 50, carbs: 11.5, protein: 1.4, fat: 0.4, fiber: 2.5 },
+    micros: [
+      { name: "안토시아닌", amount: "풍부", unit: "" },
+      { name: "비타민 C", amount: "20", unit: "mg" },
+      { name: "칼륨", amount: "230", unit: "mg" }
+    ],
+    tags: ["항산화", "눈건강", "혈압"],
+    benefits: "오디는 뽕나무의 열매로 진한 보랏빛 안토시아닌과 비타민 C가 들어 있어 항산화와 눈·혈관 건강에 도움을 줍니다. 새콤달콤해 생으로 먹거나 요거트·잼·주스로 즐깁니다.",
+    cautions: "물러지기 쉬워 사 온 날 바로 먹거나 냉장 보관하고, 씻을 때는 먹기 직전에 가볍게 헹굽니다. 당분이 있어 당뇨 관리 중이면 한 줌 이내로 조절하세요.",
+    daily: "하루 30~50g",
+    goodPairs: [
+      { name: "그릭요거트", why: "오디를 요거트에 올리면 항산화 성분과 단백질을 함께 챙깁니다" }
+    ],
+    badPairs: [
+      { name: "당뇨 관리 중 과량", why: "당분이 있어 과량 섭취 시 혈당이 오를 수 있습니다" }
+    ],
+    dishes: [
+      { name: "오디 주스", tip: "안토시아닌을 음료로 간편하게 챙겨요" },
+      { name: "오디 잼", tip: "설탕 양을 줄이면 냉장 보관 기간이 짧아져요" },
+      { name: "오디 요거트볼", tip: "꿀은 1작은술만 넣어 단맛을 살펴요" },
+      { name: "오디 스무디", tip: "안토시아닌을 음료로 간편하게 챙겨요" },
+      { name: "오디 샐러드", tip: "드레싱은 먹기 직전에 뿌려야 아삭해요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+  /* ---------------- 견과·곡류 (45) ---------------- */
   {
     id: "almond", name: "아몬드", en: "Almond", emoji: "🥜", category: "견과·곡류", season: "가을",
     summary: "비타민 E와 마그네슘이 풍부한 견과류 대표주자",
@@ -2650,14 +5227,17 @@ const FOODS = [
     dishes: [
       { name: "아몬드 밀크", tip: "불린 아몬드를 갈아 마그네슘·비타민 E" },
       { name: "아몬드 샐러드 토핑", tip: "잘게 부숴 요거트·샐러드에 뿌려" },
-      { name: "아몬드 멸치볶음", tip: "멸치와 함께 볶아 칼슘·마그네슘 보충" }
+      { name: "아몬드 멸치볶음", tip: "멸치와 함께 볶아 칼슘·마그네슘 보충" },
+      { name: "아몬드 쿠키", tip: "당을 줄이고 비타민 E을 챙기는 간식이에요" },
+      { name: "아몬드 강정", tip: "오븐 온도는 예열한 뒤 넣어야 잘 구워져요" }
     ],
     source: "USDA FoodData Central(SR28) · 캘리포니아 아몬드 협회"
   },
+
   {
     id: "walnut", name: "호두", en: "Walnut", emoji: "🥜", category: "견과·곡류", season: "가을",
     summary: "식물성 오메가3(ALA)가 풍부한 뇌·심혈관 건강 견과",
-    per100g: { kcal: 688, carbs: 7.9, protein: 15.5, fat: 72.0, fiber: 6.7 },
+    per100g: { kcal: 688, carbs: 7.9, protein: 15.5, fat: 72, fiber: 6.7 },
     micros: [
       { name: "오메가3(ALA)", amount: "11.5", unit: "g" },
       { name: "구리", amount: "1.17", unit: "mg" },
@@ -2676,10 +5256,13 @@ const FOODS = [
     dishes: [
       { name: "호두 강정", tip: "조청을 적게 묻혀 고소한 견과 간식" },
       { name: "호두 샐러드", tip: "시금치·호두·발사믹으로 ALA·항산화" },
-      { name: "호두 잔멸치볶음", tip: "멸치와 함께 볶아 칼슘·오메가3" }
+      { name: "호두 잔멸치볶음", tip: "멸치와 함께 볶아 칼슘·오메가3" },
+      { name: "호두 쿠키", tip: "당을 줄이고 오메가3(ALA)을 챙기는 간식이에요" },
+      { name: "호두밥", tip: "밥에 넣으면 오메가3(ALA)을 함께 챙길 수 있어요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · USDA FoodData Central"
   },
+
   {
     id: "oats", name: "귀리", en: "Oatmeal", emoji: "🌾", category: "견과·곡류", season: "연중(수입)",
     summary: "베타글루칸이 풍부해 콜레스테롤·혈당 관리에 좋은 통곡물",
@@ -2702,10 +5285,13 @@ const FOODS = [
     dishes: [
       { name: "오버나이트 오트", tip: "우유·요거트에 불려 아침 대용으로" },
       { name: "오트밀 포리지", tip: "끓여 베타글루칸·포만감 챙기기" },
-      { name: "귀리밥", tip: "쌀에 섞어 밥 지어 식이섬유 보충" }
+      { name: "귀리밥", tip: "쌀에 섞어 밥 지어 식이섬유 보충" },
+      { name: "귀리 쿠키", tip: "오븐 온도는 예열한 뒤 넣어야 잘 구워져요" },
+      { name: "귀리 스무디", tip: "꿀·설탕 양을 줄이면 담백하게 마실 수 있어요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · USDA FoodData Central"
   },
+
   {
     id: "brownrice", name: "현미", en: "Brown Rice", emoji: "🍚", category: "견과·곡류", season: "가을",
     summary: "껍질과 배아를 남긴 통곡물로 식이섬유·B1이 풍부",
@@ -2728,10 +5314,13 @@ const FOODS = [
     dishes: [
       { name: "현미밥", tip: "물에 불려 지어 식이섬유·마그네슘 보충" },
       { name: "현미영양밥", tip: "렌틸콩·버섯과 함께 단백질 보완" },
-      { name: "현미 누룽지", tip: "바삭하게 구워 간식·차로" }
+      { name: "현미 누룽지", tip: "바삭하게 구워 간식·차로" },
+      { name: "현미 볶음밥", tip: "간은 마지막에 간장으로만 살짝 해요" },
+      { name: "현미죽", tip: "간은 싱겁게 해야 영양을 살려요" }
     ],
     source: "USDA FoodData Central · 농촌진흥청 국가표준식품성분 DB"
   },
+
   {
     id: "blackbean", name: "검은콩", en: "Black Soybean", emoji: "🫘", category: "견과·곡류", season: "가을",
     summary: "껍질 안토시아닌과 식물성 단백질이 풍부한 서리태",
@@ -2754,14 +5343,17 @@ const FOODS = [
     dishes: [
       { name: "검은콩밥", tip: "쌀과 함께 밥 지어 안토시아닌 보충" },
       { name: "검은콩 조림", tip: "오래 조려 쫀득하게, 당은 적게" },
-      { name: "검은콩 두유", tip: "불려 갈아 두유처럼 마시기" }
+      { name: "검은콩 두유", tip: "불려 갈아 두유처럼 마시기" },
+      { name: "검은콩 국수", tip: "면은 삶은 뒤 찬물에 헹궈 아삭함을 살려요" },
+      { name: "검은콩 강정", tip: "먹기 좋은 크기로 나눠 보관해요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 (서리태 말린것, '14)"
   },
+
   {
     id: "chickpea", name: "병아리콩", en: "Chickpea", emoji: "🫘", category: "견과·곡류", season: "연중(수입)",
     summary: "엽산과 식이섬유가 풍부한 중동식 대표 콩",
-    per100g: { kcal: 364, carbs: 60.7, protein: 19.3, fat: 6.0, fiber: 17.4 },
+    per100g: { kcal: 364, carbs: 60.7, protein: 19.3, fat: 6, fiber: 17.4 },
     micros: [
       { name: "엽산", amount: "557", unit: "µg" },
       { name: "철", amount: "6.2", unit: "mg" },
@@ -2780,10 +5372,13 @@ const FOODS = [
     dishes: [
       { name: "병아리콩 샐러드", tip: "삶아 채소·올리브유와 함께" },
       { name: "병아리콩 커리", tip: "채소와 끓여 식물성 단백질 보충" },
-      { name: "후무스", tip: "참깨·레몬·올리브유와 갈아 딥으로" }
+      { name: "후무스", tip: "참깨·레몬·올리브유와 갈아 딥으로" },
+      { name: "병아리콩 스프", tip: "소금·후추는 마지막에 간을 맞춰요" },
+      { name: "병아리콩 볶음밥", tip: "채소를 듬뿍 넣으면 한 그릇 식사가 돼요" }
     ],
     source: "USDA FoodData Central"
   },
+
   {
     id: "tofu", name: "두부", en: "Tofu", emoji: "🍲", category: "견과·곡류", season: "연중",
     summary: "식물성 단백질과 칼슘이 풍부한 저열량 고단백 식품",
@@ -2806,10 +5401,13 @@ const FOODS = [
     dishes: [
       { name: "두부부침", tip: "팬에 노릇하게 구워 단백질 그대로" },
       { name: "두부 된장국", tip: "된장·채소와 함께 식물성 단백질" },
-      { name: "두부 스테이크", tip: "굽고 마늘·간장 소스로 부담 없이" }
+      { name: "두부 스테이크", tip: "굽고 마늘·간장 소스로 부담 없이" },
+      { name: "두부 김치찌개", tip: "채소를 넉넉히 넣으면 영양이 균형 잡혀요" },
+      { name: "두부 만두", tip: "남은 만두는 냉동 보관해 두고 삶아 먹어요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4('14)"
   },
+
   {
     id: "chiaseed", name: "치아씨드", en: "Chia Seeds", emoji: "⚫", category: "견과·곡류", season: "연중",
     summary: "식이섬유와 식물성 오메가3·칼슘이 뛰어난 작은 씨앗",
@@ -2832,10 +5430,13 @@ const FOODS = [
     dishes: [
       { name: "치아 푸딩", tip: "우유·두유에 불려 식이섬유·칼슘" },
       { name: "치아 요거트볼", tip: "요거트 위에 뿌려 오메가3 보충" },
-      { name: "치아 스무디", tip: "갈아 넣어 ALA·식이섬유" }
+      { name: "치아 스무디", tip: "갈아 넣어 ALA·식이섬유" },
+      { name: "치아씨드 잼", tip: "설탕 양을 줄이면 냉장 보관 기간이 짧아져요" },
+      { name: "치아씨드 쿠키", tip: "당을 줄이고 오메가3(ALA)을 챙기는 간식이에요" }
     ],
     source: "USDA FoodData Central · 농촌진흥청 국가표준식품성분 DB 10.4"
   },
+
   {
     id: "peanut", name: "땅콩", en: "Peanut", emoji: "🥜", category: "견과·곡류", season: "가을",
     summary: "단백질과 나이아신이 풍부한 견과(콩)류",
@@ -2858,10 +5459,13 @@ const FOODS = [
     dishes: [
       { name: "땅콩조림", tip: "물엿은 적게 볶아 고소한 반찬" },
       { name: "땅콩버터", tip: "살짝 볶아 갈아 무가당으로 만들어요" },
-      { name: "땅콩 샐러드", tip: "잘게 부숴 채소에 단백질·비타민 E" }
+      { name: "땅콩 샐러드", tip: "잘게 부숴 채소에 단백질·비타민 E" },
+      { name: "땅콩 쿠키", tip: "먹기 좋은 크기로 나눠 보관해요" },
+      { name: "땅콩 국수", tip: "나이아신을 면과 함께 한 그릇에 챙겨요" }
     ],
     source: "USDA FoodData Central"
   },
+
   {
     id: "sesame", name: "참깨", en: "Sesame Seeds", emoji: "🌾", category: "견과·곡류", season: "여름·가을",
     summary: "칼슘과 철분이 풍부한 고지방 씨앗",
@@ -2884,14 +5488,17 @@ const FOODS = [
     dishes: [
       { name: "참깨 소금", tip: "볶아 간 참깨+소금 소량으로" },
       { name: "깨강정", tip: "검은깨·참깨로 만든 칼슘 간식" },
-      { name: "오이 깨소금 무침", tip: "참깨를 갈아 칼슘·리그난 흡수 ↑" }
+      { name: "오이 깨소금 무침", tip: "참깨를 갈아 칼슘·리그난 흡수 ↑" },
+      { name: "참깨 라떼", tip: "칼슘을 음료로 간편하게 챙겨요" },
+      { name: "참깨 드레싱", tip: "칼슘이 들어간 소스로 샐러드·구이에 활용해요" }
     ],
     source: "USDA FoodData Central"
   },
+
   {
     id: "adlay", name: "율무", en: "Adlay (Job's tears)", emoji: "🌾", category: "견과·곡류", season: "연중",
     summary: "단백질·지방·비타민 B1과 루테인이 있는 예로부터의 약곡",
-    per100g: { kcal: 380, carbs: 67.6, protein: 15.0, fat: 5.3, fiber: 4.7 },
+    per100g: { kcal: 380, carbs: 67.6, protein: 15, fat: 5.3, fiber: 4.7 },
     micros: [
       { name: "마그네슘", amount: "161", unit: "mg" },
       { name: "망간", amount: "4.05", unit: "mg" },
@@ -2911,14 +5518,17 @@ const FOODS = [
     dishes: [
       { name: "율무밥", tip: "쌀에 10~20% 섞어 지어 식이섬유·마그네슘" },
       { name: "율무차", tip: "볶아 끓여 구수하게, 카페인 없이" },
-      { name: "율무죽", tip: "불려 끓여 소화 편한 아침 대용" }
+      { name: "율무죽", tip: "불려 끓여 소화 편한 아침 대용" },
+      { name: "율무 스프", tip: "소금·후추는 마지막에 간을 맞춰요" },
+      { name: "율무 강정", tip: "오븐 온도는 예열한 뒤 넣어야 잘 구워져요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · 농사로"
   },
+
   {
     id: "barley", name: "보리", en: "Barley", emoji: "🌾", category: "견과·곡류", season: "연중(수확 5~6월)",
     summary: "베타글루칸이 풍부한 국민 잡곡 — 식이섬유·혈당 관리에 도움",
-    per100g: { kcal: 334, carbs: 73.0, protein: 12.0, fat: 2.3, fiber: 17.9 },
+    per100g: { kcal: 334, carbs: 73, protein: 12, fat: 2.3, fiber: 17.9 },
     micros: [
       { name: "칼륨", amount: "452", unit: "mg" },
       { name: "철", amount: "3.6", unit: "mg" },
@@ -2938,10 +5548,13 @@ const FOODS = [
     dishes: [
       { name: "보리밥", tip: "쌀에 20~30% 섞어 지어 베타글루칸 보충" },
       { name: "보리 미역국", tip: "보리밥 말아 미역·채소와 함께" },
-      { name: "볶은 보리차", tip: "볶아 끓여 카페인 없이 수분 보충" }
+      { name: "볶은 보리차", tip: "볶아 끓여 카페인 없이 수분 보충" },
+      { name: "보리 비빔밥", tip: "고추장은 반 큰술만 넣어도 맛있어요" },
+      { name: "보리 식혜", tip: "칼륨을 음료로 간편하게 챙겨요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4"
   },
+
   {
     id: "redbean", name: "팥", en: "Red bean (adzuki)", emoji: "🫘", category: "견과·곡류", season: "연중(수확 10월)",
     summary: "철·칼륨·식이섬유가 많은 콩류 — 붓기와 변비에 도움",
@@ -2965,10 +5578,13 @@ const FOODS = [
     dishes: [
       { name: "팥밥", tip: "쌀에 팥을 섞어 지어 식이섬유·철 보충" },
       { name: "팥죽", tip: "불려 푹 끓여 설탕 대신 소량으로" },
-      { name: "팥 단호박 찜", tip: "단호박에 팥소를 넣어 간식으로" }
+      { name: "팥 단호박 찜", tip: "단호박에 팥소를 넣어 간식으로" },
+      { name: "팥빙수", tip: "먹기 좋은 크기로 나눠 보관해요" },
+      { name: "팥 찐빵", tip: "먹기 좋은 크기로 나눠 보관해요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · 제철농식품"
   },
+
   {
     id: "mungbean", name: "녹두", en: "Mung bean", emoji: "🫘", category: "견과·곡류", season: "연중",
     summary: "비타민 B군·엽산·철분과 해독 성분이 있는 녹색 콩",
@@ -2992,10 +5608,13 @@ const FOODS = [
     dishes: [
       { name: "녹두죽", tip: "불려 푹 끓여 담백하게, 설탕은 적게" },
       { name: "녹두 빈대떡", tip: "기름은 적게, 채소·고사리를 넣어" },
-      { name: "녹두밥", tip: "쌀과 섞어 지어 단백질·엽산 보충" }
+      { name: "녹두밥", tip: "쌀과 섞어 지어 단백질·엽산 보충" },
+      { name: "녹두전", tip: "부친 뒤 키친타월로 기름을 빼면 좋아요" },
+      { name: "녹두 숙주무침", tip: "데치는 시간을 짧게 해 영양소 손실을 줄여요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
   },
+
   {
     id: "pinenut", name: "잣", en: "Pine nut", emoji: "🫘", category: "견과·곡류", season: "가을~겨울",
     summary: "소나무 씨 — 마그네슘·아연·철과 불포화지방이 많은 견과",
@@ -3019,10 +5638,13 @@ const FOODS = [
     dishes: [
       { name: "잣 두부무침", tip: "갈아서 두부·채소에 무쳐 고소하게" },
       { name: "잣죽", tip: "불려 갈아 죽에 넣어 부드러운 영양식" },
-      { name: "잣 샐러드 토핑", tip: "살짝 볶아 채소 위에 뿌려" }
+      { name: "잣 샐러드 토핑", tip: "살짝 볶아 채소 위에 뿌려" },
+      { name: "잣 쿠키", tip: "오븐 온도는 예열한 뒤 넣어야 잘 구워져요" },
+      { name: "잣 강정", tip: "오븐 온도는 예열한 뒤 넣어야 잘 구워져요" }
     ],
     source: "USDA FoodData Central · 농촌진흥청 국가표준식품성분 DB"
   },
+
   {
     id: "cashew", name: "캐슈넛", en: "Cashew", emoji: "🥜", category: "견과·곡류", season: "연중(수확 3~5월)",
     summary: "고소하고 부드러운 견과 — 마그네슘·구리·아연이 풍부",
@@ -3046,10 +5668,13 @@ const FOODS = [
     dishes: [
       { name: "캐슈넛 브로콜리 볶음", tip: "살짝 볶은 캐슈넛을 채소와 함께" },
       { name: "캐슈넛 밀크", tip: "불려 갈아 두유처럼 마시기" },
-      { name: "캐슈넛 샐러드 토핑", tip: "잘게 부숴 요거트·샐러드에" }
+      { name: "캐슈넛 샐러드 토핑", tip: "잘게 부숴 요거트·샐러드에" },
+      { name: "캐슈넛 쿠키", tip: "먹기 좋은 크기로 나눠 보관해요" },
+      { name: "캐슈넛 커리", tip: "채소를 먼저 볶으면 단맛이 살아나요" }
     ],
     source: "USDA FoodData Central"
   },
+
   {
     id: "brazilnut", name: "브라질너트", en: "Brazil nut", emoji: "🥜", category: "견과·곡류", season: "연중",
     summary: "셀레늄이 압도적으로 많은 견과 — 하루 1~2알이면 충분",
@@ -3073,14 +5698,17 @@ const FOODS = [
     dishes: [
       { name: "브라질너트 스낵", tip: "하루 1~2알만 간단히 씹어 먹기" },
       { name: "브라질너트 요거트 토핑", tip: "잘게 부숴 요거트에 올려 셀레늄 보충" },
-      { name: "브라질너트 샐러드 토핑", tip: "살짝 다져 샐러드·채소 위에 올려요" }
+      { name: "브라질너트 샐러드 토핑", tip: "살짝 다져 샐러드·채소 위에 올려요" },
+      { name: "브라질너트 쿠키", tip: "먹기 좋은 크기로 나눠 보관해요" },
+      { name: "브라질너트 스무디", tip: "꿀·설탕 양을 줄이면 담백하게 마실 수 있어요" }
     ],
     source: "USDA FoodData Central · 식약처 식품영양성분 DB"
   },
+
   {
     id: "sunflowerseed", name: "해바라기씨", en: "Sunflower seed", emoji: "🌻", category: "견과·곡류", season: "가을",
     summary: "비타민 E와 불포화지방이 풍부한 씨앗 간식",
-    per100g: { kcal: 584, carbs: 20.0, protein: 20.8, fat: 51.5, fiber: 8.6 },
+    per100g: { kcal: 584, carbs: 20, protein: 20.8, fat: 51.5, fiber: 8.6 },
     micros: [
       { name: "비타민 E", amount: "35.2", unit: "mg" },
       { name: "마그네슘", amount: "325", unit: "mg" },
@@ -3100,14 +5728,17 @@ const FOODS = [
     dishes: [
       { name: "해바라기씨 오트밀 토핑", tip: "볶아 오트밀·요거트에 뿌려 비타민 E" },
       { name: "해바라기씨 샐러드", tip: "채소·드레싱에 견과처럼 토핑" },
-      { name: "해바라기씨 버터", tip: "갈아 무가당 스프레드로" }
+      { name: "해바라기씨 버터", tip: "갈아 무가당 스프레드로" },
+      { name: "해바라기씨 쿠키", tip: "당을 줄이고 비타민 E을 챙기는 간식이에요" },
+      { name: "해바라기씨 스프", tip: "소금·후추는 마지막에 간을 맞춰요" }
     ],
     source: "USDA FoodData Central"
   },
+
   {
     id: "whiterice", name: "백미", en: "White Rice", emoji: "🍚", category: "견과·곡류", season: "가을",
     summary: "소화가 잘 되는 대표 탄수화물 — 에너지원 쌀",
-    per100g: { kcal: 360, carbs: 79.0, protein: 6.6, fat: 0.8, fiber: 0.5 },
+    per100g: { kcal: 360, carbs: 79, protein: 6.6, fat: 0.8, fiber: 0.5 },
     micros: [
       { name: "탄수화물", amount: "79.0", unit: "g" },
       { name: "비타민 B1", amount: "0.1", unit: "mg" },
@@ -3127,10 +5758,13 @@ const FOODS = [
     dishes: [
       { name: "쌀밥", tip: "물만 잘 맞춰 지으면 윤기 있는 밥이 돼요" },
       { name: "누룽지", tip: "밥솥 바닥에 눌은 밥으로 만드는 구수한 누룽지" },
-      { name: "쌀죽", tip: "쌀을 불려 부드럽게 끓인 속 편한 쌀죽" }
+      { name: "쌀죽", tip: "쌀을 불려 부드럽게 끓인 속 편한 쌀죽" },
+      { name: "쌀 주먹밥", tip: "잡곡 비율을 조절하면 식감이 좋아져요" },
+      { name: "쌀 수제비", tip: "탄수화물을 면과 함께 한 그릇에 챙겨요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · USDA FoodData Central"
   },
+
   {
     id: "blackrice", name: "흑미", en: "Black Rice", emoji: "🍚", category: "견과·곡류", season: "가을",
     summary: "안토시아닌이 풍부한 검은 쌀",
@@ -3154,14 +5788,17 @@ const FOODS = [
     dishes: [
       { name: "흑미밥", tip: "백미와 섞어 지은 검은빛 밥" },
       { name: "흑미 주먹밥", tip: "흑미밥을 뭉쳐 만든 한입 주먹밥" },
-      { name: "흑미죽", tip: "흑미를 갈아 끓인 부드러운 죽" }
+      { name: "흑미죽", tip: "흑미를 갈아 끓인 부드러운 죽" },
+      { name: "흑미 볶음밥", tip: "채소를 듬뿍 넣으면 한 그릇 식사가 돼요" },
+      { name: "흑미 식혜", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · USDA FoodData Central"
   },
+
   {
     id: "glutinousrice", name: "찹쌀", en: "Glutinous Rice", emoji: "🍚", category: "견과·곡류", season: "가을",
     summary: "쫄깃한 식감이 좋은 끈기 있는 쌀",
-    per100g: { kcal: 356, carbs: 78.5, protein: 7.0, fat: 1.0, fiber: 0.6 },
+    per100g: { kcal: 356, carbs: 78.5, protein: 7, fat: 1, fiber: 0.6 },
     micros: [
       { name: "탄수화물", amount: "78.5", unit: "g" },
       { name: "인", amount: "100", unit: "mg" },
@@ -3181,14 +5818,17 @@ const FOODS = [
     dishes: [
       { name: "찹쌀밥", tip: "찹쌀을 불려 쫄깃하게 지은 찹쌀밥" },
       { name: "찹쌀떡", tip: "찹쌀을 쪄서 만드는 쫄깃한 떡" },
-      { name: "찹쌀죽", tip: "찹쌀을 갈아 끓인 쫄깃한 죽" }
+      { name: "찹쌀죽", tip: "찹쌀을 갈아 끓인 쫄깃한 죽" },
+      { name: "찹쌀 인절미", tip: "치는 시간이 길수록 더 쫄깃해져요" },
+      { name: "찹쌀 도넛", tip: "먹기 좋은 크기로 나눠 보관해요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · USDA FoodData Central"
   },
+
   {
     id: "sorghum", name: "수수", en: "Sorghum", emoji: "🌾", category: "견과·곡류", season: "가을",
     summary: "폴리페놀과 식이섬유가 풍부한 고대 곡물",
-    per100g: { kcal: 349, carbs: 72.0, protein: 10.4, fat: 3.1, fiber: 6.0 },
+    per100g: { kcal: 349, carbs: 72, protein: 10.4, fat: 3.1, fiber: 6 },
     micros: [
       { name: "식이섬유", amount: "6.0", unit: "g" },
       { name: "마그네슘", amount: "130", unit: "mg" },
@@ -3208,14 +5848,17 @@ const FOODS = [
     dishes: [
       { name: "수수밥", tip: "백미에 수수를 섞어 지은 잡곡밥" },
       { name: "수수부꾸미", tip: "수수 반죽을 부쳐 팥소를 넣은 전병" },
-      { name: "수수죽", tip: "수수를 갈아 끓인 고소한 죽" }
+      { name: "수수죽", tip: "수수를 갈아 끓인 고소한 죽" },
+      { name: "수수 팝콘", tip: "오븐 온도는 예열한 뒤 넣어야 잘 구워져요" },
+      { name: "수수 강정", tip: "오븐 온도는 예열한 뒤 넣어야 잘 구워져요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · USDA FoodData Central"
   },
+
   {
     id: "foxtailmillet", name: "조", en: "Foxtail Millet", emoji: "🌾", category: "견과·곡류", season: "가을",
     summary: "철분과 식이섬유가 풍부한 작은 알곡",
-    per100g: { kcal: 351, carbs: 73.0, protein: 10.5, fat: 3.0, fiber: 6.5 },
+    per100g: { kcal: 351, carbs: 73, protein: 10.5, fat: 3, fiber: 6.5 },
     micros: [
       { name: "식이섬유", amount: "6.5", unit: "g" },
       { name: "철", amount: "3.0", unit: "mg" },
@@ -3235,14 +5878,17 @@ const FOODS = [
     dishes: [
       { name: "조밥", tip: "조를 섞어 지은 고소한 잡곡밥" },
       { name: "조죽", tip: "조를 갈아 끓인 부드러운 죽" },
-      { name: "조 전병", tip: "조가루 반죽을 얇게 부친 전병" }
+      { name: "조 전병", tip: "조가루 반죽을 얇게 부친 전병" },
+      { name: "조 강정", tip: "당을 줄이고 식이섬유을 챙기는 간식이에요" },
+      { name: "조 차", tip: "꿀·설탕 양을 줄이면 담백하게 마실 수 있어요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · USDA FoodData Central"
   },
+
   {
     id: "buckwheat", name: "메밀", en: "Buckwheat", emoji: "🌾", category: "견과·곡류", season: "가을",
     summary: "루틴과 식이섬유가 풍부한 메밀",
-    per100g: { kcal: 343, carbs: 71.5, protein: 13.3, fat: 3.4, fiber: 10.0 },
+    per100g: { kcal: 343, carbs: 71.5, protein: 13.3, fat: 3.4, fiber: 10 },
     micros: [
       { name: "루틴", amount: "풍부", unit: "" },
       { name: "식이섬유", amount: "10.0", unit: "g" },
@@ -3262,14 +5908,17 @@ const FOODS = [
     dishes: [
       { name: "메밀국수", tip: "삶아서 간장 육수에 즐기는 메밀국수" },
       { name: "메밀전병", tip: "메밀 반죽에 채소를 넣어 부친 전병" },
-      { name: "메밀묵", tip: "메밀가루로 쫄깃하게 굳힌 묵" }
+      { name: "메밀묵", tip: "메밀가루로 쫄깃하게 굳힌 묵" },
+      { name: "메밀 비빔국수", tip: "면은 삶은 뒤 찬물에 헹궈 아삭함을 살려요" },
+      { name: "메밀 만두", tip: "만두소에 물기를 빼야 피가 질척하지 않아요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · USDA FoodData Central"
   },
+
   {
     id: "quinoa", name: "퀴노아", en: "Quinoa", emoji: "🌾", category: "견과·곡류", season: "연중(수입)",
     summary: "완전 단백질에 가까운 식이섬유 풍부 곡물",
-    per100g: { kcal: 368, carbs: 64.2, protein: 14.1, fat: 6.1, fiber: 7.0 },
+    per100g: { kcal: 368, carbs: 64.2, protein: 14.1, fat: 6.1, fiber: 7 },
     micros: [
       { name: "단백질", amount: "14.1", unit: "g" },
       { name: "식이섬유", amount: "7.0", unit: "g" },
@@ -3289,10 +5938,13 @@ const FOODS = [
     dishes: [
       { name: "퀴노아밥", tip: "백미에 퀴노아를 섞어 지은 밥" },
       { name: "퀴노아 샐러드", tip: "퀴노아와 채소로 만든 든든한 샐러드" },
-      { name: "퀴노아 스프", tip: "퀴노아와 채소를 넣어 끓인 든든한 스프" }
+      { name: "퀴노아 스프", tip: "퀴노아와 채소를 넣어 끓인 든든한 스프" },
+      { name: "퀴노아 볶음밥", tip: "식은밥을 쓰면 밥알이 뭉치지 않아요" },
+      { name: "퀴노아 리조또", tip: "면은 삶은 뒤 찬물에 헹궈 아삭함을 살려요" }
     ],
     source: "USDA FoodData Central"
   },
+
   {
     id: "lentil", name: "렌틸콩", en: "Lentil", emoji: "🫘", category: "견과·곡류", season: "연중(수입)",
     summary: "단백질과 철분이 풍부해 수프로 좋은 콩",
@@ -3316,14 +5968,17 @@ const FOODS = [
     dishes: [
       { name: "렌틸콩 수프", tip: "렌틸콩과 채소를 끓인 든든한 수프" },
       { name: "렌틸콩밥", tip: "렌틸콩을 섞어 지은 고소한 밥" },
-      { name: "렌틸콩 샐러드", tip: "삶은 렌틸콩과 채소를 버무린 샐러드" }
+      { name: "렌틸콩 샐러드", tip: "삶은 렌틸콩과 채소를 버무린 샐러드" },
+      { name: "렌틸콩 카레", tip: "밥 양을 줄이면 한 끼 부담이 적어요" },
+      { name: "렌틸콩전", tip: "초간장 대신 식초를 살짝 써도 맛있어요" }
     ],
     source: "USDA FoodData Central"
   },
+
   {
     id: "pea", name: "완두콩", en: "Pea", emoji: "🫘", category: "견과·곡류", season: "봄·여름",
     summary: "식이섬유와 단백질이 풍부한 마른 완두콩",
-    per100g: { kcal: 345, carbs: 62.4, protein: 22.0, fat: 2.0, fiber: 12.0 },
+    per100g: { kcal: 345, carbs: 62.4, protein: 22, fat: 2, fiber: 12 },
     micros: [
       { name: "단백질", amount: "22.0", unit: "g" },
       { name: "식이섬유", amount: "12.0", unit: "g" },
@@ -3343,10 +5998,13 @@ const FOODS = [
     dishes: [
       { name: "완두콩밥", tip: "불린 완두콩을 섞어 지은 밥" },
       { name: "완두콩 수프", tip: "완두콩을 끓여 만든 됨됨한 수프" },
-      { name: "완두콩 조림", tip: "간장·꿀로 조린 밥반찬" }
+      { name: "완두콩 조림", tip: "간장·꿀로 조린 밥반찬" },
+      { name: "완두콩 리조또", tip: "면수로 농도를 맞추면 소스가 잘 붙어요" },
+      { name: "완두콩 볶음밥", tip: "채소를 듬뿍 넣으면 한 그릇 식사가 돼요" }
     ],
     source: "USDA FoodData Central"
   },
+
   {
     id: "pistachio", name: "피스타치오", en: "Pistachio", emoji: "🥜", category: "견과·곡류", season: "가을",
     summary: "루테인과 단백질이 풍부한 견과",
@@ -3370,10 +6028,13 @@ const FOODS = [
     dishes: [
       { name: "피스타치오 볶음", tip: "팬에 살짝 볶아 고소하게 즐겨요" },
       { name: "피스타치오 요거트볼", tip: "피스타치오를 올린 고소한 요거트볼" },
-      { name: "피스타치오 쿠키", tip: "피스타치오를 넣어 구운 고소한 쿠키" }
+      { name: "피스타치오 쿠키", tip: "피스타치오를 넣어 구운 고소한 쿠키" },
+      { name: "피스타치오 아이스크림", tip: "오븐 온도는 예열한 뒤 넣어야 잘 구워져요" },
+      { name: "피스타치오 강정", tip: "당을 줄이고 루테인·제아잔틴을 챙기는 간식이에요" }
     ],
     source: "USDA FoodData Central"
   },
+
   {
     id: "macadamia", name: "마카다미아", en: "Macadamia", emoji: "🥜", category: "견과·곡류", season: "연중(수입)",
     summary: "단일불포화지방이 풍부한 고소한 견과",
@@ -3397,14 +6058,17 @@ const FOODS = [
     dishes: [
       { name: "마카다미아 구이", tip: "약불에 구워 고소함을 살린 구이" },
       { name: "마카다미아 요거트볼", tip: "마카다미아를 올린 요거트볼" },
-      { name: "마카다미아 쿠키", tip: "마카다미아를 넣어 바삭하게 구운 쿠키" }
+      { name: "마카다미아 쿠키", tip: "마카다미아를 넣어 바삭하게 구운 쿠키" },
+      { name: "마카다미아 강정", tip: "오븐 온도는 예열한 뒤 넣어야 잘 구워져요" },
+      { name: "마카다미아 밀크", tip: "단일불포화지방을 음료로 간편하게 챙겨요" }
     ],
     source: "USDA FoodData Central"
   },
+
   {
     id: "pecan", name: "피칸", en: "Pecan", emoji: "🥜", category: "견과·곡류", season: "가을",
     summary: "식이섬유와 아연이 풍부한 고소한 견과",
-    per100g: { kcal: 691, carbs: 13.9, protein: 9.2, fat: 72.0, fiber: 9.6 },
+    per100g: { kcal: 691, carbs: 13.9, protein: 9.2, fat: 72, fiber: 9.6 },
     micros: [
       { name: "식이섬유", amount: "9.6", unit: "g" },
       { name: "마그네슘", amount: "121", unit: "mg" },
@@ -3424,14 +6088,17 @@ const FOODS = [
     dishes: [
       { name: "피칸 볶음", tip: "약불에 볶아 고소함을 살린 피칸" },
       { name: "피칸 타르트", tip: "피칸을 올려 구운 달콤한 타르트" },
-      { name: "피칸 요거트볼", tip: "피칸을 올린 고소한 요거트볼" }
+      { name: "피칸 요거트볼", tip: "피칸을 올린 고소한 요거트볼" },
+      { name: "피칸 쿠키", tip: "오븐 온도는 예열한 뒤 넣어야 잘 구워져요" },
+      { name: "피칸 파이", tip: "당을 줄이고 식이섬유을 챙기는 간식이에요" }
     ],
     source: "USDA FoodData Central"
   },
+
   {
     id: "chestnut", name: "밤", en: "Chestnut", emoji: "🌰", category: "견과·곡류", season: "가을",
     summary: "포슬한 탄수화물과 비타민 C가 함께 든 알싸한 가을 간식",
-    per100g: { kcal: 153, carbs: 33.5, protein: 3.2, fat: 0.7, fiber: 6.0 },
+    per100g: { kcal: 153, carbs: 33.5, protein: 3.2, fat: 0.7, fiber: 6 },
     micros: [
       { name: "비타민 C", amount: "19.4", unit: "mg" },
       { name: "칼륨", amount: "442", unit: "mg" },
@@ -3451,11 +6118,419 @@ const FOODS = [
     dishes: [
       { name: "군밤", tip: "에어프라이어에 물을 살짝 뿌려 구운 간식" },
       { name: "밤조림", tip: "설탕·간장에 윤기 나게 조린 밤맛탕" },
-      { name: "밤밥", tip: "밤을 썰어 넣어 고소하게 지은 밥" }
+      { name: "밤밥", tip: "밤을 썰어 넣어 고소하게 지은 밥" },
+      { name: "밤죽", tip: "간은 싱겁게 해야 영양을 살려요" },
+      { name: "밤 라떼", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4('23) · 농식품올바로"
   },
-  /* ---------------- 단백질·해산물 (50) ---------------- */
+
+  {
+    id: "ginkgo", name: "은행", en: "Ginkgo Nut", emoji: "🥜", category: "견과·곡류", season: "가을",
+    summary: "노란 껍질의 가을 열매 — 구이·밥에 넣는 은은한 고소함의 견과",
+    per100g: { kcal: 180, carbs: 38.0, protein: 4.3, fat: 1.7, fiber: 1.5 },
+    micros: [
+      { name: "칼륨", amount: "510", unit: "mg" },
+      { name: "인", amount: "130", unit: "mg" },
+      { name: "비타민 B1", amount: "0.25", unit: "mg" }
+    ],
+    tags: ["혈압", "피로회복", "항산화"],
+    benefits: "은행은 고소한 맛과 쫄깃한 식감으로 구이·밥·꼬치에 넣는 가을 견과입니다. 탄수화물과 칼륨, 인이 들어 있어 간식·반찬으로 포만감을 주며 항산화 성분도 있습니다.",
+    cautions: "생은행에는 청산계 독성 성분이 있어 반드시 익혀 먹고 하루 5~10알로 제한합니다. 어린이는 소량이라도 피하고, 껍질을 벗길 때 가시가 있으므로 주의하세요.",
+    daily: "하루 5~10알(익힌 것)",
+    goodPairs: [
+      { name: "찹쌀", why: "은행밥·약밥에 은행을 더하면 고소함과 포만감이 살아납니다" }
+    ],
+    badPairs: [
+      { name: "생은행 과량", why: "생은행은 독성이 있어 반드시 익혀 소량만 먹어야 합니다" }
+    ],
+    dishes: [
+      { name: "은행 구이", tip: "센 불에 짧게 굽는 것이 육즙을 지켜요" },
+      { name: "은행밥", tip: "뜸을 10분 들이면 밥이 고슬고슬해요" },
+      { name: "은행 조림", tip: "물엿 대신 조청을 쓰면 은은한 단맛이 나요" },
+      { name: "은행 강정", tip: "먹기 좋은 크기로 나눠 보관해요" },
+      { name: "은행죽", tip: "저어 가며 끓이면 바닥이 눌지 않아요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "acorn", name: "도토리", en: "Acorn", emoji: "🥜", category: "견과·곡류", season: "가을",
+    summary: "참나무 열매 — 묵·전·수제비로 만드는 구수한 가을 견과",
+    per100g: { kcal: 126, carbs: 27.3, protein: 3.0, fat: 0.8, fiber: 3.0 },
+    micros: [
+      { name: "칼륨", amount: "330", unit: "mg" },
+      { name: "마그네슘", amount: "60", unit: "mg" },
+      { name: "탄닌", amount: "풍부", unit: "" }
+    ],
+    tags: ["장건강", "혈압", "항산화"],
+    benefits: "도토리는 탄닌을 우려낸 뒤 묵·전·수제비로 만들어 먹는 가을 견과입니다. 식이섬유와 칼륨이 장 건강과 혈압 관리에 도움을 주고, 묵은 열량이 낮아 부담이 적습니다.",
+    cautions: "생도토리는 탄닌이 많아 떫고 소화가 어려우므로 반드시 껍질을 벗겨 물에 우려낸 뒤 묵·가루로 가공해야 합니다. 묵은 수분이 많아 한 번에 많이 먹지 않도록 합니다.",
+    daily: "하루 묵 100~150g",
+    goodPairs: [
+      { name: "오이", why: "도토리묵무침에 오이를 더하면 아삭함과 수분을 보충합니다" }
+    ],
+    badPairs: [
+      { name: "우려내지 않은 생식", why: "탄닌이 많아 변비·복통을 일으킬 수 있으니 반드시 우려내 가공하세요" }
+    ],
+    dishes: [
+      { name: "도토리묵", tip: "굳힌 뒤 냉장에 두면 더 쫄깃해요" },
+      { name: "도토리 묵무침", tip: "양념장은 먹기 직전에 부어야 물이 안 생겨요" },
+      { name: "도토리전", tip: "부친 뒤 키친타월로 기름을 빼면 좋아요" },
+      { name: "도토리죽", tip: "저어 가며 끓이면 바닥이 눌지 않아요" },
+      { name: "도토리 수제비", tip: "칼륨을 면과 함께 한 그릇에 챙겨요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "seoritae", name: "서리태", en: "Seoritae Black Soybean", emoji: "🫘", category: "견과·곡류", season: "가을",
+    summary: "속이 파란 검은콩 — 안토시아닌·단백질이 풍부한 우리 콩",
+    per100g: { kcal: 400, carbs: 30.0, protein: 36.0, fat: 16.0, fiber: 10.0 },
+    micros: [
+      { name: "안토시아닌", amount: "풍부", unit: "" },
+      { name: "칼슘", amount: "200", unit: "mg" },
+      { name: "철", amount: "7.0", unit: "mg" }
+    ],
+    tags: ["항산화", "근육·뼈", "혈당", "장건강"],
+    benefits: "서리태는 속이 파란 검은콩으로 안토시아닌과 단백질, 칼슘이 풍부해 항산화와 뼈·근육 건강에 도움을 줍니다. 밥·조림·콩물로 먹으면 식이섬유와 포만감을 함께 챙길 수 있습니다.",
+    cautions: "콩은 소화가 덜 된 상태로 많이 먹으면 가스·복부 팽만이 생기므로 불려 삶아 먹고, 오래 씹습니다. 통풍이 있으면 푸린 함량을 고려해 양을 조절하고 충분한 물을 마시세요.",
+    daily: "하루 20~40g(삶은 것 기준)",
+    goodPairs: [
+      { name: "현미", why: "서리태밥으로 안토시아닌과 식이섬유를 함께 챙깁니다" }
+    ],
+    badPairs: [
+      { name: "통풍 시 과량", why: "푸린 함량이 있어 통풍 환자는 양을 조절하세요" }
+    ],
+    dishes: [
+      { name: "서리태밥", tip: "잡곡 비율을 조절하면 식감이 좋아져요" },
+      { name: "서리태 조림", tip: "국물을 졸일수록 윤기와 감칠맛이 살아나요" },
+      { name: "서리태 두유", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" },
+      { name: "서리태 콩국수", tip: "면수로 농도를 맞추면 소스가 잘 붙어요" },
+      { name: "서리태 강정", tip: "먹기 좋은 크기로 나눠 보관해요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "whitetae", name: "백태", en: "White Soybean", emoji: "🫘", category: "견과·곡류", season: "가을",
+    summary: "흰 콩 — 콩국수·된장·두부의 기본이 되는 단백질 콩",
+    per100g: { kcal: 370, carbs: 30.0, protein: 34.0, fat: 15.0, fiber: 9.0 },
+    micros: [
+      { name: "단백질", amount: "34", unit: "g" },
+      { name: "칼슘", amount: "210", unit: "mg" },
+      { name: "철", amount: "6.0", unit: "mg" }
+    ],
+    tags: ["근육·뼈", "장건강", "혈당"],
+    benefits: "백태는 콩국수·된장·두부의 원료가 되는 흰 콩으로 단백질과 칼슘, 식이섬유가 풍부합니다. 불려 삶으면 밥·조림·콩물로 단백질을 쉽게 챙길 수 있습니다.",
+    cautions: "콩은 불려 삶아 먹어야 소화가 편하고, 삶은 콩물은 빨리 상하므로 당일 먹습니다. 통풍 환자는 푸린 함량을 고려해 양을 조절하고, 콩 알레르기가 있으면 피하세요.",
+    daily: "하루 20~40g(삶은 것 기준)",
+    goodPairs: [
+      { name: "보리", why: "백태밥·콩국수로 식물성 단백질과 식이섬유를 함께 챙깁니다" }
+    ],
+    badPairs: [
+      { name: "통풍 시 과량", why: "푸린 함량이 있어 통풍 환자는 양을 조절하세요" }
+    ],
+    dishes: [
+      { name: "백태밥", tip: "뜸을 10분 들이면 밥이 고슬고슬해요" },
+      { name: "백태 조림", tip: "국물을 졸일수록 윤기와 감칠맛이 살아나요" },
+      { name: "백태 콩국수", tip: "면수로 농도를 맞추면 소스가 잘 붙어요" },
+      { name: "백태 두유", tip: "단백질을 음료로 간편하게 챙겨요" },
+      { name: "백태 장조림", tip: "국물을 졸일수록 윤기와 감칠맛이 살아나요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "swordbean", name: "작두콩", en: "Sword Bean", emoji: "🫘", category: "견과·곡류", season: "가을",
+    summary: "칼처럼 큰 콩 — 차·밥으로 목감기·부종 관리에 쓰이는 전통 콩",
+    per100g: { kcal: 330, carbs: 55.0, protein: 24.0, fat: 2.5, fiber: 15.0 },
+    micros: [
+      { name: "식이섬유", amount: "15", unit: "g" },
+      { name: "칼슘", amount: "150", unit: "mg" },
+      { name: "칼륨", amount: "1100", unit: "mg" }
+    ],
+    tags: ["장건강", "혈압", "근육·뼈"],
+    benefits: "작두콩은 납작하고 큰 콩으로 차·밥·조림에 쓰이며, 식이섬유와 칼륨, 식물성 단백질이 장 건강과 혈압 관리에 도움을 줍니다. 전통적으로 목의 불편감에 차로 우려 마시기도 합니다.",
+    cautions: "생작두콩에는 렉틴이 있어 반드시 충분히 익혀 먹고, 생으로 먹거나 차에 덜 익힌 콩을 쓰지 않습니다. 당뇨약을 복용 중이라면 혈당 변화를 살피며 소량부터 시작하세요.",
+    daily: "하루 10~20g(익혀서)",
+    goodPairs: [
+      { name: "다시마", why: "작두콩차에 다시마를 더하면 칼륨·식이섬유를 함께 챙깁니다" }
+    ],
+    badPairs: [
+      { name: "생식(렉틴)", why: "덜 익힌 작두콩은 렉틴으로 복통·구토를 일으킬 수 있으니 충분히 익히세요" }
+    ],
+    dishes: [
+      { name: "작두콩차", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" },
+      { name: "작두콩밥", tip: "잡곡 비율을 조절하면 식감이 좋아져요" },
+      { name: "작두콩 조림", tip: "물엿 대신 조청을 쓰면 은은한 단맛이 나요" },
+      { name: "작두콩 강정", tip: "먹기 좋은 크기로 나눠 보관해요" },
+      { name: "작두콩죽", tip: "소화가 편해 아플 때도 식이섬유을 챙기기 좋아요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "kidneybean", name: "강낭콩", en: "Kidney Bean", emoji: "🫘", category: "견과·곡류", season: "여름·가을",
+    summary: "콩팥 모양의 콩 — 밥·샐러드·스튜에 넣는 식이섬유 부자",
+    per100g: { kcal: 330, carbs: 60.0, protein: 22.0, fat: 1.5, fiber: 15.0 },
+    micros: [
+      { name: "식이섬유", amount: "15", unit: "g" },
+      { name: "철", amount: "6.0", unit: "mg" },
+      { name: "칼륨", amount: "1200", unit: "mg" }
+    ],
+    tags: ["장건강", "혈당", "근육·뼈"],
+    benefits: "강낭콩은 콩팥 모양의 콩으로 식이섬유와 식물성 단백질, 철분이 풍부해 밥·샐러드·스튜에 넣으면 포만감과 장 건강에 도움을 줍니다. 혈당 상승을 완만하게 하는 데도 쓰입니다.",
+    cautions: "생강낭콩에는 렉틴이 있어 반드시 불려 충분히 삶아 익혀야 합니다. 삶은 콩은 가스가 찰 수 있으니 한 번에 많이 먹지 말고, 통풍 환자는 푸린 함량을 고려해 양을 조절하세요.",
+    daily: "하루 20~40g(삶은 것 기준)",
+    goodPairs: [
+      { name: "현미", why: "강낭콩밥으로 식이섬유와 식물성 단백질을 함께 챙깁니다" }
+    ],
+    badPairs: [
+      { name: "생식(렉틴)", why: "덜 익힌 강낭콩은 렉틴 중독으로 구토·설사를 일으킬 수 있습니다" }
+    ],
+    dishes: [
+      { name: "강낭콩밥", tip: "뜸을 10분 들이면 밥이 고슬고슬해요" },
+      { name: "강낭콩 샐러드", tip: "드레싱은 먹기 직전에 뿌려야 아삭해요" },
+      { name: "강낭콩 조림", tip: "조려도 식이섬유은 남아 있어요. 짜지 않게 간을" },
+      { name: "강낭콩 수프", tip: "소금·후추는 마지막에 간을 맞춰요" },
+      { name: "강낭콩전", tip: "기름은 얇게, 반죽은 얇게 부쳐야 담백해요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "millet", name: "기장", en: "Proso Millet", emoji: "🌾", category: "견과·곡류", season: "가을",
+    summary: "작고 노란 알곡 — 밥·죽에 넣는 소화가 편한 잡곡",
+    per100g: { kcal: 350, carbs: 73.0, protein: 9.5, fat: 2.5, fiber: 3.5 },
+    micros: [
+      { name: "마그네슘", amount: "110", unit: "mg" },
+      { name: "인", amount: "270", unit: "mg" },
+      { name: "비타민 B1", amount: "0.4", unit: "mg" }
+    ],
+    tags: ["장건강", "혈압", "피로회복"],
+    benefits: "기장은 작고 노란 잡곡으로 밥·죽·차에 넣어 먹으며, 마그네슘과 인, 비타민 B1이 혈압·피로 회복에 도움을 줍니다. 식이섬유가 장 운동을 돕고 알칼리성 곡물로 소화가 편합니다.",
+    cautions: "기장은 찰기가 적어 밥에 넣을 때는 10~20% 정도로 섞어야 식감이 좋고, 너무 많이 넣으면 소화가 더딜 수 있습니다. 씻은 뒤 물에 30분 불리면 더 부드럽게 익습니다.",
+    daily: "하루 30~60g(밥·죽)",
+    goodPairs: [
+      { name: "단호박", why: "기장죽·밥에 단호박을 더하면 단맛과 베타카로틴을 보충합니다" }
+    ],
+    badPairs: [
+      { name: "과량 섭취", why: "한 번에 많이 먹으면 소화가 더디고 배가 더부룩할 수 있습니다" }
+    ],
+    dishes: [
+      { name: "기장밥", tip: "뜸을 10분 들이면 밥이 고슬고슬해요" },
+      { name: "기장죽", tip: "간은 싱겁게 해야 영양을 살려요" },
+      { name: "기장 차", tip: "마그네슘을 음료로 간편하게 챙겨요" },
+      { name: "기장 인절미", tip: "콩고물 대신 깨·견과를 묻혀도 좋아요" },
+      { name: "기장 강정", tip: "당을 줄이고 마그네슘을 챙기는 간식이에요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "flaxseed", name: "아마씨", en: "Flaxseed", emoji: "🌾", category: "견과·곡류", season: "가을",
+    summary: "오메가3와 리그난이 풍부한 씨앗 — 갈아서 요거트·오트밀에",
+    per100g: { kcal: 500, carbs: 29.0, protein: 18.0, fat: 36.0, fiber: 27.0 },
+    micros: [
+      { name: "오메가3(ALA)", amount: "20", unit: "g" },
+      { name: "리그난", amount: "풍부", unit: "" },
+      { name: "식이섬유", amount: "27", unit: "g" }
+    ],
+    tags: ["혈압", "항산화", "장건강"],
+    benefits: "아마씨는 식물성 오메가3(ALA)와 리그난, 식이섬유가 풍부한 씨앗입니다. 갈아서 요거트·오트밀·샐러드에 뿌리면 산화 지방 흡수와 장 건강에 도움을 줍니다.",
+    cautions: "통아마씨는 껍질 때문에 소화가 어려우니 반드시 곱게 갈아 먹고, 꼭 익혀 먹는 것이 안전합니다. 한 번에 많이 먹으면 변비·복통이 생길 수 있어 하루 1~2큰술로 제한하세요.",
+    daily: "하루 1~2큰술(갈은 것, 10~20g)",
+    goodPairs: [
+      { name: "그릭요거트", why: "아마씨 가루를 요거트에 뿌리면 오메가3와 단백질을 함께 챙깁니다" }
+    ],
+    badPairs: [
+      { name: "생씨앗 과량", why: "덜 익힌 아마씨를 많이 먹으면 소화 불편과 독성 우려가 있어 익혀 소량만 드세요" }
+    ],
+    dishes: [
+      { name: "아마씨 오트밀", tip: "저어 가며 끓이면 바닥이 눌지 않아요" },
+      { name: "아마씨 요거트볼", tip: "요거트와 함께 오메가3(ALA)을 챙기는 한 그릇" },
+      { name: "아마씨 쿠키", tip: "먹기 좋은 크기로 나눠 보관해요" },
+      { name: "아마씨 스무디", tip: "꿀·설탕 양을 줄이면 담백하게 마실 수 있어요" },
+      { name: "아마씨 샐러드", tip: "드레싱은 먹기 직전에 뿌려야 아삭해요" }
+    ],
+    source: "USDA FoodData Central · 농촌진흥청 국가표준식품성분 DB 10.4"
+  },
+
+  {
+    id: "hempseed", name: "햄프씨드", en: "Hemp Seed", emoji: "🌾", category: "견과·곡류", season: "사계절",
+    summary: "고소한 대마씨 — 단백질·마그네슘이 풍부한 슈퍼푸드 씨앗",
+    per100g: { kcal: 550, carbs: 8.0, protein: 31.0, fat: 45.0, fiber: 4.0 },
+    micros: [
+      { name: "단백질", amount: "31", unit: "g" },
+      { name: "마그네슘", amount: "590", unit: "mg" },
+      { name: "아연", amount: "8", unit: "mg" }
+    ],
+    tags: ["근육·뼈", "피부", "혈압"],
+    benefits: "햄프씨드는 단백질과 마그네슘, 아연이 풍부한 씨앗으로 견과류처럼 고소해 요거트·샐러드·스무디 토핑으로 먹습니다. 필수지방산이 들어 있어 피부와 혈관 건강에 도움을 줍니다.",
+    cautions: "열량이 높아 한 번에 많이 먹으면 칼로리 섭취가 늘어나므로 하루 1~2큰술로 제한합니다. 껍질째 먹으면 소화가 어려울 수 있어 껍질을 벗긴 햄프하트를 고르세요.",
+    daily: "하루 1~2큰술(15~30g)",
+    goodPairs: [
+      { name: "아보카도", why: "햄프씨드 샐러드에 아보카도를 더하면 좋은 지방과 단백질을 함께 챙깁니다" }
+    ],
+    badPairs: [
+      { name: "과량 섭취", why: "열량과 지방이 높아 한 번에 많이 먹으면 칼로리 부담이 커집니다" }
+    ],
+    dishes: [
+      { name: "햄프씨드 오트밀", tip: "간은 싱겁게 해야 영양을 살려요" },
+      { name: "햄프씨드 요거트볼", tip: "요거트와 함께 단백질을 챙기는 한 그릇" },
+      { name: "햄프씨드 에너지볼", tip: "당을 줄이고 단백질을 챙기는 간식이에요" },
+      { name: "햄프씨드 샐러드", tip: "생으로 먹어 단백질 손실이 적어요" },
+      { name: "햄프씨드 쿠키", tip: "먹기 좋은 크기로 나눠 보관해요" }
+    ],
+    source: "USDA FoodData Central · 농촌진흥청 국가표준식품성분 DB 10.4"
+  },
+
+  {
+    id: "pumpkinseed", name: "호박씨", en: "Pumpkin Seed", emoji: "🌻", category: "견과·곡류", season: "가을",
+    summary: "납작한 녹색 씨앗 — 아연·마그네슘이 풍부해 간식·토핑으로",
+    per100g: { kcal: 560, carbs: 11.0, protein: 30.0, fat: 45.0, fiber: 6.0 },
+    micros: [
+      { name: "마그네슘", amount: "550", unit: "mg" },
+      { name: "아연", amount: "7.5", unit: "mg" },
+      { name: "철", amount: "8.0", unit: "mg" }
+    ],
+    tags: ["근육·뼈", "면역", "수면·집중"],
+    benefits: "호박씨는 아연과 마그네슘, 철분이 풍부한 씨앗으로 볶아 간식으로 먹거나 샐러드·요거트 토핑으로 씁니다. 아연은 면역에, 마그네슘은 근육·수면 건강에 도움을 줍니다.",
+    cautions: "열량이 높아 한 줌을 넘지 않도록 하고, 짜게 볶은 제품은 나트륨을 확인하세요. 껍질이 질겨 소화가 어려우면 껍질을 벗긴 속을 드시고, 씹을 때 이가 약하면 갈아서 사용합니다.",
+    daily: "하루 1~2큰술(15~30g)",
+    goodPairs: [
+      { name: "그릭요거트", why: "호박씨를 요거트에 뿌리면 아연·마그네슘과 단백질을 함께 챙깁니다" }
+    ],
+    badPairs: [
+      { name: "과량 섭취", why: "열량이 높아 한 줌을 넘게 먹으면 칼로리 부담이 커집니다" }
+    ],
+    dishes: [
+      { name: "호박씨 강정", tip: "오븐 온도는 예열한 뒤 넣어야 잘 구워져요" },
+      { name: "호박씨 조림", tip: "물엿 대신 조청을 쓰면 은은한 단맛이 나요" },
+      { name: "호박씨 요거트볼", tip: "요거트와 함께 마그네슘을 챙기는 한 그릇" },
+      { name: "호박씨죽", tip: "간은 싱겁게 해야 영양을 살려요" },
+      { name: "호박씨 샐러드", tip: "드레싱은 먹기 직전에 뿌려야 아삭해요" }
+    ],
+    source: "USDA FoodData Central · 농촌진흥청 국가표준식품성분 DB 10.4"
+  },
+
+  {
+    id: "perillaseed", name: "들깨", en: "Perilla Seed", emoji: "🌾", category: "견과·곡류", season: "가을",
+    summary: "고소한 한국의 씨앗 — 오메가3·칼슘이 많아 죽·수제비·나물에",
+    per100g: { kcal: 560, carbs: 20.0, protein: 20.0, fat: 45.0, fiber: 20.0 },
+    micros: [
+      { name: "오메가3(ALA)", amount: "6", unit: "g" },
+      { name: "마그네슘", amount: "320", unit: "mg" },
+      { name: "칼슘", amount: "210", unit: "mg" }
+    ],
+    tags: ["항산화", "혈압", "피부", "수면·집중"],
+    benefits: "들깨는 고소한 향과 식물성 오메가3, 칼슘이 풍부한 씨앗으로 들깨탕·죽·수제비·나물 무침에 쓰입니다. 불포화지방이 혈압 관리와 피부·뇌 건강에 도움을 줍니다.",
+    cautions: "열량이 높아 가루·기름 형태로 넉넉히 먹으면 칼로리 섭취가 늘어나니 하루 1~2큰술로 조절합니다. 들깨가루는 산화되기 쉬워 밀봉해 냉장 보관하고, 알레르기가 있으면 피하세요.",
+    daily: "하루 1~2큰술(10~20g)",
+    goodPairs: [
+      { name: "두부", why: "들깨 두부탕·죽으로 오메가3와 단백질을 함께 챙깁니다" }
+    ],
+    badPairs: [
+      { name: "과량 섭취", why: "열량과 지방이 높아 과량 섭취 시 체중·소화에 부담이 됩니다" }
+    ],
+    dishes: [
+      { name: "들깨죽", tip: "저어 가며 끓이면 바닥이 눌지 않아요" },
+      { name: "들깨 수제비", tip: "면은 삶은 뒤 찬물에 헹궈 아삭함을 살려요" },
+      { name: "들깨탕", tip: "육수를 내면 감칠맛과 영양이 더해져요" },
+      { name: "들깨 드레싱", tip: "냉장 보관해 1주 안에 써요" },
+      { name: "들깨 강정", tip: "오븐 온도는 예열한 뒤 넣어야 잘 구워져요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "hazelnut", name: "헤이즐넛", en: "Hazelnut", emoji: "🥜", category: "견과·곡류", season: "가을",
+    summary: "고소하고 달콤한 견과 — 비타민 E가 풍부해 초콜릿·커피와 찰떡",
+    per100g: { kcal: 630, carbs: 17.0, protein: 15.0, fat: 61.0, fiber: 10.0 },
+    micros: [
+      { name: "비타민 E", amount: "15", unit: "mg" },
+      { name: "마그네슘", amount: "160", unit: "mg" },
+      { name: "구리", amount: "1.7", unit: "mg" }
+    ],
+    tags: ["항산화", "혈압", "피부"],
+    benefits: "헤이즐넛은 비타민 E와 불포화지방이 풍부한 견과로 고소하고 달콤해 생으로 먹거나 요거트·샐러드·디저트에 토핑으로 씁니다. 비타민 E가 항산화와 피부 건강에 도움을 줍니다.",
+    cautions: "열량이 높아 하루 한 줌(20~30g)을 넘지 않도록 합니다. 견과 알레르기가 있으면 피하고, 볶거나 간 제품은 산화될 수 있어 밀봉·냉장 보관하세요.",
+    daily: "하루 한 줌(20~30g)",
+    goodPairs: [
+      { name: "사과", why: "헤이즐넛과 사과를 함께 먹으면 식이섬유와 불포화지방의 포만감이 오래갑니다" }
+    ],
+    badPairs: [
+      { name: "견과 알레르기", why: "견과류 알레르기가 있으면 호두·땅콩과 교차 반응에 주의하세요" }
+    ],
+    dishes: [
+      { name: "헤이즐넛 쿠키", tip: "먹기 좋은 크기로 나눠 보관해요" },
+      { name: "헤이즐넛 스무디", tip: "비타민 E을 음료로 간편하게 챙겨요" },
+      { name: "헤이즐넛 강정", tip: "당을 줄이고 비타민 E을 챙기는 간식이에요" },
+      { name: "헤이즐넛 요거트볼", tip: "꿀은 1작은술만 넣어 단맛을 살펴요" },
+      { name: "헤이즐넛 샐러드", tip: "생으로 먹어 비타민 E 손실이 적어요" }
+    ],
+    source: "USDA FoodData Central · 농촌진흥청 국가표준식품성분 DB 10.4"
+  },
+
+  {
+    id: "glutinousbarley", name: "찰보리", en: "Glutinous Barley", emoji: "🌾", category: "견과·곡류", season: "봄·여름",
+    summary: "찰진 보리 — 밥·죽·보리밥에 넣는 식이섬유 풍부 잡곡",
+    per100g: { kcal: 350, carbs: 74.0, protein: 9.0, fat: 2.0, fiber: 9.0 },
+    micros: [
+      { name: "식이섬유", amount: "9", unit: "g" },
+      { name: "칼슘", amount: "35", unit: "mg" },
+      { name: "비타민 B1", amount: "0.3", unit: "mg" }
+    ],
+    tags: ["장건강", "혈당", "혈압"],
+    benefits: "찰보리는 찰기가 있어 밥에 섞으면 식감이 부드럽고, 식이섬유(베타글루칸)가 장 건강과 혈당·혈압 관리에 도움을 줍니다. 밥·죽·미역국에 넣어 부담 없이 먹을 수 있습니다.",
+    cautions: "보리는 소화가 더딜 수 있어 밥에 넣을 때는 20~30% 정도로 섞고, 물에 불려 사용하면 부드럽습니다. 소화기 질환이 있으면 양을 줄이고, 충분히 씹어 드세요.",
+    daily: "하루 30~60g(밥·죽)",
+    goodPairs: [
+      { name: "미역", why: "보리밥·보리 미역국으로 식이섬유와 미네랄을 함께 챙깁니다" }
+    ],
+    badPairs: [
+      { name: "과량 섭취", why: "식이섬유가 많아 한 번에 많이 먹으면 복부 팽만이 생길 수 있습니다" }
+    ],
+    dishes: [
+      { name: "찰보리밥", tip: "밥에 넣으면 식이섬유을 함께 챙길 수 있어요" },
+      { name: "찰보리죽", tip: "소화가 편해 아플 때도 식이섬유을 챙기기 좋아요" },
+      { name: "찰보리 차", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" },
+      { name: "찰보리 미역국", tip: "식이섬유이 국물에 우러나요. 간은 싱겁게" },
+      { name: "찰보리 샐러드", tip: "올리브유를 쓰면 지용성 영양 흡수 ↑" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "blacksesame", name: "흑참깨", en: "Black Sesame", emoji: "🌾", category: "견과·곡류", season: "가을",
+    summary: "검은 참깨 — 칼슘·철분이 풍부해 죽·밥·무침에 고소한 영양을",
+    per100g: { kcal: 570, carbs: 20.0, protein: 18.0, fat: 48.0, fiber: 11.0 },
+    micros: [
+      { name: "칼슘", amount: "950", unit: "mg" },
+      { name: "철", amount: "14", unit: "mg" },
+      { name: "세사민", amount: "풍부", unit: "" }
+    ],
+    tags: ["근육·뼈", "항산화", "피부"],
+    benefits: "흑참깨는 참깨보다 칼슘과 철분이 풍부하고 세사민 같은 항산화 성분이 들어 있어 뼈 건강과 항산화에 도움을 줍니다. 간 가루로 죽·밥·나물·드레싱에 고소함을 더합니다.",
+    cautions: "열량이 높아 가루를 많이 넣지 않도록 하루 1~2큰술로 제한하고, 통참깨는 껍질 때문에 소화가 어려우니 간 것을 사용합니다. 참깨 알레르기가 있으면 피하세요.",
+    daily: "하루 1~2큰술(10~20g)",
+    goodPairs: [
+      { name: "우유", why: "흑참깨 가루를 우유·두유에 타면 칼슘과 단백질을 함께 챙깁니다" }
+    ],
+    badPairs: [
+      { name: "과량 섭취", why: "열량과 지방이 높아 과량 섭취 시 칼로리 부담이 커집니다" }
+    ],
+    dishes: [
+      { name: "흑참깨죽", tip: "소화가 편해 아플 때도 칼슘을 챙기기 좋아요" },
+      { name: "흑참깨 라떼", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" },
+      { name: "흑참깨 드레싱", tip: "칼슘이 들어간 소스로 샐러드·구이에 활용해요" },
+      { name: "흑참깨 쿠키", tip: "오븐 온도는 예열한 뒤 넣어야 잘 구워져요" },
+      { name: "흑참깨 강정", tip: "먹기 좋은 크기로 나눠 보관해요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+  /* ---------------- 단백질·해산물 (103) ---------------- */
   {
     id: "egg", name: "달걀", en: "Egg", emoji: "🥚", category: "단백질·해산물", season: "연중",
     summary: "완전 단백질과 콜린·루테인이 든 가장 저렴한 영양 식품",
@@ -3478,14 +6553,17 @@ const FOODS = [
     dishes: [
       { name: "달걀찜", tip: "뭉근히 쪄 부드럽고 단백질 그대로" },
       { name: "달걀말이", tip: "채소를 넣어 말아 균형 잡힌 반찬" },
-      { name: "반숙 달걀", tip: "6~7분 삶아 노른자 영양과 식감 모두" }
+      { name: "반숙 달걀", tip: "6~7분 삶아 노른자 영양과 식감 모두" },
+      { name: "달걀 샌드위치", tip: "치즈·채소를 곁들이면 한 끼로 든든해요" },
+      { name: "달걀 볶음밥", tip: "간은 마지막에 간장으로만 살짝 해요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4('20) · USDA FoodData Central"
   },
+
   {
     id: "chickenbreast", name: "닭가슴살", en: "Chicken Breast", emoji: "🍗", category: "단백질·해산물", season: "연중",
     summary: "지방이 적고 단백질이 높아 다이어트·근력 운동에 인기",
-    per100g: { kcal: 106, carbs: 0, protein: 23.0, fat: 1.0, fiber: 0 },
+    per100g: { kcal: 106, carbs: 0, protein: 23, fat: 1, fiber: 0 },
     micros: [
       { name: "나이아신", amount: "약 9.6", unit: "mg" },
       { name: "비타민 B6", amount: "약 0.6", unit: "mg" },
@@ -3504,10 +6582,13 @@ const FOODS = [
     dishes: [
       { name: "닭가슴살 샐러드", tip: "삶아 찢어 채소·드레싱과 함께" },
       { name: "닭가슴살 스테이크", tip: "소금·허브에 재워 팬에 구워요" },
-      { name: "닭가슴살 채소죽", tip: "잘게 찢어 죽에 넣어 소화 편하게" }
+      { name: "닭가슴살 채소죽", tip: "잘게 찢어 죽에 넣어 소화 편하게" },
+      { name: "닭가슴살 구이", tip: "에어프라이어를 쓰면 기름을 크게 줄일 수 있어요" },
+      { name: "닭가슴살 카레", tip: "채소를 먼저 볶으면 단맛이 살아나요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4('15) · USDA FoodData Central"
   },
+
   {
     id: "salmon", name: "연어", en: "Salmon", emoji: "🐟", category: "단백질·해산물", season: "가을",
     summary: "EPA·DHA와 비타민 D가 풍부한 대표 오메가3 생선 (양식, 생것)",
@@ -3530,10 +6611,13 @@ const FOODS = [
     dishes: [
       { name: "연어구이", tip: "껍질째 굽되 연기는 피하고 살짝만" },
       { name: "연어 포케볼", tip: "현미밥·아보카도·채소와 함께" },
-      { name: "연어 스테이크", tip: "팬에 구워 레몬을 곁들여" }
+      { name: "연어 스테이크", tip: "팬에 구워 레몬을 곁들여" },
+      { name: "연어 샐러드", tip: "생으로 먹어 오메가3 손실이 적어요" },
+      { name: "연어 덮밥", tip: "채소를 함께 볶으면 영양이 더 풍부해요" }
     ],
     source: "USDA FoodData Central(Atlantic, farmed, raw) · 일본 식품표준성분표(八訂)"
   },
+
   {
     id: "mackerel", name: "고등어", en: "Mackerel", emoji: "🐟", category: "단백질·해산물", season: "가을·겨울",
     summary: "EPA·DHA와 비타민 B12·D가 풍부한 등푸른생선",
@@ -3556,10 +6640,13 @@ const FOODS = [
     dishes: [
       { name: "고등어구이", tip: "굽거나 에어프라이어로 기름을 빼요" },
       { name: "고등어 무조림", tip: "무와 조려 칼슘·DHA 보충" },
-      { name: "고등어 쌈밥", tip: "구운 살을 상추·깻잎에 싸 먹기" }
+      { name: "고등어 쌈밥", tip: "구운 살을 상추·깻잎에 싸 먹기" },
+      { name: "고등어 김치찌개", tip: "오메가3(EPA+DHA)을 함께 챙기는 보양 한 그릇이에요" },
+      { name: "고등어 덮밥", tip: "간장 양을 줄여도 양파 단맛이 살아나요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4(고등어, 생것)"
   },
+
   {
     id: "squid", name: "오징어", en: "Squid", emoji: "🦑", category: "단백질·해산물", season: "여름·가을",
     summary: "타우린이 풍부한 저지방 고단백 해산물",
@@ -3582,10 +6669,13 @@ const FOODS = [
     dishes: [
       { name: "오징어 숙회", tip: "1~2분만 데쳐 단백질·타우린 보존" },
       { name: "오징어볶음", tip: "채소와 볶아 매운 양념은 줄이기" },
-      { name: "오징어 무국", tip: "무와 함께 끓여 담백한 국으로" }
+      { name: "오징어 무국", tip: "무와 함께 끓여 담백한 국으로" },
+      { name: "오징어 튀김", tip: "기름 온도를 충분히 올려야 바삭해요" },
+      { name: "오징어 덮밥", tip: "채소를 함께 볶으면 영양이 더 풍부해요" }
     ],
     source: "식약처 식품영양성분 DB · 농촌진흥청 국가표준식품성분 DB 10.4"
   },
+
   {
     id: "shrimp", name: "새우", en: "Shrimp", emoji: "🦐", category: "단백질·해산물", season: "봄·가을",
     summary: "지방이 적고 단백질·셀레늄이 풍부한 해산물",
@@ -3608,14 +6698,17 @@ const FOODS = [
     dishes: [
       { name: "새우구이", tip: "껍질째 굽거나 데쳐 칼슘·단백질" },
       { name: "새우 채소볶음", tip: "아스파라거스·마늘과 함께 볶기" },
-      { name: "새우 달걀찜", tip: "달걀과 함께 쪄 부드러운 단백질 반찬" }
+      { name: "새우 달걀찜", tip: "달걀과 함께 쪄 부드러운 단백질 반찬" },
+      { name: "새우 튀김", tip: "키친타월에 올려 기름을 충분히 빼요" },
+      { name: "새우 볶음밥", tip: "채소를 듬뿍 넣으면 한 그릇 식사가 돼요" }
     ],
     source: "식약처 식품영양성분 DB · 농촌진흥청 국가표준식품성분 DB 10.4(흰다리새우, 생것)"
   },
+
   {
     id: "anchovy", name: "멸치", en: "Dried Anchovy", emoji: "🐟", category: "단백질·해산물", season: "봄·가을",
     summary: "칼슘과 단백질이 압도적으로 높은 국민 건어물",
-    per100g: { kcal: 310, carbs: 1.0, protein: 60.3, fat: 5.4, fiber: 0 },
+    per100g: { kcal: 310, carbs: 1, protein: 60.3, fat: 5.4, fiber: 0 },
     micros: [
       { name: "칼슘", amount: "1857", unit: "mg" },
       { name: "인", amount: "1564", unit: "mg" },
@@ -3634,10 +6727,13 @@ const FOODS = [
     dishes: [
       { name: "멸치볶음", tip: "설탕을 줄여 볶아 칼슘 반찬으로" },
       { name: "멸치 다시마 육수", tip: "무·양파와 끓여 맑은 국물로" },
-      { name: "멸치 아몬드 볶음", tip: "견과와 함께 칼슘·마그네슘 보충" }
+      { name: "멸치 아몬드 볶음", tip: "견과와 함께 칼슘·마그네슘 보충" },
+      { name: "멸치 튀김", tip: "에어프라이어로 하면 기름을 아낄 수 있어요" },
+      { name: "멸치밥", tip: "뜸을 10분 들이면 밥이 고슬고슬해요" }
     ],
     source: "표준수산물성분표 2023 · 농촌진흥청 국가표준식품성분 DB"
   },
+
   {
     id: "beef", name: "소고기 안심", en: "Beef Tenderloin", emoji: "🥩", category: "단백질·해산물", season: "연중",
     summary: "헴철과 고품질 단백질·B12가 풍부한 붉은 고기",
@@ -3660,10 +6756,13 @@ const FOODS = [
     dishes: [
       { name: "소고기 안심 스테이크", tip: "그릴에 구워 철·아연·단백질 보충" },
       { name: "소고기 장조림", tip: "국물은 싱겁게, 얇게 찢어 반찬으로" },
-      { name: "소고기 무국", tip: "무와 끓여 소화 편하고 단백질 보충" }
+      { name: "소고기 무국", tip: "무와 끓여 소화 편하고 단백질 보충" },
+      { name: "소고기 안심 구이", tip: "에어프라이어를 쓰면 기름을 크게 줄일 수 있어요" },
+      { name: "소고기 안심 덮밥", tip: "채소를 함께 볶으면 영양이 더 풍부해요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 (한우 1등급 안심, 생것 '23) · USDA FoodData Central"
   },
+
   {
     id: "seamustard", name: "미역", en: "Sea Mustard", emoji: "🌿", category: "단백질·해산물", season: "봄·여름",
     summary: "요오드·칼슘·알긴산이 풍부한 저열량 해조류",
@@ -3686,14 +6785,17 @@ const FOODS = [
     dishes: [
       { name: "미역국", tip: "소고기·멸치와 끓여 요오드·칼슘" },
       { name: "미역 초무침", tip: "데쳐 식초·오이와 새콤하게" },
-      { name: "미역 냉국", tip: "차게 끓여 수분·칼슘 보충" }
+      { name: "미역 냉국", tip: "차게 끓여 수분·칼슘 보충" },
+      { name: "미역 비빔밥", tip: "고추장은 반 큰술만 넣어도 맛있어요" },
+      { name: "미역 냉국수", tip: "면수로 농도를 맞추면 소스가 잘 붙어요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4(미역, 생것 '16)"
   },
+
   {
     id: "laver", name: "김", en: "Dried Laver", emoji: "🍙", category: "단백질·해산물", season: "겨울·봄",
     summary: "단백질·철분·요오드가 농축된 마른 해조류",
-    per100g: { kcal: 165, carbs: 40.3, protein: 38.6, fat: 1.7, fiber: 30.0 },
+    per100g: { kcal: 165, carbs: 40.3, protein: 38.6, fat: 1.7, fiber: 30 },
     micros: [
       { name: "철", amount: "17.6", unit: "mg" },
       { name: "칼슘", amount: "325", unit: "mg" },
@@ -3712,10 +6814,13 @@ const FOODS = [
     dishes: [
       { name: "김밥", tip: "밥 양은 줄이고 채소·달걀로 균형" },
       { name: "김부각", tip: "찹쌀풀 발라 말린 뒤 바삭하게 구워" },
-      { name: "김국수", tip: "잘게 부숴 국수에 토핑으로" }
+      { name: "김국수", tip: "잘게 부숴 국수에 토핑으로" },
+      { name: "김 주먹밥", tip: "밥에 넣으면 철을 함께 챙길 수 있어요" },
+      { name: "김 달걀말이", tip: "김발로 단단히 말아야 썰 때 풀리지 않아요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB(김, 말린것) · USDA FoodData Central"
   },
+
   {
     id: "oyster", name: "굴", en: "Oyster", emoji: "🦪", category: "단백질·해산물", season: "겨울~초봄",
     summary: "아연·철·타우린·비타민 B12가 풍부한 '바다의 우유'",
@@ -3739,14 +6844,17 @@ const FOODS = [
     dishes: [
       { name: "굴밥", tip: "씻은 굴을 밥 위에 올려 익혀 아연·철 보충" },
       { name: "굴무침", tip: "데쳐 식초·채소와 무쳐 부담 없이" },
-      { name: "굴 된장찌개", tip: "익혀 먹어 안전하고 단백질·아연 보충" }
+      { name: "굴 된장찌개", tip: "익혀 먹어 안전하고 단백질·아연 보충" },
+      { name: "굴 튀김", tip: "기름 온도를 충분히 올려야 바삭해요" },
+      { name: "굴전", tip: "기름은 얇게, 반죽은 얇게 부쳐야 담백해요" }
     ],
     source: "식약처 식품영양성분 DB · 표준수산물성분표(2023) · 국립수산과학원"
   },
+
   {
     id: "abalone", name: "전복", en: "Abalone", emoji: "🐚", category: "단백질·해산물", season: "가을~봄",
     summary: "저지방 고단백 — 타우린·철·칼슘과 비타민 B1이 있는 해산물",
-    per100g: { kcal: 91, carbs: 5.1, protein: 15.0, fat: 0.7, fiber: 0 },
+    per100g: { kcal: 91, carbs: 5.1, protein: 15, fat: 0.7, fiber: 0 },
     micros: [
       { name: "타우린", amount: "1391", unit: "mg" },
       { name: "철", amount: "2.4", unit: "mg" },
@@ -3766,10 +6874,13 @@ const FOODS = [
     dishes: [
       { name: "전복죽", tip: "잘게 썰어 참기름에 볶다가 끓여 소화 편하게" },
       { name: "전복 버터구이", tip: "얇게 썰어 살짝 구워 쫄깃하게" },
-      { name: "전복 숙회", tip: "데쳐 초간장에 담가 담백하게" }
+      { name: "전복 숙회", tip: "데쳐 초간장에 담가 담백하게" },
+      { name: "전복 볶음밥", tip: "간은 마지막에 간장으로만 살짝 해요" },
+      { name: "전복 파스타", tip: "면은 삶은 뒤 찬물에 헹궈 아삭함을 살려요" }
     ],
     source: "국립수산과학원 표준수산물성분표(2023) · 식약처 식품영양성분 DB"
   },
+
   {
     id: "octopus", name: "문어", en: "Octopus", emoji: "🐙", category: "단백질·해산물", season: "가을~겨울",
     summary: "저지방 고단백 — 타우린과 마그네슘·철이 있는 해산물",
@@ -3793,10 +6904,13 @@ const FOODS = [
     dishes: [
       { name: "문어 숙회", tip: "1~2분 데쳐 얇게 썰어 초간장에" },
       { name: "문어 연포탕", tip: "채소·멸치 육수에 끓여 담백하게" },
-      { name: "문어볶음", tip: "채소와 볶아 양념은 줄이기" }
+      { name: "문어볶음", tip: "채소와 볶아 양념은 줄이기" },
+      { name: "문어 샐러드", tip: "드레싱은 먹기 직전에 뿌려야 아삭해요" },
+      { name: "문어 덮밥", tip: "채소를 함께 볶으면 영양이 더 풍부해요" }
     ],
     source: "식약처 식품영양성분 DB · 국립수산과학원"
   },
+
   {
     id: "manilacl", name: "바지락", en: "Manila clam", emoji: "🐚", category: "단백질·해산물", season: "연중(봄~여름)",
     summary: "비타민 B12·철·타우린과 EPA·DHA가 풍부한 조개",
@@ -3820,10 +6934,13 @@ const FOODS = [
     dishes: [
       { name: "바지락 미역국", tip: "해감한 바지락과 미역으로 칼슘·철 보충" },
       { name: "바지락 칼국수", tip: "국물은 싱겁게, 채소 듬뿍" },
-      { name: "바지락무침", tip: "데쳐 양념을 적게 하여 담백하게" }
+      { name: "바지락무침", tip: "데쳐 양념을 적게 하여 담백하게" },
+      { name: "바지락 된장국", tip: "끓이면 될수록 구수한 맛이 깊어져요" },
+      { name: "바지락 파스타", tip: "비타민 B12을 면과 함께 한 그릇에 챙겨요" }
     ],
     source: "국립수산과학원 표준수산물성분표(2023) · 식약처 식품영양성분 DB"
   },
+
   {
     id: "porktenderloin", name: "돼지고기 안심", en: "Pork tenderloin", emoji: "🥩", category: "단백질·해산물", season: "연중",
     summary: "지방이 적고 단백질·비타민 B1이 풍부한 돼지고기 부위",
@@ -3847,14 +6964,17 @@ const FOODS = [
     dishes: [
       { name: "돼지 안심 스테이크", tip: "얇게 썰어 팬에 구워 부드럽게" },
       { name: "돼지 안심 채소말이", tip: "파프리카·버섯을 말아 구이" },
-      { name: "돼지 안심 버섯볶음", tip: "버섯·채소와 볶아 담백하게" }
+      { name: "돼지 안심 버섯볶음", tip: "버섯·채소와 볶아 담백하게" },
+      { name: "돼지 안심 돈까스", tip: "에어프라이어로 하면 기름을 아낄 수 있어요" },
+      { name: "돼지 안심 구이", tip: "센 불에 짧게 굽는 것이 육즙을 지켜요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4"
   },
+
   {
     id: "duck", name: "오리고기", en: "Duck meat", emoji: "🦆", category: "단백질·해산물", season: "연중",
     summary: "살코기 기준 단백질·철·나이아신이 풍부한 붉은살",
-    per100g: { kcal: 117, carbs: 0, protein: 21.0, fat: 3.1, fiber: 0 },
+    per100g: { kcal: 117, carbs: 0, protein: 21, fat: 3.1, fiber: 0 },
     micros: [
       { name: "철", amount: "2.6", unit: "mg" },
       { name: "나이아신", amount: "5.2", unit: "mg" },
@@ -3874,10 +6994,13 @@ const FOODS = [
     dishes: [
       { name: "오리 주물럭", tip: "배·양파를 갈아 넣어 부드럽게, 기름은 빼기" },
       { name: "오리 훈제 샐러드", tip: "얇게 썰어 채소와 곁들여 소스는 적게" },
-      { name: "오리 백숙", tip: "채소·마늘과 끓여 기름을 걷어내고" }
+      { name: "오리 백숙", tip: "채소·마늘과 끓여 기름을 걷어내고" },
+      { name: "오리 구이", tip: "기름을 적게 써서 철을 그대로 챙겨요" },
+      { name: "오리 볶음밥", tip: "간은 마지막에 간장으로만 살짝 해요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4"
   },
+
   {
     id: "soymilk", name: "두유", en: "Soy milk", emoji: "🥛", category: "단백질·해산물", season: "연중",
     summary: "콩을 갈아 만든 식물성 음료 — 단백질·칼슘과 이소플라본",
@@ -3901,10 +7024,13 @@ const FOODS = [
     dishes: [
       { name: "두유 스무디", tip: "바나나·견과와 갈아 칼슘·단백질" },
       { name: "두유 버섯 수프", tip: "우유 대신 두유로 담백하게" },
-      { name: "두유 요거트볼", tip: "무가당 두유에 과일·견과를 곁들여" }
+      { name: "두유 요거트볼", tip: "무가당 두유에 과일·견과를 곁들여" },
+      { name: "두유 라떼", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" },
+      { name: "두유 푸딩", tip: "오븐 온도는 예열한 뒤 넣어야 잘 구워져요" }
     ],
     source: "식약처 식품영양성분 DB · USDA FoodData Central"
   },
+
   {
     id: "saury", name: "꽁치", en: "Pacific saury", emoji: "🐟", category: "단백질·해산물", season: "가을~겨울",
     summary: "등푸른 생선 — 단백질·DHA·EPA가 풍부한 가을 제철 생선",
@@ -3928,10 +7054,13 @@ const FOODS = [
     dishes: [
       { name: "꽁치구이", tip: "굽거나 에어프라이어로 기름을 빼고 레몬 곁들임" },
       { name: "꽁치 무조림", tip: "무와 함께 조려 칼슘·DHA 보충" },
-      { name: "꽁치 통조림 샐러드", tip: "살을 발라 채소·식초에 무쳐" }
+      { name: "꽁치 통조림 샐러드", tip: "살을 발라 채소·식초에 무쳐" },
+      { name: "꽁치 김치찌개", tip: "나이아신을 함께 챙기는 보양 한 그릇이에요" },
+      { name: "꽁치 덮밥", tip: "채소를 함께 볶으면 영양이 더 풍부해요" }
     ],
     source: "국립수산과학원 표준수산물성분표(2023) · 식약처 식품영양성분 DB"
   },
+
   {
     id: "galchi", name: "갈치", en: "Cutlassfish", emoji: "🐟", category: "단백질·해산물", season: "가을·겨울",
     summary: "DHA·EPA와 단백질이 풍부한 가을·겨울 대표 생선",
@@ -3955,10 +7084,13 @@ const FOODS = [
     dishes: [
       { name: "갈치조림", tip: "무와 고추장 양념으로 비린내 없이 국물까지 맛있게" },
       { name: "갈치구이", tip: "소금 간 후 노릇하게 구워 담백하게 즐겨요" },
-      { name: "갈치튀김", tip: "튀김옷 입혀 바삭하게, 아이들 반찬으로 좋아요" }
+      { name: "갈치튀김", tip: "튀김옷 입혀 바삭하게, 아이들 반찬으로 좋아요" },
+      { name: "갈치 매운탕", tip: "채소를 넉넉히 넣으면 영양이 균형 잡혀요" },
+      { name: "갈치 덮밥", tip: "채소를 함께 볶으면 영양이 더 풍부해요" }
     ],
     source: "국립수산과학원 표준수산물성분표(2023) · 식약처 식품영양성분 DB"
   },
+
   {
     id: "samchi", name: "삼치", en: "Spanish Mackerel", emoji: "🐟", category: "단백질·해산물", season: "가을·겨울",
     summary: "DHA와 비타민 D가 풍부한 고단백 등푸른 생선",
@@ -3982,10 +7114,13 @@ const FOODS = [
     dishes: [
       { name: "삼치 소금구이", tip: "겉만 바삭하게 구워 기름기를 살려요" },
       { name: "삼치 무조림", tip: "무와 간장 양념으로 부드럽게 조려요" },
-      { name: "삼치 데리야키 구이", tip: "단짠 데리야키 소스로 밥반찬에 딱" }
+      { name: "삼치 데리야키 구이", tip: "단짠 데리야키 소스로 밥반찬에 딱" },
+      { name: "삼치 카레", tip: "카레가루는 불을 줄인 뒤 풀어야 뭉치지 않아요" },
+      { name: "삼치 덮밥", tip: "간장 양을 줄여도 양파 단맛이 살아나요" }
     ],
     source: "국립수산과학원 표준수산물성분표(2023) · 식약처 식품영양성분 DB"
   },
+
   {
     id: "jogi", name: "조기", en: "Yellow Croaker", emoji: "🐟", category: "단백질·해산물", season: "가을·봄",
     summary: "담백한 살과 부드러운 고소함이 어울리는 조기",
@@ -4009,10 +7144,13 @@ const FOODS = [
     dishes: [
       { name: "조기 소금구이", tip: "소금만 뿌려 담백하게 구워요" },
       { name: "조기 매운탕", tip: "고추장 국물로 칼칼하게 끓여요" },
-      { name: "조기 간장조림", tip: "간장·물엿으로 윤기 나게 조려요" }
+      { name: "조기 간장조림", tip: "간장·물엿으로 윤기 나게 조려요" },
+      { name: "조기 찜", tip: "김을 살짝 올려 뜨겁게 내면 맛있어요" },
+      { name: "조기 덮밥", tip: "채소를 함께 볶으면 영양이 더 풍부해요" }
     ],
     source: "국립수산과학원 표준수산물성분표(2023) · 식약처 식품영양성분 DB"
   },
+
   {
     id: "myeongtae", name: "명태", en: "Pollock", emoji: "🐟", category: "단백질·해산물", season: "겨울·봄",
     summary: "살이 부드럽고 지방이 적어 소화가 편한 흰살 생선",
@@ -4036,14 +7174,17 @@ const FOODS = [
     dishes: [
       { name: "명태 맑은탕", tip: "무와 대파로 시원하게 끓인 맑은탕" },
       { name: "명태 찜", tip: "고춧가루 양념으로 부드럽게 쪄요" },
-      { name: "명태 구이", tip: "버터 향으로 담백한 구이를 즐겨요" }
+      { name: "명태 구이", tip: "버터 향으로 담백한 구이를 즐겨요" },
+      { name: "명태 매운탕", tip: "단백질을 함께 챙기는 보양 한 그릇이에요" },
+      { name: "명태 조림", tip: "국물을 졸일수록 윤기와 감칠맛이 살아나요" }
     ],
     source: "국립수산과학원 표준수산물성분표(2023) · 식약처 식품영양성분 DB"
   },
+
   {
     id: "gwangeo", name: "광어", en: "Flatfish", emoji: "🐟", category: "단백질·해산물", season: "연중",
     summary: "쫄깃한 흰살과 낮은 지방, 담백한 맛의 광어",
-    per100g: { kcal: 84, carbs: 0, protein: 18.0, fat: 1.3, fiber: 0 },
+    per100g: { kcal: 84, carbs: 0, protein: 18, fat: 1.3, fiber: 0 },
     micros: [
       { name: "단백질", amount: "18.0", unit: "g" },
       { name: "칼륨", amount: "380", unit: "mg" },
@@ -4063,10 +7204,13 @@ const FOODS = [
     dishes: [
       { name: "광어 회무침", tip: "새콤달콤한 초고추장으로 버무려요" },
       { name: "광어 구이", tip: "소금·버터로 쫄깃한 살을 살려요" },
-      { name: "광어 매운탕", tip: "고춧가루와 무로 얼큰하게 끓여요" }
+      { name: "광어 매운탕", tip: "고춧가루와 무로 얼큰하게 끓여요" },
+      { name: "광어 튀김", tip: "기름 온도를 충분히 올려야 바삭해요" },
+      { name: "광어 샐러드", tip: "드레싱은 먹기 직전에 뿌려야 아삭해요" }
     ],
     source: "국립수산과학원 표준수산물성분표(2023) · 식약처 식품영양성분 DB"
   },
+
   {
     id: "ureok", name: "우럭", en: "Rockfish", emoji: "🐟", category: "단백질·해산물", season: "가을·겨울",
     summary: "쫄깃한 살과 담백한 국물이 좋은 우럭",
@@ -4090,10 +7234,13 @@ const FOODS = [
     dishes: [
       { name: "우럭 매운탕", tip: "칼칼한 국물로 시원하게 끓여요" },
       { name: "우럭 찜", tip: "된장 양념으로 담백하게 쪄요" },
-      { name: "우럭 구이", tip: "소금구이로 껍질까지 바삭하게" }
+      { name: "우럭 구이", tip: "소금구이로 껍질까지 바삭하게" },
+      { name: "우럭 카레", tip: "채소를 먼저 볶으면 단맛이 살아나요" },
+      { name: "우럭 조림", tip: "국물을 졸일수록 윤기와 감칠맛이 살아나요" }
     ],
     source: "국립수산과학원 표준수산물성분표(2023) · 식약처 식품영양성분 DB"
   },
+
   {
     id: "jangeo", name: "장어", en: "Eel", emoji: "🐟", category: "단백질·해산물", season: "여름",
     summary: "비타민 A·D와 오메가-3가 풍부한 기력 보양 생선",
@@ -4117,10 +7264,13 @@ const FOODS = [
     dishes: [
       { name: "장어 양념구이", tip: "달콤한 양념으로 겉을 바삭하게 구워요" },
       { name: "장어 덮밥", tip: "양념장에 밥을 비벼 든든한 한 그릇" },
-      { name: "장어 탕", tip: "맑은 국물에 장어를 넣어 보양식으로" }
+      { name: "장어 탕", tip: "맑은 국물에 장어를 넣어 보양식으로" },
+      { name: "장어 볶음밥", tip: "간은 마지막에 간장으로만 살짝 해요" },
+      { name: "장어 찜", tip: "김을 살짝 올려 뜨겁게 내면 맛있어요" }
     ],
     source: "국립수산과학원 표준수산물성분표(2023) · 식약처 식품영양성분 DB"
   },
+
   {
     id: "daegu", name: "대구", en: "Cod", emoji: "🐟", category: "단백질·해산물", season: "겨울·봄",
     summary: "살이 희고 담백해 국물 요리에 좋은 대구",
@@ -4144,10 +7294,13 @@ const FOODS = [
     dishes: [
       { name: "대구 지리탕", tip: "맑은 국물에 대구살을 부드럽게 끓여요" },
       { name: "대구 버터구이", tip: "버터와 레몬으로 고소하게 구워요" },
-      { name: "대구 스테이크", tip: "허브와 함께 팬에 구워 담백하게" }
+      { name: "대구 스테이크", tip: "허브와 함께 팬에 구워 담백하게" },
+      { name: "대구 매운탕", tip: "채소를 넉넉히 넣으면 영양이 균형 잡혀요" },
+      { name: "대구 찜", tip: "초고추장을 곁들이면 담백함이 살아나요" }
     ],
     source: "국립수산과학원 표준수산물성분표(2023) · 식약처 식품영양성분 DB"
   },
+
   {
     id: "gajami", name: "가자미", en: "Flounder", emoji: "🐟", category: "단백질·해산물", season: "겨울·봄",
     summary: "살이 얇고 담백해 구이로 좋은 가자미",
@@ -4171,14 +7324,17 @@ const FOODS = [
     dishes: [
       { name: "가자미 구이", tip: "얇게 썰어 노릇하게 굽는 담백한 구이" },
       { name: "가자미 조림", tip: "간장 양념으로 밥에 싸 먹기 좋게 조려요" },
-      { name: "가자미 튀김", tip: "가늘게 썰어 바삭하게 튀겨요" }
+      { name: "가자미 튀김", tip: "가늘게 썰어 바삭하게 튀겨요" },
+      { name: "가자미 카레", tip: "밥 양을 줄이면 한 끼 부담이 적어요" },
+      { name: "가자미 덮밥", tip: "국물이 자작할 때 불을 꺼야 밥이 불지 않아요" }
     ],
     source: "국립수산과학원 표준수산물성분표(2023) · 식약처 식품영양성분 DB"
   },
+
   {
     id: "agwi", name: "아귀", en: "Monkfish", emoji: "🐟", category: "단백질·해산물", season: "겨울·봄",
     summary: "쫄깃한 살과 담백한 맛으로 매운탕에 좋은 아귀",
-    per100g: { kcal: 78, carbs: 0, protein: 16.0, fat: 1.5, fiber: 0 },
+    per100g: { kcal: 78, carbs: 0, protein: 16, fat: 1.5, fiber: 0 },
     micros: [
       { name: "단백질", amount: "16.0", unit: "g" },
       { name: "비타민 B12", amount: "1.2", unit: "µg" },
@@ -4198,10 +7354,13 @@ const FOODS = [
     dishes: [
       { name: "아귀 매운탕", tip: "무와 미나리로 칼칼하고 시원하게" },
       { name: "아귀 찜", tip: "콩나물을 깔고 매콤하게 쪄요" },
-      { name: "아귀 튀김", tip: "매콤한 양념에 버무린 바삭한 튀김" }
+      { name: "아귀 튀김", tip: "매콤한 양념에 버무린 바삭한 튀김" },
+      { name: "아귀탕", tip: "육수를 내면 감칠맛과 영양이 더해져요" },
+      { name: "아귀 덮밥", tip: "채소를 함께 볶으면 영양이 더 풍부해요" }
     ],
     source: "국립수산과학원 표준수산물성분표(2023) · 식약처 식품영양성분 DB"
   },
+
   {
     id: "byeongeo", name: "병어", en: "Pomfret", emoji: "🐟", category: "단백질·해산물", season: "봄·가을",
     summary: "부드러운 살과 고소한 맛이 일품인 병어",
@@ -4225,10 +7384,13 @@ const FOODS = [
     dishes: [
       { name: "병어 구이", tip: "소금 간 후 고소하게 구워요" },
       { name: "병어 조림", tip: "간장 양념으로 부드럽게 조려요" },
-      { name: "병어 매운탕", tip: "고추장 국물로 칼칼하게 끓여요" }
+      { name: "병어 매운탕", tip: "고추장 국물로 칼칼하게 끓여요" },
+      { name: "병어 찜", tip: "김을 살짝 올려 뜨겁게 내면 맛있어요" },
+      { name: "병어 튀김", tip: "키친타월에 올려 기름을 충분히 빼요" }
     ],
     source: "국립수산과학원 표준수산물성분표(2023) · 식약처 식품영양성분 DB"
   },
+
   {
     id: "chamchi", name: "참치", en: "Tuna", emoji: "🐟", category: "단백질·해산물", season: "연중",
     summary: "고단백·저지방 생참치 — 셀레늄과 B12가 풍부",
@@ -4252,14 +7414,17 @@ const FOODS = [
     dishes: [
       { name: "참치 아보카도 덮밥", tip: "참치와 아보카도를 비벼 먹는 한 그릇" },
       { name: "참치 스테이크", tip: "겉만 살짝 구워 속은 촉촉하게" },
-      { name: "참치 샐러드", tip: "채소와 함께 가볍게 버무려요" }
+      { name: "참치 샐러드", tip: "채소와 함께 가볍게 버무려요" },
+      { name: "참치 파스타", tip: "단백질을 면과 함께 한 그릇에 챙겨요" },
+      { name: "참치 샌드위치", tip: "소스는 소량만 발라 담백하게" }
     ],
     source: "USDA FoodData Central · 국립수산과학원 표준수산물성분표(2023)"
   },
+
   {
     id: "imyeonsu", name: "임연수어", en: "Atka Mackerel", emoji: "🐟", category: "단백질·해산물", season: "가을·겨울",
     summary: "고소한 기름기와 담백한 살이 어울리는 임연수어",
-    per100g: { kcal: 116, carbs: 0, protein: 19.0, fat: 4.2, fiber: 0 },
+    per100g: { kcal: 116, carbs: 0, protein: 19, fat: 4.2, fiber: 0 },
     micros: [
       { name: "단백질", amount: "19.0", unit: "g" },
       { name: "비타민 D", amount: "4.5", unit: "µg" },
@@ -4279,10 +7444,13 @@ const FOODS = [
     dishes: [
       { name: "임연수어 구이", tip: "소금구이로 고소함을 살려요" },
       { name: "임연수어 조림", tip: "간장 양념에 무를 더해 조려요" },
-      { name: "임연수어 튀김", tip: "바삭한 튀김옷으로 아이 반찬에 좋아요" }
+      { name: "임연수어 튀김", tip: "바삭한 튀김옷으로 아이 반찬에 좋아요" },
+      { name: "임연수어 매운탕", tip: "국물 양을 조절하면 나트륨을 줄일 수 있어요" },
+      { name: "임연수어 덮밥", tip: "채소를 함께 볶으면 영양이 더 풍부해요" }
     ],
     source: "국립수산과학원 표준수산물성분표(2023) · 식약처 식품영양성분 DB"
   },
+
   {
     id: "songeo", name: "송어", en: "Trout", emoji: "🐟", category: "단백질·해산물", season: "봄·가을",
     summary: "오메가-3와 비타민 D가 풍부한 민물 송어",
@@ -4306,10 +7474,13 @@ const FOODS = [
     dishes: [
       { name: "송어 구이", tip: "소금·후추 간으로 담백하게 구워요" },
       { name: "송어 스테이크", tip: "버터와 허브로 고소하게 구워요" },
-      { name: "송어 포케", tip: "채소와 밥을 곁들인 가벼운 한 그릇" }
+      { name: "송어 포케", tip: "채소와 밥을 곁들인 가벼운 한 그릇" },
+      { name: "송어 샐러드", tip: "드레싱은 먹기 직전에 뿌려야 아삭해요" },
+      { name: "송어 튀김", tip: "키친타월에 올려 기름을 충분히 빼요" }
     ],
     source: "국립수산과학원 표준수산물성분표(2023) · 식약처 식품영양성분 DB"
   },
+
   {
     id: "bangeo", name: "방어", en: "Yellowtail", emoji: "🐟", category: "단백질·해산물", season: "겨울",
     summary: "기름진 살과 DHA가 풍부한 겨울 대표 생선",
@@ -4333,10 +7504,13 @@ const FOODS = [
     dishes: [
       { name: "방어 구이", tip: "소금구이로 기름진 살을 살려요" },
       { name: "방어 조림", tip: "간장 양념으로 밥에 어울리게 조려요" },
-      { name: "방어 샤브샤브", tip: "채소와 함께 끓여 담백하게 즐겨요" }
+      { name: "방어 샤브샤브", tip: "채소와 함께 끓여 담백하게 즐겨요" },
+      { name: "방어 찜", tip: "김을 살짝 올려 뜨겁게 내면 맛있어요" },
+      { name: "방어 덮밥", tip: "채소를 함께 볶으면 영양이 더 풍부해요" }
     ],
     source: "국립수산과학원 표준수산물성분표(2023) · 식약처 식품영양성분 DB"
   },
+
   {
     id: "jeoneo", name: "전어", en: "Gizzard Shad", emoji: "🐟", category: "단백질·해산물", season: "가을",
     summary: "가을 별미 — 뼈째 구워 칼슘과 DHA를 챙겨요",
@@ -4360,10 +7534,13 @@ const FOODS = [
     dishes: [
       { name: "전어 구이", tip: "뼈째 노릇하게 구워 칼슘을 챙겨요" },
       { name: "전어 조림", tip: "간장·고추장 양념으로 뼈까지 부드럽게 조려요" },
-      { name: "전어 튀김", tip: "바삭하게 튀겨 뼈까지 먹는 별미" }
+      { name: "전어 튀김", tip: "바삭하게 튀겨 뼈까지 먹는 별미" },
+      { name: "전어 매운탕", tip: "채소를 넉넉히 넣으면 영양이 균형 잡혀요" },
+      { name: "전어 덮밥", tip: "국물이 자작할 때 불을 꺼야 밥이 불지 않아요" }
     ],
     source: "국립수산과학원 표준수산물성분표(2023) · 식약처 식품영양성분 DB"
   },
+
   {
     id: "domi", name: "도미", en: "Sea Bream", emoji: "🐟", category: "단백질·해산물", season: "봄·가을",
     summary: "담백한 흰살과 타우린이 풍부한 도미",
@@ -4387,14 +7564,17 @@ const FOODS = [
     dishes: [
       { name: "도미 구이", tip: "소금구이로 담백하게 구워요" },
       { name: "도미 매운탕", tip: "칼칼한 국물로 시원하게 끓여요" },
-      { name: "도미 찜", tip: "된장 양념으로 부드럽게 쪄요" }
+      { name: "도미 찜", tip: "된장 양념으로 부드럽게 쪄요" },
+      { name: "도미 조림", tip: "물엿 대신 조청을 쓰면 은은한 단맛이 나요" },
+      { name: "도미 덮밥", tip: "국물이 자작할 때 불을 꺼야 밥이 불지 않아요" }
     ],
     source: "국립수산과학원 표준수산물성분표(2023) · 식약처 식품영양성분 DB"
   },
+
   {
     id: "nakji", name: "낙지", en: "Small Octopus", emoji: "🐙", category: "단백질·해산물", season: "연중",
     summary: "타우린과 단백질이 풍부한 쫄깃한 낙지",
-    per100g: { kcal: 54, carbs: 2.0, protein: 11.7, fat: 0.6, fiber: 0 },
+    per100g: { kcal: 54, carbs: 2, protein: 11.7, fat: 0.6, fiber: 0 },
     micros: [
       { name: "단백질", amount: "11.7", unit: "g" },
       { name: "타우린", amount: "180", unit: "mg" },
@@ -4414,10 +7594,13 @@ const FOODS = [
     dishes: [
       { name: "낙지 볶음", tip: "매콤한 고추장 양념으로 쫄깃하게 볶아요" },
       { name: "낙지 연포탕", tip: "맑은 국물에 낙지와 채소를 넣어 시원하게" },
-      { name: "낙지 탕탕이", tip: "삶은 낙지를 매콤한 초장에 찍어 먹어요" }
+      { name: "낙지 탕탕이", tip: "삶은 낙지를 매콤한 초장에 찍어 먹어요" },
+      { name: "낙지 덮밥", tip: "국물이 자작할 때 불을 꺼야 밥이 불지 않아요" },
+      { name: "낙지 찜", tip: "충분히 쪄야 속까지 부드럽고 안전해요" }
     ],
     source: "국립수산과학원 표준수산물성분표(2023) · 식약처 식품영양성분 DB"
   },
+
   {
     id: "jukkumi", name: "주꾸미", en: "Webfoot Octopus", emoji: "🐙", category: "단백질·해산물", season: "봄·가을",
     summary: "봄철 별미 — 쫄깃한 살과 타우린이 풍부한 주꾸미",
@@ -4441,14 +7624,17 @@ const FOODS = [
     dishes: [
       { name: "주꾸미 볶음", tip: "매콤달콤한 양념으로 쫄깃하게 볶아요" },
       { name: "주꾸미 숙회", tip: "끓는 물에 살짝 데쳐 초장에 찍어요" },
-      { name: "주꾸미 샤브샤브", tip: "담백한 육수에 채소와 함께 끓여요" }
+      { name: "주꾸미 샤브샤브", tip: "담백한 육수에 채소와 함께 끓여요" },
+      { name: "주꾸미 덮밥", tip: "간장 양을 줄여도 양파 단맛이 살아나요" },
+      { name: "주꾸미 파스타", tip: "면은 삶은 뒤 찬물에 헹궈 아삭함을 살려요" }
     ],
     source: "국립수산과학원 표준수산물성분표(2023) · 식약처 식품영양성분 DB"
   },
+
   {
     id: "kkotge", name: "꽃게", en: "Blue Crab", emoji: "🦀", category: "단백질·해산물", season: "봄·가을",
     summary: "단백질·칼슘·아연이 풍부한 봄·가을 꽃게",
-    per100g: { kcal: 79, carbs: 0.5, protein: 16.0, fat: 1.3, fiber: 0 },
+    per100g: { kcal: 79, carbs: 0.5, protein: 16, fat: 1.3, fiber: 0 },
     micros: [
       { name: "단백질", amount: "16.0", unit: "g" },
       { name: "칼슘", amount: "110", unit: "mg" },
@@ -4468,14 +7654,17 @@ const FOODS = [
     dishes: [
       { name: "꽃게탕", tip: "시원한 국물에 꽃게를 듬뿍 넣어 끓여요" },
       { name: "꽃게 찜", tip: "찜기에 쪄서 살의 단맛을 살려요" },
-      { name: "꽃게 간장게장", tip: "간장물에 담가 짭짤달콤하게 절여요" }
+      { name: "꽃게 간장게장", tip: "간장물에 담가 짭짤달콤하게 절여요" },
+      { name: "꽃게 된장국", tip: "간은 마지막에 봐서 짜지 않게 해요" },
+      { name: "꽃게 볶음밥", tip: "채소를 듬뿍 넣으면 한 그릇 식사가 돼요" }
     ],
     source: "국립수산과학원 표준수산물성분표(2023) · 식약처 식품영양성분 DB"
   },
+
   {
     id: "daegae", name: "대게", en: "Snow Crab", emoji: "🦀", category: "단백질·해산물", season: "겨울·봄",
     summary: "다리살이 달콤하고 담백한 겨울·봄 대게",
-    per100g: { kcal: 72, carbs: 0.8, protein: 15.4, fat: 1.0, fiber: 0 },
+    per100g: { kcal: 72, carbs: 0.8, protein: 15.4, fat: 1, fiber: 0 },
     micros: [
       { name: "단백질", amount: "15.4", unit: "g" },
       { name: "아연", amount: "2.8", unit: "mg" },
@@ -4495,10 +7684,13 @@ const FOODS = [
     dishes: [
       { name: "대게 찜", tip: "김 오른 찜기에 쪄서 단맛을 살려요" },
       { name: "대게 버터구이", tip: "다리살을 버터에 구워 고소하게" },
-      { name: "대게 내장죽", tip: "게 내장과 육수로 고소한 죽을 끓여요" }
+      { name: "대게 내장죽", tip: "게 내장과 육수로 고소한 죽을 끓여요" },
+      { name: "대게 볶음밥", tip: "간은 마지막에 간장으로만 살짝 해요" },
+      { name: "대게 파스타", tip: "면수로 농도를 맞추면 소스가 잘 붙어요" }
     ],
     source: "국립수산과학원 표준수산물성분표(2023) · 식약처 식품영양성분 DB"
   },
+
   {
     id: "kkolmak", name: "꼬막", en: "Cockle", emoji: "🐚", category: "단백질·해산물", season: "겨울·봄",
     summary: "철분과 단백질이 풍부한 겨울·봄 조개",
@@ -4522,10 +7714,13 @@ const FOODS = [
     dishes: [
       { name: "꼬막 무침", tip: "삶은 꼬막을 매콤한 양념에 무쳐요" },
       { name: "꼬막 비빔밥", tip: "꼬막 무침을 밥과 비벼 먹는 한 그릇" },
-      { name: "꼬막 전", tip: "꼬막살을 반죽에 섞어 노릇하게 부쳐요" }
+      { name: "꼬막 전", tip: "꼬막살을 반죽에 섞어 노릇하게 부쳐요" },
+      { name: "꼬막 파스타", tip: "면은 삶은 뒤 찬물에 헹궈 아삭함을 살려요" },
+      { name: "꼬막 덮밥", tip: "국물이 자작할 때 불을 꺼야 밥이 불지 않아요" }
     ],
     source: "국립수산과학원 표준수산물성분표(2023) · 식약처 식품영양성분 DB"
   },
+
   {
     id: "honghap", name: "홍합", en: "Mussel", emoji: "🐚", category: "단백질·해산물", season: "연중",
     summary: "철분과 타우린이 많은 겨울·봄 홍합",
@@ -4549,14 +7744,17 @@ const FOODS = [
     dishes: [
       { name: "홍합탕", tip: "맑은 국물에 홍합과 대파를 넣어 시원하게" },
       { name: "홍합 찜", tip: "찜기에 쪄서 홍합의 단맛을 그대로" },
-      { name: "홍합 미역국", tip: "홍합과 미역으로 진한 국물을 내요" }
+      { name: "홍합 미역국", tip: "홍합과 미역으로 진한 국물을 내요" },
+      { name: "홍합 파스타", tip: "면은 삶은 뒤 찬물에 헹궈 아삭함을 살려요" },
+      { name: "홍합전", tip: "부친 뒤 키친타월로 기름을 빼면 좋아요" }
     ],
     source: "국립수산과학원 표준수산물성분표(2023) · 식약처 식품영양성분 DB"
   },
+
   {
     id: "garibi", name: "가리비", en: "Scallop", emoji: "🐚", category: "단백질·해산물", season: "겨울·봄",
     summary: "단맛이 살아 있는 살과 비타민 B12가 풍부한 가리비",
-    per100g: { kcal: 78, carbs: 3.0, protein: 14.5, fat: 1.3, fiber: 0 },
+    per100g: { kcal: 78, carbs: 3, protein: 14.5, fat: 1.3, fiber: 0 },
     micros: [
       { name: "단백질", amount: "14.5", unit: "g" },
       { name: "비타민 B12", amount: "1.5", unit: "µg" },
@@ -4576,14 +7774,17 @@ const FOODS = [
     dishes: [
       { name: "가리비 버터구이", tip: "버터에 구워 단맛과 고소함을 살려요" },
       { name: "가리비 찜", tip: "찜기에 쪄서 담백하게 즐겨요" },
-      { name: "가리비 파스타", tip: "가리비와 마늘 향이 어우러진 파스타" }
+      { name: "가리비 파스타", tip: "가리비와 마늘 향이 어우러진 파스타" },
+      { name: "가리비 샐러드", tip: "드레싱은 먹기 직전에 뿌려야 아삭해요" },
+      { name: "가리비 볶음밥", tip: "식은밥을 쓰면 밥알이 뭉치지 않아요" }
     ],
     source: "국립수산과학원 표준수산물성분표(2023) · 식약처 식품영양성분 DB"
   },
+
   {
     id: "kijogae", name: "키조개", en: "Pen Shell", emoji: "🐚", category: "단백질·해산물", season: "연중",
     summary: "큼직한 관자살이 쫄깃하고 담백한 키조개",
-    per100g: { kcal: 68, carbs: 3.0, protein: 12.0, fat: 1.2, fiber: 0 },
+    per100g: { kcal: 68, carbs: 3, protein: 12, fat: 1.2, fiber: 0 },
     micros: [
       { name: "단백질", amount: "12.0", unit: "g" },
       { name: "타우린", amount: "120", unit: "mg" },
@@ -4603,14 +7804,17 @@ const FOODS = [
     dishes: [
       { name: "키조개 버터구이", tip: "큼직한 관자를 버터에 노릇하게 구워요" },
       { name: "키조개 샐러드", tip: "채소와 함께 상큼하게 즐겨요" },
-      { name: "키조개 탕", tip: "맑은 국물에 관자와 채소를 넣어 시원하게" }
+      { name: "키조개 탕", tip: "맑은 국물에 관자와 채소를 넣어 시원하게" },
+      { name: "키조개 파스타", tip: "면수로 농도를 맞추면 소스가 잘 붙어요" },
+      { name: "키조개 찜", tip: "김을 살짝 올려 뜨겁게 내면 맛있어요" }
     ],
     source: "국립수산과학원 표준수산물성분표(2023) · 식약처 식품영양성분 DB"
   },
+
   {
     id: "sora", name: "소라", en: "Turbo Shell", emoji: "🐚", category: "단백질·해산물", season: "봄·여름",
     summary: "쫄깃한 식감과 타우린이 풍부한 소라",
-    per100g: { kcal: 83, carbs: 4.1, protein: 14.4, fat: 1.0, fiber: 0 },
+    per100g: { kcal: 83, carbs: 4.1, protein: 14.4, fat: 1, fiber: 0 },
     micros: [
       { name: "단백질", amount: "14.4", unit: "g" },
       { name: "타우린", amount: "130", unit: "mg" },
@@ -4630,14 +7834,17 @@ const FOODS = [
     dishes: [
       { name: "소라 숙회", tip: "끓는 물에 데쳐 초장에 찍어 먹어요" },
       { name: "소라 무침", tip: "쪽파와 매콤한 양념으로 무쳐요" },
-      { name: "소라 죽", tip: "소라의 감칠맛을 살린 부드러운 죽" }
+      { name: "소라 죽", tip: "소라의 감칠맛을 살린 부드러운 죽" },
+      { name: "소라 파스타", tip: "면수로 농도를 맞추면 소스가 잘 붙어요" },
+      { name: "소라 볶음", tip: "단백질 손실을 줄이려 센 불에 짧게 볶아요" }
     ],
     source: "국립수산과학원 표준수산물성분표(2023) · 식약처 식품영양성분 DB"
   },
+
   {
     id: "meongge", name: "멍게", en: "Sea Squirt", emoji: "🐚", category: "단백질·해산물", season: "봄·여름",
     summary: "향긋한 바다 향과 아연이 풍부한 멍게",
-    per100g: { kcal: 32, carbs: 3.0, protein: 4.7, fat: 0.2, fiber: 0 },
+    per100g: { kcal: 32, carbs: 3, protein: 4.7, fat: 0.2, fiber: 0 },
     micros: [
       { name: "단백질", amount: "4.7", unit: "g" },
       { name: "아연", amount: "1.5", unit: "mg" },
@@ -4657,14 +7864,17 @@ const FOODS = [
     dishes: [
       { name: "멍게 비빔밥", tip: "멍게와 채소를 밥에 비벼 먹는 봄 별미" },
       { name: "멍게 초무침", tip: "새콤달콤한 초고추장에 버무려요" },
-      { name: "멍게 된장국", tip: "된장 국물에 멍게를 넣어 시원하게" }
+      { name: "멍게 된장국", tip: "된장 국물에 멍게를 넣어 시원하게" },
+      { name: "멍게 파스타", tip: "면은 삶은 뒤 찬물에 헹궈 아삭함을 살려요" },
+      { name: "멍게 덮밥", tip: "채소를 함께 볶으면 영양이 더 풍부해요" }
     ],
     source: "국립수산과학원 표준수산물성분표(2023) · 식약처 식품영양성분 DB"
   },
+
   {
     id: "haesam", name: "해삼", en: "Sea Cucumber", emoji: "🐚", category: "단백질·해산물", season: "겨울·봄",
     summary: "쫄깃한 식감과 단백질이 특징인 해삼",
-    per100g: { kcal: 46, carbs: 1.0, protein: 10.4, fat: 0.3, fiber: 0 },
+    per100g: { kcal: 46, carbs: 1, protein: 10.4, fat: 0.3, fiber: 0 },
     micros: [
       { name: "단백질", amount: "10.4", unit: "g" },
       { name: "콘드로이틴 황산", amount: "풍부", unit: "" },
@@ -4684,10 +7894,13 @@ const FOODS = [
     dishes: [
       { name: "해삼 숙회", tip: "데쳐서 초장에 찍어 담백하게" },
       { name: "해삼 초무침", tip: "오이와 함께 새콤달콤하게 무쳐요" },
-      { name: "해삼 볶음", tip: "채소와 함께 센 불에 빠르게 볶아요" }
+      { name: "해삼 볶음", tip: "채소와 함께 센 불에 빠르게 볶아요" },
+      { name: "해삼 덮밥", tip: "채소를 함께 볶으면 영양이 더 풍부해요" },
+      { name: "해삼 볶음밥", tip: "채소를 듬뿍 넣으면 한 그릇 식사가 돼요" }
     ],
     source: "국립수산과학원 표준수산물성분표(2023) · 식약처 식품영양성분 DB"
   },
+
   {
     id: "dasima", name: "다시마", en: "Kelp", emoji: "🌿", category: "단백질·해산물", season: "연중",
     summary: "알긴산과 요오드가 풍부한 육수 재료 다시마",
@@ -4711,14 +7924,17 @@ const FOODS = [
     dishes: [
       { name: "다시마 육수", tip: "채소·국·국물 요리에 쓰는 기본 맑은 육수" },
       { name: "다시마 초무침", tip: "새콤한 초장에 다시마를 무쳐요" },
-      { name: "다시마 튀각", tip: "바삭하게 튀긴 다시마를 간식·반찬으로" }
+      { name: "다시마 튀각", tip: "바삭하게 튀긴 다시마를 간식·반찬으로" },
+      { name: "다시마 조림", tip: "국물을 졸일수록 윤기와 감칠맛이 살아나요" },
+      { name: "다시마밥", tip: "밥에 넣으면 요오드을 함께 챙길 수 있어요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · 국립수산과학원 표준수산물성분표(2023)"
   },
+
   {
     id: "parae", name: "파래", en: "Sea Lettuce", emoji: "🌿", category: "단백질·해산물", season: "봄·겨울",
     summary: "철분과 칼슘이 풍부한 짙은 녹색 해조류",
-    per100g: { kcal: 26, carbs: 3.4, protein: 2.9, fat: 0.3, fiber: 3.0 },
+    per100g: { kcal: 26, carbs: 3.4, protein: 2.9, fat: 0.3, fiber: 3 },
     micros: [
       { name: "철", amount: "2.5", unit: "mg" },
       { name: "칼슘", amount: "180", unit: "mg" },
@@ -4738,10 +7954,13 @@ const FOODS = [
     dishes: [
       { name: "파래 무침", tip: "마늘과 참기름으로 고소하게 무쳐요" },
       { name: "파래 국", tip: "된장 국물에 파래를 풀어 넣은 시원한 국" },
-      { name: "파래 전", tip: "파래와 부침가루로 노릇하게 부쳐요" }
+      { name: "파래 전", tip: "파래와 부침가루로 노릇하게 부쳐요" },
+      { name: "파래 주먹밥", tip: "잡곡 비율을 조절하면 식감이 좋아져요" },
+      { name: "파래 덮밥", tip: "간장 양을 줄여도 양파 단맛이 살아나요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · 국립수산과학원 표준수산물성분표(2023)"
   },
+
   {
     id: "beef_sirloin", name: "소고기 등심", en: "Beef Sirloin", emoji: "🥩", category: "단백질·해산물", season: "연중",
     summary: "마블링과 단백질·철분이 풍부한 소고기 등심",
@@ -4765,14 +7984,17 @@ const FOODS = [
     dishes: [
       { name: "등심 스테이크", tip: "겉을 바삭하게, 속은 촉촉하게 굽는 스테이크" },
       { name: "소고기 불고기", tip: "간장 양념에 재워 부드럽게 볶아요" },
-      { name: "등심 샐러드", tip: "구운 등심과 채소를 곁들인 한 그릇" }
+      { name: "등심 샐러드", tip: "구운 등심과 채소를 곁들인 한 그릇" },
+      { name: "등심 구이", tip: "기름을 적게 써서 단백질을 그대로 챙겨요" },
+      { name: "등심 덮밥", tip: "간장 양을 줄여도 양파 단맛이 살아나요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4(축산물) · USDA FoodData Central"
   },
+
   {
     id: "pork_neck", name: "돼지 목살", en: "Pork Neck", emoji: "🥩", category: "단백질·해산물", season: "연중",
     summary: "고소한 지방과 단백질이 균형 잡힌 돼지 목살",
-    per100g: { kcal: 176, carbs: 0, protein: 18.5, fat: 11.0, fiber: 0 },
+    per100g: { kcal: 176, carbs: 0, protein: 18.5, fat: 11, fiber: 0 },
     micros: [
       { name: "단백질", amount: "18.5", unit: "g" },
       { name: "비타민 B1", amount: "0.6", unit: "mg" },
@@ -4792,15 +8014,1554 @@ const FOODS = [
     dishes: [
       { name: "목살 구이", tip: "겉을 바삭하게 구워 고소함을 살려요" },
       { name: "목살 김치찌개", tip: "묵은지와 함께 끓인 얼큰한 찌개" },
-      { name: "목살 스테이크", tip: "허브 소금으로 담백하게 구워요" }
+      { name: "목살 스테이크", tip: "허브 소금으로 담백하게 구워요" },
+      { name: "목살 카레", tip: "카레가루는 불을 줄인 뒤 풀어야 뭉치지 않아요" },
+      { name: "목살 덮밥", tip: "국물이 자작할 때 불을 꺼야 밥이 불지 않아요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4(축산물) · USDA FoodData Central"
   },
-  /* ---------------- 발효·건강식품 (22) ---------------- */
+
+  {
+    id: "chickenleg", name: "닭다리", en: "Chicken Leg", emoji: "🍗", category: "단백질·해산물", season: "사계절",
+    summary: "쫄깃한 닭 다리살 — 구이·조림·튀김에 두루 쓰는 든든한 단백질",
+    per100g: { kcal: 180, carbs: 0.0, protein: 17.0, fat: 12.0, fiber: 0.0 },
+    micros: [
+      { name: "단백질", amount: "17", unit: "g" },
+      { name: "나이아신", amount: "4.5", unit: "mg" },
+      { name: "아연", amount: "1.5", unit: "mg" }
+    ],
+    tags: ["근육·뼈", "피로회복", "면역"],
+    benefits: "닭다리는 껍질과 살이 쫄깃해 구이·조림·튀김·스테이크로 먹기 좋은 부위입니다. 단백질과 나이아신, 아연이 근육·피로 회복과 면역에 도움을 줍니다.",
+    cautions: "껍질에는 지방이 많으므로 조리법에 따라 껍질을 벗기거나 기름을 빼고 익히면 열량을 줄일 수 있습니다. 닭고기는 중심까지 완전히 익혀 먹고, 알레르기가 있으면 피하세요.",
+    daily: "하루 100~150g",
+    goodPairs: [
+      { name: "양파", why: "닭다리조림에 양파를 더하면 단맛과 항산화 성분을 함께 챙깁니다" }
+    ],
+    badPairs: [
+      { name: "과량 섭취 시 포화지방", why: "껍질과 기름을 많이 먹으면 포화지방 섭취가 늘어날 수 있습니다" }
+    ],
+    dishes: [
+      { name: "닭다리 구이", tip: "센 불에 짧게 굽는 것이 육즙을 지켜요" },
+      { name: "닭다리 조림", tip: "국물을 졸일수록 윤기와 감칠맛이 살아나요" },
+      { name: "닭다리 스테이크", tip: "중심까지 잘 익혀 안전하게 드세요" },
+      { name: "닭다리 카레", tip: "카레가루는 불을 줄인 뒤 풀어야 뭉치지 않아요" },
+      { name: "닭다리 덮밥", tip: "채소를 함께 볶으면 영양이 더 풍부해요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "chickenwing", name: "닭날개", en: "Chicken Wing", emoji: "🍗", category: "단백질·해산물", season: "사계절",
+    summary: "쫄깃한 날개살 — 구이·튀김·간장조림으로 인기 있는 부위",
+    per100g: { kcal: 190, carbs: 0.0, protein: 18.0, fat: 13.0, fiber: 0.0 },
+    micros: [
+      { name: "단백질", amount: "18", unit: "g" },
+      { name: "나이아신", amount: "4.0", unit: "mg" },
+      { name: "아연", amount: "1.3", unit: "mg" }
+    ],
+    tags: ["근육·뼈", "피로회복"],
+    benefits: "닭날개는 살이 쫄깃하고 껍질이 있어 구이·튀김·간장조림에 잘 어울립니다. 단백질과 나이아신이 근육·피로 회복에 도움을 줍니다.",
+    cautions: "날개는 기름진 껍질이 있어 에어프라이어·구이로 기름을 빼면 부담이 줄어듭니다. 양념이 진하면 나트륨이 높아지므로 간은 조절하고, 중심까지 충분히 익혀 드세요.",
+    daily: "하루 100~150g",
+    goodPairs: [
+      { name: "레몬", why: "닭날개구이에 레몬을 곁들이면 기름진 맛이 산뜻해집니다" }
+    ],
+    badPairs: [
+      { name: "과량 섭취 시 포화지방", why: "껍질과 튀김옷으로 포화지방·열량이 늘어날 수 있습니다" }
+    ],
+    dishes: [
+      { name: "닭날개 구이", tip: "기름을 적게 써서 단백질을 그대로 챙겨요" },
+      { name: "닭날개 간장조림", tip: "조려도 단백질은 남아 있어요. 짜지 않게 간을" },
+      { name: "닭날개 튀김", tip: "키친타월에 올려 기름을 충분히 빼요" },
+      { name: "닭날개 카레", tip: "채소를 먼저 볶으면 단맛이 살아나요" },
+      { name: "닭날개 덮밥", tip: "채소를 함께 볶으면 영양이 더 풍부해요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "chickentender", name: "닭안심", en: "Chicken Tender", emoji: "🍗", category: "단백질·해산물", season: "사계절",
+    summary: "부드럽고 담백한 닭 안심 — 저지방 고단백 스테이크·샐러드용",
+    per100g: { kcal: 108, carbs: 0.0, protein: 22.0, fat: 2.0, fiber: 0.0 },
+    micros: [
+      { name: "단백질", amount: "22", unit: "g" },
+      { name: "나이아신", amount: "5.0", unit: "mg" },
+      { name: "비타민 B6", amount: "0.5", unit: "mg" }
+    ],
+    tags: ["근육·뼈", "피로회복", "체중관리"],
+    benefits: "닭안심은 지방이 적고 단백질이 많은 부위로 부드러워 스테이크·샐러드·카레에 잘 어울립니다. 나이아신과 비타민 B6가 피로 회복과 근육 유지에 도움을 줍니다.",
+    cautions: "살이 연해 가열 시간이 길면 퍽퍽해지므로 팬에 짧게 구워 익힙니다. 완전히 익혀 먹고, 단백질을 한 번에 과량 섭취하면 신장 부담이 될 수 있어 적당량이 좋습니다.",
+    daily: "하루 100~150g",
+    goodPairs: [
+      { name: "브로콜리", why: "닭안심과 브로콜리 볶음으로 단백질과 비타민 C를 함께 챙깁니다" }
+    ],
+    badPairs: [
+      { name: "과량 섭취", why: "단백질을 한 번에 많이 먹으면 소화·신장에 부담이 될 수 있습니다" }
+    ],
+    dishes: [
+      { name: "닭안심 스테이크", tip: "소금·후추는 굽기 직전에 뿌려요" },
+      { name: "닭안심 샐러드", tip: "생으로 먹어 단백질 손실이 적어요" },
+      { name: "닭안심 구이", tip: "센 불에 짧게 굽는 것이 육즙을 지켜요" },
+      { name: "닭안심 카레", tip: "카레가루는 불을 줄인 뒤 풀어야 뭉치지 않아요" },
+      { name: "닭안심 볶음밥", tip: "간은 마지막에 간장으로만 살짝 해요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "chickengizzard", name: "닭근위", en: "Chicken Gizzard", emoji: "🍗", category: "단백질·해산물", season: "사계절",
+    summary: "오돌오돌 씹히는 닭똥집 — 저지방·고단백 술안주·볶음 재료",
+    per100g: { kcal: 95, carbs: 0.5, protein: 17.0, fat: 2.5, fiber: 0.0 },
+    micros: [
+      { name: "단백질", amount: "17", unit: "g" },
+      { name: "아연", amount: "2.5", unit: "mg" },
+      { name: "비타민 B12", amount: "1.4", unit: "µg" }
+    ],
+    tags: ["피로회복", "근육·뼈", "면역"],
+    benefits: "닭근위(닭똥집)는 지방이 적고 단백질과 아연, 비타민 B12가 풍부해 볶음·구이·숙회로 씹는 맛이 좋습니다. 아연이 면역과 피로 회복에 도움을 줍니다.",
+    cautions: "근위는 푸린 함량이 있어 통풍이 있으면 양을 조절하고, 소금·양념이 진한 볶음은 나트륨이 높습니다. 내장 부위는 잘 씻고 충분히 익혀 드세요.",
+    daily: "하루 50~100g",
+    goodPairs: [
+      { name: "청양고추", why: "닭근위 볶음에 청양고추를 더하면 잡내가 줄고 맛이 살아납니다" }
+    ],
+    badPairs: [
+      { name: "통풍 시 과량", why: "푸린 함량이 있어 통풍 환자는 양을 조절하세요" }
+    ],
+    dishes: [
+      { name: "닭근위 볶음", tip: "단백질 손실을 줄이려 센 불에 짧게 볶아요" },
+      { name: "닭근위 숙회", tip: "초고추장을 곁들이면 담백함이 살아나요" },
+      { name: "닭근위 구이", tip: "센 불에 짧게 굽는 것이 육즙을 지켜요" },
+      { name: "닭근위 덮밥", tip: "국물이 자작할 때 불을 꺼야 밥이 불지 않아요" },
+      { name: "닭근위 샐러드", tip: "드레싱은 먹기 직전에 뿌려야 아삭해요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "chickenfeet", name: "닭발", en: "Chicken Feet", emoji: "🍗", category: "단백질·해산물", season: "사계절",
+    summary: "쫄깃한 콜라겐 부위 — 매운 무침·조림으로 즐기는 별미",
+    per100g: { kcal: 215, carbs: 0.0, protein: 19.0, fat: 14.0, fiber: 0.0 },
+    micros: [
+      { name: "콜라겐", amount: "풍부", unit: "" },
+      { name: "단백질", amount: "19", unit: "g" },
+      { name: "아연", amount: "1.0", unit: "mg" }
+    ],
+    tags: ["피부", "근육·뼈"],
+    benefits: "닭발은 콜라겐과 단백질이 풍부한 부위로 쫄깃한 식감이 있어 매운 무침·조림·숙회로 즐깁니다. 콜라겐은 피부와 관절 조직의 구성 성분입니다.",
+    cautions: "양념이 매운 편이라 위가 약한 사람은 맵기를 조절하고, 콜라겐 효능은 소화 후 아미노산으로 흡수되는 것이므로 과대 기대는 피하세요. 뼈가 있어 씹을 때 주의하고, 중심까지 익혀 드세요.",
+    daily: "하루 50~100g",
+    goodPairs: [
+      { name: "무", why: "닭발조림에 무를 넣으면 매운맛이 부드러워지고 국물이 깊어집니다" }
+    ],
+    badPairs: [
+      { name: "과량 섭취 시 나트륨", why: "매운 양념의 나트륨이 높아 과량 섭취 시 혈압에 부담이 됩니다" }
+    ],
+    dishes: [
+      { name: "닭발 조림", tip: "국물을 졸일수록 윤기와 감칠맛이 살아나요" },
+      { name: "닭발 숙회", tip: "충분히 쪄야 속까지 부드럽고 안전해요" },
+      { name: "닭발 볶음", tip: "간은 마지막에 해야 수분이 덜 생겨요" },
+      { name: "닭발 덮밥", tip: "국물이 자작할 때 불을 꺼야 밥이 불지 않아요" },
+      { name: "닭발 샐러드", tip: "올리브유를 쓰면 지용성 영양 흡수 ↑" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "smokedduck", name: "오리훈제", en: "Smoked Duck", emoji: "🦆", category: "단백질·해산물", season: "사계절",
+    summary: "훈연 향이 좋은 오리 — 썰어 샐러드·쌈·덮밥에 간편하게",
+    per100g: { kcal: 300, carbs: 2.0, protein: 18.0, fat: 25.0, fiber: 0.0 },
+    micros: [
+      { name: "단백질", amount: "18", unit: "g" },
+      { name: "철", amount: "2.0", unit: "mg" },
+      { name: "나이아신", amount: "4.0", unit: "mg" }
+    ],
+    tags: ["근육·뼈", "피로회복"],
+    benefits: "오리훈제는 훈연 향과 부드러운 살이 있어 썰어 샐러드·쌈·덮밥·볶음밥에 간편하게 넣을 수 있습니다. 단백질과 철분, 나이아신이 근육과 피로 회복에 도움을 줍니다.",
+    cautions: "훈제 제품은 지방과 나트륨이 높은 편이므로 한 번에 많이 먹지 말고, 껍질과 기름은 덜어 열량을 줄이세요. 냉장 보관하고 표시된 기한 안에 먹으며, 가열해 드시면 더 안전합니다.",
+    daily: "하루 80~120g",
+    goodPairs: [
+      { name: "부추", why: "오리훈제에 부추를 곁들이면 비린 향이 줄고 아삭함이 더해집니다" }
+    ],
+    badPairs: [
+      { name: "과량 섭취 시 나트륨", why: "훈제 제품은 나트륨·포화지방이 높아 과량 섭취를 피하세요" }
+    ],
+    dishes: [
+      { name: "오리훈제 샐러드", tip: "드레싱은 먹기 직전에 뿌려야 아삭해요" },
+      { name: "오리훈제 볶음밥", tip: "식은밥을 쓰면 밥알이 뭉치지 않아요" },
+      { name: "오리훈제 덮밥", tip: "간장 양을 줄여도 양파 단맛이 살아나요" },
+      { name: "오리훈제 파스타", tip: "면은 삶은 뒤 찬물에 헹궈 아삭함을 살려요" },
+      { name: "오리훈제 구이", tip: "센 불에 짧게 굽는 것이 육즙을 지켜요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "lamb", name: "양고기", en: "Lamb", emoji: "🥩", category: "단백질·해산물", season: "가을·겨울",
+    summary: "특유의 향과 부드러운 살 — 구이·스테이크·찜에 쓰는 고단백 고기",
+    per100g: { kcal: 230, carbs: 0.0, protein: 17.0, fat: 18.0, fiber: 0.0 },
+    micros: [
+      { name: "단백질", amount: "17", unit: "g" },
+      { name: "철", amount: "2.5", unit: "mg" },
+      { name: "비타민 B12", amount: "2.5", unit: "µg" }
+    ],
+    tags: ["근육·뼈", "피로회복", "면역"],
+    benefits: "양고기는 부드러운 살과 진한 향이 특징으로 구이·스테이크·찜에 쓰입니다. 단백질과 철분, 비타민 B12, 아연이 근육·피로 회복과 면역에 도움을 줍니다.",
+    cautions: "포화지방이 많아 기름진 부위는 양을 조절하고, 고기 중심까지 충분히 익혀 드세요. 특유의 향이 부담스러우면 로즈마리·마늘과 함께 재워 조리하면 좋습니다.",
+    daily: "하루 100~150g",
+    goodPairs: [
+      { name: "로즈마리", why: "양고기구이에 로즈마리를 더하면 특유의 향이 산뜻해집니다" }
+    ],
+    badPairs: [
+      { name: "과량 섭취 시 포화지방", why: "기름진 부위를 많이 먹으면 포화지방 섭취가 늘어날 수 있습니다" }
+    ],
+    dishes: [
+      { name: "양고기 구이", tip: "기름을 적게 써서 단백질을 그대로 챙겨요" },
+      { name: "양고기 스테이크", tip: "중심까지 잘 익혀 안전하게 드세요" },
+      { name: "양고기 찜", tip: "김을 살짝 올려 뜨겁게 내면 맛있어요" },
+      { name: "양고기 카레", tip: "채소를 먼저 볶으면 단맛이 살아나요" },
+      { name: "양고기 덮밥", tip: "국물이 자작할 때 불을 꺼야 밥이 불지 않아요" }
+    ],
+    source: "USDA FoodData Central · 농촌진흥청 국가표준식품성분 DB 10.4"
+  },
+
+  {
+    id: "beefrib", name: "소갈비", en: "Beef Short Rib", emoji: "🥩", category: "단백질·해산물", season: "사계절",
+    summary: "마블링 좋은 갈비 부위 — 구이·찜·탕으로 든든한 한 끼",
+    per100g: { kcal: 280, carbs: 0.0, protein: 17.0, fat: 23.0, fiber: 0.0 },
+    micros: [
+      { name: "단백질", amount: "17", unit: "g" },
+      { name: "철", amount: "2.5", unit: "mg" },
+      { name: "아연", amount: "3.5", unit: "mg" }
+    ],
+    tags: ["근육·뼈", "피로회복"],
+    benefits: "소갈비는 마블링이 있어 구이나 찜·탕으로 부드럽고 깊은 맛을 냅니다. 단백질과 철분, 아연이 근육·피로 회복에 도움을 줍니다.",
+    cautions: "지방이 많은 부위라 기름을 걷어내고 채소와 함께 조리하면 부담이 줄어듭니다. 갈비찜·탕은 국물의 나트륨·지방을 고려해 살코기 위주로 먹고, 충분히 익혀 드세요.",
+    daily: "하루 80~120g",
+    goodPairs: [
+      { name: "무", why: "소갈비탕에 무를 넣으면 국물이 깊어지고 기름이 덜 느끼합니다" }
+    ],
+    badPairs: [
+      { name: "과량 섭취 시 포화지방", why: "마블링이 많은 부위를 많이 먹으면 포화지방 섭취가 늘어납니다" }
+    ],
+    dishes: [
+      { name: "소갈비 구이", tip: "에어프라이어를 쓰면 기름을 크게 줄일 수 있어요" },
+      { name: "소갈비찜", tip: "충분히 쪄야 속까지 부드럽고 안전해요" },
+      { name: "소갈비탕", tip: "단백질이 국물에 우러나요. 간은 싱겁게" },
+      { name: "소갈비 카레", tip: "카레가루는 불을 줄인 뒤 풀어야 뭉치지 않아요" },
+      { name: "소갈비 덮밥", tip: "국물이 자작할 때 불을 꺼야 밥이 불지 않아요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "beefshank", name: "소사태", en: "Beef Shank", emoji: "🥩", category: "단백질·해산물", season: "사계절",
+    summary: "결이 곱고 살코기 많은 부위 — 장조림·탕·수육에 잘 어울려요",
+    per100g: { kcal: 190, carbs: 0.0, protein: 20.0, fat: 12.0, fiber: 0.0 },
+    micros: [
+      { name: "단백질", amount: "20", unit: "g" },
+      { name: "철", amount: "2.5", unit: "mg" },
+      { name: "아연", amount: "3.5", unit: "mg" }
+    ],
+    tags: ["근육·뼈", "피로회복", "면역"],
+    benefits: "소사태는 살코기와 힘줄이 섞여 오래 끓이면 쫄깃하고 부드러워지는 부위입니다. 장조림·수육·탕에 쓰며 단백질과 철분, 아연이 근육·피로 회복에 도움을 줍니다.",
+    cautions: "오래 끓여야 부드러워지므로 충분히 익히고, 장조림은 간장·설탕이 많아 짜지 않게 조절하세요. 고기 결이 질기면 얇게 썰어 먹고, 충분히 씹어 드세요.",
+    daily: "하루 80~120g",
+    goodPairs: [
+      { name: "메추리알", why: "소사태 장조림에 메추리알을 더하면 단백질을 보충합니다" }
+    ],
+    badPairs: [
+      { name: "과량 섭취 시 포화지방", why: "기름진 부위를 많이 먹으면 포화지방 섭취가 늘어날 수 있습니다" }
+    ],
+    dishes: [
+      { name: "소사태 장조림", tip: "물엿 대신 조청을 쓰면 은은한 단맛이 나요" },
+      { name: "소사태 수육", tip: "김을 살짝 올려 뜨겁게 내면 맛있어요" },
+      { name: "소사태 구이", tip: "에어프라이어를 쓰면 기름을 크게 줄일 수 있어요" },
+      { name: "소사태 덮밥", tip: "국물이 자작할 때 불을 꺼야 밥이 불지 않아요" },
+      { name: "소사태 샐러드", tip: "드레싱은 먹기 직전에 뿌려야 아삭해요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "chadol", name: "차돌박이", en: "Beef Brisket (Chadol)", emoji: "🥩", category: "단백질·해산물", season: "사계절",
+    summary: "얇게 썬 양지머리 — 샤브샤브·구이·된장국에 감칠맛을 더해요",
+    per100g: { kcal: 350, carbs: 0.0, protein: 15.0, fat: 32.0, fiber: 0.0 },
+    micros: [
+      { name: "단백질", amount: "15", unit: "g" },
+      { name: "철", amount: "1.8", unit: "mg" },
+      { name: "아연", amount: "3.0", unit: "mg" }
+    ],
+    tags: ["근육·뼈", "피로회복"],
+    benefits: "차돌박이는 얇게 썬 소 양지머리로 지방이 많아 감칠맛이 진해 샤브샤브·구이·된장국에 잘 어울립니다. 단백질과 철분, 아연이 들어 있습니다.",
+    cautions: "지방 함량이 높은 편이라 한 번에 많이 먹지 말고, 구울 때는 기름을 빼거나 샤브샤브로 기름을 걷어내면 좋습니다. 덜 익혀 먹지 않도록 충분히 가열하세요.",
+    daily: "하루 50~80g",
+    goodPairs: [
+      { name: "대파", why: "차돌박이 된장국에 대파를 넣으면 감칠맛과 향이 어우러집니다" }
+    ],
+    badPairs: [
+      { name: "과량 섭취 시 포화지방", why: "지방 함량이 높아 과량 섭취 시 열량·포화지방 부담이 커집니다" }
+    ],
+    dishes: [
+      { name: "차돌박이 구이", tip: "에어프라이어를 쓰면 기름을 크게 줄일 수 있어요" },
+      { name: "차돌박이 된장국", tip: "간은 마지막에 봐서 짜지 않게 해요" },
+      { name: "차돌박이 볶음밥", tip: "간은 마지막에 간장으로만 살짝 해요" },
+      { name: "차돌박이 덮밥", tip: "국물이 자작할 때 불을 꺼야 밥이 불지 않아요" },
+      { name: "차돌박이 파스타", tip: "면수로 농도를 맞추면 소스가 잘 붙어요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "beefbrisket", name: "양지", en: "Beef Brisket", emoji: "🥩", category: "단백질·해산물", season: "사계절",
+    summary: "국물 요리의 단골 부위 — 오래 끓일수록 깊은 감칠맛이 나요",
+    per100g: { kcal: 210, carbs: 0.0, protein: 19.0, fat: 15.0, fiber: 0.0 },
+    micros: [
+      { name: "단백질", amount: "19", unit: "g" },
+      { name: "콜라겐", amount: "풍부", unit: "" },
+      { name: "철", amount: "2.2", unit: "mg" }
+    ],
+    tags: ["근육·뼈", "피로회복", "피부"],
+    benefits: "양지는 힘줄과 살코기가 섞여 오래 끓일수록 깊은 국물 맛을 내는 부위로 소고기국·탕·장조림에 쓰입니다. 단백질과 철분, 콜라겐이 들어 있습니다.",
+    cautions: "기름이 뜨는 부위라 국물을 끓인 뒤 기름을 걷어내면 부담이 줄어듭니다. 충분히 익히고, 국물의 나트륨은 싱겁게 조절해 드세요.",
+    daily: "하루 80~120g",
+    goodPairs: [
+      { name: "무", why: "양지 무국으로 국물의 감칠맛과 칼륨을 함께 챙깁니다" }
+    ],
+    badPairs: [
+      { name: "과량 섭취 시 포화지방", why: "기름진 부위를 많이 먹으면 포화지방 섭취가 늘어날 수 있습니다" }
+    ],
+    dishes: [
+      { name: "양지탕", tip: "육수를 내면 감칠맛과 영양이 더해져요" },
+      { name: "양지 수육", tip: "충분히 쪄야 속까지 부드럽고 안전해요" },
+      { name: "양지 장조림", tip: "조려도 단백질은 남아 있어요. 짜지 않게 간을" },
+      { name: "양지 덮밥", tip: "국물이 자작할 때 불을 꺼야 밥이 불지 않아요" },
+      { name: "양지 샐러드", tip: "드레싱은 먹기 직전에 뿌려야 아삭해요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "porkbelly", name: "돼지삼겹살", en: "Pork Belly", emoji: "🥩", category: "단백질·해산물", season: "사계절",
+    summary: "겹겹이 지방과 살이 있는 부위 — 구이·수육·김치찌개에 좋아요",
+    per100g: { kcal: 380, carbs: 0.0, protein: 14.0, fat: 36.0, fiber: 0.0 },
+    micros: [
+      { name: "단백질", amount: "14", unit: "g" },
+      { name: "비타민 B1", amount: "0.6", unit: "mg" },
+      { name: "아연", amount: "1.5", unit: "mg" }
+    ],
+    tags: ["근육·뼈", "피로회복"],
+    benefits: "돼지삼겹살은 지방과 살이 겹겹이 있어 구이·수육·김치찌개에 쓰이며, 단백질과 비타민 B1, 아연이 들어 있습니다. 돼지고기의 비타민 B1은 피로 회복에 도움을 줍니다.",
+    cautions: "지방 함량이 높아 한 번에 많이 먹지 말고, 구이·수육으로 기름을 빼거나 상추·깻잎과 함께 먹으면 좋습니다. 고기 중심까지 충분히 익혀 드세요.",
+    daily: "하루 60~100g",
+    goodPairs: [
+      { name: "상추", why: "돼지삼겹살구이를 상추·깻잎에 싸면 식이섬유와 함께 포만감이 좋습니다" }
+    ],
+    badPairs: [
+      { name: "과량 섭취 시 포화지방", why: "지방이 많은 부위를 많이 먹으면 포화지방·열량 부담이 커집니다" }
+    ],
+    dishes: [
+      { name: "돼지삼겹살 구이", tip: "기름을 적게 써서 단백질을 그대로 챙겨요" },
+      { name: "돼지삼겹살 수육", tip: "김을 살짝 올려 뜨겁게 내면 맛있어요" },
+      { name: "돼지삼겹살 김치찌개", tip: "단백질을 함께 챙기는 보양 한 그릇이에요" },
+      { name: "돼지삼겹살 덮밥", tip: "국물이 자작할 때 불을 꺼야 밥이 불지 않아요" },
+      { name: "돼지삼겹살 볶음밥", tip: "식은밥을 쓰면 밥알이 뭉치지 않아요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "porkshoulder", name: "돼지앞다리", en: "Pork Shoulder", emoji: "🥩", category: "단백질·해산물", season: "사계절",
+    summary: "살코기와 지방이 알맞은 부위 — 불고기·찌개·볶음에 두루 쓰여요",
+    per100g: { kcal: 160, carbs: 0.0, protein: 19.0, fat: 9.0, fiber: 0.0 },
+    micros: [
+      { name: "단백질", amount: "19", unit: "g" },
+      { name: "비타민 B1", amount: "0.7", unit: "mg" },
+      { name: "아연", amount: "1.8", unit: "mg" }
+    ],
+    tags: ["근육·뼈", "피로회복"],
+    benefits: "돼지앞다리는 살코기와 지방이 알맞게 섞여 불고기·찌개·볶음에 두루 쓰이는 부위입니다. 단백질과 비타민 B1, 아연이 근육·피로 회복에 도움을 줍니다.",
+    cautions: "살코기가 많은 편이지만 양념이 진한 요리는 나트륨이 높아지니 간을 조절하세요. 중심까지 충분히 익혀 먹고, 기름진 부분은 덜어내면 열량을 줄일 수 있습니다.",
+    daily: "하루 80~120g",
+    goodPairs: [
+      { name: "김치", why: "돼지앞다리와 김치를 볶거나 찌개로 끓이면 감칠맛이 살아납니다" }
+    ],
+    badPairs: [
+      { name: "과량 섭취 시 포화지방", why: "기름진 부위를 많이 먹으면 포화지방 섭취가 늘어날 수 있습니다" }
+    ],
+    dishes: [
+      { name: "돼지앞다리 불고기", tip: "단백질 손실을 줄이려 센 불에 짧게 볶아요" },
+      { name: "돼지앞다리 찌개", tip: "단백질을 함께 챙기는 보양 한 그릇이에요" },
+      { name: "돼지앞다리 볶음", tip: "간은 마지막에 해야 수분이 덜 생겨요" },
+      { name: "돼지앞다리 덮밥", tip: "국물이 자작할 때 불을 꺼야 밥이 불지 않아요" },
+      { name: "돼지앞다리 카레", tip: "카레가루는 불을 줄인 뒤 풀어야 뭉치지 않아요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "porkjowl", name: "돼지항정살", en: "Pork Jowl", emoji: "🥩", category: "단백질·해산물", season: "사계절",
+    summary: "고소하고 쫄깃한 목살 옆 부위 — 구이·스테이크로 인기",
+    per100g: { kcal: 280, carbs: 0.0, protein: 16.0, fat: 24.0, fiber: 0.0 },
+    micros: [
+      { name: "단백질", amount: "16", unit: "g" },
+      { name: "비타민 B1", amount: "0.5", unit: "mg" },
+      { name: "아연", amount: "1.5", unit: "mg" }
+    ],
+    tags: ["근육·뼈", "피로회복"],
+    benefits: "돼지항정살은 지방이 고소하고 살이 쫄깃해 구이·스테이크로 인기 있는 부위입니다. 단백질과 비타민 B1, 아연이 들어 있습니다.",
+    cautions: "지방이 많은 부위이므로 구워 기름을 빼고 채소와 함께 먹으면 좋습니다. 중심까지 충분히 익히고, 굽는 냄새가 날 수 있으니 환기에 신경 쓰세요.",
+    daily: "하루 60~100g",
+    goodPairs: [
+      { name: "마늘", why: "항정살구이에 마늘을 곁들이면 고소한 맛과 항산화 성분이 어우러집니다" }
+    ],
+    badPairs: [
+      { name: "과량 섭취 시 포화지방", why: "지방이 많은 부위를 많이 먹으면 포화지방·열량 부담이 커집니다" }
+    ],
+    dishes: [
+      { name: "돼지항정살 구이", tip: "에어프라이어를 쓰면 기름을 크게 줄일 수 있어요" },
+      { name: "돼지항정살 스테이크", tip: "소금·후추는 굽기 직전에 뿌려요" },
+      { name: "돼지항정살 덮밥", tip: "채소를 함께 볶으면 영양이 더 풍부해요" },
+      { name: "돼지항정살 카레", tip: "카레가루는 불을 줄인 뒤 풀어야 뭉치지 않아요" },
+      { name: "돼지항정살 샐러드", tip: "생으로 먹어 단백질 손실이 적어요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "porkrib", name: "돼지갈비", en: "Pork Rib", emoji: "🥩", category: "단백질·해산물", season: "사계절",
+    summary: "양념갈비·탕의 대표 부위 — 구이·찜으로 든든한 한 끼",
+    per100g: { kcal: 270, carbs: 0.0, protein: 17.0, fat: 22.0, fiber: 0.0 },
+    micros: [
+      { name: "단백질", amount: "17", unit: "g" },
+      { name: "비타민 B1", amount: "0.5", unit: "mg" },
+      { name: "아연", amount: "1.8", unit: "mg" }
+    ],
+    tags: ["근육·뼈", "피로회복"],
+    benefits: "돼지갈비는 고소한 지방과 쫄깃한 살로 구이·찜·탕에 잘 어울리는 부위입니다. 단백질과 비타민 B1, 아연이 근육·피로 회복에 도움을 줍니다.",
+    cautions: "양념갈비는 간장·설탕이 많아 짜지 않게 양념을 줄이고, 찜·탕은 기름을 걷어내면 부담이 줄어듭니다. 뼈가 있어 씹을 때 주의하고 중심까지 익혀 드세요.",
+    daily: "하루 80~120g",
+    goodPairs: [
+      { name: "무", why: "돼지갈비탕에 무를 넣으면 국물이 맑아지고 기름이 덜 느끼합니다" }
+    ],
+    badPairs: [
+      { name: "과량 섭취 시 포화지방", why: "양념·지방이 많은 부위를 많이 먹으면 열량·나트륨 부담이 커집니다" }
+    ],
+    dishes: [
+      { name: "돼지갈비 구이", tip: "센 불에 짧게 굽는 것이 육즙을 지켜요" },
+      { name: "돼지갈비찜", tip: "김을 살짝 올려 뜨겁게 내면 맛있어요" },
+      { name: "돼지갈비탕", tip: "국물은 1~2그릇 정도로 조절해요" },
+      { name: "돼지갈비 덮밥", tip: "간장 양을 줄여도 양파 단맛이 살아나요" },
+      { name: "돼지갈비 볶음밥", tip: "간은 마지막에 간장으로만 살짝 해요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "bacon", name: "베이컨", en: "Bacon", emoji: "🥓", category: "단백질·해산물", season: "사계절",
+    summary: "훈연 향의 삼겹살 — 아침 반찬·파스타·샐러드 토핑으로",
+    per100g: { kcal: 400, carbs: 1.5, protein: 13.0, fat: 38.0, fiber: 0.0 },
+    micros: [
+      { name: "단백질", amount: "13", unit: "g" },
+      { name: "나트륨", amount: "800", unit: "mg" },
+      { name: "아연", amount: "1.0", unit: "mg" }
+    ],
+    tags: ["근육·뼈", "피로회복"],
+    benefits: "베이컨은 훈연 향과 감칠맛이 있어 아침 반찬·파스타·샐러드·감자 요리에 풍미를 더합니다. 단백질과 아연이 들어 있습니다.",
+    cautions: "나트륨과 포화지방이 높은 가공육이므로 한 번에 2~3장 이내로 쓰고, 뜨거운 팬에 구워 기름을 빼면 부담이 줄어듭니다. 가공육을 매일 많이 먹는 것은 피하세요.",
+    daily: "하루 1~2장(15~30g)",
+    goodPairs: [
+      { name: "아스파라거스", why: "아스파라거스 베이컨말이로 베이컨 양을 아끼면서 풍미를 냅니다" }
+    ],
+    badPairs: [
+      { name: "과량 섭취 시 나트륨", why: "가공육은 나트륨·포화지방이 높아 과량 섭취를 피하세요" }
+    ],
+    dishes: [
+      { name: "베이컨 구이", tip: "기름을 적게 써서 단백질을 그대로 챙겨요" },
+      { name: "베이컨 파스타", tip: "단백질을 면과 함께 한 그릇에 챙겨요" },
+      { name: "베이컨 샐러드", tip: "드레싱은 먹기 직전에 뿌려야 아삭해요" },
+      { name: "베이컨 토스트", tip: "소스는 소량만 발라 담백하게" },
+      { name: "베이컨 볶음밥", tip: "채소를 듬뿍 넣으면 한 그릇 식사가 돼요" }
+    ],
+    source: "USDA FoodData Central · 농촌진흥청 국가표준식품성분 DB 10.4"
+  },
+
+  {
+    id: "quailegg", name: "메추리알", en: "Quail Egg", emoji: "🥚", category: "단백질·해산물", season: "사계절",
+    summary: "작고 알찬 알 — 장조림·꼬치·만두에 넣는 한입 단백질",
+    per100g: { kcal: 158, carbs: 0.5, protein: 13.0, fat: 11.0, fiber: 0.0 },
+    micros: [
+      { name: "단백질", amount: "13", unit: "g" },
+      { name: "철", amount: "3.6", unit: "mg" },
+      { name: "비타민 B12", amount: "1.5", unit: "µg" }
+    ],
+    tags: ["근육·뼈", "눈건강", "피로회복"],
+    benefits: "메추리알은 작고 알찬 달걀로 장조림·꼬치·만두·찜에 넣어 한입 단백질을 챙기기 좋습니다. 단백질과 철분, 비타민 B12가 빈혈 예방과 피로 회복에 도움을 줍니다.",
+    cautions: "달걀 알레르기가 있으면 피하고, 장조림으로 만들면 간장·설탕이 많아 나트륨이 높으니 양을 조절하세요. 완숙으로 익혀 먹고, 껍질은 물에 담갔다 벗기면 잘 벗겨집니다.",
+    daily: "하루 5~10개",
+    goodPairs: [
+      { name: "꽈리고추", why: "메추리알 장조림에 꽈리고추를 더하면 맛과 영양이 균형 잡힙니다" }
+    ],
+    badPairs: [
+      { name: "달걀 알레르기", why: "달걀 알레르기가 있으면 섭취를 피해야 합니다" }
+    ],
+    dishes: [
+      { name: "메추리알 장조림", tip: "조려도 단백질은 남아 있어요. 짜지 않게 간을" },
+      { name: "메추리알 찜", tip: "김을 살짝 올려 뜨겁게 내면 맛있어요" },
+      { name: "메추리알 꼬치", tip: "재료를 같은 크기로 썰어야 고루 익어요" },
+      { name: "메추리알 샐러드", tip: "올리브유를 쓰면 지용성 영양 흡수 ↑" },
+      { name: "메추리알 볶음밥", tip: "간은 마지막에 간장으로만 살짝 해요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "sundubu", name: "순두부", en: "Soft Tofu (Sundubu)", emoji: "🍲", category: "단백질·해산물", season: "사계절",
+    summary: "물컹하고 부드러운 두부 — 순두부찌개·국으로 뜨끈한 한 끼",
+    per100g: { kcal: 47, carbs: 2.0, protein: 5.0, fat: 2.4, fiber: 0.5 },
+    micros: [
+      { name: "칼슘", amount: "35", unit: "mg" },
+      { name: "단백질", amount: "5.0", unit: "g" },
+      { name: "철", amount: "0.8", unit: "mg" }
+    ],
+    tags: ["근육·뼈", "혈압", "피부"],
+    benefits: "순두부는 물컹하고 부드러운 두부로 소화가 편해 순두부찌개·국·전골에 잘 어울립니다. 단백질과 칼슘이 들어 있어 근육·뼈 건강에 도움을 줍니다.",
+    cautions: "순두부찌개는 매운 양념과 나트륨이 높아지기 쉬우니 간을 싱겁게 하고 국물은 적게 먹습니다. 통풍이 있으면 푸린 함량을 고려해 양을 조절하고, 뜨거울 때 화상에 주의하세요.",
+    daily: "하루 150~200g",
+    goodPairs: [
+      { name: "김치", why: "순두부찌개에 김치를 넣으면 감칠맛과 유산균을 함께 챙깁니다" }
+    ],
+    badPairs: [
+      { name: "통풍 시 과량", why: "콩 제품은 푸린이 있어 통풍 환자는 양을 조절하세요" }
+    ],
+    dishes: [
+      { name: "순두부찌개", tip: "국물 양을 조절하면 나트륨을 줄일 수 있어요" },
+      { name: "순두부 파스타", tip: "면수로 농도를 맞추면 소스가 잘 붙어요" },
+      { name: "순두부 샐러드", tip: "생으로 먹어 칼슘 손실이 적어요" },
+      { name: "순두부 수프", tip: "핸드블렌더로 곱게 갈면 부드러운 식감이 돼요" },
+      { name: "순두부 덮밥", tip: "간장 양을 줄여도 양파 단맛이 살아나요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "silkentofu", name: "연두부", en: "Silken Tofu", emoji: "🍲", category: "단백질·해산물", season: "사계절",
+    summary: "매끈하고 부드러운 두부 — 냉두부·샐러드·스프로 가볍게",
+    per100g: { kcal: 54, carbs: 2.2, protein: 5.5, fat: 3.0, fiber: 0.4 },
+    micros: [
+      { name: "칼슘", amount: "40", unit: "mg" },
+      { name: "단백질", amount: "5.5", unit: "g" },
+      { name: "칼륨", amount: "130", unit: "mg" }
+    ],
+    tags: ["근육·뼈", "피부", "혈압"],
+    benefits: "연두부는 매끈하고 부드러워 데치지 않고 냉두부·샐러드·스프로 가볍게 먹을 수 있는 두부입니다. 단백질과 칼슘이 들어 있어 근육·뼈 건강에 도움을 줍니다.",
+    cautions: "수분이 많아 양념이 배기 쉬우므로 간장·소금은 소량만 사용합니다. 개봉 후에는 빨리 상하므로 당일 먹고, 냉장 상태를 유지하며, 유통기한을 확인하세요.",
+    daily: "하루 150~200g",
+    goodPairs: [
+      { name: "유자", why: "연두부 냉두부에 유자청을 올리면 새콤달콤하게 즐깁니다" }
+    ],
+    badPairs: [
+      { name: "통풍 시 과량", why: "콩 제품은 푸린이 있어 통풍 환자는 양을 조절하세요" }
+    ],
+    dishes: [
+      { name: "연두부 샐러드", tip: "올리브유를 쓰면 지용성 영양 흡수 ↑" },
+      { name: "연두부 냉국", tip: "국물은 1~2그릇 정도로 조절해요" },
+      { name: "연두부 찜", tip: "충분히 쪄야 속까지 부드럽고 안전해요" },
+      { name: "연두부 덮밥", tip: "채소를 함께 볶으면 영양이 더 풍부해요" },
+      { name: "연두부 스프", tip: "핸드블렌더로 곱게 갈면 부드러운 식감이 돼요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "yubu", name: "유부", en: "Fried Tofu Pouch", emoji: "🍢", category: "단백질·해산물", season: "사계절",
+    summary: "튀긴 두부 주머니 — 유부초밥·우동·찌개에 감칠맛을 더해요",
+    per100g: { kcal: 380, carbs: 10.0, protein: 20.0, fat: 29.0, fiber: 1.5 },
+    micros: [
+      { name: "단백질", amount: "20", unit: "g" },
+      { name: "칼슘", amount: "150", unit: "mg" },
+      { name: "철", amount: "2.5", unit: "mg" }
+    ],
+    tags: ["근육·뼈", "피로회복"],
+    benefits: "유부는 튀긴 두부로 감칠맛이 있어 유부초밥·우동·찌개·조림에 잘 어울립니다. 단백질과 칼슘이 들어 있어 근육·뼈 건강에 도움을 줍니다.",
+    cautions: "기름에 튀긴 제품이라 열량이 높으므로 끓는 물에 살짝 데쳐 기름을 빼고 조리하면 부담이 줄어듭니다. 유부초밥의 양념·국물은 나트륨이 높아지니 간을 조절하세요.",
+    daily: "하루 30~60g",
+    goodPairs: [
+      { name: "우동", why: "유부우동으로 단백질과 탄수화물을 한 그릇에 챙깁니다" }
+    ],
+    badPairs: [
+      { name: "과량 섭취 시 기름·열량", why: "튀긴 두부라 기름과 열량이 높아 과량 섭취를 피하세요" }
+    ],
+    dishes: [
+      { name: "유부초밥", tip: "잡곡 비율을 조절하면 식감이 좋아져요" },
+      { name: "유부 우동", tip: "면은 삶은 뒤 찬물에 헹궈 아삭함을 살려요" },
+      { name: "유부 된장국", tip: "끓이면 될수록 구수한 맛이 깊어져요" },
+      { name: "유부 샐러드", tip: "드레싱은 먹기 직전에 뿌려야 아삭해요" },
+      { name: "유부 덮밥", tip: "채소를 함께 볶으면 영양이 더 풍부해요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "biji", name: "비지", en: "Soy Pulp (Biji)", emoji: "🍲", category: "단백질·해산물", season: "사계절",
+    summary: "두부를 만들고 남은 콩 찌꺼기 — 식이섬유·단백질이 풍부한 찌개 재료",
+    per100g: { kcal: 90, carbs: 8.0, protein: 9.0, fat: 3.0, fiber: 2.5 },
+    micros: [
+      { name: "단백질", amount: "9", unit: "g" },
+      { name: "식이섬유", amount: "2.5", unit: "g" },
+      { name: "칼슘", amount: "80", unit: "mg" }
+    ],
+    tags: ["근육·뼈", "장건강", "혈당"],
+    benefits: "비지는 두부를 만들고 남은 콩 찌꺼기로 단백질과 식이섬유가 풍부해 비지찌개·전·볶음에 쓰입니다. 식이섬유가 장 운동과 혈당 관리에 도움을 줍니다.",
+    cautions: "수분이 많아 빨리 상하므로 당일 먹거나 냉동 보관하고, 비지찌개는 돼지고기·김치와 함께 끓여 짜지 않게 간을 맞춥니다. 통풍이 있으면 푸린 함량을 고려해 양을 조절하세요.",
+    daily: "하루 100~150g",
+    goodPairs: [
+      { name: "김치", why: "비지찌개에 김치를 더하면 감칠맛과 유산균을 함께 챙깁니다" }
+    ],
+    badPairs: [
+      { name: "통풍 시 과량", why: "콩 제품은 푸린이 있어 통풍 환자는 양을 조절하세요" }
+    ],
+    dishes: [
+      { name: "비지찌개", tip: "국물 양을 조절하면 나트륨을 줄일 수 있어요" },
+      { name: "비지전", tip: "부친 뒤 키친타월로 기름을 빼면 좋아요" },
+      { name: "비지 볶음", tip: "간은 마지막에 해야 수분이 덜 생겨요" },
+      { name: "비지 덮밥", tip: "채소를 함께 볶으면 영양이 더 풍부해요" },
+      { name: "비지 수프", tip: "우유·생크림은 약불에서 넣어야 분리되지 않아요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "milk", name: "우유", en: "Milk", emoji: "🥛", category: "단백질·해산물", season: "사계절",
+    summary: "칼슘·단백질의 대표 식품 — 한 잔으로 뼈 건강과 포만감을",
+    per100g: { kcal: 66, carbs: 4.8, protein: 3.3, fat: 3.8, fiber: 0.0 },
+    micros: [
+      { name: "칼슘", amount: "120", unit: "mg" },
+      { name: "단백질", amount: "3.3", unit: "g" },
+      { name: "비타민 B2", amount: "0.18", unit: "mg" }
+    ],
+    tags: ["근육·뼈", "수면·집중", "피부"],
+    benefits: "우유는 칼슘과 단백질이 균형 잡힌 대표 식품으로 뼈 건강과 포만감에 도움을 줍니다. 비타민 B2와 트립토판이 들어 있어 두유·요거트·스무디 재료로도 흔히 씁니다.",
+    cautions: "유당불내증이 있으면 배가 아프거나 설사를 할 수 있어 소량씩 나누어 마시거나 유당 제거 우유를 이용하세요. 우유 알레르기가 있으면 피하고, 개봉 후에는 냉장 보관하며 빨리 마십니다.",
+    daily: "하루 1~2잔(200~400ml)",
+    goodPairs: [
+      { name: "귀리", why: "우유와 귀리를 함께 먹으면 칼슘과 식이섬유를 보충합니다" }
+    ],
+    badPairs: [
+      { name: "유당불내증", why: "유당을 분해하지 못해 복통·설사가 생길 수 있으니 소량씩 나누어 드세요" }
+    ],
+    dishes: [
+      { name: "우유 스무디", tip: "칼슘을 음료로 간편하게 챙겨요" },
+      { name: "우유 푸딩", tip: "먹기 좋은 크기로 나눠 보관해요" },
+      { name: "우유 수프", tip: "소금·후추는 마지막에 간을 맞춰요" },
+      { name: "우유 카레", tip: "밥 양을 줄이면 한 끼 부담이 적어요" },
+      { name: "우유 쿠키", tip: "먹기 좋은 크기로 나눠 보관해요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "fishcake", name: "어묵", en: "Fish Cake", emoji: "🍢", category: "단백질·해산물", season: "사계절",
+    summary: "생선 살 반죽을 쪄낸 어묵 — 국·떡볶이·볶음으로 간편한 단백질",
+    per100g: { kcal: 120, carbs: 10.0, protein: 10.0, fat: 4.0, fiber: 0.5 },
+    micros: [
+      { name: "단백질", amount: "10", unit: "g" },
+      { name: "나트륨", amount: "700", unit: "mg" },
+      { name: "칼슘", amount: "40", unit: "mg" }
+    ],
+    tags: ["근육·뼈", "피로회복"],
+    benefits: "어묵은 생선 살을 반죽해 만든 가공식품으로 국·떡볶이·볶음에 넣으면 감칠맛과 단백질을 간편하게 챙길 수 있습니다. 칼슘도 들어 있습니다.",
+    cautions: "나트륨과 탄수화물(밀가루)이 들어 있어 끓는 물에 데쳐 염분을 뺀 뒤 조리하면 부담이 줄어듭니다. 어류 알레르기가 있으면 피하고, 떡볶이·어묵탕 국물은 적게 먹습니다.",
+    daily: "하루 50~100g",
+    goodPairs: [
+      { name: "무", why: "어묵무국·어묵탕에 무를 넣으면 국물이 맑고 깔끔해집니다" }
+    ],
+    badPairs: [
+      { name: "과량 섭취 시 나트륨", why: "가공 어묵은 나트륨이 높아 국물째 많이 먹지 않도록 주의하세요" }
+    ],
+    dishes: [
+      { name: "어묵탕", tip: "육수를 내면 감칠맛과 영양이 더해져요" },
+      { name: "어묵 볶음", tip: "단백질 손실을 줄이려 센 불에 짧게 볶아요" },
+      { name: "어묵 우동", tip: "단백질을 면과 함께 한 그릇에 챙겨요" },
+      { name: "어묵 덮밥", tip: "국물이 자작할 때 불을 꺼야 밥이 불지 않아요" },
+      { name: "어묵 카레", tip: "밥 양을 줄이면 한 끼 부담이 적어요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "kkolttugi", name: "꼴뚜기", en: "Baby Squid", emoji: "🦑", category: "단백질·해산물", season: "가을·겨울",
+    summary: "작고 부드러운 어린 오징어 — 무침·젓갈·볶음에 감칠맛 가득",
+    per100g: { kcal: 65, carbs: 1.5, protein: 13.0, fat: 0.9, fiber: 0.0 },
+    micros: [
+      { name: "타우린", amount: "풍부", unit: "" },
+      { name: "단백질", amount: "13", unit: "g" },
+      { name: "칼슘", amount: "75", unit: "mg" }
+    ],
+    tags: ["근육·뼈", "피로회복", "간건강", "눈건강"],
+    benefits: "꼴뚜기는 작고 부드러운 어린 오징어로 무침·젓갈·볶음·탕에 쓰이며, 단백질과 타우린이 피로 회복과 간 건강에 도움을 줍니다. 칼슘도 들어 있습니다.",
+    cautions: "젓갈·무침으로 먹을 때는 염도가 높아 소량만 먹고 흰밥·채소와 곁들이세요. 신선도가 중요한 해산물이므로 비린내가 나거나 표면이 변한 것은 피하고, 충분히 익혀 먹는 것이 안전합니다.",
+    daily: "하루 50~100g",
+    goodPairs: [
+      { name: "청양고추", why: "꼴뚜기볶음에 청양고추를 넣으면 비린 향이 줄고 맛이 살아납니다" }
+    ],
+    badPairs: [
+      { name: "통풍 시 과량", why: "오징어류는 푸린이 있어 통풍 환자는 양을 조절하세요" }
+    ],
+    dishes: [
+      { name: "꼴뚜기 무침", tip: "데치는 시간을 짧게 해 영양소 손실을 줄여요" },
+      { name: "꼴뚜기 볶음", tip: "타우린 손실을 줄이려 센 불에 짧게 볶아요" },
+      { name: "꼴뚜기젓", tip: "간이 짜면 물에 헹구거나 채소를 더해요" },
+      { name: "꼴뚜기탕", tip: "국물은 1~2그릇 정도로 조절해요" },
+      { name: "꼴뚜기 덮밥", tip: "간장 양을 줄여도 양파 단맛이 살아나요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 표준수산물성분표(2023)"
+  },
+
+  {
+    id: "hanchi", name: "한치", en: "Mitre Squid", emoji: "🦑", category: "단백질·해산물", season: "여름·가을",
+    summary: "제주 별미 한치 — 부드러운 살과 쫄깃한 식감의 여름 오징어",
+    per100g: { kcal: 72, carbs: 1.2, protein: 15.0, fat: 0.8, fiber: 0.0 },
+    micros: [
+      { name: "타우린", amount: "풍부", unit: "" },
+      { name: "단백질", amount: "15", unit: "g" },
+      { name: "인", amount: "200", unit: "mg" }
+    ],
+    tags: ["근육·뼈", "피로회복", "간건강"],
+    benefits: "한치는 제주에서 즐겨 먹는 부드러운 오징어로 숙회·구이·볶음·덮밥에 잘 어울립니다. 단백질과 타우린이 피로 회복과 간 건강에 도움을 줍니다.",
+    cautions: "살이 연해 오래 익히면 질겨지므로 숙회는 끓는 물에 짧게 담갔다 꺼내고, 구이는 센 불에 빠르게 익힙니다. 신선한 것만 먹고, 통풍이 있으면 양을 조절하세요.",
+    daily: "하루 80~120g",
+    goodPairs: [
+      { name: "부추", why: "한치숙회에 부추·초고추장을 곁들이면 향과 맛이 어우러집니다" }
+    ],
+    badPairs: [
+      { name: "통풍 시 과량", why: "오징어류는 푸린이 있어 통풍 환자는 양을 조절하세요" }
+    ],
+    dishes: [
+      { name: "한치 숙회", tip: "김을 살짝 올려 뜨겁게 내면 맛있어요" },
+      { name: "한치 볶음", tip: "타우린 손실을 줄이려 센 불에 짧게 볶아요" },
+      { name: "한치 구이", tip: "센 불에 짧게 굽는 것이 육즙을 지켜요" },
+      { name: "한치 튀김", tip: "키친타월에 올려 기름을 충분히 빼요" },
+      { name: "한치 덮밥", tip: "간장 양을 줄여도 양파 단맛이 살아나요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 표준수산물성분표(2023)"
+  },
+
+  {
+    id: "cuttlefish", name: "갑오징어", en: "Cuttlefish", emoji: "🦑", category: "단백질·해산물", season: "봄·여름",
+    summary: "뼈가 있는 두툼한 오징어 — 볶음·구이·숙회로 쫄깃한 식감",
+    per100g: { kcal: 75, carbs: 1.4, protein: 15.5, fat: 0.9, fiber: 0.0 },
+    micros: [
+      { name: "타우린", amount: "풍부", unit: "" },
+      { name: "단백질", amount: "15.5", unit: "g" },
+      { name: "아연", amount: "1.5", unit: "mg" }
+    ],
+    tags: ["근육·뼈", "피로회복", "면역"],
+    benefits: "갑오징어는 살이 두툼하고 쫄깃해 볶음·구이·숙회로 즐기는 오징어입니다. 단백질과 타우린, 아연이 근육·피로 회복과 면역에 도움을 줍니다.",
+    cautions: "두꺼운 살은 칼집을 넣어야 익었을 때 말리지 않고 부드럽습니다. 내장·뼈·입을 제거해 깨끗이 손질하고 충분히 익혀 먹으며, 통풍이 있으면 양을 조절하세요.",
+    daily: "하루 80~120g",
+    goodPairs: [
+      { name: "청양고추", why: "갑오징어볶음에 청양고추를 더하면 매콤함과 감칠맛이 어우러집니다" }
+    ],
+    badPairs: [
+      { name: "통풍 시 과량", why: "오징어류는 푸린이 있어 통풍 환자는 양을 조절하세요" }
+    ],
+    dishes: [
+      { name: "갑오징어 볶음", tip: "타우린 손실을 줄이려 센 불에 짧게 볶아요" },
+      { name: "갑오징어 숙회", tip: "김을 살짝 올려 뜨겁게 내면 맛있어요" },
+      { name: "갑오징어 구이", tip: "센 불에 짧게 굽는 것이 육즙을 지켜요" },
+      { name: "갑오징어 파스타", tip: "면수로 농도를 맞추면 소스가 잘 붙어요" },
+      { name: "갑오징어 덮밥", tip: "간장 양을 줄여도 양파 단맛이 살아나요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 표준수산물성분표(2023)"
+  },
+
+  {
+    id: "mideodeok", name: "미더덕", en: "Mideodeok", emoji: "🐚", category: "단백질·해산물", season: "겨울·봄",
+    summary: "꼬리가 달린 바다 멍게류 — 쫄깃한 식감의 된장국·찜 재료",
+    per100g: { kcal: 45, carbs: 3.0, protein: 7.0, fat: 0.6, fiber: 0.0 },
+    micros: [
+      { name: "타우린", amount: "풍부", unit: "" },
+      { name: "칼슘", amount: "60", unit: "mg" },
+      { name: "철", amount: "2.0", unit: "mg" }
+    ],
+    tags: ["피로회복", "근육·뼈", "면역"],
+    benefits: "미더덕은 꼬리가 달린 해양 생물로 쫄깃한 식감이 있어 된장국·찜·볶음에 쓰입니다. 단백질과 타우린, 철분이 피로 회복과 뼈 건강에 도움을 줍니다.",
+    cautions: "껍질과 꼬리 끝의 내장을 제거하고 여러 번 씻어야 잡내가 줄어듭니다. 반드시 익혀 먹고, 해산물 알레르기가 있으면 피하세요. 국물 간은 싱겁게 맞춥니다.",
+    daily: "하루 50~100g",
+    goodPairs: [
+      { name: "부추", why: "미더덕찜에 부추를 곁들이면 향이 살고 잡내가 줄어듭니다" }
+    ],
+    badPairs: [
+      { name: "해산물 알레르기", why: "해산물 알레르기가 있으면 섭취를 피하고 주의하세요" }
+    ],
+    dishes: [
+      { name: "미더덕탕", tip: "육수를 내면 감칠맛과 영양이 더해져요" },
+      { name: "미더덕 찜", tip: "충분히 쪄야 속까지 부드럽고 안전해요" },
+      { name: "미더덕전", tip: "부친 뒤 키친타월로 기름을 빼면 좋아요" },
+      { name: "미더덕 볶음", tip: "타우린 손실을 줄이려 센 불에 짧게 볶아요" },
+      { name: "미더덕 된장국", tip: "간은 마지막에 봐서 짜지 않게 해요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 표준수산물성분표(2023)"
+  },
+
+  {
+    id: "croaker", name: "민어", en: "Croaker", emoji: "🐟", category: "단백질·해산물", season: "여름",
+    summary: "여름 대표 고급 생선 — 부드러운 살과 담백한 맛의 구이·탕",
+    per100g: { kcal: 110, carbs: 0.0, protein: 20.0, fat: 3.0, fiber: 0.0 },
+    micros: [
+      { name: "단백질", amount: "20", unit: "g" },
+      { name: "비타민 B12", amount: "2.5", unit: "µg" },
+      { name: "셀레늄", amount: "30", unit: "µg" }
+    ],
+    tags: ["근육·뼈", "피로회복", "피부"],
+    benefits: "민어는 여름철 부드러운 살과 담백한 맛이 좋아 구이·탕·찜·회로 즐기는 생선입니다. 단백질과 비타민 B12, 셀레늄이 근육·피로 회복에 도움을 줍니다.",
+    cautions: "비린내를 줄이려고 흐르는 물에 깨끗이 씻고 소금·생강으로 밑간합니다. 완전히 익혀 먹고, 생회로 먹을 때는 신선한 것만 믿을 수 있는 곳에서 드세요.",
+    daily: "하루 100~150g",
+    goodPairs: [
+      { name: "부추", why: "민어탕·구이에 부추를 곁들이면 비린 향이 줄어듭니다" }
+    ],
+    badPairs: [
+      { name: "통풍 시 과량", why: "생선은 푸린이 있어 통풍 환자는 양을 조절하세요" }
+    ],
+    dishes: [
+      { name: "민어 구이", tip: "기름을 적게 써서 단백질을 그대로 챙겨요" },
+      { name: "민어 매운탕", tip: "단백질을 함께 챙기는 보양 한 그릇이에요" },
+      { name: "민어 찜", tip: "김을 살짝 올려 뜨겁게 내면 맛있어요" },
+      { name: "민어 조림", tip: "조려도 단백질은 남아 있어요. 짜지 않게 간을" },
+      { name: "민어 덮밥", tip: "간장 양을 줄여도 양파 단맛이 살아나요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 표준수산물성분표(2023)"
+  },
+
+  {
+    id: "seabass", name: "농어", en: "Sea Bass", emoji: "🐟", category: "단백질·해산물", season: "가을·겨울",
+    summary: "쫄깃한 흰살 생선 — 구이·매운탕·찜으로 담백하게",
+    per100g: { kcal: 105, carbs: 0.0, protein: 19.0, fat: 3.0, fiber: 0.0 },
+    micros: [
+      { name: "단백질", amount: "19", unit: "g" },
+      { name: "비타민 D", amount: "4", unit: "µg" },
+      { name: "셀레늄", amount: "28", unit: "µg" }
+    ],
+    tags: ["근육·뼈", "눈건강", "면역"],
+    benefits: "농어는 쫄깃한 흰살과 담백한 맛이 좋아 구이·매운탕·찜·회로 즐기는 생선입니다. 단백질과 비타민 D, 셀레늄이 근육·뼈 건강과 면역에 도움을 줍니다.",
+    cautions: "비늘을 꼼꼼히 긁어내고 아가미·내장을 제거해 씻어야 비린내가 줄어듭니다. 흰살 생선은 완전히 익혀 먹고, 통풍이 있으면 양을 조절하세요.",
+    daily: "하루 100~150g",
+    goodPairs: [
+      { name: "무", why: "농어 매운탕에 무를 넣으면 국물이 깔끔하고 시원합니다" }
+    ],
+    badPairs: [
+      { name: "통풍 시 과량", why: "생선은 푸린이 있어 통풍 환자는 양을 조절하세요" }
+    ],
+    dishes: [
+      { name: "농어 구이", tip: "기름을 적게 써서 단백질을 그대로 챙겨요" },
+      { name: "농어 매운탕", tip: "국물 양을 조절하면 나트륨을 줄일 수 있어요" },
+      { name: "농어 찜", tip: "초고추장을 곁들이면 담백함이 살아나요" },
+      { name: "농어 조림", tip: "물엿 대신 조청을 쓰면 은은한 단맛이 나요" },
+      { name: "농어 덮밥", tip: "국물이 자작할 때 불을 꺼야 밥이 불지 않아요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 표준수산물성분표(2023)"
+  },
+
+  {
+    id: "dongtae", name: "동태", en: "Frozen Pollack", emoji: "🐟", category: "단백질·해산물", season: "겨울",
+    summary: "얼린 명태 — 담백한 살로 동태탕·찜·전에 쓰는 겨울 생선",
+    per100g: { kcal: 80, carbs: 0.0, protein: 17.5, fat: 0.7, fiber: 0.0 },
+    micros: [
+      { name: "단백질", amount: "17.5", unit: "g" },
+      { name: "셀레늄", amount: "25", unit: "µg" },
+      { name: "비타민 B12", amount: "1.5", unit: "µg" }
+    ],
+    tags: ["근육·뼈", "피로회복", "간건강"],
+    benefits: "동태는 명태를 얼린 생선으로 담백한 살이 있어 동태탕·찜·전·순두부찌개에 잘 어울립니다. 단백질과 셀레늄, 비타민 B12가 피로 회복에 도움을 줍니다.",
+    cautions: "얼린 것을 녹일 때는 냉장고에서 천천히 해동하고, 녹은 상태로 오래 두지 말아야 비린내가 적습니다. 살이 부서지기 쉬우므로 국물에 넣은 뒤 너무 세게 저리지 않습니다.",
+    daily: "하루 100~150g",
+    goodPairs: [
+      { name: "두부", why: "동태탕·순두부찌개에 두부를 더하면 단백질을 보충합니다" }
+    ],
+    badPairs: [
+      { name: "통풍 시 과량", why: "생선은 푸린이 있어 통풍 환자는 양을 조절하세요" }
+    ],
+    dishes: [
+      { name: "동태탕", tip: "단백질이 국물에 우러나요. 간은 싱겁게" },
+      { name: "동태 찜", tip: "충분히 쪄야 속까지 부드럽고 안전해요" },
+      { name: "동태전", tip: "부친 뒤 키친타월로 기름을 빼면 좋아요" },
+      { name: "동태 조림", tip: "물엿 대신 조청을 쓰면 은은한 단맛이 나요" },
+      { name: "동태 덮밥", tip: "국물이 자작할 때 불을 꺼야 밥이 불지 않아요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 표준수산물성분표(2023)"
+  },
+
+  {
+    id: "hwangtae", name: "황태", en: "Dried Pollack", emoji: "🐟", category: "단백질·해산물", season: "겨울",
+    summary: "얼렸다 말린 명태 — 구수한 향의 해장국·구이·무침 재료",
+    per100g: { kcal: 300, carbs: 0.0, protein: 68.0, fat: 2.5, fiber: 0.0 },
+    micros: [
+      { name: "단백질", amount: "68", unit: "g" },
+      { name: "셀레늄", amount: "60", unit: "µg" },
+      { name: "비타민 B12", amount: "3.0", unit: "µg" }
+    ],
+    tags: ["근육·뼈", "피로회복", "수면·집중"],
+    benefits: "황태는 명태를 얼렸다 말린 생선으로 단백질이 농축되고 구수한 향이 있어 해장국·구이·무침·전에 잘 어울립니다. 셀레늄과 비타민 B12도 풍부합니다.",
+    cautions: "건조 상태로는 단단하므로 물에 충분히 불려 부드럽게 찢은 뒤 조리합니다. 염장 제품은 나트륨이 높으니 물에 헹궈 간을 줄이고, 해장국 국물은 적당히 드세요.",
+    daily: "하루 20~40g(마른 것, 불린 후 60~100g)",
+    goodPairs: [
+      { name: "콩나물", why: "황태콩나물국으로 구수한 국물과 단백질을 함께 챙깁니다" }
+    ],
+    badPairs: [
+      { name: "과량 섭취 시 나트륨", why: "염장 황태는 나트륨이 높아 과량 섭취 시 혈압에 부담이 됩니다" }
+    ],
+    dishes: [
+      { name: "황태 해장국", tip: "된장으로 근육·뼈에 좋은 발효 콩을 함께 챙겨요" },
+      { name: "황태 양념구이", tip: "기름을 적게 써서 단백질을 그대로 챙겨요" },
+      { name: "황태 찜", tip: "충분히 쪄야 속까지 부드럽고 안전해요" },
+      { name: "황태 무침", tip: "데치는 시간을 짧게 해 영양소 손실을 줄여요" },
+      { name: "황태 덮밥", tip: "간장 양을 줄여도 양파 단맛이 살아나요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 표준수산물성분표(2023)"
+  },
+
+  {
+    id: "bugeo", name: "북어", en: "Bugeo (Dried Pollack)", emoji: "🐟", category: "단백질·해산물", season: "사계절",
+    summary: "말린 명태 — 북어국으로 사랑받는 단백질 농축 건어물",
+    per100g: { kcal: 290, carbs: 0.0, protein: 66.0, fat: 2.0, fiber: 0.0 },
+    micros: [
+      { name: "단백질", amount: "66", unit: "g" },
+      { name: "칼륨", amount: "900", unit: "mg" },
+      { name: "셀레늄", amount: "55", unit: "µg" }
+    ],
+    tags: ["근육·뼈", "피로회복", "혈압"],
+    benefits: "북어는 명태를 말린 건어물로 단백질이 농축되어 있어 북어국·찜·조림에 쓰입니다. 칼륨과 셀레늄이 들어 있어 피로 회복과 혈압 관리에 도움을 줍니다.",
+    cautions: "물에 불려 부드럽게 찢은 뒤 조리하고, 국물을 끓일 때는 염분을 확인해 간을 싱겁게 맞춥니다. 건어물은 습기를 피해 보관하고, 곰팡이가 생긴 것은 버리세요.",
+    daily: "하루 20~40g(마른 것)",
+    goodPairs: [
+      { name: "무", why: "북어국에 무를 넣으면 국물이 시원하고 칼륨을 보충합니다" }
+    ],
+    badPairs: [
+      { name: "과량 섭취 시 나트륨", why: "염장 북어는 나트륨이 높아 국물째 많이 먹지 않도록 주의하세요" }
+    ],
+    dishes: [
+      { name: "북어국", tip: "국물은 1~2그릇 정도로 조절해요" },
+      { name: "북어 찜", tip: "충분히 쪄야 속까지 부드럽고 안전해요" },
+      { name: "북어 조림", tip: "조려도 단백질은 남아 있어요. 짜지 않게 간을" },
+      { name: "북어 양념구이", tip: "기름을 적게 써서 단백질을 그대로 챙겨요" },
+      { name: "북어 덮밥", tip: "간장 양을 줄여도 양파 단맛이 살아나요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 표준수산물성분표(2023)"
+  },
+
+  {
+    id: "kodari", name: "코다리", en: "Semi-dried Pollack", emoji: "🐟", category: "단백질·해산물", season: "겨울",
+    summary: "반쯤 말린 명태 — 쫄깃한 살로 코다리찜·강정·구이에 제격",
+    per100g: { kcal: 120, carbs: 0.0, protein: 24.0, fat: 2.0, fiber: 0.0 },
+    micros: [
+      { name: "단백질", amount: "24", unit: "g" },
+      { name: "비타민 B12", amount: "2.0", unit: "µg" },
+      { name: "셀레늄", amount: "35", unit: "µg" }
+    ],
+    tags: ["근육·뼈", "피로회복", "피부"],
+    benefits: "코다리는 명태를 반쯤 말린 생선으로 살이 쫄깃해 코다리찜·강정·구이·매운탕에 잘 어울립니다. 단백질과 비타민 B12가 피로 회복에 도움을 줍니다.",
+    cautions: "말린 생선이라 물에 20~30분 불려 부드럽게 만든 뒤 조리하고, 양념이 진한 찜은 나트륨을 줄여 간을 맞춥니다. 비린내가 나거나 곰팡이가 보이면 먹지 말고, 충분히 익혀 드세요.",
+    daily: "하루 100~150g(불린 것)",
+    goodPairs: [
+      { name: "무", why: "코다리찜에 무를 넣으면 국물이 시원하고 감칠맛이 살아납니다" }
+    ],
+    badPairs: [
+      { name: "통풍 시 과량", why: "생선은 푸린이 있어 통풍 환자는 양을 조절하세요" }
+    ],
+    dishes: [
+      { name: "코다리찜", tip: "김을 살짝 올려 뜨겁게 내면 맛있어요" },
+      { name: "코다리조림", tip: "조려도 단백질은 남아 있어요. 짜지 않게 간을" },
+      { name: "코다리 강정", tip: "당을 줄이고 단백질을 챙기는 간식이에요" },
+      { name: "코다리 구이", tip: "센 불에 짧게 굽는 것이 육즙을 지켜요" },
+      { name: "코다리 덮밥", tip: "국물이 자작할 때 불을 꺼야 밥이 불지 않아요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 표준수산물성분표(2023)"
+  },
+
+  {
+    id: "pufferfish", name: "복어", en: "Pufferfish", emoji: "🐡", category: "단백질·해산물", season: "겨울·봄",
+    summary: "담백한 흰살의 별미 — 지리·탕·껍질무침으로 쓰이는 고단백 생선",
+    per100g: { kcal: 85, carbs: 0.0, protein: 18.0, fat: 0.6, fiber: 0.0 },
+    micros: [
+      { name: "단백질", amount: "18", unit: "g" },
+      { name: "비타민 B12", amount: "2.0", unit: "µg" },
+      { name: "칼륨", amount: "300", unit: "mg" }
+    ],
+    tags: ["근육·뼈", "피로회복", "간건강"],
+    benefits: "복어는 담백한 흰살과 쫄깃한 껍질이 있어 지리·탕·껍질무침·구이로 즐기는 생선입니다. 단백질과 비타민 B12가 피로 회복에 도움을 줍니다.",
+    cautions: "복어의 간·난소 등에는 테트로도톡신이 있어 자연산을 임의로 손질하면 치명적입니다. 반드시 허가받은 곳에서 안전하게 처리한 것만 먹고, 임신·수유부와 어린이는 소량만 드세요.",
+    daily: "하루 80~120g",
+    goodPairs: [
+      { name: "미나리", why: "복어탕에 미나리를 넣으면 향긋하고 국물이 시원해집니다" }
+    ],
+    badPairs: [
+      { name: "복어독(자연산 손질)", why: "간·난소의 독이 치명적이므로 반드시 허가받은 곳에서 처리된 것만 먹으세요" }
+    ],
+    dishes: [
+      { name: "복국", tip: "육수를 내면 감칠맛과 영양이 더해져요" },
+      { name: "복 매운탕", tip: "단백질을 함께 챙기는 보양 한 그릇이에요" },
+      { name: "복 지리", tip: "단백질이 국물에 우러나요. 간은 싱겁게" },
+      { name: "복 찜", tip: "초고추장을 곁들이면 담백함이 살아나요" },
+      { name: "복 덮밥", tip: "국물이 자작할 때 불을 꺼야 밥이 불지 않아요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 표준수산물성분표(2023)"
+  },
+
+  {
+    id: "loach", name: "미꾸라지", en: "Loach", emoji: "🐟", category: "단백질·해산물", season: "가을·겨울",
+    summary: "추어탕의 주인공 — 부드러운 살과 철분·칼슘이 풍부한 민물고기",
+    per100g: { kcal: 95, carbs: 0.5, protein: 17.0, fat: 2.5, fiber: 0.0 },
+    micros: [
+      { name: "단백질", amount: "17", unit: "g" },
+      { name: "칼슘", amount: "120", unit: "mg" },
+      { name: "철", amount: "2.5", unit: "mg" }
+    ],
+    tags: ["피로회복", "근육·뼈", "피부"],
+    benefits: "미꾸라지는 추어탕·전·튀김에 쓰는 민물고기로 단백질과 철분, 칼슘이 풍부해 기력 보충과 뼈 건강에 도움을 줍니다. 살이 부드러워 소화가 편합니다.",
+    cautions: "민물고기는 기생충 위험이 있어 생으로 먹지 말고 반드시 충분히 익혀 드세요. 흙내를 뺄 수 있게 며칠 물에 담가 두었다가 조리하고, 비린내가 나거나 신선하지 않은 것은 피하세요.",
+    daily: "하루 100~150g",
+    goodPairs: [
+      { name: "들깨", why: "추어탕에 들깨가루를 넣으면 고소한 향과 불포화지방을 함께 챙깁니다" }
+    ],
+    badPairs: [
+      { name: "생식(기생충)", why: "민물고기를 생으로 먹으면 기생충 감염 위험이 있어 반드시 익혀 드세요" }
+    ],
+    dishes: [
+      { name: "미꾸라지 추어탕", tip: "국물은 1~2그릇 정도로 조절해요" },
+      { name: "미꾸라지전", tip: "부친 뒤 키친타월로 기름을 빼면 좋아요" },
+      { name: "미꾸라지 튀김", tip: "키친타월에 올려 기름을 충분히 빼요" },
+      { name: "미꾸라지 찜", tip: "충분히 쪄야 속까지 부드럽고 안전해요" },
+      { name: "미꾸라지 덮밥", tip: "채소를 함께 볶으면 영양이 더 풍부해요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 표준수산물성분표(2023)"
+  },
+
+  {
+    id: "daseulgi", name: "다슬기", en: "Freshwater Snail", emoji: "🐚", category: "단백질·해산물", season: "봄·여름",
+    summary: "민물 조개 — 해장국·수제비로 시원하게 즐기는 철분 풍부한 식재료",
+    per100g: { kcal: 60, carbs: 2.0, protein: 11.0, fat: 1.0, fiber: 0.0 },
+    micros: [
+      { name: "칼슘", amount: "130", unit: "mg" },
+      { name: "철", amount: "3.0", unit: "mg" },
+      { name: "단백질", amount: "11", unit: "g" }
+    ],
+    tags: ["간건강", "눈건강", "피로회복", "근육·뼈"],
+    benefits: "다슬기는 민물 조개로 해장국·수제비·탕에 넣어 시원한 국물을 내며, 철분과 칼슘, 단백질이 간 건강과 피로 회복에 도움을 줍니다. 눈 건강 관련 전통 식재료로도 쓰입니다.",
+    cautions: "민물에서 나므로 흙·기생충을 피하기 위해 충분히 씻어 해감하고 반드시 익혀 드세요. 다슬기 껍질이 단단해 씹을 때 주의하고, 국물은 짜지 않게 간을 맞춥니다.",
+    daily: "하루 국물 1~2그릇(다슬기 50~100g)",
+    goodPairs: [
+      { name: "부추", why: "다슬기탕·수제비에 부추를 곁들이면 향과 잡내 제거에 좋습니다" }
+    ],
+    badPairs: [
+      { name: "생식(기생충)", why: "민물 다슬기는 기생충 위험이 있어 반드시 충분히 익혀 드세요" }
+    ],
+    dishes: [
+      { name: "다슬기 해장국", tip: "간은 마지막에 봐서 짜지 않게 해요" },
+      { name: "다슬기 수제비", tip: "면은 삶은 뒤 찬물에 헹궈 아삭함을 살려요" },
+      { name: "다슬기 찜", tip: "김을 살짝 올려 뜨겁게 내면 맛있어요" },
+      { name: "다슬기 무침", tip: "참기름과 함께 먹으면 흡수율이 올라가요" },
+      { name: "다슬기 덮밥", tip: "간장 양을 줄여도 양파 단맛이 살아나요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 표준수산물성분표(2023)"
+  },
+
+  {
+    id: "jaecheop", name: "재첩", en: "Marsh Clam", emoji: "🐚", category: "단백질·해산물", season: "봄·여름",
+    summary: "작은 민물 조개 — 재첩국으로 시원한 속풀이에 좋은 철분 식재료",
+    per100g: { kcal: 55, carbs: 3.0, protein: 9.0, fat: 0.8, fiber: 0.0 },
+    micros: [
+      { name: "철", amount: "3.5", unit: "mg" },
+      { name: "칼슘", amount: "90", unit: "mg" },
+      { name: "타우린", amount: "풍부", unit: "" }
+    ],
+    tags: ["간건강", "피로회복", "근육·뼈"],
+    benefits: "재첩은 작은 민물 조개로 재첩국·재첩회로 즐기며, 철분과 칼슘, 타우린이 간 건강과 피로 회복에 도움을 줍니다. 국물이 시원해 속을 편하게 해 줍니다.",
+    cautions: "모래와 흙을 충분히 해감하고 여러 번 씻은 뒤 반드시 익혀 드세요. 국물을 낼 때는 거품을 걷어 맑게 하고, 짠 간장·소금은 소량만 사용하도록 합니다.",
+    daily: "하루 국물 1~2그릇(재첩 50~100g)",
+    goodPairs: [
+      { name: "부추", why: "재첩국에 부추를 띄우면 향과 영양이 어우러집니다" }
+    ],
+    badPairs: [
+      { name: "생식(기생충)", why: "민물 조개는 기생충·세균 위험이 있어 반드시 익혀 드세요" }
+    ],
+    dishes: [
+      { name: "재첩국", tip: "철이 국물에 우러나요. 간은 싱겁게" },
+      { name: "재첩 수제비", tip: "철을 면과 함께 한 그릇에 챙겨요" },
+      { name: "재첩 찜", tip: "충분히 쪄야 속까지 부드럽고 안전해요" },
+      { name: "재첩 무침", tip: "데치는 시간을 짧게 해 영양소 손실을 줄여요" },
+      { name: "재첩전", tip: "기름은 얇게, 반죽은 얇게 부쳐야 담백해요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 표준수산물성분표(2023)"
+  },
+
+  {
+    id: "seasnail", name: "골뱅이", en: "Sea Snail", emoji: "🐚", category: "단백질·해산물", season: "봄·여름",
+    summary: "쫄깃한 바다 고둥 — 새콤매콤 무침과 소면으로 유명한 식재료",
+    per100g: { kcal: 80, carbs: 3.0, protein: 15.0, fat: 1.0, fiber: 0.0 },
+    micros: [
+      { name: "단백질", amount: "15", unit: "g" },
+      { name: "타우린", amount: "풍부", unit: "" },
+      { name: "마그네슘", amount: "60", unit: "mg" }
+    ],
+    tags: ["피로회복", "근육·뼈", "눈건강"],
+    benefits: "골뱅이는 쫄깃한 식감으로 새콤매콤 무침·소면·볶음에 잘 어울리는 고둥류입니다. 단백질과 타우린, 마그네슘이 피로 회복과 근육 건강에 도움을 줍니다.",
+    cautions: "통조림은 염분·양념이 높아 물에 헹구거나 야채를 함께 무쳐 짠맛을 줄입니다. 생골뱅이는 충분히 삶아 익히고, 통풍이 있으면 양을 조절하세요. 알레르기가 있으면 피하세요.",
+    daily: "하루 50~100g",
+    goodPairs: [
+      { name: "오이", why: "골뱅이무침에 오이를 더하면 아삭함과 수분을 보충합니다" }
+    ],
+    badPairs: [
+      { name: "통풍 시 과량", why: "고둥류는 푸린이 있어 통풍 환자는 양을 조절하세요" }
+    ],
+    dishes: [
+      { name: "골뱅이 무침", tip: "데치는 시간을 짧게 해 영양소 손실을 줄여요" },
+      { name: "골뱅이 소면", tip: "단백질을 면과 함께 한 그릇에 챙겨요" },
+      { name: "골뱅이 샐러드", tip: "올리브유를 쓰면 지용성 영양 흡수 ↑" },
+      { name: "골뱅이 볶음", tip: "간은 마지막에 해야 수분이 덜 생겨요" },
+      { name: "골뱅이 덮밥", tip: "채소를 함께 볶으면 영양이 더 풍부해요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 표준수산물성분표(2023)"
+  },
+
+  {
+    id: "mosijogae", name: "모시조개", en: "Manila Clam (Mosi)", emoji: "🐚", category: "단백질·해산물", season: "봄·여름·가을",
+    summary: "시원한 국물의 조개 — 모시조개탕·된장국·술찜에 잘 어울려요",
+    per100g: { kcal: 60, carbs: 2.5, protein: 10.0, fat: 0.8, fiber: 0.0 },
+    micros: [
+      { name: "철", amount: "3.0", unit: "mg" },
+      { name: "칼슘", amount: "80", unit: "mg" },
+      { name: "비타민 B12", amount: "2.0", unit: "µg" }
+    ],
+    tags: ["피로회복", "근육·뼈", "간건강"],
+    benefits: "모시조개는 시원한 국물이 좋아 탕·된장국·술찜·파스타에 쓰이는 조개입니다. 철분과 칼슘, 비타민 B12가 빈혈 예방과 피로 회복에 도움을 줍니다.",
+    cautions: "흐르는 물에 껍질을 문질러 씻고 소금물에 해감한 뒤, 입을 벌리지 않는 것은 버립니다. 국물 간은 싱겁게 하고, 조개 알레르기가 있으면 피하세요.",
+    daily: "하루 100~150g",
+    goodPairs: [
+      { name: "부추", why: "모시조개탕에 부추를 넣으면 국물이 맑고 향긋해집니다" }
+    ],
+    badPairs: [
+      { name: "패류 알레르기", why: "조개류 알레르기가 있으면 섭취를 피해야 합니다" }
+    ],
+    dishes: [
+      { name: "모시조개탕", tip: "국물은 1~2그릇 정도로 조절해요" },
+      { name: "모시조개 된장국", tip: "간은 마지막에 봐서 짜지 않게 해요" },
+      { name: "모시조개 파스타", tip: "면은 삶은 뒤 찬물에 헹궈 아삭함을 살려요" },
+      { name: "모시조개전", tip: "부친 뒤 키친타월로 기름을 빼면 좋아요" },
+      { name: "모시조개 덮밥", tip: "채소를 함께 볶으면 영양이 더 풍부해요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 표준수산물성분표(2023)"
+  },
+
+  {
+    id: "dongjuk", name: "동죽", en: "Dongjuk Clam", emoji: "🐚", category: "단백질·해산물", season: "봄·여름·가을",
+    summary: "동그란 조개 — 동죽탕·된장국으로 시원한 국물을 내요",
+    per100g: { kcal: 58, carbs: 2.5, protein: 10.0, fat: 0.8, fiber: 0.0 },
+    micros: [
+      { name: "철", amount: "2.8", unit: "mg" },
+      { name: "칼슘", amount: "85", unit: "mg" },
+      { name: "타우린", amount: "풍부", unit: "" }
+    ],
+    tags: ["피로회복", "근육·뼈", "간건강"],
+    benefits: "동죽은 동그란 껍질의 조개로 국물이 시원해 동죽탕·된장국·죽에 쓰입니다. 철분과 칼슘, 타우린이 피로 회복과 간 건강에 도움을 줍니다.",
+    cautions: "모래를 충분히 해감하고 껍질을 문질러 씻은 뒤, 입을 벌리지 않거나 깨진 것은 버립니다. 국물은 싱겁게 간하고, 조개 알레르기가 있으면 피하세요.",
+    daily: "하루 100~150g",
+    goodPairs: [
+      { name: "부추", why: "동죽탕에 부추를 넣으면 국물이 맑고 향긋해집니다" }
+    ],
+    badPairs: [
+      { name: "패류 알레르기", why: "조개류 알레르기가 있으면 섭취를 피해야 합니다" }
+    ],
+    dishes: [
+      { name: "동죽탕", tip: "국물은 1~2그릇 정도로 조절해요" },
+      { name: "동죽 된장국", tip: "된장으로 피로회복에 좋은 발효 콩을 함께 챙겨요" },
+      { name: "동죽 파스타", tip: "면은 삶은 뒤 찬물에 헹궈 아삭함을 살려요" },
+      { name: "동죽전", tip: "부친 뒤 키친타월로 기름을 빼면 좋아요" },
+      { name: "동죽 덮밥", tip: "국물이 자작할 때 불을 꺼야 밥이 불지 않아요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 표준수산물성분표(2023)"
+  },
+
+  {
+    id: "baekhap", name: "백합", en: "Hard Clam (Baekhap)", emoji: "🐚", category: "단백질·해산물", season: "봄·여름·가을",
+    summary: "두툼한 큰 조개 — 백합탕·찜·죽으로 쫄깃한 식감을",
+    per100g: { kcal: 70, carbs: 3.0, protein: 12.0, fat: 1.0, fiber: 0.0 },
+    micros: [
+      { name: "단백질", amount: "12", unit: "g" },
+      { name: "철", amount: "2.5", unit: "mg" },
+      { name: "칼슘", amount: "90", unit: "mg" }
+    ],
+    tags: ["근육·뼈", "피로회복", "간건강"],
+    benefits: "백합은 두툼한 살이 쫄깃한 큰 조개로 백합탕·찜·죽·파스타에 잘 어울립니다. 단백질과 철분, 칼슘이 근육·뼈 건강과 피로 회복에 도움을 줍니다.",
+    cautions: "해감 후 껍질째 충분히 익히고, 입을 벌리지 않는 것은 먹지 않습니다. 살이 두꺼워 속까지 익도록 시간을 두고, 조개 알레르기가 있으면 피하세요.",
+    daily: "하루 100~150g",
+    goodPairs: [
+      { name: "부추", why: "백합탕에 부추를 넣으면 향긋하고 시원한 맛이 살아납니다" }
+    ],
+    badPairs: [
+      { name: "패류 알레르기", why: "조개류 알레르기가 있으면 섭취를 피해야 합니다" }
+    ],
+    dishes: [
+      { name: "백합탕", tip: "단백질이 국물에 우러나요. 간은 싱겁게" },
+      { name: "백합 찜", tip: "초고추장을 곁들이면 담백함이 살아나요" },
+      { name: "백합죽", tip: "저어 가며 끓이면 바닥이 눌지 않아요" },
+      { name: "백합 파스타", tip: "면수로 농도를 맞추면 소스가 잘 붙어요" },
+      { name: "백합전", tip: "부친 뒤 키친타월로 기름을 빼면 좋아요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 표준수산물성분표(2023)"
+  },
+
+  {
+    id: "uni", name: "성게알", en: "Sea Urchin Roe", emoji: "🐚", category: "단백질·해산물", season: "봄·여름",
+    summary: "바다의 노른자 — 고소하고 부드러운 성게알, 김·덮밥에 잘 어울려요",
+    per100g: { kcal: 120, carbs: 3.0, protein: 13.0, fat: 6.0, fiber: 0.0 },
+    micros: [
+      { name: "단백질", amount: "13", unit: "g" },
+      { name: "오메가3", amount: "풍부", unit: "" },
+      { name: "아연", amount: "2.0", unit: "mg" }
+    ],
+    tags: ["근육·뼈", "피로회복", "피부"],
+    benefits: "성게알은 고소하고 부드러운 맛으로 덮밥·김밥·파스타·찜에 쓰이는 해산물입니다. 단백질과 오메가3, 아연이 근육·피로 회복과 피부 건강에 도움을 줍니다.",
+    cautions: "상하기 쉬운 해산물이므로 신선한 것만 바로 먹고, 냄새가 나거나 색이 변한 것은 피합니다. 알레르기가 있으면 섭취를 피하고, 소금에 절인 것은 염분을 확인하세요.",
+    daily: "하루 30~50g",
+    goodPairs: [
+      { name: "김", why: "성게알밥에 김을 곁들이면 고소함과 식이섬유를 함께 챙깁니다" }
+    ],
+    badPairs: [
+      { name: "해산물 알레르기", why: "해산물 알레르기가 있으면 섭취를 피하고 주의하세요" }
+    ],
+    dishes: [
+      { name: "성게알밥", tip: "밥에 넣으면 단백질을 함께 챙길 수 있어요" },
+      { name: "성게알 파스타", tip: "단백질을 면과 함께 한 그릇에 챙겨요" },
+      { name: "성게알 미역국", tip: "국물은 1~2그릇 정도로 조절해요" },
+      { name: "성게알 샐러드", tip: "생으로 먹어 단백질 손실이 적어요" },
+      { name: "성게알전", tip: "기름은 얇게, 반죽은 얇게 부쳐야 담백해요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 표준수산물성분표(2023)"
+  },
+
+  {
+    id: "tobiko", name: "날치알", en: "Flying Fish Roe", emoji: "🐟", category: "단백질·해산물", season: "사계절",
+    summary: "톡톡 터지는 알 — 초밥·덮밥·샐러드 토핑으로 씹는 재미",
+    per100g: { kcal: 90, carbs: 3.0, protein: 15.0, fat: 2.0, fiber: 0.0 },
+    micros: [
+      { name: "단백질", amount: "15", unit: "g" },
+      { name: "오메가3", amount: "풍부", unit: "" },
+      { name: "나트륨", amount: "300", unit: "mg" }
+    ],
+    tags: ["근육·뼈", "피로회복"],
+    benefits: "날치알은 톡톡 터지는 식감으로 초밥·덮밥·샐러드 토핑에 쓰이며 단백질과 오메가3가 들어 있습니다. 양이 적어도 식감과 색감을 살려 줍니다.",
+    cautions: "염장·착색 제품이 많아 나트륨이 높으니 소량만 사용하고, 어류·알레르기가 있으면 피하세요. 냉장 보관하고 유통기한을 지키며, 가열하지 않고 먹는 경우 신선도를 확인하세요.",
+    daily: "하루 10~30g",
+    goodPairs: [
+      { name: "오이", why: "날치알 샐러드에 오이를 더하면 아삭한 식감과 수분을 보충합니다" }
+    ],
+    badPairs: [
+      { name: "알레르기·염장", why: "염장 알류는 나트륨이 높고 알레르기 위험이 있어 소량만 드세요" }
+    ],
+    dishes: [
+      { name: "날치알 초밥", tip: "밥에 넣으면 단백질을 함께 챙길 수 있어요" },
+      { name: "날치알 샐러드", tip: "생으로 먹어 단백질 손실이 적어요" },
+      { name: "날치알 파스타", tip: "면수로 농도를 맞추면 소스가 잘 붙어요" },
+      { name: "날치알 주먹밥", tip: "밥에 넣으면 단백질을 함께 챙길 수 있어요" },
+      { name: "날치알 덮밥", tip: "국물이 자작할 때 불을 꺼야 밥이 불지 않아요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 표준수산물성분표(2023)"
+  },
+
+  {
+    id: "salmonroe", name: "연어알", en: "Salmon Roe", emoji: "🐟", category: "단백질·해산물", season: "가을",
+    summary: "이쿠라 — 짭짤하고 톡톡 터지는 연어 알, 덮밥·초밥에 인기",
+    per100g: { kcal: 160, carbs: 3.0, protein: 22.0, fat: 6.0, fiber: 0.0 },
+    micros: [
+      { name: "단백질", amount: "22", unit: "g" },
+      { name: "오메가3", amount: "풍부", unit: "" },
+      { name: "비타민 D", amount: "8", unit: "µg" }
+    ],
+    tags: ["근육·뼈", "눈건강", "피부"],
+    benefits: "연어알은 짭짤하고 톡톡 터지는 식감으로 덮밥·초밥·김에 올려 먹는 알입니다. 단백질과 오메가3, 비타민 D가 근육·뼈와 눈 건강에 도움을 줍니다.",
+    cautions: "염장된 알은 나트륨이 높으므로 소량만 먹고, 알레르기가 있으면 피하세요. 냉장 보관하고 개봉 후에는 빨리 먹으며, 임신 중에는 신선한 상태를 확인하고 전문가와 상의하세요.",
+    daily: "하루 20~40g",
+    goodPairs: [
+      { name: "김", why: "연어알밥에 김을 곁들이면 고소함과 영양이 잘 어울립니다" }
+    ],
+    badPairs: [
+      { name: "알레르기·염장", why: "염장 알류는 나트륨이 높고 알레르기 위험이 있어 소량만 드세요" }
+    ],
+    dishes: [
+      { name: "연어알밥", tip: "잡곡 비율을 조절하면 식감이 좋아져요" },
+      { name: "연어알 초밥", tip: "잡곡 비율을 조절하면 식감이 좋아져요" },
+      { name: "연어알 파스타", tip: "면은 삶은 뒤 찬물에 헹궈 아삭함을 살려요" },
+      { name: "연어알 샐러드", tip: "생으로 먹어 단백질 손실이 적어요" },
+      { name: "연어알 주먹밥", tip: "잡곡 비율을 조절하면 식감이 좋아져요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 표준수산물성분표(2023)"
+  },
+
+  {
+    id: "redcrab", name: "홍게", en: "Red Snow Crab", emoji: "🦀", category: "단백질·해산물", season: "겨울·봄",
+    summary: "붉은 다리와 달큰한 살 — 찜·탕·볶음밥으로 겨울 별미",
+    per100g: { kcal: 85, carbs: 1.0, protein: 17.0, fat: 1.5, fiber: 0.0 },
+    micros: [
+      { name: "단백질", amount: "17", unit: "g" },
+      { name: "아연", amount: "3.0", unit: "mg" },
+      { name: "셀레늄", amount: "30", unit: "µg" }
+    ],
+    tags: ["근육·뼈", "피로회복", "면역"],
+    benefits: "홍게는 붉은 다리와 달큰한 살이 있어 찜·탕·볶음밥으로 즐기는 겨울 게입니다. 단백질과 아연, 셀레늄이 근육·피로 회복과 면역에 도움을 줍니다.",
+    cautions: "갑각류 알레르기가 있으면 피하고, 게장·내장은 염분과 콜레스테롤이 높아 소량만 먹습니다. 찜은 충분히 익혀 드시고, 남은 살은 냉장 보관해 빨리 드세요.",
+    daily: "하루 100~150g",
+    goodPairs: [
+      { name: "레몬", why: "홍게찜에 레몬을 곁들이면 비린 향이 산뜻해집니다" }
+    ],
+    badPairs: [
+      { name: "갑각류 알레르기", why: "게·새우 등 갑각류 알레르기가 있으면 섭취를 피하세요" }
+    ],
+    dishes: [
+      { name: "홍게 찜", tip: "충분히 쪄야 속까지 부드럽고 안전해요" },
+      { name: "홍게탕", tip: "육수를 내면 감칠맛과 영양이 더해져요" },
+      { name: "홍게 볶음밥", tip: "식은밥을 쓰면 밥알이 뭉치지 않아요" },
+      { name: "홍게 파스타", tip: "면수로 농도를 맞추면 소스가 잘 붙어요" },
+      { name: "홍게 샐러드", tip: "올리브유를 쓰면 지용성 영양 흡수 ↑" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 표준수산물성분표(2023)"
+  },
+
+  {
+    id: "kingcrab", name: "킹크랩", en: "King Crab", emoji: "🦀", category: "단백질·해산물", season: "겨울·봄",
+    summary: "다리가 긴 대형 게 — 두툼한 살로 찜·구이·탕에 제격",
+    per100g: { kcal: 90, carbs: 1.0, protein: 18.0, fat: 1.5, fiber: 0.0 },
+    micros: [
+      { name: "단백질", amount: "18", unit: "g" },
+      { name: "아연", amount: "3.5", unit: "mg" },
+      { name: "비타민 B12", amount: "3.0", unit: "µg" }
+    ],
+    tags: ["근육·뼈", "피로회복", "면역"],
+    benefits: "킹크랩은 다리가 길고 살이 두툼해 찜·구이·탕으로 즐기는 대형 게입니다. 단백질과 아연, 비타민 B12가 근육·피로 회복과 면역에 도움을 줍니다.",
+    cautions: "갑각류 알레르기가 있으면 피하고, 찜은 중심까지 충분히 익혀 드세요. 내장·게장은 콜레스테롤과 나트륨이 높아 소량만 먹고, 해동한 뒤 재냉동하지 않습니다.",
+    daily: "하루 100~150g",
+    goodPairs: [
+      { name: "레몬", why: "킹크랩찜에 레몬을 곁들이면 담백한 살맛이 살아납니다" }
+    ],
+    badPairs: [
+      { name: "갑각류 알레르기", why: "게·새우 등 갑각류 알레르기가 있으면 섭취를 피하세요" }
+    ],
+    dishes: [
+      { name: "킹크랩 찜", tip: "초고추장을 곁들이면 담백함이 살아나요" },
+      { name: "킹크랩 구이", tip: "기름을 적게 써서 단백질을 그대로 챙겨요" },
+      { name: "킹크랩 볶음밥", tip: "채소를 듬뿍 넣으면 한 그릇 식사가 돼요" },
+      { name: "킹크랩 파스타", tip: "면수로 농도를 맞추면 소스가 잘 붙어요" },
+      { name: "킹크랩 샐러드", tip: "드레싱은 먹기 직전에 뿌려야 아삭해요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 표준수산물성분표(2023)"
+  },
+
+  {
+    id: "daetaeh", name: "대하", en: "Kuruma Prawn", emoji: "🦐", category: "단백질·해산물", season: "가을·겨울",
+    summary: "큼직한 새우 — 구이·튀김·찜으로 씹는 맛이 좋은 가을 별미",
+    per100g: { kcal: 85, carbs: 1.5, protein: 17.0, fat: 1.0, fiber: 0.0 },
+    micros: [
+      { name: "단백질", amount: "17", unit: "g" },
+      { name: "아연", amount: "1.8", unit: "mg" },
+      { name: "셀레늄", amount: "30", unit: "µg" }
+    ],
+    tags: ["근육·뼈", "피로회복", "면역"],
+    benefits: "대하는 큼직한 새우로 구이·튀김·찜·탕에 쓰이며 단백질과 아연, 셀레늄이 근육·피로 회복과 면역에 도움을 줍니다.",
+    cautions: "갑각류 알레르기가 있으면 피하고, 등쪽 내장(배설관)을 제거해 깨끗이 씻은 뒤 조리합니다. 새우는 충분히 익혀 먹고, 튀김은 기름을 빼서 먹으면 부담이 줄어듭니다.",
+    daily: "하루 80~120g",
+    goodPairs: [
+      { name: "레몬", why: "대하구이에 레몬을 곁들이면 비린 향이 산뜻해집니다" }
+    ],
+    badPairs: [
+      { name: "갑각류 알레르기", why: "새우 등 갑각류 알레르기가 있으면 섭취를 피하세요" }
+    ],
+    dishes: [
+      { name: "대하 구이", tip: "에어프라이어를 쓰면 기름을 크게 줄일 수 있어요" },
+      { name: "대하 튀김", tip: "기름 온도를 충분히 올려야 바삭해요" },
+      { name: "대하 찜", tip: "초고추장을 곁들이면 담백함이 살아나요" },
+      { name: "대하 파스타", tip: "면수로 농도를 맞추면 소스가 잘 붙어요" },
+      { name: "대하 덮밥", tip: "채소를 함께 볶으면 영양이 더 풍부해요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 표준수산물성분표(2023)"
+  },
+
+  {
+    id: "sweetshrimp", name: "보리새우", en: "Sweet Shrimp", emoji: "🦐", category: "단백질·해산물", season: "봄·여름",
+    summary: "작고 달큰한 새우 — 보리새우젓·볶음·튀김으로 감칠맛을",
+    per100g: { kcal: 80, carbs: 1.5, protein: 16.0, fat: 0.9, fiber: 0.0 },
+    micros: [
+      { name: "단백질", amount: "16", unit: "g" },
+      { name: "칼슘", amount: "80", unit: "mg" },
+      { name: "아연", amount: "1.6", unit: "mg" }
+    ],
+    tags: ["근육·뼈", "피로회복", "면역"],
+    benefits: "보리새우는 작고 달큰한 새우로 볶음·튀김·젓갈에 쓰이며 단백질과 칼슘, 아연이 근육·뼈 건강과 면역에 도움을 줍니다.",
+    cautions: "새우젓으로 먹을 때는 염도가 높아 소량만 사용하고, 갑각류 알레르기가 있으면 피하세요. 생새우는 충분히 익혀 먹고, 껍질째 튀길 때는 기름을 빼서 드세요.",
+    daily: "하루 50~100g",
+    goodPairs: [
+      { name: "부추", why: "보리새우볶음에 부추를 더하면 향과 맛이 살아납니다" }
+    ],
+    badPairs: [
+      { name: "갑각류 알레르기", why: "새우 등 갑각류 알레르기가 있으면 섭취를 피하세요" }
+    ],
+    dishes: [
+      { name: "보리새우 볶음", tip: "기름에 볶으면 지용성 영양소 흡수 ↑" },
+      { name: "보리새우 튀김", tip: "기름 온도를 충분히 올려야 바삭해요" },
+      { name: "보리새우 찜", tip: "김을 살짝 올려 뜨겁게 내면 맛있어요" },
+      { name: "보리새우 덮밥", tip: "간장 양을 줄여도 양파 단맛이 살아나요" },
+      { name: "보리새우 파스타", tip: "면수로 농도를 맞추면 소스가 잘 붙어요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 표준수산물성분표(2023)"
+  },
+
+  {
+    id: "squidstrip", name: "오징어채", en: "Dried Squid Strips", emoji: "🦑", category: "단백질·해산물", season: "사계절",
+    summary: "말린 오징어 채 — 쫄깃한 식감의 술안주·반찬·간식",
+    per100g: { kcal: 320, carbs: 60.0, protein: 22.0, fat: 3.0, fiber: 0.0 },
+    micros: [
+      { name: "단백질", amount: "22", unit: "g" },
+      { name: "타우린", amount: "풍부", unit: "" },
+      { name: "나트륨", amount: "1200", unit: "mg" }
+    ],
+    tags: ["근육·뼈", "피로회복"],
+    benefits: "오징어채는 말린 오징어를 잘게 찢은 식품으로 쫄깃한 식감이 있어 술안주·볶음·간식으로 먹습니다. 단백질과 타우린이 들어 있습니다.",
+    cautions: "나트륨과 당분이 많아 간식처럼 많이 먹지 말고, 볶음·무침으로 채소와 함께 소량 먹도록 합니다. 딱딱해 씹기 어려운 경우 잘게 썰고, 오징어 알레르기가 있으면 피하세요.",
+    daily: "하루 10~30g",
+    goodPairs: [
+      { name: "참깨", why: "오징어채볶음에 참깨를 뿌리면 고소함이 살아납니다" }
+    ],
+    badPairs: [
+      { name: "과량 섭취 시 나트륨", why: "가공 건어물은 나트륨이 높아 과량 섭취 시 혈압에 부담이 됩니다" }
+    ],
+    dishes: [
+      { name: "오징어채 볶음", tip: "기름에 볶으면 지용성 영양소 흡수 ↑" },
+      { name: "오징어채 무침", tip: "먹기 직전 무쳐 아삭함을 살려요" },
+      { name: "오징어채 주먹밥", tip: "잡곡 비율을 조절하면 식감이 좋아져요" },
+      { name: "오징어채 덮밥", tip: "간장 양을 줄여도 양파 단맛이 살아나요" },
+      { name: "오징어채 국수", tip: "면은 삶은 뒤 찬물에 헹궈 아삭함을 살려요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 표준수산물성분표(2023)"
+  },
+
+  {
+    id: "jwipo", name: "쥐포", en: "Dried Filefish", emoji: "🐟", category: "단백질·해산물", season: "사계절",
+    summary: "말린 쥐치 — 달짝지근하고 쫄깃한 구이·안주용 건어물",
+    per100g: { kcal: 300, carbs: 55.0, protein: 25.0, fat: 3.0, fiber: 0.0 },
+    micros: [
+      { name: "단백질", amount: "25", unit: "g" },
+      { name: "칼슘", amount: "150", unit: "mg" },
+      { name: "나트륨", amount: "1100", unit: "mg" }
+    ],
+    tags: ["근육·뼈", "피로회복"],
+    benefits: "쥐포는 쥐치를 말려 양념한 건어물로 구이·안주·간식으로 먹습니다. 단백질과 칼슘이 들어 있습니다.",
+    cautions: "당분과 나트륨이 많아 한 장 정도로 양을 조절하고, 구울 때 탈 수 있으니 약불로 굽습니다. 어류 알레르기가 있으면 피하고, 어린이는 씹기 어려운 경우 잘게 잘라 주세요.",
+    daily: "하루 1장(20~30g)",
+    goodPairs: [
+      { name: "참깨", why: "쥐포구이에 참깨를 뿌리면 고소함이 살아납니다" }
+    ],
+    badPairs: [
+      { name: "과량 섭취 시 나트륨", why: "양념 건어물은 나트륨·당분이 높아 과량 섭취를 피하세요" }
+    ],
+    dishes: [
+      { name: "쥐포 구이", tip: "기름을 적게 써서 단백질을 그대로 챙겨요" },
+      { name: "쥐포 주먹밥", tip: "밥에 넣으면 단백질을 함께 챙길 수 있어요" },
+      { name: "쥐포 무침", tip: "데치는 시간을 짧게 해 영양소 손실을 줄여요" },
+      { name: "쥐포 덮밥", tip: "채소를 함께 볶으면 영양이 더 풍부해요" },
+      { name: "쥐포 볶음", tip: "단백질 손실을 줄이려 센 불에 짧게 볶아요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 표준수산물성분표(2023)"
+  },
+
+  {
+    id: "catfish", name: "메기", en: "Catfish", emoji: "🐟", category: "단백질·해산물", season: "여름·가을",
+    summary: "민물고기 — 매운탕·구이·찜으로 쫄깃한 살을 즐겨요",
+    per100g: { kcal: 110, carbs: 0.0, protein: 18.0, fat: 4.0, fiber: 0.0 },
+    micros: [
+      { name: "단백질", amount: "18", unit: "g" },
+      { name: "비타민 B12", amount: "2.0", unit: "µg" },
+      { name: "칼슘", amount: "60", unit: "mg" }
+    ],
+    tags: ["근육·뼈", "피로회복", "피부"],
+    benefits: "메기는 매운탕·구이·찜으로 먹는 민물고기로 쫄깃한 살과 단백질이 풍부합니다. 비타민 B12와 칼슘이 들어 있어 피로 회복에 도움을 줍니다.",
+    cautions: "민물고기는 기생충 위험이 있어 반드시 충분히 익혀 먹고 생으로 먹지 않습니다. 미끄러운 점액은 소금·식초로 문질러 씻어 내고, 매운탕은 간을 싱겁게 맞춥니다.",
+    daily: "하루 100~150g",
+    goodPairs: [
+      { name: "무", why: "메기 매운탕에 무를 넣으면 국물이 시원하고 잡내가 줄어듭니다" }
+    ],
+    badPairs: [
+      { name: "생식(기생충)", why: "민물고기를 생으로 먹으면 기생충 감염 위험이 있어 반드시 익혀 드세요" }
+    ],
+    dishes: [
+      { name: "메기 매운탕", tip: "채소를 넉넉히 넣으면 영양이 균형 잡혀요" },
+      { name: "메기 구이", tip: "기름을 적게 써서 단백질을 그대로 챙겨요" },
+      { name: "메기 찜", tip: "초고추장을 곁들이면 담백함이 살아나요" },
+      { name: "메기 카레", tip: "채소를 먼저 볶으면 단맛이 살아나요" },
+      { name: "메기 덮밥", tip: "국물이 자작할 때 불을 꺼야 밥이 불지 않아요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 표준수산물성분표(2023)"
+  },
+
+  {
+    id: "stingray", name: "가오리", en: "Stingray", emoji: "🐟", category: "단백질·해산물", season: "사계절",
+    summary: "쫄깃한 날개살 — 찜·회·구이로 먹는 담백한 바다 생선",
+    per100g: { kcal: 95, carbs: 0.0, protein: 20.0, fat: 1.5, fiber: 0.0 },
+    micros: [
+      { name: "단백질", amount: "20", unit: "g" },
+      { name: "셀레늄", amount: "30", unit: "µg" },
+      { name: "칼슘", amount: "60", unit: "mg" }
+    ],
+    tags: ["근육·뼈", "피로회복", "피부"],
+    benefits: "가오리는 쫄깃한 날개살이 담백해 찜·회·구이로 즐기는 바다 생선입니다. 단백질과 셀레늄, 칼슘이 근육·피로 회복에 도움을 줍니다.",
+    cautions: "가오리는 신선도가 떨어지면 암모니아 냄새가 강하므로 신선한 것만 사서 바로 조리하고, 찜·구이는 충분히 익혀 드세요. 통풍이 있으면 양을 조절합니다.",
+    daily: "하루 100~150g",
+    goodPairs: [
+      { name: "부추", why: "가오리찜에 부추를 곁들이면 향이 산뜻해집니다" }
+    ],
+    badPairs: [
+      { name: "통풍 시 과량", why: "생선은 푸린이 있어 통풍 환자는 양을 조절하세요" }
+    ],
+    dishes: [
+      { name: "가오리 찜", tip: "김을 살짝 올려 뜨겁게 내면 맛있어요" },
+      { name: "가오리 구이", tip: "에어프라이어를 쓰면 기름을 크게 줄일 수 있어요" },
+      { name: "가오리 샐러드", tip: "올리브유를 쓰면 지용성 영양 흡수 ↑" },
+      { name: "가오리탕", tip: "단백질이 국물에 우러나요. 간은 싱겁게" },
+      { name: "가오리 덮밥", tip: "간장 양을 줄여도 양파 단맛이 살아나요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 표준수산물성분표(2023)"
+  },
+
+  {
+    id: "hongeo", name: "홍어", en: "Skate", emoji: "🐟", category: "단백질·해산물", season: "겨울·봄",
+    summary: "삭힌 홍어 — 전라도 별미, 홍어삼합·회·찜으로 유명",
+    per100g: { kcal: 100, carbs: 0.0, protein: 21.0, fat: 1.5, fiber: 0.0 },
+    micros: [
+      { name: "단백질", amount: "21", unit: "g" },
+      { name: "셀레늄", amount: "35", unit: "µg" },
+      { name: "타우린", amount: "풍부", unit: "" }
+    ],
+    tags: ["근육·뼈", "피로회복", "면역"],
+    benefits: "홍어는 쫄깃한 살과 특유의 향이 있는 생선으로 회·삼합·찜·탕에 쓰입니다. 단백질과 셀레늄, 타우린이 근육·피로 회복에 도움을 줍니다.",
+    cautions: "삭힌 홍어는 신선도와 위생이 중요하므로 믿을 수 있는 곳에서 구입하고, 찜·탕은 충분히 익혀 드세요. 특유의 냄새에 예민하면 환기를 하고, 통풍이 있으면 양을 조절하세요.",
+    daily: "하루 100~150g",
+    goodPairs: [
+      { name: "김치", why: "홍어삼합으로 김치·돼지고기와 함께 먹으면 풍미가 어우러집니다" }
+    ],
+    badPairs: [
+      { name: "통풍 시 과량", why: "생선은 푸린이 있어 통풍 환자는 양을 조절하세요" }
+    ],
+    dishes: [
+      { name: "홍어 찜", tip: "충분히 쪄야 속까지 부드럽고 안전해요" },
+      { name: "홍어탕", tip: "단백질이 국물에 우러나요. 간은 싱겁게" },
+      { name: "홍어 구이", tip: "에어프라이어를 쓰면 기름을 크게 줄일 수 있어요" },
+      { name: "홍어 샐러드", tip: "드레싱은 먹기 직전에 뿌려야 아삭해요" },
+      { name: "홍어 덮밥", tip: "채소를 함께 볶으면 영양이 더 풍부해요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 표준수산물성분표(2023)"
+  },
+  /* ---------------- 발효·건강식품 (76) ---------------- */
   {
     id: "kimchi", name: "김치", en: "Baechu Kimchi", emoji: "🥬", category: "발효·건강식품", season: "겨울",
     summary: "유산균과 식이섬유가 풍부한 발효 채소 반찬",
-    per100g: { kcal: 38, carbs: 6.5, protein: 2.0, fat: 0.4, fiber: 2.5 },
+    per100g: { kcal: 38, carbs: 6.5, protein: 2, fat: 0.4, fiber: 2.5 },
     micros: [
       { name: "유산균", amount: "풍부", unit: "" },
       { name: "비타민 C", amount: "3.6", unit: "mg" },
@@ -4819,10 +9580,13 @@ const FOODS = [
     dishes: [
       { name: "김치찌개", tip: "두부·돼지고기와 끓여 단백질·유산균" },
       { name: "김치볶음밥", tip: "식은밥·달걀로 빠른 한 끼" },
-      { name: "김치전", tip: "기름은 적게 얇게 부쳐 간식으로" }
+      { name: "김치전", tip: "기름은 적게 얇게 부쳐 간식으로" },
+      { name: "김치 만두", tip: "남은 만두는 냉동 보관해 두고 삶아 먹어요" },
+      { name: "김치 국수", tip: "면은 삶은 뒤 찬물에 헹궈 아삭함을 살려요" }
     ],
     source: "식약처 식품영양성분 DB(K-FCDB) · 농촌진흥청 국가표준식품성분 DB"
   },
+
   {
     id: "greekyogurt", name: "그릭요거트", en: "Greek Yogurt", emoji: "🥛", category: "발효·건강식품", season: "연중",
     summary: "고단백·저지방에 유산균이 풍부한 발효 유제품",
@@ -4845,14 +9609,17 @@ const FOODS = [
     dishes: [
       { name: "그릭요거트볼", tip: "견과·베리 토핑으로 단백질 간식" },
       { name: "그릭요거트 드레싱", tip: "레몬·허브와 섞어 샐러드에" },
-      { name: "그릭요거트 오트밀", tip: "오트밀에 얹어 아침 단백질 보충" }
+      { name: "그릭요거트 오트밀", tip: "오트밀에 얹어 아침 단백질 보충" },
+      { name: "그릭요거트 스무디", tip: "꿀·설탕 양을 줄이면 담백하게 마실 수 있어요" },
+      { name: "그릭요거트 팬케이크", tip: "기름은 얇게, 반죽은 얇게 부쳐야 담백해요" }
     ],
     source: "USDA FoodData Central(Greek yogurt, plain, nonfat)"
   },
+
   {
     id: "natto", name: "낫또", en: "Natto", emoji: "🫘", category: "발효·건강식품", season: "연중",
     summary: "나토키나아제와 비타민 K2·유산균이 있는 일본 발효콩",
-    per100g: { kcal: 184, carbs: 12.1, protein: 16.5, fat: 10.0, fiber: 9.5 },
+    per100g: { kcal: 184, carbs: 12.1, protein: 16.5, fat: 10, fiber: 9.5 },
     micros: [
       { name: "비타민 K2(MK-7)", amount: "780~1280", unit: "µg" },
       { name: "나토키나아제", amount: "1000~2000", unit: "FU" },
@@ -4871,10 +9638,13 @@ const FOODS = [
     dishes: [
       { name: "낫또밥", tip: "따뜻한 밥에 간장·겨자로 비타민 K·낫또키나아제" },
       { name: "낫또 아보카도", tip: "아보카도와 섞어 좋은 지방·단백질" },
-      { name: "낫또 김치비빔밥", tip: "김치·채소와 비벼 유산균·식이섬유" }
+      { name: "낫또 김치비빔밥", tip: "김치·채소와 비벼 유산균·식이섬유" },
+      { name: "낫또 덮밥", tip: "채소를 함께 볶으면 영양이 더 풍부해요" },
+      { name: "낫또 파스타", tip: "면수로 농도를 맞추면 소스가 잘 붙어요" }
     ],
     source: "일본 식품표준성분표(八訂) · 농촌진흥청 국가표준식품성분 DB · Murakami 2026 Int J Mol Sci"
   },
+
   {
     id: "doenjang", name: "된장", en: "Doenjang", emoji: "🍲", category: "발효·건강식품", season: "연중",
     summary: "대두를 발효한 한국 대표 장 — 이소플라본과 감칠맛 (재래된장 기준)",
@@ -4897,10 +9667,13 @@ const FOODS = [
     dishes: [
       { name: "된장찌개", tip: "두부·채소로 간을 싱겁게 맞춰요" },
       { name: "된장 쌈장", tip: "된장에 견과·마늘을 넣어 만든 쌈장" },
-      { name: "된장 무침", tip: "데친 채소에 된장을 약간만 넣어 나트륨 ↓" }
+      { name: "된장 무침", tip: "데친 채소에 된장을 약간만 넣어 나트륨 ↓" },
+      { name: "된장국", tip: "간은 마지막에 봐서 짜지 않게 해요" },
+      { name: "된장 비빔밥", tip: "참기름을 살짝 두르면 고소해져요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4(된장, 재래)"
   },
+
   {
     id: "greenteapowder", name: "녹차가루", en: "Green Tea Powder", emoji: "🍵", category: "발효·건강식품", season: "연중",
     summary: "카테킨(EGCG)과 L-테아닌이 농축된 녹차 분말",
@@ -4923,14 +9696,17 @@ const FOODS = [
     dishes: [
       { name: "녹차 라떼", tip: "우유·두유에 녹차가루를 타 카테킨·칼슘" },
       { name: "녹차 요거트", tip: "요거트에 섞어 카테킨·유산균" },
-      { name: "녹차밥", tip: "밥 지을 때 소량 넣어 은은한 향" }
+      { name: "녹차밥", tip: "밥 지을 때 소량 넣어 은은한 향" },
+      { name: "녹차 쿠키", tip: "오븐 온도는 예열한 뒤 넣어야 잘 구워져요" },
+      { name: "녹차 아이스크림", tip: "먹기 좋은 크기로 나눠 보관해요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4(녹차, 분말화한것)"
   },
+
   {
     id: "ginger", name: "생강", en: "Ginger", emoji: "🫚", category: "발효·건강식품", season: "가을·겨울",
     summary: "진저롤 성분이 소화와 냉증·면역에 좋은 뿌리 향신료",
-    per100g: { kcal: 42, carbs: 9.8, protein: 1.0, fat: 0.2, fiber: 2.6 },
+    per100g: { kcal: 42, carbs: 9.8, protein: 1, fat: 0.2, fiber: 2.6 },
     micros: [
       { name: "진저롤(매운 성분)", amount: "풍부", unit: "" },
       { name: "칼륨", amount: "337", unit: "mg" },
@@ -4949,10 +9725,13 @@ const FOODS = [
     dishes: [
       { name: "생강차", tip: "얇게 썰어 끓여 목 보습·진저롤" },
       { name: "생강청", tip: "꿀에 절여 따뜻한 물에 소량 타서" },
-      { name: "생강 대추차", tip: "대추와 함께 따뜻하게 끓여요" }
+      { name: "생강 대추차", tip: "대추와 함께 따뜻하게 끓여요" },
+      { name: "생강 라떼", tip: "진저롤(매운 성분)을 음료로 간편하게 챙겨요" },
+      { name: "생강 쿠키", tip: "오븐 온도는 예열한 뒤 넣어야 잘 구워져요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4(생강, 뿌리줄기, 생것)"
   },
+
   {
     id: "turmeric", name: "강황", en: "Turmeric", emoji: "🧂", category: "발효·건강식품", season: "연중(수입)",
     summary: "커큐민이 든 노란 향신료 — 후추·기름과 함께 흡수 ↑ (가루 기준)",
@@ -4976,10 +9755,13 @@ const FOODS = [
     dishes: [
       { name: "강황밥", tip: "소량 넣어 노란 밥, 후추와 함께 흡수 ↑" },
       { name: "강황 라떼(골든밀크)", tip: "우유·계피와 끓여 쿠르쿠민" },
-      { name: "강황 요거트 닭가슴살", tip: "강황·요거트에 재워 구워요" }
+      { name: "강황 요거트 닭가슴살", tip: "강황·요거트에 재워 구워요" },
+      { name: "강황 수프", tip: "우유·생크림은 약불에서 넣어야 분리되지 않아요" },
+      { name: "강황 볶음밥", tip: "간은 마지막에 간장으로만 살짝 해요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4(강황, 가루 · 생것)"
   },
+
   {
     id: "honey", name: "꿀", en: "Honey", emoji: "🍯", category: "발효·건강식품", season: "연중",
     summary: "천연 감미료 — 항균·항산화 성분이 있지만 당류는 여전히 당",
@@ -5002,10 +9784,13 @@ const FOODS = [
     dishes: [
       { name: "꿀 레몬차", tip: "따뜻한 물에 꿀·레몬을 소량" },
       { name: "꿀 토스트", tip: "통곡물 빵에 얇게 발라 에너지 보충" },
-      { name: "꿀 요거트", tip: "요거트에 소량 곁들여 설탕 대신" }
+      { name: "꿀 요거트", tip: "요거트에 소량 곁들여 설탕 대신" },
+      { name: "꿀 밀크", tip: "꿀·설탕 양을 줄이면 담백하게 마실 수 있어요" },
+      { name: "꿀 쿠키", tip: "당을 줄이고 유리당(과당·포도당)을 챙기는 간식이에요" }
     ],
     source: "USDA FoodData Central"
   },
+
   {
     id: "cheonggukjang", name: "청국장", en: "Cheonggukjang", emoji: "🍲", category: "발효·건강식품", season: "연중",
     summary: "삶은 콩을 고초균으로 발효한 한국 발효콩 — 바실러스균·나또키나아제",
@@ -5029,10 +9814,13 @@ const FOODS = [
     dishes: [
       { name: "청국장찌개", tip: "두부·버섯 넣고 싱겁게 끓여 간은 적게" },
       { name: "청국장 비빔밥", tip: "데운 밥에 채소·김을 곁들여" },
-      { name: "청국장 가루 두유", tip: "가루를 두유에 타 마시기" }
+      { name: "청국장 가루 두유", tip: "가루를 두유에 타 마시기" },
+      { name: "청국장 국수", tip: "칼슘을 면과 함께 한 그릇에 챙겨요" },
+      { name: "청국장 덮밥", tip: "국물이 자작할 때 불을 꺼야 밥이 불지 않아요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4"
   },
+
   {
     id: "vinegar", name: "현미식초", en: "Brown rice vinegar", emoji: "🍶", category: "발효·건강식품", season: "연중",
     summary: "현미를 발효시킨 천연발효식초 — 식초산과 미량 아미노산",
@@ -5056,14 +9844,17 @@ const FOODS = [
     dishes: [
       { name: "현미식초 물", tip: "물 1컵에 1큰술 희석해 식전에 소량" },
       { name: "초무침 샐러드", tip: "올리브유·식초 드레싱으로 채소에" },
-      { name: "식초 장아찌", tip: "오이·무를 식초에 절여 새콤한 반찬" }
+      { name: "식초 장아찌", tip: "오이·무를 식초에 절여 새콤한 반찬" },
+      { name: "현미식초 샐러드", tip: "올리브유를 쓰면 지용성 영양 흡수 ↑" },
+      { name: "현미식초 주스", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4"
   },
+
   {
     id: "cinnamon", name: "계피", en: "Cinnamon", emoji: "🪵", category: "발효·건강식품", season: "연중",
     summary: "향신료 — 신남알데하이드와 망간이 풍부한 계피가루",
-    per100g: { kcal: 247, carbs: 80.6, protein: 4.0, fat: 1.2, fiber: 53.1 },
+    per100g: { kcal: 247, carbs: 80.6, protein: 4, fat: 1.2, fiber: 53.1 },
     micros: [
       { name: "망간", amount: "17.5", unit: "mg" },
       { name: "칼슘", amount: "1002", unit: "mg" },
@@ -5083,14 +9874,17 @@ const FOODS = [
     dishes: [
       { name: "계피 우유(골든밀크)", tip: "우유·강황 소량과 끓여 향긋하게" },
       { name: "계피 오트밀", tip: "오트밀·요거트에 뿌려 혈당 부담 ↓" },
-      { name: "계피 사과구이", tip: "사과를 구워 계피가루를 뿌려" }
+      { name: "계피 사과구이", tip: "사과를 구워 계피가루를 뿌려" },
+      { name: "계피 쿠키", tip: "당을 줄이고 망간을 챙기는 간식이에요" },
+      { name: "계피 차", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" }
     ],
     source: "USDA FoodData Central"
   },
+
   {
     id: "blackgarlic", name: "흑마늘", en: "Black garlic", emoji: "🧄", category: "발효·건강식품", season: "연중",
     summary: "마늘을 60~80℃에서 숙성한 흑마늘 — S-알릴시스테인과 항산화 폴리페놀",
-    per100g: { kcal: 210, carbs: 43.0, protein: 8.3, fat: 0.5, fiber: 4.0 },
+    per100g: { kcal: 210, carbs: 43, protein: 8.3, fat: 0.5, fiber: 4 },
     micros: [
       { name: "S-알릴시스테인(SAC)", amount: "풍부", unit: "" },
       { name: "칼륨", amount: "1200", unit: "mg" },
@@ -5110,14 +9904,17 @@ const FOODS = [
     dishes: [
       { name: "흑마늘 요거트볼", tip: "잘게 썰어 요거트에 올려 SAC·유산균" },
       { name: "흑마늘밥", tip: "밥 지을 때 2~3쪽 넣어 은은한 단맛" },
-      { name: "흑마늘 꿀절임", tip: "꿀에 절여 하루 1쪽씩 간식으로" }
+      { name: "흑마늘 꿀절임", tip: "꿀에 절여 하루 1쪽씩 간식으로" },
+      { name: "흑마늘 차", tip: "꿀·설탕 양을 줄이면 담백하게 마실 수 있어요" },
+      { name: "흑마늘 소스", tip: "S-알릴시스테인(SAC)이 들어간 소스로 샐러드·구이에 활용해요" }
     ],
     source: "농촌진흥청 국립농업과학원(흑마늘 성분 자료) · 식약처 식품영양성분 DB"
   },
+
   {
     id: "gochujang", name: "고추장", en: "Gochujang", emoji: "🌶️", category: "발효·건강식품", season: "연중",
     summary: "발효 매운맛 양념 — 캡사이신과 유기산이 들어 있어요",
-    per100g: { kcal: 240, carbs: 48.0, protein: 6.0, fat: 2.0, fiber: 3.0 },
+    per100g: { kcal: 240, carbs: 48, protein: 6, fat: 2, fiber: 3 },
     micros: [
       { name: "나트륨", amount: "2800", unit: "mg" },
       { name: "캡사이신", amount: "풍부", unit: "" },
@@ -5137,14 +9934,17 @@ const FOODS = [
     dishes: [
       { name: "고추장 비빔밥", tip: "고추장 양념으로 비벼 먹는 한 그릇" },
       { name: "고추장 떡볶이", tip: "고추장 양념으로 국물 떡볶이를 끓여요" },
-      { name: "고추장 멸치볶음", tip: "고추장 양념으로 매콤달콤하게 볶아요" }
+      { name: "고추장 멸치볶음", tip: "고추장 양념으로 매콤달콤하게 볶아요" },
+      { name: "고추장 찌개", tip: "채소를 넉넉히 넣으면 영양이 균형 잡혀요" },
+      { name: "고추장 국수", tip: "면은 삶은 뒤 찬물에 헹궈 아삭함을 살려요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
   },
+
   {
     id: "soysauce", name: "양조간장", en: "Brewed Soy Sauce", emoji: "🍶", category: "발효·건강식품", season: "연중",
     summary: "콩을 발효해 만든 기본 양념 간장",
-    per100g: { kcal: 64, carbs: 8.0, protein: 7.0, fat: 0.1, fiber: 0 },
+    per100g: { kcal: 64, carbs: 8, protein: 7, fat: 0.1, fiber: 0 },
     micros: [
       { name: "나트륨", amount: "5800", unit: "mg" },
       { name: "아미노산", amount: "풍부", unit: "" },
@@ -5164,10 +9964,13 @@ const FOODS = [
     dishes: [
       { name: "간장 달걀조림", tip: "간장 양념에 달걀을 조린 밥반찬" },
       { name: "간장 두부조림", tip: "간장 양념으로 두부를 조려요" },
-      { name: "간장 검은콩조림", tip: "간장 양념으로 검은콩을 조린 밥반찬" }
+      { name: "간장 검은콩조림", tip: "간장 양념으로 검은콩을 조린 밥반찬" },
+      { name: "간장 게장", tip: "절임물은 한 번 끓여 식혀야 오래 간답니다" },
+      { name: "간장 계란밥", tip: "잡곡 비율을 조절하면 식감이 좋아져요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
   },
+
   {
     id: "perillaoil", name: "들기름", en: "Perilla Oil", emoji: "🌿", category: "발효·건강식품", season: "연중",
     summary: "알파리놀렌산이 풍부한 고소한 오메가-3 기름",
@@ -5191,10 +9994,13 @@ const FOODS = [
     dishes: [
       { name: "들기름 막국수", tip: "들기름 양념에 비벼 먹는 고소한 국수" },
       { name: "들기름 나물무침", tip: "들기름 향으로 고소하게 무치는 나물" },
-      { name: "들기름 김구이", tip: "들기름을 발라 바삭하게 구운 김" }
+      { name: "들기름 김구이", tip: "들기름을 발라 바삭하게 구운 김" },
+      { name: "들기름 파스타", tip: "면수로 농도를 맞추면 소스가 잘 붙어요" },
+      { name: "들기름 두부무침", tip: "참기름과 함께 먹으면 흡수율이 올라가요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
   },
+
   {
     id: "oliveoil", name: "올리브유", en: "Olive Oil", emoji: "🫒", category: "발효·건강식품", season: "연중",
     summary: "단일불포화지방과 폴리페놀이 풍부한 기름",
@@ -5218,10 +10024,13 @@ const FOODS = [
     dishes: [
       { name: "올리브유 토마토 냉파스타", tip: "올리브유와 토마토로 만드는 가벼운 파스타" },
       { name: "올리브유 허브 치킨", tip: "올리브유와 허브로 구운 닭가슴살" },
-      { name: "올리브유 샐러드 드레싱", tip: "올리브유와 식초로 만드는 기본 드레싱" }
+      { name: "올리브유 샐러드 드레싱", tip: "올리브유와 식초로 만드는 기본 드레싱" },
+      { name: "올리브유 마늘 토스트", tip: "소스는 소량만 발라 담백하게" },
+      { name: "올리브유 감자구이", tip: "센 불에 짧게 굽는 것이 육즙을 지켜요" }
     ],
     source: "USDA FoodData Central · 식약처 식품영양성분 DB"
   },
+
   {
     id: "sesameoil", name: "참기름", en: "Sesame Oil", emoji: "🫗", category: "발효·건강식품", season: "연중",
     summary: "세사몰린과 비타민 E가 들어 있는 고소한 기름",
@@ -5245,10 +10054,13 @@ const FOODS = [
     dishes: [
       { name: "참기름 비빔밥", tip: "참기름을 둘러 고소하게 비비는 밥" },
       { name: "참기름 나물무침", tip: "참기름의 고소함으로 무치는 나물" },
-      { name: "참기름 김자반", tip: "참기름과 소금으로 볶은 김자반" }
+      { name: "참기름 김자반", tip: "참기름과 소금으로 볶은 김자반" },
+      { name: "참기름 국수", tip: "면은 삶은 뒤 찬물에 헹궈 아삭함을 살려요" },
+      { name: "참기름 김밥", tip: "속재료 물기를 빼야 김밥이 질척하지 않아요" }
     ],
     source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
   },
+
   {
     id: "flaxseedoil", name: "아마씨유", en: "Flaxseed Oil", emoji: "🌾", category: "발효·건강식품", season: "연중",
     summary: "알파리놀렌산이 많은 오메가-3 기름",
@@ -5272,14 +10084,17 @@ const FOODS = [
     dishes: [
       { name: "아마씨유 샐러드 드레싱", tip: "가열하지 않고 상큼하게 만드는 드레싱" },
       { name: "아마씨유 요거트볼", tip: "아마씨유를 더한 영양 요거트볼" },
-      { name: "아마씨유 오트밀", tip: "아마씨유를 더한 아침 오트밀" }
+      { name: "아마씨유 오트밀", tip: "아마씨유를 더한 아침 오트밀" },
+      { name: "아마씨유 샐러드", tip: "생으로 먹어 알파리놀렌산 손실이 적어요" },
+      { name: "아마씨유 스무디", tip: "알파리놀렌산을 음료로 간편하게 챙겨요" }
     ],
     source: "USDA FoodData Central · 식약처 식품영양성분 DB"
   },
+
   {
     id: "cacaonibs", name: "카카오닙스", en: "Cacao Nibs", emoji: "🍫", category: "발효·건강식품", season: "연중(수입)",
     summary: "플라바놀과 마그네슘이 풍부한 카카오 알갱이",
-    per100g: { kcal: 540, carbs: 42.0, protein: 13.5, fat: 36.0, fiber: 20.0 },
+    per100g: { kcal: 540, carbs: 42, protein: 13.5, fat: 36, fiber: 20 },
     micros: [
       { name: "식이섬유", amount: "20.0", unit: "g" },
       { name: "마그네슘", amount: "250", unit: "mg" },
@@ -5299,14 +10114,17 @@ const FOODS = [
     dishes: [
       { name: "카카오닙스 스무디", tip: "카카오닙스를 넣어 만든 초콜릿 스무디" },
       { name: "카카오닙스 요거트볼", tip: "카카오닙스를 올린 고소한 요거트볼" },
-      { name: "카카오닙스 에너지볼", tip: "카카오닙스와 견과로 만든 에너지볼" }
+      { name: "카카오닙스 에너지볼", tip: "카카오닙스와 견과로 만든 에너지볼" },
+      { name: "카카오닙스 쿠키", tip: "당을 줄이고 식이섬유을 챙기는 간식이에요" },
+      { name: "카카오닙스 브라우니", tip: "먹기 좋은 크기로 나눠 보관해요" }
     ],
     source: "USDA FoodData Central · 식약처 식품영양성분 DB"
   },
+
   {
     id: "propolis", name: "프로폴리스", en: "Propolis", emoji: "🍯", category: "발효·건강식품", season: "연중",
     summary: "플라보노이드가 풍부한 벌집 유래 건강식품",
-    per100g: { kcal: 300, carbs: 70.0, protein: 3.0, fat: 2.0, fiber: 1.0 },
+    per100g: { kcal: 300, carbs: 70, protein: 3, fat: 2, fiber: 1 },
     micros: [
       { name: "플라보노이드", amount: "풍부", unit: "" },
       { name: "아르테필린 C", amount: "풍부", unit: "" },
@@ -5326,10 +10144,13 @@ const FOODS = [
     dishes: [
       { name: "프로폴리스 꿀물", tip: "프로폴리스를 꿀물에 풀어 마시는 음료" },
       { name: "프로폴리스 요거트볼", tip: "프로폴리스를 한 방울 더한 요거트볼" },
-      { name: "프로폴리스 레몬물", tip: "레몬과 프로폴리스를 더한 상큼한 물" }
+      { name: "프로폴리스 레몬물", tip: "레몬과 프로폴리스를 더한 상큼한 물" },
+      { name: "프로폴리스 차", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" },
+      { name: "프로폴리스 라떼", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" }
     ],
     source: "식약처 식품영양성분 DB · 농촌진흥청 국가표준식품성분 DB 10.4"
   },
+
   {
     id: "spirulina", name: "스피룰리나", en: "Spirulina", emoji: "🍵", category: "발효·건강식품", season: "연중",
     summary: "단백질과 철분이 매우 풍부한 미세조류",
@@ -5353,14 +10174,17 @@ const FOODS = [
     dishes: [
       { name: "스피룰리나 스무디", tip: "스피룰리나를 넣은 초록빛 스무디" },
       { name: "스피룰리나 요거트볼", tip: "스피룰리나를 섞은 초록 요거트볼" },
-      { name: "스피룰리나 레몬물", tip: "레몬으로 풋내를 잡은 스피룰리나 물" }
+      { name: "스피룰리나 레몬물", tip: "레몬으로 풋내를 잡은 스피룰리나 물" },
+      { name: "스피룰리나 라떼", tip: "단백질을 음료로 간편하게 챙겨요" },
+      { name: "스피룰리나 주스", tip: "꿀·설탕 양을 줄이면 담백하게 마실 수 있어요" }
     ],
     source: "USDA FoodData Central · 식약처 식품영양성분 DB"
   },
+
   {
     id: "redginseng", name: "홍삼", en: "Red Ginseng", emoji: "🌿", category: "발효·건강식품", season: "연중",
     summary: "진세노사이드가 풍부한 기력 보양 건강식품",
-    per100g: { kcal: 290, carbs: 65.0, protein: 4.0, fat: 0.5, fiber: 3.0 },
+    per100g: { kcal: 290, carbs: 65, protein: 4, fat: 0.5, fiber: 3 },
     micros: [
       { name: "진세노사이드", amount: "풍부", unit: "" },
       { name: "식이섬유", amount: "3.0", unit: "g" },
@@ -5380,10 +10204,1578 @@ const FOODS = [
     dishes: [
       { name: "홍삼차", tip: "홍삼을 우려낸 따뜻한 보양차" },
       { name: "홍삼청", tip: "홍삼을 꿀에 절여 간편하게 먹는 청" },
-      { name: "홍삼 요거트볼", tip: "홍삼청을 더한 보양 요거트볼" }
+      { name: "홍삼 요거트볼", tip: "홍삼청을 더한 보양 요거트볼" },
+      { name: "홍삼 스무디", tip: "꿀·설탕 양을 줄이면 담백하게 마실 수 있어요" },
+      { name: "홍삼 닭백숙", tip: "국물은 1~2그릇 정도로 조절해요" }
     ],
     source: "식약처 식품영양성분 DB · 농촌진흥청 국가표준식품성분 DB 10.4"
-  }
+  },
+
+  {
+    id: "ssamjang", name: "쌈장", en: "Seasoned Soybean Paste", emoji: "🍲", category: "발효·건강식품", season: "사계절",
+    summary: "된장·고추장에 마늘·참기름을 더한 쌈 양념 — 채소 쌈에 필수",
+    per100g: { kcal: 150, carbs: 20.0, protein: 8.0, fat: 4.0, fiber: 3.0 },
+    micros: [
+      { name: "단백질", amount: "8", unit: "g" },
+      { name: "나트륨", amount: "3000", unit: "mg" },
+      { name: "식이섬유", amount: "3", unit: "g" }
+    ],
+    tags: ["장건강", "면역"],
+    benefits: "쌈장은 된장과 고추장에 마늘·참기름을 더해 만든 양념으로 쌈·구이에 감칠맛을 더합니다. 발효 콩 성분이 장 건강에 도움을 주고, 식이섬유와 단백질도 들어 있습니다.",
+    cautions: "나트륨이 높은 양념이므로 한 숟가락을 넘지 않게 쓰고, 싱거운 쌈장을 고르거나 채소 양을 넉넉히 곁들이세요. 고혈압·신장질환으로 염분을 제한하는 경우 소량만 사용합니다.",
+    daily: "하루 1작은술~1큰술",
+    goodPairs: [
+      { name: "상추", why: "상추·깻잎에 쌈장을 조금 얹어 나트륨을 아끼며 즐깁니다" }
+    ],
+    badPairs: [
+      { name: "고혈압 시 과량", why: "나트륨이 높아 과량 섭취 시 혈압 관리에 불리합니다" }
+    ],
+    dishes: [
+      { name: "쌈장 찌개", tip: "단백질을 함께 챙기는 보양 한 그릇이에요" },
+      { name: "쌈장 비빔밥", tip: "고추장은 반 큰술만 넣어도 맛있어요" },
+      { name: "쌈장 무침", tip: "데치는 시간을 짧게 해 영양소 손실을 줄여요" },
+      { name: "쌈장 국수", tip: "단백질을 면과 함께 한 그릇에 챙겨요" },
+      { name: "쌈장 볶음밥", tip: "간은 마지막에 간장으로만 살짝 해요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "makjang", name: "막장", en: "Makjang", emoji: "🍲", category: "발효·건강식품", season: "사계절",
+    summary: "메줏가루에 고춧가루를 섞어 담근 된장 — 구수하고 칼칼한 양념",
+    per100g: { kcal: 160, carbs: 25.0, protein: 9.0, fat: 3.0, fiber: 5.0 },
+    micros: [
+      { name: "나트륨", amount: "2800", unit: "mg" },
+      { name: "단백질", amount: "9", unit: "g" },
+      { name: "식이섬유", amount: "5", unit: "g" }
+    ],
+    tags: ["장건강", "면역"],
+    benefits: "막장은 메줏가루에 고춧가루를 섞어 담근 전통 된장으로 구수하고 칼칼해 찌개·국·무침에 감칠맛을 더합니다. 발효 콩 성분이 장 건강에 도움을 줍니다.",
+    cautions: "염도가 높아 찌개·국에 넣을 때 양을 조절하고, 물에 풀어 간을 본 뒤 소금은 따로 넣지 않습니다. 고혈압·신장질환이 있으면 소량만 사용하세요.",
+    daily: "하루 1큰술 이내",
+    goodPairs: [
+      { name: "배추", why: "배추 된장국·찌개에 막장을 풀면 구수하고 칼칼한 맛이 납니다" }
+    ],
+    badPairs: [
+      { name: "고혈압 시 과량", why: "염도가 높아 과량 섭취 시 혈압 관리에 불리합니다" }
+    ],
+    dishes: [
+      { name: "막장 찌개", tip: "채소를 넉넉히 넣으면 영양이 균형 잡혀요" },
+      { name: "막장국", tip: "나트륨이 국물에 우러나요. 간은 싱겁게" },
+      { name: "막장 비빔밥", tip: "고추장은 반 큰술만 넣어도 맛있어요" },
+      { name: "막장 무침", tip: "먹기 직전 무쳐 아삭함을 살려요" },
+      { name: "막장 국수", tip: "나트륨을 면과 함께 한 그릇에 챙겨요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "chunjang", name: "춘장", en: "Chunjang (Black Bean Paste)", emoji: "🍲", category: "발효·건강식품", season: "사계절",
+    summary: "짜장면의 검은 콩 된장 — 볶아서 짜장 소스로 쓰는 양념",
+    per100g: { kcal: 210, carbs: 30.0, protein: 9.0, fat: 6.0, fiber: 4.0 },
+    micros: [
+      { name: "나트륨", amount: "3500", unit: "mg" },
+      { name: "단백질", amount: "9", unit: "g" },
+      { name: "철", amount: "3.0", unit: "mg" }
+    ],
+    tags: ["장건강", "면역"],
+    benefits: "춘장은 콩을 발효해 만든 검은색 된장으로 짜장면·짜장밥 소스에 쓰입니다. 발효 콩의 단백질과 감칠맛이 들어 있습니다.",
+    cautions: "나트륨이 높으므로 볼에 담아 소량만 쓰고, 양파·채소를 넉넉히 넣어 짠맛을 줄입니다. 당뇨·고혈압 관리 중이면 짜장 소스의 양과 당분을 함께 조절하세요.",
+    daily: "하루 1큰술 이내",
+    goodPairs: [
+      { name: "양파", why: "춘장을 볶을 때 양파를 넉넉히 넣으면 단맛이 나고 짠맛이 줄어듭니다" }
+    ],
+    badPairs: [
+      { name: "고혈압 시 과량", why: "나트륨이 높아 과량 섭취 시 혈압 관리에 불리합니다" }
+    ],
+    dishes: [
+      { name: "춘장 볶음밥", tip: "채소를 듬뿍 넣으면 한 그릇 식사가 돼요" },
+      { name: "춘장 국수", tip: "면은 삶은 뒤 찬물에 헹궈 아삭함을 살려요" },
+      { name: "춘장 찌개", tip: "국물 양을 조절하면 나트륨을 줄일 수 있어요" },
+      { name: "춘장 덮밥", tip: "간장 양을 줄여도 양파 단맛이 살아나요" },
+      { name: "춘장 소스", tip: "나트륨이 들어간 소스로 샐러드·구이에 활용해요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "anchovysauce", name: "멸치액젓", en: "Anchovy Fish Sauce", emoji: "🍶", category: "발효·건강식품", season: "사계절",
+    summary: "멸치를 소금에 삭힌 액젓 — 김치·국물의 감칠맛을 내는 양념",
+    per100g: { kcal: 50, carbs: 5.0, protein: 9.0, fat: 0.5, fiber: 0.0 },
+    micros: [
+      { name: "나트륨", amount: "5000", unit: "mg" },
+      { name: "단백질", amount: "9", unit: "g" },
+      { name: "칼슘", amount: "150", unit: "mg" }
+    ],
+    tags: ["근육·뼈", "피로회복"],
+    benefits: "멸치액젓은 멸치를 소금에 삭혀 만든 액젓으로 김치·국물·무침에 감칠맛을 더합니다. 발효 과정에서 생긴 아미노산과 칼슘이 들어 있습니다.",
+    cautions: "나트륨이 매우 높으므로 김치를 담글 때는 액젓 양을 줄이고 소금을 함께 조절해야 합니다. 고혈압·신장질환이 있으면 액젓 사용을 아끼고, 맛을 보며 싱겁게 맞추세요.",
+    daily: "하루 1작은술 이내",
+    goodPairs: [
+      { name: "김치", why: "김치 담글 때 멸치액젓을 소량 쓰면 감칠맛이 살아납니다" }
+    ],
+    badPairs: [
+      { name: "고혈압 시 과량", why: "나트륨이 매우 높아 과량 섭취 시 혈압 관리에 불리합니다" }
+    ],
+    dishes: [
+      { name: "멸치액젓 김치", tip: "바로 먹으면 겉절이, 익히면 익은김치가 돼요" },
+      { name: "멸치액젓 무침", tip: "먹기 직전 무쳐 아삭함을 살려요" },
+      { name: "멸치액젓국", tip: "나트륨이 국물에 우러나요. 간은 싱겁게" },
+      { name: "멸치액젓 찌개", tip: "나트륨을 함께 챙기는 보양 한 그릇이에요" },
+      { name: "멸치액젓 소스", tip: "소금·식초 양은 맛을 보며 조절해요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 표준수산물성분표(2023)"
+  },
+
+  {
+    id: "saeujeot", name: "새우젓", en: "Salted Shrimp", emoji: "🦐", category: "발효·건강식품", season: "사계절",
+    summary: "소금에 삭힌 새우 — 김치·찌개·무침에 감칠맛과 단백질을",
+    per100g: { kcal: 45, carbs: 3.0, protein: 9.0, fat: 0.5, fiber: 0.0 },
+    micros: [
+      { name: "나트륨", amount: "4500", unit: "mg" },
+      { name: "단백질", amount: "9", unit: "g" },
+      { name: "칼슘", amount: "200", unit: "mg" }
+    ],
+    tags: ["근육·뼈", "면역"],
+    benefits: "새우젓은 소금에 삭힌 새우로 김치·찌개·무침에 감칠맛을 더하고 단백질과 칼슘이 들어 있습니다. 발효 과정에서 아미노산이 생겨 맛을 깊게 합니다.",
+    cautions: "나트륨이 매우 높으므로 한 숟가락 이내로 쓰고, 찌개에 넣을 때는 소금·간장을 거의 넣지 않습니다. 새우 알레르기가 있으면 피하세요.",
+    daily: "하루 1작은술 이내",
+    goodPairs: [
+      { name: "애호박", why: "애호박 새우젓볶음·찌개로 감칠맛을 내되 양은 소량만 씁니다" }
+    ],
+    badPairs: [
+      { name: "고혈압 시 과량", why: "나트륨이 매우 높아 과량 섭취 시 혈압 관리에 불리합니다" }
+    ],
+    dishes: [
+      { name: "새우젓 찌개", tip: "국물 양을 조절하면 나트륨을 줄일 수 있어요" },
+      { name: "새우젓 무침", tip: "먹기 직전 무쳐 아삭함을 살려요" },
+      { name: "새우젓국", tip: "육수를 내면 감칠맛과 영양이 더해져요" },
+      { name: "새우젓 볶음밥", tip: "간은 마지막에 간장으로만 살짝 해요" },
+      { name: "새우젓 소스", tip: "나트륨이 들어간 소스로 샐러드·구이에 활용해요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 표준수산물성분표(2023)"
+  },
+
+  {
+    id: "myeongran", name: "명란젓", en: "Salted Pollack Roe", emoji: "🐟", category: "발효·건강식품", season: "사계절",
+    summary: "명태 알을 소금에 절인 젓갈 — 짭짤하고 고소한 밥반찬",
+    per100g: { kcal: 80, carbs: 5.0, protein: 13.0, fat: 1.5, fiber: 0.0 },
+    micros: [
+      { name: "나트륨", amount: "3500", unit: "mg" },
+      { name: "단백질", amount: "13", unit: "g" },
+      { name: "비타민 B12", amount: "5.0", unit: "µg" }
+    ],
+    tags: ["근육·뼈", "피로회복"],
+    benefits: "명란젓은 명태 알을 소금에 절인 젓갈로 짭짤하고 고소해 밥반찬·구이·파스타에 쓰입니다. 단백질과 비타민 B12가 들어 있습니다.",
+    cautions: "나트륨이 높으므로 조금만 곁들여 먹고, 구이나 파스타에 넣을 때는 소금·간장을 줄입니다. 임신 중에는 날것·염장 생선을 피하고 충분히 익혀 드세요.",
+    daily: "하루 20~30g",
+    goodPairs: [
+      { name: "오이", why: "명란젓에 오이를 곁들이면 짠맛이 부드러워집니다" }
+    ],
+    badPairs: [
+      { name: "고혈압 시 과량", why: "나트륨이 높아 과량 섭취 시 혈압 관리에 불리합니다" }
+    ],
+    dishes: [
+      { name: "명란젓 구이", tip: "기름을 적게 써서 나트륨을 그대로 챙겨요" },
+      { name: "명란젓 파스타", tip: "면수로 농도를 맞추면 소스가 잘 붙어요" },
+      { name: "명란젓 주먹밥", tip: "뜸을 10분 들이면 밥이 고슬고슬해요" },
+      { name: "명란젓 샐러드", tip: "드레싱은 먹기 직전에 뿌려야 아삭해요" },
+      { name: "명란젓 덮밥", tip: "간장 양을 줄여도 양파 단맛이 살아나요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 표준수산물성분표(2023)"
+  },
+
+  {
+    id: "changran", name: "창란젓", en: "Salted Pollack Intestine", emoji: "🐟", category: "발효·건강식품", season: "사계절",
+    summary: "명태 내장으로 담근 젓갈 — 쫄깃한 식감의 짭짤한 밥반찬",
+    per100g: { kcal: 70, carbs: 4.0, protein: 12.0, fat: 1.2, fiber: 0.0 },
+    micros: [
+      { name: "나트륨", amount: "4000", unit: "mg" },
+      { name: "단백질", amount: "12", unit: "g" },
+      { name: "아연", amount: "2.0", unit: "mg" }
+    ],
+    tags: ["근육·뼈", "피로회복"],
+    benefits: "창란젓은 명태 내장으로 담근 젓갈로 쫄깃한 식감과 짭짤한 맛이 있어 밥반찬으로 먹습니다. 단백질과 아연이 들어 있습니다.",
+    cautions: "나트륨이 높고 내장 부위라 푸린도 있어 통풍·고혈압이 있으면 소량만 먹습니다. 비린내가 강하면 참기름·부추를 곁들이고, 신선하게 보관해 빨리 드세요.",
+    daily: "하루 20~30g",
+    goodPairs: [
+      { name: "부추", why: "창란젓에 부추를 곁들이면 비린 향이 줄고 아삭함이 더해집니다" }
+    ],
+    badPairs: [
+      { name: "고혈압 시 과량", why: "나트륨이 높아 과량 섭취 시 혈압 관리에 불리합니다" }
+    ],
+    dishes: [
+      { name: "창란젓 무침", tip: "먹기 직전 무쳐 아삭함을 살려요" },
+      { name: "창란젓 주먹밥", tip: "잡곡 비율을 조절하면 식감이 좋아져요" },
+      { name: "창란젓 덮밥", tip: "채소를 함께 볶으면 영양이 더 풍부해요" },
+      { name: "창란젓 국수", tip: "나트륨을 면과 함께 한 그릇에 챙겨요" },
+      { name: "창란젓 볶음밥", tip: "채소를 듬뿍 넣으면 한 그릇 식사가 돼요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 표준수산물성분표(2023)"
+  },
+
+  {
+    id: "eoriguljeot", name: "어리굴젓", en: "Salted Oyster", emoji: "🦪", category: "발효·건강식품", season: "겨울·봄",
+    summary: "굴을 고춧가루에 버무려 담근 젓갈 — 겨울 밥반찬으로 인기",
+    per100g: { kcal: 85, carbs: 5.0, protein: 10.0, fat: 2.5, fiber: 0.0 },
+    micros: [
+      { name: "나트륨", amount: "3000", unit: "mg" },
+      { name: "아연", amount: "5.0", unit: "mg" },
+      { name: "철", amount: "3.0", unit: "mg" }
+    ],
+    tags: ["면역", "근육·뼈"],
+    benefits: "어리굴젓은 굴을 소금에 절여 고춧가루·무를 섞어 담근 젓갈로 겨울 밥반찬으로 인기 있습니다. 굴의 아연과 철분이 면역과 빈혈 예방에 도움을 줍니다.",
+    cautions: "나트륨이 높고 굴은 위장 감염(노로바이러스) 위험이 있어 믿을 수 있는 제품을 골라 익혀 드시거나 소량만 먹습니다. 굴 알레르기가 있으면 피하고, 냉장 보관해 빨리 드세요.",
+    daily: "하루 20~30g",
+    goodPairs: [
+      { name: "무", why: "어리굴젓에 무를 섞으면 아삭함과 칼륨을 보충합니다" }
+    ],
+    badPairs: [
+      { name: "고혈압 시 과량", why: "나트륨이 높아 과량 섭취 시 혈압 관리에 불리합니다" }
+    ],
+    dishes: [
+      { name: "어리굴젓 무침", tip: "참기름과 함께 먹으면 흡수율이 올라가요" },
+      { name: "어리굴젓 주먹밥", tip: "뜸을 10분 들이면 밥이 고슬고슬해요" },
+      { name: "어리굴젓 덮밥", tip: "국물이 자작할 때 불을 꺼야 밥이 불지 않아요" },
+      { name: "어리굴젓 국수", tip: "나트륨을 면과 함께 한 그릇에 챙겨요" },
+      { name: "어리굴젓 비빔밥", tip: "고추장은 반 큰술만 넣어도 맛있어요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 표준수산물성분표(2023)"
+  },
+
+  {
+    id: "applecider", name: "사과식초", en: "Apple Cider Vinegar", emoji: "🍶", category: "발효·건강식품", season: "사계절",
+    summary: "사과를 발효한 식초 — 상큼한 산미로 샐러드 드레싱·음료에",
+    per100g: { kcal: 20, carbs: 4.0, protein: 0.1, fat: 0.0, fiber: 0.0 },
+    micros: [
+      { name: "초산", amount: "풍부", unit: "" },
+      { name: "칼륨", amount: "60", unit: "mg" },
+      { name: "폴리페놀", amount: "풍부", unit: "" }
+    ],
+    tags: ["혈당", "체중관리"],
+    benefits: "사과식초는 사과를 발효해 만든 식초로 상큼한 산미가 있어 샐러드 드레싱·절임·음료에 쓰입니다. 초산이 식후 혈당 상승을 완만하게 하고 포만감에 도움을 줄 수 있습니다.",
+    cautions: "신맛이 강해 그대로 마시면 치아·식도를 자극하므로 물에 희석해 빨대로 마시고 입을 헹군 뒤 양치하세요. 위산이 많으면 공복에 마시지 말고 소량만 쓰세요.",
+    daily: "하루 1~2큰술(물에 희석)",
+    goodPairs: [
+      { name: "토마토", why: "토마토 샐러드·절임에 사과식초를 쓰면 상큼함과 산미가 어우러집니다" }
+    ],
+    badPairs: [
+      { name: "치아 법랑질", why: "식초를 그대로 마시면 치아 법랑질을 상하게 할 수 있어 물에 희석하세요" }
+    ],
+    dishes: [
+      { name: "사과식초 샐러드", tip: "생으로 먹어 초산 손실이 적어요" },
+      { name: "사과식초 피클", tip: "간이 짜면 물에 헹구거나 채소를 더해요" },
+      { name: "사과식초 드레싱", tip: "냉장 보관해 1주 안에 써요" },
+      { name: "사과식초 주스", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" },
+      { name: "사과식초 절임", tip: "절임물은 한 번 끓여 식혀야 오래 간답니다" }
+    ],
+    source: "USDA FoodData Central · 농촌진흥청 국가표준식품성분 DB 10.4"
+  },
+
+  {
+    id: "balsamic", name: "발사믹식초", en: "Balsamic Vinegar", emoji: "🍶", category: "발효·건강식품", season: "사계절",
+    summary: "포도즙을 발효·숙성한 식초 — 진하고 달콤한 풍미의 드레싱",
+    per100g: { kcal: 90, carbs: 17.0, protein: 0.5, fat: 0.0, fiber: 0.0 },
+    micros: [
+      { name: "폴리페놀", amount: "풍부", unit: "" },
+      { name: "칼륨", amount: "110", unit: "mg" },
+      { name: "철", amount: "0.7", unit: "mg" }
+    ],
+    tags: ["항산화", "혈당"],
+    benefits: "발사믹식초는 포도즙을 발효·숙성해 만든 식초로 진하고 달콤한 풍미가 있어 샐러드 드레싱·과일·치즈에 잘 어울립니다. 폴리페놀과 항산화 성분이 들어 있습니다.",
+    cautions: "당분이 있는 제품은 열량·당질이 높을 수 있으니 영양표시를 확인하고, 산미가 강해 위가 약하면 소량만 사용합니다. 시럽처럼 진한 제품은 설탕을 더한 경우가 있어 과량 섭취를 피하세요.",
+    daily: "하루 1~2작은술",
+    goodPairs: [
+      { name: "토마토", why: "발사믹 드레싱은 토마토·치즈 샐러드와 잘 어울립니다" }
+    ],
+    badPairs: [
+      { name: "치아 법랑질", why: "식초를 그대로 많이 마시면 치아 법랑질을 상하게 할 수 있습니다" }
+    ],
+    dishes: [
+      { name: "발사믹식초 샐러드", tip: "드레싱은 먹기 직전에 뿌려야 아삭해요" },
+      { name: "발사믹식초 드레싱", tip: "냉장 보관해 1주 안에 써요" },
+      { name: "발사믹식초 피클", tip: "소독한 병에 담아야 오래 보관할 수 있어요" },
+      { name: "발사믹식초 소스", tip: "소금·식초 양은 맛을 보며 조절해요" },
+      { name: "발사믹식초 구이", tip: "센 불에 짧게 굽는 것이 육즙을 지켜요" }
+    ],
+    source: "USDA FoodData Central · 농촌진흥청 국가표준식품성분 DB 10.4"
+  },
+
+  {
+    id: "avocadooil", name: "아보카도오일", en: "Avocado Oil", emoji: "🫒", category: "발효·건강식품", season: "사계절",
+    summary: "아보카도에서 짠 기름 — 올레산이 풍부해 고온 조리·드레싱에",
+    per100g: { kcal: 880, carbs: 0.0, protein: 0.0, fat: 100.0, fiber: 0.0 },
+    micros: [
+      { name: "올레산", amount: "풍부", unit: "" },
+      { name: "비타민 E", amount: "12", unit: "mg" },
+      { name: "루테인", amount: "풍부", unit: "" }
+    ],
+    tags: ["혈압", "항산화", "피부"],
+    benefits: "아보카도오일은 아보카도에서 짠 기름으로 단일불포화지방(올레산)과 비타민 E, 루테인이 풍부해 혈압·콜레스테롤 관리와 항산화에 도움을 줍니다. 발연점이 높아 구이·튀김·드레싱에 두루 씁니다.",
+    cautions: "열량이 100g당 880kcal로 매우 높아 한 번에 많이 쓰면 열량 부담이 커지므로 하루 1~2큰술을 넘지 않도록 합니다. 빛·공기에 약하니 어두운 병에 담아 서늘한 곳에 보관하세요.",
+    daily: "하루 1~2큰술",
+    goodPairs: [
+      { name: "토마토", why: "토마토 요리에 지용성 리코펜 흡수를 높여 줍니다" }
+    ],
+    badPairs: [
+      { name: "과량 섭취 시 열량", why: "열량이 매우 높아 과량 섭취 시 체중 관리에 불리합니다" }
+    ],
+    dishes: [
+      { name: "아보카도오일 파스타", tip: "면은 삶은 뒤 찬물에 헹궈 아삭함을 살려요" },
+      { name: "아보카도오일 샐러드", tip: "올리브유를 쓰면 지용성 영양 흡수 ↑" },
+      { name: "아보카도오일 구이", tip: "센 불에 짧게 굽는 것이 육즙을 지켜요" },
+      { name: "아보카도오일 토스트", tip: "소스는 소량만 발라 담백하게" },
+      { name: "아보카도오일 드레싱", tip: "올레산이 들어간 소스로 샐러드·구이에 활용해요" }
+    ],
+    source: "USDA FoodData Central · 농촌진흥청 국가표준식품성분 DB 10.4"
+  },
+
+  {
+    id: "coconutoil", name: "코코넛오일", en: "Coconut Oil", emoji: "🥥", category: "발효·건강식품", season: "사계절",
+    summary: "코코넛 과육에서 짠 기름 — 중쇄지방산이 있어 볶음·베이킹에",
+    per100g: { kcal: 860, carbs: 0.0, protein: 0.0, fat: 100.0, fiber: 0.0 },
+    micros: [
+      { name: "중쇄지방산(MCT)", amount: "풍부", unit: "" },
+      { name: "라우르산", amount: "풍부", unit: "" },
+      { name: "비타민 E", amount: "0.1", unit: "mg" }
+    ],
+    tags: ["체중관리", "피부"],
+    benefits: "코코넛오일은 코코넛 과육에서 짠 기름으로 중쇄지방산(MCT)과 라우르산이 들어 있어 볶음·베이킹·스킨케어에 쓰입니다. 향이 향긋해 요리에 풍미를 더합니다.",
+    cautions: "포화지방이 약 90%로 높아 많이 먹으면 LDL 콜레스테롤이 오를 수 있으므로 하루 1큰술 이내로 제한합니다. 심혈관질환이 있으면 사용량을 줄이고 전문가와 상의하세요.",
+    daily: "하루 1큰술 이내",
+    goodPairs: [
+      { name: "현미", why: "코코넛오일로 볶은 현미·채소 요리에 향긋한 풍미가 더해집니다" }
+    ],
+    badPairs: [
+      { name: "과량 섭취 시 포화지방", why: "포화지방이 높아 과량 섭취 시 콜레스테롤 관리에 불리합니다" }
+    ],
+    dishes: [
+      { name: "코코넛오일 커리", tip: "카레가루는 불을 줄인 뒤 풀어야 뭉치지 않아요" },
+      { name: "코코넛오일 볶음밥", tip: "식은밥을 쓰면 밥알이 뭉치지 않아요" },
+      { name: "코코넛오일 쿠키", tip: "당을 줄이고 중쇄지방산(MCT)을 챙기는 간식이에요" },
+      { name: "코코넛오일 팬케이크", tip: "기름은 얇게, 반죽은 얇게 부쳐야 담백해요" },
+      { name: "코코넛오일 스무디", tip: "중쇄지방산(MCT)을 음료로 간편하게 챙겨요" }
+    ],
+    source: "USDA FoodData Central · 농촌진흥청 국가표준식품성분 DB 10.4"
+  },
+
+  {
+    id: "jocheong", name: "조청", en: "Grain Syrup", emoji: "🍯", category: "발효·건강식품", season: "사계절",
+    summary: "곡식을 엿기름으로 삭혀 졸인 전통 단맛 — 조림·강정에 윤기를",
+    per100g: { kcal: 300, carbs: 75.0, protein: 0.5, fat: 0.0, fiber: 0.0 },
+    micros: [
+      { name: "당질", amount: "75", unit: "g" },
+      { name: "칼륨", amount: "30", unit: "mg" },
+      { name: "철", amount: "0.5", unit: "mg" }
+    ],
+    tags: ["피로회복", "장건강"],
+    benefits: "조청은 쌀·보리 등 곡식을 엿기름으로 삭혀 졸인 전통 감미료로 조림·강정·약식에 윤기와 단맛을 줍니다. 설탕보다 은은한 단맛이 있어 한식 간식에 자주 쓰입니다.",
+    cautions: "당질이 농축된 감미료라 한 숟가락을 넘기면 혈당·열량 부담이 커집니다. 당뇨 관리 중이면 설탕 대신으로 많이 쓰지 말고 소량만 사용하며, 물엿·꿀과 함께 겹쳐 넣지 않도록 합니다.",
+    daily: "하루 1작은술 이내",
+    goodPairs: [
+      { name: "호두", why: "조청을 묻힌 강정·조림에 호두를 더하면 고소함과 불포화지방을 함께 챙깁니다" }
+    ],
+    badPairs: [
+      { name: "당뇨 관리 중 과량", why: "당질이 높아 과량 섭취 시 혈당이 급상승할 수 있습니다" }
+    ],
+    dishes: [
+      { name: "조청 강정", tip: "오븐 온도는 예열한 뒤 넣어야 잘 구워져요" },
+      { name: "조청 조림", tip: "물엿 대신 조청을 쓰면 은은한 단맛이 나요" },
+      { name: "조청 약밥", tip: "뜸을 10분 들이면 밥이 고슬고슬해요" },
+      { name: "조청 쿠키", tip: "오븐 온도는 예열한 뒤 넣어야 잘 구워져요" },
+      { name: "조청 차", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "maesilextract", name: "매실액", en: "Plum Extract", emoji: "🍶", category: "발효·건강식품", season: "여름",
+    summary: "매실을 설탕에 절여 우려낸 원액 — 새콤달콤한 음료·양념",
+    per100g: { kcal: 240, carbs: 60.0, protein: 0.5, fat: 0.0, fiber: 0.0 },
+    micros: [
+      { name: "구연산", amount: "풍부", unit: "" },
+      { name: "칼륨", amount: "100", unit: "mg" },
+      { name: "당질", amount: "60", unit: "g" }
+    ],
+    tags: ["피로회복", "항산화"],
+    benefits: "매실액은 매실을 설탕에 절여 우려낸 원액으로 새콤달콤해 물에 타 마시거나 양념·드레싱에 씁니다. 구연산이 피로 회복과 식욕 증진에 도움을 줍니다.",
+    cautions: "당분이 높아 원액을 많이 쓰면 혈당·열량 부담이 커지므로 물에 희석해 소량만 마시고, 위가 약하면 공복을 피하세요. 매실 씨의 아미그달린은 씨를 깨 먹지 않도록 주의합니다.",
+    daily: "하루 1~2큰술(물에 희석)",
+    goodPairs: [
+      { name: "생강", why: "매실액에 생강을 더하면 몸을 따뜻하게 하고 향이 어우러집니다" }
+    ],
+    badPairs: [
+      { name: "당뇨 관리 중 과량", why: "당분이 높아 과량 섭취 시 혈당이 급상승할 수 있습니다" }
+    ],
+    dishes: [
+      { name: "매실액 차", tip: "구연산을 음료로 간편하게 챙겨요" },
+      { name: "매실액 에이드", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" },
+      { name: "매실액 드레싱", tip: "냉장 보관해 1주 안에 써요" },
+      { name: "매실액 젤리", tip: "오븐 온도는 예열한 뒤 넣어야 잘 구워져요" },
+      { name: "매실액 절임", tip: "간이 짜면 물에 헹구거나 채소를 더해요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "bellflowercheong", name: "도라지청", en: "Bellflower Root Syrup", emoji: "🍯", category: "발효·건강식품", season: "사계절",
+    summary: "도라지를 꿀·설탕에 절여 우린 청 — 기침·목 불편에 차로",
+    per100g: { kcal: 250, carbs: 62.0, protein: 0.8, fat: 0.0, fiber: 1.0 },
+    micros: [
+      { name: "사포닌", amount: "풍부", unit: "" },
+      { name: "당질", amount: "62", unit: "g" },
+      { name: "칼륨", amount: "150", unit: "mg" }
+    ],
+    tags: ["면역", "피로회복"],
+    benefits: "도라지청은 도라지를 꿀·설탕에 절여 우린 청으로 물에 타 차로 마시며 목의 불편감에 도움을 줄 수 있습니다. 사포닌 성분이 들어 있어 점막 보호와 면역에 도움을 줍니다.",
+    cautions: "당분이 높아 한 번에 여러 숟가락을 먹지 말고 물에 희석해 마시며, 당뇨 관리 중이면 양을 조절합니다. 도라지 알레르기가 있으면 피하고, 어린아이(1세 미만)에게는 주지 않습니다.",
+    daily: "하루 1~2작은술(물에 희석)",
+    goodPairs: [
+      { name: "생강", why: "도라지청에 생강을 더하면 목을 따뜻하게 해 줍니다" }
+    ],
+    badPairs: [
+      { name: "당뇨 관리 중 과량", why: "당분이 높아 과량 섭취 시 혈당이 급상승할 수 있습니다" }
+    ],
+    dishes: [
+      { name: "도라지청 차", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" },
+      { name: "도라지청 라떼", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" },
+      { name: "도라지청 에이드", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" },
+      { name: "도라지청 요거트볼", tip: "꿀은 1작은술만 넣어 단맛을 살펴요" },
+      { name: "도라지청 젤리", tip: "오븐 온도는 예열한 뒤 넣어야 잘 구워져요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 한방 식품 문헌"
+  },
+
+  {
+    id: "gingercheong", name: "생강청", en: "Ginger Syrup", emoji: "🍯", category: "발효·건강식품", season: "사계절",
+    summary: "생강을 꿀·설탕에 절인 청 — 따뜻한 생강차로 손발을 데워요",
+    per100g: { kcal: 240, carbs: 60.0, protein: 0.5, fat: 0.0, fiber: 0.5 },
+    micros: [
+      { name: "진저롤", amount: "풍부", unit: "" },
+      { name: "당질", amount: "60", unit: "g" },
+      { name: "칼륨", amount: "100", unit: "mg" }
+    ],
+    tags: ["면역", "피로회복"],
+    benefits: "생강청은 생강을 꿀·설탕에 절여 우린 청으로 따뜻한 물에 타 마시면 몸을 데워 주고 속을 편하게 합니다. 진저롤 성분이 면역과 소화에 도움을 줍니다.",
+    cautions: "매운 성분과 당분이 있어 공복에 진하게 마시면 속이 쓰릴 수 있고, 위염·역류성 식도염이 있으면 소량만 쓰세요. 혈액 응고 억제 약을 복용 중이면 전문가와 상의합니다.",
+    daily: "하루 1~2작은술(물에 희석)",
+    goodPairs: [
+      { name: "대추", why: "생강청에 대추를 더하면 은은한 단맛과 따뜻함이 살아납니다" }
+    ],
+    badPairs: [
+      { name: "당뇨 관리 중 과량", why: "당분이 높아 과량 섭취 시 혈당이 급상승할 수 있습니다" }
+    ],
+    dishes: [
+      { name: "생강청 차", tip: "꿀·설탕 양을 줄이면 담백하게 마실 수 있어요" },
+      { name: "생강청 라떼", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" },
+      { name: "생강청 에이드", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" },
+      { name: "생강청 쿠키", tip: "당을 줄이고 진저롤을 챙기는 간식이에요" },
+      { name: "생강청 요거트볼", tip: "그래놀라는 먹기 직전에 올려야 바삭해요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 한방 식품 문헌"
+  },
+
+  {
+    id: "yuzucheong", name: "유자청", en: "Yuzu Preserve", emoji: "🍯", category: "발효·건강식품", season: "가을·겨울",
+    summary: "유자를 꿀·설탕에 절인 청 — 향긋하고 새콤한 유자차",
+    per100g: { kcal: 250, carbs: 62.0, protein: 0.5, fat: 0.0, fiber: 1.0 },
+    micros: [
+      { name: "비타민 C", amount: "30", unit: "mg" },
+      { name: "헤스페리딘", amount: "풍부", unit: "" },
+      { name: "당질", amount: "62", unit: "g" }
+    ],
+    tags: ["면역", "피부"],
+    benefits: "유자청은 유자를 꿀·설탕에 절여 우린 청으로 향이 좋아 유자차·에이드·요거트 토핑으로 쓰입니다. 비타민 C와 헤스페리딘이 면역과 피부·혈관 건강에 도움을 줍니다.",
+    cautions: "당분이 높아 물에 희석해 1~2잔으로 조절하고, 껍질째 절여 쓴맛·향이 강하므로 위가 약하면 소량만 드세요. 당뇨 관리 중이면 양을 확인합니다.",
+    daily: "하루 1~2작은술(물에 희석)",
+    goodPairs: [
+      { name: "생강", why: "유자청에 생강을 더하면 목을 따뜻하게 하고 향이 어우러집니다" }
+    ],
+    badPairs: [
+      { name: "당뇨 관리 중 과량", why: "당분이 높아 과량 섭취 시 혈당이 급상승할 수 있습니다" }
+    ],
+    dishes: [
+      { name: "유자청 차", tip: "꿀·설탕 양을 줄이면 담백하게 마실 수 있어요" },
+      { name: "유자청 에이드", tip: "꿀·설탕 양을 줄이면 담백하게 마실 수 있어요" },
+      { name: "유자청 드레싱", tip: "냉장 보관해 1주 안에 써요" },
+      { name: "유자청 요거트볼", tip: "꿀은 1작은술만 넣어 단맛을 살펴요" },
+      { name: "유자청 타르트", tip: "오븐 온도는 예열한 뒤 넣어야 잘 구워져요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "oystersauce", name: "굴소스", en: "Oyster Sauce", emoji: "🍶", category: "발효·건강식품", season: "사계절",
+    summary: "굴을 끓여 졸인 중국식 양념 — 청경채·볶음에 감칠맛을",
+    per100g: { kcal: 120, carbs: 20.0, protein: 5.0, fat: 2.0, fiber: 0.0 },
+    micros: [
+      { name: "나트륨", amount: "3500", unit: "mg" },
+      { name: "단백질", amount: "5", unit: "g" },
+      { name: "아연", amount: "1.0", unit: "mg" }
+    ],
+    tags: ["면역", "근육·뼈"],
+    benefits: "굴소스는 굴을 끓여 졸인 중국식 양념으로 청경채·브로콜리 볶음에 감칠맛을 냅니다. 조금만 넣어도 짠맛과 감칠맛이 살아나 소금을 줄이는 데 도움이 됩니다.",
+    cautions: "나트륨이 높으므로 한 숟가락을 넘지 않게 쓰고, 볶음에 넣을 때는 소금·간장을 거의 넣지 않습니다. 조개·굴 알레르기가 있으면 피하세요.",
+    daily: "하루 1작은술~1큰술",
+    goodPairs: [
+      { name: "청경채", why: "청경채 굴소스 볶음으로 감칠맛과 칼슘을 함께 챙깁니다" }
+    ],
+    badPairs: [
+      { name: "고혈압 시 과량", why: "나트륨이 높아 과량 섭취 시 혈압 관리에 불리합니다" }
+    ],
+    dishes: [
+      { name: "굴소스 볶음", tip: "나트륨 손실을 줄이려 센 불에 짧게 볶아요" },
+      { name: "굴소스 파스타", tip: "면은 삶은 뒤 찬물에 헹궈 아삭함을 살려요" },
+      { name: "굴소스 볶음밥", tip: "간은 마지막에 간장으로만 살짝 해요" },
+      { name: "굴소스 무침", tip: "데치는 시간을 짧게 해 영양소 손실을 줄여요" },
+      { name: "굴소스 국수", tip: "면은 삶은 뒤 찬물에 헹궈 아삭함을 살려요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "ketchup", name: "케첩", en: "Ketchup", emoji: "🍅", category: "발효·건강식품", season: "사계절",
+    summary: "토마토를 졸여 만든 붉은 소스 — 달콤새콤해 감자·달걀 요리에",
+    per100g: { kcal: 110, carbs: 26.0, protein: 1.2, fat: 0.1, fiber: 0.5 },
+    micros: [
+      { name: "리코펜", amount: "풍부", unit: "" },
+      { name: "나트륨", amount: "900", unit: "mg" },
+      { name: "당질", amount: "26", unit: "g" }
+    ],
+    tags: ["항산화", "피부"],
+    benefits: "케첩은 토마토를 졸여 만든 소스로 달콤새콤해 감자·달걀·치킨 요리에 곁들입니다. 토마토의 리코펜이 항산화에 도움을 줍니다.",
+    cautions: "당분과 나트륨이 들어 있어 많이 찍어 먹으면 혈당·염분 부담이 커지므로 1~2큰술 이내로 쓰고, 토마토를 직접 졸여 만든 저당 제품을 고르면 좋습니다.",
+    daily: "하루 1~2큰술 이내",
+    goodPairs: [
+      { name: "감자", why: "감자구이·감자튀김에 케첩은 소량만 곁들여 당분을 아낍니다" }
+    ],
+    badPairs: [
+      { name: "과량 섭취 시 당분", why: "당분·나트륨이 있어 많이 먹으면 혈당·염분 부담이 커집니다" }
+    ],
+    dishes: [
+      { name: "케첩 파스타", tip: "리코펜을 면과 함께 한 그릇에 챙겨요" },
+      { name: "케첩 볶음밥", tip: "식은밥을 쓰면 밥알이 뭉치지 않아요" },
+      { name: "케첩 소스", tip: "리코펜이 들어간 소스로 샐러드·구이에 활용해요" },
+      { name: "케첩 토스트", tip: "빵을 바삭하게 구우면 맛이 살아나요" },
+      { name: "케첩 덮밥", tip: "간장 양을 줄여도 양파 단맛이 살아나요" }
+    ],
+    source: "USDA FoodData Central · 농촌진흥청 국가표준식품성분 DB 10.4"
+  },
+
+  {
+    id: "mayonnaise", name: "마요네즈", en: "Mayonnaise", emoji: "🥚", category: "발효·건강식품", season: "사계절",
+    summary: "달걀노른자와 식용유로 만든 소스 — 샐러드·샌드위치에 풍미",
+    per100g: { kcal: 700, carbs: 2.0, protein: 1.0, fat: 75.0, fiber: 0.0 },
+    micros: [
+      { name: "식용유", amount: "75", unit: "g" },
+      { name: "나트륨", amount: "500", unit: "mg" },
+      { name: "비타민 E", amount: "6", unit: "mg" }
+    ],
+    tags: ["피부", "항산화"],
+    benefits: "마요네즈는 달걀노른자와 식용유로 만든 소스로 고소한 풍미가 있어 샐러드·샌드위치·튀김에 곁들입니다.",
+    cautions: "100g당 700kcal로 열량이 매우 높아 한 숟가락도 열량 부담이 큽니다. 요거트·머스터드로 대체하거나 소량만 쓰고, 달걀 알레르기가 있으면 피하세요.",
+    daily: "하루 1큰술 이내",
+    goodPairs: [
+      { name: "감자", why: "감자 샐러드에 마요네즈를 요거트로 반만 바꾸면 열량을 줄일 수 있습니다" }
+    ],
+    badPairs: [
+      { name: "과량 섭취 시 열량", why: "열량이 매우 높아 과량 섭취 시 체중 관리에 불리합니다" }
+    ],
+    dishes: [
+      { name: "마요네즈 샐러드", tip: "드레싱은 먹기 직전에 뿌려야 아삭해요" },
+      { name: "마요네즈 토스트", tip: "치즈·채소를 곁들이면 한 끼로 든든해요" },
+      { name: "마요네즈 파스타", tip: "식용유을 면과 함께 한 그릇에 챙겨요" },
+      { name: "마요네즈 볶음밥", tip: "식은밥을 쓰면 밥알이 뭉치지 않아요" },
+      { name: "마요네즈 드레싱", tip: "냉장 보관해 1주 안에 써요" }
+    ],
+    source: "USDA FoodData Central · 농촌진흥청 국가표준식품성분 DB 10.4"
+  },
+
+  {
+    id: "mustard", name: "머스터드", en: "Mustard", emoji: "🌶️", category: "발효·건강식품", season: "사계절",
+    summary: "겨자씨로 만든 알싸한 소스 — 소시지·샌드위치·고기에 알맞게",
+    per100g: { kcal: 100, carbs: 8.0, protein: 4.0, fat: 5.0, fiber: 2.0 },
+    micros: [
+      { name: "셀레늄", amount: "10", unit: "µg" },
+      { name: "나트륨", amount: "1100", unit: "mg" },
+      { name: "철", amount: "1.0", unit: "mg" }
+    ],
+    tags: ["항산화", "면역"],
+    benefits: "머스터드는 겨자씨로 만든 알싸한 소스로 소시지·샌드위치·스테이크에 곁들여 느끼함을 줄이고 풍미를 더합니다. 겨자 성분이 항산화에 도움을 줍니다.",
+    cautions: "알싸한 향과 나트륨이 있으므로 한 숟가락 이내로 쓰고, 위가 약한 사람은 공복에 먹지 않도록 합니다. 겨자 알레르기가 있으면 피하세요.",
+    daily: "하루 1작은술 이내",
+    goodPairs: [
+      { name: "소고기 안심", why: "스테이크에 머스터드를 소량 곁들이면 느끼함이 줄어듭니다" }
+    ],
+    badPairs: [
+      { name: "고혈압 시 과량", why: "나트륨이 높아 과량 섭취 시 혈압 관리에 불리합니다" }
+    ],
+    dishes: [
+      { name: "머스터드 드레싱", tip: "소금·식초 양은 맛을 보며 조절해요" },
+      { name: "머스터드 샐러드", tip: "생으로 먹어 셀레늄 손실이 적어요" },
+      { name: "머스터드 소스", tip: "셀레늄이 들어간 소스로 샐러드·구이에 활용해요" },
+      { name: "머스터드 구이", tip: "에어프라이어를 쓰면 기름을 크게 줄일 수 있어요" },
+      { name: "머스터드 토스트", tip: "치즈·채소를 곁들이면 한 끼로 든든해요" }
+    ],
+    source: "USDA FoodData Central · 농촌진흥청 국가표준식품성분 DB 10.4"
+  },
+
+  {
+    id: "mirin", name: "미림", en: "Mirin", emoji: "🍶", category: "발효·건강식품", season: "사계절",
+    summary: "쌀을 발효한 달콤한 맛술 — 조림·볶음의 잡내를 잡고 윤기를",
+    per100g: { kcal: 240, carbs: 40.0, protein: 2.5, fat: 0.0, fiber: 0.0 },
+    micros: [
+      { name: "당질", amount: "40", unit: "g" },
+      { name: "아미노산", amount: "풍부", unit: "" },
+      { name: "나트륨", amount: "150", unit: "mg" }
+    ],
+    tags: ["피로회복", "장건강"],
+    benefits: "미림은 쌀을 발효해 만든 달콤한 맛술로 조림·볶음·구이에 넣으면 잡내를 잡고 윤기와 단맛을 줍니다. 아미노산이 감칠맛을 더해 줍니다.",
+    cautions: "당분이 있어 조림에 많이 넣으면 혈당·열량 부담이 커지므로 소량만 쓰고 설탕·물엿과 겹쳐 넣지 않습니다. 요리 후 알코올은 대부분 날아가지만 어린이·임신부는 충분히 가열해 드세요.",
+    daily: "하루 1~2큰술 이내",
+    goodPairs: [
+      { name: "소갈비", why: "소갈비조림에 미림을 넣으면 잡내가 줄고 윤기가 납니다" }
+    ],
+    badPairs: [
+      { name: "당뇨 관리 중 과량", why: "당분이 있어 과량 섭취 시 혈당이 오를 수 있습니다" }
+    ],
+    dishes: [
+      { name: "미림 조림", tip: "국물을 졸일수록 윤기와 감칠맛이 살아나요" },
+      { name: "미림 구이", tip: "센 불에 짧게 굽는 것이 육즙을 지켜요" },
+      { name: "미림 볶음", tip: "당질 손실을 줄이려 센 불에 짧게 볶아요" },
+      { name: "미림 찜", tip: "초고추장을 곁들이면 담백함이 살아나요" },
+      { name: "미림 소스", tip: "소금·식초 양은 맛을 보며 조절해요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "syrup", name: "물엿", en: "Corn Syrup", emoji: "🍯", category: "발효·건강식품", season: "사계절",
+    summary: "전분을 당화한 조청 형태의 감미료 — 조림·튀김옷에 윤기를",
+    per100g: { kcal: 300, carbs: 76.0, protein: 0.0, fat: 0.0, fiber: 0.0 },
+    micros: [
+      { name: "당질", amount: "76", unit: "g" },
+      { name: "칼륨", amount: "20", unit: "mg" },
+      { name: "나트륨", amount: "20", unit: "mg" }
+    ],
+    tags: ["피로회복", "항산화"],
+    benefits: "물엿은 전분을 당화한 감미료로 조림·튀김옷·양념에 윤기와 점도를 줍니다. 조청보다 가격이 낮아 간식·반찬에 흔히 쓰입니다.",
+    cautions: "당질이 농축된 감미료라 많이 쓰면 혈당·열량 부담이 커지므로 1작은술 이내로 사용하고, 당뇨 관리 중에는 조청·꿀과 마찬가지로 소량만 씁니다.",
+    daily: "하루 1작은술 이내",
+    goodPairs: [
+      { name: "당근", why: "당근 감자조림에 물엿은 소량만 넣어 윤기와 단맛을 냅니다" }
+    ],
+    badPairs: [
+      { name: "당뇨 관리 중 과량", why: "당질이 높아 과량 섭취 시 혈당이 급상승할 수 있습니다" }
+    ],
+    dishes: [
+      { name: "물엿 조림", tip: "물엿 대신 조청을 쓰면 은은한 단맛이 나요" },
+      { name: "물엿 강정", tip: "먹기 좋은 크기로 나눠 보관해요" },
+      { name: "물엿 쿠키", tip: "당을 줄이고 당질을 챙기는 간식이에요" },
+      { name: "물엿 볶음", tip: "간은 마지막에 해야 수분이 덜 생겨요" },
+      { name: "물엿 소스", tip: "당질이 들어간 소스로 샐러드·구이에 활용해요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "butter", name: "버터", en: "Butter", emoji: "🧈", category: "발효·건강식품", season: "사계절",
+    summary: "우유 지방을 응고시킨 유제품 — 고소한 향으로 구이·베이킹에",
+    per100g: { kcal: 720, carbs: 0.5, protein: 0.9, fat: 80.0, fiber: 0.0 },
+    micros: [
+      { name: "비타민 A", amount: "700", unit: "µg" },
+      { name: "포화지방", amount: "50", unit: "g" },
+      { name: "나트륨", amount: "40", unit: "mg" }
+    ],
+    tags: ["눈건강", "피부"],
+    benefits: "버터는 우유 지방을 응고시킨 유제품으로 고소한 향과 풍미가 있어 구이·베이킹·감자 요리에 쓰입니다. 비타민 A가 눈·피부 건강에 도움을 줍니다.",
+    cautions: "포화지방과 열량이 높아 하루 1작은술~1큰술로 제한하고, 심혈관질환이 있으면 사용량을 줄여 전문가와 상의하세요. 유당불내증이 있으면 소량씩 사용합니다.",
+    daily: "하루 1작은술~1큰술",
+    goodPairs: [
+      { name: "감자", why: "감자구이에 버터는 소량만 발라 고소한 향을 살립니다" }
+    ],
+    badPairs: [
+      { name: "과량 섭취 시 포화지방", why: "포화지방·열량이 높아 과량 섭취 시 콜레스테롤 관리에 불리합니다" }
+    ],
+    dishes: [
+      { name: "버터 구이", tip: "에어프라이어를 쓰면 기름을 크게 줄일 수 있어요" },
+      { name: "버터 파스타", tip: "비타민 A을 면과 함께 한 그릇에 챙겨요" },
+      { name: "버터 수프", tip: "소금·후추는 마지막에 간을 맞춰요" },
+      { name: "버터 토스트", tip: "빵을 바삭하게 구우면 맛이 살아나요" },
+      { name: "버터 볶음밥", tip: "간은 마지막에 간장으로만 살짝 해요" }
+    ],
+    source: "USDA FoodData Central · 농촌진흥청 국가표준식품성분 DB 10.4"
+  },
+
+  {
+    id: "creamcheese", name: "크림치즈", en: "Cream Cheese", emoji: "🧀", category: "발효·건강식품", season: "사계절",
+    summary: "부드럽고 고소한 유제품 — 베이글·딸기·토스트에 잘 어울려요",
+    per100g: { kcal: 340, carbs: 4.0, protein: 6.0, fat: 34.0, fiber: 0.0 },
+    micros: [
+      { name: "칼슘", amount: "100", unit: "mg" },
+      { name: "단백질", amount: "6", unit: "g" },
+      { name: "비타민 A", amount: "300", unit: "µg" }
+    ],
+    tags: ["근육·뼈", "피부"],
+    benefits: "크림치즈는 부드럽고 고소한 유제품으로 베이글·토스트·딸기·당근에 발라 먹거나 디저트에 씁니다. 칼슘과 단백질이 뼈·근육 건강에 도움을 줍니다.",
+    cautions: "지방과 열량이 높아 한 번에 많이 발라 먹지 말고 1~2큰술로 조절합니다. 유당불내증이 있으면 소량씩 먹고, 개봉 후에는 냉장 보관해 빨리 드세요.",
+    daily: "하루 1~2큰술",
+    goodPairs: [
+      { name: "딸기", why: "딸기와 크림치즈를 곁들이면 상큼함과 고소함이 어우러집니다" }
+    ],
+    badPairs: [
+      { name: "과량 섭취 시 포화지방", why: "지방·열량이 높아 과량 섭취 시 체중 관리에 불리합니다" }
+    ],
+    dishes: [
+      { name: "크림치즈 토스트", tip: "치즈·채소를 곁들이면 한 끼로 든든해요" },
+      { name: "크림치즈 샐러드", tip: "드레싱은 먹기 직전에 뿌려야 아삭해요" },
+      { name: "크림치즈 파스타", tip: "칼슘을 면과 함께 한 그릇에 챙겨요" },
+      { name: "크림치즈 쿠키", tip: "먹기 좋은 크기로 나눠 보관해요" },
+      { name: "크림치즈 베이글", tip: "치즈·채소를 곁들이면 한 끼로 든든해요" }
+    ],
+    source: "USDA FoodData Central · 농촌진흥청 국가표준식품성분 DB 10.4"
+  },
+
+  {
+    id: "mozzarella", name: "모짜렐라", en: "Mozzarella", emoji: "🧀", category: "발효·건강식품", season: "사계절",
+    summary: "쭉 늘어나는 치즈 — 토마토·샐러드·그라탕에 잘 어울려요",
+    per100g: { kcal: 280, carbs: 3.0, protein: 22.0, fat: 21.0, fiber: 0.0 },
+    micros: [
+      { name: "칼슘", amount: "500", unit: "mg" },
+      { name: "단백질", amount: "22", unit: "g" },
+      { name: "비타민 B12", amount: "1.4", unit: "µg" }
+    ],
+    tags: ["근육·뼈", "피로회복"],
+    benefits: "모짜렐라는 쭉 늘어나는 식감과 담백한 맛이 있어 토마토 샐러드·피자·그라탕·파스타에 쓰입니다. 칼슘과 단백질이 풍부해 뼈·근육 건강에 도움을 줍니다.",
+    cautions: "나트륨과 포화지방이 있어 한 번에 많이 먹지 말고 30~50g 정도로 조절합니다. 유당불내증이 있으면 소량씩 먹고, 냉장 보관해 빨리 드세요.",
+    daily: "하루 30~50g",
+    goodPairs: [
+      { name: "토마토", why: "토마토 카프레제·샐러드로 칼슘과 리코펜을 함께 챙깁니다" }
+    ],
+    badPairs: [
+      { name: "과량 섭취 시 나트륨", why: "치즈는 나트륨이 높아 과량 섭취 시 혈압·염분 부담이 커집니다" }
+    ],
+    dishes: [
+      { name: "모짜렐라 샐러드", tip: "생으로 먹어 칼슘 손실이 적어요" },
+      { name: "모짜렐라 그라탕", tip: "국물은 1~2그릇 정도로 조절해요" },
+      { name: "모짜렐라 파스타", tip: "면수로 농도를 맞추면 소스가 잘 붙어요" },
+      { name: "모짜렐라 토스트", tip: "소스는 소량만 발라 담백하게" },
+      { name: "모짜렐라 카프레제", tip: "올리브유를 쓰면 지용성 영양 흡수 ↑" }
+    ],
+    source: "USDA FoodData Central · 농촌진흥청 국가표준식품성분 DB 10.4"
+  },
+
+  {
+    id: "cheddar", name: "체다치즈", en: "Cheddar Cheese", emoji: "🧀", category: "발효·건강식품", season: "사계절",
+    summary: "진하고 짭짤한 치즈 — 샌드위치·버거·과일과 잘 어울려요",
+    per100g: { kcal: 400, carbs: 1.3, protein: 25.0, fat: 33.0, fiber: 0.0 },
+    micros: [
+      { name: "칼슘", amount: "700", unit: "mg" },
+      { name: "단백질", amount: "25", unit: "g" },
+      { name: "비타민 B12", amount: "1.1", unit: "µg" }
+    ],
+    tags: ["근육·뼈", "피로회복"],
+    benefits: "체다치즈는 진하고 짭짤한 풍미가 있어 샌드위치·버거·과일·와인 안주에 잘 어울립니다. 칼슘과 단백질이 풍부해 뼈·근육 건강에 도움을 줍니다.",
+    cautions: "나트륨과 포화지방이 높아 하루 20~40g으로 조절하고, 가공 치즈는 첨가물·나트륨이 더 많으니 영양표시를 확인하세요. 유당불내증이 있으면 소량씩 드세요.",
+    daily: "하루 20~40g",
+    goodPairs: [
+      { name: "사과", why: "체다치즈와 사과를 함께 먹으면 짭짤함과 단맛이 잘 어울립니다" }
+    ],
+    badPairs: [
+      { name: "과량 섭취 시 나트륨", why: "나트륨·포화지방이 높아 과량 섭취 시 혈압·체중에 부담이 됩니다" }
+    ],
+    dishes: [
+      { name: "체다치즈 샌드위치", tip: "소스는 소량만 발라 담백하게" },
+      { name: "체다치즈 샐러드", tip: "올리브유를 쓰면 지용성 영양 흡수 ↑" },
+      { name: "체다치즈 토스트", tip: "빵을 바삭하게 구우면 맛이 살아나요" },
+      { name: "체다치즈 그라탕", tip: "칼슘이 국물에 우러나요. 간은 싱겁게" },
+      { name: "체다치즈 스낵", tip: "먹기 좋은 크기로 나눠 보관해요" }
+    ],
+    source: "USDA FoodData Central · 농촌진흥청 국가표준식품성분 DB 10.4"
+  },
+
+  {
+    id: "ricotta", name: "리코타", en: "Ricotta", emoji: "🧀", category: "발효·건강식품", season: "사계절",
+    summary: "부드럽고 담백한 치즈 — 파스타·토스트·샐러드에 가볍게",
+    per100g: { kcal: 170, carbs: 3.0, protein: 11.0, fat: 13.0, fiber: 0.0 },
+    micros: [
+      { name: "칼슘", amount: "200", unit: "mg" },
+      { name: "단백질", amount: "11", unit: "g" },
+      { name: "비타민 B2", amount: "0.3", unit: "mg" }
+    ],
+    tags: ["근육·뼈", "피부"],
+    benefits: "리코타는 부드럽고 담백한 치즈로 파스타·토스트·샐러드·디저트에 가볍게 곁들입니다. 칼슘과 단백질이 뼈·근육 건강에 도움을 줍니다.",
+    cautions: "수분이 많아 빨리 상하므로 개봉 후 2~3일 안에 먹고, 유당불내증이 있으면 소량씩 드세요. 지방이 적은 제품을 고르면 열량 부담을 줄일 수 있습니다.",
+    daily: "하루 30~50g",
+    goodPairs: [
+      { name: "토마토", why: "리코타와 토마토를 곁들이면 담백하고 산뜻합니다" }
+    ],
+    badPairs: [
+      { name: "유당불내증", why: "유당을 분해하지 못해 복통·설사가 생길 수 있으니 소량씩 드세요" }
+    ],
+    dishes: [
+      { name: "리코타 파스타", tip: "칼슘을 면과 함께 한 그릇에 챙겨요" },
+      { name: "리코타 토스트", tip: "소스는 소량만 발라 담백하게" },
+      { name: "리코타 샐러드", tip: "생으로 먹어 칼슘 손실이 적어요" },
+      { name: "리코타 팬케이크", tip: "부친 뒤 키친타월로 기름을 빼면 좋아요" },
+      { name: "리코타 타르트", tip: "당을 줄이고 칼슘을 챙기는 간식이에요" }
+    ],
+    source: "USDA FoodData Central · 농촌진흥청 국가표준식품성분 DB 10.4"
+  },
+
+  {
+    id: "kefir", name: "케피어", en: "Kefir", emoji: "🥛", category: "발효·건강식품", season: "사계절",
+    summary: "유산균 발효 우유 — 새콤하고 부드러운 발효유로 장 건강에",
+    per100g: { kcal: 55, carbs: 4.5, protein: 3.3, fat: 3.0, fiber: 0.0 },
+    micros: [
+      { name: "유산균", amount: "풍부", unit: "" },
+      { name: "칼슘", amount: "120", unit: "mg" },
+      { name: "단백질", amount: "3.3", unit: "g" }
+    ],
+    tags: ["장건강", "면역", "근육·뼈"],
+    benefits: "케피어는 유산균·효모로 발효한 우유로 새콤하고 부드러운 맛이 있어 장 건강과 면역에 도움을 줍니다. 칼슘과 단백질도 들어 있습니다.",
+    cautions: "유당불내증이 있으면 소량씩 나누어 마시고, 차갑게 보관해 빨리 마십니다. 우유 알레르기가 있으면 피하고, 설탕을 더한 제품은 당분을 확인하세요.",
+    daily: "하루 1잔(150~200ml)",
+    goodPairs: [
+      { name: "블루베리", why: "케피어에 블루베리를 더하면 유산균과 안토시아닌을 함께 챙깁니다" }
+    ],
+    badPairs: [
+      { name: "유당불내증", why: "유당을 분해하지 못해 복통·설사가 생길 수 있으니 소량씩 드세요" }
+    ],
+    dishes: [
+      { name: "케피어 스무디", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" },
+      { name: "케피어 샐러드", tip: "올리브유를 쓰면 지용성 영양 흡수 ↑" },
+      { name: "케피어 요거트볼", tip: "꿀은 1작은술만 넣어 단맛을 살펴요" },
+      { name: "케피어 쿠키", tip: "오븐 온도는 예열한 뒤 넣어야 잘 구워져요" },
+      { name: "케피어 드레싱", tip: "냉장 보관해 1주 안에 써요" }
+    ],
+    source: "USDA FoodData Central · 농촌진흥청 국가표준식품성분 DB 10.4"
+  },
+
+  {
+    id: "goatmilk", name: "산양유", en: "Goat Milk", emoji: "🥛", category: "발효·건강식품", season: "사계절",
+    summary: "염소 젖 — 우유보다 알갱이가 작아 소화가 편한 유제품",
+    per100g: { kcal: 69, carbs: 4.5, protein: 3.6, fat: 4.1, fiber: 0.0 },
+    micros: [
+      { name: "칼슘", amount: "130", unit: "mg" },
+      { name: "단백질", amount: "3.6", unit: "g" },
+      { name: "중쇄지방산", amount: "풍부", unit: "" }
+    ],
+    tags: ["근육·뼈", "피부"],
+    benefits: "산양유는 염소의 젖으로 지방 알갱이가 작고 단백질 구조가 달라 소화가 편한 유제품입니다. 칼슘과 단백질이 뼈·근육 건강에 도움을 줍니다.",
+    cautions: "우유 알레르기가 있으면 산양유도 반응할 수 있어 주의하고, 유당불내증이 있으면 소량씩 먹습니다. 특유의 냄새가 있을 수 있으니 냉장 보관해 빨리 드세요.",
+    daily: "하루 1잔(200ml)",
+    goodPairs: [
+      { name: "귀리", why: "산양유와 귀리를 함께 먹으면 칼슘과 식이섬유를 보충합니다" }
+    ],
+    badPairs: [
+      { name: "우유 알레르기", why: "우유 단백질 알레르기가 있으면 산양유에도 반응할 수 있습니다" }
+    ],
+    dishes: [
+      { name: "산양유 라떼", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" },
+      { name: "산양유 푸딩", tip: "당을 줄이고 칼슘을 챙기는 간식이에요" },
+      { name: "산양유 스무디", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" },
+      { name: "산양유 수프", tip: "우유·생크림은 약불에서 넣어야 분리되지 않아요" },
+      { name: "산양유 쿠키", tip: "오븐 온도는 예열한 뒤 넣어야 잘 구워져요" }
+    ],
+    source: "USDA FoodData Central · 농촌진흥청 국가표준식품성분 DB 10.4"
+  },
+
+  {
+    id: "cream", name: "생크림", en: "Heavy Cream", emoji: "🥛", category: "발효·건강식품", season: "사계절",
+    summary: "우유 지방을 모은 크림 — 수프·파스타·디저트에 고소한 풍미",
+    per100g: { kcal: 320, carbs: 3.0, protein: 2.5, fat: 34.0, fiber: 0.0 },
+    micros: [
+      { name: "포화지방", amount: "22", unit: "g" },
+      { name: "칼슘", amount: "80", unit: "mg" },
+      { name: "비타민 A", amount: "300", unit: "µg" }
+    ],
+    tags: ["피부", "눈건강"],
+    benefits: "생크림은 우유 지방을 모은 크림으로 수프·파스타·디저트에 고소한 풍미와 부드러움을 더합니다. 비타민 A가 들어 있습니다.",
+    cautions: "포화지방과 열량이 높아 수프·파스타에 많이 넣지 말고 1~2큰술로 조절합니다. 유당불내증이 있으면 소량씩, 유통기한을 지켜 냉장 보관하세요.",
+    daily: "하루 1~2큰술",
+    goodPairs: [
+      { name: "딸기", why: "생크림과 딸기는 고소함과 상큼함이 어우러지는 조합입니다" }
+    ],
+    badPairs: [
+      { name: "과량 섭취 시 포화지방", why: "포화지방·열량이 높아 과량 섭취 시 체중·콜레스테롤에 부담이 됩니다" }
+    ],
+    dishes: [
+      { name: "생크림 파스타", tip: "면은 삶은 뒤 찬물에 헹궈 아삭함을 살려요" },
+      { name: "생크림 수프", tip: "우유·생크림은 약불에서 넣어야 분리되지 않아요" },
+      { name: "생크림 케이크", tip: "오븐 온도는 예열한 뒤 넣어야 잘 구워져요" },
+      { name: "생크림 라떼", tip: "꿀·설탕 양을 줄이면 담백하게 마실 수 있어요" },
+      { name: "생크림 타르트", tip: "오븐 온도는 예열한 뒤 넣어야 잘 구워져요" }
+    ],
+    source: "USDA FoodData Central · 농촌진흥청 국가표준식품성분 DB 10.4"
+  },
+
+  {
+    id: "greentea", name: "녹차", en: "Green Tea", emoji: "🍵", category: "발효·건강식품", season: "봄·여름",
+    summary: "어린 찻잎을 덖어 만든 차 — 카테킨이 풍부해 항산화에 좋아요",
+    per100g: { kcal: 320, carbs: 50.0, protein: 25.0, fat: 4.0, fiber: 20.0 },
+    micros: [
+      { name: "카테킨", amount: "풍부", unit: "" },
+      { name: "비타민 C", amount: "250", unit: "mg" },
+      { name: "카페인", amount: "3", unit: "g" }
+    ],
+    tags: ["항산화", "혈압", "체중관리"],
+    benefits: "녹차는 찻잎을 덖어 만든 차로 카테킨과 폴리페놀이 풍부해 항산화와 혈압·체중 관리에 도움을 줍니다. 깔끔한 맛으로 식후 차로 즐기기 좋습니다.",
+    cautions: "카페인이 있어 늦은 오후·밤에 진하게 마시면 잠들기 어려울 수 있고, 공복에 마시면 속이 쓰릴 수 있습니다. 철분 흡수를 방해할 수 있어 식사 직후보다 1시간 뒤에 마시는 것이 좋습니다.",
+    daily: "하루 2~3잔",
+    goodPairs: [
+      { name: "레몬", why: "녹차에 레몬을 더하면 비타민 C와 항산화 성분이 어우러집니다" }
+    ],
+    badPairs: [
+      { name: "카페인 민감·공복", why: "카페인과 떫은맛 성분이 위를 자극할 수 있어 공복·야간에는 피하세요" }
+    ],
+    dishes: [
+      { name: "녹차 라떼", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" },
+      { name: "녹차 아이스크림", tip: "당을 줄이고 카테킨을 챙기는 간식이에요" },
+      { name: "녹차 쿠키", tip: "먹기 좋은 크기로 나눠 보관해요" },
+      { name: "녹차 빙수", tip: "먹기 좋은 크기로 나눠 보관해요" },
+      { name: "녹차 주스", tip: "꿀·설탕 양을 줄이면 담백하게 마실 수 있어요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "matcha", name: "말차", en: "Matcha", emoji: "🍵", category: "발효·건강식품", season: "봄·여름",
+    summary: "가루로 마시는 녹차 — 진한 카테킨·루테인, 라떼·디저트에",
+    per100g: { kcal: 300, carbs: 45.0, protein: 25.0, fat: 4.0, fiber: 25.0 },
+    micros: [
+      { name: "카테킨", amount: "풍부", unit: "" },
+      { name: "루테인", amount: "풍부", unit: "" },
+      { name: "카페인", amount: "3", unit: "g" }
+    ],
+    tags: ["항산화", "눈건강"],
+    benefits: "말차는 찻잎을 통째로 갈아 마시는 녹차 가루로 카테킨과 루테인이 풍부해 항산화와 눈 건강에 도움을 줍니다. 라떼·아이스크림·구움과자에 진한 녹차 향을 더합니다.",
+    cautions: "카페인이 있어 저녁에 먹으면 잠들기 어려울 수 있고, 우유·설탕을 많이 더하면 당분·열량이 높아집니다. 위가 약하면 공복을 피하고 소량씩 드세요.",
+    daily: "하루 1~2잔(가루 2~3g)",
+    goodPairs: [
+      { name: "우유", why: "말차 라떼로 카테킨과 단백질을 함께 챙깁니다" }
+    ],
+    badPairs: [
+      { name: "카페인 민감·공복", why: "카페인이 있어 공복·야간에는 속이 쓰리거나 잠을 방해할 수 있습니다" }
+    ],
+    dishes: [
+      { name: "말차 라떼", tip: "꿀·설탕 양을 줄이면 담백하게 마실 수 있어요" },
+      { name: "말차 쿠키", tip: "먹기 좋은 크기로 나눠 보관해요" },
+      { name: "말차 아이스크림", tip: "오븐 온도는 예열한 뒤 넣어야 잘 구워져요" },
+      { name: "말차 타르트", tip: "오븐 온도는 예열한 뒤 넣어야 잘 구워져요" },
+      { name: "말차 스무디", tip: "꿀·설탕 양을 줄이면 담백하게 마실 수 있어요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 식약처 식품영양성분 DB"
+  },
+
+  {
+    id: "puerh", name: "보이차", en: "Pu-erh Tea", emoji: "🍵", category: "발효·건강식품", season: "사계절",
+    summary: "발효시킨 차 — 구수하고 깊은 맛으로 기름진 식사 뒤에",
+    per100g: { kcal: 250, carbs: 45.0, protein: 15.0, fat: 2.0, fiber: 15.0 },
+    micros: [
+      { name: "폴리페놀", amount: "풍부", unit: "" },
+      { name: "카페인", amount: "2.5", unit: "g" },
+      { name: "칼륨", amount: "1200", unit: "mg" }
+    ],
+    tags: ["항산화", "혈압", "체중관리"],
+    benefits: "보이차는 찻잎을 발효시켜 만든 차로 구수하고 깊은 맛이 있어 기름진 식사 뒤에 마시기 좋습니다. 폴리페놀과 칼륨이 항산화와 혈압 관리에 도움을 줍니다.",
+    cautions: "카페인이 있어 저녁에 진하게 마시면 잠을 방해할 수 있고, 공복에 마시면 속이 쓰릴 수 있습니다. 깨끗하게 우려내고, 임신 중에는 카페인 섭취를 줄여 전문가와 상의하세요.",
+    daily: "하루 1~2잔",
+    goodPairs: [
+      { name: "레몬", why: "보이차에 레몬을 살짝 더하면 향이 산뜻해집니다" }
+    ],
+    badPairs: [
+      { name: "카페인 민감·공복", why: "카페인이 있어 공복·야간에 마시면 위를 자극할 수 있습니다" }
+    ],
+    dishes: [
+      { name: "보이차 라떼", tip: "폴리페놀을 음료로 간편하게 챙겨요" },
+      { name: "보이차 에이드", tip: "폴리페놀을 음료로 간편하게 챙겨요" },
+      { name: "보이차 젤리", tip: "먹기 좋은 크기로 나눠 보관해요" },
+      { name: "보이차 쿠키", tip: "당을 줄이고 폴리페놀을 챙기는 간식이에요" },
+      { name: "보이차 아이스크림", tip: "당을 줄이고 폴리페놀을 챙기는 간식이에요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 한방 식품 문헌"
+  },
+
+  {
+    id: "rooibos", name: "루이보스", en: "Rooibos", emoji: "🍵", category: "발효·건강식품", season: "사계절",
+    summary: "남아프리카의 붉은 차 — 카페인이 없어 저녁에도 부담 없어요",
+    per100g: { kcal: 200, carbs: 40.0, protein: 10.0, fat: 1.0, fiber: 15.0 },
+    micros: [
+      { name: "폴리페놀", amount: "풍부", unit: "" },
+      { name: "카페인", amount: "0", unit: "mg" },
+      { name: "칼슘", amount: "400", unit: "mg" }
+    ],
+    tags: ["항산화", "혈압", "수면·집중"],
+    benefits: "루이보스는 카페인이 없는 남아프리카의 붉은 차로 부드럽고 단맛이 은은해 저녁에도 부담 없이 마실 수 있습니다. 폴리페놀과 미네랄이 항산화와 혈압 관리에 도움을 줍니다.",
+    cautions: "카페인이 없어도 과량 마시면 위가 불편할 수 있으니 적당량을 지키고, 공복에 진하게 마시지 않도록 합니다. 임신·수유부는 소량만 마시고 전문가와 상의하세요.",
+    daily: "하루 2~3잔",
+    goodPairs: [
+      { name: "꿀", why: "루이보스에 꿀을 살짝 더하면 부드러운 단맛이 어우러집니다" }
+    ],
+    badPairs: [
+      { name: "공복 과량", why: "공복에 진하게 마시면 속이 불편할 수 있습니다" }
+    ],
+    dishes: [
+      { name: "루이보스 라떼", tip: "꿀·설탕 양을 줄이면 담백하게 마실 수 있어요" },
+      { name: "루이보스 에이드", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" },
+      { name: "루이보스 젤리", tip: "먹기 좋은 크기로 나눠 보관해요" },
+      { name: "루이보스 쿠키", tip: "당을 줄이고 폴리페놀을 챙기는 간식이에요" },
+      { name: "루이보스 요거트볼", tip: "그래놀라는 먹기 직전에 올려야 바삭해요" }
+    ],
+    source: "USDA FoodData Central · 농촌진흥청 국가표준식품성분 DB 10.4"
+  },
+
+  {
+    id: "hibiscus", name: "히비스커스", en: "Hibiscus", emoji: "🌺", category: "발효·건강식품", season: "사계절",
+    summary: "새콤한 분홍빛 차 — 안토시아닌이 풍부해 상큼한 에이드로",
+    per100g: { kcal: 180, carbs: 38.0, protein: 6.0, fat: 1.0, fiber: 12.0 },
+    micros: [
+      { name: "안토시아닌", amount: "풍부", unit: "" },
+      { name: "비타민 C", amount: "30", unit: "mg" },
+      { name: "카페인", amount: "0", unit: "mg" }
+    ],
+    tags: ["항산화", "혈압"],
+    benefits: "히비스커스는 새콤한 맛과 분홍빛이 특징인 차로 안토시안과 비타민 C가 들어 있어 항산화와 혈압 관리에 도움을 줄 수 있습니다. 차게 우려 에이드로 즐겨도 좋습니다.",
+    cautions: "혈압을 낮추는 작용이 있어 혈압약을 복용 중이면 전문가와 상의하고, 임신 중에는 과량 마시지 않습니다. 신맛이 있어 공복에는 피하고, 설탕을 많이 넣지 않도록 합니다.",
+    daily: "하루 1~2잔",
+    goodPairs: [
+      { name: "레몬", why: "히비스커스에 레몬을 더하면 새콤함이 살아나고 비타민 C를 보충합니다" }
+    ],
+    badPairs: [
+      { name: "임신 중 과량", why: "임신 중에는 과량 마시지 말고 전문가와 상의하세요" }
+    ],
+    dishes: [
+      { name: "히비스커스 에이드", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" },
+      { name: "히비스커스 젤리", tip: "당을 줄이고 안토시아닌을 챙기는 간식이에요" },
+      { name: "히비스커스차", tip: "안토시아닌을 음료로 간편하게 챙겨요" },
+      { name: "히비스커스 샐러드", tip: "올리브유를 쓰면 지용성 영양 흡수 ↑" },
+      { name: "히비스커스 요거트볼", tip: "그래놀라는 먹기 직전에 올려야 바삭해요" }
+    ],
+    source: "USDA FoodData Central · 농촌진흥청 국가표준식품성분 DB 10.4"
+  },
+
+  {
+    id: "chamomile", name: "카모마일", en: "Chamomile", emoji: "🌼", category: "발효·건강식품", season: "사계절",
+    summary: "사과 향의 부드러운 차 — 잠자기 전 한 잔으로 편안하게",
+    per100g: { kcal: 150, carbs: 30.0, protein: 5.0, fat: 1.0, fiber: 10.0 },
+    micros: [
+      { name: "아피제닌", amount: "풍부", unit: "" },
+      { name: "카페인", amount: "0", unit: "mg" },
+      { name: "칼륨", amount: "500", unit: "mg" }
+    ],
+    tags: ["수면·집중", "장건강"],
+    benefits: "카모마일은 사과처럼 달콤한 향의 차로 카페인이 없어 잠자기 전이나 식후에 편하게 마시기 좋습니다. 아피제닌 성분이 수면과 소화에 도움을 줄 수 있습니다.",
+    cautions: "국화과 알레르기가 있으면 피하고, 임신 중에는 과량 마시지 않습니다. 졸음을 유발할 수 있어 운전 전에는 많이 마시지 않도록 하세요.",
+    daily: "하루 1~2잔",
+    goodPairs: [
+      { name: "꿀", why: "카모마일에 꿀을 더하면 향이 부드럽고 목이 편안해집니다" }
+    ],
+    badPairs: [
+      { name: "국화과 알레르기", why: "돼지풀·국화 알레르기가 있으면 반응이 생길 수 있습니다" }
+    ],
+    dishes: [
+      { name: "카모마일차", tip: "아피제닌을 음료로 간편하게 챙겨요" },
+      { name: "카모마일 라떼", tip: "아피제닌을 음료로 간편하게 챙겨요" },
+      { name: "카모마일 쿠키", tip: "먹기 좋은 크기로 나눠 보관해요" },
+      { name: "카모마일 젤리", tip: "먹기 좋은 크기로 나눠 보관해요" },
+      { name: "카모마일 요거트볼", tip: "요거트와 함께 아피제닌을 챙기는 한 그릇" }
+    ],
+    source: "USDA FoodData Central · 농촌진흥청 국가표준식품성분 DB 10.4"
+  },
+
+  {
+    id: "peppermint", name: "페퍼민트", en: "Peppermint", emoji: "🌿", category: "발효·건강식품", season: "사계절",
+    summary: "시원한 멘톨향의 차 — 식후 소화와 입 냄새 관리에",
+    per100g: { kcal: 160, carbs: 32.0, protein: 6.0, fat: 1.0, fiber: 12.0 },
+    micros: [
+      { name: "멘톨", amount: "풍부", unit: "" },
+      { name: "카페인", amount: "0", unit: "mg" },
+      { name: "칼륨", amount: "600", unit: "mg" }
+    ],
+    tags: ["장건강", "수면·집중"],
+    benefits: "페퍼민트는 시원한 멘톨 향이 있는 차로 식후 소화와 입 냄새 관리에 도움을 줍니다. 카페인이 없어 부담 없이 마실 수 있습니다.",
+    cautions: "역류성 식도염·위식도 역류가 있으면 괄약근을 이완시켜 증상이 심해질 수 있으니 피하는 것이 좋습니다. 임신 중에는 과량 마시지 말고, 어린아이에게는 진하게 주지 않습니다.",
+    daily: "하루 1~2잔",
+    goodPairs: [
+      { name: "레몬", why: "페퍼민트에 레몬을 더하면 상쾌한 향과 산미가 어우러집니다" }
+    ],
+    badPairs: [
+      { name: "역류성 식도염", why: "괄약근을 이완시켜 속쓰림·역류 증상을 심하게 할 수 있습니다" }
+    ],
+    dishes: [
+      { name: "페퍼민트차", tip: "멘톨을 음료로 간편하게 챙겨요" },
+      { name: "페퍼민트 에이드", tip: "꿀·설탕 양을 줄이면 담백하게 마실 수 있어요" },
+      { name: "페퍼민트 젤리", tip: "당을 줄이고 멘톨을 챙기는 간식이에요" },
+      { name: "페퍼민트 쿠키", tip: "당을 줄이고 멘톨을 챙기는 간식이에요" },
+      { name: "페퍼민트 아이스크림", tip: "오븐 온도는 예열한 뒤 넣어야 잘 구워져요" }
+    ],
+    source: "USDA FoodData Central · 농촌진흥청 국가표준식품성분 DB 10.4"
+  },
+
+  {
+    id: "blackpepper", name: "후추", en: "Black Pepper", emoji: "🧂", category: "발효·건강식품", season: "사계절",
+    summary: "알싸한 향신료 — 고기·수프의 잡내를 잡고 피페린이 흡수를 도와요",
+    per100g: { kcal: 250, carbs: 64.0, protein: 10.0, fat: 3.0, fiber: 25.0 },
+    micros: [
+      { name: "피페린", amount: "풍부", unit: "" },
+      { name: "비타민 K", amount: "160", unit: "µg" },
+      { name: "철", amount: "10", unit: "mg" }
+    ],
+    tags: ["체중관리", "항산화"],
+    benefits: "후추는 알싸한 향으로 고기·수프·달걀의 잡내를 잡는 향신료입니다. 피페린 성분이 소화 효소 분비와 일부 영양소 흡수를 도울 수 있고, 항산화에 기여합니다.",
+    cautions: "위염·위궤양이 있으면 많이 먹지 말고 소량만 사용하세요. 통후추를 간 것보다 분말은 향이 빨리 날아가니 밀봉 보관하고, 1세 미만 아기에게는 먹이지 않습니다.",
+    daily: "하루 0.5~1작은술 이내",
+    goodPairs: [
+      { name: "소고기 안심", why: "스테이크에 후추를 소량 갈아 넣으면 잡내가 줄고 풍미가 살아납니다" }
+    ],
+    badPairs: [
+      { name: "위염 시 과량", why: "피페린이 위 점막을 자극해 속쓰림이 생길 수 있습니다" }
+    ],
+    dishes: [
+      { name: "후추 스테이크", tip: "중심까지 잘 익혀 안전하게 드세요" },
+      { name: "후추 수프", tip: "우유·생크림은 약불에서 넣어야 분리되지 않아요" },
+      { name: "후추 파스타", tip: "면은 삶은 뒤 찬물에 헹궈 아삭함을 살려요" },
+      { name: "후추 볶음", tip: "기름에 볶으면 지용성 영양소 흡수 ↑" },
+      { name: "후추 소스", tip: "피페린이 들어간 소스로 샐러드·구이에 활용해요" }
+    ],
+    source: "USDA FoodData Central · 농촌진흥청 국가표준식품성분 DB 10.4"
+  },
+
+  {
+    id: "staranise", name: "팔각", en: "Star Anise", emoji: "⭐", category: "발효·건강식품", season: "가을·겨울",
+    summary: "별 모양의 향신료 — 중국식 조림·오향의 깊은 향을 내요",
+    per100g: { kcal: 337, carbs: 50.0, protein: 18.0, fat: 16.0, fiber: 15.0 },
+    micros: [
+      { name: "아네톨", amount: "풍부", unit: "" },
+      { name: "칼슘", amount: "650", unit: "mg" },
+      { name: "철", amount: "20", unit: "mg" }
+    ],
+    tags: ["항산화", "장건강"],
+    benefits: "팔각은 별 모양의 향신료로 중국식 조림·탕·오향 요리에 깊은 향을 더합니다. 아네톨 성분이 소화에 도움을 줄 수 있고 항산화 성분이 들어 있습니다.",
+    cautions: "향이 강해 한두 조각이면 충분하므로 과량 넣지 않도록 주의합니다. 임신 중에는 과량 섭취를 피하고, 팔각과 비슷하게 생긴 독성 열매(일본산)와 혼동하지 않도록 식용 팔각을 구입하세요.",
+    daily: "하루 1~2조각(요리 기준)",
+    goodPairs: [
+      { name: "소갈비", why: "소갈비조림에 팔각 한 조각을 넣으면 향이 깊어집니다" }
+    ],
+    badPairs: [
+      { name: "임신 중 과량", why: "향신료를 과량 섭취하지 말고 임신 중에는 전문가와 상의하세요" }
+    ],
+    dishes: [
+      { name: "팔각 조림", tip: "조려도 아네톨은 남아 있어요. 짜지 않게 간을" },
+      { name: "팔각 차", tip: "아네톨을 음료로 간편하게 챙겨요" },
+      { name: "팔각 찜", tip: "김을 살짝 올려 뜨겁게 내면 맛있어요" },
+      { name: "팔각 수프", tip: "핸드블렌더로 곱게 갈면 부드러운 식감이 돼요" },
+      { name: "팔각 소스", tip: "아네톨이 들어간 소스로 샐러드·구이에 활용해요" }
+    ],
+    source: "USDA FoodData Central · 농촌진흥청 국가표준식품성분 DB 10.4"
+  },
+
+  {
+    id: "rosemary", name: "로즈마리", en: "Rosemary", emoji: "🌿", category: "발효·건강식품", season: "사계절",
+    summary: "솔향의 허브 — 양고기·감자·치킨 구이에 향을 더해요",
+    per100g: { kcal: 130, carbs: 21.0, protein: 3.3, fat: 5.9, fiber: 14.0 },
+    micros: [
+      { name: "로즈마린산", amount: "풍부", unit: "" },
+      { name: "칼슘", amount: "320", unit: "mg" },
+      { name: "철", amount: "6.6", unit: "mg" }
+    ],
+    tags: ["항산화", "수면·집중"],
+    benefits: "로즈마리는 솔 향이 있는 허브로 양고기·감자·닭구이에 향을 더하며, 로즈마린산 같은 항산화 성분이 들어 있습니다. 소량으로도 풍미가 강해 소금을 덜 쓰게 합니다.",
+    cautions: "임신 중에는 과량 섭취하지 말고, 알레르기가 있으면 피하세요. 다진 로즈마리는 향이 빨리 날아가니 잎을 씻어 통째로 사용하고, 기름에 향을 우려내면 좋습니다.",
+    daily: "하루 1~2g(요리 소량)",
+    goodPairs: [
+      { name: "양고기", why: "양고기구이에 로즈마리를 더하면 특유의 향이 산뜻해집니다" }
+    ],
+    badPairs: [
+      { name: "임신 중 과량", why: "허브를 과량 섭취하지 말고 임신 중에는 전문가와 상의하세요" }
+    ],
+    dishes: [
+      { name: "로즈마리 구이", tip: "기름을 적게 써서 로즈마린산을 그대로 챙겨요" },
+      { name: "로즈마리 스테이크", tip: "굽고 나서 2분 쉬면 로즈마린산·육즙이 살아나요" },
+      { name: "로즈마리 감자구이", tip: "에어프라이어를 쓰면 기름을 크게 줄일 수 있어요" },
+      { name: "로즈마리 파스타", tip: "로즈마린산을 면과 함께 한 그릇에 챙겨요" },
+      { name: "로즈마리 차", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" }
+    ],
+    source: "USDA FoodData Central · 농촌진흥청 국가표준식품성분 DB 10.4"
+  },
+
+  {
+    id: "basil", name: "바질", en: "Basil", emoji: "🌿", category: "발효·건강식품", season: "여름",
+    summary: "토마토·모짜렐라의 단짝 허브 — 상큼한 향이 풍미를 살려요",
+    per100g: { kcal: 23, carbs: 2.6, protein: 3.2, fat: 0.6, fiber: 1.6 },
+    micros: [
+      { name: "비타민 K", amount: "415", unit: "µg" },
+      { name: "칼슘", amount: "177", unit: "mg" },
+      { name: "베타카로틴", amount: "3100", unit: "µg" }
+    ],
+    tags: ["항산화", "근육·뼈"],
+    benefits: "바질은 상큼한 향이 있는 허브로 토마토·모짜렐라·파스타·페스토에 잘 어울립니다. 베타카로틴과 비타민 K, 칼슘이 항산화와 뼈 건강에 도움을 줍니다.",
+    cautions: "비타민 K 함량이 높아 와파린 복용자는 섭취량을 갑자기 늘리지 않도록 합니다. 생잎은 먹기 직전에 씻고, 열에 약해 조리 마지막에 넣어 향을 살립니다.",
+    daily: "하루 5~15g(생잎)",
+    goodPairs: [
+      { name: "토마토", why: "토마토 카프레제에 바질을 더하면 향과 항산화 성분이 어우러집니다" }
+    ],
+    badPairs: [
+      { name: "와파린", why: "비타민 K 함량이 높아 섭취량 변화가 약효에 영향을 줄 수 있습니다" }
+    ],
+    dishes: [
+      { name: "바질 파스타", tip: "비타민 K을 면과 함께 한 그릇에 챙겨요" },
+      { name: "바질 페스토", tip: "냉장 보관해 1주 안에 써요" },
+      { name: "바질 토스트", tip: "빵을 바삭하게 구우면 맛이 살아나요" },
+      { name: "바질 샐러드", tip: "생으로 먹어 비타민 K 손실이 적어요" },
+      { name: "바질 카프레제", tip: "드레싱은 먹기 직전에 뿌려야 아삭해요" }
+    ],
+    source: "USDA FoodData Central · 농촌진흥청 국가표준식품성분 DB 10.4"
+  },
+
+  {
+    id: "thyme", name: "타임", en: "Thyme", emoji: "🌿", category: "발효·건강식품", season: "사계절",
+    summary: "흙향과 감칠 향의 허브 — 고기·스튜·버섯 요리에 어울려요",
+    per100g: { kcal: 100, carbs: 24.0, protein: 5.6, fat: 1.7, fiber: 14.0 },
+    micros: [
+      { name: "티몰", amount: "풍부", unit: "" },
+      { name: "철", amount: "17", unit: "mg" },
+      { name: "비타민 K", amount: "400", unit: "µg" }
+    ],
+    tags: ["항산화", "면역"],
+    benefits: "타임은 흙향과 감칠 향이 있어 고기·스튜·버섯 요리에 깊은 풍미를 더하는 허브입니다. 티몰 같은 항산화 성분이 들어 있습니다.",
+    cautions: "향이 강해 소량만 사용하고, 임신 중에는 과량 먹지 않도록 합니다. 와파린 복용 시에는 잎을 대량으로 먹지 말고, 가열해도 향이 남는 편이라 조림·스튜에 잘 어울립니다.",
+    daily: "하루 1~2g(요리 소량)",
+    goodPairs: [
+      { name: "닭다리", why: "닭다리구이·스튜에 타임을 넣으면 향이 깊어집니다" }
+    ],
+    badPairs: [
+      { name: "임신 중 과량", why: "허브를 과량 섭취하지 말고 임신 중에는 전문가와 상의하세요" }
+    ],
+    dishes: [
+      { name: "타임 구이", tip: "기름을 적게 써서 티몰을 그대로 챙겨요" },
+      { name: "타임 찜", tip: "초고추장을 곁들이면 담백함이 살아나요" },
+      { name: "타임 수프", tip: "우유·생크림은 약불에서 넣어야 분리되지 않아요" },
+      { name: "타임 파스타", tip: "면수로 농도를 맞추면 소스가 잘 붙어요" },
+      { name: "타임 차", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" }
+    ],
+    source: "USDA FoodData Central · 농촌진흥청 국가표준식품성분 DB 10.4"
+  },
+
+  {
+    id: "oregano", name: "오레가노", en: "Oregano", emoji: "🌿", category: "발효·건강식품", season: "사계절",
+    summary: "피자·토마토 소스의 허브 — 말리면 향이 더 진해져요",
+    per100g: { kcal: 265, carbs: 69.0, protein: 9.0, fat: 4.3, fiber: 42.0 },
+    micros: [
+      { name: "비타민 K", amount: "620", unit: "µg" },
+      { name: "칼슘", amount: "1600", unit: "mg" },
+      { name: "철", amount: "37", unit: "mg" }
+    ],
+    tags: ["항산화", "근육·뼈"],
+    benefits: "오레가노는 피자·토마토 소스·그리스 요리에 쓰는 허브로 말리면 향이 더 진해집니다. 칼슘과 철분, 항산화 성분이 들어 있습니다.",
+    cautions: "비타민 K 함량이 높아 와파린 복용자는 섭취량을 갑자기 늘리지 않도록 합니다. 말린 허브는 1~2g 정도 소량만 사용하고 습기 없는 곳에 보관하세요.",
+    daily: "하루 1~2g(요리 소량)",
+    goodPairs: [
+      { name: "토마토", why: "토마토 파스타·소스에 오레가노를 넣으면 이탈리안 풍미가 살아납니다" }
+    ],
+    badPairs: [
+      { name: "와파린", why: "비타민 K 함량이 높아 섭취량 변화가 약효에 영향을 줄 수 있습니다" }
+    ],
+    dishes: [
+      { name: "오레가노 파스타", tip: "면은 삶은 뒤 찬물에 헹궈 아삭함을 살려요" },
+      { name: "오레가노 토스트", tip: "치즈·채소를 곁들이면 한 끼로 든든해요" },
+      { name: "오레가노 구이", tip: "센 불에 짧게 굽는 것이 육즙을 지켜요" },
+      { name: "오레가노 수프", tip: "우유·생크림은 약불에서 넣어야 분리되지 않아요" },
+      { name: "오레가노 샐러드", tip: "올리브유를 쓰면 지용성 영양 흡수 ↑" }
+    ],
+    source: "USDA FoodData Central · 농촌진흥청 국가표준식품성분 DB 10.4"
+  },
+
+  {
+    id: "cilantro", name: "고수", en: "Cilantro", emoji: "🌿", category: "발효·건강식품", season: "봄·가을",
+    summary: "호불호 갈리는 향의 허브 — 국·쌀국수·샐러드에 향긋하게",
+    per100g: { kcal: 23, carbs: 3.7, protein: 2.1, fat: 0.5, fiber: 2.8 },
+    micros: [
+      { name: "비타민 K", amount: "310", unit: "µg" },
+      { name: "비타민 C", amount: "27", unit: "mg" },
+      { name: "칼륨", amount: "520", unit: "mg" }
+    ],
+    tags: ["항산화", "장건강"],
+    benefits: "고수는 독특한 향이 있는 허브로 국·쌀국수·샐러드·살사에 넣어 향긋함과 비타민 C·식이섬유를 더합니다. 항산화 성분도 들어 있습니다.",
+    cautions: "향에 대한 호불호가 크므로 소량씩 곁들이고, 위가 약하면 생으로 많이 먹지 않도록 합니다. 흙이 잎에 남기 쉬워 여러 번 씻어 물기를 털어 사용하세요.",
+    daily: "하루 5~10g(생잎)",
+    goodPairs: [
+      { name: "아보카도", why: "과카몰리·샐러드에 고수를 더하면 향과 아삭함이 어우러집니다" }
+    ],
+    badPairs: [
+      { name: "과량 생식", why: "향 성분이 강해 많이 먹으면 위가 불편할 수 있습니다" }
+    ],
+    dishes: [
+      { name: "고수 샐러드", tip: "드레싱은 먹기 직전에 뿌려야 아삭해요" },
+      { name: "고수 무침", tip: "참기름과 함께 먹으면 흡수율이 올라가요" },
+      { name: "고수 국수", tip: "면수로 농도를 맞추면 소스가 잘 붙어요" },
+      { name: "고수 비빔밥", tip: "참기름을 살짝 두르면 고소해져요" },
+      { name: "고수 소스", tip: "소금·식초 양은 맛을 보며 조절해요" }
+    ],
+    source: "USDA FoodData Central · 농촌진흥청 국가표준식품성분 DB 10.4"
+  },
+
+  {
+    id: "parsley", name: "파슬리", en: "Parsley", emoji: "🌿", category: "발효·건강식품", season: "사계절",
+    summary: "상큼한 향의 장식 허브 — 비타민 C·K가 풍부해 샐러드에",
+    per100g: { kcal: 36, carbs: 6.3, protein: 3.0, fat: 0.8, fiber: 3.3 },
+    micros: [
+      { name: "비타민 K", amount: "1640", unit: "µg" },
+      { name: "비타민 C", amount: "133", unit: "mg" },
+      { name: "철", amount: "6.2", unit: "mg" }
+    ],
+    tags: ["항산화", "면역", "근육·뼈"],
+    benefits: "파슬리는 상큼한 향과 비타민 C·K가 풍부한 허브로 샐러드·수프·생선 요리의 장식과 풍미로 쓰입니다. 철분과 항산화 성분도 들어 있습니다.",
+    cautions: "비타민 K 함량이 매우 높아 와파린을 복용하는 경우 섭취량을 갑자기 늘리지 않도록 합니다. 임신 중에는 다량 섭취를 피하고, 잎을 잘 씻어 물기를 털어 사용하세요.",
+    daily: "하루 5~15g(생잎)",
+    goodPairs: [
+      { name: "레몬", why: "파슬리와 레몬을 샐러드·생선 요리에 곁들이면 상큼함이 살아납니다" }
+    ],
+    badPairs: [
+      { name: "와파린", why: "비타민 K 함량이 높아 섭취량 변화가 약효에 영향을 줄 수 있습니다" }
+    ],
+    dishes: [
+      { name: "파슬리 샐러드", tip: "생으로 먹어 비타민 K 손실이 적어요" },
+      { name: "파슬리 파스타", tip: "비타민 K을 면과 함께 한 그릇에 챙겨요" },
+      { name: "파슬리 주먹밥", tip: "밥에 넣으면 비타민 K을 함께 챙길 수 있어요" },
+      { name: "파슬리 오믈렛", tip: "약불에서 천천히 말아야 비타민 K이 부드러워요" },
+      { name: "파슬리 수프", tip: "소금·후추는 마지막에 간을 맞춰요" }
+    ],
+    source: "USDA FoodData Central · 농촌진흥청 국가표준식품성분 DB 10.4"
+  },
+
+  {
+    id: "mint", name: "민트", en: "Mint", emoji: "🌿", category: "발효·건강식품", season: "봄·여름",
+    summary: "청량한 향의 허브 — 요거트·음료·디저트에 상쾌함을 더해요",
+    per100g: { kcal: 44, carbs: 8.0, protein: 3.3, fat: 0.7, fiber: 6.8 },
+    micros: [
+      { name: "멘톨", amount: "풍부", unit: "" },
+      { name: "베타카로틴", amount: "2600", unit: "µg" },
+      { name: "철", amount: "5.0", unit: "mg" }
+    ],
+    tags: ["항산화", "장건강"],
+    benefits: "민트는 청량한 향이 있는 허브로 요거트·음료·디저트·고기 요리에 상쾌함을 더합니다. 멘톨 성분이 소화와 입 냄새 관리에 도움을 줍니다.",
+    cautions: "역류성 식도염이 있으면 민트가 증상을 심하게 할 수 있으니 피하는 것이 좋습니다. 임신 중에는 과량 먹지 말고, 생잎은 잘 씻어 사용하세요.",
+    daily: "하루 2~5잎",
+    goodPairs: [
+      { name: "레몬", why: "민트와 레몬을 물에 넣으면 더운 날 수분 보충에 좋습니다" }
+    ],
+    badPairs: [
+      { name: "역류성 식도염", why: "괄약근을 이완시켜 속쓰림·역류 증상을 심하게 할 수 있습니다" }
+    ],
+    dishes: [
+      { name: "민트 차", tip: "꿀·설탕 양을 줄이면 담백하게 마실 수 있어요" },
+      { name: "민트 에이드", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" },
+      { name: "민트 샐러드", tip: "올리브유를 쓰면 지용성 영양 흡수 ↑" },
+      { name: "민트 요거트볼", tip: "꿀은 1작은술만 넣어 단맛을 살펴요" },
+      { name: "민트 젤리", tip: "먹기 좋은 크기로 나눠 보관해요" }
+    ],
+    source: "USDA FoodData Central · 농촌진흥청 국가표준식품성분 DB 10.4"
+  },
+
+  {
+    id: "gojiberry", name: "구기자", en: "Goji Berry", emoji: "🍒", category: "발효·건강식품", season: "여름·가을",
+    summary: "붉은 마른 열매 — 베타카로틴·루테인 풍부한 눈 건강 차 재료",
+    per100g: { kcal: 300, carbs: 62.0, protein: 12.0, fat: 2.0, fiber: 10.0 },
+    micros: [
+      { name: "베타카로틴", amount: "7000", unit: "µg" },
+      { name: "루테인", amount: "풍부", unit: "" },
+      { name: "철", amount: "5.0", unit: "mg" }
+    ],
+    tags: ["눈건강", "항산화", "면역", "피로회복"],
+    benefits: "구기자는 붉은색의 마른 열매로 베타카로틴과 루테인이 풍부해 눈 건강과 항산화에 도움을 주는 전통 식재료입니다. 차·죽·밥에 넣어 은은한 단맛을 즐깁니다.",
+    cautions: "혈압·혈당을 낮추는 작용이 있어 관련 약을 복용 중이면 소량부터 시작해 전문가와 상의하세요. 와파린 복용 시에도 주의하고, 한 번에 많이 먹지 말고 5~10g 정도를 우려 마십니다.",
+    daily: "하루 5~10g(차·죽)",
+    goodPairs: [
+      { name: "대추", why: "구기자와 대추를 함께 우리면 눈과 기력 관리에 좋은 차가 됩니다" }
+    ],
+    badPairs: [
+      { name: "혈당약 복용 시 과량", why: "혈당을 낮출 수 있어 약 복용 중에는 소량부터 전문가와 상의하세요" }
+    ],
+    dishes: [
+      { name: "구기자차", tip: "꿀·설탕 양을 줄이면 담백하게 마실 수 있어요" },
+      { name: "구기자 꿀절임", tip: "간이 짜면 물에 헹구거나 채소를 더해요" },
+      { name: "구기자밥", tip: "잡곡 비율을 조절하면 식감이 좋아져요" },
+      { name: "구기자죽", tip: "간은 싱겁게 해야 영양을 살려요" },
+      { name: "구기자 요거트볼", tip: "그래놀라는 먹기 직전에 올려야 바삭해요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 한방 식품 문헌"
+  },
+
+  {
+    id: "astragalus", name: "황기", en: "Astragalus Root", emoji: "🌿", category: "발효·건강식품", season: "가을",
+    summary: "한방 보양 뿌리 — 닭백숙·차로 기력과 면역 관리에 쓰여요",
+    per100g: { kcal: 280, carbs: 60.0, protein: 12.0, fat: 1.5, fiber: 15.0 },
+    micros: [
+      { name: "아스트라갈로사이드", amount: "풍부", unit: "" },
+      { name: "식이섬유", amount: "15", unit: "g" },
+      { name: "칼륨", amount: "900", unit: "mg" }
+    ],
+    tags: ["면역", "피로회복", "혈압"],
+    benefits: "황기는 한방에서 기력 보충과 면역 관리에 쓰는 뿌리로 닭백숙·차·탕에 넣어 우려 먹습니다. 아스트라갈로사이드 성분이 면역 기능에 도움을 줄 수 있습니다.",
+    cautions: "면역억제제를 복용하거나 자가면역질환이 있으면 면역을 자극할 수 있어 전문가와 상의하세요. 혈압을 낮출 수 있으니 저혈압이면 소량부터, 임신 중에는 전문가와 상의합니다.",
+    daily: "하루 5~15g(달여서)",
+    goodPairs: [
+      { name: "닭다리", why: "황기 닭백숙으로 기력 보충과 단백질을 함께 챙깁니다" }
+    ],
+    badPairs: [
+      { name: "면역억제제 복용 시", why: "면역을 자극할 수 있어 면역억제제 복용 중에는 전문가와 상의하세요" }
+    ],
+    dishes: [
+      { name: "황기 닭백숙", tip: "아스트라갈로사이드이 국물에 우러나요. 간은 싱겁게" },
+      { name: "황기 차", tip: "아스트라갈로사이드을 음료로 간편하게 챙겨요" },
+      { name: "황기밥", tip: "밥에 넣으면 아스트라갈로사이드을 함께 챙길 수 있어요" },
+      { name: "황기 찜", tip: "김을 살짝 올려 뜨겁게 내면 맛있어요" },
+      { name: "황기 수프", tip: "우유·생크림은 약불에서 넣어야 분리되지 않아요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 한방 식품 문헌"
+  },
+
+  {
+    id: "danggyui", name: "당귀", en: "Danggyui (Angelica)", emoji: "🌿", category: "발효·건강식품", season: "가을·겨울",
+    summary: "한방 향이 진한 뿌리 — 닭백숙·차로 혈액 순환 보양에 쓰여요",
+    per100g: { kcal: 300, carbs: 55.0, protein: 10.0, fat: 3.0, fiber: 15.0 },
+    micros: [
+      { name: "리굴스틸라이드", amount: "풍부", unit: "" },
+      { name: "철", amount: "10", unit: "mg" },
+      { name: "칼륨", amount: "800", unit: "mg" }
+    ],
+    tags: ["피로회복", "혈압"],
+    benefits: "당귀는 한방에서 피로 회복과 혈액 순환 관리에 쓰는 뿌리로 닭백숙·차·탕에 넣어 우려 먹습니다. 철분과 칼륨이 들어 있어 기력 보충에 도움을 줍니다.",
+    cautions: "임신 중에는 자궁 수축을 유발할 수 있어 섭취를 피해야 합니다. 항응고제를 복용 중이면 출혈 위험이 있어 전문가와 상의하고, 향이 강하니 소량만 사용하세요.",
+    daily: "하루 5~10g(달여서)",
+    goodPairs: [
+      { name: "닭다리", why: "당귀 닭백숙·닭찜에 소량 넣어 향과 보양 효과를 냅니다" }
+    ],
+    badPairs: [
+      { name: "임신 중", why: "자궁 수축을 유발할 수 있어 임신 중에는 섭취를 피하세요" }
+    ],
+    dishes: [
+      { name: "당귀 닭백숙", tip: "리굴스틸라이드이 국물에 우러나요. 간은 싱겁게" },
+      { name: "당귀 차", tip: "리굴스틸라이드을 음료로 간편하게 챙겨요" },
+      { name: "당귀 찜", tip: "초고추장을 곁들이면 담백함이 살아나요" },
+      { name: "당귀 수프", tip: "소금·후추는 마지막에 간을 맞춰요" },
+      { name: "당귀밥", tip: "뜸을 10분 들이면 밥이 고슬고슬해요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 한방 식품 문헌"
+  },
+
+  {
+    id: "ginseng", name: "인삼", en: "Ginseng", emoji: "🌿", category: "발효·건강식품", season: "가을",
+    summary: "한국 대표 보양 뿌리 — 사포닌이 풍부해 기력·면역 관리에",
+    per100g: { kcal: 270, carbs: 60.0, protein: 4.0, fat: 0.5, fiber: 7.0 },
+    micros: [
+      { name: "진세노사이드", amount: "풍부", unit: "" },
+      { name: "식이섬유", amount: "7", unit: "g" },
+      { name: "칼륨", amount: "500", unit: "mg" }
+    ],
+    tags: ["면역", "피로회복", "수면·집중"],
+    benefits: "인삼은 사포닌(진세노사이드)이 풍부한 뿌리로 기력 보충과 면역·집중력 관리에 쓰이는 보양 식재료입니다. 차·탕·절임으로 먹습니다.",
+    cautions: "열이 많거나 불면·두근거림이 생기면 양을 줄이고, 고혈압 약·당뇨 약·항응고제 복용 중이면 전문가와 상의하세요. 임신·수유부와 어린이는 카페인과 함께 과량 섭취하지 않습니다.",
+    daily: "하루 3~9g(건삼 기준)",
+    goodPairs: [
+      { name: "꿀", why: "인삼을 꿀에 절이면 쓴맛이 줄고 먹기 편해집니다" }
+    ],
+    badPairs: [
+      { name: "고혈압 약·항응고제", why: "약물과 상호작용 가능성이 있어 복용 중이면 전문가와 상의하세요" }
+    ],
+    dishes: [
+      { name: "인삼 닭백숙", tip: "국물은 1~2그릇 정도로 조절해요" },
+      { name: "인삼 차", tip: "꿀·설탕 양을 줄이면 담백하게 마실 수 있어요" },
+      { name: "인삼밥", tip: "잡곡 비율을 조절하면 식감이 좋아져요" },
+      { name: "인삼 꿀절임", tip: "절임물은 한 번 끓여 식혀야 오래 간답니다" },
+      { name: "인삼 수프", tip: "핸드블렌더로 곱게 갈면 부드러운 식감이 돼요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 한방 식품 문헌"
+  },
+
+  {
+    id: "freshginseng", name: "수삼", en: "Fresh Ginseng", emoji: "🌿", category: "발효·건강식품", season: "가을·겨울",
+    summary: "캐낸 그대로의 생인삼 — 아삭한 식감으로 절임·샐러드·꿀첨에",
+    per100g: { kcal: 90, carbs: 20.0, protein: 2.0, fat: 0.2, fiber: 2.0 },
+    micros: [
+      { name: "진세노사이드", amount: "풍부", unit: "" },
+      { name: "비타민 C", amount: "15", unit: "mg" },
+      { name: "식이섬유", amount: "2", unit: "g" }
+    ],
+    tags: ["면역", "피로회복"],
+    benefits: "수삼은 캐낸 그대로의 생인삼으로 아삭한 식감이 있어 썰어 꿀에 찍거나 샐러드·절임·차로 먹습니다. 진세노사이드가 면역과 기력 관리에 도움을 줄 수 있습니다.",
+    cautions: "인삼과 같이 열이 많거나 불면·두근거림이 생기면 양을 줄이고, 항응고제·고혈압약·당뇨약 복용 중이면 전문가와 상의하세요. 씻어 흙을 제거한 뒤 뿌리 끝을 살짝 잘라 사용합니다.",
+    daily: "하루 1뿌리(20~40g)",
+    goodPairs: [
+      { name: "꿀", why: "수삼을 꿀에 찍어 먹으면 쓴맛이 부드러워집니다" }
+    ],
+    badPairs: [
+      { name: "고혈압 약·항응고제", why: "약물과 상호작용 가능성이 있어 복용 중이면 전문가와 상의하세요" }
+    ],
+    dishes: [
+      { name: "수삼 꿀절임", tip: "소독한 병에 담아야 오래 보관할 수 있어요" },
+      { name: "수삼 샐러드", tip: "올리브유를 쓰면 지용성 영양 흡수 ↑" },
+      { name: "수삼 차", tip: "꿀·설탕 양을 줄이면 담백하게 마실 수 있어요" },
+      { name: "수삼 요거트볼", tip: "그래놀라는 먹기 직전에 올려야 바삭해요" },
+      { name: "수삼 스무디", tip: "차게 마시면 상쾌하고 따뜻하게 마시면 몸이 데워져요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 한방 식품 문헌"
+  },
+
+  {
+    id: "licorice", name: "감초", en: "Licorice", emoji: "🌿", category: "발효·건강식품", season: "사계절",
+    summary: "달콤한 한방 약재 — 차·한약에 넣어 맛을 조화롭게 해요",
+    per100g: { kcal: 330, carbs: 70.0, protein: 8.0, fat: 1.0, fiber: 20.0 },
+    micros: [
+      { name: "글리시리진", amount: "풍부", unit: "" },
+      { name: "칼륨", amount: "1000", unit: "mg" },
+      { name: "칼슘", amount: "600", unit: "mg" }
+    ],
+    tags: ["면역", "피로회복"],
+    benefits: "감초는 달콤한 맛이 있는 한방 약재로 차·한약에 넣어 여러 재료의 맛을 조화롭게 해 줍니다. 글리시리진 성분이 면역과 피로 회복에 도움을 줄 수 있습니다.",
+    cautions: "글리시리진을 많이 먹으면 혈압이 오르고 칼륨이 낮아질 수 있어 하루 2~3g을 넘기지 않습니다. 고혈압·저칼륨혈증·신장질환이 있거나 임신 중이면 전문가와 상의하세요.",
+    daily: "하루 1~3g(차·달임)",
+    goodPairs: [
+      { name: "생강", why: "감초와 생강을 함께 우리면 맛이 부드럽고 따뜻해집니다" }
+    ],
+    badPairs: [
+      { name: "고혈압·저칼륨혈증 시 과량", why: "글리시리진이 혈압을 올리고 칼륨을 낮출 수 있어 과량 섭취를 피하세요" }
+    ],
+    dishes: [
+      { name: "감초 차", tip: "꿀·설탕 양을 줄이면 담백하게 마실 수 있어요" },
+      { name: "감초 수프", tip: "핸드블렌더로 곱게 갈면 부드러운 식감이 돼요" },
+      { name: "감초 쿠키", tip: "당을 줄이고 글리시리진을 챙기는 간식이에요" },
+      { name: "감초 젤리", tip: "당을 줄이고 글리시리진을 챙기는 간식이에요" },
+      { name: "감초 라떼", tip: "글리시리진을 음료로 간편하게 챙겨요" }
+    ],
+    source: "농촌진흥청 국가표준식품성분 DB 10.4 · 한방 식품 문헌"
+  },
+
+  {
+    id: "chlorella", name: "클로렐라", en: "Chlorella", emoji: "🍵", category: "발효·건강식품", season: "사계절",
+    summary: "녹조 미세조류 — 단백질·엽록소가 풍부한 건강 보조 식품",
+    per100g: { kcal: 390, carbs: 25.0, protein: 55.0, fat: 8.0, fiber: 15.0 },
+    micros: [
+      { name: "엽록소", amount: "풍부", unit: "" },
+      { name: "단백질", amount: "55", unit: "g" },
+      { name: "철", amount: "25", unit: "mg" }
+    ],
+    tags: ["면역", "항산화", "장건강"],
+    benefits: "클로렐라는 녹조 미세조류로 단백질과 엽록소, 철분이 풍부해 분말·정으로 면역과 영양 보충에 쓰입니다. 식이섬유도 들어 있습니다.",
+    cautions: "정제·분말 제품은 표시된 섭취량을 지키고, 면역억제제를 복용하거나 자가면역질환이 있으면 전문가와 상의하세요. 요오드·불순물 함량이 있는 제품은 인증을 확인하고, 처음에는 소량부터 시작합니다.",
+    daily: "하루 1~3g(분말·정 기준)",
+    goodPairs: [
+      { name: "레몬", why: "클로렐라 분말을 레몬물에 타면 비린 맛이 줄고 마시기 편합니다" }
+    ],
+    badPairs: [
+      { name: "자가면역질환·면역억제제", why: "면역 자극 가능성이 있어 자가면역질환·면역억제제 복용 시 전문가와 상의하세요" }
+    ],
+    dishes: [
+      { name: "클로렐라 스무디", tip: "꿀·설탕 양을 줄이면 담백하게 마실 수 있어요" },
+      { name: "클로렐라 라떼", tip: "엽록소을 음료로 간편하게 챙겨요" },
+      { name: "클로렐라 주스", tip: "엽록소을 음료로 간편하게 챙겨요" },
+      { name: "클로렐라 쿠키", tip: "당을 줄이고 엽록소을 챙기는 간식이에요" },
+      { name: "클로렐라 수프", tip: "우유·생크림은 약불에서 넣어야 분리되지 않아요" }
+    ],
+    source: "USDA FoodData Central · 농촌진흥청 국가표준식품성분 DB 10.4"
+  },
 ];
 
 if (typeof window !== "undefined") {

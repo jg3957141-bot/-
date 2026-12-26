@@ -1007,3 +1007,42 @@ body.locked { overflow: hidden; }
 .sheet-emoji .food-svg { width: 38px; height: 38px; display: block; }
 .cmp-head .c-emoji .food-svg { width: 32px; height: 32px; display: block; margin: 0 auto; }
 .cmp-slot .food-svg { width: 18px; height: 18px; display: block; flex: 0 0 auto; }
+
+/* ---------- 빠른 검색 힌트 · 자동완성 ---------- */
+.search-hints { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
+.search-hints[hidden] { display: none; }
+.hint-label { font-size: 12px; font-weight: 700; color: var(--text-3); margin-right: 2px; }
+.hint-chip {
+  min-height: 36px; padding: 0 13px; border-radius: 999px;
+  border: 1px solid #DDE8D6; background: #F4F9F1; color: var(--green-dark);
+  font-size: 12.5px; font-weight: 700; line-height: 1;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.hint-chip:active { background: #E4F1DD; }
+.search-suggest {
+  margin-top: 6px; border: 1px solid #DDE8D6; border-radius: 14px; background: #fff;
+  overflow: hidden; box-shadow: 0 6px 18px rgba(20, 40, 26, 0.08);
+}
+.search-suggest[hidden] { display: none; }
+.suggest-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  width: 100%; min-height: 44px; padding: 0 14px; border: 0; border-bottom: 1px solid #EEF3EA;
+  background: #fff; text-align: left; font-size: 14px; color: var(--text);
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.suggest-item:last-child { border-bottom: 0; }
+.suggest-item:active { background: #F4F9F1; }
+.suggest-item .s-name { font-weight: 700; }
+.suggest-item .s-cat { flex: 0 0 auto; font-size: 11.5px; color: var(--text-3); }
+
+/* ---------- 추천 요리: 3개 + 나머지 더 보기 토글 ---------- */
+.dishes-rest { display: flex; flex-direction: column; gap: 8px; }
+.dishes-rest[hidden] { display: none; }
+.dish-more-btn {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; min-height: 44px; margin-top: 2px; padding: 0 12px;
+  border-radius: 12px; border: 1.5px dashed #E4C58A; background: #FFF9EE;
+  color: #7A4A12; font-size: 13px; font-weight: 800; line-height: 1.3;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.dish-more-btn:active { background: #FDF1DC; }

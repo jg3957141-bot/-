@@ -8,6 +8,8 @@
   // 추천 요리 레시피: 별도 파일 recipes.js의 window.NUTRITION_RECIPES
   // 키는 "${foodId}::${dishName}" (data.js의 모든 dish와 1:1)
   var RECIPES = window.NUTRITION_RECIPES && typeof window.NUTRITION_RECIPES === "object" ? window.NUTRITION_RECIPES : {};
+  var RECIPE_COUNT = Object.keys(RECIPES).length;
+  function fmtCount(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
   var CATEGORIES = ["전체", "채소", "과일", "견과·곡류", "단백질·해산물", "발효·건강식품", "★ 즐겨찾기"];
   var TAGS = ["면역", "피로회복", "눈건강", "장건강", "혈압", "혈당", "항산화", "근육·뼈", "피부", "수면·집중", "간건강", "체중관리"];
   // 1일 영양성분 기준치(2,000kcal 기준, 식약처 식품 등의 표시기준)
@@ -111,7 +113,30 @@
       '<path d="M19.6 28 h6.8" stroke="#FFE6A3" stroke-width="1.6" stroke-linecap="round"/>' +
       '<path d="M38.5 18 C40.6 22 43.2 25.6 43.2 29.4 A4.7 4.7 0 0 1 33.8 29.4 C33.8 25.6 36.4 22 38.5 18 Z" fill="#F6CE63" stroke="#B8892B" stroke-width="1.4" stroke-linejoin="round"/>' +
       '<path d="M36.8 29.4 C36.8 31.4 38 32.8 39.8 33" fill="none" stroke="#FFE6A3" stroke-width="1.2" stroke-linecap="round"/>' +
-      '</svg>'
+      '</svg>',
+    cauliflower: '<svg class="food-svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M17 25 C11 25 8 21 9 17 C10 13 14 11 18 12 C19 8 23 6 26 7 C30 6 34 8 35 12 C39 11 42 14 42 18 C42 22 39 25 35 25 Z" fill="#F7F1DE" stroke="#C9B98C" stroke-width="1.6" stroke-linejoin="round"/><path d="M18 16 C19 14 21 13 23 14 M27 14 C29 12 32 13 33 15 M20 21 C22 19 26 19 28 21" fill="none" stroke="#D9CBA4" stroke-width="1.4" stroke-linecap="round"/><path d="M20 25 C20 30 21 34 24 36 C27 34 28 30 28 25 Z" fill="#A9C48A" stroke="#6F8F4E" stroke-width="1.5" stroke-linejoin="round"/><path d="M14 33 C12 35 13 38 16 38 C17 35 17 33 18 31 Z" fill="#A9C48A" stroke="#6F8F4E" stroke-width="1.3" stroke-linejoin="round"/><path d="M34 33 C36 35 35 38 32 38 C31 35 31 33 30 31 Z" fill="#A9C48A" stroke="#6F8F4E" stroke-width="1.3" stroke-linejoin="round"/></svg>',
+    jujube: '<svg class="food-svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><ellipse cx="17" cy="22" rx="7.5" ry="10.5" transform="rotate(-18 17 22)" fill="#B6452F" stroke="#7E3B2A" stroke-width="1.6"/><ellipse cx="31" cy="25" rx="7.5" ry="10.5" transform="rotate(16 31 25)" fill="#A63A28" stroke="#7E3B2A" stroke-width="1.6"/><ellipse cx="24" cy="36" rx="7" ry="9" transform="rotate(-4 24 36)" fill="#C1553B" stroke="#7E3B2A" stroke-width="1.6"/><path d="M17 12 C18 10 20 9 22 9 M31 15 C32 13 34 13 36 13" fill="none" stroke="#6E5A2A" stroke-width="1.6" stroke-linecap="round"/><path d="M13 20 C13 23 14 26 16 28" fill="none" stroke="#D98B73" stroke-width="1.4" stroke-linecap="round"/></svg>',
+    lotusroot: '<svg class="food-svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="16" fill="#F5E7CF" stroke="#BFA46F" stroke-width="1.7"/><circle cx="24" cy="24" r="11.5" fill="none" stroke="#D9C49A" stroke-width="1.2"/><g fill="#CBB286"><circle cx="24" cy="15.5" r="2.6"/><circle cx="32" cy="20.5" r="2.4"/><circle cx="32" cy="28.5" r="2.4"/><circle cx="24" cy="32.5" r="2.6"/><circle cx="16" cy="27.5" r="2.4"/><circle cx="16" cy="20.5" r="2.4"/></g><circle cx="24" cy="24" r="2.2" fill="#CBB286"/></svg>',
+    ginkgo: '<svg class="food-svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 10 C31 10 37 15 36 22 C35 26 30 27 24 27 C18 27 13 26 12 22 C11 15 17 10 24 10 Z" fill="#E9C86A" stroke="#B08A2A" stroke-width="1.5" stroke-linejoin="round"/><path d="M24 10 L24 22 M18 12 L22 21 M30 12 L26 21" stroke="#C9A340" stroke-width="1.2" stroke-linecap="round"/><ellipse cx="20" cy="34" rx="6.5" ry="8.5" fill="#F1E3BC" stroke="#B79B62" stroke-width="1.6"/><ellipse cx="30" cy="35" rx="5.5" ry="7.5" fill="#EBD9A6" stroke="#B79B62" stroke-width="1.5"/><path d="M17 31 C17 34 17 37 19 39" fill="none" stroke="#CDB581" stroke-width="1.2" stroke-linecap="round"/></svg>',
+    acorn: '<svg class="food-svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 15 C31 15 35 22 35 29 C35 36 30 41 24 41 C18 41 13 36 13 29 C13 22 17 15 24 15 Z" fill="#B9783F" stroke="#724A22" stroke-width="1.7" stroke-linejoin="round"/><path d="M13.5 21 C13.5 15 18 10 24 10 C30 10 34.5 15 34.5 21 Z" fill="#7E5731" stroke="#5C3C1E" stroke-width="1.6" stroke-linejoin="round"/><path d="M24 9 C24 6 26 5 28 5" fill="none" stroke="#5C3C1E" stroke-width="1.7" stroke-linecap="round"/><path d="M19 25 C18 29 19 33 21 36" fill="none" stroke="#D9A26D" stroke-width="1.4" stroke-linecap="round"/></svg>',
+    siraegi: '<svg class="food-svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M12 15 C16 12 20 14 22 18 C24 14 28 12 32 15 C33 22 30 28 26 32 L22 38 L18 32 C14 28 11 22 12 15 Z" fill="#7C8B4E" stroke="#4E5A2A" stroke-width="1.6" stroke-linejoin="round"/><path d="M17 19 C19 24 20 28 21 33 M24 18 C24 24 24 28 23 34 M29 19 C27 24 26 28 24 33" fill="none" stroke="#5F6D35" stroke-width="1.3" stroke-linecap="round"/><path d="M14 31 C18 34 26 34 30 31" fill="none" stroke="#D9C07A" stroke-width="2.4" stroke-linecap="round"/></svg>',
+    ugeoji: '<svg class="food-svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 8 C33 10 40 17 38 26 C36 33 30 36 28 40 C26 37 22 37 20 40 C18 36 12 33 10 26 C8 17 15 10 24 8 Z" fill="#9FBF6E" stroke="#5E8236" stroke-width="1.7" stroke-linejoin="round"/><path d="M24 10 C24 18 24 28 24 37 M16 17 C19 22 20 27 21 32 M32 17 C29 22 28 27 27 32" fill="none" stroke="#7FA552" stroke-width="1.4" stroke-linecap="round"/></svg>',
+    gotgam: '<svg class="food-svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="26" r="14" fill="#D9822B" stroke="#9A571A" stroke-width="1.7"/><circle cx="24" cy="26" r="9" fill="none" stroke="#B96A20" stroke-width="1.3"/><path d="M18 13 L24 10 L30 13 L24 16 Z" fill="#7E6B3A" stroke="#5C4C22" stroke-width="1.4" stroke-linejoin="round"/><path d="M18 22 C18 26 20 30 23 32" fill="none" stroke="#F0B56A" stroke-width="1.5" stroke-linecap="round"/><path d="M20 13 C18 11 17 10 16 9 M28 13 C30 11 31 10 32 9" fill="none" stroke="#5C4C22" stroke-width="1.5" stroke-linecap="round"/></svg>',
+    omija: '<svg class="food-svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 24 C22 19 20 13 18 9 M24 24 C27 19 30 15 33 11 M24 24 C24 28 24 33 24 38" fill="none" stroke="#7A5B3A" stroke-width="1.3" stroke-linecap="round"/><g fill="#C8322F" stroke="#8A1E1E" stroke-width="1.3"><circle cx="16" cy="20" r="5"/><circle cx="26" cy="16" r="5"/><circle cx="35" cy="21" r="5"/><circle cx="19" cy="30" r="5"/><circle cx="29" cy="31" r="5"/><circle cx="24" cy="24" r="5"/></g><g fill="#F19A8E"><circle cx="15" cy="18.5" r="1.3"/><circle cx="25" cy="14.5" r="1.3"/><circle cx="34" cy="19.5" r="1.3"/></g></svg>',
+    sansuyu: '<svg class="food-svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M18 15 C20 11 24 9 28 9 M30 22 C32 20 35 19 37 18" fill="none" stroke="#5E6B2E" stroke-width="1.5" stroke-linecap="round"/><g fill="#D4402E" stroke="#8E2318" stroke-width="1.4"><ellipse cx="16" cy="24" rx="5" ry="9" transform="rotate(-22 16 24)"/><ellipse cx="26" cy="20" rx="5" ry="9" transform="rotate(8 26 20)"/><ellipse cx="33" cy="29" rx="5" ry="9" transform="rotate(28 33 29)"/><ellipse cx="25" cy="37" rx="5" ry="8" transform="rotate(-8 25 37)"/></g><ellipse cx="25" cy="19" rx="6" ry="4" transform="rotate(-25 25 19)" fill="#8FB35E" stroke="#5E8236" stroke-width="1.3"/></svg>',
+    gugija: '<svg class="food-svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 9 C27 6 32 6 35 8 C32 11 28 12 24 12 Z" fill="#8FB35E" stroke="#5E8236" stroke-width="1.3"/><g fill="#E0452C" stroke="#9C2A1A" stroke-width="1.3"><ellipse cx="15" cy="20" rx="4" ry="6.5" transform="rotate(-25 15 20)"/><ellipse cx="24" cy="15" rx="4" ry="6.5" transform="rotate(5 24 15)"/><ellipse cx="33" cy="21" rx="4" ry="6.5" transform="rotate(25 33 21)"/><ellipse cx="18" cy="31" rx="4" ry="6.5" transform="rotate(15 18 31)"/><ellipse cx="29" cy="33" rx="4" ry="6.5" transform="rotate(-15 29 33)"/></g><g fill="#F6A28C"><circle cx="14" cy="18" r="1.1"/><circle cx="23.5" cy="13" r="1.1"/><circle cx="32.5" cy="19" r="1.1"/></g></svg>',
+    mideodeok: '<svg class="food-svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M14 14 C18 10 26 10 30 13 C34 16 35 22 33 28 C31 33 27 35 24 35 C21 35 18 33 17 28 Z" fill="#C9845E" stroke="#7E4A30" stroke-width="1.7" stroke-linejoin="round"/><path d="M18 14 C20 20 21 26 22 33 M24 12 C25 19 26 26 26 34 M29 14 C29 20 28 26 27 32" fill="none" stroke="#A96543" stroke-width="1.3" stroke-linecap="round"/><path d="M24 35 C24 38 26 41 29 42 M21 35 C20 38 19 40 17 42" fill="none" stroke="#B97950" stroke-width="1.7" stroke-linecap="round"/><path d="M17 16 C16 18 16 20 17 22" fill="none" stroke="#E7B08F" stroke-width="1.4" stroke-linecap="round"/></svg>',
+    hwangtae: '<svg class="food-svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M8 27 C15 18 27 17 34 23 L41 17 L40 27 L42 36 L34 30 C27 36 15 35 8 27 Z" fill="#F0DFA6" stroke="#A88F4A" stroke-width="1.7" stroke-linejoin="round"/><circle cx="15" cy="25" r="1.4" fill="#5C4C22"/><path d="M20 22 C23 25 23 29 20 31 M26 22 C29 25 29 29 26 31" fill="none" stroke="#D2BE7E" stroke-width="1.3" stroke-linecap="round"/></svg>',
+    bugeo: '<svg class="food-svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M8 27 C15 18 27 17 34 23 L41 17 L40 27 L42 36 L34 30 C27 36 15 35 8 27 Z" fill="#D9B27A" stroke="#8B6A36" stroke-width="1.7" stroke-linejoin="round"/><circle cx="15" cy="25" r="1.4" fill="#4A3A1C"/><path d="M20 22 C23 25 23 29 20 31 M26 22 C29 25 29 29 26 31" fill="none" stroke="#B8935A" stroke-width="1.3" stroke-linecap="round"/></svg>',
+    kodari: '<svg class="food-svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M8 27 C15 18 27 17 34 23 L41 17 L40 27 L42 36 L34 30 C27 36 15 35 8 27 Z" fill="#E7E3D2" stroke="#8E917A" stroke-width="1.7" stroke-linejoin="round"/><circle cx="15" cy="25" r="1.4" fill="#4A4A3A"/><path d="M22 20 L21 26 L27 25 L26 31 L31 27 L30 22 Z" fill="#CFCBB7" stroke="#9FA28A" stroke-width="1.2" stroke-linejoin="round"/></svg>',
+    loach: '<svg class="food-svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M7 29 C12 20 22 17 30 20 C36 22 40 27 40 31 C36 33 32 30 29 28 C23 26 15 31 10 35 C8 34 7 32 7 29 Z" fill="#8C7A5A" stroke="#5A4A2E" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="28" r="1.5" fill="#2E2618"/><path d="M9 28 C6 27 5 25 5 23 M10 30 C7 31 5 33 5 35" fill="none" stroke="#5A4A2E" stroke-width="1.3" stroke-linecap="round"/><path d="M16 25 C18 24 21 24 23 25 M18 30 C21 30 24 29 26 27" fill="none" stroke="#BFAA85" stroke-width="1.3" stroke-linecap="round"/></svg>',
+    daseulgi: '<svg class="food-svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 10 C34 10 40 18 39 27 C38 35 32 41 24 41 C16 41 9 35 9 27 C9 19 16 13 23 13 C30 13 34 18 34 24 C34 30 30 34 24 34 C19 34 16 31 16 26 C16 22 19 20 22 20 C25 20 27 22 27 25" fill="none" stroke="#5A5148" stroke-width="4.6" stroke-linecap="round"/><path d="M29 32 C32 34 34 37 35 40" fill="none" stroke="#7A6F62" stroke-width="3.2" stroke-linecap="round"/><path d="M15 20 C18 16 24 14 30 15" fill="none" stroke="#A39686" stroke-width="1.4" stroke-linecap="round"/></svg>',
+    sundubu: '<svg class="food-svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M8 24 C8 33 14 40 24 40 C34 40 40 33 40 24 Z" fill="#E9F1F5" stroke="#8FA6B5" stroke-width="1.7" stroke-linejoin="round"/><path d="M13 24 C15 20 19 18 23 19 C25 17 30 17 32 20 C35 20 37 22 37 24 Z" fill="#FFFFFF" stroke="#C3D3DE" stroke-width="1.5" stroke-linejoin="round"/><path d="M17 29 C20 27 24 27 27 29 M21 33 C24 31 27 31 30 33" fill="none" stroke="#C3D3DE" stroke-width="1.4" stroke-linecap="round"/><path d="M12 24 L36 24" stroke="#8FA6B5" stroke-width="1.4"/><path d="M30 14 C32 11 34 10 37 10" fill="none" stroke="#E08B5A" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    silkentofu: '<svg class="food-svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M12 20 L24 14 L36 20 L36 32 L24 38 L12 32 Z" fill="#FFFFFF" stroke="#A9B5BF" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 20 L24 26 L36 20 M24 26 L24 38" fill="none" stroke="#C3CFD8" stroke-width="1.4" stroke-linejoin="round"/><path d="M8 34 C14 40 34 40 40 34" fill="none" stroke="#8FA6B5" stroke-width="1.6" stroke-linecap="round"/><path d="M29 18 C31 16 33 15 35 15" fill="none" stroke="#9CC08A" stroke-width="1.5" stroke-linecap="round"/></svg>',
+    yubu: '<svg class="food-svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M14 14 C18 11 30 11 34 14 C36 20 36 30 34 36 C30 39 18 39 14 36 C12 30 12 20 14 14 Z" fill="#E2A84E" stroke="#9A6A1E" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 20 C18 22 30 22 34 20 M14 30 C18 32 30 32 34 30" fill="none" stroke="#C58A33" stroke-width="1.4" stroke-linecap="round"/><path d="M24 13 C26 16 26 22 24 26" fill="none" stroke="#8E5E1A" stroke-width="1.5" stroke-linecap="round"/><path d="M18 16 C18 18 18 20 19 22" fill="none" stroke="#F4CE8F" stroke-width="1.4" stroke-linecap="round"/></svg>',
+    perillaseed: '<svg class="food-svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><g fill="#9C7B4E" stroke="#6B4E2A" stroke-width="0.8"><ellipse cx="14" cy="16" rx="4.6" ry="3.2" transform="rotate(-28 14 16)"/><ellipse cx="25" cy="12" rx="4.6" ry="3.2" transform="rotate(12 25 12)"/><ellipse cx="36" cy="17" rx="4.6" ry="3.2" transform="rotate(36 36 17)"/><ellipse cx="12" cy="28" rx="4.6" ry="3.2" transform="rotate(18 12 28)"/><ellipse cx="24" cy="24" rx="4.8" ry="3.3" transform="rotate(-16 24 24)"/><ellipse cx="36" cy="29" rx="4.6" ry="3.2" transform="rotate(-30 36 29)"/><ellipse cx="16" cy="38" rx="4.6" ry="3.2" transform="rotate(-10 16 38)"/><ellipse cx="29" cy="37" rx="4.6" ry="3.2" transform="rotate(26 29 37)"/></g><g fill="#E7D6B8"><circle cx="13" cy="15" r="1.1"/><circle cx="25" cy="11.5" r="1.1"/><circle cx="36" cy="16.5" r="1.1"/><circle cx="23.5" cy="23.5" r="1.1"/></g></svg>',
+    caper: '<svg class="food-svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M15 24 C16 27 18 30 20 32 M27 20 C26 24 24 27 22 30 M36 28 C34 31 33 33 32 34" fill="none" stroke="#55692C" stroke-width="1.3" stroke-linecap="round"/><g fill="#8DA35C" stroke="#55692C" stroke-width="1.5"><ellipse cx="15" cy="18" rx="5" ry="6.5" transform="rotate(-20 15 18)"/><ellipse cx="27" cy="14" rx="5" ry="6.5" transform="rotate(10 27 14)"/><ellipse cx="36" cy="22" rx="5" ry="6.5" transform="rotate(30 36 22)"/><ellipse cx="20" cy="31" rx="5" ry="6.5" transform="rotate(10 20 31)"/><ellipse cx="31" cy="34" rx="5" ry="6.5" transform="rotate(-15 31 34)"/></g><g fill="#C4D69A"><circle cx="14" cy="16" r="1.2"/><circle cx="26" cy="12" r="1.2"/><circle cx="35" cy="20" r="1.2"/></g></svg>',
+    chayote: '<svg class="food-svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 8 C28 12 32 17 34 23 C36 30 32 39 24 40 C16 39 12 30 14 23 C16 17 20 12 24 8 Z" fill="#CFE0A8" stroke="#7E9552" stroke-width="1.7" stroke-linejoin="round"/><path d="M24 10 C24 20 24 30 24 39" fill="none" stroke="#AFC283" stroke-width="1.4"/><path d="M18 22 C17 26 17 30 18 34 M30 22 C31 26 31 30 30 34" fill="none" stroke="#AFC283" stroke-width="1.2" stroke-linecap="round"/><path d="M22 8 C22 5 24 4 26 4" fill="none" stroke="#6C7E42" stroke-width="1.6" stroke-linecap="round"/></svg>'
   };
   function foodIconHTML(f) {
     if (f && FOOD_SVG[f.id]) return FOOD_SVG[f.id];
@@ -226,8 +251,29 @@
     return true;
   }
 
-  // 1단계: 이름·영문명 직접 일치 (완전 일치 → 앞부분 일치 → 포함 순)
+  // 초성 검색 (예: "ㅂㄹㅋㄹ" → 브로콜리, "ㅅㄱㅊ" → 시금치, "ㄱㅊ" → 김치·고춧잎)
+  var CHOSUNG = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
+  function isChosungQuery(q) { return /^[ㄱ-ㅎ]+$/.test(q); }
+  function chosungOf(text) {
+    var out = "";
+    var str = String(text || "");
+    for (var i = 0; i < str.length; i++) {
+      var code = str.charCodeAt(i);
+      if (code >= 0xAC00 && code <= 0xD7A3) out += CHOSUNG.charAt(Math.floor((code - 0xAC00) / 588));
+      else if (str.charAt(i) !== " ") out += str.charAt(i);
+    }
+    return out;
+  }
+
+  // 1단계: 이름·영문명 직접 일치 (완전 일치 → 앞부분 일치 → 포함 순) · 초성 쿼리도 같은 규칙
   function nameMatchRank(f, q) {
+    if (isChosungQuery(q)) {
+      var cs = chosungOf(f.name);
+      if (cs === q) return 0;
+      if (cs.indexOf(q) === 0) return 1;
+      if (cs.indexOf(q) !== -1) return 2;
+      return -1;
+    }
     var n = String(f.name || "").toLowerCase();
     var e = String(f.en || "").toLowerCase();
     if (n === q || e === q) return 0;
@@ -365,13 +411,13 @@
     var list = res.mode === "name" ? res.direct : (res.mode === "related" ? res.related : res.direct);
     if (meta) {
       if (res.mode === "name") {
-        meta.innerHTML = '<strong>' + res.direct.length + '종</strong>을 찾았어요 <span style="color:var(--text-3)">· 이름 일치</span>';
+        meta.innerHTML = '<strong>' + res.direct.length + '종</strong>을 찾았어요 <span style="color:var(--text-3)">· ' + (isChosungQuery(res.q) ? '초성 일치' : '이름 일치') + '</span>';
       } else if (res.mode === "related") {
         meta.innerHTML = '<strong>' + res.related.length + '종</strong>을 찾았어요 <span style="color:var(--text-3)">· 이름 일치 없음 → 효능·부작용·궁합·요리까지 검색</span>';
       } else {
         meta.innerHTML = active
           ? '<strong>' + list.length + '종</strong>을 찾았어요 <span style="color:var(--text-3)">· 전체 ' + FOODS.length + '종 중</span>'
-          : '<strong>전체 ' + FOODS.length + '종</strong> <span style="color:var(--text-3)">· 카드를 눌러 영양성분·궁합 보기</span>';
+          : '<strong>전체 ' + FOODS.length + '종</strong> <span style="color:var(--text-3)">· 레시피 ' + fmtCount(RECIPE_COUNT) + '개 · 카드를 눌러 영양성분·궁합 보기</span>';
       }
     }
     if (resetBtn) resetBtn.hidden = !active;
@@ -501,7 +547,7 @@
       return '<div class="pair bad"><span class="pair-ico" aria-hidden="true">⚠️</span><div><div class="pair-name">' + pairNameHTML(x.name, f.id) +
         '</div><div class="pair-why">' + esc(x.why) + '</div></div></div>';
     }).join("");
-    var dishes = (f.dishes || []).map(function (d, i) {
+    var dishItems = (f.dishes || []).map(function (d, i) {
       var name = typeof d === "object" && d ? d.name : d;
       var tip = typeof d === "object" && d ? d.tip : "";
       var rec = RECIPES[f.id + "::" + name];
@@ -558,8 +604,11 @@
           '<a class="recipe-yt-btn" href="' + ytHref + '" target="_blank" rel="noopener noreferrer"><span class="yt-ico" aria-hidden="true">▶</span>유튜브 레시피 영상 보기</a>' +
         '</div>' +
       '</div>';
-    }).join("");
-    var dishCount = (f.dishes || []).length;
+    });
+    var dishCount = dishItems.length;
+    var firstDishes = dishItems.slice(0, 3).join("");
+    var restDishes = dishItems.slice(3).join("");
+    var restDishCount = Math.max(0, dishCount - 3);
 
     return '' +
       '<div class="sheet-handle" aria-hidden="true"></div>' +
@@ -617,9 +666,12 @@
           '</div>' +
         '</section>' +
 
-        (dishes ? '<section class="sec" aria-label="추천 요리">' +
+        (dishCount ? '<section class="sec" aria-label="추천 요리">' +
           '<h3 class="sec-title"><span class="t-ico" aria-hidden="true">🍳</span>추천 요리<span class="t-sub">' + dishCount + '가지</span></h3>' +
-          '<div class="dishes">' + dishes + '</div>' +
+          '<div class="dishes">' + firstDishes +
+            (restDishCount ? '<div class="dishes-rest" id="dishes-rest-' + esc(f.id) + '" hidden>' + restDishes + '</div>' +
+              '<button class="dish-more-btn" type="button" data-action="toggle-dishes" aria-expanded="false" aria-controls="dishes-rest-' + esc(f.id) + '" data-rest="' + restDishCount + '">나머지 ' + restDishCount + '개 레시피 더 보기 ▾</button>' : '') +
+          '</div>' +
         '</section>' : '') +
 
         '<section class="sec" aria-label="출처">' +
@@ -775,6 +827,48 @@
     }
   }
 
+  /* ---------------- 빠른 검색 힌트 · 자동완성 ---------------- */
+  function suggestList(q) {
+    var s = String(q || "").trim().toLowerCase();
+    if (!s) return [];
+    var out = [];
+    for (var i = 0; i < FOODS.length; i++) {
+      var r = nameMatchRank(FOODS[i], s);
+      if (r !== -1) out.push({ f: FOODS[i], r: r });
+    }
+    out.sort(function (a, b) { return a.r - b.r || a.f.name.length - b.f.name.length; });
+    return out.slice(0, 8).map(function (x) { return x.f; });
+  }
+  function renderSuggest() {
+    var box = $("search-suggest");
+    if (!box) return;
+    var q = state.q.trim();
+    var items = q ? suggestList(q) : [];
+    if (!items.length) { box.hidden = true; box.innerHTML = ""; return; }
+    box.innerHTML = items.map(function (f) {
+      return '<button class="suggest-item" type="button" role="option" data-suggest="' + esc(f.name) + '">' +
+        '<span class="s-name">' + esc(f.name) + '</span><span class="s-cat">' + esc(f.category) + '</span></button>';
+    }).join("");
+    box.hidden = false;
+  }
+  function renderHints() {
+    var hints = $("search-hints");
+    if (!hints) return;
+    hints.hidden = state.q.trim() !== "";
+  }
+  function applyQuery(q, focus) {
+    state.q = q;
+    state.showMore = false;
+    var input = $("search-input");
+    if (input && input.value !== q) input.value = q;
+    var clear = $("search-clear");
+    if (clear) clear.hidden = q.length === 0;
+    renderSuggest();
+    renderHints();
+    renderCards();
+    if (focus && input) input.focus();
+  }
+
   /* ---------------- Events ---------------- */
   function resetFilters() {
     state.q = "";
@@ -788,6 +882,8 @@
     if (clear) clear.hidden = true;
     renderCategoryChips();
     renderTagChips();
+    renderSuggest();
+    renderHints();
     renderCards();
   }
 
@@ -799,7 +895,16 @@
         state.q = input.value;
         state.showMore = false;
         if (clearBtn) clearBtn.hidden = input.value.length === 0;
+        renderSuggest();
+        renderHints();
         renderCards();
+      });
+      input.addEventListener("focus", function () { renderSuggest(); });
+      input.addEventListener("blur", function () {
+        setTimeout(function () { var box = $("search-suggest"); if (box) box.hidden = true; }, 150);
+      });
+      input.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") { var box = $("search-suggest"); if (box) box.hidden = true; }
       });
     }
     if (clearBtn) {
@@ -808,7 +913,29 @@
         state.showMore = false;
         if (input) { input.value = ""; input.focus(); }
         clearBtn.hidden = true;
+        renderSuggest();
+        renderHints();
         renderCards();
+      });
+    }
+
+    var hints = $("search-hints");
+    if (hints) {
+      hints.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-hint]");
+        if (!b) return;
+        applyQuery(b.getAttribute("data-hint"), true);
+      });
+    }
+    var sug = $("search-suggest");
+    if (sug) {
+      sug.addEventListener("mousedown", function (e) { e.preventDefault(); });
+      sug.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-suggest]");
+        if (!b) return;
+        applyQuery(b.getAttribute("data-suggest"), false);
+        var box = $("search-suggest");
+        if (box) box.hidden = true;
       });
     }
 
@@ -905,6 +1032,19 @@
         if (dishWrap) dishWrap.classList.toggle("open", !isOpen);
         var cue = dishToggle.querySelector(".dish-cue");
         if (cue) cue.textContent = isOpen ? "▸ 레시피" : "▾ 접기";
+        return;
+      }
+      var moreBtn = e.target.closest('[data-action="toggle-dishes"]');
+      if (moreBtn) {
+        var restBox = document.getElementById(moreBtn.getAttribute("aria-controls"));
+        var isOpen = moreBtn.getAttribute("aria-expanded") === "true";
+        if (restBox) restBox.hidden = isOpen;
+        moreBtn.setAttribute("aria-expanded", isOpen ? "false" : "true");
+        moreBtn.textContent = isOpen ? ("나머지 " + moreBtn.getAttribute("data-rest") + "개 레시피 더 보기 ▾") : "레시피 접기 ▴";
+        if (isOpen) {
+          var dishSec = moreBtn.closest(".sec");
+          if (dishSec && dishSec.scrollIntoView) dishSec.scrollIntoView({ block: "start", behavior: "smooth" });
+        }
         return;
       }
       var pairLink = e.target.closest("[data-open-food]");
@@ -1019,6 +1159,7 @@
   function boot() {
     renderCategoryChips();
     renderTagChips();
+    renderHints();
     renderCards();
     renderCompareBar();
     bindEvents();
