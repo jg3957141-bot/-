@@ -1,14 +1,14 @@
 /* ==========================================================================
-   내가 대통령이라면 — 단독 서비스 워커 (president-v11 · 네트워크 우선)
+   내가 대통령이라면 — 단독 서비스 워커 (president-v12 · 네트워크 우선)
    - scope: ./games/president/ 안에서만 동작 (피키 오락실 SW와 캐시·범위 분리)
-   - 모든 캐시 조회는 president-v10 캐시 안에서만 한다.
+   - 모든 캐시 조회는 president-v12 캐시 안에서만 한다.
    - 활성화 시 같은 앱의 구버전 캐시(president-*)는 통째로 삭제하고,
      다른 앱 캐시에 섞여 들어간 /games/president/ 범위 항목만 골라 정리한다.
    - 설치 시 핵심 파일 프리캐시 → 오프라인에서도 앱 열림
    - 페이지 이동·앱 코드(index.html, manifest): 네트워크 우선
    - 이미지(icons/*, portraits/*) · 음성(audio/*.mp3): 캐시 우선
    ========================================================================== */
-const CACHE_NAME = "president-v11";
+const CACHE_NAME = "president-v12";
 const SCOPE = self.registration.scope;
 const SCOPE_PATH = new URL(SCOPE).pathname;
 
@@ -67,7 +67,38 @@ const PRECACHE_URLS = [
   "./audio/alert_crisis.mp3",
   "./audio/alert_phone.mp3",
   "./audio/arrest_alert.mp3",
-  "./audio/ending_close.mp3"
+  "./audio/ending_close.mp3",
+  "./audio/pick_honest.mp3",
+  "./audio/pick_deal.mp3",
+  "./audio/pick_cover.mp3",
+  "./audio/pick_leak.mp3",
+  "./audio/pick_ruthless.mp3",
+  "./audio/pick_security.mp3",
+  "./audio/pick_protect.mp3",
+  "./audio/pick_coop.mp3",
+  "./audio/pick_careful.mp3",
+  "./audio/pick_bold.mp3",
+  "./audio/pick_rally.mp3",
+  "./audio/pick_debate_attack.mp3",
+  "./audio/pick_debate_data.mp3",
+  "./audio/pick_debate_empathy.mp3",
+  "./audio/pick_debate_surprise.mp3",
+  "./audio/pick_cabinet_force.mp3",
+  "./audio/pick_cabinet_withdraw.mp3",
+  "./audio/react_chief_ok.mp3",
+  "./audio/react_chief_worry.mp3",
+  "./audio/react_econ_warn.mp3",
+  "./audio/react_econ_ok.mp3",
+  "./audio/react_opp_angry.mp3",
+  "./audio/react_opp_deal.mp3",
+  "./audio/react_press_q.mp3",
+  "./audio/react_press_spin.mp3",
+  "./audio/react_sec_alert.mp3",
+  "./audio/react_sec_grim.mp3",
+  "./audio/react_citizen_cheer.mp3",
+  "./audio/react_citizen_angry.mp3",
+  "./audio/react_spouse_worry.mp3",
+  "./audio/react_committee.mp3"
 ];
 
 function inScope(url) {
