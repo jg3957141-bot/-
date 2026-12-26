@@ -3,39 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>내가 대통령이라면</title>
+<title>오늘부터 대통령</title>
 <meta name="theme-color" content="#15213b">
 <meta name="description" content="당일투표·수개표부터 취임식, 드라마형 5장 국정 스토리까지! 한빛 공화국 가상 대통령 시뮬레이션">
 <!-- Open Graph -->
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="내가 대통령이라면">
-<meta property="og:title" content="내가 대통령이라면 — 가상 대통령 시뮬레이션">
+<meta property="og:site_name" content="오늘부터 대통령">
+<meta property="og:title" content="오늘부터 대통령 — 가상 대통령 시뮬레이션">
 <meta property="og:description" content="당일투표·수개표부터 취임식, 드라마형 5장 국정 스토리까지! 한빛 공화국 가상 대통령 시뮬레이션. 대통령의 한마디를 네 가지 중에서 고르고, AI 성우 음성과 함께 S~D 등급과 12가지 엔딩을 모아 보세요.">
 <meta property="og:url" content="https://jg3957141-bot.github.io/-/games/president/">
 <meta property="og:image" content="https://jg3957141-bot.github.io/-/games/president/icons/icon-512.png">
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
-<meta property="og:image:alt" content="내가 대통령이라면 아이콘">
+<meta property="og:image:alt" content="오늘부터 대통령 아이콘">
 <meta property="og:locale" content="ko_KR">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="내가 대통령이라면 — 가상 대통령 시뮬레이션">
+<meta name="twitter:title" content="오늘부터 대통령 — 가상 대통령 시뮬레이션">
 <meta name="twitter:description" content="당일투표·수개표부터 취임식, 드라마형 5장 국정 스토리까지! 대통령의 한마디를 네 가지 중에서 고르는, 음성과 함께하는 가상 대통령 시뮬레이션.">
 <meta name="twitter:image" content="https://jg3957141-bot.github.io/-/games/president/icons/icon-512.png">
-<meta name="twitter:image:alt" content="내가 대통령이라면 아이콘">
+<meta name="twitter:image:alt" content="오늘부터 대통령 아이콘">
 
-<!-- PWA (내가 대통령이라면 단독 설치) -->
+<!-- PWA (오늘부터 대통령 단독 설치) -->
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="내가 대통령이라면">
+<meta name="apple-mobile-web-app-title" content="오늘부터 대통령">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icons/icon-192.png">
 <link rel="icon" type="image/png" href="./icons/icon-192.png">
 <style>
 /* ==========================================================================
-   내가 대통령이라면 — 대통령 집무실 결재 데스크 테마
+   오늘부터 대통령 — 대통령 집무실 결재 데스크 테마
    종이 · 네이비 · 골드 / 390×844 세로 1화면 우선 / 가로 넘침 0
    ========================================================================== */
 :root{
@@ -66,6 +66,8 @@
 body[data-party="left"]{ --pt:#0f6e7d; --pt-soft:rgba(15,110,125,.13); --pt-ink:#0a4f5a; }
 body[data-party="right"]{ --pt:#9e2a45; --pt-soft:rgba(158,42,69,.12); --pt-ink:#7c1d34; }
 body[data-party="center"]{ --pt:#b88414; --pt-soft:rgba(184,132,20,.14); --pt-ink:#7c5a18; }
+body[data-party="tech"]{ --pt:#7c3aed; --pt-soft:rgba(124,58,237,.13); --pt-ink:#5b21b6; }
+body[data-party="youth"]{ --pt:#16a34a; --pt-soft:rgba(22,163,74,.13); --pt-ink:#166534; }
 
 *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
 html,body{ margin:0; padding:0; }
@@ -169,6 +171,11 @@ input{ font-family:inherit; }
 .btn.ghost{ background:#fbf5e6; color:#3a4260; }
 .btn[disabled]{ opacity:.45; pointer-events:none; filter:grayscale(.4); }
 
+/* ---------- v13: 새 임기(처음부터) 도움말 버튼 ---------- */
+.newrun-box{ background:#fdf3e4; border-color:#e2c08a; }
+.newrun-box .newrun-btn{ width:100%; margin-top:7px; min-height:44px; }
+.newrun-box .newrun-btn:active{ transform:translateY(2px); }
+
 #toast{
   position:fixed; left:50%; bottom:calc(22px + env(safe-area-inset-bottom)); z-index:120;
   transform:translate(-50%, 16px); opacity:0; pointer-events:none;
@@ -199,6 +206,8 @@ input{ font-family:inherit; }
 .party-card.left{ --pc:#0f6e7d; --pc-soft:rgba(15,110,125,.1); }
 .party-card.right{ --pc:#9e2a45; --pc-soft:rgba(158,42,69,.09); }
 .party-card.center{ --pc:#b88414; --pc-soft:rgba(184,132,20,.11); }
+.party-card.tech{ --pc:#7c3aed; --pc-soft:rgba(124,58,237,.1); }
+.party-card.youth{ --pc:#16a34a; --pc-soft:rgba(22,163,74,.1); }
 .party-card::before{
   content:""; position:absolute; inset:0 0 auto 0; height:78px;
   background:linear-gradient(180deg, var(--pc-soft), transparent); pointer-events:none;
@@ -357,6 +366,8 @@ input{ font-family:inherit; }
 .bp-row[data-cand="left"]{ border-left:5px solid #0f6e7d; }
 .bp-row[data-cand="right"]{ border-left:5px solid #9e2a45; }
 .bp-row[data-cand="center"]{ border-left:5px solid #b88414; }
+.bp-row[data-cand="tech"]{ border-left:5px solid #7c3aed; }
+.bp-row[data-cand="youth"]{ border-left:5px solid #16a34a; }
 .bp-no{ font-family:var(--f-num); font-size:21px; font-weight:700; width:20px; text-align:center; color:#3b2a18; }
 .bp-party{ font-family:var(--f-serif); font-weight:800; font-size:18px; letter-spacing:-.3px; color:#241a0c; flex:1; }
 .bp-box{ width:38px; height:38px; border:1.5px solid #8a7a5c; border-radius:3px; background:#fffdf6; display:flex; align-items:center; justify-content:center; position:relative; flex-shrink:0; }
@@ -397,6 +408,8 @@ input{ font-family:inherit; }
 .tally-row[data-p="left"] .tally-bar i{ background:linear-gradient(90deg, #0a4f5a, #1d8aa3); }
 .tally-row[data-p="right"] .tally-bar i{ background:linear-gradient(90deg, #7c1d34, #c04d66); }
 .tally-row[data-p="center"] .tally-bar i{ background:linear-gradient(90deg, #8a6208, #d6a125); }
+.tally-row[data-p="tech"] .tally-bar i{ background:linear-gradient(90deg, #5b21b6, #9d6bff); }
+.tally-row[data-p="youth"] .tally-bar i{ background:linear-gradient(90deg, #166534, #34c76a); }
 .tally-row.lead .tally-lab::after{ content:"▲ 앞서는 중"; font-size:10px; color:#5b4310; background:#f4e8c8; border-radius:99px; padding:1px 6px; margin-left:2px; }
 .tally-invalid{ font-size:11.5px; color:#6a655c; text-align:right; }
 .tally-invalid b{ font-family:var(--f-num); font-size:13px; color:#4a463f; }
@@ -416,6 +429,8 @@ input{ font-family:inherit; }
 .tray.t-left{ border-color:#5c9aa8; color:#0a4453; background:linear-gradient(180deg,#f3fbfc,#e2f1f4); }
 .tray.t-right{ border-color:#c58694; color:#6e1a2b; background:linear-gradient(180deg,#fcf4f5,#f4e2e6); }
 .tray.t-center{ border-color:#d6b25e; color:#6a4a08; background:linear-gradient(180deg,#fdf8e8,#f5e9c8); }
+.tray.t-tech{ border-color:#a78bfa; color:#4c1d95; background:linear-gradient(180deg,#f7f3ff,#ece4ff); }
+.tray.t-youth{ border-color:#6fd695; color:#14532d; background:linear-gradient(180deg,#f1fcf5,#dcf7e6); }
 .tray.t-invalid{ border-color:#b3a78e; color:#4d483f; background:linear-gradient(180deg,#faf7ee,#efe9da); }
 .tray.flash{ animation:trayFlash .28s ease; }
 @keyframes trayFlash{ 0%,100%{ transform:none; } 30%{ transform:scale(.95); } 60%{ transform:scale(1.03); } }
@@ -988,8 +1003,8 @@ body[data-view="inaug"] #stage{ min-height:0; overflow:hidden; }
 /* ==========================================================================
    웹 PWA 전용 (랭킹)
    ========================================================================== */
-.rank-tabs{ display:flex; gap:5px; margin-bottom:10px; }
-.rank-tab{ flex:1 1 0; min-width:0; appearance:none; border:1.5px solid var(--line2); background:#f8f1e1; color:#4a4f63; border-radius:11px; padding:8px 2px; font-size:11.5px; font-weight:800; min-height:42px; white-space:nowrap; }
+.rank-tabs{ display:flex; flex-wrap:wrap; gap:5px; margin-bottom:10px; }
+.rank-tab{ flex:1 1 calc(33.333% - 4px); min-width:0; appearance:none; border:1.5px solid var(--line2); background:#f8f1e1; color:#4a4f63; border-radius:11px; padding:8px 2px; font-size:11.5px; font-weight:800; min-height:42px; white-space:nowrap; }
 .rank-tab.on{ background:#1b2949; color:#f3d98d; border-color:#1b2949; }
 .rank-list{ display:flex; flex-direction:column; gap:5px; }
 .rank-row{ display:flex; align-items:center; gap:8px; background:#faf4e6; border:1px solid var(--line); border-radius:11px; padding:7px 9px; font-size:12.5px; }
@@ -2060,7 +2075,7 @@ html, body, #app, #stage{ overscroll-behavior: contain; overscroll-behavior-x: n
 <body data-view="boot">
 <div id="app">
   <header id="topbar">
-    <div class="brand"><span class="brand-emblem" aria-hidden="true">🏛️</span><span class="brand-name">내가 대통령이라면</span></div>
+    <div class="brand"><span class="brand-emblem" aria-hidden="true">🏛️</span><span class="brand-name">오늘부터 대통령</span></div>
     <div class="top-actions">
       <span id="nickChip" class="nick-chip" hidden></span>
             <button id="rankBtn" class="round-btn" type="button" aria-label="실시간 랭킹" title="실시간 랭킹">🏆</button>
@@ -2077,7 +2092,7 @@ html, body, #app, #stage{ overscroll-behavior: contain; overscroll-behavior-x: n
       <div class="party-hero">
         <span class="kicker">제21대 한빛 공화국 대통령 선거</span>
         <h1>어느 당의 후보로<br>출마할까요?</h1>
-        <p>세 당 모두 저마다의 소망과 고민을 안고 있어요. 정답은 없습니다 — 당신의 결재로 만들어 가세요.</p>
+        <p>다섯 당 모두 저마다의 소망과 고민을 안고 있어요. 정답은 없습니다 — 당신의 결재로 만들어 가세요.</p>
       </div>
       <div class="party-list" id="partyList"></div>
       <div class="party-pilot" id="partyPilot" hidden></div>
@@ -2878,15 +2893,20 @@ html, body, #app, #stage{ overscroll-behavior: contain; overscroll-behavior-x: n
       <button class="modal-close" data-close="howModal" type="button" aria-label="닫기">✕</button>
       <h2 id="howTitle" class="modal-title">❓ 플레이 방법</h2>
       <div class="how-steps">
-        <div class="how-step"><span class="how-no">1</span><div><b>거리 유세 · TV 토론회</b><p>정당을 고르면 6개 권역 중 유세지를 골라 <b>유세 연설 4지선다</b>를 고르고, 이어서 <b>3당 TV 후보자 토론회</b>에서 2라운드 <b>4지선다</b> 공방을 벌입니다. 유세와 토론 성적이 초기 여론과 개표 판세에 반영돼요.</p></div></div>
-        <div class="how-step"><span class="how-no">2</span><div><b>당일투표 · 수개표</b><p>아침 6시부터 저녁 6시까지 투표함이 차오른 뒤, 대표 표본 100장(1장 ≈ 44.1만 표 환산)을 한 장씩 펼쳐 3개 정당·무효표 트레이로 직접 분류합니다.</p></div></div>
+        <div class="how-step"><span class="how-no">1</span><div><b>거리 유세 · TV 토론회</b><p>정당을 고르면 6개 권역 중 유세지를 골라 <b>유세 연설 4지선다</b>를 고르고, 이어서 <b>5당 중 2명의 경쟁 후보와 붙는 TV 후보자 토론회</b>에서 2라운드 <b>4지선다</b> 공방을 벌입니다. 유세와 토론 성적이 초기 여론과 개표 판세에 반영돼요.</p></div></div>
+        <div class="how-step"><span class="how-no">2</span><div><b>당일투표 · 수개표</b><p>아침 6시부터 저녁 6시까지 투표함이 차오른 뒤, 대표 표본 100장(1장 ≈ 44.1만 표 환산)을 한 장씩 펼쳐 5개 정당·무효표 트레이로 직접 분류합니다.</p></div></div>
         <div class="how-step"><span class="how-no">3</span><div><b>취임식 · 현충원 방명록</b><p>매 판 다른 비서실장 멘트와 취임 선서 → 배우자의 귓속말과 <b>취임사 첫 마디</b> 3지선다 → 임기 명패 → <b>한빛 국립현충원 방명록</b>에 첫 다짐을 쓰고 <b>손가락으로 직접 서명</b>(또는 이름 자동 서명)하면 붉은 대통령 인장이 찍힙니다. 첫날 방명록은 퇴임식에서 다시 돌아옵니다.</p></div></div>
         <div class="how-step"><span class="how-no">4</span><div><b>내각 21석 · 국회 청문회 · 국무회의</b><p>국무총리 3인 중 지명 → <b>국회 본회의 표결 태도 4지선다</b>(부결 시 재지명) → <b>20부처 장관 내각 편성 보드</b> → 국회 일괄 청문회(쟁점 장관 2명은 <b>강행 / 조건부 / 지명 철회 / 청문 재개</b> 4지선다) → <b>국무회의 원탁</b>에서 안건 2건을 <b>4지선다</b>로 의결하고 <b>의사봉 탕탕</b> → <b>제1호 결재 서명</b>까지!</p></div></div>
         <div class="how-step"><span class="how-no">5</span><div><b>드라마형 5장 스토리 — 매 판 새 사건 (정규 78편)</b><p>취임 첫 100일부터 마지막 해까지, 매 판 다른 사건 12~15개 장면이 랜덤으로 펼쳐집니다. 대화창을 탭해 대사를 넘기고, 대통령의 실제 대사 <b>네 가지(가·나·다·라)</b> 중에서 고르세요. 선택마다 무대가 움직이고, 앞 선택은 나중에 부메랑으로 되돌아옵니다!</p></div></div>
       </div>
       <div class="how-box" style="background:#eef4fb;border-color:#b9cfe6">
-        <b>💾 이어하기</b>
-        <p>이름 확정부터 스토리 장면·대사·수개표 도중까지 <b>자동 저장</b>돼요. 앱을 나갔다 다시 열어도 ‘진행 중인 임기가 있어요!’에서 <b>▶ 이어서 하기</b>로 그 자리부터 계속할 수 있어요.</p>
+        <b>💾 이어하기 — 하던 곳에서 자동으로!</b>
+        <p>이름 확정부터 유세·토론·수개표·스토리 장면·대사·선택·반응 도중까지 <b>전 단계가 자동 저장</b>돼요. 앱을 업데이트하거나 나갔다 다시 열어도 <b>모달 없이 곧바로 하던 화면·장면으로 자동으로 이어져요.</b> 잠깐 ‘▶ 이어서 진행 중’ 안내만 보여 드려요.</p>
+      </div>
+      <div class="how-box newrun-box">
+        <b>🔄 새 임기(처음부터) 시작하고 싶을 때</b>
+        <p>하던 임기를 접고 후보 이름·대통령 얼굴·배우자를 새로 정해 처음부터 다시 시작할 수 있어요. 버튼을 누르면 한 번 더 확인한 뒤 새 임기를 시작해요.</p>
+        <button id="newRunBtn" class="btn ghost newrun-btn" type="button">🔄 새 임기(처음부터)</button>
       </div>
       <div class="how-box">
         <b>새 도전마다 후보 이름·대통령 얼굴·배우자를 새로!</b>
@@ -2912,18 +2932,18 @@ html, body, #app, #stage{ overscroll-behavior: contain; overscroll-behavior-x: n
     </div>
   </div>
 
-  <!-- ============ 진행 중인 임기 이어하기 모달 ============ -->
-  <div id="resumeModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="resumeTitle">
+  <!-- ============ v13: 새 임기(처음부터) 2단계 확인 모달 ============ -->
+  <div id="newRunModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="newRunTitle">
     <div class="modal-card resume-card">
-      <div class="resume-emblem" aria-hidden="true">🏛️</div>
-      <h2 id="resumeTitle">진행 중인 임기가 있어요!</h2>
-      <p id="resumeSummary" class="resume-summary"></p>
-      <p id="resumeTime" class="resume-time"></p>
+      <div class="resume-emblem" aria-hidden="true">🔄</div>
+      <h2 id="newRunTitle">새 임기를 시작할까요?</h2>
+      <p id="newRunSummary" class="resume-summary"></p>
+      <p id="newRunTime" class="resume-time"></p>
       <div class="resume-actions">
-        <button id="resumeGo" class="btn gold big" type="button">▶ 이어서 하기</button>
-        <button id="resumeNew" class="btn ghost big" type="button">🔄 처음부터 새 임기</button>
+        <button id="newRunGo" class="btn gold big" type="button">🔄 새 임기 시작</button>
+        <button id="newRunCancel" class="btn ghost big" type="button">취소 — 하던 임기 계속</button>
       </div>
-      <div class="resume-note">‘처음부터 새 임기’를 눌러도 엔딩 도감과 최고 기록은 그대로 남아요.</div>
+      <div class="resume-note">‘새 임기 시작’을 눌러야 진행 중인 임기가 지워져요. 엔딩 도감과 최고 기록은 그대로 남아요.</div>
     </div>
   </div>
 
@@ -2979,7 +2999,7 @@ html, body, #app, #stage{ overscroll-behavior: contain; overscroll-behavior-x: n
 </script>
 <script>
 /* ==========================================================================
-   내가 대통령이라면 — 드라마형 비주얼 노벨 데이터
+   오늘부터 대통령 — 드라마형 비주얼 노벨 데이터
    100% 가상 국가(한빛 공화국) · 가상 정당 · 가상 인물 · 가상 사건
    · 모든 장면은 예외 없이 정확히 4가지 선택지 (성향/대가 균형)
    · 장면마다 3~5마디 대화 빌드업 → 대통령의 한마디 선택 → 2~3마디 반응
@@ -3012,7 +3032,7 @@ window.PRESIDENT_DATA = (function () {
         "대기업·초고소득 공정 과세로 격차 완화",
         "노동시간 단축과 플랫폼 노동자 보호"
       ],
-      rivals: ["right", "center"]
+      rivals: ["right", "center", "tech", "youth"]
     },
     right: {
       key: "right",
@@ -3030,7 +3050,7 @@ window.PRESIDENT_DATA = (function () {
         "규제 혁신으로 자유로운 시장 창출",
         "재정 건전성과 국민의 선택권 강화"
       ],
-      rivals: ["center", "left"]
+      rivals: ["center", "left", "tech", "youth"]
     },
     center: {
       key: "center",
@@ -3048,7 +3068,43 @@ window.PRESIDENT_DATA = (function () {
         "허리띠 조임 없는 재정 균형과 중산층 세부담 완화",
         "선택적 복지와 시장 활력의 실용적 조화"
       ],
-      rivals: ["left", "right"]
+      rivals: ["left", "right", "tech", "youth"]
+    },
+    tech: {
+      key: "tech",
+      name: "미래기술당",
+      short: "미래기술",
+      emblem: "tech",
+      color: "#7c3aed",
+      tone: "혁신 · AI·우주·디지털",
+      slogan: "기술로 여는 내일, 미래를 만드는 나라",
+      line: "기술과 혁신이 먼저입니다",
+      values: ["AI", "우주", "디지털", "산업 혁신"],
+      worry: "기술 투자가 커져 재정 부담이 늘 수 있어요. 빠른 변화에서 뒤처지는 사람이 생길 수 있다는 고민도 함께 안고 있습니다.",
+      pledges: [
+        "AI·우주·반도체 산업에 10년 단위 장기 투자",
+        "전 국민 디지털 교육과 청년 기술 인재 양성",
+        "신기술 규제를 ‘허용 우선’ 원칙으로 전환"
+      ],
+      rivals: ["left", "right", "center", "youth"]
+    },
+    youth: {
+      key: "youth",
+      name: "청년개혁당",
+      short: "청년개혁",
+      emblem: "youth",
+      color: "#16a34a",
+      tone: "세대교체 · 공정·투명정치",
+      slogan: "새로운 세대, 투명한 정치, 다시 씁니다",
+      line: "세대교체와 투명정치가 먼저입니다",
+      values: ["세대교체", "공정", "투명", "참여"],
+      worry: "정치 경험이 부족하다는 지적이 나올 수 있어요. 급격한 세대교체가 기존 정치권의 반발을 살 수 있다는 고민도 함께 안고 있습니다.",
+      pledges: [
+        "공직 후보자·가족 재산과 이해충돌 전면 공개",
+        "청년 주거·일자리·교육 3대 패키지 동시 추진",
+        "정책 결정 과정을 온라인 공개 결재로 투명화"
+      ],
+      rivals: ["right", "center", "left", "tech"]
     }
   };
 
@@ -3219,25 +3275,150 @@ window.PRESIDENT_DATA = (function () {
      ====================================================================== */
   var CAMP = {
     kicker: "개표 밤 · 선거 캠프 상황실",
-    title: "집계에 이상 신호가 포착됐습니다",
-    who: "익명 제보 · 개표 상황실 관계자",
-    line: "“개표 집계 일부에 이상이 포착됐습니다… 이대로 조용히 덮으면 확실히 당선입니다.”",
-    sub: "한빛일보에 제보가 들어오기 전에, 당신은 어떻게 하시겠습니까?",
-    choices: [
+    events: [
       {
-        key: "honest", rigged: false, say: "“당장 선관위에 전수 공개하고 정직하게 재검표받겠습니다.”",
-        tag: "정직 · 클린 당선", hint: "여론 +3 · 의회 +2", eff: { app: 3, par: 2, eco: 0, sec: 0 },
-        react: "캠프 관계자들이 술렁였지만, 당신의 목소리는 단호했습니다. 당신은 밤새 투명하게 집계를 공개하고, 떳떳하게 취임식에 섭니다."
+        id: "rig_signal",
+        title: "집계에 이상 신호가 포착됐습니다",
+        who: "익명 제보 · 개표 상황실 관계자",
+        line: "“개표 집계 일부에 이상이 포착됐습니다… 이대로 조용히 덮으면 확실히 당선입니다.”",
+        sub: "한빛일보에 제보가 들어오기 전에, 당신은 어떻게 하시겠습니까?",
+        news: { logo: "한빛일보 1면", headline: "개표 집계 ‘미세 조정’ 정황… 한빛선관위 “해명 요구”", sub: "익명 제보를 근거로 한 작은 의혹 기사다. 아직 아무도 주목하지 않는다." },
+        choices: [
+          { key: "honest", rigged: false, say: "“당장 한빛선관위에 전수 공개하고 정직하게 재검표받겠습니다.”", tag: "정직 · 클린 당선", hint: "여론 +3 · 의회 +2", eff: { app: 3, par: 2, eco: 0, sec: 0 }, voiceTag: "pick_honest", reactVoiceTag: "react_press_q",
+            react: "캠프 관계자들이 술렁였지만, 당신의 목소리는 단호했습니다. 당신은 밤새 투명하게 집계를 공개하고, 떳떳하게 취임식에 섭니다." },
+          { key: "audit", rigged: false, say: "“법정 절차대로 독립 감사단 확인을 기다리겠습니다.”", tag: "원칙 · 클린 당선", hint: "의회 +2 · 안보 +2", eff: { app: 1, par: 2, eco: 0, sec: 2 }, voiceTag: "pick_careful", reactVoiceTag: "react_committee",
+            react: "독립 감사단이 밤새 집계를 대조했습니다. 의혹은 깨끗이 해소됐고, 당신은 당당하게 취임식을 맞습니다." },
+          { key: "verify", rigged: false, say: "“집계 원본 로그를 역추적해 어디서 어긋났는지 직접 밝히겠습니다.”", tag: "검증 · 클린 당선", hint: "여론 +2 · 안보 +1", eff: { app: 2, par: 1, eco: 0, sec: 1 }, voiceTag: "pick_leak", reactVoiceTag: "react_press_spin",
+            react: "전산팀이 원본 로그를 한 줄씩 되짚어 어긋난 지점을 찾아냈습니다. 의혹은 사실로 굳어지기 전에 깨끗이 해소됐습니다." },
+          { key: "cover", rigged: true, say: "“……눈 한 번 감고, 이번만 넘깁시다.”", tag: "은폐 · 위험한 선택", hint: "당선 확정 · 그러나…", eff: { app: 0, par: 0, eco: 0, sec: 0 }, voiceTag: "pick_cover", reactVoiceTag: "react_chief_worry",
+            react: "집계 서버가 조용히 닫혔습니다. 한빛일보 1면 구석에 작은 의혹 기사가 실렸지만, 아직 아무도 주목하지 않았습니다." }
+        ]
       },
       {
-        key: "audit", rigged: false, say: "“법정 절차대로 독립 감사단 확인을 기다리겠습니다.”",
-        tag: "원칙 · 클린 당선", hint: "안보 +2 · 의회 +2", eff: { app: 1, par: 2, sec: 2, eco: 0 },
-        react: "독립 감사단이 밤새 집계를 대조했습니다. 의혹은 깨끗이 해소됐고, 당신은 당당하게 취임식을 맞습니다."
+        id: "rig_seal",
+        title: "투표함 봉인 번호가 바뀌어 있습니다",
+        who: "익명 제보 · 투표함 관리 담당자",
+        line: "“개표 직전에 투표함 봉인 번호 두 개가 맞지 않았습니다… 기록을 손보면 아무도 모릅니다.”",
+        sub: "봉인 대조표가 공개되기 전에, 당신은 어떻게 하시겠습니까?",
+        news: { logo: "한빛일보 1면", headline: "투표함 봉인 번호 불일치 의혹… “단순 착오” 해명", sub: "작은 규격 기사로 실렸다. 당장의 파장은 크지 않다." },
+        choices: [
+          { key: "honest", rigged: false, say: "“봉인 대조표를 그대로 공개하고 다시 봉인하겠습니다.”", tag: "정직 · 클린 당선", hint: "여론 +3 · 안보 +3", eff: { app: 3, par: 0, eco: 0, sec: 3 }, voiceTag: "pick_honest", reactVoiceTag: "react_citizen_cheer",
+            react: "대조표가 방송에 그대로 비쳤습니다. 번호가 어긋난 투표함은 다시 봉인됐고, 지켜본 국민들이 먼저 박수를 보냈습니다." },
+          { key: "audit", rigged: false, say: "“한빛선관위에 공식 이의를 제기하고 대조를 요청하겠습니다.”", tag: "원칙 · 클린 당선", hint: "의회 +3 · 안보 +2", eff: { app: 0, par: 3, eco: 0, sec: 2 }, voiceTag: "pick_careful", reactVoiceTag: "react_committee",
+            react: "공식 이의가 접수되자 한빛선관위가 즉시 대조에 나섰습니다. 절차는 느렸지만, 그 속도만큼 결과는 단단했습니다." },
+          { key: "verify", rigged: false, say: "“두 투표함의 이송 기록을 처음부터 끝까지 되짚어 보겠습니다.”", tag: "검증 · 클린 당선", hint: "여론 +2 · 의회 +2", eff: { app: 2, par: 2, eco: 0, sec: 0 }, voiceTag: "pick_protect", reactVoiceTag: "react_press_q",
+            react: "이송 경위서를 따라가자 착오가 난 지점이 정확히 드러났습니다. 당신은 추측 대신 기록으로 의혹을 풀었습니다." },
+          { key: "cover", rigged: true, say: "“……번호 하나쯤, 조용히 넘어갑시다.”", tag: "은폐 · 위험한 선택", hint: "당선 확정 · 그러나…", eff: { app: 0, par: 0, eco: 0, sec: 0 }, voiceTag: "pick_cover", reactVoiceTag: "react_chief_worry",
+            react: "봉인 대조표는 서랍 속으로 들어갔습니다. 며칠 뒤 작은 지역 신문에 “번호가 달랐다”는 한 줄이 실렸지만, 아무도 눈여겨보지 않았습니다." }
+        ]
       },
       {
-        key: "cover", rigged: true, say: "“……눈 한 번 감고, 이번만 넘깁시다.”",
-        tag: "은폐 · 위험한 선택", hint: "당선 확정 · 그러나…", eff: { app: 0, par: 0, eco: 0, sec: 0 },
-        react: "집계 서버가 조용히 닫혔습니다. 한빛일보 1면 구석에 작은 의혹 기사가 실렸지만, 아직 아무도 주목하지 않았습니다."
+        id: "rig_server",
+        title: "캠프 외주 서버에 수상한 접속이 있었습니다",
+        who: "제보 · 캠프 전산실 야간 담당자",
+        line: "“우리 캠프 외주 서버에 밤사이 정체불명의 접속 기록이 남아 있습니다… 덮으면 그냥 넘어갑니다.”",
+        sub: "보안 업체가 로그를 넘겨받기 전에, 당신은 어떻게 하시겠습니까?",
+        news: { logo: "한빛일보 1면", headline: "캠프 서버 접속 로그 ‘누락’… “점검 중 오류” 해명", sub: "누가 봐도 어색한 해명이지만, 금세 묻혔다." },
+        choices: [
+          { key: "honest", rigged: false, say: "“접속 로그 원본을 그대로 보안 업체에 넘기겠습니다.”", tag: "정직 · 클린 당선", hint: "여론 +2 · 안보 +3", eff: { app: 2, par: 0, eco: 0, sec: 3 }, voiceTag: "pick_honest", reactVoiceTag: "react_sec_grim",
+            react: "외부 보안 업체가 로그를 처음부터 다시 열어 보았습니다. 접속은 단순 점검 오류로 확인됐고, 당신의 캠프는 오히려 ‘투명하다’는 말을 들었습니다." },
+          { key: "audit", rigged: false, say: "“수사기관에 먼저 알리고 정식 조사를 기다리겠습니다.”", tag: "원칙 · 클린 당선", hint: "안보 +2 · 의회 +2", eff: { app: 0, par: 2, eco: 0, sec: 2 }, voiceTag: "pick_careful", reactVoiceTag: "react_committee",
+            react: "정식 조사가 시작됐고, 수상한 접속은 외주 업체 직원의 야간 작업이었던 것으로 밝혀졌습니다. 괜한 오해를 남기지 않았습니다." },
+          { key: "verify", rigged: false, say: "“우리 전산팀이 직접 접속 경로를 역추적하겠습니다.”", tag: "검증 · 클린 당선", hint: "안보 +3 · 여론 +1", eff: { app: 1, par: 0, eco: 0, sec: 3 }, voiceTag: "pick_security", reactVoiceTag: "react_press_spin",
+            react: "전산팀이 접속 경로를 밤새 따라갔습니다. 마지막에 남은 건 점검 계정 하나뿐이었고, 당신의 캠프는 스스로 진상을 밝혀냈습니다." },
+          { key: "cover", rigged: true, say: "“……로그 정도는 지워도 아무도 몰라요.”", tag: "은폐 · 위험한 선택", hint: "당선 확정 · 그러나…", eff: { app: 0, par: 0, eco: 0, sec: 0 }, voiceTag: "pick_cover", reactVoiceTag: "react_sec_grim",
+            react: "야간 접속 로그가 조용히 비워졌습니다. 캠프는 “점검 중 오류”라고만 말했고, 아직 아무도 캐묻지 않았습니다." }
+        ]
+      },
+      {
+        id: "rig_bot",
+        title: "여론조사에 가짜 응답이 몰리고 있습니다",
+        who: "익명 제보 · 여론조사 업체 분석관",
+        line: "“특정 야간 시간대에 똑같은 패턴의 응답이 수천 건 들어왔습니다… 발표 전에 정리할 수 있습니다.”",
+        sub: "발표 수치가 공개되기 전에, 당신은 어떻게 하시겠습니까?",
+        news: { logo: "한빛일보 1면", headline: "여론조사 응답 ‘이상 급증’… 업체 “중복 응답 정리 중”", sub: "수치가 흔들렸지만 금세 다른 뉴스에 묻혔다." },
+        choices: [
+          { key: "honest", rigged: false, say: "“이상 응답을 빼고 다시 집계한 결과를 공개하겠습니다.”", tag: "정직 · 클린 당선", hint: "여론 +3 · 의회 +1", eff: { app: 3, par: 1, eco: 0, sec: 0 }, voiceTag: "pick_honest", reactVoiceTag: "react_citizen_cheer",
+            react: "재집계된 수치는 조금 낮아졌지만, 숫자보다 신뢰가 더 크게 올랐습니다. “솔직해서 좋다”는 댓글이 쏟아졌습니다." },
+          { key: "audit", rigged: false, say: "“여론조사 업체에 검증 절차를 맡기고 결과를 기다리겠습니다.”", tag: "원칙 · 클린 당선", hint: "의회 +2 · 여론 +2", eff: { app: 2, par: 2, eco: 0, sec: 0 }, voiceTag: "pick_careful", reactVoiceTag: "react_committee",
+            react: "업체가 중복 응답을 걸러내 발표를 미뤘습니다. 당신은 조급해하지 않았고, 다음 날 정직한 수치가 그대로 나왔습니다." },
+          { key: "verify", rigged: false, say: "“응답 패턴을 직접 분석해 누가 몰렸는지 밝히겠습니다.”", tag: "검증 · 클린 당선", hint: "여론 +1 · 안보 +2", eff: { app: 1, par: 0, eco: 0, sec: 2 }, voiceTag: "pick_leak", reactVoiceTag: "react_press_q",
+            react: "분석 결과, 자동 응답 프로그램이 밤마다 반복 입력된 것으로 드러났습니다. 진상을 먼저 밝힌 쪽은 당신의 캠프였습니다." },
+          { key: "cover", rigged: true, say: "“……수치가 좋게 나왔으니 그대로 내보내죠.”", tag: "은폐 · 위험한 선택", hint: "당선 확정 · 그러나…", eff: { app: 0, par: 0, eco: 0, sec: 0 }, voiceTag: "pick_cover", reactVoiceTag: "react_chief_worry",
+            react: "부풀려진 수치가 그대로 발표됐습니다. ‘우세’라는 제목이 잠깐 화제가 됐지만, 아직 누구도 의심하지 않습니다." }
+        ]
+      },
+      {
+        id: "rig_tape",
+        title: "경쟁 후보 캠프의 비공식 접촉 녹취가 도착했습니다",
+        who: "익명 제보 · 캠프 상황실 실무자",
+        line: "“상대 캠프 실무자와 비공식로 접촉한 녹취가 있습니다… 지금 흘리면 판세가 흔들립니다.”",
+        sub: "이 녹취를 어떻게 다룰지, 당신의 판단은?",
+        news: { logo: "한빛일보 1면", headline: "‘비공식 접촉’ 녹취 일부 공개… 진위 두고 공방", sub: "녹취는 맥락 없이 짧게 흘러나갔다. 아직 검증되지 않았다." },
+        choices: [
+          { key: "honest", rigged: false, say: "“녹취 전체를 그대로 공개하고 사실 확인을 맡기겠습니다.”", tag: "정직 · 클린 당선", hint: "여론 +3 · 의회 +1", eff: { app: 3, par: 1, eco: 0, sec: 0 }, voiceTag: "pick_honest", reactVoiceTag: "react_press_q",
+            react: "녹취 전문이 공개되자 조작이 섞여 있다는 사실까지 밝혀졌습니다. 당신은 숨기지 않았기에 오히려 의혹에서 자유로워졌습니다." },
+          { key: "audit", rigged: false, say: "“녹취는 법적 절차대로 검증기관에 맡기겠습니다.”", tag: "원칙 · 클린 당선", hint: "의회 +2 · 안보 +2", eff: { app: 0, par: 2, eco: 0, sec: 2 }, voiceTag: "pick_careful", reactVoiceTag: "react_committee",
+            react: "검증기관이 녹취의 진위를 가려냈습니다. 당신은 한 줄도 앞서 흘리지 않았고, 절차대로 기다린 쪽이 이겼습니다." },
+          { key: "verify", rigged: false, say: "“누가 왜 이 녹취를 보냈는지부터 역추적하겠습니다.”", tag: "검증 · 클린 당선", hint: "안보 +2 · 여론 +1", eff: { app: 1, par: 0, eco: 0, sec: 2 }, voiceTag: "pick_protect", reactVoiceTag: "react_press_spin",
+            react: "녹취를 보낸 경로를 따라가자 상대 진영의 흘리기 시도가 드러났습니다. 당신은 말려들지 않고 한 발 앞서 진상을 짚었습니다." },
+          { key: "cover", rigged: true, say: "“……이 녹취, 조용히 흘려보내죠.”", tag: "은폐 · 위험한 선택", hint: "당선 확정 · 그러나…", eff: { app: 0, par: 0, eco: 0, sec: 0 }, voiceTag: "pick_cover", reactVoiceTag: "react_chief_worry",
+            react: "녹취 일부가 익명 게시판에 조용히 흘러나갔습니다. 출처를 아는 사람은 당신뿐이지만, 지금은 아무도 묻지 않았습니다." }
+        ]
+      },
+      {
+        id: "rig_sms",
+        title: "대량 자동 문자 발송 의혹이 제기됐습니다",
+        who: "제보 · 통신사 협력 현장 직원",
+        line: "“발신 번호를 바꿔가며 같은 문구가 대량으로 나가고 있습니다… 캠프 명의로 보입니다.”",
+        sub: "확인 요청이 쏟아지기 전에, 당신은 어떻게 하시겠습니까?",
+        news: { logo: "한빛일보 1면", headline: "대량 문자 ‘발송 주체 불명’… 캠프 측 “파악 중”", sub: "수신자들의 항의가 이어졌지만, 기사는 짧게 끝났다." },
+        choices: [
+          { key: "honest", rigged: false, say: "“발송을 즉시 멈추고 우리 캠프가 직접 사과하겠습니다.”", tag: "정직 · 클린 당선", hint: "여론 +3 · 의회 +1", eff: { app: 3, par: 1, eco: 0, sec: 0 }, voiceTag: "pick_honest", reactVoiceTag: "react_citizen_cheer",
+            react: "문자는 곧바로 멈췄고, 캠프 명의의 사과가 먼저 나갔습니다. 화가 났던 유권자들도 “빠르게 인정했다”며 돌아섰습니다." },
+          { key: "audit", rigged: false, say: "“발송 대행사에 자료를 요구하고 사실을 확인하겠습니다.”", tag: "원칙 · 클린 당선", hint: "의회 +2 · 여론 +2", eff: { app: 2, par: 2, eco: 0, sec: 0 }, voiceTag: "pick_careful", reactVoiceTag: "react_committee",
+            react: "대행사가 발송 기록을 제출했고, 캠프 지시 없이 벌어진 일임이 확인됐습니다. 당신은 절차대로 책임 소재를 가렸습니다." },
+          { key: "verify", rigged: false, say: "“발신 번호를 추적해 어디서 나갔는지 직접 확인하겠습니다.”", tag: "검증 · 클린 당선", hint: "안보 +2 · 여론 +1", eff: { app: 1, par: 0, eco: 0, sec: 2 }, voiceTag: "pick_security", reactVoiceTag: "react_press_spin",
+            react: "번호를 따라가자 캠프와 무관한 대행사의 장난이 드러났습니다. 당신은 추측 대신 기록으로 결백을 밝혔습니다." },
+          { key: "cover", rigged: true, say: "“……발신 번호를 바꿔서 조금 더 돌리죠.”", tag: "은폐 · 위험한 선택", hint: "당선 확정 · 그러나…", eff: { app: 0, par: 0, eco: 0, sec: 0 }, voiceTag: "pick_cover", reactVoiceTag: "react_chief_worry",
+            react: "번호를 바꾼 문자가 다시 쏟아졌습니다. 항의는 곧 잦아들었고, 한빛일보 1면 구석에 작은 의혹만 남았습니다." }
+        ]
+      },
+      {
+        id: "rig_exit",
+        title: "출구조사 수치가 방송 전에 새어 나왔습니다",
+        who: "익명 제보 · 방송사 현장 조연출",
+        line: "“방송 전 출구조사 표본이 한 시간 먼저 밖으로 나갔습니다… 누가 흘렸는지 알지만 입을 다물 수 있습니다.”",
+        sub: "첫 보도가 나오기 전에, 당신은 어떻게 하시겠습니까?",
+        news: { logo: "한빛일보 1면", headline: "출구조사 ‘사전 유출’ 의혹… 방송사 “확인 중”", sub: "한 시간 이른 숫자가 온라인에 잠깐 떠올랐다가 사라졌다." },
+        choices: [
+          { key: "honest", rigged: false, say: "“유출된 수치가 사실이 아님을 먼저 밝히겠습니다.”", tag: "정직 · 클린 당선", hint: "여론 +3 · 의회 +2", eff: { app: 3, par: 2, eco: 0, sec: 0 }, voiceTag: "pick_honest", reactVoiceTag: "react_press_q",
+            react: "캠프가 먼저 나서 유출 수치를 반박하자, 방송사도 즉시 조사에 들어갔습니다. 당신은 혼란을 키우는 대신 먼저 진화했습니다." },
+          { key: "audit", rigged: false, say: "“방송사와 한빛선관위에 공동 조사를 요청하겠습니다.”", tag: "원칙 · 클린 당선", hint: "의회 +3 · 여론 +1", eff: { app: 1, par: 3, eco: 0, sec: 0 }, voiceTag: "pick_careful", reactVoiceTag: "react_committee",
+            react: "공동 조사가 시작됐고, 유출 경로는 곧 밝혀졌습니다. 당신은 절차를 앞세워 의혹의 한가운데서도 흔들리지 않았습니다." },
+          { key: "verify", rigged: false, say: "“유출된 표본이 어디서 나왔는지 역추적하겠습니다.”", tag: "검증 · 클린 당선", hint: "안보 +2 · 여론 +1", eff: { app: 1, par: 0, eco: 0, sec: 2 }, voiceTag: "pick_leak", reactVoiceTag: "react_press_spin",
+            react: "표본 번호를 따라가자 현장 제작진의 실수가 드러났습니다. 당신은 유출에 올라타지 않고, 경로를 정확히 짚었습니다." },
+          { key: "cover", rigged: true, say: "“……유출된 숫자가 오히려 유리하니 두고 봅시다.”", tag: "은폐 · 위험한 선택", hint: "당선 확정 · 그러나…", eff: { app: 0, par: 0, eco: 0, sec: 0 }, voiceTag: "pick_cover", reactVoiceTag: "react_chief_worry",
+            react: "유리한 숫자가 온라인에 잠깐 퍼졌다가 사라졌습니다. 방송사는 “확인 중”이라고만 했고, 아직 아무도 캐묻지 않았습니다." }
+        ]
+      },
+      {
+        id: "rig_fund",
+        title: "후원금 차명 의혹 제보가 들어왔습니다",
+        who: "익명 제보 · 회계 법인 내부 관계자",
+        line: "“후원금 계좌에 이름을 빌린 입금 기록이 있습니다… 정리하면 흔적은 남지 않습니다.”",
+        sub: "장부가 공개되기 전에, 당신은 어떻게 하시겠습니까?",
+        news: { logo: "한빛일보 1면", headline: "후원금 ‘차명 입금’ 의혹… 캠프 “장부 정리 중”", sub: "작은 단신으로 실렸다. 아직 수사는 시작되지 않았다." },
+        choices: [
+          { key: "honest", rigged: false, say: "“장부를 원본 그대로 공개하고 잘못된 입금은 돌려보내겠습니다.”", tag: "정직 · 클린 당선", hint: "여론 +3 · 의회 +2", eff: { app: 3, par: 2, eco: 0, sec: 0 }, voiceTag: "pick_honest", reactVoiceTag: "react_citizen_cheer",
+            react: "장부 원본이 공개되고 차명 입금은 전액 반환됐습니다. 까다로운 문제였지만, 당신은 가장 깔끔한 길로 지나갔습니다." },
+          { key: "audit", rigged: false, say: "“회계 법인에 감사를 맡기고 결과를 그대로 따르겠습니다.”", tag: "원칙 · 클린 당선", hint: "의회 +2 · 안보 +1", eff: { app: 0, par: 2, eco: 0, sec: 1 }, voiceTag: "pick_careful", reactVoiceTag: "react_committee",
+            react: "회계 법인이 장부를 처음부터 다시 훑었습니다. 잘못된 입금은 정리됐고, 당신의 캠프는 감사 결과를 그대로 받아들였습니다." },
+          { key: "verify", rigged: false, say: "“입금 경로를 직접 추적해 누가 이름을 빌렸는지 밝히겠습니다.”", tag: "검증 · 클린 당선", hint: "여론 +1 · 안보 +2", eff: { app: 1, par: 0, eco: 0, sec: 2 }, voiceTag: "pick_protect", reactVoiceTag: "react_press_q",
+            react: "입금 경로를 따라가자 캠프와 무관한 대리 입금임이 드러났습니다. 당신은 의혹을 덮지 않고 진상을 직접 확인했습니다." },
+          { key: "cover", rigged: true, say: "“……장부를 조용히 정리하면 아무도 모릅니다.”", tag: "은폐 · 위험한 선택", hint: "당선 확정 · 그러나…", eff: { app: 0, par: 0, eco: 0, sec: 0 }, voiceTag: "pick_cover", reactVoiceTag: "react_chief_worry",
+            react: "장부가 조용히 정리됐습니다. 한빛일보 1면 구석에 작은 의혹 기사가 실렸지만, 아직 아무도 주목하지 않았습니다." }
+        ]
       }
     ]
   };
@@ -3296,7 +3477,7 @@ window.PRESIDENT_DATA = (function () {
   /* v9 — 거리 선거유세 · TV 후보자 토론회 · 한빛 국립현충원 방명록 (100% 가상) */
   var RALLY = {"baseSupport": 34.5, "regions": [{"key": "seoul", "name": "서울", "line": "출근길 지하철 표정이 곧 여론이라는 곳", "hint": "청년·서민 밀집"}, {"key": "gyeonggi", "name": "경기·인천", "line": "일자리와 집, 두 단어가 밥값을 한다는 곳", "hint": "산업·주거 밀집"}, {"key": "chungcheong", "name": "충청", "line": "조용하지만 한번 정하면 끝까지 가는 곳", "hint": "행정·중도 표심"}, {"key": "honam", "name": "호남", "line": "소리 내어 응원하지만, 약속은 꼭 기억하는 곳", "hint": "복지·지역발전"}, {"key": "yeongnam", "name": "영남", "line": "할 말은 끝까지 하고, 판단은 냉정한 곳", "hint": "산업·안보"}, {"key": "gangwon", "name": "강원·제주", "line": "산과 바다만큼 마음이 넓은 곳", "hint": "지역·관광·환경"}], "speeches": [{"key": "jobs", "tag": "청년 일자리", "say": "청년이 떠나지 않는 나라! 일자리를 먼저 만들겠습니다!", "hint": "일자리 공약 · 지지층 +", "gain": 3.2, "bonus": 3, "cheer": "유세차 앞, 청년들이 응원 피켓을 흔들었다.", "news": {"h": "후보, 청년 일자리 유세… “일자리가 먼저다”", "s": "후보가 거리 유세에서 청년 일자리 공약을 최우선으로 내세웠다. 현장에는 청년 지지자들이 몰렸다."}}, {"key": "prices", "tag": "생활물가", "say": "장 보는 데 돈이 덜 들게— 생활물가를 끝까지 붙잡겠습니다!", "hint": "물가 공약 · 생활 밀착", "gain": 2.8, "bonus": 3, "cheer": "시장 상인들이 손님들과 함께 박수를 보냈다.", "news": {"h": "후보, 생활물가 강조 유세… “장보기가 편해지게”", "s": "후보가 생활물가를 직접 챙기겠다고 약속했다. 시장 상인들의 반응이 뜨거웠다."}}, {"key": "housing", "tag": "주거 안정", "say": "젊은 부부가 집 걱정에 꿈을 접지 않게 하겠습니다!", "hint": "주거 공약 · 청년층 공략", "gain": 2.6, "bonus": 2, "cheer": "부부 지지자들이 아이를 어깨에 태우고 환호했다.", "news": {"h": "후보, 주거 안정 유세… “젊은 부부의 꿈을 지키겠다”", "s": "후보가 주거 안정을 약속하며 청년·신혼부부 표심을 공략했다."}}, {"key": "care", "tag": "돌봄·복지", "say": "아이 돌볼 곳, 어르신 계실 곳을 동네마다 만들겠습니다!", "hint": "복지 공약 · 가족 표심", "gain": 3.0, "bonus": 3, "cheer": "아이를 안은 부모들이 유세차를 향해 손을 흔들었다.", "news": {"h": "후보, 돌봄·복지 유세… “동네마다 돌봄센터”", "s": "후보가 동네마다 돌봄 공간을 만들겠다고 약속했다. 가족 단위 지지자들이 환호했다."}}, {"key": "smb", "tag": "소상공인", "say": "가게 문 닫는 소리, 이제 그만 듣겠습니다. 소상공인부터 챙기겠습니다!", "hint": "소상공인 공약", "gain": 2.9, "bonus": 3, "cheer": "골목 상인들이 “그래, 이거야!” 하고 외쳤다.", "news": {"h": "후보, 소상공인 유세… “가게 문 닫는 소리 그만”", "s": "후보가 소상공인 지원을 약속하며 골목 상권 표심을 파고들었다."}}, {"key": "region", "tag": "지역 균형", "say": "서울만 잘 사는 나라, 이제 끝내겠습니다. 지역이 살아야 나라가 삽니다!", "hint": "지역 공약 · 전국 확산", "gain": 3.4, "bonus": 4, "cheer": "광장이 한 목소리로 “지역 살리자!”를 외쳤다.", "news": {"h": "후보, 지역 균형 유세… “서울만 잘 사는 나라 끝낸다”", "s": "후보가 지역 균형 발전을 강조하며 전국 유세의 포문을 열었다."}}, {"key": "safety", "tag": "안전", "say": "국민이 밤에 안심하고 잠드는 나라, 안전을 첫 번째로 챙기겠습니다!", "hint": "안보·안전 공약", "gain": 2.4, "bonus": 2, "cheer": "중장년 지지자들이 고개를 끄덕이며 박수쳤다.", "news": {"h": "후보, 안전 유세… “밤에 안심하고 잠드는 나라”", "s": "후보가 안전을 최우선 가치로 내세웠다. 중장년층의 호응이 이어졌다."}}, {"key": "edu", "tag": "교육", "say": "어디서 태어나든 좋은 교육— 서울에만 좋은 학교가 있단 말도 끝내겠습니다!", "hint": "교육 공약", "gain": 2.5, "bonus": 2, "cheer": "학부모들이 유세차를 향해 박수를 보냈다.", "news": {"h": "후보, 교육 유세… “어디서나 좋은 학교”", "s": "후보가 지역 간 교육 격차 해소를 약속하며 학부모 표심을 공략했다."}}, {"key": "tax", "tag": "세금", "say": "내 주머니에 남는 돈이 늘도록, 세금부터 손보겠습니다!", "hint": "감세 공약 · 자영업층", "gain": 2.6, "bonus": 2, "cheer": "자영업자들이 “좋아요!” 하고 손뼉을 쳤다.", "news": {"h": "후보, 감세 유세… “내 주머니에 남는 돈부터”", "s": "후보가 세 부담 완화를 약속하며 자영업층 공략에 나섰다."}}, {"key": "youth", "tag": "청년 주거", "say": "월세 걱정 없는 청년, 꿈을 먼저 키우는 나라를 만들겠습니다!", "hint": "청년 주거 공약", "gain": 2.7, "bonus": 2, "cheer": "대학생 지지자들이 응원 구호를 외쳤다.", "news": {"h": "후보, 청년 주거 유세… “월세 걱정 없는 청년”", "s": "후보가 청년 주거 지원을 강조하며 대학가 표심을 공략했다."}}, {"key": "silver", "tag": "노후·연금", "say": "평생 일한 어르신이 존중받는 나라, 노후 걱정 줄이겠습니다!", "hint": "연금·노후 공약", "gain": 2.8, "bonus": 3, "cheer": "어르신들이 “이 사람이다” 하며 환하게 웃었다.", "news": {"h": "후보, 노후 공약 유세… “평생 일한 어르신이 존중받게”", "s": "후보가 연금과 노후 지원을 약속하며 고령층 표심을 사로잡았다."}}, {"key": "restart", "tag": "창업·인재", "say": "실패해도 다시 일어서는 나라, 창업 문턱을 낮추겠습니다!", "hint": "창업·혁신 공약", "gain": 2.5, "bonus": 2, "cheer": "젊은 창업자들이 “다시 뛰자!”고 외쳤다.", "news": {"h": "후보, 창업 유세… “실패해도 다시 일어서는 나라”", "s": "후보가 창업 문턱을 낮추겠다고 약속하며 청년 창업가들의 지지를 호소했다."}}, {"key": "farm", "tag": "농어촌·식량", "say": "농어촌이 살아야 나라의 밥상이 든든합니다!", "hint": "농수산 공약 · 지역 밀착", "gain": 2.7, "bonus": 2, "cheer": "농민들과 어촌 주민들이 손뼉을 마주쳤다.", "news": {"h": "후보, 농어촌·식량 유세… “밥상부터 챙기겠다”", "s": "후보가 농어촌 유세에서 식량 안보와 어촌 지원을 약속했다."}}, {"key": "health", "tag": "의료·돌봄", "say": "밤에도 닫히지 않는 동네 병원을 만들겠습니다!", "hint": "의료 공약 · 중장년 공략", "gain": 2.9, "bonus": 3, "cheer": "어르신들과 의료계 관계자들이 고개를 끄덕였다.", "news": {"h": "후보, 지역의료 유세… “밤에도 닫히지 않는 병원”", "s": "후보가 지역 필수의료 확충을 약속하며 중장년 층 표심을 공략했다."}}, {"key": "culture", "tag": "문화·관광", "say": "한빛의 노래와 이야기가 세계로 갑니다!", "hint": "문화 공약 · 청년·관광", "gain": 2.5, "bonus": 2, "cheer": "젊은 관객들이 휴대폰 조명을 흔들었다.", "news": {"h": "후보, 문화·관광 유세… “한빛의 이야기를 세계로”", "s": "후보가 문화 수출과 관광 활성화를 약속하며 청년층의 호응을 얻었다."}}, {"key": "childcare", "tag": "보육·가족", "say": "아이 키우기 좋은 나라, 보육부터 제대로 챙기겠습니다!", "hint": "보육 공약 · 학부모 공략", "gain": 2.8, "bonus": 3, "cheer": "학부모들이 아이를 안고 환호했다.", "news": {"h": "후보, 보육 유세… “아이 키우기 좋은 나라”", "s": "후보가 보육 지원 확대를 약속하며 학부모 표심을 공략했다."}}]};
 
-  var DEBATE = {"candidates": {"left": {"key": "left", "name": "윤성민", "role": "좌파평등당 후보", "tag": "복지·노동"}, "right": {"key": "right", "name": "박태현", "role": "우파자유당 후보", "tag": "성장·안보"}, "center": {"key": "center", "name": "최지영", "role": "중도실용당 후보", "tag": "협치·실용"}}, "topics": [{"id": "jobs", "tag": "청년 일자리", "ask": 0, "question": "후보님, 청년 일자리가 바닥이라는데 말만 번지르르합니다. 대체 일자리는 어디서 만드실 겁니까?", "options": [{"key": "attack", "style": "강공 반박", "hint": "상대를 정면 공격 · 지지층 결집", "say": "지난 정부가 청년 일자리를 몇 개나 없앴는지부터 답하시죠! 그걸 말씀 안 하시니 답이 없지요.", "poll": [3, -4, 1], "score": 0, "react": [{"who": "a", "mood": "serious", "text": "…지금 숫자 싸움을 하시겠다는 겁니까? 예, 우리 때도 어려웠습니다. 그런데 후보님 계획은 뭡니까?"}]}, {"key": "policy", "style": "수치·정책 설득", "hint": "구체적 계획 제시", "say": "첫해에 청년 고용 기업 세액 공제를 2배로 늘리고, 3년 안에 지역 일자리 10만 개를 만들겠습니다. 숫자로 검증받겠습니다.", "poll": [4, -2, -1], "score": 1, "react": [{"who": "a", "mood": "worried", "text": "…숫자를 달고 나오시니 반박하긴 어렵네요. 다만 재원은 어디서 나옵니까? 그 답도 기다리겠습니다."}]}, {"key": "empathy", "style": "공감·협치 전환", "hint": "부드러운 공감 · 중도층", "say": "취업 준비 중인 청년을 직접 만나 왔습니다. 제 고용 계획은 현장의 절박함에서 출발하겠습니다.", "poll": [2, 0, 0], "score": 1, "react": [{"who": "a", "mood": "neutral", "text": "…현장 이야기는 저도 듣고 싶습니다. 다만 그걸로 일자리가 생기지는 않겠지요."}]}, {"key": "reverse", "style": "역제안·기습 공개", "hint": "역제안·상대 추천 청년 패널 공개", "say": "그럼 자리부터 같이 만듭시다. 다음 주에 상대 후보가 추천한 청년 열 명을 제 고용 계획에 직접 앉히겠습니다. 회의는 공개로 하죠.", "poll": [3, -2, 0], "score": 1, "react": [{"who": "a", "mood": "worried", "text": "…제가 추천한 청년을 계획에 앉히시겠다고요? 말로만 끝내면 더 곤란해집니다."}]}]}, {"id": "welfare_fin", "tag": "복지 재원", "ask": 0, "question": "복지 확대는 좋습니다. 하지만 그 돈은 하늘에서 떨어집니까? 대체 어디서 조달할 겁니까?", "options": [{"key": "attack", "style": "강공 반박", "hint": "상대 공약 공격", "say": "복지 얘기만 하시니 좋은데, 그 돈을 대기업 감세로 만들어 주신 분이 누구였죠? 지금 거기부터 반성하시죠.", "poll": [2, -3, 0], "score": 0, "react": [{"who": "a", "mood": "serious", "text": "…또 과거 얘기입니까? 유권자는 지금 계획을 듣고 싶어 합니다."}]}, {"key": "policy", "style": "수치·정책 설득", "hint": "재원 조달안 제시", "say": "복지 증액은 우선순위를 바꿔 충당합니다. 낭비 지출부터 정리하고, 세수 결손을 줄여 5년 안에 재원을 맞추겠습니다.", "poll": [4, -1, -2], "score": 1, "react": [{"who": "a", "mood": "worried", "text": "낭비 정리만으로 되겠습니까? 계산이 너무 낙관적인데요."}]}, {"key": "empathy", "style": "공감·협치 전환", "hint": "역할 나눔 제안", "say": "현장의 어려움은 지적이 맞습니다. 재원은 초당적으로 맡는 협의체에서 따지자고 제안합니다.", "poll": [1, 1, 0], "score": 0, "react": [{"who": "a", "mood": "smile", "text": "…‘같이 따지자’는 말은 나쁘지 않네요. 다만 결론을 미루는 건 아닌지 지켜보겠습니다."}]}, {"key": "reverse", "style": "역제안·기습 공개", "hint": "역제안·감세 항목 공개 검증", "say": "그럼 재원부터 함께 열어 보죠. 상대 후보가 감세라고 주장한 항목부터 하나씩 국민 앞에서 검증하자고 제안합니다.", "poll": [3, -2, 0], "score": 1, "react": [{"who": "a", "mood": "worried", "text": "…제 감세 항목을 국민 앞에서 검증하자고요? 저는 자신 있는데, 후보님 계획은 나오겠습니까?"}]}]}, {"id": "dereg", "tag": "규제 완화", "ask": 1, "question": "규제를 푼다고 안전 기준까지 풀면 어쩝니까? 기업 편만 드는 것 아니냐는 지적이 있습니다.", "options": [{"key": "attack", "style": "강공 반박", "hint": "정면 반박 · 지지층 결집", "say": "안전 얘기하시는 분들이 정작 산업 현장에선 사람을 잘랐죠. 규제와 안전을 같은 말로 묶지 마시죠.", "poll": [2, -3, 1], "score": 0, "react": [{"who": "b", "mood": "serious", "text": "…사람 얘기까지 나오면 끝이 없습니다. 후보님은 기준을 어떻게 세울 겁니까?"}]}, {"key": "policy", "style": "수치·정책 설득", "hint": "기준 명시", "say": "안전·환경 기준은 오히려 높입니다. 대신 허가 절차는 90일에서 30일로 줄이겠습니다. 기준과 속도는 따로 보겠다는 말입니다.", "poll": [4, -2, -1], "score": 1, "react": [{"who": "b", "mood": "worried", "text": "…숫자로 말하시니 반박하기 어렵군요. 다만 30일 안에 검토가 다 되겠습니까?"}]}, {"key": "empathy", "style": "공감·협치 전환", "hint": "노동·현장 포용", "say": "지적 맞습니다. 기업만 아니라 현장 노동자의 목소리도 함께 듣는 개혁위원회를 만들겠습니다.", "poll": [2, 0, 1], "score": 1, "react": [{"who": "b", "mood": "neutral", "text": "…한 테이블에 앉히자는 말이면, 저도 반대하긴 어렵네요."}]}, {"key": "reverse", "style": "역제안·기습 공개", "hint": "역제안·공동 원안 작성", "say": "좋습니다. 그 안전 기준, 상대 후보가 직접 써 보시죠. 두 주 안에 공동 원안을 만들어 국회에 내겠습니다.", "poll": [3, -2, 1], "score": 1, "react": [{"who": "b", "mood": "worried", "text": "…제가 기준을 쓰라고요? 그건 정부 몫 아닙니까. 그래도 제안은 기억해 두겠습니다."}]}]}, {"id": "pension", "tag": "연금 개혁", "ask": 1, "question": "연금 개혁은 세대 간 약속입니다. 표가 무서워서 미루실 겁니까?", "options": [{"key": "attack", "style": "강공 반박", "hint": "역공 · 선명한 대결", "say": "연금 얘기하시는 분이 지난 10년은 뭘 하셨습니까? 미루는 건 누구였는지부터 말씀하시죠.", "poll": [1, -2, 0], "score": 0, "react": [{"who": "b", "mood": "serious", "text": "…책임 공방으로 갑시다. 그럼 후보님 계획도 그만큼 구체적이어야겠죠."}]}, {"key": "policy", "style": "수치·정책 설득", "hint": "단계적 개혁안", "say": "세대별 부담을 공개하고, 5년 단위로 조정하는 자동 조정 장치를 넣겠습니다. 국민 앞에 숫자를 다 펼치겠습니다.", "poll": [4, -1, -2], "score": 1, "react": [{"who": "b", "mood": "worried", "text": "…자동 조정은 말이 좋지만, 국민이 받아들일지 모르겠네요."}]}, {"key": "empathy", "style": "공감·협치 전환", "hint": "사회적 대화 제안", "say": "청년과 어르신이 함께 앉는 사회적 대화를 시작하겠습니다. 어느 한 세대에만 짐을 지우지 않겠습니다.", "poll": [2, 0, 1], "score": 1, "react": [{"who": "b", "mood": "neutral", "text": "…대화라면 저도 문을 닫을 수는 없습니다. 결과가 중요하겠죠."}]}, {"key": "reverse", "style": "역제안·기습 공개", "hint": "역제안·세대별 부담표 공개 서명", "say": "그럼 표부터 공개하죠. 세대별 부담표를 양 후보가 함께 서명해 유권자에게 제출하자고 제안합니다.", "poll": [3, -2, 0], "score": 1, "react": [{"who": "b", "mood": "worried", "text": "…부담표에 서명하자고요? 숫자가 나오면 유권자 표는커녕 후보들부터 흔들립니다."}]}]}, {"id": "housing", "tag": "주거 안정", "ask": 0, "question": "집값이 5년째 오르는데 대책은 ‘공급’이라는 말뿐입니다. 젊은 부부는 어디서 살라는 겁니까?", "options": [{"key": "attack", "style": "강공 반박", "hint": "상대 정책 공격", "say": "공급 얘기 잘하시는데, 정작 땅 놓고 다투신 건 지난 정부였죠. 아직도 그 말을 하시는 겁니까?", "poll": [3, -4, 1], "score": 0, "react": [{"who": "a", "mood": "serious", "text": "…과거 탓을 하고 계신 동안에도 집값은 오르고 있습니다."}]}, {"key": "policy", "style": "수치·정책 설득", "hint": "구체적 공급 계획", "say": "수도권 신규 택지를 미리 잡아 두고, 청년·신혼 매입 대출을 소득 기준으로 세분화하겠습니다. 숫자는 공개검증에 맡기겠습니다.", "poll": [4, -2, -1], "score": 1, "react": [{"who": "a", "mood": "worried", "text": "…택지를 미리 확보한다는 게 말처럼 쉽지 않을 텐데요."}]}, {"key": "empathy", "style": "공감·협치 전환", "hint": "청년 목소리", "say": "월세 사는 청년들의 이야기를 먼저 들었습니다. 주거 대책은 그 목소리에서 시작하겠습니다.", "poll": [2, 0, 0], "score": 1, "react": [{"who": "a", "mood": "neutral", "text": "…현장의 이야기는 저도 공감합니다. 그래서 계획이 궁금하네요."}]}, {"key": "reverse", "style": "역제안·기습 공개", "hint": "역제안·현장 즉석 공개 검증", "say": "여기 계신 젊은 부부에게 묻죠. 두 후보의 공급 계획 중 어느 쪽이 먼저 지어질지, 오늘 공개 검증하자고 제안합니다.", "poll": [3, -2, 0], "score": 1, "react": [{"who": "a", "mood": "worried", "text": "…현장 즉석 검증이라니. 준비 안 된 질문이 나오면 곤란한데요."}]}]}, {"id": "ai", "tag": "신산업", "ask": 1, "question": "인공지능 산업을 키운다는데, 일자리는 누가 챙깁니까? 대기업만 배 불리는 것 아닙니까?", "options": [{"key": "attack", "style": "강공 반박", "hint": "정면 반박", "say": "신산업을 부정하시면, 그 일자리를 다른 나라에 다 넘겨주시겠다는 겁니까?", "poll": [2, -3, 0], "score": 0, "react": [{"who": "b", "mood": "serious", "text": "…부정하는 게 아닙니다. 후보님이 배분을 말하지 않으시는 거죠."}]}, {"key": "policy", "style": "수치·정책 설득", "hint": "중소기업 연계안", "say": "대기업 혜택은 중소기업 납품·인력 양성 조건과 묶겠습니다. 조건을 못 지키면 혜택을 회수하겠습니다.", "poll": [4, -1, -2], "score": 1, "react": [{"who": "b", "mood": "worried", "text": "…조건부 지원이라면, 기준을 국회에 맡겨야겠군요."}]}, {"key": "empathy", "style": "공감·협치 전환", "hint": "인재 양성 강조", "say": "기술이 아무리 좋아도 사람이 없으면 안 됩니다. 지방 대학과 기업을 잇는 인재 양성부터 시작하겠습니다.", "poll": [2, 0, 1], "score": 1, "react": [{"who": "b", "mood": "neutral", "text": "…인재 얘기는 동의합니다. 지역 대학이 먼저 살아야겠죠."}]}, {"key": "reverse", "style": "역제안·기습 공개", "hint": "역제안·고용 명단 공개 서명", "say": "그럼 조건을 문서로 못 박죠. 지원금을 받은 기업은 고용 명단을 공개하도록, 두 후보 공동 서명을 받겠습니다.", "poll": [3, -2, 0], "score": 1, "react": [{"who": "b", "mood": "worried", "text": "…고용 명단 공개까지요? 기업들이 그 조건을 받아들일지 모르겠습니다."}]}]}, {"id": "diplo", "tag": "외교 균형", "ask": 0, "question": "이웃 나라와의 균형을 어떻게 잡으실 겁니까? 한쪽만 보다가는 반드시 후회합니다.", "options": [{"key": "attack", "style": "강공 반박", "hint": "강경 외교", "say": "균형만 강조하다가 국익을 다 잃은 게 지난 정부였습니다. 저는 국익 기준으로 정면으로 말하겠습니다.", "poll": [2, -3, 1], "score": 0, "react": [{"who": "a", "mood": "serious", "text": "…‘정면’만 말하면 실무가 어찌 됩니까. 후보님, 실무진이 따라갈 수 있겠습니까?"}]}, {"key": "policy", "style": "수치·정책 설득", "hint": "원칙과 실무 병행", "say": "원칙은 흔들림 없이 지키되, 실무 채널은 상시 열겠습니다. 통상·안보·문화 세 축을 분리해서 관리하겠습니다.", "poll": [4, -1, -2], "score": 1, "react": [{"who": "a", "mood": "worried", "text": "…세 축을 나눠서 관리한다는 말은 납득이 됩니다. 다만 인선이 문제겠죠."}]}, {"key": "empathy", "style": "공감·협치 전환", "hint": "초당 협력", "say": "외교는 정권이 바뀌어도 이어집니다. 여야 공동 자문단을 두고 함께 가겠습니다.", "poll": [2, 0, 1], "score": 1, "react": [{"who": "a", "mood": "neutral", "text": "…초당 자문단, 관심 있습니다. 다만 뒷말이 많아지지 않게 해야겠죠."}]}, {"key": "reverse", "style": "역제안·기습 공개", "hint": "역제안·상대 추천인 포함 공동 자문단", "say": "그럼 여야 공동 자문단에 상대 후보의 추천인 두 명을 넣겠습니다. 외교는 대결이 아니라고 실천으로 보이죠.", "poll": [3, -1, 0], "score": 1, "react": [{"who": "a", "mood": "neutral", "text": "…우리 추천인을 자문단에 넣겠다고요? 좋은 제안이지만, 말만 되지 않아야겠죠."}]}]}, {"id": "defense", "tag": "국방·복무", "ask": 1, "question": "징집과 복무 기간, 장병 처우— 국경 앞에 젊은이들이 서 있습니다. 계획은 무엇입니까?", "options": [{"key": "attack", "style": "강공 반박", "hint": "안보 강조", "say": "복무 기간부터 줄이자는 분들이 안보를 뭘로 보는 겁니까? 신병 처우부터 확실히 챙기겠습니다.", "poll": [2, -3, 0], "score": 1, "react": [{"who": "b", "mood": "worried", "text": "…줄이자는 말은 안 했습니다. ‘어떻게’를 물은 겁니다."}]}, {"key": "policy", "style": "수치·정책 설득", "hint": "처우·전력 계획", "say": "복무 기간은 유지하되, 장병 급여를 병장 기준 월 200만 원까지 올리고, 첨단 전력 투자로 부담을 줄이겠습니다.", "poll": [4, -1, -2], "score": 1, "react": [{"who": "b", "mood": "worried", "text": "…급여 인상은 환영합니다. 재원은 어디서 나옵니까?"}]}, {"key": "empathy", "style": "공감·협치 전환", "hint": "장병·가족 포용", "say": "장병 가족들의 이야기를 먼저 들었습니다. 복무 중 고민이 상담 창구로 이어지게 하겠습니다.", "poll": [2, 0, 0], "score": 1, "react": [{"who": "b", "mood": "neutral", "text": "…상담 창구 확대는 좋습니다. 규모가 중요하겠군요."}]}, {"key": "reverse", "style": "역제안·기습 공개", "hint": "역제안·병사 가족 패널 공개 검증", "say": "그럼 처우 계획부터 공개 검증하죠. 병사 가족 대표를 토론장에 모시고 두 후보 계획을 직접 비교받겠습니다.", "poll": [3, -2, 0], "score": 1, "react": [{"who": "b", "mood": "worried", "text": "…병사 가족 앞에서 비교하자고요? 그건 방송 사고가 날 수도 있습니다."}]}]}, {"id": "climate", "tag": "기후·에너지", "ask": 0, "question": "산업도 살려야 하고 환경도 지켜야 합니다. 둘 다 가능하다는 말이 진심입니까?", "options": [{"key": "attack", "style": "강공 반박", "hint": "산업 반격", "say": "환경 얘기만 하다 기업 발목 잡은 게 지난 정부입니다. 현실을 보시죠.", "poll": [2, -3, 1], "score": 0, "react": [{"who": "a", "mood": "serious", "text": "…현실을 무시한 건 후보님이 아니라 지난 정부라는 말씀입니까?"}]}, {"key": "policy", "style": "수치·정책 설득", "hint": "단계적 투자안", "say": "산업별 탄소 감축 로드맵을 업종마다 다르게 짜고, 감축 설비 투자 세액 공제를 3년간 확대하겠습니다.", "poll": [4, -1, -2], "score": 1, "react": [{"who": "a", "mood": "worried", "text": "…업종별 로드맵이라면, 기준과 일정을 공개해 주셔야겠네요."}]}, {"key": "empathy", "style": "공감·협치 전환", "hint": "산업계·시민 함께", "say": "산업계와 시민단체가 같은 원탁에 앉는 거버넌스를 만들겠습니다. 서로의 사정을 먼저 듣겠습니다.", "poll": [2, 0, 1], "score": 1, "react": [{"who": "a", "mood": "neutral", "text": "…원탁은 좋습니다. 다만 결론이 나오는지가 중요하겠죠."}]}, {"key": "reverse", "style": "역제안·기습 공개", "hint": "역제안·감축 목표 수치 동시 제출", "say": "그럼 감축 목표를 양 후보가 숫자로 맞대 보죠. 공개 검증단에 업종별 수치를 오늘 함께 제출하자고 제안합니다.", "poll": [3, -2, 0], "score": 1, "react": [{"who": "a", "mood": "worried", "text": "…오늘 함께 제출하자고요? 후보님 숫자가 더 구체적인지 두고 보겠습니다."}]}]}, {"id": "integrity", "tag": "공직 청렴", "ask": 1, "question": "후보님 주변 인물들 얘기가 벌써 돕니다. 가까운 사람일수록 더 엄격하시겠습니까?", "options": [{"key": "attack", "style": "강공 반박", "hint": "역공 · 지지층 결집", "say": "주변 얘기부터 꺼내는 게, 딱 뭐가 약한지 티 내는 거죠. 저는 제 주변부터 감사받겠습니다.", "poll": [2, -3, 0], "score": 1, "react": [{"who": "b", "mood": "serious", "text": "…티를 내다니요. 유권자는 답을 원합니다. 감사를 어떻게 받으실 겁니까?"}]}, {"key": "policy", "style": "수치·정책 설득", "hint": "제도로 답", "say": "청와대 인사의 청탁·주식 공개 범위를 법으로 넓히고, 가족 명의 계좌까지 등록·공개하겠습니다.", "poll": [4, -1, -2], "score": 1, "react": [{"who": "b", "mood": "worried", "text": "…가족 계좌까지 공개라니, 부담이 크실 텐데도 하시겠습니까?"}]}, {"key": "empathy", "style": "공감·협치 전환", "hint": "스스로 낮추기", "say": "국민이 가장 싫어하는 게 내로남불입니다. 저부터 낮추고, 기준은 법으로 정하겠습니다.", "poll": [3, 0, 0], "score": 1, "react": [{"who": "b", "mood": "neutral", "text": "…‘저부터 낮추겠다’는 말은 기억해 두겠습니다."}]}, {"key": "reverse", "style": "역제안·기습 공개", "hint": "역제안·가족 계좌 공개 서약", "say": "그럼 지금 이 무대에서 서약하죠. 두 후보가 가족 계좌 공개에 함께 서명하자고, 카메라 앞에서 제안합니다.", "poll": [3, -2, 0], "score": 1, "react": [{"who": "b", "mood": "worried", "text": "…카메라 앞에서 서약이라니요? 후보님이 먼저 서류를 내야 할 자리 아닙니까."}]}]}]};
+  var DEBATE = {"candidates": {"left": {"key": "left", "name": "윤성민", "role": "좌파평등당 후보", "tag": "복지·노동"}, "right": {"key": "right", "name": "박태현", "role": "우파자유당 후보", "tag": "성장·안보"}, "center": {"key": "center", "name": "최지영", "role": "중도실용당 후보", "tag": "협치·실용"}, "tech": {"key": "tech", "name": "서재혁", "role": "미래기술당 후보", "tag": "기술·혁신"}, "youth": {"key": "youth", "name": "문하린", "role": "청년개혁당 후보", "tag": "세대교체·투명"}}, "topics": [{"id": "jobs", "tag": "청년 일자리", "ask": 0, "question": "후보님, 청년 일자리가 바닥이라는데 말만 번지르르합니다. 대체 일자리는 어디서 만드실 겁니까?", "options": [{"key": "attack", "style": "강공 반박", "hint": "상대를 정면 공격 · 지지층 결집", "say": "지난 정부가 청년 일자리를 몇 개나 없앴는지부터 답하시죠! 그걸 말씀 안 하시니 답이 없지요.", "poll": [3, -4, 1], "score": 0, "react": [{"who": "a", "mood": "serious", "text": "…지금 숫자 싸움을 하시겠다는 겁니까? 예, 우리 때도 어려웠습니다. 그런데 후보님 계획은 뭡니까?"}]}, {"key": "policy", "style": "수치·정책 설득", "hint": "구체적 계획 제시", "say": "첫해에 청년 고용 기업 세액 공제를 2배로 늘리고, 3년 안에 지역 일자리 10만 개를 만들겠습니다. 숫자로 검증받겠습니다.", "poll": [4, -2, -1], "score": 1, "react": [{"who": "a", "mood": "worried", "text": "…숫자를 달고 나오시니 반박하긴 어렵네요. 다만 재원은 어디서 나옵니까? 그 답도 기다리겠습니다."}]}, {"key": "empathy", "style": "공감·협치 전환", "hint": "부드러운 공감 · 중도층", "say": "취업 준비 중인 청년을 직접 만나 왔습니다. 제 고용 계획은 현장의 절박함에서 출발하겠습니다.", "poll": [2, 0, 0], "score": 1, "react": [{"who": "a", "mood": "neutral", "text": "…현장 이야기는 저도 듣고 싶습니다. 다만 그걸로 일자리가 생기지는 않겠지요."}]}, {"key": "reverse", "style": "역제안·기습 공개", "hint": "역제안·상대 추천 청년 패널 공개", "say": "그럼 자리부터 같이 만듭시다. 다음 주에 상대 후보가 추천한 청년 열 명을 제 고용 계획에 직접 앉히겠습니다. 회의는 공개로 하죠.", "poll": [3, -2, 0], "score": 1, "react": [{"who": "a", "mood": "worried", "text": "…제가 추천한 청년을 계획에 앉히시겠다고요? 말로만 끝내면 더 곤란해집니다."}]}]}, {"id": "welfare_fin", "tag": "복지 재원", "ask": 0, "question": "복지 확대는 좋습니다. 하지만 그 돈은 하늘에서 떨어집니까? 대체 어디서 조달할 겁니까?", "options": [{"key": "attack", "style": "강공 반박", "hint": "상대 공약 공격", "say": "복지 얘기만 하시니 좋은데, 그 돈을 대기업 감세로 만들어 주신 분이 누구였죠? 지금 거기부터 반성하시죠.", "poll": [2, -3, 0], "score": 0, "react": [{"who": "a", "mood": "serious", "text": "…또 과거 얘기입니까? 유권자는 지금 계획을 듣고 싶어 합니다."}]}, {"key": "policy", "style": "수치·정책 설득", "hint": "재원 조달안 제시", "say": "복지 증액은 우선순위를 바꿔 충당합니다. 낭비 지출부터 정리하고, 세수 결손을 줄여 5년 안에 재원을 맞추겠습니다.", "poll": [4, -1, -2], "score": 1, "react": [{"who": "a", "mood": "worried", "text": "낭비 정리만으로 되겠습니까? 계산이 너무 낙관적인데요."}]}, {"key": "empathy", "style": "공감·협치 전환", "hint": "역할 나눔 제안", "say": "현장의 어려움은 지적이 맞습니다. 재원은 초당적으로 맡는 협의체에서 따지자고 제안합니다.", "poll": [1, 1, 0], "score": 0, "react": [{"who": "a", "mood": "smile", "text": "…‘같이 따지자’는 말은 나쁘지 않네요. 다만 결론을 미루는 건 아닌지 지켜보겠습니다."}]}, {"key": "reverse", "style": "역제안·기습 공개", "hint": "역제안·감세 항목 공개 검증", "say": "그럼 재원부터 함께 열어 보죠. 상대 후보가 감세라고 주장한 항목부터 하나씩 국민 앞에서 검증하자고 제안합니다.", "poll": [3, -2, 0], "score": 1, "react": [{"who": "a", "mood": "worried", "text": "…제 감세 항목을 국민 앞에서 검증하자고요? 저는 자신 있는데, 후보님 계획은 나오겠습니까?"}]}]}, {"id": "dereg", "tag": "규제 완화", "ask": 1, "question": "규제를 푼다고 안전 기준까지 풀면 어쩝니까? 기업 편만 드는 것 아니냐는 지적이 있습니다.", "options": [{"key": "attack", "style": "강공 반박", "hint": "정면 반박 · 지지층 결집", "say": "안전 얘기하시는 분들이 정작 산업 현장에선 사람을 잘랐죠. 규제와 안전을 같은 말로 묶지 마시죠.", "poll": [2, -3, 1], "score": 0, "react": [{"who": "b", "mood": "serious", "text": "…사람 얘기까지 나오면 끝이 없습니다. 후보님은 기준을 어떻게 세울 겁니까?"}]}, {"key": "policy", "style": "수치·정책 설득", "hint": "기준 명시", "say": "안전·환경 기준은 오히려 높입니다. 대신 허가 절차는 90일에서 30일로 줄이겠습니다. 기준과 속도는 따로 보겠다는 말입니다.", "poll": [4, -2, -1], "score": 1, "react": [{"who": "b", "mood": "worried", "text": "…숫자로 말하시니 반박하기 어렵군요. 다만 30일 안에 검토가 다 되겠습니까?"}]}, {"key": "empathy", "style": "공감·협치 전환", "hint": "노동·현장 포용", "say": "지적 맞습니다. 기업만 아니라 현장 노동자의 목소리도 함께 듣는 개혁위원회를 만들겠습니다.", "poll": [2, 0, 1], "score": 1, "react": [{"who": "b", "mood": "neutral", "text": "…한 테이블에 앉히자는 말이면, 저도 반대하긴 어렵네요."}]}, {"key": "reverse", "style": "역제안·기습 공개", "hint": "역제안·공동 원안 작성", "say": "좋습니다. 그 안전 기준, 상대 후보가 직접 써 보시죠. 두 주 안에 공동 원안을 만들어 국회에 내겠습니다.", "poll": [3, -2, 1], "score": 1, "react": [{"who": "b", "mood": "worried", "text": "…제가 기준을 쓰라고요? 그건 정부 몫 아닙니까. 그래도 제안은 기억해 두겠습니다."}]}]}, {"id": "pension", "tag": "연금 개혁", "ask": 1, "question": "연금 개혁은 세대 간 약속입니다. 표가 무서워서 미루실 겁니까?", "options": [{"key": "attack", "style": "강공 반박", "hint": "역공 · 선명한 대결", "say": "연금 얘기하시는 분이 지난 10년은 뭘 하셨습니까? 미루는 건 누구였는지부터 말씀하시죠.", "poll": [1, -2, 0], "score": 0, "react": [{"who": "b", "mood": "serious", "text": "…책임 공방으로 갑시다. 그럼 후보님 계획도 그만큼 구체적이어야겠죠."}]}, {"key": "policy", "style": "수치·정책 설득", "hint": "단계적 개혁안", "say": "세대별 부담을 공개하고, 5년 단위로 조정하는 자동 조정 장치를 넣겠습니다. 국민 앞에 숫자를 다 펼치겠습니다.", "poll": [4, -1, -2], "score": 1, "react": [{"who": "b", "mood": "worried", "text": "…자동 조정은 말이 좋지만, 국민이 받아들일지 모르겠네요."}]}, {"key": "empathy", "style": "공감·협치 전환", "hint": "사회적 대화 제안", "say": "청년과 어르신이 함께 앉는 사회적 대화를 시작하겠습니다. 어느 한 세대에만 짐을 지우지 않겠습니다.", "poll": [2, 0, 1], "score": 1, "react": [{"who": "b", "mood": "neutral", "text": "…대화라면 저도 문을 닫을 수는 없습니다. 결과가 중요하겠죠."}]}, {"key": "reverse", "style": "역제안·기습 공개", "hint": "역제안·세대별 부담표 공개 서명", "say": "그럼 표부터 공개하죠. 세대별 부담표를 양 후보가 함께 서명해 유권자에게 제출하자고 제안합니다.", "poll": [3, -2, 0], "score": 1, "react": [{"who": "b", "mood": "worried", "text": "…부담표에 서명하자고요? 숫자가 나오면 유권자 표는커녕 후보들부터 흔들립니다."}]}]}, {"id": "housing", "tag": "주거 안정", "ask": 0, "question": "집값이 5년째 오르는데 대책은 ‘공급’이라는 말뿐입니다. 젊은 부부는 어디서 살라는 겁니까?", "options": [{"key": "attack", "style": "강공 반박", "hint": "상대 정책 공격", "say": "공급 얘기 잘하시는데, 정작 땅 놓고 다투신 건 지난 정부였죠. 아직도 그 말을 하시는 겁니까?", "poll": [3, -4, 1], "score": 0, "react": [{"who": "a", "mood": "serious", "text": "…과거 탓을 하고 계신 동안에도 집값은 오르고 있습니다."}]}, {"key": "policy", "style": "수치·정책 설득", "hint": "구체적 공급 계획", "say": "수도권 신규 택지를 미리 잡아 두고, 청년·신혼 매입 대출을 소득 기준으로 세분화하겠습니다. 숫자는 공개검증에 맡기겠습니다.", "poll": [4, -2, -1], "score": 1, "react": [{"who": "a", "mood": "worried", "text": "…택지를 미리 확보한다는 게 말처럼 쉽지 않을 텐데요."}]}, {"key": "empathy", "style": "공감·협치 전환", "hint": "청년 목소리", "say": "월세 사는 청년들의 이야기를 먼저 들었습니다. 주거 대책은 그 목소리에서 시작하겠습니다.", "poll": [2, 0, 0], "score": 1, "react": [{"who": "a", "mood": "neutral", "text": "…현장의 이야기는 저도 공감합니다. 그래서 계획이 궁금하네요."}]}, {"key": "reverse", "style": "역제안·기습 공개", "hint": "역제안·현장 즉석 공개 검증", "say": "여기 계신 젊은 부부에게 묻죠. 두 후보의 공급 계획 중 어느 쪽이 먼저 지어질지, 오늘 공개 검증하자고 제안합니다.", "poll": [3, -2, 0], "score": 1, "react": [{"who": "a", "mood": "worried", "text": "…현장 즉석 검증이라니. 준비 안 된 질문이 나오면 곤란한데요."}]}]}, {"id": "ai", "tag": "신산업", "ask": 1, "question": "인공지능 산업을 키운다는데, 일자리는 누가 챙깁니까? 대기업만 배 불리는 것 아닙니까?", "options": [{"key": "attack", "style": "강공 반박", "hint": "정면 반박", "say": "신산업을 부정하시면, 그 일자리를 다른 나라에 다 넘겨주시겠다는 겁니까?", "poll": [2, -3, 0], "score": 0, "react": [{"who": "b", "mood": "serious", "text": "…부정하는 게 아닙니다. 후보님이 배분을 말하지 않으시는 거죠."}]}, {"key": "policy", "style": "수치·정책 설득", "hint": "중소기업 연계안", "say": "대기업 혜택은 중소기업 납품·인력 양성 조건과 묶겠습니다. 조건을 못 지키면 혜택을 회수하겠습니다.", "poll": [4, -1, -2], "score": 1, "react": [{"who": "b", "mood": "worried", "text": "…조건부 지원이라면, 기준을 국회에 맡겨야겠군요."}]}, {"key": "empathy", "style": "공감·협치 전환", "hint": "인재 양성 강조", "say": "기술이 아무리 좋아도 사람이 없으면 안 됩니다. 지방 대학과 기업을 잇는 인재 양성부터 시작하겠습니다.", "poll": [2, 0, 1], "score": 1, "react": [{"who": "b", "mood": "neutral", "text": "…인재 얘기는 동의합니다. 지역 대학이 먼저 살아야겠죠."}]}, {"key": "reverse", "style": "역제안·기습 공개", "hint": "역제안·고용 명단 공개 서명", "say": "그럼 조건을 문서로 못 박죠. 지원금을 받은 기업은 고용 명단을 공개하도록, 두 후보 공동 서명을 받겠습니다.", "poll": [3, -2, 0], "score": 1, "react": [{"who": "b", "mood": "worried", "text": "…고용 명단 공개까지요? 기업들이 그 조건을 받아들일지 모르겠습니다."}]}]}, {"id": "diplo", "tag": "외교 균형", "ask": 0, "question": "이웃 나라와의 균형을 어떻게 잡으실 겁니까? 한쪽만 보다가는 반드시 후회합니다.", "options": [{"key": "attack", "style": "강공 반박", "hint": "강경 외교", "say": "균형만 강조하다가 국익을 다 잃은 게 지난 정부였습니다. 저는 국익 기준으로 정면으로 말하겠습니다.", "poll": [2, -3, 1], "score": 0, "react": [{"who": "a", "mood": "serious", "text": "…‘정면’만 말하면 실무가 어찌 됩니까. 후보님, 실무진이 따라갈 수 있겠습니까?"}]}, {"key": "policy", "style": "수치·정책 설득", "hint": "원칙과 실무 병행", "say": "원칙은 흔들림 없이 지키되, 실무 채널은 상시 열겠습니다. 통상·안보·문화 세 축을 분리해서 관리하겠습니다.", "poll": [4, -1, -2], "score": 1, "react": [{"who": "a", "mood": "worried", "text": "…세 축을 나눠서 관리한다는 말은 납득이 됩니다. 다만 인선이 문제겠죠."}]}, {"key": "empathy", "style": "공감·협치 전환", "hint": "초당 협력", "say": "외교는 정권이 바뀌어도 이어집니다. 여야 공동 자문단을 두고 함께 가겠습니다.", "poll": [2, 0, 1], "score": 1, "react": [{"who": "a", "mood": "neutral", "text": "…초당 자문단, 관심 있습니다. 다만 뒷말이 많아지지 않게 해야겠죠."}]}, {"key": "reverse", "style": "역제안·기습 공개", "hint": "역제안·상대 추천인 포함 공동 자문단", "say": "그럼 여야 공동 자문단에 상대 후보의 추천인 두 명을 넣겠습니다. 외교는 대결이 아니라고 실천으로 보이죠.", "poll": [3, -1, 0], "score": 1, "react": [{"who": "a", "mood": "neutral", "text": "…우리 추천인을 자문단에 넣겠다고요? 좋은 제안이지만, 말만 되지 않아야겠죠."}]}]}, {"id": "defense", "tag": "국방·복무", "ask": 1, "question": "징집과 복무 기간, 장병 처우— 국경 앞에 젊은이들이 서 있습니다. 계획은 무엇입니까?", "options": [{"key": "attack", "style": "강공 반박", "hint": "안보 강조", "say": "복무 기간부터 줄이자는 분들이 안보를 뭘로 보는 겁니까? 신병 처우부터 확실히 챙기겠습니다.", "poll": [2, -3, 0], "score": 1, "react": [{"who": "b", "mood": "worried", "text": "…줄이자는 말은 안 했습니다. ‘어떻게’를 물은 겁니다."}]}, {"key": "policy", "style": "수치·정책 설득", "hint": "처우·전력 계획", "say": "복무 기간은 유지하되, 장병 급여를 병장 기준 월 200만 원까지 올리고, 첨단 전력 투자로 부담을 줄이겠습니다.", "poll": [4, -1, -2], "score": 1, "react": [{"who": "b", "mood": "worried", "text": "…급여 인상은 환영합니다. 재원은 어디서 나옵니까?"}]}, {"key": "empathy", "style": "공감·협치 전환", "hint": "장병·가족 포용", "say": "장병 가족들의 이야기를 먼저 들었습니다. 복무 중 고민이 상담 창구로 이어지게 하겠습니다.", "poll": [2, 0, 0], "score": 1, "react": [{"who": "b", "mood": "neutral", "text": "…상담 창구 확대는 좋습니다. 규모가 중요하겠군요."}]}, {"key": "reverse", "style": "역제안·기습 공개", "hint": "역제안·병사 가족 패널 공개 검증", "say": "그럼 처우 계획부터 공개 검증하죠. 병사 가족 대표를 토론장에 모시고 두 후보 계획을 직접 비교받겠습니다.", "poll": [3, -2, 0], "score": 1, "react": [{"who": "b", "mood": "worried", "text": "…병사 가족 앞에서 비교하자고요? 그건 방송 사고가 날 수도 있습니다."}]}]}, {"id": "climate", "tag": "기후·에너지", "ask": 0, "question": "산업도 살려야 하고 환경도 지켜야 합니다. 둘 다 가능하다는 말이 진심입니까?", "options": [{"key": "attack", "style": "강공 반박", "hint": "산업 반격", "say": "환경 얘기만 하다 기업 발목 잡은 게 지난 정부입니다. 현실을 보시죠.", "poll": [2, -3, 1], "score": 0, "react": [{"who": "a", "mood": "serious", "text": "…현실을 무시한 건 후보님이 아니라 지난 정부라는 말씀입니까?"}]}, {"key": "policy", "style": "수치·정책 설득", "hint": "단계적 투자안", "say": "산업별 탄소 감축 로드맵을 업종마다 다르게 짜고, 감축 설비 투자 세액 공제를 3년간 확대하겠습니다.", "poll": [4, -1, -2], "score": 1, "react": [{"who": "a", "mood": "worried", "text": "…업종별 로드맵이라면, 기준과 일정을 공개해 주셔야겠네요."}]}, {"key": "empathy", "style": "공감·협치 전환", "hint": "산업계·시민 함께", "say": "산업계와 시민단체가 같은 원탁에 앉는 거버넌스를 만들겠습니다. 서로의 사정을 먼저 듣겠습니다.", "poll": [2, 0, 1], "score": 1, "react": [{"who": "a", "mood": "neutral", "text": "…원탁은 좋습니다. 다만 결론이 나오는지가 중요하겠죠."}]}, {"key": "reverse", "style": "역제안·기습 공개", "hint": "역제안·감축 목표 수치 동시 제출", "say": "그럼 감축 목표를 양 후보가 숫자로 맞대 보죠. 공개 검증단에 업종별 수치를 오늘 함께 제출하자고 제안합니다.", "poll": [3, -2, 0], "score": 1, "react": [{"who": "a", "mood": "worried", "text": "…오늘 함께 제출하자고요? 후보님 숫자가 더 구체적인지 두고 보겠습니다."}]}]}, {"id": "integrity", "tag": "공직 청렴", "ask": 1, "question": "후보님 주변 인물들 얘기가 벌써 돕니다. 가까운 사람일수록 더 엄격하시겠습니까?", "options": [{"key": "attack", "style": "강공 반박", "hint": "역공 · 지지층 결집", "say": "주변 얘기부터 꺼내는 게, 딱 뭐가 약한지 티 내는 거죠. 저는 제 주변부터 감사받겠습니다.", "poll": [2, -3, 0], "score": 1, "react": [{"who": "b", "mood": "serious", "text": "…티를 내다니요. 유권자는 답을 원합니다. 감사를 어떻게 받으실 겁니까?"}]}, {"key": "policy", "style": "수치·정책 설득", "hint": "제도로 답", "say": "청와대 인사의 청탁·주식 공개 범위를 법으로 넓히고, 가족 명의 계좌까지 등록·공개하겠습니다.", "poll": [4, -1, -2], "score": 1, "react": [{"who": "b", "mood": "worried", "text": "…가족 계좌까지 공개라니, 부담이 크실 텐데도 하시겠습니까?"}]}, {"key": "empathy", "style": "공감·협치 전환", "hint": "스스로 낮추기", "say": "국민이 가장 싫어하는 게 내로남불입니다. 저부터 낮추고, 기준은 법으로 정하겠습니다.", "poll": [3, 0, 0], "score": 1, "react": [{"who": "b", "mood": "neutral", "text": "…‘저부터 낮추겠다’는 말은 기억해 두겠습니다."}]}, {"key": "reverse", "style": "역제안·기습 공개", "hint": "역제안·가족 계좌 공개 서약", "say": "그럼 지금 이 무대에서 서약하죠. 두 후보가 가족 계좌 공개에 함께 서명하자고, 카메라 앞에서 제안합니다.", "poll": [3, -2, 0], "score": 1, "react": [{"who": "b", "mood": "worried", "text": "…카메라 앞에서 서약이라니요? 후보님이 먼저 서류를 내야 할 자리 아닙니까."}]}]}]};
 
   var GUESTBOOK = {"sealText": "제21대 대통령 인장", "sub": "헌화와 묵념을 마쳤습니다. 이제 방명록에 첫 다짐과 서명을 남겨 주세요.", "phrases": ["오직 국민만 바라보겠습니다", "약속을 지키는 한빛의 아침", "분열이 아닌 통합의 5년", "말보다 결과로 보여 드리겠습니다", "작은 목소리도 크게 듣겠습니다", "당신의 오늘을 책임지겠습니다", "공정한 규칙, 모두의 나라", "위기 앞에서도 흔들리지 않겠습니다", "한빛의 내일을 오늘부터 짓겠습니다", "현장에서 답을 찾겠습니다", "가장 약한 곳부터 챙기겠습니다", "숨기지 않고, 회피하지 않겠습니다"]};
 
@@ -3360,7 +3541,7 @@ window.PRESIDENT_DATA = (function () {
 })();
 
 /* ==========================================================================
-   내가 대통령이라면 — 게임 로직 (순수 DOM · 인라인 SVG 배경 · 실사 포트레이트 · Web Audio)
+   오늘부터 대통령 — 게임 로직 (순수 DOM · 인라인 SVG 배경 · 실사 포트레이트 · Web Audio)
    외부 요청 0건 · 캔버스 태그 미사용(순수 DOM·SVG)
    · 드라마형 비주얼 노벨 스토리 엔진 (타자기 대사 · 표정 연출 · 4지선다 · 반응 대사)
    · 진행 중 임기 자동 저장(president_run_v1) + 이어하기
@@ -3381,17 +3562,19 @@ window.PRESIDENT_DATA = (function () {
   var K_LASTRUN = "president_last_run_eps_v1"; /* v9: 직전 판에 나온 사건 — 연속 2판 중복 0건 최후순위 */
   var K_V9MEM = "president_v9_mem_v1"; /* v9: 취임식·유세·토론 직전 판 중복 회피 기억 */
   var K_VOICE = "president_voice_on"; /* v11: 🎙️ 음성 ON/OFF (기본 ON) */
+  var K_RIGSEEN = "president_seen_rig_v1"; /* v13: 최근에 본 개표 밤 변형 ID — 매 판 다른 개표 밤 사건이 뜨도록 회전 */
   var SEEN_MAX = 95; /* v12: 최근 본 에피소드 기억 65 → 95 ( 다음 판 중복 회피 강화 ) */
   var ENDING_IDS = D.ENDINGS.map(function (e) { return e.id; });
   var PARTY_KEYS = Object.keys(D.PARTIES);
-  var BALLOT_PLAN = { A: 39, B: 35, C: 22, X: 4 }; /* 기본값(v4 호환) — 실제 개표는 매 판 랜덤 프리셋으로 생성한다 */
-  /* 매 출마마다 달라지는 개표 결과 프리셋 — 플레이어 당(A)이 항상 1위, 100장 합계 정확히 100장 */
+  /* v13 — 5당 구도(플레이어 당 = A, 경쟁 4당 = B·C·D·E, 무효 = X) · 100장 합계 정확히 100장 */
+  var BALLOT_PLAN = { A: 29, B: 22, C: 20, D: 16, E: 10, X: 3 }; /* 기본값 — 실제 개표는 매 판 랜덤 프리셋으로 생성한다 */
+  /* 매 출마마다 달라지는 개표 결과 프리셋 — 플레이어 당(A)이 항상 1위, 100장 합계 정확히 100장 (5당 + 무효) */
   var VOTE_PRESETS = [
-    { key: "photo", name: "초박빙 신승", tail: "초박빙 접전 끝에 당선이 확정되었습니다.", plan: { A: 37, B: 36, C: 23, X: 4 } },
-    { key: "threeway", name: "3파전 접전", tail: "세 당이 치고받은 3파전 끝에 당선이 확정되었습니다.", plan: { A: 35, B: 33, C: 29, X: 3 } },
-    { key: "steady", name: "안정 승리", tail: "여유 있는 승리로 당선이 확정되었습니다.", plan: { A: 43, B: 32, C: 21, X: 4 } },
-    { key: "landslide", name: "압승", tail: "압도적인 지지 속에 당선이 확정되었습니다.", plan: { A: 51, B: 27, C: 18, X: 4 } },
-    { key: "invalid", name: "무효표 변수", tail: "무효표가 변수가 된 박빙 승부 끝에 당선이 확정되었습니다.", plan: { A: 38, B: 35, C: 22, X: 5 } }
+    { key: "photo", name: "초박빙 신승", tail: "초박빙 접전 끝에 당선이 확정되었습니다.", plan: { A: 26, B: 25, C: 20, D: 17, E: 9, X: 3 } },
+    { key: "threeway", name: "다자 접전", tail: "다섯 당이 치고받은 접전 끝에 당선이 확정되었습니다.", plan: { A: 25, B: 23, C: 22, D: 17, E: 10, X: 3 } },
+    { key: "steady", name: "안정 승리", tail: "여유 있는 승리로 당선이 확정되었습니다.", plan: { A: 29, B: 22, C: 20, D: 16, E: 10, X: 3 } },
+    { key: "landslide", name: "압승", tail: "압도적인 지지 속에 당선이 확정되었습니다.", plan: { A: 34, B: 19, C: 17, D: 15, E: 11, X: 4 } },
+    { key: "invalid", name: "무효표 변수", tail: "무효표가 변수가 된 박빙 승부 끝에 당선이 확정되었습니다.", plan: { A: 26, B: 24, C: 20, D: 16, E: 9, X: 5 } }
   ];
   function votePresetByKey(key) {
     for (var i = 0; i < VOTE_PRESETS.length; i++) if (VOTE_PRESETS[i].key === key) return VOTE_PRESETS[i];
@@ -3553,10 +3736,14 @@ window.PRESIDENT_DATA = (function () {
     pendingRun: null,
     runPlan: null,
     restoring: false,
+    /* v13 — 개표 밤 변형 ID · 자동 이어하기 · 저장 변화 감지 */
+    rigEventId: null,
+    autoResumed: false,
+    lastSavedRunSig: "",
     /* v9 — 유세 · 토론 · 방명록 · 취임식 다변화 */
     campaignBonus: 0,
     rallyRegion: null, rallyChoice: null, rallyPhase: null, rallySpeechKeys: null, rallyGain: 0,
-    debateTopics: null, debateRound: 0, debatePhase: null, debateScore: 0, debatePoll: null, debateChoices: [],
+    debateTopics: null, debateRound: 0, debatePhase: null, debateScore: 0, debatePoll: null, debateChoices: [], debateOpps: null,
     inaugTones: null, inaugChiefIdx: 0, inaugOathIdx: 0, inaugWhisperIdx: 0,
     guestbook: null,
     /* v10 — 내각 지명·국회 청문회 · 국무회의/결재 */
@@ -4305,6 +4492,7 @@ window.PRESIDENT_DATA = (function () {
       debateScore: Number(state.debateScore) || 0,
       debatePoll: state.debatePoll ? JSON.parse(JSON.stringify(state.debatePoll)) : null,
       debateChoices: state.debateChoices || [],
+      debateOpps: Array.isArray(state.debateOpps) ? state.debateOpps.slice() : null,
       inaugTones: state.inaugTones || null,
       inaugChiefIdx: Number(state.inaugChiefIdx) || 0,
       inaugOathIdx: Number(state.inaugOathIdx) || 0,
@@ -4312,15 +4500,40 @@ window.PRESIDENT_DATA = (function () {
       guestbook: state.guestbook ? JSON.parse(JSON.stringify(state.guestbook)) : null,
       cabinet: state.cabinet ? JSON.parse(JSON.stringify(state.cabinet)) : null,
       council: state.council ? JSON.parse(JSON.stringify(state.council)) : null,
+      rigEventId: state.rigEventId || (state.flags && state.flags.rigEventId) || null,
       savedAt: Date.now()
     };
+  }
+  /* 런 서명(저장 시각 제외) — 초기 로드·이탈 저장에서 ‘변경됐을 때만’ 쓰기 위한 비교용 */
+  function runSig(o) {
+    try {
+      var c = {};
+      for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k) && k !== "savedAt") c[k] = o[k];
+      return JSON.stringify(c);
+    } catch (e) { return ""; }
   }
   /* 사용자의 행동(이름 확정·정당 선택·투표 마감·수개표·장면·대사·선택…) 시점에만 저장한다. */
   function saveRun(phase) {
     if (state.restoring) return;
     if (phase) state.runPhase = phase;
     if (!state.runPhase) return;
-    try { storeSet(K_RUN, JSON.stringify(snapshotRun())); } catch (e) {}
+    try {
+      var o = snapshotRun();
+      state.lastSavedRunSig = runSig(o);
+      storeSet(K_RUN, JSON.stringify(o));
+    } catch (e) {}
+  }
+  /* v13 — 앱을 떠나는 순간(pagehide)·백그라운드 진입(visibilitychange)에, 마지막 저장 뒤로 진행이 바뀐 경우에만 마무리 저장한다.
+     초기 로드에서는 절대 쓰지 않는다(로드 시 덮어쓰기 금지 · 타이머 자동 저장 없음). */
+  function flushRunOnLeave() {
+    if (state.restoring || !state.runPhase || !state.nick) return;
+    if (state.view === "ending") return;
+    var o;
+    try { o = snapshotRun(); } catch (e) { return; }
+    var sig = runSig(o);
+    if (!sig || sig === state.lastSavedRunSig) return;
+    state.lastSavedRunSig = sig;
+    try { storeSet(K_RUN, JSON.stringify(o)); } catch (e) {}
   }
   function runValid(r) {
     if (!r || typeof r !== "object") return false;
@@ -4378,28 +4591,62 @@ window.PRESIDENT_DATA = (function () {
     }
     return (r.nick || "후보") + " 대통령" + (pn ? " · " + pn : "") + (detail ? " · " + detail : "");
   }
-  function openResumeModal(r) {
-    $("resumeSummary").textContent = runSummary(r);
+  /* v13 — 저장된 런을 버리지 않고 보정한다: 구버전(v11/v12 이하)에서 빠진 필드는 기본값으로 채우고,
+     사라진 장면 ID·개표 데이터처럼 복원이 어려운 조각만 안전한 앞 단계로 되돌린다. (이름 입력 화면으로 튕기지 않는다) */
+  function normalizeRun(r) {
+    if (!r || typeof r !== "object") return null;
+    var phases = ["party", "rally", "debate", "vote", "count", "result", "camp", "inaug", "guestbook", "cabinet", "council", "chapter", "story", "arrest"];
+    if (phases.indexOf(r.phase) < 0) r.phase = "party";
+    /* 이름: 비었거나 형식이 어긋나면 저장된 이름/기본 이름으로 보정 */
+    var nk = sanitizeNick(r.nick);
+    if (!nk || nickProblem(nk)) {
+      var stored = sanitizeNick(storeGet(K_NICK) || "");
+      if (stored && !nickProblem(stored)) nk = stored;
+      else if (!nk) nk = "한빛민";
+    }
+    r.nick = nk;
+    /* 정당: 없거나 사라졌으면 정당 선택부터 (그 전 진행은 이름·얼굴·배우자 그대로 유지) */
+    if (PARTY_KEYS.indexOf(r.party) < 0) r.party = null;
+    if (r.phase !== "party" && !r.party) r.phase = "party";
+    /* 장: 범위를 벗어나면 1장부터 */
+    var chN = Number(r.chapter);
+    r.chapter = (chN >= 0 && chN < D.CHAPTERS.length) ? chN : 0;
+    /* 스토리: 장면 ID가 없거나(구버전 v6 이하) 사라졌으면 현재 장 첫 장면으로 복원 */
+    if (r.phase === "story" && (typeof r.sceneId !== "string" || !D.SCENES[r.sceneId])) {
+      var list = chapterSceneIds(Number(r.chapter) || 0);
+      if (list.length) {
+        r.sceneId = list[0];
+        r.beatIdx = 0; r.inChoice = false; r.inReaction = false; r.inNews = false; r.chosenIdx = null; r.reactionIdx = 0;
+      } else { r.phase = "chapter"; r.sceneId = null; }
+    }
+    /* v13 — 구버전(3당) 프리셋 계획(3당 + 무효)은 D·E가 없으므로 비우고 5당 프리셋을 새로 뽑게 한다 */
+    if (r.plan && typeof r.plan === "object" && (typeof r.plan.D !== "number" || typeof r.plan.E !== "number")) {
+      r.plan = null; r.planKey = null;
+    }
+    /* 개표: 표본 데이터가 온전하지 않으면 당일투표 마감 화면(봉인 해제 버튼)으로 — 개표를 다시 시작할 수 있다 */
+    if (r.phase === "count" || r.phase === "result") {
+      var cc = r.count || {};
+      var okCount = typeof cc.order === "string" && cc.order.length === TOTAL_BALLOTS && cc.counts && typeof cc.counts === "object";
+      if (!okCount) { r.phase = "vote"; r.voteDone = true; r.count = null; }
+    }
+    return r;
+  }
+  /* v13 — 새 임기(처음부터) 2단계 확인: 진행 중인 임기 요약을 보여 주고 ‘새 임기 시작’을 눌러야 지운다. */
+  function openNewRunModal() {
+    var r = state.pendingRun || normalizeRun(readRun());
+    if ($("newRunSummary")) $("newRunSummary").textContent = (r && runValid(r)) ? runSummary(r) : "지금은 진행 중인 임기가 없어요. 새 임기를 시작하면 후보 이름부터 새로 정합니다.";
     var t = "";
     try {
-      if (r.savedAt) {
-        t = "마지막 저장 · " + new Date(r.savedAt).toLocaleString("ko-KR", { month: "long", day: "numeric", hour: "numeric", minute: "2-digit" });
-      }
+      if (r && r.savedAt) t = "마지막 저장 · " + new Date(r.savedAt).toLocaleString("ko-KR", { month: "long", day: "numeric", hour: "numeric", minute: "2-digit" });
     } catch (e) { t = ""; }
-    $("resumeTime").textContent = t;
-    $("resumeModal").classList.add("open");
+    if ($("newRunTime")) $("newRunTime").textContent = t;
+    $("newRunModal").classList.add("open");
   }
-  function onResumeGo() {
-    var r = state.pendingRun;
-    if (!r) return;
+  function closeNewRunModal() { $("newRunModal").classList.remove("open"); }
+  function onNewRunCancel() { sfxClick(); closeNewRunModal(); }
+  function onNewRunConfirm() {
     sfxClick();
-    $("resumeModal").classList.remove("open");
-    state.pendingRun = null;
-    applyRun(r);
-  }
-  function onResumeNew() {
-    sfxClick();
-    $("resumeModal").classList.remove("open");
+    closeNewRunModal();
     state.pendingRun = null;
     removeRun();
     state.runPhase = null;
@@ -4447,6 +4694,7 @@ window.PRESIDENT_DATA = (function () {
       state.debateScore = Number(r.debateScore) || 0;
       state.debatePoll = r.debatePoll ? JSON.parse(JSON.stringify(r.debatePoll)) : null;
       state.debateChoices = Array.isArray(r.debateChoices) ? r.debateChoices.slice() : [];
+      state.debateOpps = Array.isArray(r.debateOpps) ? r.debateOpps.slice() : null;
       state.inaugTones = Array.isArray(r.inaugTones) ? r.inaugTones.slice() : null;
       state.inaugChiefIdx = Number(r.inaugChiefIdx) || 0;
       state.inaugOathIdx = Number(r.inaugOathIdx) || 0;
@@ -4454,6 +4702,8 @@ window.PRESIDENT_DATA = (function () {
       state.guestbook = r.guestbook && typeof r.guestbook === "object" ? JSON.parse(JSON.stringify(r.guestbook)) : null;
       state.cabinet = r.cabinet && typeof r.cabinet === "object" ? JSON.parse(JSON.stringify(r.cabinet)) : null;
       state.council = r.council && typeof r.council === "object" ? JSON.parse(JSON.stringify(r.council)) : null;
+      state.rigEventId = (typeof r.rigEventId === "string" && campEventById(r.rigEventId)) ? r.rigEventId
+        : ((r.flags && typeof r.flags.rigEventId === "string" && campEventById(r.flags.rigEventId)) ? r.flags.rigEventId : null);
       state.result = r.result || null;
       state.chapter = Number(r.chapter) || 0;
       state.voteDone = !!r.voteDone;
@@ -4480,6 +4730,7 @@ window.PRESIDENT_DATA = (function () {
       }
       if (r.phase === "arrest") { gotoArrest(state.arrestBeat, true); return; }
     } finally { state.restoring = false; }
+    state.lastSavedRunSig = runSig(r);
   }
 
   /* ---------- 후보 이름 (매 도전마다 새로 정한다) ----------
@@ -4709,6 +4960,26 @@ window.PRESIDENT_DATA = (function () {
         '<path d="M51 23l-7 13M51 23l7 13" stroke="#eed08a" stroke-width="1.8" stroke-linecap="round"/>' +
         '<path d="M43 36c1.5 4 4.2 5.4 8 5.4s6.5-1.4 8-5.4z" fill="#eed08a"/>' +
         '<circle cx="32" cy="12" r="3.2" fill="#eed08a"/>' +
+        '</svg>';
+    }
+    if (kind === "tech") {
+      return '<svg viewBox="0 0 64 64" aria-hidden="true">' +
+        '<circle cx="32" cy="32" r="30" fill="#7c3aed"/>' +
+        '<circle cx="32" cy="32" r="25.5" fill="none" stroke="#ddd0ff" stroke-width="1.6" opacity=".75"/>' +
+        '<rect x="20" y="20" width="24" height="24" rx="5" fill="none" stroke="#f6f0ff" stroke-width="3"/>' +
+        '<path d="M32 13v7M32 44v7M13 32h7M44 32h7" stroke="#f6f0ff" stroke-width="3" stroke-linecap="round"/>' +
+        '<path d="M25 39l5-9 4 5 5-9" fill="none" stroke="#ffd76b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<circle cx="32" cy="32" r="2.6" fill="#ffd76b"/>' +
+        '</svg>';
+    }
+    if (kind === "youth") {
+      return '<svg viewBox="0 0 64 64" aria-hidden="true">' +
+        '<circle cx="32" cy="32" r="30" fill="#16a34a"/>' +
+        '<circle cx="32" cy="32" r="25.5" fill="none" stroke="#c9f2d6" stroke-width="1.6" opacity=".75"/>' +
+        '<path d="M32 49V27" stroke="#f4fff8" stroke-width="3.4" stroke-linecap="round"/>' +
+        '<path d="M32 31c-9-1-14-6-15-14 9 1 14 6 15 14z" fill="#eafff0"/>' +
+        '<path d="M32 27c8-2 12-7 12-14-8 2-12 6-12 14z" fill="#ffd76b"/>' +
+        '<path d="M22 49h20" stroke="#ffd76b" stroke-width="3" stroke-linecap="round"/>' +
         '</svg>';
     }
     if (kind === "bridge") {
@@ -5332,8 +5603,9 @@ window.PRESIDENT_DATA = (function () {
     if (ch === "X") return "invalid";
     if (ch === "A") return state.party;
     var r = rivalsOf(state.party);
-    if (ch === "B") return r[0];
-    return r[1]; /* C = 3위 */
+    var i = ch.charCodeAt(0) - 66; /* B→0, C→1, D→2, E→3 (v13 5당 구도) */
+    if (i >= 0 && i < r.length) return r[i];
+    return "invalid";
   }
   function trayBtn(tray) { return $("tray_" + tray); }
   function setTrays(enabled) {
@@ -5451,7 +5723,8 @@ window.PRESIDENT_DATA = (function () {
     var b = trayBtn(tray);
     if (b) { b.classList.remove("flash"); void b.offsetWidth; b.classList.add("flash"); }
     paper.classList.remove("enter", "invalid");
-    paper.classList.add(tray === "invalid" ? "out-x" : (tray === "left" ? "out-l" : (tray === "right" ? "out-r" : "out-x")));
+    var trayPos = PARTY_KEYS.indexOf(tray);
+    paper.classList.add(tray === "invalid" ? "out-x" : (trayPos % 2 === 0 ? "out-l" : "out-r"));
     sfxPaper();
     updateTally(false);
     /* 수개표 매 분류 저장 (빠른 개표 중에는 5장마다) */
@@ -5607,13 +5880,55 @@ window.PRESIDENT_DATA = (function () {
     if (state.flags && state.flags.campChoice) gotoInaug();
     else gotoCamp();
   }
+  /* ---------- v13 — 개표 밤 변형 풀(8종) · 매 판 다른 사건 회전 · 전부 4지선다(가·나·다·라) ---------- */
+  function campEvents() { return (D.CAMP && D.CAMP.events) || []; }
+  function campEventById(id) {
+    var list = campEvents();
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+  function readRigSeen() {
+    try {
+      var o = JSON.parse(storeGet(K_RIGSEEN) || "[]");
+      return Array.isArray(o) ? o.filter(function (x) { return typeof x === "string"; }) : [];
+    } catch (e) { return []; }
+  }
+  function writeRigSeen(ids) {
+    try { storeSet(K_RIGSEEN, JSON.stringify((ids || []).slice(-16))); } catch (e) {}
+  }
+  /* 최근에 본 변형은 피하고, 남은 변형 중에서 무작위로 고른다 → 다 볼 때까지 같은 사건이 다시 나오지 않는다 */
+  function pickRigEvent() {
+    var list = campEvents();
+    if (!list.length) return null;
+    var seen = readRigSeen();
+    var avail = list.filter(function (e) { return seen.indexOf(e.id) < 0; });
+    var pool = avail.length ? avail : list;
+    var pick = pool[Math.floor(Math.random() * pool.length)];
+    var cap = Math.max(1, list.length - 1);
+    var next = seen.filter(function (id) { return id !== pick.id; });
+    next.push(pick.id);
+    if (next.length > cap) next = next.slice(next.length - cap);
+    writeRigSeen(next);
+    return pick;
+  }
+  function ensureCampEvent() {
+    var ev = state.rigEventId ? campEventById(state.rigEventId) : null;
+    if (ev) return ev;
+    ev = pickRigEvent();
+    if (ev) {
+      state.rigEventId = ev.id;
+      if (state.flags) state.flags.rigEventId = ev.id;
+    }
+    return ev;
+  }
   function renderCampChoices() {
     var box = $("campChoices");
     if (!box) return;
-    var C = D.CAMP;
-    var letters = ["가", "나", "다"];
+    var ev = ensureCampEvent();
+    if (!ev) return;
+    var letters = ["가", "나", "다", "라"];
     var html = "";
-    C.choices.forEach(function (c, i) {
+    ev.choices.forEach(function (c, i) {
       var tagCls = c.rigged ? "t-no" : (i === 0 ? "t-win" : "t-neu");
       html += '<button type="button" class="choice vn-choice camp-choice" data-camp="' + c.key + '" style="--i:' + i + '">' +
         '<span class="ch-no">' + letters[i] + '</span>' +
@@ -5628,29 +5943,37 @@ window.PRESIDENT_DATA = (function () {
     });
   }
   function renderCampResult() {
-    var C = D.CAMP;
+    var ev = ensureCampEvent();
     var chosen = null;
-    C.choices.forEach(function (c) { if (c.key === (state.flags && state.flags.campChoice)) chosen = c; });
+    var key = (state.flags && state.flags.campChoice) || state.campChoiceKey || "";
+    if (ev) ev.choices.forEach(function (c) { if (c.key === key) chosen = c; });
     if (!chosen) return;
     $("campChoices").hidden = true;
     $("campChoices").innerHTML = "";
     $("campReact").hidden = false;
     var news = $("campNews");
     if (chosen.rigged) {
+      var nw = (ev && ev.news) || {};
       news.hidden = false;
-      news.innerHTML = "<em>한빛일보 1면</em><b>개표 집계 ‘미세 조정’ 정황… 선관위 “해명 요구”</b><span>익명 제보를 근거로 한 작은 의혹 기사다. 아직 아무도 주목하지 않는다.</span>";
+      news.innerHTML = "<em>" + (nw.logo || "한빛일보 1면") + "</em><b>" + (nw.headline || "개표 집계 ‘미세 조정’ 정황… 한빛선관위 “해명 요구”") + "</b><span>" + (nw.sub || "익명 제보를 근거로 한 작은 의혹 기사다. 아직 아무도 주목하지 않는다.") + "</span>";
     } else {
       news.hidden = true; news.innerHTML = "";
     }
     $("campReactLine").textContent = chosen.react;
   }
   function gotoCamp(restoring) {
-    var C = D.CAMP;
-    if ($("campKicker")) $("campKicker").textContent = C.kicker;
-    if ($("campTitle")) $("campTitle").textContent = C.title;
-    if ($("campWho")) $("campWho").textContent = C.who;
-    if ($("campLine")) $("campLine").textContent = C.line;
-    if ($("campSub")) $("campSub").textContent = C.sub;
+    var C = D.CAMP || {};
+    var ev = ensureCampEvent();
+    state.runPhase = "camp";
+    if (ev) {
+      if ($("campKicker")) $("campKicker").textContent = C.kicker || "개표 밤 · 선거 캠프 상황실";
+      if ($("campTitle")) $("campTitle").textContent = ev.title;
+      if ($("campWho")) $("campWho").textContent = ev.who;
+      if ($("campLine")) $("campLine").textContent = ev.line;
+      if ($("campSub")) $("campSub").textContent = ev.sub || "";
+      var stage = $("campStage");
+      if (stage) stage.setAttribute("data-rig", ev.id);
+    }
     if (!(state.flags && state.flags.campChoice)) {
       $("campChoices").hidden = false;
       $("campReact").hidden = true;
@@ -5666,8 +5989,9 @@ window.PRESIDENT_DATA = (function () {
     if (!restoring) saveRun("camp");
   }
   function chooseCamp(key) {
-    var C = D.CAMP, chosen = null;
-    C.choices.forEach(function (c) { if (c.key === key) chosen = c; });
+    var ev = ensureCampEvent();
+    var chosen = null;
+    if (ev) ev.choices.forEach(function (c) { if (c.key === key) chosen = c; });
     if (!chosen) return;
     if (!state.stats) state.stats = freshStats();
     if (!state.flags) state.flags = {};
@@ -5677,10 +6001,14 @@ window.PRESIDENT_DATA = (function () {
       deltas[st.key] = d;
       state.stats[st.key] = Math.max(0, Math.min(100, state.stats[st.key] + d));
     });
+    state.campChoiceKey = chosen.key;
     state.flags.campChoice = chosen.key;
     state.flags.riggedElection = !!chosen.rigged;
-    state.log.push({ scene: "campsite_night", idx: chosen.key, label: chosen.say, deltas: deltas, flag: { campChoice: chosen.key, riggedElection: !!chosen.rigged } });
+    state.flags.rigEventId = state.rigEventId || null;
+    state.log.push({ scene: "campsite_night", idx: chosen.key, label: chosen.say, deltas: deltas, flag: { campChoice: chosen.key, riggedElection: !!chosen.rigged, rigEventId: state.rigEventId || null } });
     if (chosen.rigged) sfxBad(); else sfxDing();
+    /* v13 — 모든 개표 밤 선택지도 기존 Voice 모듈로 재생(pick_* → react_* AI 성우 / TTS 폴백) */
+    try { Voice.speakChoice({ voiceTag: chosen.voiceTag, reactVoiceTag: chosen.reactVoiceTag, say: chosen.say, react: [] }, null); } catch (e) {}
     renderCampResult();
     saveRun("camp");
   }
@@ -6468,14 +6796,21 @@ window.PRESIDENT_DATA = (function () {
     if (pos > 0) idx = (idx + pos * Math.floor(faces.length / 2)) % faces.length;
     return faces[idx];
   }
+  function debateOppsFor() {
+    var order = oppKeys();
+    var picked = Array.isArray(state.debateOpps) ? state.debateOpps.filter(function (k) { return order.indexOf(k) >= 0; }) : [];
+    if (picked.length < 2) picked = order.slice(0, 2);
+    return picked.slice(0, 2);
+  }
+  function pickDebateOpps() { return shuffled(oppKeys()).slice(0, 2); }
   function debateCand(side) {
     if (side === "me") {
       var f = currentFace();
       var p = state.party && D.PARTIES[state.party];
       return { key: "me", name: state.nick || "후보", role: p ? p.name : "후보", tag: (p && p.tone) || "", img: f.img };
     }
-    var order = oppKeys();
-    var k = side === "b" ? order[1] : order[0];
+    var opps = debateOppsFor();
+    var k = side === "b" ? opps[1] : opps[0];
     var c = (D.DEBATE && D.DEBATE.candidates && D.DEBATE.candidates[k]) || {};
     var face = faceById(oppFaceId(k)) || faceById(D.DEFAULT_FACE) || (D.PRES_FACES || [])[0];
     return { key: k, name: c.name || k, role: c.role || "", tag: c.tag || "", img: face.img };
@@ -6504,6 +6839,7 @@ window.PRESIDENT_DATA = (function () {
       state.debateRound = 0; state.debatePhase = "question"; state.debateScore = 0;
       state.debatePoll = { me: 34, a: 33, b: 33 };
       state.debateChoices = [];
+      state.debateOpps = pickDebateOpps(); /* v13 — 4명의 경쟁 후보 중 2명이 토론 무대에 올라온다 */
       writeV9Mem({ debateTopics: pickPool });
     }
     renderDebatePodiums();
@@ -8245,8 +8581,8 @@ window.PRESIDENT_DATA = (function () {
     var constBonus = Math.max(0, Math.min(60, Number(state.constitution) || 0));
     var pct = state.result ? state.result.pct : 40;
     var diff = state.result ? state.result.diff : 0;
-    /* 3당 구도(표본 100장)에서는 당선 득표율이 35~51% 사이이므로 60점 만점으로 환산·상한한다. */
-    var election = Math.min(60, Math.round(pct * 1.5));
+    /* v13 — 5당 구도(표본 100장)에서는 당선 득표율이 25~34% 사이이므로 60점 만점으로 환산·상한한다. */
+    var election = Math.min(60, Math.round(pct * 2.2));
     var total = base + balance + constBonus + election;
     var grade = total >= D.SCORE.sMin ? "S" : total >= D.SCORE.aMin ? "A" : total >= D.SCORE.bMin ? "B" : total >= D.SCORE.cMin ? "C" : "D";
     var eid = pickEnding();
@@ -8476,10 +8812,11 @@ window.PRESIDENT_DATA = (function () {
     /* v9 — 새 임기 초기화 */
     state.campaignBonus = 0;
     state.rallyRegion = null; state.rallyChoice = null; state.rallyPhase = null; state.rallySpeechKeys = null; state.rallyGain = 0;
-    state.debateTopics = null; state.debateRound = 0; state.debatePhase = null; state.debateScore = 0; state.debatePoll = null; state.debateChoices = [];
+    state.debateTopics = null; state.debateRound = 0; state.debatePhase = null; state.debateScore = 0; state.debatePoll = null; state.debateChoices = []; state.debateOpps = null;
     state.inaugTones = null; state.inaugChiefIdx = 0; state.inaugOathIdx = 0; state.inaugWhisperIdx = 0;
     state.guestbook = null; state.gbChips = null;
     state.cabinet = null; state.council = null;
+    state.rigEventId = null; state.campChoiceKey = null;
     cbUi.pmPick = null; cbUi.pmDocs = {}; cbUi.pickMk = null; cbUi.pickDocs = {};
     cbStopVoteTimer();
     var ccStageReset = $("ccStage"); if (ccStageReset) ccStageReset.classList.remove("cut-gavel");
@@ -8532,8 +8869,9 @@ window.PRESIDENT_DATA = (function () {
     $("nickInput").addEventListener("input", function () { $("nickError").textContent = ""; });
     $("nickInput").addEventListener("compositionend", function () { $("nickError").textContent = ""; });
 
-    $("resumeGo").addEventListener("click", onResumeGo);
-    $("resumeNew").addEventListener("click", onResumeNew);
+    if ($("newRunGo")) $("newRunGo").addEventListener("click", onNewRunConfirm);
+    if ($("newRunCancel")) $("newRunCancel").addEventListener("click", onNewRunCancel);
+    if ($("newRunBtn")) $("newRunBtn").addEventListener("click", function () { sfxClick(); closeModal("howModal"); openNewRunModal(); });
 
     $("howBtn").addEventListener("click", function () { sfxClick(); updateSoundUI(); openModal("howModal"); });
     $("bookBtn").addEventListener("click", function () { sfxClick(); renderBook(); openModal("bookModal"); });
@@ -8553,7 +8891,7 @@ window.PRESIDENT_DATA = (function () {
     var modals = document.querySelectorAll(".modal");
     for (var m = 0; m < modals.length; m++) {
       modals[m].addEventListener("click", function (e) {
-        if (e.target === this && this.id !== "nickModal" && this.id !== "resumeModal") this.classList.remove("open");
+        if (e.target === this && this.id !== "nickModal" && this.id !== "newRunModal") this.classList.remove("open");
       });
     }
 
@@ -8729,11 +9067,21 @@ window.PRESIDENT_DATA = (function () {
     updateSoundUI();
     if (typeof Voice !== "undefined" && Voice) Voice.init();
     renderBook();
-    /* 진행 중 임기가 있으면 이어하기 카드를 먼저 보여 준다 (load 시점에 저장 쓰기 금지) */
-    var run = readRun();
+    /* v13 — 앱을 떠나는 순간/백그라운드 진입 시 ‘변경된 진행이 있을 때만’ 마무리 저장 (초기 로드에서는 쓰지 않는다) */
+    if (typeof window !== "undefined" && window.addEventListener) {
+      window.addEventListener("pagehide", flushRunOnLeave);
+      window.addEventListener("beforeunload", flushRunOnLeave);
+    }
+    if (typeof document !== "undefined" && document.addEventListener) {
+      document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") flushRunOnLeave(); });
+    }
+    /* v13 — 진행 중인 임기가 있으면 모달로 막지 않고 곧바로 하던 화면·장면·대사 단계로 자동 이어하기 */
+    var run = normalizeRun(readRun());
     if (run && runValid(run)) {
-      state.pendingRun = run;
-      openResumeModal(run);
+      state.pendingRun = null;
+      state.autoResumed = true;
+      applyRun(run);
+      try { toast("▶ 이어서 진행 중 — " + (run.phase === "story" ? "하던 장면부터 계속합니다" : "하던 곳부터 계속합니다"), 2600); } catch (e) {}
       return;
     }
     /* 첫 진입과 임기 종료 후: 후보 이름 입력 → 확정 → 정당 선택.
@@ -8830,14 +9178,35 @@ window.PRESIDENT_DATA = (function () {
         bgNodes: b ? b.querySelectorAll("svg").length : 0
       } : null;
     },
-    getSeenMax: function () { return SEEN_MAX; }
+    getSeenMax: function () { return SEEN_MAX; },
+    /* v13 — 검증용 읽기 전용 노출 (자동 이어하기 · 개표 밤 변형) */
+    getResume: function () {
+      return {
+        autoResumed: !!state.autoResumed,
+        phase: state.runPhase || "",
+        view: state.view || "",
+        modalOpen: !!document.querySelector(".modal.open"),
+        toast: $("toast") ? String($("toast").textContent || "") : "",
+        rigEventId: state.rigEventId || null
+      };
+    },
+    getCampEvent: function () {
+      var ev = ensureCampEvent();
+      if (!ev) return null;
+      return {
+        id: ev.id, title: ev.title, who: ev.who, line: ev.line, sub: ev.sub,
+        choices: ev.choices.map(function (c) { return { key: c.key, rigged: !!c.rigged, tag: c.tag, hint: c.hint, say: c.say, react: c.react, voiceTag: c.voiceTag || "", reactVoiceTag: c.reactVoiceTag || "" }; })
+      };
+    },
+    getRigSeen: function () { return readRigSeen(); },
+    getCampPool: function () { return campEvents().map(function (e) { return e.id; }); }
   };
 
   init();
 })();
 
 /* ==========================================================================
-   내가 대통령이라면 웹 PWA 전용 — 실시간 국정 점수 랭킹 (Firebase RTDB REST)
+   오늘부터 대통령 웹 PWA 전용 — 실시간 국정 점수 랭킹 (Firebase RTDB REST)
    - 오직 /president_leaderboard 노드만 읽고 쓴다 (omok · sichuan 노드 무변경)
    ========================================================================== */
 (function () {
@@ -9079,7 +9448,7 @@ window.PRESIDENT_DATA = (function () {
 })();
 
 
-/* PWA: 내가 대통령이라면 단독 서비스 워커 — GitHub Pages(https)에서만 등록한다.
+/* PWA: 오늘부터 대통령 단독 서비스 워커 — GitHub Pages(https)에서만 등록한다.
    피클 미니앱 내부에서는 serviceWorker 등록을 조용히 건너뛰어 오류가 나지 않는다. */
 (() => {
   try {
