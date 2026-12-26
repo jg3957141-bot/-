@@ -6731,7 +6731,9 @@ window.PRESIDENT_DATA = (function () {
     if (!rushed && !cond) state.flags.cabinetClean = "yes";
     else state.flags.cabinetClean = "no";
     sfxFanfare();
-    renderCb(); saveRun("cabinet");
+    renderCb();
+    playStamp("임명"); /* 21석 내각 임명장 수여 도장 모션 */
+    saveRun("cabinet");
   }
   function cbAllMembers() {
     var cb = state.cabinet; var out = [];
