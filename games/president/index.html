@@ -2191,6 +2191,98 @@ html, body, #app, #stage{ overscroll-behavior: contain; overscroll-behavior-x: n
   .imp-ticker i, .imp-bg .im-candle, .imp-caret{ animation:none !important; }
 }
 
+/* ==========================================================================
+   v15 — ① 스토리 대화창 절단 근본 해결 (390×680 웹뷰 실높이 · 자연 세로 흐름 + 페이지 스크롤)
+          ② 말하는 인물 움직임·립싱크 (추가 파일 0 · CSS + 인라인 SVG)
+          ③ 4번째 선택지 배지 색(t-alt)
+   ========================================================================== */
+/* ① 고정 높이+overflow:hidden 대신 내용만큼 자라고, 넘치면 페이지가 스크롤된다 */
+body[data-view="story"] #app{ height:auto; min-height:100dvh; overflow:visible; }
+body[data-view="story"] #stage{ overflow:visible; }
+body[data-view="story"] .view{ min-height:0; }
+body[data-view="story"] .vn-scene{ flex:1 1 auto; }
+body[data-view="story"] .vn-stage{ flex:1 1 auto; min-height:0; overflow:hidden; }
+@media (min-width:700px){
+  body[data-view="story"] #app{ height:auto; min-height:calc(100dvh - 52px); }
+}
+/* 선택지가 떠도 인물·제목 영역을 가리지 않는다: 인물 영역 최소 96px 확보 → 제목 → 대화창 → 4지선다 순서 */
+body[data-view="story"] .vn-stage:not(.choosing) .vn-actor-wrap{ flex:1 1 0; min-height:0; }
+.vn-stage.choosing .vn-actor-wrap{ flex:0 0 auto; height:96px; min-height:96px; padding-top:2px; }
+.vn-stage.choosing .vn-actor{ height:96px; }
+.vn-stage.choosing .vn-dialog{ min-height:0; padding:7px 44px 9px 10px; }
+.vn-stage.choosing .vn-dialog .vn-line{ min-height:0; }
+.vn-stage.choosing .vn-foot{ gap:5px; padding:0 8px 8px; }
+.vn-stage.choosing .vn-choices{ gap:5px; }
+.vn-stage.choosing .vn-choice{ padding:5px 8px; min-height:44px; box-shadow:0 2px 0 rgba(48,34,10,.4), 0 4px 12px rgba(0,0,0,.24); }
+.vn-stage.choosing .vn-choice .ch-say{ font-size:12.4px; line-height:1.38; }
+.vn-stage.choosing .vn-choice .ch-tag{ font-size:9.5px; padding:1px 5px; }
+.vn-stage.choosing .vn-choice .ch-hint{ font-size:9.5px; padding:1px 6px; }
+@media (max-width:420px){
+  .vn-stage.choosing .vn-choice{ padding:5px 7px; min-height:42px; }
+  .vn-stage.choosing .vn-choice .ch-say{ font-size:12px; line-height:1.36; }
+}
+
+/* ③ 4번째 선택지(라) 배지 색 — 취임식 4지선다 등 */
+.ch-tag.t-alt{ color:#0f6e7d; }
+
+/* ② 말하는 인물 연출 — 발화 중에만 .is-speaking (움직임 · 금색 링 · 립싱크 배지) */
+@keyframes talkBob{
+  0%,100%{ transform:translateY(0) scale(1.03) rotate(0deg); }
+  22%{ transform:translateY(-3px) scale(1.045) rotate(-.9deg); }
+  48%{ transform:translateY(1px) scale(1.03) rotate(.8deg); }
+  74%{ transform:translateY(-2px) scale(1.045) rotate(-.5deg); }
+}
+.vn-actor.is-speaking{ animation:talkBob .62s ease-in-out infinite; transform-origin:50% 100%; will-change:transform; }
+.vn-actor.is-speaking .vn-frame{
+  border-color:#ffd76b !important;
+  box-shadow:0 12px 30px rgba(4,8,20,.55), 0 0 0 3px rgba(255,215,107,.55), 0 0 34px rgba(255,196,92,.62) !important;
+}
+.imp-portrait.is-speaking, .arrest-portrait.is-speaking, .rp-frame.is-speaking, .dq-pic.is-speaking,
+.debate-pod.is-speaking .pod-screen{
+  animation:talkBob .62s ease-in-out infinite; transform-origin:50% 100%;
+  border-color:#ffd76b !important;
+  box-shadow:0 0 0 3px rgba(255,215,107,.5), 0 0 22px rgba(255,196,92,.5) !important;
+}
+.debate-pod.is-listening .pod-screen{ opacity:.72; filter:saturate(.85); transition:opacity .2s ease, filter .2s ease; }
+
+.talk-mouth{
+  display:none; position:absolute; right:-8px; bottom:-8px; z-index:7; pointer-events:none;
+  width:82px; height:30px; padding:4px 7px; border-radius:99px;
+  background:rgba(13,21,40,.94); border:1.5px solid rgba(255,215,107,.9);
+  box-shadow:0 4px 12px rgba(0,0,0,.5), 0 0 14px rgba(255,196,92,.35);
+}
+.vn-actor.is-speaking .talk-mouth{ display:block; }
+.talk-mouth svg{ width:100%; height:100%; display:block; overflow:visible; }
+.talk-mouth .tm-mouth{ fill:#ffd76b; transform-box:fill-box; transform-origin:center; animation:tmMouth .34s ease-in-out infinite; }
+@keyframes tmMouth{
+  0%,100%{ transform:scale(.9,.3); }
+  35%{ transform:scale(1.08,1.05); }
+  70%{ transform:scale(.96,.58); }
+}
+.talk-mouth .tm-bar{ fill:#ffe9b0; transform-box:fill-box; transform-origin:center bottom; animation:tmBar .56s ease-in-out infinite; }
+.talk-mouth .b1{ animation-delay:-.22s; } .talk-mouth .b2{ animation-delay:-.08s; } .talk-mouth .b3{ animation-delay:-.36s; }
+.talk-mouth .b4{ animation-delay:-.14s; } .talk-mouth .b5{ animation-delay:-.28s; }
+@keyframes tmBar{ 0%,100%{ transform:scaleY(.28); opacity:.55; } 50%{ transform:scaleY(1); opacity:1; } }
+@media (prefers-reduced-motion: reduce){
+  .vn-actor.is-speaking, .imp-portrait.is-speaking, .arrest-portrait.is-speaking, .rp-frame.is-speaking,
+  .dq-pic.is-speaking, .debate-pod.is-speaking .pod-screen{ animation:none !important; }
+  .talk-mouth .tm-mouth, .talk-mouth .tm-bar{ animation:none !important; }
+}
+
+/* v15 — 취임식 2단계(4지선다): 390×680에서도 가·나·다·라 4개가 스크롤 없이 보이도록 무대 높이·간격 컴팩트 */
+body[data-view="inaug"] #ceremony[data-cer-step="2"] .cer-stage{ height:clamp(168px, 25vh, 248px); }
+body[data-view="inaug"] #ceremony[data-cer-step="2"] .cer-ui{ gap:5px; padding:7px 11px calc(10px + env(safe-area-inset-bottom)); }
+body[data-view="inaug"] #ceremony[data-cer-step="2"] .cer-step{ gap:5px; }
+body[data-view="inaug"] #ceremony[data-cer-step="2"] .cer-bubble{ padding:5px 8px; }
+body[data-view="inaug"] #ceremony[data-cer-step="2"] .cer-choices{ gap:5px; }
+body[data-view="inaug"] #ceremony[data-cer-step="2"] .cer-choice{ padding:5px 8px; min-height:44px; }
+body[data-view="inaug"] #ceremony[data-cer-step="2"] .cer-choice .ch-say{ font-size:12.3px; line-height:1.4; }
+
+/* v15 — 취임식 3단계(임기 명패): 390×680에서도 당선 기록·방명록 버튼까지 스크롤 없이 보이도록 컴팩트 */
+body[data-view="inaug"] #ceremony[data-cer-step="3"] .cer-stage{ height:clamp(186px, 29vh, 280px); }
+body[data-view="inaug"] #ceremony[data-cer-step="3"] .cer-ui{ gap:5px; padding:7px 11px calc(10px + env(safe-area-inset-bottom)); }
+body[data-view="inaug"] #ceremony[data-cer-step="3"] .cer-step{ gap:5px; }
+
 /* 웹 PWA 전용 보강 */
 .end-rank-wrap{ display:flex; flex-direction:column; gap:8px; margin-top:2px; }
 .end-rank-wrap .rank-my{ margin-top:0; background:#f6eeda; border:1px solid #dcccab; border-radius:12px; padding:8px 10px; }
@@ -2644,7 +2736,7 @@ html, body, #app, #stage{ overscroll-behavior: contain; overscroll-behavior-x: n
             <button id="oathBtn" class="btn gold big cer-cta" type="button">✋ 오른손 들고 선서하기</button>
           </div>
 
-          <!-- Step 2 — 영부인 귓속말 & 취임사 첫 마디 3지선다 -->
+          <!-- Step 2 — 영부인 귓속말 & 취임사 첫 마디 4지선다 -->
           <div class="cer-step" id="cerStep2" hidden>
             <div class="cer-bubble lady">
               <span class="cb-avatar"><img id="cerLadyAvatar" src="portraits/firstlady.jpg" alt=""></span>
@@ -2938,17 +3030,29 @@ html, body, #app, #stage{ overscroll-behavior: contain; overscroll-behavior-x: n
             <div class="vn-actor" id="vnActor" data-who="chief" data-mood="neutral">
               <div class="vn-frame" id="portrait"></div>
               <span class="vn-mood-chip" id="vnMoodChip" hidden></span>
+              <!-- v15 — 말하는 인물 립싱크·음파 배지 (음성 재생 구간에만 · 추가 파일 0) -->
+              <span class="talk-mouth" id="talkMouth" aria-hidden="true">
+                <svg viewBox="0 0 60 24" aria-hidden="true">
+                  <ellipse class="tm-mouth" cx="12" cy="12" rx="8" ry="7"/>
+                  <rect class="tm-bar b1" x="25" y="4" width="3.6" height="16" rx="1.8"/>
+                  <rect class="tm-bar b2" x="31.4" y="4" width="3.6" height="16" rx="1.8"/>
+                  <rect class="tm-bar b3" x="37.8" y="4" width="3.6" height="16" rx="1.8"/>
+                  <rect class="tm-bar b4" x="44.2" y="4" width="3.6" height="16" rx="1.8"/>
+                  <rect class="tm-bar b5" x="50.6" y="4" width="3.6" height="16" rx="1.8"/>
+                </svg>
+              </span>
             </div>
           </div>
           <div class="vn-foot">
             <div class="vn-scene-title" id="sceneTitle"></div>
             <div class="delta-row" id="deltaRow" hidden></div>
-            <div class="vn-choices" id="choices" hidden></div>
+            <!-- v15 — 대화창(내 한마디·상대 대사)을 선택지 위에 두어 절대 가리지 않는다: 제목 → 대화창 → 4지선다 -->
             <div class="vn-dialog" id="dialog" role="button" tabindex="0" aria-label="대화창 — 탭해서 다음 대사">
               <div class="vn-nameplate"><b id="speakerName"></b><span id="speakerRole"></span><span class="vn-mood-inline" id="vnMoodInline"></span><span class="vn-wave" id="vnWave" aria-hidden="true" hidden><i></i><i></i><i></i><i></i></span><button id="vnReplayBtn" class="vn-replay" type="button" aria-label="현재 대사 다시 듣기" title="다시 듣기">🔊</button></div>
               <p class="vn-line" id="vnLine"></p>
               <span class="vn-next" id="vnNext" hidden>▼</span>
             </div>
+            <div class="vn-choices" id="choices" hidden></div>
             <div class="advisor" id="advisor" hidden></div>
           </div>
           <div class="vn-news" id="newsCard" hidden>
@@ -3086,7 +3190,7 @@ html, body, #app, #stage{ overscroll-behavior: contain; overscroll-behavior-x: n
       <div class="how-steps">
         <div class="how-step"><span class="how-no">1</span><div><b>거리 유세 · TV 토론회</b><p>정당을 고르면 6개 권역 중 유세지를 골라 <b>유세 연설 4지선다</b>를 고르고, 이어서 <b>5당 중 2명의 경쟁 후보와 붙는 TV 후보자 토론회</b>에서 2라운드 <b>4지선다</b> 공방을 벌입니다. 유세와 토론 성적이 초기 여론과 개표 판세에 반영돼요.</p></div></div>
         <div class="how-step"><span class="how-no">2</span><div><b>당일투표 · 수개표</b><p>아침 6시부터 저녁 6시까지 투표함이 차오른 뒤, 대표 표본 100장(1장 ≈ 44.1만 표 환산)을 한 장씩 펼쳐 5개 정당·무효표 트레이로 직접 분류합니다.</p></div></div>
-        <div class="how-step"><span class="how-no">3</span><div><b>취임식 · 현충원 방명록</b><p>매 판 다른 비서실장 멘트와 취임 선서 → 배우자의 귓속말과 <b>취임사 첫 마디</b> 3지선다 → 임기 명패 → <b>한빛 국립현충원 방명록</b>에 첫 다짐을 쓰고 <b>손가락으로 직접 서명</b>(또는 이름 자동 서명)하면 붉은 대통령 인장이 찍힙니다. 첫날 방명록은 퇴임식에서 다시 돌아옵니다.</p></div></div>
+        <div class="how-step"><span class="how-no">3</span><div><b>취임식 · 현충원 방명록</b><p>매 판 다른 비서실장 멘트와 취임 선서 → 배우자의 귓속말과 <b>취임사 첫 마디</b> 4지선다(가·나·다·라) → 임기 명패 → <b>한빛 국립현충원 방명록</b>에 첫 다짐을 쓰고 <b>손가락으로 직접 서명</b>(또는 이름 자동 서명)하면 붉은 대통령 인장이 찍힙니다. 첫날 방명록은 퇴임식에서 다시 돌아옵니다.</p></div></div>
         <div class="how-step"><span class="how-no">4</span><div><b>내각 21석 · 국회 청문회 · 국무회의</b><p>국무총리 3인 중 지명 → <b>국회 본회의 표결 태도 4지선다</b>(부결 시 재지명) → <b>20부처 장관 내각 편성 보드</b> → 국회 일괄 청문회(쟁점 장관 2명은 <b>강행 / 조건부 / 지명 철회 / 청문 재개</b> 4지선다) → <b>국무회의 원탁</b>에서 안건 2건을 <b>4지선다</b>로 의결하고 <b>의사봉 탕탕</b> → <b>제1호 결재 서명</b>까지!</p></div></div>
         <div class="how-step"><span class="how-no">5</span><div><b>드라마형 5장 스토리 — 매 판 새 사건 (정규 78편)</b><p>취임 첫 100일부터 마지막 해까지, 매 판 다른 사건 12~15개 장면이 랜덤으로 펼쳐집니다. 대화창을 탭해 대사를 넘기고, 대통령의 실제 대사 <b>네 가지(가·나·다·라)</b> 중에서 고르세요. 선택마다 무대가 움직이고, 앞 선택은 나중에 부메랑으로 되돌아옵니다!</p></div></div>
       </div>
@@ -3633,7 +3737,7 @@ window.PRESIDENT_DATA = (function () {
     stamp: "구속"
   };
 
-  /* 시네마틱 취임식 3단계 — 선서 → 영부인 귓속말·취임사 첫 마디 3지선다 → 임기 명패 */
+  /* 시네마틱 취임식 3단계 — 선서 → 영부인 귓속말·취임사 첫 마디 4지선다(v15) → 임기 명패 */
   var INAUG = {
     chiefLine: "국민 여러분, 제21대 한빛 공화국 {name} 대통령의 취임 선서가 있겠습니다.",
     oath: "나는 헌법을 준수하고 국가를 보위하며, 국민의 자유와 복리의 증진에 노력하여 대통령으로서의 직책을 성실히 수행할 것을 국민 앞에 엄숙히 선서합니다.",
@@ -3687,8 +3791,8 @@ window.PRESIDENT_DATA = (function () {
   /* v10 — 내각 지명 · 국회 청문회 (국무총리 1 + 20부처 장관 = 21석 · 100% 가상) */
   var CABINET = {"pm": {"title": "국무총리", "pool": [{"id": "pm1", "name": "한지혁", "strength": "3선 의원 · 여야 협치형", "risk": 0, "asset": "재산 14억 2천만 원 · 아파트 1채·예금 5억", "tax": "체납 0원 · 10년 연속 완납", "career": "한빛대 행정학과 → 중앙행정기관 기획조정실장 → 3선 국회의원", "remark": "“협치는 비굴함이 아니라 국민의 시간을 아끼는 일이다.”", "report": "채택 — 자료 제출 완비 · 적격", "g": "m"}, {"id": "pm2", "name": "백서윤", "strength": "경제관료 출신 · 추진력", "risk": 2, "riskTag": "전 직장 특혜 채용 논란", "asset": "재산 27억 8천만 원 · 상가 1채·주식 3억", "tax": "체납 0원", "career": "재정기획관 → 경제수석실 정책비서관 → 한빛발전연구원장", "remark": "“돌다리도 두드리되, 문은 열려 있으면 밀고 나가야 한다.”", "q": "후보자님, 예전에 몸담으신 연구원에서 친인척이 특혜 채용됐다는 얘기가 나옵니다. “절차대로” 하셨다는데, 그 절차가 누구를 위한 절차였는지 소상히 말씀해 주시겠습니까?", "report": "보류 — 기한 내 미송부", "g": "f"}, {"id": "pm3", "name": "권태산", "strength": "대기업 CEO 출신 · 결단력", "risk": 3, "riskTag": "자녀 병역·회사 사익 편취 의혹", "asset": "재산 78억 원 · 주식 55억", "tax": "체납 0원", "career": "한빛중공업 대표이사 → 국립대 이사장 → 국가경쟁력위원회 위원장", "remark": "“위기는 결단하는 사람에게 주어지는 기회다.”", "q": "후보자님, 아드님 병역 면제 경위와 재직 중 계열사 일감 몰아주기 의혹이 국민적 의혹으로 남아 있습니다. 오늘 이 자리에서 해명 한 번 제대로 해 보시겠습니까?", "report": "부적격 — 해명 미흡 · 자료 제출 거부", "g": "m"}], "reserve": {"id": "pmr", "name": "신하람", "strength": "공익법률가 · 청렴·소통형", "risk": 0, "asset": "재산 9억 6천만 원 · 아파트 1채", "tax": "체납 0원", "career": "한빛법률구조공단 이사장 → 국민권익위 비상임위원", "remark": "“권력 가까이 갈수록 절차를 더 꼼꼼히 밟겠습니다.”", "report": "채택 — 예비 후보 · 적격", "g": "f"}, "attitudes": [{"key": "defend", "label": "정면 해명 지시", "hint": "후보자를 앞세워 의혹에 정면 반박 · 지지층 결집", "eff": {"app": 1, "par": -1, "eco": 0, "sec": 0}, "tag": "정면"}, {"key": "outreach", "label": "여야 협치 설득", "hint": "야당 원내 지도부를 직접 설득 · 중도 확장", "eff": {"app": 0, "par": 1, "eco": 0, "sec": 0}, "tag": "협치"}, {"key": "open", "label": "자료 전면 공개", "hint": "모든 의혹 자료를 국회에 전면 제출 · 신뢰 회복", "eff": {"app": 2, "par": 2, "eco": 0, "sec": 0}, "tag": "공개"}, {"key": "appeal", "label": "대국민 직접 호소 (공개 담화)", "hint": "국민에게 직접 호소 · 여론 ▲ · 야당 반발", "tag": "호소", "eff": {"app": 2, "par": -1, "eco": 0, "sec": 0}}]}, "ministries": [{"key": "fin", "name": "경제부총리 겸 재정경제부 장관", "short": "재정경제부", "icon": "💰", "domain": "재정·세제·경제", "cands": [{"name": "강도윤", "strength": "재정 실무 15년 · 숫자형", "risk": "clean", "riskTag": "흠결 없음", "asset": "재산 18억 4천만 원 · 아파트 1채·예금 6억", "tax": "체납 0원 · 5년 연속 완납", "career": "재정기획관 3년 → 재정정책국장 2년 → 한빛대 초빙교수", "remark": "“숫자는 정직하다. 국민의 세금일수록 더 그렇다.”", "id": "fin1", "g": "m", "report": "채택 — 적격"}, {"name": "오세라", "strength": "감세·투자 유치 스타", "risk": "minor", "riskTag": "주식 신고 지연 논란", "asset": "재산 41억 원 · 주식 12억(신고 두 달 지연)", "tax": "체납 0원", "career": "투자은행 애널리스트 → 경제수석실 행정관 → 벤처 투자사 대표", "remark": "“시장이 웃어야 일자리가 생긴다.”", "q": "후보자님, 주식 보유 신고가 두 달이나 늦었더군요. 국민 세금으로 일하실 분이 본인 재산 관리부터 이렇게 허술하시면, 나랏돈은 누가 챙깁니까?", "report": "보류 — 기한 내 미송부", "id": "fin2", "g": "f", "asker": "표재민 의원", "askerRole": "한빛시민당 · 간사"}, {"name": "임태오", "strength": "구조조정 전문가 · 결단형", "risk": "major", "riskTag": "대기업 편애 발언 논란", "asset": "재산 52억 원 · 주식 30억", "tax": "체납 0원", "career": "대기업 전략기획실 임원 → 경영컨설팅 대표", "remark": "“규제를 풀어야 기업이 투자한다.”", "q": "후보자님, ‘대기업 세금은 깎아 줘야 투자한다’고 공개 발언하셨던데요. 그 말이 지금도 유효합니까? 서민 감세는 뒤로 미루면서 말입니다.", "report": "부적격 — 대기업 특혜 발언 해명 미흡", "id": "fin3", "g": "m", "asker": "윤소하 의원", "askerRole": "한빛개혁당"}]}, {"key": "sci", "name": "과학기술부총리 겸 과학기술정보통신부 장관", "short": "과학기술정보통신부", "icon": "🛰️", "domain": "과학기술·정보통신·AI", "cands": [{"name": "남기범", "strength": "AI 연구 20년 · 학계 리더", "risk": "clean", "riskTag": "흠결 없음", "asset": "재산 16억 원 · 아파트 1채", "tax": "체납 0원", "career": "국립과학원 AI연구소장 → 한빛대 컴퓨터공학과 교수", "remark": "“기술은 사람을 위해야 한다.”", "id": "sci1", "g": "m", "report": "채택 — 적격"}, {"name": "유하린", "strength": "스타트업 육성 · 소통형", "risk": "minor", "riskTag": "겸직 논란", "asset": "재산 31억 원 · 스타트업 지분 8억", "tax": "체납 0원", "career": "통신사 신사업본부장 → 테크 스타트업 창업", "remark": "“실패해 본 사람이 다음 판을 만든다.”", "q": "후보자님, 몸담았던 스타트업과 정부 사업을 겸직하셨다는 지적이 있습니다. 공정한 지원은 어떻게 하실 겁니까?", "report": "보류 — 기한 내 미송부", "id": "sci2", "g": "f", "asker": "윤소하 의원", "askerRole": "한빛개혁당"}, {"name": "조성각", "strength": "통신 대기업 출신 · 추진력", "risk": "major", "riskTag": "연구비 편중 의혹", "asset": "재산 46억 원 · 주식 24억", "tax": "체납 0원", "career": "통신 대기업 CTO → 국책 연구기관 이사장", "remark": "“큰돌이 먼저 굴러야 산업이 산다.”", "q": "후보자님, 연구비가 특정 업체에 몰렸다는 내부 문건이 나왔습니다. 본인이 몸담았던 곳 아닙니까? 해명하실 겁니까, 피하실 겁니까?", "report": "부적격 — 연구비 편중 의혹", "id": "sci3", "g": "m", "asker": "김단아 의원", "askerRole": "한빛시민당"}]}, {"key": "edu", "name": "교육부 장관", "short": "교육부", "icon": "📚", "domain": "교육·교실·인재", "cands": [{"name": "서지안", "strength": "교사 출신 · 현장형", "risk": "clean", "riskTag": "흠결 없음", "asset": "재산 11억 원 · 아파트 1채", "tax": "체납 0원", "career": "공립고 교사 12년 → 한빛대 교육학과 초빙교수", "remark": "“교단을 바꾸면 나라의 50년이 바뀐다.”", "id": "edu1", "g": "f", "report": "채택 — 적격"}, {"name": "송민서", "strength": "교육행정 베테랑 · 균형형", "risk": "minor", "riskTag": "자녀 학교 배정 편의 논란", "asset": "재산 22억 원 · 아파트 1채·예금 7억", "tax": "체납 0원", "career": "교육지원청 장학사 → 교육청 부교육감", "remark": "“학교는 모두에게 공정해야 합니다.”", "q": "후보자님, 자녀가 살던 곳과 멀리 떨어진 학교에 배정됐다는 얘기가 있습니다. 그게 평소에 말씀하시던 공정입니까?", "report": "보류 — 기한 내 미송부", "id": "edu2", "g": "f", "asker": "김단아 의원", "askerRole": "한빛시민당"}, {"name": "하태원", "strength": "입시 학원가 거물 · 강한 추진", "risk": "major", "riskTag": "학원 수강료 사익 논란", "asset": "재산 65억 원 · 학원 지분 40억", "tax": "체납 0원", "career": "입시학원 대표 → 사교육정책자문위원", "remark": "“경쟁을 모르면 글로벌에서 못 이긴다.”", "q": "후보자님, 공교육 수장 자리에 사교육 대표를 앉히는 게 맞겠습니까? 학원 수강료 문제는 본인 돈이 걸린 일인데 어떻게 풀 겁니까?", "report": "부적격 — 사교육 사익 논란", "id": "edu3", "g": "m", "asker": "오현석 의원", "askerRole": "한빛개혁당 · 위원"}]}, {"key": "mofa", "name": "외교부 장관", "short": "외교부", "icon": "🌐", "domain": "외교·조약·영사", "cands": [{"name": "문세진", "strength": "실무 외교관 25년", "risk": "clean", "riskTag": "흠결 없음", "asset": "재산 15억 원 · 아파트 1채", "tax": "체납 0원", "career": "외교부 통상국 → 주한빛 대사관 공사 → 한빛대 국제학 교수", "remark": "“국익은 조용히, 그러나 단단하게 지킨다.”", "id": "mofa1", "g": "f", "report": "채택 — 적격"}, {"name": "강보람", "strength": "다자외교 · 소통 스타", "risk": "minor", "riskTag": "해외 연수 논란", "asset": "재산 19억 원 · 아파트 1채", "tax": "체납 0원", "career": "국제기구 파견 → 외교대변인", "remark": "“한빛의 말을 세계가 듣게 하겠습니다.”", "q": "후보자님, 외교대변인 재직 때 해외 연수가 사적 여행과 겹쳤다는 지적이 있던데요. 그 일정은 누가 돈을 댔습니까?", "report": "보류 — 기한 내 미송부", "id": "mofa2", "g": "f", "asker": "오현석 의원", "askerRole": "한빛개혁당 · 위원"}, {"name": "윤재국", "strength": "안보 강경파 · 원칙론", "risk": "major", "riskTag": "친척 기업 수혜 의혹", "asset": "재산 38억 원 · 주식 18억", "tax": "체납 0원", "career": "국방대 교수 → 한빛외교연구원장", "remark": "“힘없는 외교는 구걸이다.”", "q": "후보자님, 친척이 운영하는 방산 기업이 해외 계약과 연결됐다는 의혹이 있습니다. 외교가 사익 통로가 돼선 안 되는데, 어떻게 설명하십니까?", "report": "부적격 — 사익 연결 의혹", "id": "mofa3", "g": "m", "asker": "배수경 의원", "askerRole": "한빛시민당 · 위원"}]}, {"key": "unif", "name": "통일부 장관", "short": "통일부", "icon": "🕊️", "domain": "남북 교류·통일 정책", "cands": [{"name": "도승현", "strength": "교류 협력 실무 20년", "risk": "clean", "riskTag": "흠결 없음", "asset": "재산 12억 원 · 아파트 1채", "tax": "체납 0원", "career": "민간 교류 재단 간사 → 한빛대 한반도연구원 수석연구원", "remark": "“신뢰는 쌓는 데 오래, 무너지는 데 한순간이다.”", "id": "unif1", "g": "m", "report": "채택 — 적격"}, {"name": "백가온", "strength": "인도적 지원 · 돌봄형", "risk": "minor", "riskTag": "지원 단체 회계 지적", "asset": "재산 14억 원 · 예금 5억", "tax": "체납 0원", "career": "인도적 지원 단체 사무총장 → 국립민속박물관 이사", "remark": "“사람을 먼저 보는 통일을 하겠습니다.”", "q": "후보자님, 몸담았던 지원 단체의 회계 부정이 있었죠. 여기서 ‘사람이 먼저’라고 말씀하시면, 그 사람들이 뭐라고 할 겁니까?", "report": "보류 — 기한 내 미송부", "id": "unif2", "g": "m", "asker": "배수경 의원", "askerRole": "한빛시민당 · 위원"}, {"name": "임동혁", "strength": "강경 원칙론 · 비판적", "risk": "major", "riskTag": "이중 논문 표절 시비", "asset": "재산 20억 원 · 아파트 1채", "tax": "체납 0원", "career": "언론사 논설위원 → 안보연구소 선임연구원", "remark": "“흔들리는 통일은 통일이 아니다.”", "q": "후보자님, 학술 논문 두 편이 다른 글과 겹친다는 표절 시비가 공개됐습니다. 통일 부처 수장이 사실 검증부터 흔들리면 된다고 생각하십니까?", "report": "부적격 — 논문 표절 시비", "id": "unif3", "g": "m", "asker": "임강수 의원", "askerRole": "한빛개혁당 · 위원"}]}, {"key": "moj", "name": "법무부 장관", "short": "법무부", "icon": "⚖️", "domain": "법무·검찰·교정", "cands": [{"name": "최강일", "strength": "판사 출신 · 원칙형", "risk": "clean", "riskTag": "흠결 없음", "asset": "재산 17억 원 · 아파트 1채", "tax": "체납 0원", "career": "한빛지방법원 부장판사 → 사법연수원 교수", "remark": "“법은 힘센 자의 편이어서는 안 된다.”", "id": "moj1", "g": "m", "report": "채택 — 적격"}, {"name": "안서희", "strength": "인권 변호사 · 개혁파", "risk": "minor", "riskTag": "피해자 대리 수임료 논란", "asset": "재산 13억 원 · 아파트 1채", "tax": "체납 0원", "career": "공익 변호사 → 국가인권위 비상임위원", "remark": "“약자가 서는 법정을 만들겠습니다.”", "q": "후보자님, 큰 사건 수임료를 세금으로 처리했다는 말이 돕니다. ‘약자의 편’을 말하시는 분이 본인 사무실 회계는 어떻게 했습니까?", "report": "보류 — 기한 내 미송부", "id": "moj2", "g": "f", "asker": "임강수 의원", "askerRole": "한빛개혁당 · 위원"}, {"name": "이도경", "strength": "검사 출신 · 강공형", "risk": "major", "riskTag": "수사 지휘 뇌물 의혹", "asset": "재산 33억 원 · 빌딩 1채", "tax": "체납 0원", "career": "한빛중앙지검 검사 → 로펌 대표", "remark": "“법 앞에 예외는 없다.”", "q": "후보자님, 로펌 대표 시절 건설사에서 수임료 명목으로 큰돈을 받았다는 의혹이 있습니다. 그 돈의 대가가 뭐였는지 오늘 밝히시겠습니까?", "report": "부적격 — 수임료·뇌물 의혹", "id": "moj3", "g": "f", "asker": "정의찬 의원", "askerRole": "한빛시민당 · 위원"}]}, {"key": "mod", "name": "국방부 장관", "short": "국방부", "icon": "🛡️", "domain": "국방·병무·전력", "cands": [{"name": "박준혁", "strength": "예비역 중장 · 지휘 경험", "risk": "clean", "riskTag": "흠결 없음", "asset": "재산 21억 원 · 아파트 1채", "tax": "체납 0원", "career": "한빛 육군 사단장 → 합동참모본부 차장(예비역)", "remark": "“장병이 먼저다. 나머지는 그다음이다.”", "id": "mod1", "g": "m", "report": "채택 — 적격"}, {"name": "권영산", "strength": "국방예산 전문 · 실무형", "risk": "minor", "riskTag": "군복무 관련 발언 논란", "asset": "재산 18억 원 · 아파트 1채", "tax": "체납 0원", "career": "국방부 기획예산담당관 → 국방연구원 선임연구위원", "remark": "“전력은 숫자로 검증해야 한다.”", "q": "후보자님, 예전 토론회에서 ‘복무 기간은 줄여도 된다’고 하셨다더군요. 본인 아들은 어떻게 복무했는지 궁금해하는 국민이 많습니다.", "report": "보류 — 기한 내 미송부", "id": "mod2", "g": "m", "asker": "정의찬 의원", "askerRole": "한빛시민당 · 위원"}, {"name": "신동해", "strength": "방산기업 출신 · 강행형", "risk": "major", "riskTag": "방산 계약 사익 의혹", "asset": "재산 49억 원 · 주식 27억", "tax": "체납 0원", "career": "방산기업 사업부장 → 국방과학연구소 자문위원", "remark": "“무기는 백 마디 말보다 강하다.”", "q": "후보자님, 재직했던 방산기업이 정부 계약을 독식했다는 의혹이 있습니다. 국방 수장 자리에 그 사장님을 앉히는 게 맞겠습니까?", "report": "부적격 — 방산 사익 의혹", "id": "mod3", "g": "m", "asker": "한서린 의원", "askerRole": "한빛개혁당 · 간사"}]}, {"key": "mois", "name": "행정안전부 장관", "short": "행정안전부", "icon": "🏢", "domain": "행정·지방자치·재난안전", "cands": [{"name": "구태완", "strength": "지방행정 25년 · 소통형", "risk": "clean", "riskTag": "흠결 없음", "asset": "재산 15억 원 · 아파트 1채", "tax": "체납 0원", "career": "광역시 부시장 → 행정안전부 지방행정실장", "remark": "“재난은 예방이 곧 생명이다.”", "id": "mois1", "g": "m", "report": "채택 — 적격"}, {"name": "배소민", "strength": "재난 대응 · 중앙행정형", "risk": "minor", "riskTag": "업무추진비 과다 논란", "asset": "재산 17억 원 · 아파트 1채", "tax": "체납 0원", "career": "소방청 기획조정관 → 재난안전관리본부 실장", "remark": "“현장에 답이 있다.”", "q": "후보자님, 실장 재직 때 업무추진비가 타 부처의 세 배였다고 합니다. ‘현장에 답이 있다’고 하시니, 그 돈도 현장에 쓰셨습니까?", "report": "보류 — 기한 내 미송부", "id": "mois2", "g": "f", "asker": "한서린 의원", "askerRole": "한빛개혁당 · 간사"}, {"name": "홍기석", "strength": "지자체장 출신 · 밀어붙이기", "risk": "major", "riskTag": "공무원 노조 탄압 지적", "asset": "재산 28억 원 · 상가 1채", "tax": "체납 0원", "career": "기초지자체 단체장 3선 → 행정개혁자문위원", "remark": "“조직은 쇄신할 때 산다.”", "q": "후보자님, 단체장 시절 공무원 노조와의 단체교섭을 일방적으로 끊었다는 지적이 있습니다. 행정 수장이 그런 방식으로 일해도 됩니까?", "report": "부적격 — 노조 탄압 지적", "id": "mois3", "g": "m", "asker": "표재민 의원", "askerRole": "한빛시민당 · 간사"}]}, {"key": "mpva", "name": "국가보훈부 장관", "short": "국가보훈부", "icon": "🎖️", "domain": "보훈·예우·기념사업", "cands": [{"name": "노재식", "strength": "보훈행정 20년 · 예우형", "risk": "clean", "riskTag": "흠결 없음", "asset": "재산 13억 원 · 아파트 1채", "tax": "체납 0원", "career": "보훈병원 행정부원장 → 보훈부 보상정책국장", "remark": "“가장 오래 기억해야 할 분들을 끝까지 모시겠습니다.”", "id": "mpva1", "g": "m", "report": "채택 — 적격"}, {"name": "차미란", "strength": "역사학자 · 교육형", "risk": "minor", "riskTag": "기념관 사업 부실 논란", "asset": "재산 16억 원 · 아파트 1채", "tax": "체납 0원", "career": "한빛대 역사학과 교수 → 독립기념관 운영위원", "remark": "“기억은 교육으로 이어져야 합니다.”", "q": "후보자님, 운영위원으로 있던 기념관 사업이 부실 끝에 접혔다는 보고가 있습니다. 예산을 어디에 쓴 겁니까?", "report": "보류 — 기한 내 미송부", "id": "mpva2", "g": "f", "asker": "표재민 의원", "askerRole": "한빛시민당 · 간사"}, {"name": "엄태성", "strength": "재향군인회 간부 · 강경형", "risk": "major", "riskTag": "보훈 단체 지원금 유용 의혹", "asset": "재산 26억 원 · 아파트 2채", "tax": "체납 0원", "career": "재향군인회 지부장 → 보훈단체 연합회 부회장", "remark": "“나라를 지킨 사람이 먼저 대우받아야 한다.”", "q": "후보자님, 몸담았던 단체의 지원금이 일부 회계를 거치지 않고 쓰였다는 감사 결과가 있습니다. 그 돈은 어디로 갔습니까?", "report": "부적격 — 지원금 유용 의혹", "id": "mpva3", "g": "m", "asker": "윤소하 의원", "askerRole": "한빛개혁당"}]}, {"key": "mcst", "name": "문화체육관광부 장관", "short": "문화체육관광부", "icon": "🎭", "domain": "문화·예술·체육·관광", "cands": [{"name": "선우진", "strength": "문화기획 20년 · 감각형", "risk": "clean", "riskTag": "흠결 없음", "asset": "재산 14억 원 · 아파트 1채", "tax": "체납 0원", "career": "국립극장 예술감독 → 한빛문화재단 대표", "remark": "“문화는 국민의 일상이어야 합니다.”", "id": "mcst1", "g": "m", "report": "채택 — 적격"}, {"name": "채하늘", "strength": "스포츠 행정 · 체육계 인사", "risk": "minor", "riskTag": "체육단체 보조금 논란", "asset": "재산 12억 원 · 아파트 1채", "tax": "체납 0원", "career": "종목 협회 사무총장 → 대한체육회 이사", "remark": "“학교 체육이 살아야 국민이 건강합니다.”", "q": "후보자님, 협회 사무총장 시절 보조금이 불투명하게 쓰였다는 지적이 있습니다. 체육 수장의 회계 감각이 이래도 됩니까?", "report": "보류 — 기한 내 미송부", "id": "mcst2", "g": "f", "asker": "윤소하 의원", "askerRole": "한빛개혁당"}, {"name": "탁영호", "strength": "방송 PD 출신 · 흥행형", "risk": "major", "riskTag": "제작사 수의계약 의혹", "asset": "재산 36억 원 · 주식 15억", "tax": "체납 0원", "career": "방송사 예능 PD → 제작사 대표", "remark": "“재미없는 문화는 기억되지 않습니다.”", "q": "후보자님, 본인 제작사가 정부 위탁 사업을 수의계약으로 받았다는 의혹이 있습니다. 국민 세금으로 본인 회사를 살리신 겁니까?", "report": "부적격 — 수의계약 사익 의혹", "id": "mcst3", "g": "m", "asker": "김단아 의원", "askerRole": "한빛시민당"}]}, {"key": "mafra", "name": "농림축산식품부 장관", "short": "농림축산식품부", "icon": "🌾", "domain": "농업·축산·식품산업", "cands": [{"name": "양시우", "strength": "농업 현장 15년 · 실용형", "risk": "clean", "riskTag": "흠결 없음", "asset": "재산 16억 원 · 농지 3천평", "tax": "체납 0원", "career": "농촌진흥청 연구관 → 품목조합 연합회 상무", "remark": "“농민의 손이 부끄럽지 않은 나라를 만들겠습니다.”", "id": "mafra1", "g": "m", "report": "채택 — 적격"}, {"name": "민경록", "strength": "유통·가격 안정 전문", "risk": "minor", "riskTag": "농산물 직거래 계약 논란", "asset": "재산 22억 원 · 물류창고 1곳", "tax": "체납 0원", "career": "농협 유통본부장 → 농식품유통공사 이사", "remark": "“밭에서 식탁까지 거리를 줄이겠습니다.”", "q": "후보자님, 본인 물류창고와 정부 비축 사업이 겹친다는 지적이 있습니다. ‘거리를 줄이겠다’는 말이 그 거리였습니까?", "report": "보류 — 기한 내 미송부", "id": "mafra2", "g": "m", "asker": "김단아 의원", "askerRole": "한빛시민당"}, {"name": "원다연", "strength": "식품 대기업 출신 · 수출형", "risk": "major", "riskTag": "원산지 표시 위반 전력", "asset": "재산 39억 원 · 주식 18억", "tax": "체납 0원", "career": "식품 대기업 대외협력본부장 → 수출지원재단 이사", "remark": "“수출이 답이다.”", "q": "후보자님, 재직했던 회사가 원산지 표시 위반으로 과징금을 냈던데요. 식품 안전 수장으로서 국민 앞에 그 얘기부터 해 주시죠.", "report": "부적격 — 원산지 위반 전력", "id": "mafra3", "g": "f", "asker": "오현석 의원", "askerRole": "한빛개혁당 · 위원"}]}, {"key": "motie", "name": "산업통상부 장관", "short": "산업통상부", "icon": "🏭", "domain": "산업·통상·에너지 산업", "cands": [{"name": "고승재", "strength": "통상교섭 실무 20년", "risk": "clean", "riskTag": "흠결 없음", "asset": "재산 19억 원 · 아파트 1채", "tax": "체납 0원", "career": "통상교섭본부 실장 → 한빛대 국제통상학 교수", "remark": "“협상은 준비한 쪽이 이긴다.”", "id": "motie1", "g": "m", "report": "채택 — 적격"}, {"name": "진보람", "strength": "중견기업 경영진 · 현장형", "risk": "minor", "riskTag": "납품단가 조사 외압 논란", "asset": "재산 29억 원 · 주식 9억", "tax": "체납 0원", "career": "중견 제조사 대표 → 산업정책자문위원", "remark": "“공장이 돌아가야 나라가 돈다.”", "q": "후보자님, 본인 회사가 납품단가를 후려쳤다는 하도급 업체들의 진정이 있었습니다. ‘공장이 돌아가야’라고 하실 때, 그 공장의 작은 협력사는요?", "report": "보류 — 기한 내 미송부", "id": "motie2", "g": "f", "asker": "오현석 의원", "askerRole": "한빛개혁당 · 위원"}, {"name": "전대혁", "strength": "글로벌 컨설팅 출신 · 전략형", "risk": "major", "riskTag": "해외 비자금 의혹", "asset": "재산 71억 원 · 펀드 40억", "tax": "체납 0원", "career": "글로벌 컨설팅 파트너 → 통상자문회사 대표", "remark": "“국가도 기업처럼 전략적으로 삽시다.”", "q": "후보자님, 해외 계좌의 자금 출처가 불분명하다는 취재가 나왔습니다. 통상교섭의 책임자가 사익을 챙기면 어쩌자는 겁니까?", "report": "부적격 — 해외 자금 출처 의혹", "id": "motie3", "g": "m", "asker": "배수경 의원", "askerRole": "한빛시민당 · 위원"}]}, {"key": "mohw", "name": "보건복지부 장관", "short": "보건복지부", "icon": "🏥", "domain": "보건의료·복지·돌봄", "cands": [{"name": "오필선", "strength": "공중보건의사 · 현장형", "risk": "clean", "riskTag": "흠결 없음", "asset": "재산 12억 원 · 아파트 1채", "tax": "체납 0원", "career": "지방의료원 과장 → 국립중앙의료원 기획관", "remark": "“병원은 사람이 있어야 병원입니다.”", "id": "mohw1", "g": "m", "report": "채택 — 적격"}, {"name": "하도열", "strength": "의료정책 전문 · 실무형", "risk": "minor", "riskTag": "의료광고 대가 수수 논란", "asset": "재산 24억 원 · 아파트 1채", "tax": "체납 0원", "career": "건강보험심사평가원 실장 → 의료정책연구원장", "remark": "“건강보험은 국민의 마지막 안전망입니다.”", "q": "후보자님, 연구원 시절 의료기관에서 강연 대가를 받았다는 지적이 있습니다. 그 돈이 정책에 영향 줬다는 말은 아니시겠죠?", "report": "보류 — 기한 내 미송부", "id": "mohw2", "g": "m", "asker": "배수경 의원", "askerRole": "한빛시민당 · 위원"}, {"name": "석지원", "strength": "제약 대기업 출신 · 속도형", "risk": "major", "riskTag": "약값 담합 가담 의혹", "asset": "재산 44억 원 · 주식 26억", "tax": "체납 0원", "career": "제약사 영업총괄 → 바이오협회 부회장", "remark": "“돈이 없어 못 받는 치료는 없어야 합니다.”", "q": "후보자님, 재직하던 제약사가 약값 담합에 가담했다는 판결이 있었죠. 약값을 쥐는 자리에 그 회사 사람을 앉히는 게 맞습니까?", "report": "부적격 — 약값 담합 가담", "id": "mohw3", "g": "m", "asker": "임강수 의원", "askerRole": "한빛개혁당 · 위원"}]}, {"key": "meenv", "name": "기후에너지환경부 장관", "short": "기후에너지환경부", "icon": "🌱", "domain": "기후·에너지·환경", "cands": [{"name": "연하준", "strength": "기후정책 연구 15년", "risk": "clean", "riskTag": "흠결 없음", "asset": "재산 15억 원 · 아파트 1채", "tax": "체납 0원", "career": "한빛환경연구원 선임연구위원 → 국립생태원 이사", "remark": "“숨 쉴 권리는 미래에게 빌린 것입니다.”", "id": "meenv1", "g": "m", "report": "채택 — 적격"}, {"name": "노수림", "strength": "환경단체 출신 · 소통형", "risk": "minor", "riskTag": "자문료 이중 수령 논란", "asset": "재산 11억 원 · 예금 4억", "tax": "체납 0원", "career": "시민환경연대 정책실장 → 기후위원회 자문위원", "remark": "“현장의 목소리를 정책이 이기지 못합니다.”", "q": "후보자님, 공공기관 자문료를 두 군데서 중복 수령했다는 지적이 있습니다. ‘현장의 목소리’는 무료였고, 본인 자문료는 유료였습니까?", "report": "보류 — 기한 내 미송부", "id": "meenv2", "g": "f", "asker": "임강수 의원", "askerRole": "한빛개혁당 · 위원"}, {"name": "방태희", "strength": "전력공기업 출신 · 강행형", "risk": "major", "riskTag": "송전선로 부지 사익 의혹", "asset": "재산 37억 원 · 토지 2필지", "tax": "체납 0원", "career": "전력공사 본부장 → 에너지포럼 대표", "remark": "“전력이 없으면 산업도 없다.”", "q": "후보자님, 송전선로가 본인 땅 근처를 지나면서 보상금을 받았다는 의혹이 있습니다. 그 땅이 왜 그때 샀던 겁니까?", "report": "부적격 — 부지 사익 의혹", "id": "meenv3", "g": "f", "asker": "정의찬 의원", "askerRole": "한빛시민당 · 위원"}]}, {"key": "moel", "name": "고용노동부 장관", "short": "고용노동부", "icon": "👷", "domain": "고용·노동·산업안전", "cands": [{"name": "주경식", "strength": "노동행정 20년 · 공정형", "risk": "clean", "riskTag": "흠결 없음", "asset": "재산 14억 원 · 아파트 1채", "tax": "체납 0원", "career": "지방노동관서장 → 고용노동부 고용정책실장", "remark": "“일터의 안전이 곧 나라의 신뢰입니다.”", "id": "moel1", "g": "m", "report": "채택 — 적격"}, {"name": "천소명", "strength": "노동조합 출신 · 정면형", "risk": "minor", "riskTag": "조합 회비 사용 논란", "asset": "재산 10억 원 · 아파트 1채", "tax": "체납 0원", "career": "산업별 노조 간부 → 노동연구원 이사", "remark": "“노동자가 빈곤하면 나라도 빈곤합니다.”", "q": "후보자님, 노조 간부 시절 회비로 해외 연수를 다녀왔다는 지적이 있습니다. 노동 수장 자리에 앉으시면 그걸 누가 감사를 합니까?", "report": "보류 — 기한 내 미송부", "id": "moel2", "g": "f", "asker": "정의찬 의원", "askerRole": "한빛시민당 · 위원"}, {"name": "기도윤", "strength": "하청업체 사장 출신 · 현장형", "risk": "major", "riskTag": "임금 체불 전력", "asset": "재산 28억 원 · 공장 1곳", "tax": "체납 0원", "career": "제조 하청업체 대표 → 중소기업인연합회 부회장", "remark": "“일하는 사람이 대접받아야 합니다.”", "q": "후보자님, 본인 회사가 임금 체불로 노동청에 여러 번 오르내렸습니다. 그런 분이 고용노동 수장을 맡으시면 국민이 뭐라고 할까요?", "report": "부적격 — 임금 체불 전력", "id": "moel3", "g": "m", "asker": "한서린 의원", "askerRole": "한빛개혁당 · 간사"}]}, {"key": "mogef", "name": "성평등가족부 장관", "short": "성평등가족부", "icon": "🤝", "domain": "성평등·가족·양육", "cands": [{"name": "안하늘", "strength": "가족정책 연구 15년 · 실무형", "risk": "clean", "riskTag": "흠결 없음", "asset": "재산 13억 원 · 아파트 1채", "tax": "체납 0원", "career": "한빛여성개발원 연구위원 → 가족정책연구소장", "remark": "“돌봄은 누구 한 사람의 희생이 아닙니다.”", "id": "mogef1", "g": "f", "report": "채택 — 적격"}, {"name": "성지윤", "strength": "인권 변호사 · 소통형", "risk": "minor", "riskTag": "강연료 누락 신고 논란", "asset": "재산 12억 원 · 아파트 1채", "tax": "체납 0원", "career": "공익법률사무소 변호사 → 젠더법학회 부회장", "remark": "“말해도 되는 사회를 만들겠습니다.”", "q": "후보자님, 강연료 수입 일부를 빠뜨리고 신고하셨더군요. ‘말해도 되는 사회’를 만들 사람이 본인 소득 신고는 빠뜨리셔도 됩니까?", "report": "보류 — 기한 내 미송부", "id": "mogef2", "g": "f", "asker": "한서린 의원", "askerRole": "한빛개혁당 · 간사"}, {"name": "금도담", "strength": "종교단체 간부 출신 · 전통형", "risk": "major", "riskTag": "가족관 관련 발언 논란", "asset": "재산 31억 원 · 건물 1채", "tax": "체납 0원", "career": "가족복지재단 이사장 → 시민단체 연합 상임대표", "remark": "“가정이 바로 서야 사회가 바로 섭니다.”", "q": "후보자님, ‘여자는 가정에 있어야 한다’는 취지의 발언이 과거 인터뷰에 남아 있습니다. 성평등가족부가 맞습니까, 가정부가 맞습니까?", "report": "부적격 — 성평등 폄하 발언", "id": "mogef3", "g": "f", "asker": "표재민 의원", "askerRole": "한빛시민당 · 간사"}]}, {"key": "molit", "name": "국토교통부 장관", "short": "국토교통부", "icon": "🚄", "domain": "국토·주택·교통", "cands": [{"name": "곽민재", "strength": "교통정책 20년 · 실무형", "risk": "clean", "riskTag": "흠결 없음", "asset": "재산 20억 원 · 아파트 1채", "tax": "체납 0원", "career": "국토교통부 철도정책관 → 한국교통연구원 부원장", "remark": "“집과 길, 두 가지가 국민의 하루입니다.”", "id": "molit1", "g": "m", "report": "채택 — 적격"}, {"name": "유주혁", "strength": "도시개발 · 추진력", "risk": "minor", "riskTag": "재개발 부지 매입 논란", "asset": "재산 46억 원 · 아파트 2채", "tax": "체납 0원", "career": "도시공사 본부장 → 국토정책자문위원", "remark": "“도시는 과감하게 갈아 끼워야 합니다.”", "q": "후보자님, 재개발 예정 부지를 본인 가족이 먼저 매입했다는 지적이 있습니다. ‘과감하게’라는 말이 그 매입에도 해당됩니까?", "report": "보류 — 기한 내 미송부", "id": "molit2", "g": "m", "asker": "표재민 의원", "askerRole": "한빛시민당 · 간사"}, {"name": "표은석", "strength": "건설 대기업 출신 · 강행형", "risk": "major", "riskTag": "분양가 담합·탈세 의혹", "asset": "재산 63억 원 · 주식 30억", "tax": "체납 0원", "career": "건설사 영업총괄 → 주택협회 부회장", "remark": "“공급은 속도가 생명입니다.”", "q": "후보자님, 재직했던 건설사가 분양가 담합과 탈세로 과징금을 냈습니다. 주택 공급 수장으로 그 회사 전략을 그대로 쓰실 겁니까?", "report": "부적격 — 담합·탈세 의혹", "id": "molit3", "g": "m", "asker": "윤소하 의원", "askerRole": "한빛개혁당"}]}, {"key": "mof", "name": "해양수산부 장관", "short": "해양수산부", "icon": "⚓", "domain": "해양·수산·항만", "cands": [{"name": "구본찬", "strength": "항만행정 · 해양 전문", "risk": "clean", "riskTag": "흠결 없음", "asset": "재산 15억 원 · 아파트 1채", "tax": "체납 0원", "career": "한빛해양대 교수 → 항만공사 사업본부장", "remark": "“바다는 나눠 갖되, 국민 몫은 지키겠습니다.”", "id": "mof1", "g": "m", "report": "채택 — 적격"}, {"name": "선미르", "strength": "수산 현장 · 어민 편", "risk": "minor", "riskTag": "어업 면허 편성 논란", "asset": "재산 18억 원 · 어선 1척", "tax": "체납 0원", "career": "어촌계장 → 수협 이사", "remark": "“어민이 떠나면 바다도 떠납니다.”", "q": "후보자님, 어업 면허 배정이 본인 어촌계에 유리하게 돌아갔다는 지적이 있습니다. ‘어민이 떠나면’이라고 하셨는데, 누구는 더 남고 싶었겠죠.", "report": "보류 — 기한 내 미송부", "id": "mof2", "g": "f", "asker": "윤소하 의원", "askerRole": "한빛개혁당"}, {"name": "장도수", "strength": "해운 대기업 출신 · 대형화", "risk": "major", "riskTag": "어선 원양 조업 위반 전력", "asset": "재산 42억 원 · 주식 20억", "tax": "체납 0원", "career": "해운사 대표 → 해양산업발전협의회 회장", "remark": "“항구가 커야 나라가 큽니다.”", "q": "후보자님, 몸담았던 해운사가 원양 조업 규정 위반으로 과태료를 냈습니다. 어업 질서를 쥐는 자리에 그 사람을 앉혀도 됩니까?", "report": "부적격 — 조업 규정 위반 전력", "id": "mof3", "g": "m", "asker": "김단아 의원", "askerRole": "한빛시민당"}]}, {"key": "mss", "name": "중소벤처기업부 장관", "short": "중소벤처기업부", "icon": "🚀", "domain": "중소기업·벤처·소상공인", "cands": [{"name": "류정훈", "strength": "소상공인 지원 15년 · 현장형", "risk": "clean", "riskTag": "흠결 없음", "asset": "재산 16억 원 · 아파트 1채", "tax": "체납 0원", "career": "소상공인지원센터장 → 신용보증기금 본부장", "remark": "“작은 가게가 숨 쉬어야 골목이 산다.”", "id": "mss1", "g": "m", "report": "채택 — 적격"}, {"name": "맹서연", "strength": "벤처 투자 · 스케일업", "risk": "minor", "riskTag": "추천 기업 지분 논란", "asset": "재산 27억 원 · 주식 11억", "tax": "체납 0원", "career": "벤처캐피털 심사역 → 스타트업 이사", "remark": "“실패를 자산으로 바꾸겠습니다.”", "q": "후보자님, 본인이 투자한 스타트업이 정부 사업에 뽑혔다는 지적이 있습니다. ‘실패를 자산으로’라는 말, 본인 수익도 자산으로 바꾸신 겁니까?", "report": "보류 — 기한 내 미송부", "id": "mss2", "g": "f", "asker": "김단아 의원", "askerRole": "한빛시민당"}, {"name": "도규환", "strength": "프랜차이즈 본사 대표 · 대형화", "risk": "major", "riskTag": "가맹점 갑질·점주 소송", "asset": "재산 50억 원 · 상가 3채", "tax": "체납 0원", "career": "프랜차이즈 대표 → 가맹사업협회 부회장", "remark": "“규모가 커야 경쟁력이 생깁니다.”", "q": "후보자님, 본인이 세운 프랜차이즈 본사가 가맹점주에게 갑질했다는 소송이 진행 중입니다. 소상공인 수장 자격이 있겠습니까?", "report": "부적격 — 가맹점 갑질 소송", "id": "mss3", "g": "m", "asker": "오현석 의원", "askerRole": "한빛개혁당 · 위원"}]}, {"key": "mpb", "name": "기획예산처 장관", "short": "기획예산처", "icon": "📊", "domain": "국가계획·재정총량", "cands": [{"name": "탁정우", "strength": "재정총량 전문 · 균형형", "risk": "clean", "riskTag": "흠결 없음", "asset": "재산 17억 원 · 아파트 1채", "tax": "체납 0원", "career": "기획예산처 예산실장 → 국회예산정책처 처장", "remark": "“예산은 성적표다. 어디에 썼는지가 국민에게 보여야 한다.”", "id": "mpb1", "g": "m", "report": "채택 — 적격"}, {"name": "하은별", "strength": "성과관리 · 데이터형", "risk": "minor", "riskTag": "대학 연구비 겸직 논란", "asset": "재산 14억 원 · 예금 6억", "tax": "체납 0원", "career": "예산성과연구원장 → 한빛대 행정대학원 교수", "remark": "“쓴 돈보다 남은 결과로 평가받겠습니다.”", "q": "후보자님, 교수 재직 중 정부 연구비를 받으면서 겸직 허가를 받지 않았다는 지적이 있습니다. ‘성과’를 말하시는 분이 절차는 건너뛰신 겁니까?", "report": "보류 — 기한 내 미송부", "id": "mpb2", "g": "m", "asker": "오현석 의원", "askerRole": "한빛개혁당 · 위원"}, {"name": "편도현", "strength": "대형 사업 기획 · 밀어붙이기", "risk": "major", "riskTag": "사업평가 조작 의혹", "asset": "재산 34억 원 · 아파트 2채", "tax": "체납 0원", "career": "국책사업단 단장 → 공공기관 경영평가위원", "remark": "“큰 사업은 밀고 나가야 합니다.”", "q": "후보자님, 단장 시절 사업평가 점수를 부풀렸다는 내부 문건이 나왔습니다. ‘밀고 나가야’라는 말, 평가까지 밀어 버리신 겁니까?", "report": "부적격 — 사업평가 조작 의혹", "id": "mpb3", "g": "m", "asker": "배수경 의원", "askerRole": "한빛시민당 · 위원"}]}], "decisions": [{"key": "rush", "label": "10일 재송부 요청 후 임명 강행", "hint": "의회 ▼▼ · 여론 ▼ · 나중에 부메랑", "eff": {"app": -2, "eco": 0, "sec": 0, "par": -6}, "method": "강행", "result": "재송부 요청서를 보냈지만 10일을 기다리지 않고 임명장을 내렸습니다. 국회가 술렁였습니다."}, {"key": "conditional", "label": "조건부 임명 (시정 서약)", "hint": "균형 · 중간 리스크", "eff": {"app": 1, "eco": 0, "sec": 0, "par": -1}, "method": "조건부", "result": "후보자가 시정 서약서에 서명했습니다. 임명은 취임했지만 약속은 앞으로 지켜져야 합니다."}, {"key": "withdraw", "label": "지명 철회 · 클린 재지명", "hint": "여론 ▲ · 의회 ▲ · 안정 교체", "eff": {"app": 2, "eco": 0, "sec": 0, "par": 3}, "method": "재지명", "result": "지명을 깔끔히 철회하고 검증이 깨끗한 교체 후보를 다시 앉혔습니다. 여야가 고개를 끄덕였습니다."}, {"key": "defer", "label": "청문 재개 · 2주 시한부 보류", "hint": "의회 ▲ · 여론 ▼ · 시간 확보", "eff": {"app": -1, "eco": 0, "sec": 0, "par": 3}, "method": "재청문", "result": "대통령이 2주 시한부 보류를 결정했습니다. 청문회를 다시 열어 추가 검증을 거친 뒤 재결단합니다. 국회는 환영했지만, 여론은 ‘또 미뤘다’며 아쉬워했습니다."}], "seatCount": 21, "rushQuips": ["…그리고 이 사업은 우리 부처가 직접 쥐고 있어야 합니다. 그래야 빠릅니다.", "…말씀은 좋은데, 현장은 우리 부처 손에 달려 있습니다. 괜히 힘 빼지 마시죠.", "…솔직히 이 안건, 우리 부처에 유리하게 다듬어야 하지 않겠습니까?"]};
 
-  /* v10 — 국무회의 안건 12종 · 의사봉 · 제1호 결재 */
-  var COUNCIL = {"kicker": "한빛 공화국 · 국무회의", "title": "제1호 안건을 상정합니다", "rosterLabel": "출석 국무위원 21석 보기", "docHead": "한빛 공화국 국무회의 의결서", "seal": "제21대 대통령 재가", "agendas": [{"id": "edu_digital", "icon": "📚", "tag": "교육", "title": "교실 디지털 전환 시범사업", "desc": "전국 1만 학급에 디지털 기기와 학습 플랫폼을 보급하는 3년 사업. 규모와 추진 속도가 쟁점이다.", "speakers": [{"mk": "edu", "line": "현장 교사들이 기기를 다룰 줄 알아야 수업이 바뀝니다. 연수부터 확보해야 합니다."}, {"mk": "sci", "line": "플랫폼은 우리 쪽이 2년이면 깝니다. 다만 속도만 올리면 교실은 못 따라옵니다."}, {"mk": "mpb", "line": "3년 총액이 만만치 않습니다. 올해는 절반만 잡고 평가부터 받는 게 안전합니다."}], "rushLine": "…아무튼 이 사업은 우리 부처가 주도해야 합니다. 옆에서 이러쿵저러쿵 말이 많네요.", "choices": [{"key": "pass", "label": "가결(통과)", "hint": "여론 ▲ · 의회 ▼ · 속도", "eff": {"app": 2, "eco": 1, "sec": 0, "par": -2}, "result": "교실 디지털 전환 시범사업이 원안대로 의결됐습니다. 속도는 붙었지만 야당은 ‘졸속’이라고 반발했습니다."}, {"key": "revise", "label": "수정·조건부 가결", "hint": "균형 · 단계 추진", "eff": {"app": 1, "eco": 1, "sec": 0, "par": 1}, "result": "1단계 3천 학급부터 시범 추진하고, 평가 후 확대하기로 의결했습니다. 여야 모두 수긍했습니다."}, {"key": "hold", "label": "보류(재검토)", "hint": "의회 ▲ · 안정 · 여론 ▼", "eff": {"app": -1, "eco": 0, "sec": 0, "par": 2}, "result": "안건을 보류하고 현장 교사 의견을 다시 듣기로 했습니다. 안정적이지만 학부모 기대는 접어 두어야 합니다."}, {"key": "refer", "label": "국회 특위 회부 (시한부 보류)", "hint": "시한부 보류·특위 구성 · 의회 ▲", "eff": {"app": 0, "eco": 0, "sec": 0, "par": 3}, "result": "안건을 국회 교육 특별위원회에 회부해 6개월 시한으로 재검토하기로 했습니다. 교사·학부모 의견을 공개 청문으로 듣습니다."}]}, {"id": "grid_renew", "icon": "🌱", "tag": "기후·에너지", "title": "재생에너지 계통 연결 투자 계획", "desc": "솔라·풍력 발전을 전력망에 잇는 송전선로와 저장장치를 5년간 확충하는 안건.", "speakers": [{"mk": "meenv", "line": "발전소는 선는데 전력망이 막혀 전기를 못 보냅니다. 계통 연결부터 풀어야 합니다."}, {"mk": "motie", "line": "계통을 급하게 깔면 공장 전기요금이 먼저 오릅니다. 산업계 부담을 줄여야 합니다."}, {"mk": "mpb", "line": "민자 유치를 섞으면 재정 부담은 줄지만, 요금 인상 논란은 남습니다."}], "rushLine": "…우리 부처가 전력망을 쥐고 있어야 사업이 굴러갑니다. 이 부분은 양보하기 어렵습니다.", "choices": [{"key": "pass", "label": "가결(통과)", "hint": "여론 ▲ ▲ · 경제 ▼", "eff": {"app": 3, "eco": -1, "sec": 0, "par": -1}, "result": "계통 연결 투자 계획이 원안 가결됐습니다. 환경단체는 환영했고, 산업계는 요금 인상을 걱정했습니다."}, {"key": "revise", "label": "수정·조건부 가결", "hint": "균형 · 산업 배려", "eff": {"app": 1, "eco": 1, "sec": 0, "par": 1}, "result": "산업용 요금 인상 폭을 낮추고 민자 비중을 늘려 의결했습니다. 양쪽 모두 ‘아쉽지만 낫다’고 했습니다."}, {"key": "hold", "label": "보류(재검토)", "hint": "의회 ▲ · 안정", "eff": {"app": -1, "eco": 0, "sec": 0, "par": 2}, "result": "요금 영향 분석과 주민 협의를 다시 거치기로 했습니다. ‘일단 멈췄다’는 평가와 ‘또 미뤘다’는 평가가 갈렸습니다."}, {"key": "refer", "label": "국회 특위 회부 (시한부 보류)", "hint": "시한부 보류·특위 구성 · 의회 ▲", "eff": {"app": 0, "eco": 0, "sec": 0, "par": 3}, "result": "재생에너지 계통 투자안을 국회 특위에 회부해 6개월 시한으로 요금 영향을 먼저 검증합니다."}]}, {"id": "ai_hub", "icon": "🛰️", "tag": "첨단산업", "title": "국가 AI 인재·컴퓨팅 거점 구축", "desc": "대형 컴퓨팅 센터 2곳과 지방 대학·기업 연계 인재 양성 프로그램을 함께 짓는 안건.", "speakers": [{"mk": "sci", "line": "컴퓨팅 자원이 없으면 대학 연구도 기업 개발도 다른 나라로 나갑니다. 지금이 기회입니다."}, {"mk": "edu", "line": "지방 대학에 인재 프로그램을 붙이면 지역을 떠나려는 학생을 붙잡을 수 있습니다."}, {"mk": "motie", "line": "센터는 대기업만 쓸 거라는 말이 벌써 돕니다. 중소기업 몫을 정해 두어야 합니다."}], "rushLine": "…컴퓨팅 센터는 우리 부처가 관리해야 합니다. 다른 부처에 넘기면 일이 안 됩니다.", "choices": [{"key": "pass", "label": "가결(통과)", "hint": "경제 ▲ · 여론 ▲ · 의회 ▼", "eff": {"app": 2, "eco": 2, "sec": 0, "par": -2}, "result": "AI 인재·컴퓨팅 거점 구축이 가결됐습니다. 야당은 ‘대기업 배 불리기’라고 비판했습니다."}, {"key": "revise", "label": "수정·조건부 가결", "hint": "균형 · 중소기업 몫", "eff": {"app": 1, "eco": 2, "sec": 0, "par": 1}, "result": "컴퓨팅 사용의 일정 비율을 중소기업에 돌리고, 지방 캠퍼스 프로그램을 함께 넣어 의결했습니다."}, {"key": "hold", "label": "보류(재검토)", "hint": "안정 · 의회 ▲", "eff": {"app": -1, "eco": -1, "sec": 0, "par": 2}, "result": "입지와 운영 주체를 더 검토하기로 했습니다. 기업들은 “또 늦어지나”라며 아쉬워했습니다."}, {"key": "refer", "label": "국회 특위 회부 (시한부 보류)", "hint": "시한부 보류·특위 구성 · 의회 ▲", "eff": {"app": 0, "eco": 0, "sec": 0, "par": 3}, "result": "AI 컴퓨팅 거점 안건을 국회 특위에 회부해 6개월 안에 입지와 운영 주체를 공개 공론으로 정합니다."}]}, {"id": "youth_home", "icon": "🏠", "tag": "주거", "title": "청년 주거 복합단지 공급 대책", "desc": "수도권과 광역시에 청년·신혼부부용 주거 단지 4곳을 짓는 사업. 부지 선정과 사업 방식이 쟁점이다.", "speakers": [{"mk": "molit", "line": "부지 네 곳은 이미 후보지가 있습니다. 기획을 서두르면 3년 안에 첫 입주가 가능합니다."}, {"mk": "mpb", "line": "토지 보상과 건설비를 합치면 5년간 큰돈입니다. 공공이 전부 떠안을 수는 없습니다."}, {"mk": "fin", "line": "청년 대출 조건을 소득별로 나누면 체감 효과가 훨씬 커집니다."}], "rushLine": "…부지 매입은 우리 부처가 직접 챙겨야 합니다. 다른 곳에 맡겼다간 또 시늉만 남습니다.", "choices": [{"key": "pass", "label": "가결(통과)", "hint": "여론 ▲ ▲ · 경제 ▼", "eff": {"app": 3, "eco": -1, "sec": 0, "par": -1}, "result": "청년 주거 복합단지 공급 대책이 가결됐습니다. 청년층은 환호했지만 재정 부담 우려도 나왔습니다."}, {"key": "revise", "label": "수정·조건부 가결", "hint": "균형 · 민간 참여", "eff": {"app": 1, "eco": 1, "sec": 0, "par": 1}, "result": "2곳은 공공이, 2곳은 민간 합동으로 추진하기로 했습니다. 속도와 재정 부담 사이에서 절충했습니다."}, {"key": "hold", "label": "보류(재검토)", "hint": "의회 ▲ · 여론 ▼", "eff": {"app": -2, "eco": 0, "sec": 0, "par": 2}, "result": "부지 선정을 다시 검토하기로 했습니다. ‘청년 주거 공약이 또 미뤄졌다’는 반응이 나왔습니다."}, {"key": "refer", "label": "국회 특위 회부 (시한부 보류)", "hint": "시한부 보류·특위 구성 · 의회 ▲", "eff": {"app": 0, "eco": 0, "sec": 0, "par": 3}, "result": "청년 주거 단지 대책을 국회 특위에 회부해 6개월 시한으로 부지 선정을 공개 검증합니다. 청년층은 ‘또 미루나’라며 아쉬워했습니다."}]}, {"id": "defense_care", "icon": "🛡️", "tag": "국방·보훈", "title": "장병 처우·전력 현대화 패키지", "desc": "장병 급여 인상과 노후 전력 교체를 한 묶음으로 추진하는 안건. 재원 배분이 쟁점이다.", "speakers": [{"mk": "mod", "line": "장병 급여를 올리고 노후 장비를 바꾸는 일은 미룰 수 없습니다. 함께 가야 합니다."}, {"mk": "mpva", "line": "제대한 장병이 사회에 자리 잡도록 보훈과 취업 지원까지 한 묶음이어야 합니다."}, {"mk": "mpb", "line": "둘 다 하면 올해 재정이 빠듯합니다. 우선순위를 정해야 합니다."}], "rushLine": "…국방 현대화 예산은 우리 부처가 쥐고 있어야 합니다. 다른 부처가 만지면 일그러집니다.", "choices": [{"key": "pass", "label": "가결(통과)", "hint": "안보 ▲ ▲ · 경제 ▼", "eff": {"app": 1, "eco": -1, "sec": 3, "par": -1}, "result": "장병 처우·전력 현대화 패키지가 가결됐습니다. 안보 강화에는 환영, 재정 부담에는 우려가 나왔습니다."}, {"key": "revise", "label": "수정·조건부 가결", "hint": "균형 · 단계 추진", "eff": {"app": 1, "eco": 1, "sec": 2, "par": 1}, "result": "급여 인상은 원안대로, 전력 교체는 2년에 나눠 하기로 의결했습니다. 무리 없는 속도입니다."}, {"key": "hold", "label": "보류(재검토)", "hint": "의회 ▲ · 안보 ▼", "eff": {"app": 0, "eco": 0, "sec": -2, "par": 2}, "result": "재원 배분을 다시 검토하기로 했습니다. 장병 단체는 “또 뒤로 밀렸다”며 아쉬워했습니다."}, {"key": "refer", "label": "국회 특위 회부 (시한부 보류)", "hint": "시한부 보류·특위 구성 · 의회 ▲", "eff": {"app": 0, "eco": 0, "sec": 0, "par": 3}, "result": "장병 처우·전력 현대화 패키지를 국회 특위에 회부해 6개월 안에 재원 배분을 다시 협의합니다."}]}, {"id": "rural_med", "icon": "🏥", "tag": "의료", "title": "지역 필수의료 인력 확충 대책", "desc": "지방 의료기관에 필수과 전문의를 배치하고 파격 보상을 주는 안건.", "speakers": [{"mk": "mohw", "line": "지방 응급실이 밤마다 닫힙니다. 보상과 정주 여건을 같이 줘야 의사가 갑니다."}, {"mk": "edu", "line": "지방 의대 정원을 늘리고 지역 병원 실습을 붙이면 흐름이 바뀝니다."}, {"mk": "mois", "line": "의료 인력만으로는 안 됩니다. 주거·교통까지 지자체가 함께 챙겨야 합니다."}], "rushLine": "…보상 기준은 우리 부처가 정합니다. 다른 부처가 끼면 현장과 어긋납니다.", "choices": [{"key": "pass", "label": "가결(통과)", "hint": "여론 ▲ ▲ · 의회 ▼", "eff": {"app": 3, "eco": -1, "sec": 0, "par": -1}, "result": "지역 필수의료 인력 확충 대책이 가결됐습니다. 지방 주민들은 반겼지만 재정 부담 논란이 제기됐습니다."}, {"key": "revise", "label": "수정·조건부 가결", "hint": "균형 · 지자체 협력", "eff": {"app": 2, "eco": 0, "sec": 0, "par": 1}, "result": "중앙·지자체 분담 비율을 정하고, 지방 의대 정원은 단계적으로 늘리기로 했습니다."}, {"key": "hold", "label": "보류(재검토)", "hint": "의회 ▲ · 여론 ▼", "eff": {"app": -2, "eco": 0, "sec": 0, "par": 2}, "result": "재원 분담을 더 따져 보기로 했습니다. 지방 환자들은 “또 미뤘다”며 실망했습니다."}, {"key": "refer", "label": "국회 특위 회부 (시한부 보류)", "hint": "시한부 보류·특위 구성 · 의회 ▲", "eff": {"app": 0, "eco": 0, "sec": 0, "par": 3}, "result": "지역 필수의료 대책을 국회 특위에 회부해 6개월 시한으로 중앙·지방 분담을 협의합니다."}]}, {"id": "metro_rail", "icon": "🚄", "tag": "교통", "title": "광역 교통망 확충 우선순위", "desc": "광역철도 3개 노선 중 어디부터 착공할지, 그리고 총사업비를 어떻게 나눌지 정하는 안건.", "speakers": [{"mk": "molit", "line": "수도권 외곽에서 서울로 가는 길이 막혀 있습니다. 1호선부터 시작해야 효과가 큽니다."}, {"mk": "mois", "line": "지방 도시도 예외가 아닙니다. 노선 하나만 좋아지면 지역 전체가 멈춥니다."}, {"mk": "mpb", "line": "총사업비를 다 얹으면 다른 사업이 밀립니다. 차수별로 나누어야 합니다."}], "rushLine": "…노선은 우리 부처 계획대로 가야 합니다. 지역 요구에 흔들리면 끝이 없습니다.", "choices": [{"key": "pass", "label": "가결(통과)", "hint": "경제 ▲ · 여론 ▲ · 의회 ▼", "eff": {"app": 2, "eco": 2, "sec": 0, "par": -2}, "result": "광역 교통망 확충 우선순위가 원안대로 가결됐습니다. 1호선부터 착공합니다."}, {"key": "revise", "label": "수정·조건부 가결", "hint": "균형 · 지역 배분", "eff": {"app": 1, "eco": 1, "sec": 0, "par": 1}, "result": "1호선은 내년 착공, 2·3호선은 타당성 재조사 후 순차 착공하기로 의결했습니다."}, {"key": "hold", "label": "보류(재검토)", "hint": "안정 · 의회 ▲", "eff": {"app": -1, "eco": 0, "sec": 0, "par": 2}, "result": "노선 우선순위를 다시 검토하기로 했습니다. 지역 주민들은 고개를 갸웃했습니다."}, {"key": "refer", "label": "국회 특위 회부 (시한부 보류)", "hint": "시한부 보류·특위 구성 · 의회 ▲", "eff": {"app": 0, "eco": 0, "sec": 0, "par": 3}, "result": "광역 교통망 우선순위를 국회 특위에 회부해 6개월 안에 노선별 타당성을 공개 검증합니다."}]}, {"id": "household_debt", "icon": "💳", "tag": "금융", "title": "가계부채·금융시장 안정 조치", "desc": "고금리로 어려운 차주를 위한 상환 연장과 은행 대출 규제 조정을 담은 안건.", "speakers": [{"mk": "fin", "line": "상환 부담이 커진 가구가 늘었습니다. 연장과 재조정을 빨리 해야 합니다."}, {"mk": "molit", "line": "대출 규제만 조이면 주택 거래가 얼어붙고 전세 시장이 먼저 흔들립니다."}, {"mk": "mpb", "line": "지원을 늘리면 재정 부담은 줄어들지만, 도덕적 해이 논란은 남습니다."}], "rushLine": "…금융 안정은 우리 부처가 책임집니다. 다른 부처가 규제를 건드리면 시장이 흔들립니다.", "choices": [{"key": "pass", "label": "가결(통과)", "hint": "경제 ▲ · 여론 ▲", "eff": {"app": 2, "eco": 2, "sec": 0, "par": -1}, "result": "가계부채 안정 조치가 가결됐습니다. 차주들은 숨을 돌렸고, 은행권은 여신 축소를 우려했습니다."}, {"key": "revise", "label": "수정·조건부 가결", "hint": "균형 · 단계 시행", "eff": {"app": 1, "eco": 1, "sec": 0, "par": 1}, "result": "상환 연장은 바로 시행하되, 대출 규제 조정은 6개월 뒤 재검토하기로 했습니다."}, {"key": "hold", "label": "보류(재검토)", "hint": "의회 ▲ · 경제 ▼", "eff": {"app": -1, "eco": -2, "sec": 0, "par": 2}, "result": "금융 당국과 추가 협의를 거치기로 했습니다. 시장은 “또 미루나”라며 불안해했습니다."}, {"key": "refer", "label": "국회 특위 회부 (시한부 보류)", "hint": "시한부 보류·특위 구성 · 의회 ▲", "eff": {"app": 0, "eco": 0, "sec": 0, "par": 3}, "result": "가계부채 안정 조치를 국회 특위에 회부해 6개월 시한으로 은행권과 재협의합니다. 시장은 일단 숨을 고르는 분위기입니다."}]}, {"id": "small_biz", "icon": "🏪", "tag": "소상공인", "title": "소상공인 상생금융 지원", "desc": "골목 상점의 임대료 부담과 고금리 대출을 덜어 주는 저리 대출·임대료 보조 안건.", "speakers": [{"mk": "mss", "line": "가게 문 닫는 소리가 곳곳에서 들립니다. 저리 대출과 임대료 보조가 급합니다."}, {"mk": "fin", "line": "돈이 없으면 말뿐입니다. 은행 출연을 끌어내야 지원 규모가 나옵니다."}, {"mk": "moel", "line": "가게가 살아야 일자리도 남습니다. 고용 유지 조건을 함께 걸어야 합니다."}], "rushLine": "…상생금융은 우리 부처가 틀을 잡아야 합니다. 은행이 마음대로 굴리면 골목은 그대로입니다.", "choices": [{"key": "pass", "label": "가결(통과)", "hint": "여론 ▲ ▲ · 경제 ▼", "eff": {"app": 3, "eco": -1, "sec": 0, "par": -1}, "result": "소상공인 상생금융 지원이 가결됐습니다. 상인들은 반겼고, 은행권은 출연 부담을 우려했습니다."}, {"key": "revise", "label": "수정·조건부 가결", "hint": "균형 · 민관 분담", "eff": {"app": 1, "eco": 1, "sec": 0, "par": 1}, "result": "은행 출연 비중을 높이고, 고용 유지 조건을 붙여 의결했습니다."}, {"key": "hold", "label": "보류(재검토)", "hint": "의회 ▲ · 여론 ▼", "eff": {"app": -2, "eco": 0, "sec": 0, "par": 2}, "result": "은행 출연 규모를 다시 협의하기로 했습니다. 상인들은 “또 기다리나”라며 한숨을 쉬었습니다."}, {"key": "refer", "label": "국회 특위 회부 (시한부 보류)", "hint": "시한부 보류·특위 구성 · 의회 ▲", "eff": {"app": 0, "eco": 0, "sec": 0, "par": 3}, "result": "소상공인 상생금융 안건을 국회 특위에 회부해 6개월 안에 은행 출연 규모를 다시 협의합니다."}]}, {"id": "culture_fund", "icon": "🎭", "tag": "문화·외교", "title": "한빛 문화 수출 확대 펀드", "desc": "해외 공연·콘텐츠·관광 홍보에 쓰일 모펀드를 조성하고 민간 투자를 끌어들이는 안건.", "speakers": [{"mk": "mcst", "line": "한빛의 음악과 드라마는 이미 해외에서 통합니다. 펀드가 있으면 규모가 커집니다."}, {"mk": "mofa", "line": "수출은 외교가 먼저 길을 열어야 합니다. 재외공관과 묶어야 효과가 납니다."}, {"mk": "fin", "line": "모펀드는 민간이 먼저 참여할 때만 의미가 있습니다. 규모를 욕심내면 실패합니다."}], "rushLine": "…문화 수출은 우리 부처의 판이어야 합니다. 외교가 끼어들면 예술이 아니라 홍보가 됩니다.", "choices": [{"key": "pass", "label": "가결(통과)", "hint": "경제 ▲ · 여론 ▲", "eff": {"app": 2, "eco": 1, "sec": 0, "par": 0}, "result": "한빛 문화 수출 확대 펀드가 가결됐습니다. 업계는 환호했고, 일각에서는 ‘대형 기획사 편중’을 걱정했습니다."}, {"key": "revise", "label": "수정·조건부 가결", "hint": "균형 · 다양성 배려", "eff": {"app": 1, "eco": 1, "sec": 0, "par": 1}, "result": "중소 제작사와 지역 예술인 몫을 정한 뒤 펀드를 조성하기로 했습니다."}, {"key": "hold", "label": "보류(재검토)", "hint": "안정 · 의회 ▲", "eff": {"app": -1, "eco": 0, "sec": 0, "par": 1}, "result": "민간 출자 구조를 다시 설계하기로 했습니다. 업계는 아쉬움을 표했습니다."}, {"key": "refer", "label": "국회 특위 회부 (시한부 보류)", "hint": "시한부 보류·특위 구성 · 의회 ▲", "eff": {"app": 0, "eco": 0, "sec": 0, "par": 3}, "result": "문화 수출 펀드를 국회 특위에 회부해 6개월 시한으로 민간 출자 구조와 지원 대상을 검증합니다."}]}, {"id": "farm_logis", "icon": "🌾", "tag": "농수산", "title": "농수산물 유통 구조 혁신", "desc": "산지 직거래와 스마트 물류센터 확충으로 유통 단계를 줄이는 안건.", "speakers": [{"mk": "mafra", "line": "밭에서 식탁까지 단계가 너무 많습니다. 직거래와 물류센터가 답입니다."}, {"mk": "meenv", "line": "물류를 늘리면 냉장·수송 탄소가 늘어납니다. 저탄소 운송 기준을 붙여야 합니다."}, {"mk": "mof", "line": "수산물은 항만부터 막힙니다. 바다 쪽 체계도 같이 손봐야 합니다."}], "rushLine": "…유통 개편은 우리 부처가 설계해야 합니다. 환경 기준을 끼우면 현장이 또 멈춥니다.", "choices": [{"key": "pass", "label": "가결(통과)", "hint": "경제 ▲ · 여론 ▲", "eff": {"app": 2, "eco": 2, "sec": 0, "par": -1}, "result": "농수산물 유통 구조 혁신이 가결됐습니다. 소비자들은 기대했고, 중간 유통업계는 반발했습니다."}, {"key": "revise", "label": "수정·조건부 가결", "hint": "균형 · 저탄소 기준", "eff": {"app": 1, "eco": 1, "sec": 0, "par": 1}, "result": "스마트 물류센터에 저탄소 운송 기준을 붙여 단계적으로 추진하기로 했습니다."}, {"key": "hold", "label": "보류(재검토)", "hint": "의회 ▲ · 안정", "eff": {"app": -1, "eco": 0, "sec": 0, "par": 2}, "result": "중간 유통업계 의견을 더 듣기로 했습니다. ‘또 농민만 기다린다’는 목소리가 나왔습니다."}, {"key": "refer", "label": "국회 특위 회부 (시한부 보류)", "hint": "시한부 보류·특위 구성 · 의회 ▲", "eff": {"app": 0, "eco": 0, "sec": 0, "par": 3}, "result": "농수산물 유통 혁신안을 국회 특위에 회부해 6개월 안에 산지·중간 유통·소비자 의견을 공개 청문으로 듣습니다."}]}, {"id": "platform_worker", "icon": "👷", "tag": "노동", "title": "플랫폼 노동자 보호 기준", "desc": "배달·대리·가사 플랫폼 종사자의 산재 보험과 계약 조건을 정하는 기준을 만드는 안건.", "speakers": [{"mk": "moel", "line": "비 오는 날에도 달리는 사람들이 사고를 당해도 보호받지 못합니다. 기준이 필요합니다."}, {"mk": "moj", "line": "기준을 잘못 잡으면 플랫폼과의 소송이 줄을 잇습니다. 법적 다툼을 줄일 문구가 중요합니다."}, {"mk": "mss", "line": "플랫폼 업체도 중소기업입니다. 비용을 한꺼번에 얹으면 문을 닫습니다."}], "rushLine": "…노동 기준은 우리 부처안대로 가야 합니다. 업계 사정을 듣다 보면 아무것도 못 정합니다.", "choices": [{"key": "pass", "label": "가결(통과)", "hint": "여론 ▲ · 경제 ▼", "eff": {"app": 3, "eco": -1, "sec": 0, "par": -1}, "result": "플랫폼 노동자 보호 기준이 원안대로 의결됐습니다. 노동계는 환영했고, 업계는 비용 부담을 호소했습니다."}, {"key": "revise", "label": "수정·조건부 가결", "hint": "균형 · 단계 적용", "eff": {"app": 1, "eco": 1, "sec": 0, "par": 1}, "result": "산재 보험은 즉시, 계약 기준은 1년 유예 후 적용하기로 절충했습니다."}, {"key": "hold", "label": "보류(재검토)", "hint": "의회 ▲ · 여론 ▼", "eff": {"app": -2, "eco": 0, "sec": 0, "par": 2}, "result": "업계·노동계 의견을 다시 들은 뒤 기준을 만들기로 했습니다. 노동계는 실망을 표했습니다."}, {"key": "refer", "label": "국회 특위 회부 (시한부 보류)", "hint": "시한부 보류·특위 구성 · 의회 ▲", "eff": {"app": 0, "eco": 0, "sec": 0, "par": 3}, "result": "플랫폼 노동자 보호 기준을 국회 특위에 회부해 6개월 시한으로 법적 문구를 다시 다듬습니다."}]}]};
+  /* v10 — 국무회의 안건 12종 · 의사봉 · 제1호 결재 (v15: 안건 +12종 → 총 24종) */
+  var COUNCIL = {"kicker": "한빛 공화국 · 국무회의", "title": "제1호 안건을 상정합니다", "rosterLabel": "출석 국무위원 21석 보기", "docHead": "한빛 공화국 국무회의 의결서", "seal": "제21대 대통령 재가", "agendas": [{"id": "edu_digital", "icon": "📚", "tag": "교육", "title": "교실 디지털 전환 시범사업", "desc": "전국 1만 학급에 디지털 기기와 학습 플랫폼을 보급하는 3년 사업. 규모와 추진 속도가 쟁점이다.", "speakers": [{"mk": "edu", "line": "현장 교사들이 기기를 다룰 줄 알아야 수업이 바뀝니다. 연수부터 확보해야 합니다."}, {"mk": "sci", "line": "플랫폼은 우리 쪽이 2년이면 깝니다. 다만 속도만 올리면 교실은 못 따라옵니다."}, {"mk": "mpb", "line": "3년 총액이 만만치 않습니다. 올해는 절반만 잡고 평가부터 받는 게 안전합니다."}], "rushLine": "…아무튼 이 사업은 우리 부처가 주도해야 합니다. 옆에서 이러쿵저러쿵 말이 많네요.", "choices": [{"key": "pass", "label": "가결(통과)", "hint": "여론 ▲ · 의회 ▼ · 속도", "eff": {"app": 2, "eco": 1, "sec": 0, "par": -2}, "result": "교실 디지털 전환 시범사업이 원안대로 의결됐습니다. 속도는 붙었지만 야당은 ‘졸속’이라고 반발했습니다."}, {"key": "revise", "label": "수정·조건부 가결", "hint": "균형 · 단계 추진", "eff": {"app": 1, "eco": 1, "sec": 0, "par": 1}, "result": "1단계 3천 학급부터 시범 추진하고, 평가 후 확대하기로 의결했습니다. 여야 모두 수긍했습니다."}, {"key": "hold", "label": "보류(재검토)", "hint": "의회 ▲ · 안정 · 여론 ▼", "eff": {"app": -1, "eco": 0, "sec": 0, "par": 2}, "result": "안건을 보류하고 현장 교사 의견을 다시 듣기로 했습니다. 안정적이지만 학부모 기대는 접어 두어야 합니다."}, {"key": "refer", "label": "국회 특위 회부 (시한부 보류)", "hint": "시한부 보류·특위 구성 · 의회 ▲", "eff": {"app": 0, "eco": 0, "sec": 0, "par": 3}, "result": "안건을 국회 교육 특별위원회에 회부해 6개월 시한으로 재검토하기로 했습니다. 교사·학부모 의견을 공개 청문으로 듣습니다."}]}, {"id": "grid_renew", "icon": "🌱", "tag": "기후·에너지", "title": "재생에너지 계통 연결 투자 계획", "desc": "솔라·풍력 발전을 전력망에 잇는 송전선로와 저장장치를 5년간 확충하는 안건.", "speakers": [{"mk": "meenv", "line": "발전소는 선는데 전력망이 막혀 전기를 못 보냅니다. 계통 연결부터 풀어야 합니다."}, {"mk": "motie", "line": "계통을 급하게 깔면 공장 전기요금이 먼저 오릅니다. 산업계 부담을 줄여야 합니다."}, {"mk": "mpb", "line": "민자 유치를 섞으면 재정 부담은 줄지만, 요금 인상 논란은 남습니다."}], "rushLine": "…우리 부처가 전력망을 쥐고 있어야 사업이 굴러갑니다. 이 부분은 양보하기 어렵습니다.", "choices": [{"key": "pass", "label": "가결(통과)", "hint": "여론 ▲ ▲ · 경제 ▼", "eff": {"app": 3, "eco": -1, "sec": 0, "par": -1}, "result": "계통 연결 투자 계획이 원안 가결됐습니다. 환경단체는 환영했고, 산업계는 요금 인상을 걱정했습니다."}, {"key": "revise", "label": "수정·조건부 가결", "hint": "균형 · 산업 배려", "eff": {"app": 1, "eco": 1, "sec": 0, "par": 1}, "result": "산업용 요금 인상 폭을 낮추고 민자 비중을 늘려 의결했습니다. 양쪽 모두 ‘아쉽지만 낫다’고 했습니다."}, {"key": "hold", "label": "보류(재검토)", "hint": "의회 ▲ · 안정", "eff": {"app": -1, "eco": 0, "sec": 0, "par": 2}, "result": "요금 영향 분석과 주민 협의를 다시 거치기로 했습니다. ‘일단 멈췄다’는 평가와 ‘또 미뤘다’는 평가가 갈렸습니다."}, {"key": "refer", "label": "국회 특위 회부 (시한부 보류)", "hint": "시한부 보류·특위 구성 · 의회 ▲", "eff": {"app": 0, "eco": 0, "sec": 0, "par": 3}, "result": "재생에너지 계통 투자안을 국회 특위에 회부해 6개월 시한으로 요금 영향을 먼저 검증합니다."}]}, {"id": "ai_hub", "icon": "🛰️", "tag": "첨단산업", "title": "국가 AI 인재·컴퓨팅 거점 구축", "desc": "대형 컴퓨팅 센터 2곳과 지방 대학·기업 연계 인재 양성 프로그램을 함께 짓는 안건.", "speakers": [{"mk": "sci", "line": "컴퓨팅 자원이 없으면 대학 연구도 기업 개발도 다른 나라로 나갑니다. 지금이 기회입니다."}, {"mk": "edu", "line": "지방 대학에 인재 프로그램을 붙이면 지역을 떠나려는 학생을 붙잡을 수 있습니다."}, {"mk": "motie", "line": "센터는 대기업만 쓸 거라는 말이 벌써 돕니다. 중소기업 몫을 정해 두어야 합니다."}], "rushLine": "…컴퓨팅 센터는 우리 부처가 관리해야 합니다. 다른 부처에 넘기면 일이 안 됩니다.", "choices": [{"key": "pass", "label": "가결(통과)", "hint": "경제 ▲ · 여론 ▲ · 의회 ▼", "eff": {"app": 2, "eco": 2, "sec": 0, "par": -2}, "result": "AI 인재·컴퓨팅 거점 구축이 가결됐습니다. 야당은 ‘대기업 배 불리기’라고 비판했습니다."}, {"key": "revise", "label": "수정·조건부 가결", "hint": "균형 · 중소기업 몫", "eff": {"app": 1, "eco": 2, "sec": 0, "par": 1}, "result": "컴퓨팅 사용의 일정 비율을 중소기업에 돌리고, 지방 캠퍼스 프로그램을 함께 넣어 의결했습니다."}, {"key": "hold", "label": "보류(재검토)", "hint": "안정 · 의회 ▲", "eff": {"app": -1, "eco": -1, "sec": 0, "par": 2}, "result": "입지와 운영 주체를 더 검토하기로 했습니다. 기업들은 “또 늦어지나”라며 아쉬워했습니다."}, {"key": "refer", "label": "국회 특위 회부 (시한부 보류)", "hint": "시한부 보류·특위 구성 · 의회 ▲", "eff": {"app": 0, "eco": 0, "sec": 0, "par": 3}, "result": "AI 컴퓨팅 거점 안건을 국회 특위에 회부해 6개월 안에 입지와 운영 주체를 공개 공론으로 정합니다."}]}, {"id": "youth_home", "icon": "🏠", "tag": "주거", "title": "청년 주거 복합단지 공급 대책", "desc": "수도권과 광역시에 청년·신혼부부용 주거 단지 4곳을 짓는 사업. 부지 선정과 사업 방식이 쟁점이다.", "speakers": [{"mk": "molit", "line": "부지 네 곳은 이미 후보지가 있습니다. 기획을 서두르면 3년 안에 첫 입주가 가능합니다."}, {"mk": "mpb", "line": "토지 보상과 건설비를 합치면 5년간 큰돈입니다. 공공이 전부 떠안을 수는 없습니다."}, {"mk": "fin", "line": "청년 대출 조건을 소득별로 나누면 체감 효과가 훨씬 커집니다."}], "rushLine": "…부지 매입은 우리 부처가 직접 챙겨야 합니다. 다른 곳에 맡겼다간 또 시늉만 남습니다.", "choices": [{"key": "pass", "label": "가결(통과)", "hint": "여론 ▲ ▲ · 경제 ▼", "eff": {"app": 3, "eco": -1, "sec": 0, "par": -1}, "result": "청년 주거 복합단지 공급 대책이 가결됐습니다. 청년층은 환호했지만 재정 부담 우려도 나왔습니다."}, {"key": "revise", "label": "수정·조건부 가결", "hint": "균형 · 민간 참여", "eff": {"app": 1, "eco": 1, "sec": 0, "par": 1}, "result": "2곳은 공공이, 2곳은 민간 합동으로 추진하기로 했습니다. 속도와 재정 부담 사이에서 절충했습니다."}, {"key": "hold", "label": "보류(재검토)", "hint": "의회 ▲ · 여론 ▼", "eff": {"app": -2, "eco": 0, "sec": 0, "par": 2}, "result": "부지 선정을 다시 검토하기로 했습니다. ‘청년 주거 공약이 또 미뤄졌다’는 반응이 나왔습니다."}, {"key": "refer", "label": "국회 특위 회부 (시한부 보류)", "hint": "시한부 보류·특위 구성 · 의회 ▲", "eff": {"app": 0, "eco": 0, "sec": 0, "par": 3}, "result": "청년 주거 단지 대책을 국회 특위에 회부해 6개월 시한으로 부지 선정을 공개 검증합니다. 청년층은 ‘또 미루나’라며 아쉬워했습니다."}]}, {"id": "defense_care", "icon": "🛡️", "tag": "국방·보훈", "title": "장병 처우·전력 현대화 패키지", "desc": "장병 급여 인상과 노후 전력 교체를 한 묶음으로 추진하는 안건. 재원 배분이 쟁점이다.", "speakers": [{"mk": "mod", "line": "장병 급여를 올리고 노후 장비를 바꾸는 일은 미룰 수 없습니다. 함께 가야 합니다."}, {"mk": "mpva", "line": "제대한 장병이 사회에 자리 잡도록 보훈과 취업 지원까지 한 묶음이어야 합니다."}, {"mk": "mpb", "line": "둘 다 하면 올해 재정이 빠듯합니다. 우선순위를 정해야 합니다."}], "rushLine": "…국방 현대화 예산은 우리 부처가 쥐고 있어야 합니다. 다른 부처가 만지면 일그러집니다.", "choices": [{"key": "pass", "label": "가결(통과)", "hint": "안보 ▲ ▲ · 경제 ▼", "eff": {"app": 1, "eco": -1, "sec": 3, "par": -1}, "result": "장병 처우·전력 현대화 패키지가 가결됐습니다. 안보 강화에는 환영, 재정 부담에는 우려가 나왔습니다."}, {"key": "revise", "label": "수정·조건부 가결", "hint": "균형 · 단계 추진", "eff": {"app": 1, "eco": 1, "sec": 2, "par": 1}, "result": "급여 인상은 원안대로, 전력 교체는 2년에 나눠 하기로 의결했습니다. 무리 없는 속도입니다."}, {"key": "hold", "label": "보류(재검토)", "hint": "의회 ▲ · 안보 ▼", "eff": {"app": 0, "eco": 0, "sec": -2, "par": 2}, "result": "재원 배분을 다시 검토하기로 했습니다. 장병 단체는 “또 뒤로 밀렸다”며 아쉬워했습니다."}, {"key": "refer", "label": "국회 특위 회부 (시한부 보류)", "hint": "시한부 보류·특위 구성 · 의회 ▲", "eff": {"app": 0, "eco": 0, "sec": 0, "par": 3}, "result": "장병 처우·전력 현대화 패키지를 국회 특위에 회부해 6개월 안에 재원 배분을 다시 협의합니다."}]}, {"id": "rural_med", "icon": "🏥", "tag": "의료", "title": "지역 필수의료 인력 확충 대책", "desc": "지방 의료기관에 필수과 전문의를 배치하고 파격 보상을 주는 안건.", "speakers": [{"mk": "mohw", "line": "지방 응급실이 밤마다 닫힙니다. 보상과 정주 여건을 같이 줘야 의사가 갑니다."}, {"mk": "edu", "line": "지방 의대 정원을 늘리고 지역 병원 실습을 붙이면 흐름이 바뀝니다."}, {"mk": "mois", "line": "의료 인력만으로는 안 됩니다. 주거·교통까지 지자체가 함께 챙겨야 합니다."}], "rushLine": "…보상 기준은 우리 부처가 정합니다. 다른 부처가 끼면 현장과 어긋납니다.", "choices": [{"key": "pass", "label": "가결(통과)", "hint": "여론 ▲ ▲ · 의회 ▼", "eff": {"app": 3, "eco": -1, "sec": 0, "par": -1}, "result": "지역 필수의료 인력 확충 대책이 가결됐습니다. 지방 주민들은 반겼지만 재정 부담 논란이 제기됐습니다."}, {"key": "revise", "label": "수정·조건부 가결", "hint": "균형 · 지자체 협력", "eff": {"app": 2, "eco": 0, "sec": 0, "par": 1}, "result": "중앙·지자체 분담 비율을 정하고, 지방 의대 정원은 단계적으로 늘리기로 했습니다."}, {"key": "hold", "label": "보류(재검토)", "hint": "의회 ▲ · 여론 ▼", "eff": {"app": -2, "eco": 0, "sec": 0, "par": 2}, "result": "재원 분담을 더 따져 보기로 했습니다. 지방 환자들은 “또 미뤘다”며 실망했습니다."}, {"key": "refer", "label": "국회 특위 회부 (시한부 보류)", "hint": "시한부 보류·특위 구성 · 의회 ▲", "eff": {"app": 0, "eco": 0, "sec": 0, "par": 3}, "result": "지역 필수의료 대책을 국회 특위에 회부해 6개월 시한으로 중앙·지방 분담을 협의합니다."}]}, {"id": "metro_rail", "icon": "🚄", "tag": "교통", "title": "광역 교통망 확충 우선순위", "desc": "광역철도 3개 노선 중 어디부터 착공할지, 그리고 총사업비를 어떻게 나눌지 정하는 안건.", "speakers": [{"mk": "molit", "line": "수도권 외곽에서 서울로 가는 길이 막혀 있습니다. 1호선부터 시작해야 효과가 큽니다."}, {"mk": "mois", "line": "지방 도시도 예외가 아닙니다. 노선 하나만 좋아지면 지역 전체가 멈춥니다."}, {"mk": "mpb", "line": "총사업비를 다 얹으면 다른 사업이 밀립니다. 차수별로 나누어야 합니다."}], "rushLine": "…노선은 우리 부처 계획대로 가야 합니다. 지역 요구에 흔들리면 끝이 없습니다.", "choices": [{"key": "pass", "label": "가결(통과)", "hint": "경제 ▲ · 여론 ▲ · 의회 ▼", "eff": {"app": 2, "eco": 2, "sec": 0, "par": -2}, "result": "광역 교통망 확충 우선순위가 원안대로 가결됐습니다. 1호선부터 착공합니다."}, {"key": "revise", "label": "수정·조건부 가결", "hint": "균형 · 지역 배분", "eff": {"app": 1, "eco": 1, "sec": 0, "par": 1}, "result": "1호선은 내년 착공, 2·3호선은 타당성 재조사 후 순차 착공하기로 의결했습니다."}, {"key": "hold", "label": "보류(재검토)", "hint": "안정 · 의회 ▲", "eff": {"app": -1, "eco": 0, "sec": 0, "par": 2}, "result": "노선 우선순위를 다시 검토하기로 했습니다. 지역 주민들은 고개를 갸웃했습니다."}, {"key": "refer", "label": "국회 특위 회부 (시한부 보류)", "hint": "시한부 보류·특위 구성 · 의회 ▲", "eff": {"app": 0, "eco": 0, "sec": 0, "par": 3}, "result": "광역 교통망 우선순위를 국회 특위에 회부해 6개월 안에 노선별 타당성을 공개 검증합니다."}]}, {"id": "household_debt", "icon": "💳", "tag": "금융", "title": "가계부채·금융시장 안정 조치", "desc": "고금리로 어려운 차주를 위한 상환 연장과 은행 대출 규제 조정을 담은 안건.", "speakers": [{"mk": "fin", "line": "상환 부담이 커진 가구가 늘었습니다. 연장과 재조정을 빨리 해야 합니다."}, {"mk": "molit", "line": "대출 규제만 조이면 주택 거래가 얼어붙고 전세 시장이 먼저 흔들립니다."}, {"mk": "mpb", "line": "지원을 늘리면 재정 부담은 줄어들지만, 도덕적 해이 논란은 남습니다."}], "rushLine": "…금융 안정은 우리 부처가 책임집니다. 다른 부처가 규제를 건드리면 시장이 흔들립니다.", "choices": [{"key": "pass", "label": "가결(통과)", "hint": "경제 ▲ · 여론 ▲", "eff": {"app": 2, "eco": 2, "sec": 0, "par": -1}, "result": "가계부채 안정 조치가 가결됐습니다. 차주들은 숨을 돌렸고, 은행권은 여신 축소를 우려했습니다."}, {"key": "revise", "label": "수정·조건부 가결", "hint": "균형 · 단계 시행", "eff": {"app": 1, "eco": 1, "sec": 0, "par": 1}, "result": "상환 연장은 바로 시행하되, 대출 규제 조정은 6개월 뒤 재검토하기로 했습니다."}, {"key": "hold", "label": "보류(재검토)", "hint": "의회 ▲ · 경제 ▼", "eff": {"app": -1, "eco": -2, "sec": 0, "par": 2}, "result": "금융 당국과 추가 협의를 거치기로 했습니다. 시장은 “또 미루나”라며 불안해했습니다."}, {"key": "refer", "label": "국회 특위 회부 (시한부 보류)", "hint": "시한부 보류·특위 구성 · 의회 ▲", "eff": {"app": 0, "eco": 0, "sec": 0, "par": 3}, "result": "가계부채 안정 조치를 국회 특위에 회부해 6개월 시한으로 은행권과 재협의합니다. 시장은 일단 숨을 고르는 분위기입니다."}]}, {"id": "small_biz", "icon": "🏪", "tag": "소상공인", "title": "소상공인 상생금융 지원", "desc": "골목 상점의 임대료 부담과 고금리 대출을 덜어 주는 저리 대출·임대료 보조 안건.", "speakers": [{"mk": "mss", "line": "가게 문 닫는 소리가 곳곳에서 들립니다. 저리 대출과 임대료 보조가 급합니다."}, {"mk": "fin", "line": "돈이 없으면 말뿐입니다. 은행 출연을 끌어내야 지원 규모가 나옵니다."}, {"mk": "moel", "line": "가게가 살아야 일자리도 남습니다. 고용 유지 조건을 함께 걸어야 합니다."}], "rushLine": "…상생금융은 우리 부처가 틀을 잡아야 합니다. 은행이 마음대로 굴리면 골목은 그대로입니다.", "choices": [{"key": "pass", "label": "가결(통과)", "hint": "여론 ▲ ▲ · 경제 ▼", "eff": {"app": 3, "eco": -1, "sec": 0, "par": -1}, "result": "소상공인 상생금융 지원이 가결됐습니다. 상인들은 반겼고, 은행권은 출연 부담을 우려했습니다."}, {"key": "revise", "label": "수정·조건부 가결", "hint": "균형 · 민관 분담", "eff": {"app": 1, "eco": 1, "sec": 0, "par": 1}, "result": "은행 출연 비중을 높이고, 고용 유지 조건을 붙여 의결했습니다."}, {"key": "hold", "label": "보류(재검토)", "hint": "의회 ▲ · 여론 ▼", "eff": {"app": -2, "eco": 0, "sec": 0, "par": 2}, "result": "은행 출연 규모를 다시 협의하기로 했습니다. 상인들은 “또 기다리나”라며 한숨을 쉬었습니다."}, {"key": "refer", "label": "국회 특위 회부 (시한부 보류)", "hint": "시한부 보류·특위 구성 · 의회 ▲", "eff": {"app": 0, "eco": 0, "sec": 0, "par": 3}, "result": "소상공인 상생금융 안건을 국회 특위에 회부해 6개월 안에 은행 출연 규모를 다시 협의합니다."}]}, {"id": "culture_fund", "icon": "🎭", "tag": "문화·외교", "title": "한빛 문화 수출 확대 펀드", "desc": "해외 공연·콘텐츠·관광 홍보에 쓰일 모펀드를 조성하고 민간 투자를 끌어들이는 안건.", "speakers": [{"mk": "mcst", "line": "한빛의 음악과 드라마는 이미 해외에서 통합니다. 펀드가 있으면 규모가 커집니다."}, {"mk": "mofa", "line": "수출은 외교가 먼저 길을 열어야 합니다. 재외공관과 묶어야 효과가 납니다."}, {"mk": "fin", "line": "모펀드는 민간이 먼저 참여할 때만 의미가 있습니다. 규모를 욕심내면 실패합니다."}], "rushLine": "…문화 수출은 우리 부처의 판이어야 합니다. 외교가 끼어들면 예술이 아니라 홍보가 됩니다.", "choices": [{"key": "pass", "label": "가결(통과)", "hint": "경제 ▲ · 여론 ▲", "eff": {"app": 2, "eco": 1, "sec": 0, "par": 0}, "result": "한빛 문화 수출 확대 펀드가 가결됐습니다. 업계는 환호했고, 일각에서는 ‘대형 기획사 편중’을 걱정했습니다."}, {"key": "revise", "label": "수정·조건부 가결", "hint": "균형 · 다양성 배려", "eff": {"app": 1, "eco": 1, "sec": 0, "par": 1}, "result": "중소 제작사와 지역 예술인 몫을 정한 뒤 펀드를 조성하기로 했습니다."}, {"key": "hold", "label": "보류(재검토)", "hint": "안정 · 의회 ▲", "eff": {"app": -1, "eco": 0, "sec": 0, "par": 1}, "result": "민간 출자 구조를 다시 설계하기로 했습니다. 업계는 아쉬움을 표했습니다."}, {"key": "refer", "label": "국회 특위 회부 (시한부 보류)", "hint": "시한부 보류·특위 구성 · 의회 ▲", "eff": {"app": 0, "eco": 0, "sec": 0, "par": 3}, "result": "문화 수출 펀드를 국회 특위에 회부해 6개월 시한으로 민간 출자 구조와 지원 대상을 검증합니다."}]}, {"id": "farm_logis", "icon": "🌾", "tag": "농수산", "title": "농수산물 유통 구조 혁신", "desc": "산지 직거래와 스마트 물류센터 확충으로 유통 단계를 줄이는 안건.", "speakers": [{"mk": "mafra", "line": "밭에서 식탁까지 단계가 너무 많습니다. 직거래와 물류센터가 답입니다."}, {"mk": "meenv", "line": "물류를 늘리면 냉장·수송 탄소가 늘어납니다. 저탄소 운송 기준을 붙여야 합니다."}, {"mk": "mof", "line": "수산물은 항만부터 막힙니다. 바다 쪽 체계도 같이 손봐야 합니다."}], "rushLine": "…유통 개편은 우리 부처가 설계해야 합니다. 환경 기준을 끼우면 현장이 또 멈춥니다.", "choices": [{"key": "pass", "label": "가결(통과)", "hint": "경제 ▲ · 여론 ▲", "eff": {"app": 2, "eco": 2, "sec": 0, "par": -1}, "result": "농수산물 유통 구조 혁신이 가결됐습니다. 소비자들은 기대했고, 중간 유통업계는 반발했습니다."}, {"key": "revise", "label": "수정·조건부 가결", "hint": "균형 · 저탄소 기준", "eff": {"app": 1, "eco": 1, "sec": 0, "par": 1}, "result": "스마트 물류센터에 저탄소 운송 기준을 붙여 단계적으로 추진하기로 했습니다."}, {"key": "hold", "label": "보류(재검토)", "hint": "의회 ▲ · 안정", "eff": {"app": -1, "eco": 0, "sec": 0, "par": 2}, "result": "중간 유통업계 의견을 더 듣기로 했습니다. ‘또 농민만 기다린다’는 목소리가 나왔습니다."}, {"key": "refer", "label": "국회 특위 회부 (시한부 보류)", "hint": "시한부 보류·특위 구성 · 의회 ▲", "eff": {"app": 0, "eco": 0, "sec": 0, "par": 3}, "result": "농수산물 유통 혁신안을 국회 특위에 회부해 6개월 안에 산지·중간 유통·소비자 의견을 공개 청문으로 듣습니다."}]}, {"id": "platform_worker", "icon": "👷", "tag": "노동", "title": "플랫폼 노동자 보호 기준", "desc": "배달·대리·가사 플랫폼 종사자의 산재 보험과 계약 조건을 정하는 기준을 만드는 안건.", "speakers": [{"mk": "moel", "line": "비 오는 날에도 달리는 사람들이 사고를 당해도 보호받지 못합니다. 기준이 필요합니다."}, {"mk": "moj", "line": "기준을 잘못 잡으면 플랫폼과의 소송이 줄을 잇습니다. 법적 다툼을 줄일 문구가 중요합니다."}, {"mk": "mss", "line": "플랫폼 업체도 중소기업입니다. 비용을 한꺼번에 얹으면 문을 닫습니다."}], "rushLine": "…노동 기준은 우리 부처안대로 가야 합니다. 업계 사정을 듣다 보면 아무것도 못 정합니다.", "choices": [{"key": "pass", "label": "가결(통과)", "hint": "여론 ▲ · 경제 ▼", "eff": {"app": 3, "eco": -1, "sec": 0, "par": -1}, "result": "플랫폼 노동자 보호 기준이 원안대로 의결됐습니다. 노동계는 환영했고, 업계는 비용 부담을 호소했습니다."}, {"key": "revise", "label": "수정·조건부 가결", "hint": "균형 · 단계 적용", "eff": {"app": 1, "eco": 1, "sec": 0, "par": 1}, "result": "산재 보험은 즉시, 계약 기준은 1년 유예 후 적용하기로 절충했습니다."}, {"key": "hold", "label": "보류(재검토)", "hint": "의회 ▲ · 여론 ▼", "eff": {"app": -2, "eco": 0, "sec": 0, "par": 2}, "result": "업계·노동계 의견을 다시 들은 뒤 기준을 만들기로 했습니다. 노동계는 실망을 표했습니다."}, {"key": "refer", "label": "국회 특위 회부 (시한부 보류)", "hint": "시한부 보류·특위 구성 · 의회 ▲", "eff": {"app": 0, "eco": 0, "sec": 0, "par": 3}, "result": "플랫폼 노동자 보호 기준을 국회 특위에 회부해 6개월 시한으로 법적 문구를 다시 다듬습니다."}]}, {"id": "unif_exchange", "icon": "🕊️", "tag": "통일·교류", "title": "민간 교류 협력 창구 상설화", "desc": "접경 지역에 민간 교류 협력 창구를 상설로 두고 인도적 물자·이산가족 상봉을 잇는 안건. 대화 재개와 운영 부담이 쟁점이다.", "speakers": [{"mk": "unif", "line": "창구가 닫히면 소식도 끊깁니다. 상설 창구가 있어야 다시 문이 열립니다."}, {"mk": "mofa", "line": "외교 채널과 교류 창구가 따로 놀면 혼선만 커집니다. 한 줄기로 묶어야 합니다."}, {"mk": "mpb", "line": "창구 운영비는 크지 않지만, 대화가 끊기면 뒷수습 비용이 훨씬 큽니다."}], "rushLine": "…교류는 우리 부처가 문을 잡아야 합니다. 다른 부처가 끼면 대화가 꼬입니다.", "choices": [{"key": "pass", "label": "가결(통과)", "hint": "여론 ▲ · 의회 ▼ · 속도", "eff": {"app": 2, "eco": 0, "sec": 1, "par": -2}, "result": "민간 교류 협력 창구 상설화가 원안대로 의결됐습니다. 대화 재개 기대가 커졌지만 야당은 ‘여론용 창구’라고 비판했습니다."}, {"key": "revise", "label": "수정·조건부 가결", "hint": "균형 · 단계 개설", "eff": {"app": 1, "eco": 0, "sec": 1, "par": 1}, "result": "우선 연락 창구만 열고, 물자·상봉 사업은 6개월 뒤 평가를 거쳐 확대하기로 했습니다."}, {"key": "hold", "label": "보류(재검토)", "hint": "의회 ▲ · 안정 · 여론 ▼", "eff": {"app": -1, "eco": 0, "sec": 0, "par": 2}, "result": "창구 개설을 보류하고 시범 운영 계획을 다시 짜기로 했습니다. 기대했던 시민단체들은 아쉬워했습니다."}, {"key": "refer", "label": "국회 특위 회부 (시한부 보류)", "hint": "시한부 보류·특위 구성 · 의회 ▲", "eff": {"app": 0, "eco": 0, "sec": 0, "par": 3}, "result": "교류 창구 안건을 국회 통일 특별위원회에 회부해 6개월 시한으로 운영 방식을 검증합니다."}]}, {"id": "child_aftercare", "icon": "🤝", "tag": "가족·돌봄", "title": "초등 돌봄·방과후 통합 지원", "desc": "학교 방과후 돌봄과 지역 아동 돌봄을 한 창구로 합치고 야간 돌봄을 늘리는 안건. 운영 주체와 인력 처우가 쟁점이다.", "speakers": [{"mk": "mogef", "line": "맞벌이 부부가 가장 무서워하는 게 방학입니다. 돌봄을 한 창구로 모아야 합니다."}, {"mk": "edu", "line": "학교가 돌봄까지 떠안으면 교실은 수업도 못 합니다. 운영 주체를 나눠야 합니다."}, {"mk": "mohw", "line": "지역 돌봄 인력은 이미 지쳤습니다. 처우 없이 늘리면 돌봄터부터 문을 닫습니다."}], "rushLine": "…돌봄 사업은 우리 부처가 창구를 잡아야 합니다. 학교가 끼면 또 공문만 늘어납니다.", "choices": [{"key": "pass", "label": "가결(통과)", "hint": "여론 ▲ ▲ · 의회 ▼", "eff": {"app": 3, "eco": -1, "sec": 0, "par": -1}, "result": "초등 돌봄·방과후 통합 지원이 가결됐습니다. 학부모들은 반겼지만 재정 부담 우려도 나왔습니다."}, {"key": "revise", "label": "수정·조건부 가결", "hint": "균형 · 단계 통합", "eff": {"app": 1, "eco": 1, "sec": 0, "par": 1}, "result": "방과후 돌봄은 바로 통합하고, 야간 돌봄은 시범 지역부터 1년 뒤 확대하기로 했습니다."}, {"key": "hold", "label": "보류(재검토)", "hint": "의회 ▲ · 여론 ▼", "eff": {"app": -2, "eco": 0, "sec": 0, "par": 2}, "result": "운영 주체를 다시 정하기로 했습니다. 맞벌이 가정에서는 ‘또 미뤘다’는 반응이 나왔습니다."}, {"key": "refer", "label": "국회 특위 회부 (시한부 보류)", "hint": "시한부 보류·특위 구성 · 의회 ▲", "eff": {"app": 0, "eco": 0, "sec": 0, "par": 3}, "result": "돌봄 통합안을 국회 특위에 회부해 6개월 시한으로 학교·지자체 역할 분담을 협의합니다."}]}, {"id": "gender_wage", "icon": "🤝", "tag": "성평등·노동", "title": "성평등 임금 공시제 도입", "desc": "일정 규모 이상 기업이 성별 임금·승진 현황을 공시하고 시정 계획을 내도록 하는 안건. 비용 부담과 실효성이 쟁점이다.", "speakers": [{"mk": "mogef", "line": "같은 일을 하는데 임금이 다르다는 말이 여전히 나옵니다. 공시가 첫걸음입니다."}, {"mk": "moel", "line": "공시만 하고 끝나면 또 장부 놀음입니다. 시정 명령까지 묶어야 합니다."}, {"mk": "mss", "line": "중소기업까지 한꺼번에 공시하면 인사 담당자 한 명이 멈춥니다. 규모별로 나눠야 합니다."}], "rushLine": "…채용·임금 공시는 우리 부처 기준대로 해야 합니다. 노동부가 기준을 흔들면 현장은 더 혼란스럽습니다.", "choices": [{"key": "pass", "label": "가결(통과)", "hint": "여론 ▲ · 경제 ▼ · 의회 ▼", "eff": {"app": 2, "eco": -2, "sec": 0, "par": -1}, "result": "성평등 임금 공시제가 원안대로 의결됐습니다. 시민단체는 환영했고, 기업계는 행정 부담을 호소했습니다."}, {"key": "revise", "label": "수정·조건부 가결", "hint": "균형 · 규모별 단계", "eff": {"app": 1, "eco": 1, "sec": 0, "par": 1}, "result": "300인 이상 기업부터 시작해 3년에 걸쳐 규모를 넓히기로 했습니다. 중소기업 부담을 덜었습니다."}, {"key": "hold", "label": "보류(재검토)", "hint": "의회 ▲ · 안정 · 여론 ▼", "eff": {"app": -1, "eco": 0, "sec": 0, "par": 2}, "result": "공시 항목과 기준을 더 검토하기로 했습니다. ‘또 제도가 미뤄졌다’는 비판이 나왔습니다."}, {"key": "refer", "label": "국회 특위 회부 (시한부 보류)", "hint": "시한부 보류·특위 구성 · 의회 ▲", "eff": {"app": 0, "eco": 0, "sec": 0, "par": 3}, "result": "임금 공시제를 국회 특위에 회부해 6개월 시한으로 공시 항목과 시정 절차를 검증합니다."}]}, {"id": "patriot_archive", "icon": "🎖️", "tag": "보훈·기록", "title": "국가 유공자 디지털 기록관 건립", "desc": "독립·참전 유공자의 구술과 기록을 모아 온라인 기록관으로 공개하는 안건. 건립비와 기록 수집 범위가 쟁점이다.", "speakers": [{"mk": "mpva", "line": "유공자 어르신이 해마다 줄어듭니다. 구술이라도 지금 남기지 않으면 사라집니다."}, {"mk": "sci", "line": "기록 보관은 우리 쪽 기술이면 충분합니다. 다만 개인정보 보호 설계가 먼저입니다."}, {"mk": "mcst", "line": "새 전시관을 짓기보다 지역 기록원과 함께 쓰는 방안이 더 오래갑니다."}], "rushLine": "…유공자 기록은 우리 부처가 문턱을 잡아야 합니다. 다른 부처가 들어오면 순서가 뒤섞입니다.", "choices": [{"key": "pass", "label": "가결(통과)", "hint": "여론 ▲ ▲ · 경제 ▼", "eff": {"app": 3, "eco": -1, "sec": 0, "par": -1}, "result": "국가 유공자 디지털 기록관 건립이 가결됐습니다. 보훈단체는 반겼지만 건립비 논란이 제기됐습니다."}, {"key": "revise", "label": "수정·조건부 가결", "hint": "균형 · 기존 시설 활용", "eff": {"app": 2, "eco": 1, "sec": 0, "par": 1}, "result": "새 건물 대신 기존 기록원과 지역 전시관을 활용해 온라인 기록관부터 열기로 했습니다."}, {"key": "hold", "label": "보류(재검토)", "hint": "의회 ▲ · 여론 ▼", "eff": {"app": -1, "eco": 0, "sec": 0, "par": 2}, "result": "수집 범위와 건립비를 다시 따져 보기로 했습니다. 유공자 단체는 아쉬움을 표했습니다."}, {"key": "refer", "label": "국회 특위 회부 (시한부 보류)", "hint": "시한부 보류·특위 구성 · 의회 ▲", "eff": {"app": 0, "eco": 0, "sec": 0, "par": 3}, "result": "유공자 기록관 안건을 국회 특위에 회부해 6개월 시한으로 수집 범위와 운영 방식을 검증합니다."}]}, {"id": "fishery_port", "icon": "⚓", "tag": "해양·어촌", "title": "어촌 어항 안전 정비 사업", "desc": "노후 방파제와 어항 시설을 정비하고 어촌 마을별 대피 기준을 세우는 안건. 지역 우선순위가 쟁점이다.", "speakers": [{"mk": "mof", "line": "방파제가 무너지면 어선도 사람도 다칩니다. 보수는 미룰 수 없습니다."}, {"mk": "mois", "line": "재난 대피 기준은 마을마다 지형이 다릅니다. 지자체 손에 맡겨야 빠릅니다."}, {"mk": "meenv", "line": "항만 공사를 하면 갯벌과 수질이 먼저 걷어집니다. 환경 기준을 함께 넣어야 합니다."}], "rushLine": "…어항 정비는 우리 부처 순서대로 가야 합니다. 지자체 요구를 다 받으면 끝이 없습니다.", "choices": [{"key": "pass", "label": "가결(통과)", "hint": "여론 ▲ · 경제 ▲ · 의회 ▼", "eff": {"app": 2, "eco": 1, "sec": 0, "par": -2}, "result": "어촌 어항 안전 정비 사업이 원안대로 의결됐습니다. 어민들은 반겼고, 일부 지역은 우선순위 이견을 냈습니다."}, {"key": "revise", "label": "수정·조건부 가결", "hint": "균형 · 환경 기준 병행", "eff": {"app": 1, "eco": 1, "sec": 0, "par": 1}, "result": "위험 등급이 높은 어항부터 정비하고, 공사 때 갯벌·수질 기준을 의무로 넣기로 했습니다."}, {"key": "hold", "label": "보류(재검토)", "hint": "의회 ▲ · 안정", "eff": {"app": -1, "eco": 0, "sec": 0, "par": 2}, "result": "지역별 우선순위를 다시 검토하기로 했습니다. ‘또 우리 마을은 뒤로 밀렸다’는 목소리가 나왔습니다."}, {"key": "refer", "label": "국회 특위 회부 (시한부 보류)", "hint": "시한부 보류·특위 구성 · 의회 ▲", "eff": {"app": 0, "eco": 0, "sec": 0, "par": 3}, "result": "어항 정비안을 국회 특위에 회부해 6개월 시한으로 지역 우선순위를 공개 검증합니다."}]}, {"id": "export_mission", "icon": "🌐", "tag": "외교·통상", "title": "중소기업 동반 수출 사절단 확대", "desc": "중소기업과 함께 주요 교역국에 수출 사절단을 파견하고 현지 컨설팅을 붙이는 안건. 규모와 성과 기준이 쟁점이다.", "speakers": [{"mk": "mofa", "line": "재외공관이 발품을 팔면 중소기업의 첫 계약이 빨라집니다. 판을 넓혀야 합니다."}, {"mk": "motie", "line": "대기업만 따라다니는 사절단은 의미가 없습니다. 중소기업 몫을 고정해야 합니다."}, {"mk": "mss", "line": "작은 기업은 해외에 나갈 준비부터 어렵습니다. 사전 컨설팅이 먼저 필요합니다."}], "rushLine": "…수출 사절단은 우리 부처가 명단을 쥐어야 합니다. 공관이 끼면 순서가 꼬입니다.", "choices": [{"key": "pass", "label": "가결(통과)", "hint": "경제 ▲ · 여론 ▲ · 의회 ▼", "eff": {"app": 1, "eco": 2, "sec": 0, "par": -1}, "result": "중소기업 동반 수출 사절단 확대가 가결됐습니다. 기업들은 기대했지만 ‘실적만 쌓는 파견’ 우려도 나왔습니다."}, {"key": "revise", "label": "수정·조건부 가결", "hint": "균형 · 성과 기준", "eff": {"app": 1, "eco": 1, "sec": 0, "par": 1}, "result": "파견 전에 계약 의향서를 받고, 사절단의 절반 이상을 중소·소기업으로 채우기로 했습니다."}, {"key": "hold", "label": "보류(재검토)", "hint": "의회 ▲ · 안정 · 경제 ▼", "eff": {"app": -1, "eco": -1, "sec": 0, "par": 2}, "result": "파견 규모와 성과 평가 방식을 다시 짜기로 했습니다. 해외 진출을 준비하던 기업들은 아쉬워했습니다."}, {"key": "refer", "label": "국회 특위 회부 (시한부 보류)", "hint": "시한부 보류·특위 구성 · 의회 ▲", "eff": {"app": 0, "eco": 0, "sec": 0, "par": 3}, "result": "수출 사절단 안건을 국회 특위에 회부해 6개월 시한으로 선정 기준과 성과 평가를 검증합니다."}]}, {"id": "digital_forensic", "icon": "⚖️", "tag": "법무·수사", "title": "디지털 증거 수집 절차 정비", "desc": "수사기관의 전자 증거 확보 절차를 통일하고 피의자 권리 고지 기준을 세우는 안건. 수사 속도와 권리 보호가 쟁점이다.", "speakers": [{"mk": "moj", "line": "휴대전화 한 대에 다 들어 있는 시대입니다. 압수 절차가 제각각이면 증거가 무너집니다."}, {"mk": "sci", "line": "기술 추적은 우리 쪽이 맡아야 합니다. 다만 권한 범위를 법으로 못 박아야 합니다."}, {"mk": "mois", "line": "현장 대응 기준이 없으면 지자체 수사팀은 눈치만 봅니다. 매뉴얼이 있어야 합니다."}], "rushLine": "…수사 절차는 우리 부처가 기준을 써야 합니다. 기술 부처가 끼면 법이 아니라 설명서가 됩니다.", "choices": [{"key": "pass", "label": "가결(통과)", "hint": "안보 ▲ · 여론 ▲ · 의회 ▼", "eff": {"app": 2, "eco": 0, "sec": 2, "par": -2}, "result": "디지털 증거 수집 절차 정비가 가결됐습니다. 수사기관은 환영했고, 인권단체는 권리 보호 장치가 약하다고 비판했습니다."}, {"key": "revise", "label": "수정·조건부 가결", "hint": "균형 · 권리 보호 병행", "eff": {"app": 1, "eco": 0, "sec": 1, "par": 1}, "result": "압수 전 권리 고지와 제3자 검증 절차를 의무화하고, 1년 뒤 시행 결과를 평가하기로 했습니다."}, {"key": "hold", "label": "보류(재검토)", "hint": "의회 ▲ · 안보 ▼", "eff": {"app": 0, "eco": 0, "sec": -1, "par": 2}, "result": "절차 초안을 다시 쓰기로 했습니다. 수사 현장에서는 ‘또 손 묶였다’는 불만이 나왔습니다."}, {"key": "refer", "label": "국회 특위 회부 (시한부 보류)", "hint": "시한부 보류·특위 구성 · 의회 ▲", "eff": {"app": 0, "eco": 0, "sec": 0, "par": 3}, "result": "디지털 증거 절차안을 국회 특위에 회부해 6개월 시한으로 수사기관·시민단체 의견을 함께 듣습니다."}]}, {"id": "school_meal", "icon": "🌾", "tag": "농림·급식", "title": "지역 농수산물 학교 급식 확대", "desc": "초·중학교 급식에 지역 농수산물 비중을 높이는 안건. 급식 단가와 수급 안정이 쟁점이다.", "speakers": [{"mk": "mafra", "line": "지역에서 나는 채소와 곡물이 학교로 가면 농가도 살고 밥상도 좋아집니다."}, {"mk": "edu", "line": "급식 단가가 오르면 학부모 부담이 됩니다. 단가 없이 가려면 품목을 골라야 합니다."}, {"mk": "mof", "line": "수산물은 계절마다 수급이 달라서 학교 일정과 맞춰야 합니다."}], "rushLine": "…급식 지원은 우리 부처가 품목을 정해야 합니다. 교육부가 끼면 단가만 오릅니다.", "choices": [{"key": "pass", "label": "가결(통과)", "hint": "여론 ▲ ▲ · 경제 ▼", "eff": {"app": 3, "eco": -1, "sec": 0, "par": -1}, "result": "지역 농수산물 학교 급식 확대가 가결됐습니다. 농어민과 학부모 모두 반겼지만 재정 부담 우려도 나왔습니다."}, {"key": "revise", "label": "수정·조건부 가결", "hint": "균형 · 품목 선택제", "eff": {"app": 2, "eco": 0, "sec": 0, "par": 1}, "result": "단가를 유지하되 지역 품목을 우선 구매하도록 하고, 수급이 어려운 품목은 대체할 수 있게 했습니다."}, {"key": "hold", "label": "보류(재검토)", "hint": "의회 ▲ · 여론 ▼", "eff": {"app": -1, "eco": 0, "sec": 0, "par": 2}, "result": "단가와 수급 계획을 다시 검토하기로 했습니다. 농가들은 “또 기다리나”라며 아쉬워했습니다."}, {"key": "refer", "label": "국회 특위 회부 (시한부 보류)", "hint": "시한부 보류·특위 구성 · 의회 ▲", "eff": {"app": 0, "eco": 0, "sec": 0, "par": 3}, "result": "급식 확대안을 국회 특위에 회부해 6개월 시한으로 단가와 지역 농가 지원 방식을 검증합니다."}]}, {"id": "civic_data", "icon": "🏢", "tag": "행정·데이터", "title": "공공데이터 시민 활용 창구 신설", "desc": "시민과 연구자가 공공 데이터를 직접 열람·활용하는 온라인·오프라인 창구를 여는 안건. 개인정보 보호와 운영비가 쟁점이다.", "speakers": [{"mk": "mois", "line": "정부가 가진 자료를 시민이 못 봅니다. 창구 하나를 열면 활용이 달라집니다."}, {"mk": "sci", "line": "비식별 처리와 접근 권한을 먼저 설계해야 합니다. 기술은 준비되어 있습니다."}, {"mk": "mcst", "line": "창구를 도서관 곁에 두면 시민이 훨씬 쉽게 찾습니다. 시설은 함께 쓸 수 있습니다."}], "rushLine": "…데이터 개방은 우리 부처가 권한을 쥐어야 합니다. 다른 부처가 손대면 보안이 풀립니다.", "choices": [{"key": "pass", "label": "가결(통과)", "hint": "여론 ▲ · 경제 ▲ · 의회 ▼", "eff": {"app": 2, "eco": 1, "sec": 0, "par": -1}, "result": "공공데이터 시민 활용 창구 신설이 가결됐습니다. 연구자들은 기대했고, 개인정보 우려도 함께 나왔습니다."}, {"key": "revise", "label": "수정·조건부 가결", "hint": "균형 · 보안 먼저", "eff": {"app": 1, "eco": 1, "sec": 0, "par": 1}, "result": "온라인 창구는 비식별 데이터부터 먼저 열고, 오프라인 창구는 공공도서관과 함께 운영하기로 했습니다."}, {"key": "hold", "label": "보류(재검토)", "hint": "의회 ▲ · 안정 · 여론 ▼", "eff": {"app": -1, "eco": 0, "sec": 0, "par": 2}, "result": "개인정보 보호 설계를 다시 점검하기로 했습니다. 개방을 기다리던 연구자들은 실망했습니다."}, {"key": "refer", "label": "국회 특위 회부 (시한부 보류)", "hint": "시한부 보류·특위 구성 · 의회 ▲", "eff": {"app": 0, "eco": 0, "sec": 0, "par": 3}, "result": "데이터 창구 안건을 국회 특위에 회부해 6개월 시한으로 개방 범위와 보안 기준을 검증합니다."}]}, {"id": "craft_industry", "icon": "🏭", "tag": "산업·문화", "title": "지역 공예·소규모 제조 브랜드 지원", "desc": "지역 장인과 작은 제조업체의 브랜드·유통을 지원하는 안건. 대상 선정과 지원 방식이 쟁점이다.", "speakers": [{"mk": "motie", "line": "좋은 물건을 만들어도 팔 길이 없으면 공방은 문을 닫습니다. 유통을 이어 줘야 합니다."}, {"mk": "mcst", "line": "공예는 지역의 이야기입니다. 축제·전시와 묶으면 훨씬 힘이 커집니다."}, {"mk": "mss", "line": "지원이 큰 업체로만 가면 의미가 없습니다. 작은 공방에 문을 넓혀야 합니다."}], "rushLine": "…지원 사업은 우리 부처가 선정 기준을 잡아야 합니다. 문화 쪽이 끼면 심사가 늦어집니다.", "choices": [{"key": "pass", "label": "가결(통과)", "hint": "경제 ▲ · 여론 ▲ · 의회 ▼", "eff": {"app": 1, "eco": 2, "sec": 0, "par": -1}, "result": "지역 공예·소규모 제조 브랜드 지원이 가결됐습니다. 현장 공방들은 반겼고, 대형 업체 편중 우려도 나왔습니다."}, {"key": "revise", "label": "수정·조건부 가결", "hint": "균형 · 소규모 우선", "eff": {"app": 1, "eco": 1, "sec": 0, "par": 1}, "result": "매출 규모가 작은 공방에 신청 문턱을 낮추고, 지자체와 함께 유통·전시를 돕기로 했습니다."}, {"key": "hold", "label": "보류(재검토)", "hint": "의회 ▲ · 안정", "eff": {"app": -1, "eco": 0, "sec": 0, "par": 2}, "result": "선정 기준을 다시 검토하기로 했습니다. 준비하던 공방들은 아쉬움을 표했습니다."}, {"key": "refer", "label": "국회 특위 회부 (시한부 보류)", "hint": "시한부 보류·특위 구성 · 의회 ▲", "eff": {"app": 0, "eco": 0, "sec": 0, "par": 3}, "result": "공예 브랜드 지원안을 국회 특위에 회부해 6개월 시한으로 선정 기준과 지원 방식을 검증합니다."}]}, {"id": "living_wage", "icon": "👷", "tag": "노동·상생", "title": "생활 임금 업종별 권고 기준", "desc": "돌봄·물류·요식업 등 취약 업종에 생활 임금 권고 기준을 마련하는 안건. 준수 방식과 비용 부담이 쟁점이다.", "speakers": [{"mk": "moel", "line": "최저임금만으로는 밥값도 집세도 못 냅니다. 업종별 권고 기준이 필요합니다."}, {"mk": "fin", "line": "기준을 강제하면 일부 업종은 사람을 줄입니다. 세제 지원을 붙여야 합니다."}, {"mk": "mss", "line": "영세 가게는 한 푼도 없습니다. 강제보다 지원이 먼저여야 합니다."}], "rushLine": "…임금 기준은 우리 부처가 숫자를 정해야 합니다. 재정 쪽이 끼면 숫자가 흐려집니다.", "choices": [{"key": "pass", "label": "가결(통과)", "hint": "여론 ▲ ▲ · 경제 ▼", "eff": {"app": 3, "eco": -1, "sec": 0, "par": -1}, "result": "생활 임금 업종별 권고 기준이 원안대로 의결됐습니다. 노동계는 환영했고, 영세 사업장은 부담을 호소했습니다."}, {"key": "revise", "label": "수정·조건부 가결", "hint": "균형 · 지원 병행", "eff": {"app": 1, "eco": 1, "sec": 0, "par": 1}, "result": "권고 기준을 따르는 사업장에 세제·보험 지원을 붙이고, 1년 뒤 업종별로 다시 조정하기로 했습니다."}, {"key": "hold", "label": "보류(재검토)", "hint": "의회 ▲ · 여론 ▼", "eff": {"app": -2, "eco": 0, "sec": 0, "par": 2}, "result": "업종별 기준을 다시 연구하기로 했습니다. 노동단체는 “또 미뤘다”며 반발했습니다."}, {"key": "refer", "label": "국회 특위 회부 (시한부 보류)", "hint": "시한부 보류·특위 구성 · 의회 ▲", "eff": {"app": 0, "eco": 0, "sec": 0, "par": 3}, "result": "생활 임금 권고안을 국회 특위에 회부해 6개월 시한으로 업종별 기준과 지원 방식을 검증합니다."}]}, {"id": "border_road", "icon": "🛡️", "tag": "접경·국토", "title": "접경지역 도로·재난 대피로 정비", "desc": "접경 지역의 낡은 도로와 재난 대피로를 민관 공동 기준으로 정비하는 안건. 우선 구간과 군·주민 통행 조율이 쟁점이다.", "speakers": [{"mk": "molit", "line": "접경지역 도로는 한 번 막히면 마을 전체가 고립됩니다. 우회로부터 깔아야 합니다."}, {"mk": "mod", "line": "군 작전로와 주민 통행로가 겹칩니다. 민관 공동 기준으로 정비해야 합니다."}, {"mk": "unif", "line": "대화가 다시 열리면 가장 먼저 사람이 오갈 길입니다. 길을 미리 손봐 둬야 합니다."}], "rushLine": "…접경 도로는 우리 부처 계획대로 가야 합니다. 군이 끼면 일정이 흔들립니다.", "choices": [{"key": "pass", "label": "가결(통과)", "hint": "안보 ▲ · 여론 ▲ · 경제 ▼", "eff": {"app": 1, "eco": -1, "sec": 2, "par": -1}, "result": "접경지역 도로·재난 대피로 정비가 가결됐습니다. 주민들은 반겼고, 비용 대비 효과 논란이 제기됐습니다."}, {"key": "revise", "label": "수정·조건부 가결", "hint": "균형 · 위험 구간 우선", "eff": {"app": 1, "eco": 1, "sec": 1, "par": 1}, "result": "고립 위험이 큰 3개 구간부터 정비하고, 나머지는 군·지자체 협의체에서 순서를 정하기로 했습니다."}, {"key": "hold", "label": "보류(재검토)", "hint": "의회 ▲ · 안보 ▼", "eff": {"app": 0, "eco": 0, "sec": -1, "par": 2}, "result": "우선 구간을 다시 검토하기로 했습니다. 주민들은 “또 뒤로 밀렸다”며 아쉬워했습니다."}, {"key": "refer", "label": "국회 특위 회부 (시한부 보류)", "hint": "시한부 보류·특위 구성 · 의회 ▲", "eff": {"app": 0, "eco": 0, "sec": 0, "par": 3}, "result": "접경 도로 정비안을 국회 특위에 회부해 6개월 시한으로 구간 우선순위와 비용을 검증합니다."}]}]};
 
   /* 점수 · 등급 기준 */
   var SCORE = { sMin: 810, aMin: 765, bMin: 690, cMin: 590 };
@@ -4083,6 +4187,59 @@ window.PRESIDENT_DATA = (function () {
     try { storeSet(K_V9MEM, JSON.stringify(o)); } catch (e) {}
     return o;
   }
+  /* v15 — 서브 풀 회전 기억(국무회의 안건 · TV 토론 주제 · 유세 연설 · 쟁점 장관 청문)
+     최근에 본 항목을 최후순위로 미뤄 연속 판 중복을 막는다 (항목별 저장 키 · 최근 기억 길이) */
+  var K_SEEN_AGENDAS = "president_seen_agendas_v1"; /* 국무회의 안건 — 최근 24개(24종 전체) 기억: 24종 × 2/판 → 12판 연속 무중복 */
+  var K_SEEN_DEBATE = "president_seen_debate_v1";   /* TV 토론 주제 — 최근 8개 */
+  var K_SEEN_RALLY = "president_seen_rally_v1";     /* 유세 연설 — 최근 12개 */
+  var K_SEEN_HEARING = "president_seen_hearing_v1"; /* 쟁점 장관 집중 청문 부처 — 최근 20개 */
+  var SEEN_POOL = {
+    agendas: { key: K_SEEN_AGENDAS, max: 24 },
+    debate: { key: K_SEEN_DEBATE, max: 8 },
+    rally: { key: K_SEEN_RALLY, max: 12 },
+    hearing: { key: K_SEEN_HEARING, max: 20 }
+  };
+  function readSeenPool(kind) {
+    var cfg = SEEN_POOL[kind]; if (!cfg) return [];
+    var arr = null;
+    try { arr = JSON.parse(storeGet(cfg.key) || "[]"); } catch (e) { arr = []; }
+    if (!Array.isArray(arr)) arr = [];
+    var out = [];
+    for (var i = 0; i < arr.length; i++) {
+      if (typeof arr[i] === "string" && out.indexOf(arr[i]) < 0) out.push(arr[i]);
+    }
+    return out;
+  }
+  function rememberSeenPool(kind, items) {
+    var cfg = SEEN_POOL[kind]; if (!cfg) return [];
+    var arr = readSeenPool(kind);
+    for (var i = 0; i < (items || []).length; i++) {
+      var x = items[i]; if (typeof x !== "string") continue;
+      arr = arr.filter(function (y) { return y !== x; });
+      arr.push(x);
+    }
+    if (arr.length > cfg.max) arr = arr.slice(arr.length - cfg.max);
+    try { storeSet(cfg.key, JSON.stringify(arr)); } catch (e) {}
+    return arr;
+  }
+  /* 후보 목록에서 count개를 뽑는다: 최근 기억에 없는 항목을 무작위 우선 → 모자라면 가장 오래전에 본 것부터 */
+  function pickFromSeenPool(kind, all, count) {
+    var seen = readSeenPool(kind);
+    var allOk = [];
+    for (var a = 0; a < (all || []).length; a++) if (allOk.indexOf(all[a]) < 0) allOk.push(all[a]);
+    var unseen = shuffled(allOk.filter(function (id) { return seen.indexOf(id) < 0; }));
+    var pick = unseen.slice(0, count);
+    if (pick.length < count) {
+      for (var i = 0; i < seen.length && pick.length < count; i++) {
+        if (allOk.indexOf(seen[i]) >= 0 && pick.indexOf(seen[i]) < 0) pick.push(seen[i]);
+      }
+    }
+    if (pick.length < count) {
+      var rest = shuffled(allOk.filter(function (id) { return pick.indexOf(id) < 0; }));
+      pick = pick.concat(rest.slice(0, count - pick.length));
+    }
+    return pick;
+  }
   function shuffled(arr) {
     var a = arr.slice();
     for (var i = a.length - 1; i > 0; i--) {
@@ -4385,30 +4542,62 @@ window.PRESIDENT_DATA = (function () {
       for (var i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) % 9973;
       return h % n;
     }
-    /* 화자별 고유 pitch/rate 프리셋 — 대통령은 성별(얼굴)에 맞춰 목소리도 달라진다 */
+    /* 화자별 고유 pitch/rate 프리셋 — 대통령은 성별(얼굴)에 맞춰 목소리도 달라진다
+       v15 — 캐릭터마다 확실히 구분되는 음색·높낮이·속도 (대통령 남 0.88/0.98 · 여 1.12/1.02 · 비서실장 0.82/0.94 ·
+       경제수석 0.96/1.10 · 안보실장 0.76/0.92 · 기자 1.24/1.12 · 시민대표 1.06/0.98 · 야당대표 0.78/1.05 · 배우자 여 1.16/남 0.86 · 0.95) */
     function presetFor(who) {
-      if (who === "me") return isFemalePres(state.avatar) ? { pitch: 1.12, rate: 1.03 } : { pitch: 0.86, rate: 0.98 };
+      if (who === "me") return isFemalePres(state.avatar) ? { pitch: 1.12, rate: 1.02 } : { pitch: 0.88, rate: 0.98 };
       if (who === "narr") return { pitch: 0.95, rate: 0.92 };
       if (who === "firstlady") {
         var sp = currentSpouse();
-        return (sp && sp.gender === "m") ? { pitch: 0.8, rate: 0.97 } : { pitch: 1.16, rate: 1.0 };
+        return (sp && sp.gender === "m") ? { pitch: 0.86, rate: 0.95 } : { pitch: 1.16, rate: 0.95 };
       }
       switch (who) {
-        case "chief": return { pitch: 0.82, rate: 0.97 };
-        case "econ": return { pitch: 1.1, rate: 1.0 };
-        case "opp": case "opposition": return { pitch: 0.78, rate: 0.95 };
-        case "press": case "reporter": return { pitch: 1.06, rate: 1.05 };
-        case "sec": case "security": return { pitch: 0.9, rate: 0.96 };
-        case "citizen": return { pitch: 1.0, rate: 1.02 };
+        case "chief": return { pitch: 0.82, rate: 0.94 };
+        case "econ": return { pitch: 0.96, rate: 1.10 };
+        case "opp": case "opposition": return { pitch: 0.78, rate: 1.05 };
+        case "press": case "reporter": return { pitch: 1.24, rate: 1.12 };
+        case "sec": case "security": return { pitch: 0.76, rate: 0.92 };
+        case "citizen": return { pitch: 1.06, rate: 0.98 };
         case "minister": case "의원": return { pitch: 0.93, rate: 1.0 };
         default: return { pitch: 0.94, rate: 1.0 };
       }
     }
+    /* v15 — AI 성우 MP3 도 캐릭터·태그별 재생 속도(피치)로 목소리를 구분한다 (0 추가 파일)
+       · pick_* = 대통령(플레이어) 목소리(남 0.96 · 여 1.02) · react_* = 반응 화자별 0.89~1.08 */
+    var AI_REACT_RATE = {
+      react_chief: 0.92, react_econ: 1.06, react_opp: 0.94, react_press: 1.08,
+      react_sec: 0.89, react_citizen: 1.00, react_spouse: 0.98, react_committee: 0.94
+    };
+    function aiRateFor(name) {
+      var n = fileOf(name || "");
+      if (n.indexOf("react_") === 0) {
+        var prefixes = ["react_chief", "react_econ", "react_opp", "react_press", "react_sec", "react_citizen", "react_spouse", "react_committee"];
+        for (var i = 0; i < prefixes.length; i++) if (n.indexOf(prefixes[i]) === 0) return AI_REACT_RATE[prefixes[i]];
+        return 0.96;
+      }
+      return isFemalePres(state.avatar) ? 1.02 : 0.96;
+    }
     function setSpeaking(on) {
+      var onNow = !!on;
       var dlg = $("dialog");
-      if (dlg) dlg.classList.toggle("speaking", !!on);
+      if (dlg) dlg.classList.toggle("speaking", onNow);
       var w = $("vnWave");
-      if (w) w.hidden = !on;
+      if (w) w.hidden = !onNow;
+      /* v15 — 말하는 인물 연출: 발화 중인 포트레이트에 is-speaking (움직임·입모양·금색 링), 듣는 인물은 is-listening */
+      var actor = $("vnActor");
+      if (actor) actor.classList.toggle("is-speaking", onNow);
+      var map = [["impeach", ".imp-portrait"], ["arrest", ".arrest-portrait"], ["rally", ".rp-frame"], ["debate", ".dq-pic"]];
+      for (var m = 0; m < map.length; m++) {
+        var list = document.querySelectorAll(map[m][1]);
+        for (var q = 0; q < list.length; q++) list[q].classList.toggle("is-speaking", onNow && state.view === map[m][0]);
+      }
+      var pods = document.querySelectorAll(".debate-pod");
+      for (var pd = 0; pd < pods.length; pd++) {
+        var mine = pods[pd].classList.contains("pod-me");
+        pods[pd].classList.toggle("is-speaking", onNow && state.view === "debate" && mine);
+        pods[pd].classList.toggle("is-listening", onNow && state.view === "debate" && !mine);
+      }
     }
     /* v12 — 작은 음성 상태 배지: 실제 재생 방식을 솔직히 구분 (🔊 AI 성우 / 🔊 기기 음성) */
     function setBadge(mode) {
@@ -4434,6 +4623,8 @@ window.PRESIDENT_DATA = (function () {
       try { if (aiEl && !aiEl.paused) { aiEl.pause(); had = true; } } catch (e) {}
       try { if (aiEl) aiEl.currentTime = 0; } catch (e2) {}
       if (curMode === "ai") setBadge("");
+      curWho = null;
+      setSpeaking(false); /* v15 — 정지·전환 시 말하는 인물 연출 즉시 해제 */
       if (had) pushLog({ type: "pause", t: Date.now() });
     }
     function stopSpeech() { stopTts(); stopAi(); }
@@ -4529,22 +4720,28 @@ window.PRESIDENT_DATA = (function () {
       var i = 0;
       function next() {
         if (my !== aiSeq) return;
-        if (i >= keys.length) { curWho = null; setBadge(""); pushLog({ type: "ai_end", kind: kind || "queue", t: Date.now() }); return; }
+        if (i >= keys.length) { curWho = null; setBadge(""); setSpeaking(false); pushLog({ type: "ai_end", kind: kind || "queue", t: Date.now() }); return; }
         var name = keys[i++];
         var src = "audio/" + name + ".mp3";
         curWho = name;
         setBadge("ai");
+        setSpeaking(true); /* v15 — AI 성우 재생 구간 동안 말하는 인물 연출 ON (ended/정지 시 즉시 OFF) */
         pushLog({ type: "ai", name: name, src: src, kind: name.indexOf("pick_") === 0 ? "pick" : "react", from: kind || "queue", t: Date.now() });
         try {
           el.muted = false;
           el.src = src;
+          /* v15 — 캐릭터별 목소리 차별화: preservesPitch=false 로 재생 속도만큼 피치·음색도 달라지게 */
+          try {
+            el.preservesPitch = false; el.mozPreservesPitch = false; el.webkitPreservesPitch = false;
+            el.playbackRate = aiRateFor(name);
+          } catch (e3) {}
           var p = el.play();
           if (p && p.then) p.then(function () { pushLog({ type: "ai_play", name: name, t: Date.now() }); })
             .catch(function () { pushLog({ type: "ai_blocked", name: name, t: Date.now() }); if (my === aiSeq) next(); });
         } catch (e) { pushLog({ type: "ai_error", name: name, t: Date.now() }); if (my === aiSeq) next(); }
       }
-      el.onended = function () { if (my !== aiSeq) return; next(); };
-      el.onerror = function () { if (my !== aiSeq) return; pushLog({ type: "ai_error", name: keys[i - 1] || "", t: Date.now() }); next(); };
+      el.onended = function () { if (my !== aiSeq) return; setSpeaking(false); next(); };
+      el.onerror = function () { if (my !== aiSeq) return; setSpeaking(false); pushLog({ type: "ai_error", name: keys[i - 1] || "", t: Date.now() }); next(); };
       next();
     }
 
@@ -4683,10 +4880,15 @@ window.PRESIDENT_DATA = (function () {
       },
       debug: function () {
         var b = $("vnVoiceBadge");
+        var actor = $("vnActor");
         return {
           mode: curMode, badge: b ? b.textContent : "", badgeHidden: b ? !!b.hidden : true,
           aiSrc: aiEl ? String(aiEl.src || "") : "", aiPaused: aiEl ? !!aiEl.paused : true,
-          aiEnded: aiEl ? !!aiEl.ended : true
+          aiEnded: aiEl ? !!aiEl.ended : true,
+          aiRate: aiEl ? aiEl.playbackRate : 1,
+          aiPreservesPitch: aiEl ? (aiEl.preservesPitch !== false) : null,
+          actorSpeaking: !!(actor && actor.classList.contains("is-speaking")),
+          talkMouthShown: !!(function () { var m = $("talkMouth"); return m && m.offsetParent !== null; })()
         };
       },
       resetLog: function () { log = []; }
@@ -4989,7 +5191,8 @@ window.PRESIDENT_DATA = (function () {
       state.debatePoll = r.debatePoll ? JSON.parse(JSON.stringify(r.debatePoll)) : null;
       state.debateChoices = Array.isArray(r.debateChoices) ? r.debateChoices.slice() : [];
       state.debateOpps = Array.isArray(r.debateOpps) ? r.debateOpps.slice() : null;
-      state.inaugTones = Array.isArray(r.inaugTones) ? r.inaugTones.slice() : null;
+      /* v15 — 구버전 3지선다 저장값(inaugTones 3개)도 D.INAUG.tones에서 1개 보충해 4개로 보정 */
+      state.inaugTones = Array.isArray(r.inaugTones) ? normalizeInaugTones(r.inaugTones) : null;
       state.inaugChiefIdx = Number(r.inaugChiefIdx) || 0;
       state.inaugOathIdx = Number(r.inaugOathIdx) || 0;
       state.inaugWhisperIdx = Number(r.inaugWhisperIdx) || 0;
@@ -5236,6 +5439,8 @@ window.PRESIDENT_DATA = (function () {
   /* ---------- view switch ---------- */
   function showView(name) {
     try { if (typeof Voice !== "undefined" && Voice) Voice.stop(); } catch (e) {}
+    /* v15 — 탄핵 컷신으로 넘어올 때 직전 장면의 도장(playStamp) 잔상·타이머를 즉시 지운다 */
+    if (name === "impeach") { try { hideStampNow(); } catch (e) {} }
     state.view = name;
     var views = document.querySelectorAll(".view");
     for (var i = 0; i < views.length; i++) views[i].classList.toggle("active", views[i].id === "view-" + name);
@@ -6525,6 +6730,7 @@ window.PRESIDENT_DATA = (function () {
   function gotoImpeach(restoring) {
     if (!state.impeach) state.impeach = newImpeachState(impeachmentReasonNow() || "public");
     state.runPhase = "impeach";
+    hideStampNow(); /* v15 — 직전 장면 도장(예: 거래) 잔상 제거 후 탄핵 컷신 진입 */
     renderImpeach(!!restoring, { speak: false });
     showView("impeach");
     if (!restoring && !state.restoring) {
@@ -7081,7 +7287,23 @@ window.PRESIDENT_DATA = (function () {
     for (var i = 0; i < list.length; i++) if (list[i].key === key) return list[i];
     return null;
   }
-  /* v9 — 매 판 취임식 조합(비서실장 멘트 · 선서 · 배우자 귓속말 · 취임사 첫 마디 3개)을 새로 뽑고, 직전 판과 겹치지 않게 한다 */
+  /* v15 — 취임사 첫 마디 4지선다 보정: 저장값(구 3개짜리 포함)이 4개 미만이면 D.INAUG.tones에서 겹치지 않게 보충 */
+  function normalizeInaugTones(arr) {
+    var all = (D.INAUG && D.INAUG.tones) || [];
+    var out = [], seen = {};
+    if (Array.isArray(arr)) {
+      for (var i = 0; i < arr.length && out.length < 4; i++) {
+        var t = inaugToneObj(arr[i]);
+        if (t && !seen[t.key]) { seen[t.key] = 1; out.push(t.key); }
+      }
+    }
+    if (out.length < 4) {
+      var rest = shuffled(all.filter(function (t) { return !seen[t.key]; }));
+      for (var j = 0; j < rest.length && out.length < 4; j++) { seen[rest[j].key] = 1; out.push(rest[j].key); }
+    }
+    return out;
+  }
+  /* v9 — 매 판 취임식 조합(비서실장 멘트 · 선서 · 배우자 귓속말 · 취임사 첫 마디 4개)을 새로 뽑고, 직전 판과 겹치지 않게 한다 */
   function pickInaugCombo() {
     var IN = D.INAUG || {};
     var chiefLines = (IN.chiefLines && IN.chiefLines.length) ? IN.chiefLines : [IN.chiefLine || ""];
@@ -7094,14 +7316,19 @@ window.PRESIDENT_DATA = (function () {
     var oathIdx = Math.floor(Math.random() * oaths.length);
     if (oaths.length > 1 && oathIdx === (Number(last.oathIdx) || -1)) oathIdx = (oathIdx + 1 + Math.floor(Math.random() * (oaths.length - 1))) % oaths.length;
     var keys = tones.map(function (t) { return t.key; });
-    var lastKeys = (last.toneKeys || []).slice().sort().join(",");
-    var pick = [];
-    var tries = 0;
+    /* v15 — 중복 없이 4개 뽑기 + 직전 판과 최대한 겹치지 않게 (15종 중 4개 → 보통 겹침 0) */
+    var lastSet = {};
+    (last.toneKeys || []).forEach(function (k) { lastSet[k] = 1; });
+    var pickN = Math.min(4, keys.length);
+    var pick = [], bestPick = null, bestOverlap = 999, tries = 0;
     do {
-      var pool = shuffled(keys);
-      pick = pool.slice(0, Math.min(3, pool.length));
+      var pool = shuffled(keys).slice(0, pickN);
+      var overlap = 0;
+      for (var ci = 0; ci < pool.length; ci++) if (lastSet[pool[ci]]) overlap++;
+      if (overlap < bestOverlap) { bestOverlap = overlap; bestPick = pool; }
       tries++;
-    } while (keys.length > 3 && pick.slice().sort().join(",") === lastKeys && tries < 12);
+    } while (bestOverlap > 0 && tries < 60);
+    pick = bestPick || shuffled(keys).slice(0, pickN);
     var sp = currentSpouse();
     var ws = (sp && sp.inaugWhispers && sp.inaugWhispers.length) ? sp.inaugWhispers : [(D.FIRST_LADY && (D.FIRST_LADY.inaugWhisper || D.FIRST_LADY.inaugLine)) || ""];
     var wlast = (last.whisperBySpouse && Number(last.whisperBySpouse[sp.id])) || 0;
@@ -7116,17 +7343,20 @@ window.PRESIDENT_DATA = (function () {
   function renderCerChoices() {
     var box = $("cerChoices");
     if (!box) return;
-    var letters = ["가", "나", "다"];
+    var letters = ["가", "나", "다", "라"];
     var all = (D.INAUG && D.INAUG.tones) || [];
-    var keys = (state.inaugTones && state.inaugTones.length) ? state.inaugTones : all.slice(0, 3).map(function (t) { return t.key; });
+    /* v15 — 4지선다(가·나·다·라): 구 3개짜리 저장값도 D.INAUG.tones에서 1개 보충해 4개로 */
+    var keys = normalizeInaugTones((state.inaugTones && state.inaugTones.length) ? state.inaugTones : all.map(function (t) { return t.key; }));
+    if (state.inaugTones) state.inaugTones = keys.slice();
     var tones = [];
-    for (var k = 0; k < keys.length && tones.length < 3; k++) { var t = inaugToneObj(keys[k]); if (t) tones.push(t); }
+    for (var k = 0; k < keys.length && tones.length < 4; k++) { var t = inaugToneObj(keys[k]); if (t) tones.push(t); }
+    var tagCls = ["t-win", "t-neu", "t-go", "t-alt"];
     var html = "";
     tones.forEach(function (t, i) {
       html += '<button type="button" class="choice vn-choice cer-choice" data-tone="' + t.key + '" data-idx="' + i + '" style="--i:' + i + '">' +
         '<span class="ch-no">' + letters[i] + '</span>' +
         '<span class="ch-body"><span class="ch-say">“' + t.say + '”</span>' +
-        '<span class="ch-meta"><span class="ch-tag ' + (i === 0 ? "t-win" : (i === 1 ? "t-neu" : "t-go")) + '">' + t.tag + '</span>' +
+        '<span class="ch-meta"><span class="ch-tag ' + (tagCls[i] || "t-alt") + '">' + t.tag + '</span>' +
         '<span class="ch-hint">' + t.hint + '</span></span></span></button>';
     });
     box.innerHTML = html;
@@ -7259,6 +7489,9 @@ window.PRESIDENT_DATA = (function () {
       var combo = pickInaugCombo();
       state.inaugChiefIdx = combo.chiefIdx; state.inaugOathIdx = combo.oathIdx;
       state.inaugTones = combo.tones; state.inaugWhisperIdx = combo.whisperIdx;
+    } else {
+      /* v15 — 이어하기: 저장된 3지선다(구버전)도 4개로 보정 */
+      state.inaugTones = normalizeInaugTones(state.inaugTones);
     }
     var chiefLines = (D.INAUG && D.INAUG.chiefLines && D.INAUG.chiefLines.length) ? D.INAUG.chiefLines : [String((D.INAUG && D.INAUG.chiefLine) || "")];
     var chiefLineStr = String(chiefLines[Math.abs(Number(state.inaugChiefIdx) || 0) % chiefLines.length] || "");
@@ -7664,15 +7897,14 @@ window.PRESIDENT_DATA = (function () {
   function chooseRallyRegion(key) {
     if (state.runPhase !== "rally" || state.rallyPhase === "done") return;
     if (!rallyRegionByKey(key)) return;
-    var mem = readV9Mem();
-    var lastKeys = Array.isArray(mem.rallyKeys) ? mem.rallyKeys : [];
     var all = ((D.RALLY && D.RALLY.speeches) || []).map(function (s) { return s.key; });
-    var avail = all.filter(function (k) { return lastKeys.indexOf(k) < 0; });
-    var pool = shuffled(avail.length >= 4 ? avail : all).slice(0, 4);
+    /* v15 — president_seen_rally_v1(최근 12개) 회전: 매 판 제시되는 4개 연설이 직전 판과 겹치지 않게 */
+    var pool = pickFromSeenPool("rally", all, 4);
     if (!pool.length) return;
     state.rallyRegion = key;
     state.rallySpeechKeys = pool;
     state.rallyChoice = null; state.rallyPhase = "speech"; state.rallyGain = 0;
+    rememberSeenPool("rally", pool);
     writeV9Mem({ rallyKeys: pool });
     if (state.flags) state.flags.rallyRegion = key;
     sfxClick();
@@ -7784,16 +8016,15 @@ window.PRESIDENT_DATA = (function () {
     state.runPhase = "debate";
     if (!state.debateTopics) {
       var all = ((D.DEBATE && D.DEBATE.topics) || []).map(function (t) { return t.id; });
-      var mem = readV9Mem();
-      var last = Array.isArray(mem.debateTopics) ? mem.debateTopics : [];
-      var avail = all.filter(function (id) { return last.indexOf(id) < 0; });
-      var pickPool = shuffled(avail.length >= 2 ? avail : all).slice(0, 2);
+      /* v15 — president_seen_debate_v1(최근 8개) 회전: 매 판 2라운드 주제가 직전 판과 겹치지 않게 */
+      var pickPool = pickFromSeenPool("debate", all, 2);
       if (pickPool.length < 2) pickPool = shuffled(all).slice(0, 2);
       state.debateTopics = pickPool;
       state.debateRound = 0; state.debatePhase = "question"; state.debateScore = 0;
       state.debatePoll = { me: 34, a: 33, b: 33 };
       state.debateChoices = [];
       state.debateOpps = pickDebateOpps(); /* v13 — 4명의 경쟁 후보 중 2명이 토론 무대에 올라온다 */
+      rememberSeenPool("debate", pickPool);
       writeV9Mem({ debateTopics: pickPool });
     }
     renderDebatePodiums();
@@ -8671,7 +8902,13 @@ window.PRESIDENT_DATA = (function () {
       if (lvl !== "clean") focus.push(m.key);
     });
     if (filled < 20) { toast("20부처 장관을 모두 지명해 주세요 (" + filled + "/20)", 2200, true); return; }
-    focus = shuffled(focus).slice(0, 2);
+    if (focus.length > 2) {
+      /* v15 — president_seen_hearing_v1 회전: 쟁점 부처 2곳이 매 판 같은 곳으로 굳지 않게 (풀이 작으면 직전 판 회피 우선) */
+      focus = pickFromSeenPool("hearing", focus, 2);
+    } else if (focus.length) {
+      focus = shuffled(focus);
+    }
+    if (focus.length) rememberSeenPool("hearing", focus);
     batch.forEach(function (b) {
       if (b.kind !== "adopt" && focus.indexOf(b.mk) < 0) { b.kind = "adopt"; b.report = "채택 — 서면 질의 종결"; }
     });
@@ -8942,10 +9179,10 @@ window.PRESIDENT_DATA = (function () {
   function ensureCouncil(create) {
     if (!state.council && create) {
       var all = CC_D.agendas.map(function (a) { return a.id; });
-      var mem = readV9Mem();
-      var last = Array.isArray(mem.councilAgendas) ? mem.councilAgendas : [];
-      var avail = all.filter(function (id) { return last.indexOf(id) < 0; });
-      var pick = shuffled(avail.length >= 2 ? avail : all).slice(0, 2);
+      /* v15 — president_seen_agendas_v1(최근 20개) 회전: 24종 중 매 판 2개, 연속 10~12판 중복 0건
+         (이어하기: state.council 이 이미 있으면 다시 뽑지 않아 현재 런의 안건을 그대로 유지) */
+      var pick = pickFromSeenPool("agendas", all, 2);
+      rememberSeenPool("agendas", pick);
       writeV9Mem({ councilAgendas: pick });
       state.council = {
         agendas: pick, idx: 0, phase: "agenda",
@@ -9505,6 +9742,13 @@ window.PRESIDENT_DATA = (function () {
     }
   }
   var stampTimers = [];
+  /* v15 — 도장 잔상 즉시 제거: 예약된 타이머를 취소하고 레이어를 바로 숨긴다 (화면 전환 시 사용) */
+  function hideStampNow() {
+    for (var i = 0; i < stampTimers.length; i++) clearTimeout(stampTimers[i]);
+    stampTimers = [];
+    var layer = $("stampLayer");
+    if (layer) { layer.classList.remove("show"); layer.classList.remove("hide"); }
+  }
   function playStamp(text) {
     var layer = $("stampLayer");
     $("sealText").textContent = text;
@@ -10182,6 +10426,11 @@ window.PRESIDENT_DATA = (function () {
     getCouncil: function () { return state.council ? JSON.parse(JSON.stringify(state.council)) : null; },
     /* v11 — 검증용 읽기 전용 노출 */
     getVoice: function () { return { on: Voice.isOn(), enabled: Voice.enabled(), speaking: Voice.isSpeaking() }; },
+    getVoicePresets: function () {
+      var out = {};
+      ["me", "narr", "chief", "econ", "sec", "press", "citizen", "opp", "firstlady", "minister"].forEach(function (k) { out[k] = Voice.presetFor(k); });
+      return out;
+    },
     getVoiceLog: function () { return Voice.log(); },
     getCurBeat: function () { return vn.curBeat ? JSON.parse(JSON.stringify(vn.curBeat)) : null; },
     /* v12 — 검증용 읽기 전용 노출 (무대 컷 · AI 성우) */
