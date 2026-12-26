@@ -2066,6 +2066,131 @@ html, body, #app, #stage{ overscroll-behavior: contain; overscroll-behavior-x: n
 .debate-stage.cut-reverse .pod-me .pod-screen{ animation:dbNod .8s ease both; }
 .debate-stage.cut-reverse .debate-bg > svg{ animation:dbGoldGlow .95s ease-out both; }
 
+/* ======================================================================
+   v14 — ⚖️ 탄핵 집회 · 한빛 국회 탄핵소추 표결 · 한빛 헌법재판소 심판 (100% 가상)
+   ====================================================================== */
+#view-impeach{ padding:10px 12px calc(12px + env(safe-area-inset-bottom)); }
+.imp-stage{ position:relative; display:flex; flex-direction:column; gap:8px; padding:12px 12px 12px; border-radius:18px; overflow:hidden; color:#f4ead2; min-height:560px;
+  background:radial-gradient(120% 85% at 50% 0%, #1c2550 0%, #101534 55%, #070812 100%);
+  box-shadow:0 8px 22px rgba(8,10,26,.45), inset 0 0 0 1px rgba(238,208,138,.28); }
+.imp-bg{ position:absolute; inset:0; pointer-events:none; }
+.imp-bg svg{ width:100%; height:100%; display:block; }
+.imp-bg .im-candle{ animation:impFlicker 2.2s ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
+@keyframes impFlicker{ 0%,100%{ opacity:.92; } 42%{ opacity:1; } 68%{ opacity:.96; } }
+.imp-scrim{ position:absolute; inset:0; pointer-events:none; transition:background .45s ease;
+  background:linear-gradient(180deg, rgba(4,6,14,.66) 0%, rgba(4,6,14,.06) 22%, rgba(4,6,14,.02) 50%, rgba(4,6,14,.14) 80%, rgba(4,6,14,.5) 100%); }
+.imp-stage[data-tone="gold"] .imp-scrim{ background:linear-gradient(180deg, rgba(74,48,10,.52) 0%, rgba(74,48,10,.08) 24%, rgba(40,24,4,.06) 52%, rgba(40,24,4,.18) 80%, rgba(22,13,2,.56) 100%); }
+.imp-stage[data-tone="crimson"] .imp-scrim{ background:linear-gradient(180deg, rgba(76,12,12,.52) 0%, rgba(76,12,12,.08) 24%, rgba(50,8,10,.06) 52%, rgba(50,8,10,.18) 80%, rgba(22,4,6,.56) 100%); }
+.imp-stage[data-tone="teal"] .imp-scrim{ background:linear-gradient(180deg, rgba(6,52,58,.52) 0%, rgba(6,52,58,.08) 24%, rgba(4,34,40,.06) 52%, rgba(4,34,40,.18) 80%, rgba(2,9,12,.56) 100%); }
+.imp-stage[data-tone="blue"] .imp-scrim{ background:linear-gradient(180deg, rgba(10,36,88,.52) 0%, rgba(10,36,88,.08) 24%, rgba(6,22,56,.06) 52%, rgba(6,22,56,.18) 80%, rgba(2,5,14,.56) 100%); }
+.imp-stage.cut-swap .imp-bg svg{ animation:impSwap .55s cubic-bezier(.2,.9,.3,1) both; }
+@keyframes impSwap{ 0%{ opacity:0; transform:scale(1.08); filter:brightness(1.7); } 100%{ opacity:1; transform:scale(1); filter:none; } }
+.imp-stage > *:not(.imp-bg):not(.imp-scrim){ position:relative; z-index:1; }
+
+.imp-top{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.imp-chip{ font-size:10px; font-weight:900; letter-spacing:1.4px; color:#2a1c06; background:linear-gradient(180deg,#ffe6a6,#e2b453); border-radius:6px; padding:3px 8px; white-space:nowrap; }
+.imp-dots{ display:flex; gap:4px; }
+.imp-dots i{ width:18px; height:3px; border-radius:99px; background:rgba(255,228,170,.25); }
+.imp-dots i.on{ background:#ffd67a; }
+.imp-ticker{ position:relative; height:20px; overflow:hidden; max-width:100%; border-top:1px solid rgba(255,214,122,.28); border-bottom:1px solid rgba(255,214,122,.28); background:rgba(76,12,12,.42); }
+.imp-ticker i{ display:inline-block; white-space:nowrap; font-size:10.5px; font-weight:800; letter-spacing:.4px; color:#ffe1a6; line-height:20px; padding-left:100%; animation:impTicker 15s linear infinite; }
+@keyframes impTicker{ 0%{ transform:translateX(0); } 100%{ transform:translateX(-100%); } }
+.imp-head{ display:flex; flex-direction:column; gap:2px; }
+.imp-kicker{ font-size:10.5px; font-weight:800; letter-spacing:1.3px; color:#ffc98a; }
+.imp-title{ font-family:var(--f-serif); font-size:21px; line-height:1.25; margin:0; color:#fff0cd; letter-spacing:-.4px; word-break:keep-all; }
+.imp-sub{ margin:2px 0 0; font-size:12px; line-height:1.5; color:#d6d9ee; word-break:keep-all; }
+
+/* 컷 1 — 광장 대화 */
+.imp-dialog{ display:flex; gap:9px; align-items:flex-end; margin-top:auto; background:rgba(8,9,20,.8); border:1px solid rgba(255,196,120,.42); border-radius:16px; padding:10px; cursor:pointer; min-height:112px; }
+.imp-dialog:active{ transform:translateY(1px); }
+.imp-portrait{ width:68px; height:88px; border-radius:12px; overflow:hidden; border:1.5px solid rgba(255,200,130,.55); flex-shrink:0; background:#12101f; }
+.imp-portrait img{ width:100%; height:100%; object-fit:cover; object-position:50% 16%; display:block; filter:brightness(.88) saturate(.85); }
+.imp-bubble{ flex:1; min-width:0; }
+.imp-who{ display:flex; align-items:baseline; gap:6px; margin-bottom:3px; flex-wrap:wrap; }
+.imp-who b{ font-family:var(--f-serif); font-size:13px; color:#ffd79a; }
+.imp-who em{ font-style:normal; font-size:10px; font-weight:700; color:#c3b6d6; }
+.imp-bubble p{ margin:0; font-size:13.5px; line-height:1.62; color:#f7f1e2; word-break:keep-all; }
+
+/* 컷 2 — 4지선다 결단 */
+.imp-choices{ display:flex; flex-direction:column; gap:6px; }
+.imp-choice{ width:100%; text-align:left; }
+.imp-react{ display:flex; flex-direction:column; gap:7px; margin-top:auto; }
+.imp-react-head{ display:flex; align-items:center; gap:5px; flex-wrap:wrap; }
+.imp-react-kicker{ font-size:10px; font-weight:900; letter-spacing:.8px; color:#ffd79a; background:rgba(8,9,20,.62); border:1px solid rgba(255,214,154,.42); border-radius:99px; padding:3px 8px; }
+.imp-delta{ display:flex; gap:4px; flex-wrap:wrap; }
+.imp-react-line{ background:rgba(8,9,20,.82); border:1px solid rgba(255,196,120,.42); border-radius:14px; padding:10px; }
+.imp-react-line p{ margin:2px 0 0; font-size:13px; line-height:1.6; color:#f7f1e2; word-break:keep-all; }
+
+/* 컷 3 — 300석 표결 전광판 */
+.imp-vote{ display:flex; flex-direction:column; gap:7px; }
+.imp-vote-head{ display:flex; justify-content:space-between; align-items:baseline; gap:6px; }
+.imp-vote-head span{ font-size:10px; letter-spacing:1.2px; font-weight:800; color:#9fc4ff; }
+.imp-vote-head b{ font-family:var(--f-serif); font-size:12.5px; color:#ffe6b0; }
+.imp-vote-num{ display:flex; align-items:baseline; gap:3px; flex-wrap:wrap; }
+.imp-vote-num b{ font-family:var(--f-serif); font-size:38px; line-height:1; color:#ff8f78; letter-spacing:-1px; text-shadow:0 0 18px rgba(255,110,80,.35); font-variant-numeric:tabular-nums; }
+.imp-vote-num span{ font-size:12px; font-weight:800; color:#e8dcc0; }
+.imp-vote-num em{ font-style:normal; margin-left:5px; font-size:10px; font-weight:800; color:#ffd79a; border:1px solid rgba(255,214,154,.45); border-radius:99px; padding:2px 6px; white-space:nowrap; }
+.imp-vote-track{ position:relative; height:8px; margin-top:16px; border-radius:99px; background:rgba(255,255,255,.14); }
+.imp-vote-track i{ position:absolute; left:0; top:0; bottom:0; width:0%; border-radius:99px; background:linear-gradient(90deg,#ffb35c,#ff6b4a); transition:width .12s linear; }
+.imp-vote-mark{ position:absolute; left:66.666%; top:-13px; font-size:9px; font-weight:900; color:#ffe6a6; transform:translateX(-50%); line-height:1; }
+.imp-vote-mark::after{ content:""; position:absolute; left:50%; top:11px; width:2px; height:16px; background:#ffe6a6; transform:translateX(-50%); box-shadow:0 0 8px rgba(255,230,166,.8); }
+.imp-seats{ display:grid; grid-template-columns:repeat(20, 1fr); gap:3px; padding:8px; border-radius:12px; background:rgba(4,6,16,.58); border:1px solid rgba(130,160,230,.25); }
+.imp-seat{ display:block; aspect-ratio:1/1; border-radius:50%; background:rgba(150,170,220,.16); transition:background .16s ease, box-shadow .16s ease; }
+.imp-seat.on.for{ background:radial-gradient(circle at 35% 30%, #ffb37a, #e8452e); box-shadow:0 0 6px rgba(255,120,80,.6); }
+.imp-seat.on.against{ background:radial-gradient(circle at 35% 30%, #8fa6d8, #3d5a96); box-shadow:0 0 4px rgba(110,140,210,.4); }
+.imp-vote-legend{ display:flex; gap:10px; font-size:10.5px; font-weight:800; color:#d9d2c0; flex-wrap:wrap; }
+.imp-vote-legend span{ display:inline-flex; align-items:center; gap:4px; }
+.imp-vote-legend i{ width:8px; height:8px; border-radius:50%; display:inline-block; }
+.imp-vote-legend i.for{ background:#ff7a5c; } .imp-vote-legend i.against{ background:#5d7bb8; }
+.imp-vote-legend b{ color:#fff0cd; }
+.imp-verdict, .imp-court-verdict{ display:flex; flex-direction:column; gap:3px; border-radius:14px; padding:10px 12px; animation:impVerdictIn .45s cubic-bezier(.2,1.3,.3,1) both; }
+.imp-verdict[data-pass="1"], .imp-court-verdict[data-up="1"]{ background:linear-gradient(180deg, rgba(110,16,16,.9), rgba(50,6,10,.94)); border:1.5px solid #ff8f78; }
+.imp-verdict[data-pass="0"], .imp-court-verdict[data-up="0"]{ background:linear-gradient(180deg, rgba(110,84,16,.9), rgba(48,34,6,.94)); border:1.5px solid #ffd98a; }
+.imp-verdict b, .imp-court-verdict b{ font-family:var(--f-serif); font-size:19px; letter-spacing:-.3px; color:#fff3d6; }
+.imp-verdict span, .imp-court-verdict span{ font-size:11.5px; line-height:1.5; color:#f0e6cf; word-break:keep-all; }
+@keyframes impVerdictIn{ 0%{ opacity:0; transform:translateY(10px) scale(.96); } 100%{ opacity:1; transform:none; } }
+
+/* 컷 4 — 헌법재판소 최종 선고 */
+.imp-court{ display:flex; flex-direction:column; gap:8px; }
+.imp-bench{ display:grid; grid-template-columns:repeat(9, 1fr); gap:4px; padding:10px 8px 4px; border-radius:14px 14px 6px 6px;
+  background:linear-gradient(180deg, rgba(64,22,22,.55), rgba(18,8,10,.8)); border:1px solid rgba(255,190,140,.28); border-bottom:3px solid rgba(190,130,70,.55); }
+.imp-justice{ display:block; }
+.imp-justice svg{ display:block; width:100%; height:auto; }
+.imp-justice .ij-body{ fill:#4a3340; transition:fill .3s ease; }
+.imp-justice .ij-face{ fill:#5d4450; transition:fill .3s ease; }
+.imp-justice .ij-glow{ opacity:0; transition:opacity .3s ease; }
+.imp-justice.on[data-v="uphold"] .ij-body{ fill:#e2543c; }
+.imp-justice.on[data-v="uphold"] .ij-face{ fill:#ffb49a; }
+.imp-justice.on[data-v="uphold"] .ij-glow{ opacity:.35; }
+.imp-justice.on[data-v="dismiss"] .ij-body{ fill:#5b76b0; }
+.imp-justice.on[data-v="dismiss"] .ij-face{ fill:#b9c8ea; }
+.imp-court-num{ display:flex; align-items:baseline; gap:4px; flex-wrap:wrap; }
+.imp-court-num b{ font-family:var(--f-serif); font-size:30px; line-height:1; color:#ff9d84; font-variant-numeric:tabular-nums; }
+.imp-court-num span{ font-size:11.5px; font-weight:800; color:#eadfc6; }
+.imp-court-num em{ font-style:normal; margin-left:4px; font-size:10px; color:#ffd79a; border:1px solid rgba(255,214,154,.45); border-radius:99px; padding:2px 6px; white-space:nowrap; }
+.imp-order-wrap{ background:rgba(5,5,12,.84); border:1px solid rgba(255,210,150,.4); border-radius:14px; padding:10px 12px; min-height:96px; }
+.imp-order-tag{ display:inline-block; font-size:9.5px; font-weight:900; letter-spacing:1.3px; color:#2a1a06; background:#ffd98a; border-radius:5px; padding:2px 6px; margin-bottom:5px; }
+.imp-order{ margin:0; font-family:var(--f-serif); font-size:16.5px; line-height:1.5; color:#fff1d8; letter-spacing:-.2px; word-break:keep-all; min-height:49px; }
+.imp-caret{ display:inline-block; width:2px; height:1em; margin-left:2px; background:#ffd98a; vertical-align:-2px; animation:impCaret .7s steps(1) infinite; }
+@keyframes impCaret{ 0%,49%{ opacity:1; } 50%,100%{ opacity:0; } }
+.imp-next{ width:100%; margin-top:auto; }
+
+/* 퇴임식 — 헌정의 시험대(파면) 변형 */
+.impeach-ending .rs-plate{ background:linear-gradient(180deg,#2a1418,#160a0d); border-color:#c9a14a; }
+.impeach-ending .rs-plate-top{ color:#ffb9a4; }
+.impeach-ending .rs-plate b{ color:#ffe9c2; }
+.impeach-ending::before{ background:repeating-linear-gradient(90deg, rgba(96,16,20,.95) 0 5px, rgba(178,48,44,.9) 5px 10px, rgba(70,10,14,.95) 10px 17px); }
+.impeach-ending::after{ background:repeating-linear-gradient(90deg, rgba(70,10,14,.95) 0 7px, rgba(178,48,44,.9) 7px 12px, rgba(96,16,20,.95) 12px 17px); }
+
+@media (max-width:369px){
+  .imp-title{ font-size:19px; }
+  .imp-vote-num b{ font-size:34px; }
+  .imp-seats{ gap:2px; padding:6px; }
+}
+@media (prefers-reduced-motion: reduce){
+  .imp-ticker i, .imp-bg .im-candle, .imp-caret{ animation:none !important; }
+}
+
 /* 웹 PWA 전용 보강 */
 .end-rank-wrap{ display:flex; flex-direction:column; gap:8px; margin-top:2px; }
 .end-rank-wrap .rank-my{ margin-top:0; background:#f6eeda; border:1px solid #dcccab; border-radius:12px; padding:8px 10px; }
@@ -2839,6 +2964,72 @@ html, body, #app, #stage{ overscroll-behavior: contain; overscroll-behavior-x: n
       </div>
     </section>
 
+    <!-- ============ 5.5 탄핵 집회 · 탄핵소추 표결 · 헌법재판소 심판 (v14 · 100% 가상) ============ -->
+    <section id="view-impeach" class="view" aria-label="탄핵 집회 · 심판">
+      <div class="imp-stage" id="impStage" data-cut="1" data-tone="night" data-reason="public">
+        <div class="imp-bg" id="impBg" aria-hidden="true"></div>
+        <div class="imp-scrim" aria-hidden="true"></div>
+        <div class="imp-top">
+          <span class="imp-chip" id="impChip">한빛일보 호외</span>
+          <span class="imp-dots" id="impDots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span>
+        </div>
+        <div class="imp-ticker" aria-hidden="true"><i id="impTickerText">한빛일보 호외 · 대규모 집회 ·</i></div>
+        <div class="imp-head">
+          <span class="imp-kicker" id="impKicker">심야 속보 · 한빛 광장</span>
+          <h2 class="imp-title" id="impTitle">광장이 불빛으로 가득 찼습니다</h2>
+          <p class="imp-sub" id="impSub" hidden></p>
+        </div>
+
+        <!-- 컷 1 — 심야 한빛 광장 집회 속보 무대 -->
+        <div class="imp-dialog" id="impDialog" role="button" tabindex="0" aria-label="대화 — 탭해서 다음">
+          <div class="imp-portrait"><img id="impPortraitImg" src="portraits/chief.jpg" alt=""></div>
+          <div class="imp-bubble">
+            <span class="imp-who"><b id="impWhoName">한정우</b><em id="impWhoRole">대통령 비서실장</em></span>
+            <p id="impLine"></p>
+          </div>
+        </div>
+
+        <!-- 컷 2 — 한빛 국회 탄핵소추안 표결 전야 (4지선다 가·나·다·라) -->
+        <div class="imp-choices" id="impChoices" role="group" aria-label="탄핵소추안 표결 전야 결단" hidden></div>
+        <div class="imp-react" id="impReact" hidden>
+          <div class="imp-react-head">
+            <span class="imp-react-kicker" id="impReactKicker"></span>
+            <div class="imp-delta" id="impDelta"></div>
+          </div>
+          <div class="imp-react-line">
+            <span class="imp-who"><b id="impReactName"></b><em id="impReactRole"></em></span>
+            <p id="impReactText"></p>
+          </div>
+        </div>
+
+        <!-- 컷 3 — 300석 국회 탄핵소추안 표결 전광판 -->
+        <div class="imp-vote" id="impVote" hidden>
+          <div class="imp-vote-head"><span>한빛 국회 본회의</span><b>탄핵소추안 표결 · 300석</b></div>
+          <div class="imp-vote-num"><b id="impVoteFor">0</b><span> / 300석 <em>가결 200석</em></span></div>
+          <div class="imp-vote-track"><i id="impVoteBar"></i><span class="imp-vote-mark" aria-hidden="true">200</span></div>
+          <div class="imp-seats" id="impSeats" aria-hidden="true"></div>
+          <div class="imp-vote-legend"><span><i class="for"></i>찬성 <b id="impVoteForL">0</b></span><span><i class="against"></i>반대 <b id="impVoteAgainst">0</b></span><span>가결 정족수 <b>200석</b></span></div>
+          <div class="imp-verdict" id="impVerdict" data-pass="0" hidden>
+            <b id="impVerdictBig"></b>
+            <span id="impVerdictSub"></span>
+          </div>
+        </div>
+
+        <!-- 컷 4 — 한빛 헌법재판소 최종 선고 -->
+        <div class="imp-court" id="impCourt" hidden>
+          <div class="imp-bench" id="impBench" aria-hidden="true"></div>
+          <div class="imp-court-num"><b id="impCourtUp">0</b><span> / 9 재판관 인용 <em>인용 정족수 6인</em></span></div>
+          <div class="imp-order-wrap"><span class="imp-order-tag">최종 선고</span><p class="imp-order" id="impOrder"></p></div>
+          <div class="imp-court-verdict" id="impCourtVerdict" data-up="0" hidden>
+            <b id="impCourtBig"></b>
+            <span id="impCourtSub"></span>
+          </div>
+        </div>
+
+        <button id="impNext" class="btn gold big imp-next" type="button">다음 ▶</button>
+      </div>
+    </section>
+
     <!-- ============ 6. 퇴임식 / 엔딩 ============ -->
     <section id="view-ending" class="view" aria-label="퇴임식">
       <div class="ending-scroll" id="endingScroll"></div>
@@ -3470,7 +3661,8 @@ window.PRESIDENT_DATA = (function () {
     { id: "arrest", icon: "⚖️", name: "법의 심판 (부정선거 · 구속)", desc: "부정선거로 얻은 권좌는 오래가지 못했습니다. 집계 조작 지시 녹취가 폭로되고 특검 수사 끝에 체포·구속된 임기 — 역사는 이 일을 오래 기억할 것입니다." },
     { id: "kingmaker", icon: "🃏", name: "밀실의 제왕", desc: "룸 안의 거래, 종이 한 장의 밀약 — 보이지 않는 손으로 판을 짰어요. 국회는 움직였지만, 그 모든 문은 닫힌 방에서 열렸습니다." },
     { id: "clean", icon: "🕊️", name: "투명한 승부사", desc: "숨길 수 있었던 것을 매번 먼저 꺼내 보였어요. 아팠지만, ‘저 사람은 덮지 않는다’는 말이 5년의 재산이 되었습니다." },
-    { id: "spin", icon: "🎭", name: "여론의 연출가", desc: "흘리고, 뒤집고, 다시 흘렸어요. 국민의 눈길을 판 위에 올려놓는 데는 누구보다 능했던 임기였습니다." }
+    { id: "spin", icon: "🎭", name: "여론의 연출가", desc: "흘리고, 뒤집고, 다시 흘렸어요. 국민의 눈길을 판 위에 올려놓는 데는 누구보다 능했던 임기였습니다." },
+    { id: "impeach", icon: "🏛️", name: "헌정의 시험대", desc: "한빛 광장의 불빛이 국회로, 국회가 헌법재판소로 이어졌습니다. 탄핵소추안이 가결되고 헌법재판소가 파면을 선고한 임기 — 권력은 헌법 앞에 멈춰 섰고, 헌정은 시험대를 통과했습니다." }
   ];
 
   /* 대사 한 줄 헬퍼: B(화자, 표정, 대사, 조건flags) */
@@ -3501,6 +3693,87 @@ window.PRESIDENT_DATA = (function () {
   /* 점수 · 등급 기준 */
   var SCORE = { sMin: 810, aMin: 765, bMin: 690, cMin: 590 };
 
+
+  /* v14 — 100% 가상 헌법 드라마: 한빛 광장 탄핵 집회 · 한빛 국회 탄핵소추 표결 · 한빛 헌법재판소 심판 */
+  var IMPEACH = {
+    trigger: { pollMin: 25, scandalMin: 2, need: 200, seats: 300, justices: 9, upholdMin: 6 },
+    cut1: {
+      chip: "한빛일보 호외",
+      kicker: "심야 속보 · 한빛 광장",
+      title: "광장이 불빛으로 가득 찼습니다",
+      ticker: "한빛일보 호외 · 대규모 집회 · 시민들의 촛불 행진 이어져 · 한빛일보 호외 · 대규모 집회 · ",
+      beats: {
+        public: [
+          { who: "chief", mood: "worried", text: "대통령님… 창밖을 보십시오. 한빛 광장이 불빛으로 가득 찼습니다." },
+          { who: "press", mood: "serious", text: "여론이 25 밑으로 떨어졌습니다. 오늘 밤 집회는 올해 최대 규모입니다. 제 기사 제목도 바꿔야겠습니다." },
+          { who: "citizen", mood: "serious", text: "광장에 나온 시민들은 ‘더는 못 참겠다’고 말합니다. 저도 그 마음을 압니다." },
+          { who: "chief", mood: "worried", text: "한빛 국회가 움직입니다. 탄핵소추안 발의가 예고됐습니다. 대통령님, 어떻게 하시겠습니까?" }
+        ],
+        scandal: [
+          { who: "chief", mood: "worried", text: "대통령님… 창밖을 보십시오. 한빛 광장이 불빛으로 가득 찼습니다." },
+          { who: "press", mood: "serious", text: "연이은 의혹으로 광장이 가득 찼습니다. 해명이 아니라 행동을 보여 달라는 목소리가 큽니다." },
+          { who: "citizen", mood: "serious", text: "시민들은 ‘또 덮는 것 아니냐’고 말합니다. 신뢰가 흔들리면 불빛은 더 커집니다." },
+          { who: "chief", mood: "worried", text: "한빛 국회가 움직입니다. 탄핵소추안 발의가 예고됐습니다. 대통령님, 어떻게 하시겠습니까?" }
+        ]
+      }
+    },
+    cut2: {
+      chip: "한빛 국회 · 표결 전야",
+      kicker: "한빛 국회 · 탄핵소추안 표결 전야",
+      title: "표결 전야, 마지막 결단",
+      sub: "300석 국회가 탄핵소추안을 놓고 흔들립니다. 국민 앞에 무엇을 내놓으시겠습니까?",
+      choices: [
+        { key: "honest", no: "가", tag: "대국민 사과·투명 담화", hint: "여론 ▲▲ · 탄핵 방어",
+          say: "국민 앞에 직접 서겠습니다. 모든 의혹을 숨김없이 밝히고 고개 숙여 사과하겠습니다.",
+          eff: { app: 8, par: 3, eco: 0, sec: 0 },
+          voiceTag: "pick_honest", reactVoiceTag: "react_citizen_cheer",
+          reactWho: "citizen", reactKicker: "대국민 담화 · 한빛 광장", reactBg: "plaza", tint: "gold",
+          react: "…광장의 불빛이 조금 가라앉았습니다. 말이 아니라, 직접 고개 숙이는 태도를 보셨으니까요." },
+        { key: "coop", no: "나", tag: "국정 쇄신 · 거국 내각 개편", hint: "의회 ▲▲ · 탄핵 방어",
+          say: "여야 전체가 참여하는 거국 내각으로 국정을 새로 짜겠습니다. 협치의 자리를 활짝 열겠습니다.",
+          eff: { app: 3, par: 8, eco: 1, sec: 0 },
+          voiceTag: "pick_coop", reactVoiceTag: "react_committee",
+          reactWho: "opp", reactKicker: "거국 내각 개편 · 한빛 국회", reactBg: "assembly", tint: "teal",
+          react: "…개편안을 보겠다고요? 말뿐이면 다시 광장으로 돌아갑니다. 진심이라면 협상 테이블에 앉겠습니다." },
+        { key: "bold", no: "다", tag: "독립 특검 수용 · 정면 돌파", hint: "여론 ▲ · 안보/의회 소폭 · 도박성 반전",
+          say: "독립 특검을 받겠습니다. 수사 결과가 나올 때까지 국정은 흔들림 없이 밀고 나가겠습니다.",
+          eff: { app: 6, par: 1, sec: 2, eco: -2 },
+          voiceTag: "pick_bold", reactVoiceTag: "react_press_q",
+          reactWho: "press", reactKicker: "독립 특검 수용 · 기자회견장", reactBg: "assembly", tint: "blue",
+          react: "…특검을 먼저 받겠다고요? 질문은 더 거세질 겁니다. 하지만 정면으로 답하시겠다는 건 취재할 가치가 있군요." },
+        { key: "ruthless", no: "라", tag: "절차적 하자 주장 · 강경 고수", hint: "여론 ▼▼ · 탄핵 가결 위험↑",
+          say: "탄핵소추안에는 절차적 하자가 있습니다. 물러서지 않고 강경하게 맞서겠습니다.",
+          eff: { app: -8, par: -5, eco: 0, sec: 0 },
+          voiceTag: "pick_ruthless", reactVoiceTag: "react_opp_angry",
+          reactWho: "opp", reactKicker: "강경 고수 · 한빛 광장", reactBg: "plaza", tint: "crimson",
+          react: "절차적 하자? 광장의 불빛을 뭐라고 표현하신 겁니까. 이건 국민을 향한 선전포고나 다릅니다." }
+      ]
+    },
+    cut3: {
+      chip: "한빛 국회 · 탄핵소추안 표결",
+      kicker: "한빛 국회 본회의 · 300석 전광판",
+      title: "300석 전광판이 켜집니다",
+      sub: "가결 정족수는 200석. 한 표 한 표가 헌정의 방향을 가릅니다.",
+      passedBig: "가결 · 200석 돌파",
+      passedSub: "탄핵소추안이 한빛 국회를 통과했습니다. 대통령의 직무가 정지되고, 이제 한빛 헌법재판소가 최종 심판합니다.",
+      rejectedBig: "부결 · 200석 미달",
+      rejectedSub: "탄핵소추안이 한빛 국회에서 부결됐습니다. 위기를 넘겼습니다. 임기가 계속됩니다.",
+      forLabel: "찬성", againstLabel: "반대", needLabel: "가결 정족수 200석"
+    },
+    cut4: {
+      chip: "한빛 헌법재판소 · 최종 선고",
+      kicker: "한빛 헌법재판소 대법정",
+      title: "재판관 9인의 심판",
+      sub: "인용 정족수는 6인. 헌법만이 최종 판단합니다.",
+      orderUpheld: "주문: 피청구인 대통령을 파면한다.",
+      orderDismissed: "주문: 탄핵소추안을 기각한다. 피청구인은 직무에 복귀한다.",
+      upheldBig: "인용 · 파면",
+      upheldSub: "재판관 9인 중 6인 이상이 인용했습니다. 대통령은 직에서 물러납니다.",
+      dismissedBig: "기각 · 직무 복귀",
+      dismissedSub: "인용 정족수에 이르지 못했습니다. 대통령은 직무에 복귀합니다."
+    }
+  };
+
   return {
     STATS: STATS,
     PARTIES: PARTIES,
@@ -3527,6 +3800,7 @@ window.PRESIDENT_DATA = (function () {
     GUESTBOOK: GUESTBOOK,
     CABINET: CABINET,
     COUNCIL: COUNCIL,
+    IMPEACH: IMPEACH,
     NICK: {
       MIN: 2, MAX: 3,
       BAD: ["시발", "씨발", "병신", "존나", "개새", "새끼", "미친", "꺼져", "닥쳐", "애미", "애비",
@@ -3748,7 +4022,9 @@ window.PRESIDENT_DATA = (function () {
     guestbook: null,
     /* v10 — 내각 지명·국회 청문회 · 국무회의/결재 */
     cabinet: null,
-    council: null
+    council: null,
+    /* v14 — 탄핵 집회·탄핵소추 표결·헌법재판소 심판 진행 상태 */
+    impeach: null
   };
 
 
@@ -4500,6 +4776,7 @@ window.PRESIDENT_DATA = (function () {
       guestbook: state.guestbook ? JSON.parse(JSON.stringify(state.guestbook)) : null,
       cabinet: state.cabinet ? JSON.parse(JSON.stringify(state.cabinet)) : null,
       council: state.council ? JSON.parse(JSON.stringify(state.council)) : null,
+      impeach: state.impeach ? JSON.parse(JSON.stringify(state.impeach)) : null,
       rigEventId: state.rigEventId || (state.flags && state.flags.rigEventId) || null,
       savedAt: Date.now()
     };
@@ -4537,7 +4814,7 @@ window.PRESIDENT_DATA = (function () {
   }
   function runValid(r) {
     if (!r || typeof r !== "object") return false;
-    if (["party", "rally", "debate", "vote", "count", "result", "camp", "inaug", "guestbook", "cabinet", "council", "chapter", "story", "arrest"].indexOf(r.phase) < 0) return false;
+    if (["party", "rally", "debate", "vote", "count", "result", "camp", "inaug", "guestbook", "cabinet", "council", "chapter", "story", "arrest", "impeach"].indexOf(r.phase) < 0) return false;
     if (typeof r.nick !== "string" || nickProblem(r.nick)) return false;
     if (r.phase !== "party" && PARTY_KEYS.indexOf(r.party) < 0) return false;
     if (r.phase === "count" || r.phase === "result") {
@@ -4546,7 +4823,7 @@ window.PRESIDENT_DATA = (function () {
     }
     /* v7: 구버전(v6) 세이브의 장면 ID가 없어졌어도 진행은 살린다 — applyRun에서 현재 장 새 에피소드로 자연 복구 */
     if (r.phase === "story" && typeof r.sceneId !== "string") return false;
-    if ((r.phase === "story" || r.phase === "chapter") && !(Number(r.chapter) >= 0 && Number(r.chapter) < D.CHAPTERS.length)) return false;
+    if ((r.phase === "story" || r.phase === "chapter" || r.phase === "impeach") && !(Number(r.chapter) >= 0 && Number(r.chapter) < D.CHAPTERS.length)) return false;
     return true;
   }
   function runSummary(r) {
@@ -4580,6 +4857,10 @@ window.PRESIDENT_DATA = (function () {
       else if (co.phase === "sign") detail = "국무회의 · 대통령 제1호 결재 서명";
       else detail = "국무회의 · 안건 의결 (" + ((Number(co.idx) || 0) + 1) + "/" + ((co.agendas && co.agendas.length) || 2) + "번째 안건)";
     }
+    else if (r.phase === "impeach") {
+      var ims = Number((r.impeach && r.impeach.step) || 1);
+      detail = ims === 1 ? "한빛 광장 탄핵 집회 · 속보 무대" : ims === 2 ? "한빛 국회 · 탄핵소추안 표결 전야" : ims === 3 ? "한빛 국회 · 300석 탄핵소추 표결" : "한빛 헌법재판소 · 최종 선고";
+    }
     else if (r.phase === "chapter") {
       var ch = D.CHAPTERS[Number(r.chapter) || 0] || D.CHAPTERS[0];
       detail = "제" + ch.no + "장 " + ch.title + " 시작 전";
@@ -4595,7 +4876,7 @@ window.PRESIDENT_DATA = (function () {
      사라진 장면 ID·개표 데이터처럼 복원이 어려운 조각만 안전한 앞 단계로 되돌린다. (이름 입력 화면으로 튕기지 않는다) */
   function normalizeRun(r) {
     if (!r || typeof r !== "object") return null;
-    var phases = ["party", "rally", "debate", "vote", "count", "result", "camp", "inaug", "guestbook", "cabinet", "council", "chapter", "story", "arrest"];
+    var phases = ["party", "rally", "debate", "vote", "count", "result", "camp", "inaug", "guestbook", "cabinet", "council", "chapter", "story", "arrest", "impeach"];
     if (phases.indexOf(r.phase) < 0) r.phase = "party";
     /* 이름: 비었거나 형식이 어긋나면 저장된 이름/기본 이름으로 보정 */
     var nk = sanitizeNick(r.nick);
@@ -4628,6 +4909,19 @@ window.PRESIDENT_DATA = (function () {
       var cc = r.count || {};
       var okCount = typeof cc.order === "string" && cc.order.length === TOTAL_BALLOTS && cc.counts && typeof cc.counts === "object";
       if (!okCount) { r.phase = "vote"; r.voteDone = true; r.count = null; }
+    }
+    /* v14 — 탄핵 집회·심판 진행 중 저장이면 단계·선택을 안전 보정 (리로드 시 하던 컷 그대로 복원) */
+    if (r.phase === "impeach") {
+      var imr = (r.impeach && typeof r.impeach === "object") ? r.impeach : {};
+      imr.step = Math.max(1, Math.min(4, Number(imr.step) || 1));
+      imr.beatIdx = Math.max(0, Number(imr.beatIdx) || 0);
+      if (imr.choiceKey && !impChoiceByKey(imr.choiceKey)) imr.choiceKey = null;
+      if (imr.step >= 3 && !imr.choiceKey) imr.step = 2;
+      if (imr.step === 4 && !(imr.vote && imr.vote.passed)) imr.step = 3;
+      if (!imr.reason) imr.reason = "public";
+      if (!imr.resume || typeof imr.resume !== "object") imr.resume = { chapter: Number(r.chapter) || 0, nextSceneId: null, atEnd: true };
+      r.impeach = imr;
+      if (!r.stats) r.stats = { app: 50, eco: 50, sec: 50, par: 50 };
     }
     return r;
   }
@@ -4702,6 +4996,7 @@ window.PRESIDENT_DATA = (function () {
       state.guestbook = r.guestbook && typeof r.guestbook === "object" ? JSON.parse(JSON.stringify(r.guestbook)) : null;
       state.cabinet = r.cabinet && typeof r.cabinet === "object" ? JSON.parse(JSON.stringify(r.cabinet)) : null;
       state.council = r.council && typeof r.council === "object" ? JSON.parse(JSON.stringify(r.council)) : null;
+      state.impeach = r.impeach && typeof r.impeach === "object" ? JSON.parse(JSON.stringify(r.impeach)) : null;
       state.rigEventId = (typeof r.rigEventId === "string" && campEventById(r.rigEventId)) ? r.rigEventId
         : ((r.flags && typeof r.flags.rigEventId === "string" && campEventById(r.flags.rigEventId)) ? r.flags.rigEventId : null);
       state.result = r.result || null;
@@ -4729,6 +5024,7 @@ window.PRESIDENT_DATA = (function () {
         showScene(r.sceneId, { restore: r }); return;
       }
       if (r.phase === "arrest") { gotoArrest(state.arrestBeat, true); return; }
+      if (r.phase === "impeach") { gotoImpeach(true); return; }
     } finally { state.restoring = false; }
     state.lastSavedRunSig = runSig(r);
   }
@@ -6112,6 +6408,664 @@ window.PRESIDENT_DATA = (function () {
         window.PRESIDENT_WEB.finish({
           name: state.nick, party: state.party, partyName: D.PARTIES[state.party].name,
           score: 0, grade: "F", ending: "arrest", endingName: res.endingName
+        });
+      } catch (e) {}
+    }
+  }
+
+
+  /* ======================================================================
+     v14 — 100% 가상 헌법 드라마: 한빛 광장 탄핵 집회 · 한빛 국회 탄핵소추 표결
+            · 한빛 헌법재판소 최종 선고 (view-impeach · runPhase "impeach")
+     · 발동: 제2장 말미 ~ 제4장, 여론 25 이하 OR 스캔들·부메랑 누적 2회 이상 (한 판 최대 1회)
+     ====================================================================== */
+  var IMP_D = D.IMPEACH || {};
+  var IMP_SCANDAL_TAGS = ["cover", "ruthless", "leak"];
+  var impAnim = { on: false, kind: "", timer: 0 };
+  var IMP_NUM = { seats: 300, need: 200, justices: 9, upholdMin: 6 };
+
+  function impChoiceByKey(key) {
+    var list = (IMP_D.cut2 && IMP_D.cut2.choices) || [];
+    for (var i = 0; i < list.length; i++) if (list[i].key === key) return list[i];
+    return null;
+  }
+  function impIsBoomerang(id) { return typeof id === "string" && id.indexOf("epB_") === 0; }
+  /* 스캔들 누적 집계 — 은폐(cover)·강경(ruthless)·역정보(leak) 선택 수 + 부메랑(epB_*) 장면 수 + 강행 임명 */
+  function scandalCount() {
+    var f = state.flags || {}, t = state.tags || {};
+    var tagN = (Number(t.cover) || 0) + (Number(t.ruthless) || 0) + (Number(t.leak) || 0);
+    var flagN = Number(f.scandalCount) || 0;
+    var choices = Math.max(tagN, flagN);
+    var ps = state.playedScenes || [], seen = {}, bom = 0, i;
+    for (i = 0; i < ps.length; i++) {
+      var id = ps[i];
+      if (impIsBoomerang(id) && D.SCENES[id] && !seen[id]) { seen[id] = 1; bom++; }
+    }
+    var bomFlag = Number(f.boomerangCount) || 0;
+    if (bomFlag > bom) bom = bomFlag;
+    var rushed = (f.cabinetRushed === "yes" && !seen["epB_cabinet"]) ? 1 : 0;
+    return { total: choices + bom + rushed, choices: choices, boomerang: bom, rushed: rushed };
+  }
+  /* 발동 사유 — "public"(여론 25 이하) / "scandal"(스캔들·부메랑 2회 이상) / null */
+  function impeachmentReasonNow() {
+    var s = state.stats;
+    if (!s) return null;
+    var pollMin = (IMP_D.trigger && IMP_D.trigger.pollMin) || 25;
+    var scMin = (IMP_D.trigger && IMP_D.trigger.scandalMin) || 2;
+    if ((Number(s.app) || 0) <= pollMin) return "public";
+    if (scandalCount().total >= scMin) return "scandal";
+    return null;
+  }
+  function shouldTriggerImpeachment(atChapterEnd) {
+    var f = state.flags || {};
+    if (f.impeachedDone) return false;
+    if (f.riggedElection || state.riggedElection) return false;
+    if (f.arrestDone) return false;
+    /* 제2장 말미는 마지막 장면이 끝날 때만, 제3장·제4장은 모든 장면 종료 후 확인 */
+    if (state.chapter === 1) { if (!atChapterEnd) return false; }
+    else if (!(state.chapter === 2 || state.chapter === 3)) return false;
+    return impeachmentReasonNow();
+  }
+  function impSpeaker(who) {
+    if (who === "me") return { name: state.nick, role: "한빛 공화국 대통령", img: currentFace().img };
+    if (who === "spouse") { var sp = currentSpouse(); return { name: sp.name, role: sp.role, img: sp.img }; }
+    var p = D.PERSONS[who] || D.PERSONS.chief;
+    return { name: p.name, role: p.role, img: p.img };
+  }
+  function impBeats() {
+    var c1 = IMP_D.cut1 || {};
+    var b = (c1.beats && (c1.beats[(state.impeach && state.impeach.reason) || "public"])) || [];
+    return b.length ? b : impDefaultBeats();
+  }
+  function impDefaultBeats() { return [{ who: "chief", mood: "worried", text: "대통령님… 한빛 광장이 불빛으로 가득 찼습니다." }]; }
+
+  /* 표결·심판 계산 — 여론·의회·경제·안보 + 결단 선택 반영 (100% 가상) */
+  function imVoteCount() {
+    var s = state.stats || cloneStats();
+    var im = state.impeach || {};
+    var adj = { honest: 14, coop: 12, bold: 2, ruthless: -22 };
+    var cAdj = adj[im.choiceKey] || 0;
+    var defend = Math.round(96 + ((Number(s.app) || 0) - 25) * 1.15 + ((Number(s.par) || 0) - 35) * 1.2 +
+      ((Number(s.eco) || 0) - 45) * 0.25 + ((Number(s.sec) || 0) - 45) * 0.25 + cAdj);
+    defend = Math.max(15, Math.min(285, defend));
+    var voteFor = IMP_NUM.seats - defend;
+    return { total: IMP_NUM.seats, need: IMP_NUM.need, "for": voteFor, against: defend, passed: voteFor >= IMP_NUM.need };
+  }
+  function imCourtCount() {
+    var s = state.stats || cloneStats();
+    var im = state.impeach || {};
+    var adj = { honest: -2.2, coop: -1.8, bold: -0.6, ruthless: 2.4 };
+    var cAdj = adj[im.choiceKey] || 0;
+    var sc = scandalCount().total;
+    var score = 4.6 + (35 - (Number(s.app) || 0)) * 0.055 + (35 - (Number(s.par) || 0)) * 0.05 +
+      (48 - (Number(s.eco) || 0)) * 0.02 + (48 - (Number(s.sec) || 0)) * 0.02 + cAdj +
+      Math.max(-0.5, Math.min(1.2, (sc - 2) * 0.3));
+    var uphold = Math.max(0, Math.min(IMP_NUM.justices, Math.round(score)));
+    return { uphold: uphold, dismiss: IMP_NUM.justices - uphold, upheld: uphold >= IMP_NUM.upholdMin };
+  }
+  function newImpeachState(reason) {
+    var list = chapterSceneIds(state.chapter);
+    var idx = list.indexOf(state.currentSceneId);
+    var hasNext = idx >= 0 && idx < list.length - 1;
+    return {
+      step: 1, beatIdx: 0,
+      reason: reason || impeachmentReasonNow() || "public",
+      choiceKey: null, vote: null, court: null, outcome: null,
+      resume: { chapter: state.chapter, nextSceneId: hasNext ? list[idx + 1] : null, atEnd: !hasNext }
+    };
+  }
+  function startImpeachment(reason) {
+    if (!state.flags) state.flags = {};
+    var r = reason || impeachmentReasonNow() || "public";
+    state.flags.impeachedDone = "yes";
+    state.flags.impeachReason = r;
+    state.impeach = newImpeachState(r);
+    gotoImpeach(false);
+  }
+  function gotoImpeach(restoring) {
+    if (!state.impeach) state.impeach = newImpeachState(impeachmentReasonNow() || "public");
+    state.runPhase = "impeach";
+    renderImpeach(!!restoring, { speak: false });
+    showView("impeach");
+    if (!restoring && !state.restoring) {
+      try { Voice.cue("alert_crisis"); } catch (e) {}
+      saveRun("impeach");
+    }
+  }
+  function impStopAnim() {
+    if (impAnim.timer) { clearInterval(impAnim.timer); impAnim.timer = 0; }
+    impAnim.on = false; impAnim.kind = "";
+  }
+  function impSkipAnim() {
+    var im = state.impeach; if (!im) return;
+    if (impAnim.kind === "vote") { impStopAnim(); impFinishVote(im.vote, false); }
+    else if (impAnim.kind === "court") { impStopAnim(); impFinishCourt(im.court, false); }
+    else if (impAnim.kind === "order") { impStopAnim(); impFinishOrder(im.court, true); }
+  }
+
+  /* ---------- 인라인 SVG 배경 3종 (한빛 광장 · 한빛 국회 · 한빛 헌법재판소) ---------- */
+  function impPlazaSvg() {
+    var seed = 20261226;
+    function rnd() { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+    var lights = "", i;
+    for (i = 0; i < 200; i++) {
+      var y = 420 + Math.pow(rnd(), 0.72) * 212;
+      var depth = (y - 420) / 212;
+      var x = 6 + rnd() * 378;
+      var rad = (2.1 + depth * 3.9) * (0.8 + rnd() * 0.7);
+      var col = rnd() < 0.22 ? "#fff4d2" : (rnd() < 0.6 ? "#ffd978" : "#ffb347");
+      var op = (0.72 + rnd() * 0.28).toFixed(2);
+      var delay = (rnd() * 2.6).toFixed(2), dur = (1.5 + rnd() * 1.9).toFixed(2);
+      lights += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (rad * 2.6).toFixed(1) + '" fill="' + col + '" opacity=".2"/>' +
+        '<circle class="im-candle" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + rad.toFixed(1) + '" fill="' + col + '" opacity="' + op + '" style="animation-delay:' + delay + 's;animation-duration:' + dur + 's"/>';
+    }
+    var heads = "";
+    for (i = 0; i < 26; i++) {
+      var hx = 4 + i * 15.4 + (rnd() * 6 - 3), hy = 600 + rnd() * 34, hr = 9 + rnd() * 5;
+      heads += '<circle cx="' + hx.toFixed(1) + '" cy="' + hy.toFixed(1) + '" r="' + hr.toFixed(1) + '" fill="#07080f"/>';
+    }
+    return '<svg viewBox="0 0 390 660" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+      '<defs>' +
+        '<linearGradient id="imP-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050817"/><stop offset=".5" stop-color="#111b3c"/><stop offset="1" stop-color="#2b1c3a"/></linearGradient>' +
+        '<radialGradient id="imP-warm" cx="50%" cy="100%" r="70%"><stop offset="0" stop-color="#ffb347" stop-opacity=".5"/><stop offset=".55" stop-color="#ff9a3c" stop-opacity=".16"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient>' +
+        '<linearGradient id="imP-ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241a30"/><stop offset="1" stop-color="#0a0813"/></linearGradient>' +
+      '</defs>' +
+      '<rect width="390" height="660" fill="url(#imP-sky)"/>' +
+      '<g fill="#e8ecff" opacity=".55"><circle cx="40" cy="42" r="1.2"/><circle cx="96" cy="86" r="1"/><circle cx="150" cy="34" r="1.3"/><circle cx="214" cy="70" r="1"/><circle cx="286" cy="40" r="1.2"/><circle cx="342" cy="92" r="1"/><circle cx="70" cy="128" r="1"/><circle cx="318" cy="24" r="1.4"/></g>' +
+      '<circle cx="318" cy="58" r="17" fill="#f4ecd2" opacity=".9"/><circle cx="310" cy="52" r="15" fill="#0b1128" opacity=".85"/>' +
+      '<g fill="#0c1430"><rect x="0" y="236" width="46" height="220"/><rect x="50" y="186" width="40" height="270"/><rect x="94" y="266" width="34" height="190"/><rect x="132" y="212" width="44" height="244"/><rect x="180" y="252" width="36" height="204"/><rect x="220" y="176" width="48" height="280"/><rect x="272" y="244" width="38" height="212"/><rect x="314" y="202" width="40" height="254"/><rect x="358" y="256" width="32" height="200"/></g>' +
+      '<g fill="#ffd978" opacity=".75"><rect x="8" y="262" width="6" height="8"/><rect x="24" y="290" width="6" height="8"/><rect x="60" y="208" width="6" height="8"/><rect x="76" y="238" width="6" height="8"/><rect x="60" y="286" width="6" height="8"/><rect x="144" y="232" width="6" height="8"/><rect x="160" y="262" width="6" height="8"/><rect x="144" y="300" width="6" height="8"/><rect x="232" y="198" width="6" height="8"/><rect x="250" y="228" width="6" height="8"/><rect x="232" y="268" width="6" height="8"/><rect x="326" y="224" width="6" height="8"/><rect x="342" y="254" width="6" height="8"/><rect x="190" y="276" width="6" height="8"/></g>' +
+      '<g fill="#7fc7ff" opacity=".6"><rect x="24" y="322" width="6" height="8"/><rect x="76" y="326" width="6" height="8"/><rect x="160" y="322" width="6" height="8"/><rect x="250" y="318" width="6" height="8"/><rect x="342" y="330" width="6" height="8"/></g>' +
+      '<g><rect x="116" y="204" width="158" height="14" rx="3" fill="#1b2444" stroke="#e2b453" stroke-opacity=".5"/><rect x="124" y="218" width="10" height="128" fill="#141c38"/><rect x="256" y="218" width="10" height="128" fill="#141c38"/><circle cx="195" cy="211" r="5" fill="none" stroke="#ffd98a" stroke-width="1.6" opacity=".8"/></g>' +
+      '<g fill="#0a0c18"><rect x="132" y="400" width="6" height="120"/><rect x="252" y="400" width="6" height="120"/><circle cx="135" cy="394" r="8"/><circle cx="255" cy="394" r="8"/></g>' +
+      '<rect x="0" y="446" width="390" height="214" fill="url(#imP-ground)"/>' +
+      '<rect x="0" y="330" width="390" height="220" fill="url(#imP-warm)"/>' +
+      '<g>' + lights + '</g>' +
+      '<g>' + heads + '</g>' +
+      '</svg>';
+  }
+  function impAssemblySvg() {
+    var rows = "", r;
+    for (r = 0; r < 5; r++) {
+      var y = 474 + r * 30, rad = 214 - r * 26;
+      rows += '<path d="M' + (195 - rad) + ' ' + y + ' A' + rad + ' ' + (rad * 0.6) + ' 0 0 1 ' + (195 + rad) + ' ' + y + '" fill="none" stroke="#8fa6d8" stroke-opacity="' + (0.18 + r * 0.05).toFixed(2) + '" stroke-width="' + (7 - r) + '" stroke-dasharray="4 4"/>';
+    }
+    return '<svg viewBox="0 0 390 660" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+      '<defs>' +
+        '<linearGradient id="imA-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1230"/><stop offset=".55" stop-color="#101b44"/><stop offset="1" stop-color="#070a1a"/></linearGradient>' +
+        '<radialGradient id="imA-spot" cx="50%" cy="30%" r="60%"><stop offset="0" stop-color="#9fc0ff" stop-opacity=".32"/><stop offset="1" stop-color="#9fc0ff" stop-opacity="0"/></radialGradient>' +
+        '<linearGradient id="imA-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6de96"/><stop offset="1" stop-color="#b18a36"/></linearGradient>' +
+      '</defs>' +
+      '<rect width="390" height="660" fill="url(#imA-wall)"/>' +
+      '<rect width="390" height="660" fill="url(#imA-spot)"/>' +
+      '<g fill="#0b1434"><rect x="8" y="122" width="26" height="356"/><rect x="356" y="122" width="26" height="356"/></g>' +
+      '<g fill="#1a2a58"><rect x="4" y="114" width="34" height="10" rx="2"/><rect x="352" y="114" width="34" height="10" rx="2"/></g>' +
+      '<g><rect x="82" y="152" width="226" height="64" rx="8" fill="#050a1c" stroke="#e2b453" stroke-opacity=".35" stroke-width="1.2"/><path d="M110 184h60M196 184h84M110 200h40M166 200h100" stroke="#7f95c8" stroke-opacity=".35" stroke-width="4" stroke-linecap="round"/></g>' +
+      '<g><circle cx="195" cy="288" r="30" fill="none" stroke="url(#imA-gold)" stroke-width="3"/><path d="M195 266v44M177 278h36" stroke="#f6de96" stroke-width="3" stroke-linecap="round"/><path d="M170 292h14M206 292h14" stroke="#f6de96" stroke-width="2.4" stroke-linecap="round"/></g>' +
+      '<g><path d="M150 386h90l14 56h-118z" fill="#1a2a58" stroke="#e2b453" stroke-opacity=".5"/><rect x="176" y="358" width="38" height="30" rx="4" fill="#0e1a3e" stroke="#e2b453" stroke-opacity=".5"/></g>' +
+      '<rect x="0" y="440" width="390" height="220" fill="#050816" opacity=".72"/>' +
+      '<g>' + rows + '</g>' +
+      '</svg>';
+  }
+  function impCourtSvg() {
+    return '<svg viewBox="0 0 390 660" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+      '<defs>' +
+        '<linearGradient id="imC-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a0d12"/><stop offset=".5" stop-color="#2a1418"/><stop offset="1" stop-color="#0c0608"/></linearGradient>' +
+        '<radialGradient id="imC-spot" cx="50%" cy="22%" r="55%"><stop offset="0" stop-color="#ffd98a" stop-opacity=".3"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>' +
+        '<linearGradient id="imC-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6de96"/><stop offset="1" stop-color="#a9832f"/></linearGradient>' +
+      '</defs>' +
+      '<rect width="390" height="660" fill="url(#imC-wall)"/>' +
+      '<rect width="390" height="660" fill="url(#imC-spot)"/>' +
+      '<g fill="#0d1634" stroke="#c9a14a" stroke-opacity=".4"><path d="M40 244V142c0-20 14-34 30-34s30 14 30 34v102z"/><path d="M290 244V142c0-20 14-34 30-34s30 14 30 34v102z"/></g>' +
+      '<g fill="#5c7ab8" opacity=".35"><path d="M48 238V144c0-14 10-26 22-26s22 12 22 26v94z"/><path d="M298 238V144c0-14 10-26 22-26s22 12 22 26v94z"/></g>' +
+      '<g fill="#3a1f22"><rect x="108" y="122" width="18" height="330"/><rect x="264" y="122" width="18" height="330"/></g>' +
+      '<g fill="#e2b453" opacity=".55"><rect x="104" y="114" width="26" height="10" rx="2"/><rect x="260" y="114" width="26" height="10" rx="2"/></g>' +
+      '<g><circle cx="195" cy="190" r="34" fill="none" stroke="url(#imC-gold)" stroke-width="2.6" opacity=".8"/><path d="M195 162v56M170 176h50" stroke="#f6de96" stroke-width="2.8" stroke-linecap="round"/><path d="M160 198c2 8 7 10 12 10s10-2 12-10zM206 198c2 8 7 10 12 10s10-2 12-10z" fill="#f6de96" opacity=".85"/></g>' +
+      '<g><rect x="60" y="334" width="270" height="16" rx="4" fill="#4a2622" stroke="#c9a14a" stroke-opacity=".6"/><rect x="84" y="350" width="222" height="52" fill="#2c1517"/><path d="M84 402h222" stroke="#c9a14a" stroke-opacity=".45" stroke-width="2"/></g>' +
+      '<path d="M150 402 L240 402 L330 660 L60 660 Z" fill="#4a1014" opacity=".9"/>' +
+      '<path d="M170 402 L220 402 L270 660 L120 660 Z" fill="#6a171c" opacity=".85"/>' +
+      '</svg>';
+  }
+  var IMP_SVG = { plaza: null, assembly: null, court: null };
+  function impSvgFor(kind) {
+    if (!IMP_SVG[kind]) {
+      if (kind === "plaza") IMP_SVG.plaza = impPlazaSvg();
+      else if (kind === "assembly") IMP_SVG.assembly = impAssemblySvg();
+      else if (kind === "court") IMP_SVG.court = impCourtSvg();
+    }
+    return IMP_SVG[kind] || "";
+  }
+  function impSetBg(kind, instant) {
+    var bg = $("impBg"), st = $("impStage");
+    if (!bg) return;
+    var svg = impSvgFor(kind);
+    if (bg.getAttribute("data-bg") !== kind) {
+      bg.innerHTML = svg;
+      bg.setAttribute("data-bg", kind);
+    }
+    if (st && !instant) {
+      st.classList.remove("cut-swap"); void st.offsetWidth; st.classList.add("cut-swap");
+    }
+  }
+
+  /* ---------- 컷별 렌더 ---------- */
+  function renderImpeach(instant, opts) {
+    opts = opts || {};
+    var im = state.impeach;
+    if (!im) return;
+    var cut = Math.max(1, Math.min(4, Number(im.step) || 1));
+    im.step = cut;
+    var st = $("impStage");
+    if (st) {
+      st.setAttribute("data-cut", String(cut));
+      st.setAttribute("data-reason", im.reason || "public");
+    }
+    var dots = document.querySelectorAll("#impDots i");
+    for (var d = 0; d < dots.length; d++) dots[d].classList.toggle("on", d <= cut - 1);
+    $("impDialog").hidden = true;
+    $("impChoices").hidden = true;
+    $("impReact").hidden = true;
+    $("impVote").hidden = true;
+    $("impCourt").hidden = true;
+    $("impSub").hidden = true;
+    impStopAnim();
+
+    if (cut === 1) {
+      var c1 = IMP_D.cut1 || {};
+      $("impChip").textContent = c1.chip || "한빛일보 호외";
+      $("impTickerText").textContent = (c1.ticker || "한빛일보 호외 · 대규모 집회 · ") + (c1.ticker || "한빛일보 호외 · 대규모 집회 · ");
+      $("impKicker").textContent = c1.kicker || "심야 속보 · 한빛 광장";
+      $("impTitle").textContent = c1.title || "";
+      impTone("night");
+      impSetBg("plaza", instant);
+      var beats = impBeats();
+      var bi = Math.max(0, Math.min(beats.length - 1, Number(im.beatIdx) || 0));
+      im.beatIdx = bi;
+      var b = beats[bi];
+      var sp = impSpeaker(b.who);
+      $("impPortraitImg").src = sp.img; $("impPortraitImg").alt = sp.name;
+      $("impWhoName").textContent = sp.name;
+      $("impWhoRole").textContent = sp.role;
+      $("impLine").textContent = loc(b.text);
+      $("impDialog").hidden = false;
+      var last = bi >= beats.length - 1;
+      $("impNext").disabled = false;
+      $("impNext").textContent = last ? "한빛 국회로 ▶" : "다음 ▶";
+      if (!instant && !state.restoring && opts.speak) {
+        try { Voice.speakBeat(b.who, loc(b.text), null, b.mood || "worried"); } catch (e) {}
+      }
+      return;
+    }
+
+    if (cut === 2) {
+      var c2 = IMP_D.cut2 || {};
+      $("impChip").textContent = c2.chip || "한빛 국회 · 표결 전야";
+      $("impTickerText").textContent = "한빛일보 속보 · 탄핵소추안 표결 전야 · 여야 의원 총출동 · 한빛 국회 표결 전야 · ";
+      $("impKicker").textContent = c2.kicker || "";
+      $("impTitle").textContent = c2.title || "";
+      $("impSub").hidden = false; $("impSub").textContent = c2.sub || "";
+      var chosen = im.choiceKey ? impChoiceByKey(im.choiceKey) : null;
+      if (!chosen) {
+        impTone("night");
+        impSetBg("assembly", instant);
+        renderImpChoices();
+        $("impChoices").hidden = false;
+        $("impNext").disabled = true;
+        $("impNext").textContent = "결단을 기다립니다";
+      } else {
+        impTone(chosen.tint || "gold");
+        impSetBg(chosen.reactBg || "assembly", instant);
+        renderImpReact(chosen);
+        $("impReact").hidden = false;
+        $("impNext").disabled = false;
+        $("impNext").textContent = "300석 표결 결과 보기 ▶";
+      }
+      return;
+    }
+
+    if (cut === 3) {
+      var c3 = IMP_D.cut3 || {};
+      $("impChip").textContent = c3.chip || "한빛 국회 · 탄핵소추안 표결";
+      $("impTickerText").textContent = "한빛일보 속보 · 국회 본회의 탄핵소추안 표결 · 가결 정족수 200석 · 한빛 국회 표결 중계 · ";
+      $("impKicker").textContent = c3.kicker || "";
+      $("impTitle").textContent = c3.title || "";
+      $("impSub").hidden = false; $("impSub").textContent = c3.sub || "";
+      var chosen3 = impChoiceByKey(im.choiceKey);
+      impTone(chosen3 ? (chosen3.tint || "crimson") : "night");
+      impSetBg("assembly", instant);
+      if (!im.vote) im.vote = imVoteCount();
+      $("impVote").hidden = false;
+      renderImpVote(im.vote, instant);
+      return;
+    }
+
+    var c4 = IMP_D.cut4 || {};
+    $("impChip").textContent = c4.chip || "한빛 헌법재판소 · 최종 선고";
+    $("impTickerText").textContent = "한빛일보 속보 · 한빛 헌법재판소 최종 선고 · 재판관 9인 · 인용 정족수 6인 · ";
+    $("impKicker").textContent = c4.kicker || "";
+    $("impTitle").textContent = c4.title || "";
+    $("impSub").hidden = false; $("impSub").textContent = c4.sub || "";
+    impTone((im.court && im.court.upheld) ? "crimson" : "gold");
+    impSetBg("court", instant);
+    if (!im.court) im.court = imCourtCount();
+    $("impCourt").hidden = false;
+    renderImpCourt(im.court, instant);
+  }
+  function impTone(tone) {
+    var st = $("impStage"); if (st) st.setAttribute("data-tone", tone || "night");
+  }
+  function renderImpChoices() {
+    var box = $("impChoices");
+    if (!box) return;
+    var list = (IMP_D.cut2 && IMP_D.cut2.choices) || [];
+    var html = "";
+    list.forEach(function (c, i) {
+      var cls = c.key === "ruthless" ? "t-no" : (c.key === "honest" ? "t-win" : "t-go");
+      html += '<button type="button" class="choice vn-choice imp-choice" data-key="' + c.key + '" style="--i:' + i + '">' +
+        '<span class="ch-no">' + c.no + '</span>' +
+        '<span class="ch-body"><span class="ch-say">“' + loc(c.say) + '”</span>' +
+        '<span class="ch-meta"><span class="ch-tag ' + cls + '">' + c.tag + '</span>' +
+        '<span class="ch-hint">' + c.hint + '</span></span></span></button>';
+    });
+    box.innerHTML = html;
+    var btns = box.querySelectorAll(".imp-choice");
+    for (var j = 0; j < btns.length; j++) btns[j].addEventListener("click", function () {
+      impChoose(this.getAttribute("data-key"));
+    });
+  }
+  function renderImpReact(c) {
+    var sp = impSpeaker(c.reactWho);
+    $("impReactKicker").textContent = c.reactKicker || "";
+    $("impReactName").textContent = sp.name;
+    $("impReactRole").textContent = sp.role;
+    $("impReactText").textContent = loc(c.react);
+    var dh = "";
+    D.STATS.forEach(function (st) {
+      var dv = Number(c.eff && c.eff[st.key]) || 0;
+      if (!dv) return;
+      dh += '<span class="delta-chip ' + (dv > 0 ? "pos" : "neg") + '">' + st.icon + ' ' + st.name + ' ' + (dv > 0 ? "+" : "−") + Math.abs(dv) + '</span>';
+    });
+    $("impDelta").innerHTML = dh;
+  }
+  function impChoose(key) {
+    var im = state.impeach;
+    if (!im || im.step !== 2 || im.choiceKey) return;
+    var c = impChoiceByKey(key);
+    if (!c) return;
+    if (!state.stats) state.stats = cloneStats();
+    if (!state.flags) state.flags = {};
+    var deltas = {};
+    D.STATS.forEach(function (st) {
+      var dd = Number(c.eff && c.eff[st.key]) || 0;
+      deltas[st.key] = dd;
+      state.stats[st.key] = Math.max(0, Math.min(100, (Number(state.stats[st.key]) || 0) + dd));
+    });
+    im.choiceKey = key;
+    state.flags.impeachChoice = key;
+    state.log.push({ scene: "impeach_cut2", idx: key, label: c.say, deltas: deltas, flag: { impeachChoice: key } });
+    if (key === "ruthless") sfxBad(); else sfxDing();
+    try { Voice.speakChoice({ voiceTag: c.voiceTag, reactVoiceTag: c.reactVoiceTag, say: c.say, react: [] }, null); } catch (e) {}
+    renderImpeach(false, { speak: false });
+    if (!state.restoring) saveRun("impeach");
+  }
+
+  /* ---------- 컷 3 — 300석 국회 표결 전광판 ---------- */
+  function impClearSeats() {
+    var seats = $("impSeats"); if (!seats) return;
+    var els = seats.children;
+    for (var i = 0; i < els.length; i++) els[i].className = "imp-seat";
+  }
+  function impPaintSeats(rev, forN, incremental) {
+    var seats = $("impSeats"); if (!seats) return;
+    var els = seats.children, from = incremental ? Math.max(0, Number(seats.getAttribute("data-rev") || 0)) : 0;
+    var to = Math.min(els.length, rev);
+    for (var i = from; i < to; i++) els[i].className = "imp-seat on " + (i < forN ? "for" : "against");
+    seats.setAttribute("data-rev", String(to));
+  }
+  function renderImpVote(vote, instant) {
+    var seats = $("impSeats");
+    if (seats && seats.getAttribute("data-n") !== "300") {
+      var sh = "";
+      for (var i = 0; i < 300; i++) sh += '<i class="imp-seat" data-i="' + i + '"></i>';
+      seats.innerHTML = sh;
+      seats.setAttribute("data-n", "300");
+    }
+    if (seats) seats.setAttribute("data-rev", "0");
+    $("impVoteFor").textContent = "0";
+    $("impVoteForL").textContent = String(vote["for"]);
+    $("impVoteAgainst").textContent = String(vote.against);
+    $("impVoteBar").style.width = "0%";
+    $("impVerdict").hidden = true;
+    impClearSeats();
+    var next = $("impNext");
+    next.disabled = true;
+    next.textContent = "300석 집계 중…";
+    if (instant) { impFinishVote(vote, true); return; }
+    var t0 = Date.now(), dur = 1250;
+    impAnim.on = true; impAnim.kind = "vote";
+    impAnim.timer = setInterval(function () {
+      var im = state.impeach; if (!im || !im.vote) { impStopAnim(); return; }
+      var p = Math.min(1, (Date.now() - t0) / dur);
+      var rev = Math.round(300 * p);
+      impPaintSeats(rev, vote["for"], true);
+      var cur = Math.min(vote["for"], rev);
+      $("impVoteFor").textContent = String(cur);
+      $("impVoteBar").style.width = (cur / 300 * 100).toFixed(1) + "%";
+      if (p >= 1) { impStopAnim(); impFinishVote(vote, false); }
+    }, 40);
+  }
+  function impFinishVote(vote, instant) {
+    if (!vote) return;
+    var c3 = IMP_D.cut3 || {};
+    var seats = $("impSeats");
+    if (seats && seats.getAttribute("data-rev") !== "300") { seats.setAttribute("data-rev", "0"); impPaintSeats(300, vote["for"], true); }
+    else if (seats) { seats.setAttribute("data-rev", "0"); impPaintSeats(300, vote["for"], true); }
+    $("impVoteFor").textContent = String(vote["for"]);
+    $("impVoteBar").style.width = (vote["for"] / 300 * 100).toFixed(1) + "%";
+    var v = $("impVerdict");
+    v.hidden = false;
+    v.setAttribute("data-pass", vote.passed ? "1" : "0");
+    $("impVerdictBig").textContent = vote.passed ? (c3.passedBig || "가결 · 200석 돌파") : (c3.rejectedBig || "부결 · 200석 미달");
+    $("impVerdictSub").textContent = vote.passed ? (c3.passedSub || "") : (c3.rejectedSub || "");
+    var next = $("impNext");
+    next.disabled = false;
+    next.textContent = vote.passed ? "가결 — 헌법재판소로 ▶" : "부결 — 임기 계속 ▶";
+    if (!instant && !state.restoring) {
+      try { Voice.cue(vote.passed ? "pm_pass" : "pm_fail"); } catch (e) {}
+      if (vote.passed) sfxStamp(); else sfxWin();
+    }
+    var im = state.impeach;
+    if (im && im.step === 3 && !im.outcome) {
+      im.outcome = vote.passed ? "passed" : "rejected";
+      if (!state.restoring) saveRun("impeach");
+    }
+  }
+
+  /* ---------- 컷 4 — 한빛 헌법재판소 최종 선고 ---------- */
+  function renderImpCourt(court, instant) {
+    var bench = $("impBench");
+    if (bench && bench.getAttribute("data-n") !== "9") {
+      var bh = "";
+      for (var i = 0; i < 9; i++) {
+        bh += '<span class="imp-justice" data-i="' + i + '"><svg viewBox="0 0 40 50" aria-hidden="true">' +
+          '<ellipse class="ij-glow" cx="20" cy="14" rx="14" ry="14" fill="#ff9d84" opacity="0"/>' +
+          '<circle class="ij-face" cx="20" cy="14" r="8"/>' +
+          '<path class="ij-body" d="M5 50c0-11 6-19 15-19s15 8 15 19z"/>' +
+          '<path d="M20 31v10" stroke="#ffd98a" stroke-width="1.6" opacity=".65"/>' +
+          '</svg></span>';
+      }
+      bench.innerHTML = bh; bench.setAttribute("data-n", "9");
+    }
+    var els = document.querySelectorAll("#impBench .imp-justice");
+    for (var k = 0; k < els.length; k++) { els[k].classList.remove("on"); els[k].removeAttribute("data-v"); }
+    $("impCourtUp").textContent = "0";
+    $("impOrder").textContent = "";
+    $("impCourtVerdict").hidden = true;
+    var next = $("impNext");
+    next.disabled = true;
+    next.textContent = "재판관 9인 평의 중…";
+    if (instant) { impFinishCourt(court, true); return; }
+    var lit = 0, t0 = Date.now(), dur = 920;
+    impAnim.on = true; impAnim.kind = "court";
+    impAnim.timer = setInterval(function () {
+      var im = state.impeach; if (!im || !im.court) { impStopAnim(); return; }
+      var p = Math.min(1, (Date.now() - t0) / dur);
+      var n = Math.round(9 * p);
+      while (lit < n) { impLightJustice(lit, court); lit++; }
+      $("impCourtUp").textContent = String(Math.min(lit, court.uphold));
+      if (p >= 1) { impStopAnim(); impFinishCourt(court, false); }
+    }, 60);
+  }
+  function impLightJustice(i, court) {
+    var el = document.querySelector('#impBench .imp-justice[data-i="' + i + '"]');
+    if (!el) return;
+    el.setAttribute("data-v", i < court.uphold ? "uphold" : "dismiss");
+    el.classList.add("on");
+  }
+  function impFinishOrder(court, instant) {
+    var c4 = IMP_D.cut4 || {};
+    var text = court && court.upheld ? (c4.orderUpheld || "주문: 피청구인 대통령을 파면한다.") : (c4.orderDismissed || "주문: 탄핵소추안을 기각한다. 피청구인은 직무에 복귀한다.");
+    var el = $("impOrder");
+    if (instant) { el.textContent = text; return; }
+    el.textContent = "";
+    var ci = 0, caret = document.createElement("span"); caret.className = "imp-caret";
+    el.appendChild(caret);
+    impAnim.on = true; impAnim.kind = "order";
+    impAnim.timer = setInterval(function () {
+      ci++;
+      el.textContent = text.slice(0, ci);
+      if (ci >= text.length) { impStopAnim(); el.textContent = text; }
+      else el.appendChild(caret);
+    }, 46);
+  }
+  function impFinishCourt(court, instant) {
+    if (!court) return;
+    var c4 = IMP_D.cut4 || {};
+    var els = document.querySelectorAll("#impBench .imp-justice");
+    for (var i = 0; i < els.length; i++) { els[i].setAttribute("data-v", i < court.uphold ? "uphold" : "dismiss"); els[i].classList.add("on"); }
+    $("impCourtUp").textContent = String(court.uphold);
+    var v = $("impCourtVerdict");
+    v.hidden = false;
+    v.setAttribute("data-up", court.upheld ? "1" : "0");
+    $("impCourtBig").textContent = court.upheld ? (c4.upheldBig || "인용 · 파면") : (c4.dismissedBig || "기각 · 직무 복귀");
+    $("impCourtSub").textContent = court.upheld ? (c4.upheldSub || "") : (c4.dismissedSub || "");
+    var next = $("impNext");
+    next.disabled = false;
+    next.textContent = court.upheld ? "퇴임식 ▶" : "직무 복귀 ▶";
+    impTone(court.upheld ? "crimson" : "gold");
+    impFinishOrder(court, instant);
+    if (!instant && !state.restoring) {
+      try { Voice.cue(court.upheld ? "council_seal" : "vote_win"); } catch (e) {}
+      if (court.upheld) sfxOminous(); else sfxFanfare();
+    }
+    var im = state.impeach;
+    if (im && im.step === 4 && !im.courtDone) {
+      im.courtDone = true;
+      if (!state.restoring) saveRun("impeach");
+    }
+  }
+
+  /* ---------- 진행 버튼 ---------- */
+  function impNext() {
+    var im = state.impeach;
+    if (!im || state.view !== "impeach") return;
+    if (impAnim.on) { impSkipAnim(); return; }
+    sfxClick();
+    if (im.step === 1) {
+      var beats = impBeats();
+      if (im.beatIdx < beats.length - 1) {
+        im.beatIdx++;
+        renderImpeach(false, { speak: true });
+        if (!state.restoring) saveRun("impeach");
+      } else {
+        im.step = 2; im.beatIdx = 0;
+        renderImpeach(false);
+        if (!state.restoring) saveRun("impeach");
+      }
+      return;
+    }
+    if (im.step === 2) {
+      if (!im.choiceKey) return;
+      im.step = 3;
+      renderImpeach(false);
+      if (!state.restoring) saveRun("impeach");
+      return;
+    }
+    if (im.step === 3) {
+      if (!im.vote) return;
+      if (im.vote.passed) {
+        im.step = 4;
+        renderImpeach(false);
+        if (!state.restoring) saveRun("impeach");
+      } else {
+        im.outcome = "rejected";
+        if (!state.flags) state.flags = {};
+        state.flags.impeachSurvived = "yes";
+        state.hadLow = true;
+        if (!state.restoring) saveRun("impeach");
+        finishImpeachAndResume();
+      }
+      return;
+    }
+    if (im.step === 4) {
+      if (!im.court) return;
+      if (im.court.upheld) {
+        im.outcome = "upheld";
+        if (!state.restoring) saveRun("impeach");
+        finishImpeachEnding();
+      } else {
+        im.outcome = "dismissed";
+        if (!state.flags) state.flags = {};
+        state.flags.impeachReturned = "yes";
+        state.hadLow = true;
+        if (!state.restoring) saveRun("impeach");
+        finishImpeachAndResume();
+      }
+    }
+  }
+  /* 부결·기각(생존) → 하던 임기로 복귀 (다음 장면 또는 다음 장) */
+  function finishImpeachAndResume() {
+    var res = (state.impeach && state.impeach.resume) || null;
+    state.impeach = null;
+    state.runPhase = null;
+    if (res && res.nextSceneId && D.SCENES[res.nextSceneId]) {
+      showScene(res.nextSceneId);
+      return;
+    }
+    var ch = res ? Number(res.chapter) : state.chapter;
+    if (!(ch >= 0 && ch < D.CHAPTERS.length)) ch = state.chapter;
+    if (ch < D.CHAPTERS.length - 1) { enterChapter(ch + 1); return; }
+    finishEnding();
+  }
+  /* 인용(파면) → 히든 엔딩 "헌정의 시험대" · president_save_v1 저장 */
+  function finishImpeachEnding() {
+    var endObj = D.ENDINGS.filter(function (x) { return x.id === "impeach"; })[0] || {};
+    var isNew = save.endings.indexOf("impeach") < 0;
+    if (isNew) save.endings.push("impeach");
+    var res = computeResult();
+    res.endingId = "impeach";
+    res.endingName = endObj.name || "헌정의 시험대";
+    res.endingIcon = endObj.icon || "🏛️";
+    res.endingDesc = endObj.desc || "";
+    if (res.total > save.bestScore) { save.bestScore = res.total; save.bestGrade = res.grade; }
+    else if (GRADE_RANK[res.grade] > (GRADE_RANK[save.bestGrade] || 0)) { save.bestGrade = res.grade; }
+    save.plays = (Number(save.plays) || 0) + 1;
+    writeSave();
+    storeSet(K_NICKC, "0"); /* 임기를 마쳤다 — 다음 도전은 후보 이름을 새로 정한다 */
+    writeLastRun(state.playedScenes || []);
+    removeRun();
+    state.runPhase = null;
+    state.resultFull = res;
+    renderEnding(res, isNew);
+    renderBook();
+    showView("ending");
+    sfxBad();
+    Voice.cue("ending_close");
+    if (window.PRESIDENT_WEB && typeof window.PRESIDENT_WEB.finish === "function") {
+      try {
+        window.PRESIDENT_WEB.finish({
+          name: state.nick, party: state.party, partyName: D.PARTIES[state.party].name,
+          score: res.total, grade: res.grade, ending: "impeach", endingName: res.endingName
         });
       } catch (e) {}
     }
@@ -8339,7 +9293,11 @@ window.PRESIDENT_DATA = (function () {
     try { Voice.resetSceneFallback(); } catch (e) {}
     resetStageCut();
     state.currentSceneId = sceneId;
-    if (state.playedScenes.indexOf(sceneId) < 0) state.playedScenes.push(sceneId);
+    if (state.playedScenes.indexOf(sceneId) < 0) {
+      state.playedScenes.push(sceneId);
+      /* v14 — 부메랑(스캔들 회수) 장면 누적 집계 */
+      if (impIsBoomerang(sceneId)) state.flags.boomerangCount = (Number(state.flags.boomerangCount) || 0) + 1;
+    }
     var ch = D.CHAPTERS[ss.ch - 1];
     var list = chapterSceneIds(ss.ch - 1);
     var idx = list.indexOf(sceneId);
@@ -8446,7 +9404,11 @@ window.PRESIDENT_DATA = (function () {
       state.stats[st.key] = nv;
       if (nv <= 20) state.hadLow = true;
     });
-    if (c.tags) c.tags.forEach(function (t) { state.tags[t] = (state.tags[t] || 0) + 1; });
+    if (c.tags) c.tags.forEach(function (t) {
+      state.tags[t] = (state.tags[t] || 0) + 1;
+      /* v14 — 스캔들 누적 집계: 은폐(cover)·강경(ruthless)·역정보(leak) 선택 */
+      if (IMP_SCANDAL_TAGS.indexOf(t) >= 0) state.flags.scandalCount = (Number(state.flags.scandalCount) || 0) + 1;
+    });
     if (c.flag) { for (var k in c.flag) if (Object.prototype.hasOwnProperty.call(c.flag, k)) state.flags[k] = c.flag[k]; }
     if (c.martial) state.martial = true;
     if (typeof c.constitution === "number") state.constitution = c.constitution;
@@ -8524,9 +9486,16 @@ window.PRESIDENT_DATA = (function () {
   function advanceScene() {
     var list = chapterSceneIds(state.chapter);
     var idx = list.indexOf(state.currentSceneId);
+    var atChapterEnd = !(idx >= 0 && idx < list.length - 1);
+    var arrestNow = state.chapter === 1 && state.flags && state.flags.riggedElection && !state.flags.arrestDone;
+    /* v14 — 제2장 말미 ~ 제4장: 장면이 끝날 때마다 탄핵 집회·심판 발동 조건 확인 (부정선거 루트와 충돌 방지) */
+    if (!arrestNow) {
+      var imReason = shouldTriggerImpeachment(atChapterEnd);
+      if (imReason) { startImpeachment(imReason); return; }
+    }
     if (idx >= 0 && idx < list.length - 1) {
       showScene(list[idx + 1]);
-    } else if (state.chapter === 1 && state.flags && state.flags.riggedElection && !state.flags.arrestDone) {
+    } else if (arrestNow) {
       /* 부정선거 은폐 루트 — 제2장 말미, 한빛 특별검사팀 긴급 수사 */
       gotoArrest(0);
     } else if (state.chapter < D.CHAPTERS.length - 1) {
@@ -8651,12 +9620,26 @@ window.PRESIDENT_DATA = (function () {
     var fl = currentSpouse();
     var av = currentFace();
     var isArrest = res.endingId === "arrest";
+    var isImpeach = res.endingId === "impeach";
     var rb = retireLadyBeats();
     var retireHtml = "";
     rb.forEach(function (b) {
       retireHtml += '<div class="rs-line-row" data-mood="' + (b.mood || "neutral") + '"><b>' + fl.name + '</b><span>' + loc(b.text) + '</span></div>';
     });
-    var retireStage = isArrest
+    var retireStage = isImpeach
+      ? '<div class="retire-stage impeach-ending">' +
+          '<div class="rs-kicker">한빛 헌법재판소 최종 선고 · 제21대 한빛 공화국</div>' +
+          '<div class="rs-row">' +
+            '<div class="rs-plate"><span class="rs-plate-top">한빛 헌법재판소 선고</span><b>' + state.nick + ' 대통령 파면</b></div>' +
+            '<div class="rs-pres"><div class="rs-fl-pic"><img class="photo-avatar" src="' + av.img + '" alt="대통령 ' + state.nick + '"></div><span>대통령 ' + state.nick + '</span></div>' +
+            '<div class="rs-fl"><div class="rs-fl-pic"><img class="photo-avatar" src="' + fl.img + '" alt="' + fl.roleShort + ' ' + fl.name + '"></div><span>' + fl.roleShort + ' ' + fl.name + '</span></div>' +
+          '</div>' +
+          '<div class="rs-dialog" id="flRetireDialog">' +
+            '<div class="rs-line-row" data-mood="worried"><b>' + fl.name + '</b><span>여보… 오늘이 끝이 아니라, 다시 서는 자리라고 생각해요. 우리 둘이서 걸어가요.</span></div>' +
+            '<div class="rs-line-row" data-mood="serious"><b>한빛 헌법재판소</b><span>주문 — 피청구인 대통령을 파면한다. 이 선고는 즉시 효력이 발생한다.</span></div>' +
+          '</div>' +
+        '</div>'
+      : isArrest
       ? '<div class="retire-stage arrest-ending">' +
           '<div class="rs-kicker">한빛 특별검사팀 수사 · 제21대 한빛 공화국</div>' +
           '<div class="rs-row">' +
@@ -8678,10 +9661,32 @@ window.PRESIDENT_DATA = (function () {
           '</div>' +
           '<div class="rs-dialog" id="flRetireDialog">' + retireHtml + '</div>' +
         '</div>';
-    var headHtml = isArrest
+    var headHtml = isImpeach
+      ? '<div class="end-head"><span class="kicker">헌정의 시험대</span><h2>권좌는 내려왔지만<br>헌법은 남았습니다</h2></div>'
+      : isArrest
       ? '<div class="end-head"><span class="kicker">법의 심판</span><h2>권좌는 끝났지만<br>법은 남았습니다</h2></div>'
       : '<div class="end-head"><span class="kicker">임기를 마치며</span><h2>5년의 임기를 마치고<br>국민 앞에 서 있습니다</h2></div>';
-    var scoreHtml = isArrest
+    var imNow = state.impeach || {};
+    var imVoteFor = (imNow.vote && typeof imNow.vote["for"] === "number") ? imNow.vote["for"] : "—";
+    var imCourtUp = (imNow.court && typeof imNow.court.uphold === "number") ? imNow.court.uphold : "—";
+    var scoreHtml = isImpeach
+      ? '<div class="grade-wrap">' +
+          '<div class="grade-ring"><span class="grade-letter">' + res.grade + '</span><span class="grade-word">' + res.gradeWord + '</span></div>' +
+          '<div class="score-line">국정 점수 <b>' + res.total + '</b>점 · <b>' + res.grade + '</b> 등급</div>' +
+        '</div>' +
+        '<div class="ending-card">' +
+          '<div class="ec-icon">' + res.endingIcon + '</div>' +
+          '<div class="ec-label">히든 엔딩' + (isNew ? ' <em class="new-badge">NEW</em>' : '') + '</div>' +
+          '<div class="ec-title">' + res.endingName + '</div>' +
+          '<p class="ec-desc">' + res.endingDesc + '</p>' +
+        '</div>' +
+        '<div class="breakdown">' +
+          '<div class="bd-row"><span>한빛 광장 집회 · ' + ((state.flags && state.flags.impeachReason === "scandal") ? "연이은 의혹·부메랑" : "여론 25 이하") + '</span><b>탄핵소추 발의</b></div>' +
+          '<div class="bd-row"><span>한빛 국회 탄핵소추안 표결 (찬성 ' + imVoteFor + '석 / 300석)</span><b>가결</b></div>' +
+          '<div class="bd-row"><span>한빛 헌법재판소 최종 선고 (인용 ' + imCourtUp + '인 / 9인)</span><b>파면</b></div>' +
+          '<div class="bd-row total"><span>국정 점수</span><b>' + res.total + '점</b></div>' +
+        '</div>'
+      : isArrest
       ? '<div class="grade-wrap">' +
           '<div class="grade-ring"><span class="grade-letter">F</span><span class="grade-word">구속</span></div>' +
           '<div class="score-line">국정 점수 <b>0</b>점 · <b>F</b> 등급</div>' +
@@ -8708,6 +9713,8 @@ window.PRESIDENT_DATA = (function () {
           '<p class="ec-desc">' + res.endingDesc + '</p>' +
         '</div>' +
         '<div class="breakdown">' +
+          ((state.flags && state.flags.impeachSurvived === "yes") ? '<div class="bd-row"><span>🏛️ 국회 탄핵소추안 표결</span><b>부결 · 임기 계속</b></div>' : '') +
+          ((state.flags && state.flags.impeachReturned === "yes") ? '<div class="bd-row"><span>⚖️ 헌법재판소 탄핵 심판</span><b>기각 · 직무 복귀</b></div>' : '') +
           '<div class="bd-row"><span>4대 지표 합계 (' + s.app + '+' + s.eco + '+' + s.sec + '+' + s.par + ') × 2</span><b>' + res.base + '</b></div>' +
           '<div class="bd-row"><span>균형 보너스 (최대−최소 격차 ' + res.gap + ')</span><b>+' + res.balance + '</b></div>' +
           '<div class="bd-row"><span>비상사태 헌법 준수</span><b>+' + res.constBonus + '</b></div>' +
@@ -8816,6 +9823,7 @@ window.PRESIDENT_DATA = (function () {
     state.inaugTones = null; state.inaugChiefIdx = 0; state.inaugOathIdx = 0; state.inaugWhisperIdx = 0;
     state.guestbook = null; state.gbChips = null;
     state.cabinet = null; state.council = null;
+    state.impeach = null;
     state.rigEventId = null; state.campChoiceKey = null;
     cbUi.pmPick = null; cbUi.pmDocs = {}; cbUi.pickMk = null; cbUi.pickDocs = {};
     cbStopVoteTimer();
@@ -8903,6 +9911,17 @@ window.PRESIDENT_DATA = (function () {
     $("toInaug").addEventListener("click", function () { sfxClick(); toInaugFlow(); });
     $("campNext").addEventListener("click", function () { sfxClick(); gotoInaug(); });
     $("arrestNext").addEventListener("click", arrestNext);
+    /* v14 — 탄핵 집회·심판 */
+    if ($("impNext")) $("impNext").addEventListener("click", impNext);
+    if ($("impDialog")) $("impDialog").addEventListener("click", function () {
+      if (state.view === "impeach" && state.impeach && state.impeach.step === 1) impNext();
+    });
+    if ($("impStage")) $("impStage").addEventListener("click", function (e) {
+      if (state.view !== "impeach") return;
+      var t = e.target;
+      if (t && t.closest && t.closest("#impNext, .imp-choice")) return;
+      if (impAnim.on) impSkipAnim();
+    });
     $("oathBtn").addEventListener("click", onOathClick);
     $("cerStartBtn").addEventListener("click", function () { sfxClick(); gotoGuestbook(); });
 
@@ -9199,7 +10218,12 @@ window.PRESIDENT_DATA = (function () {
       };
     },
     getRigSeen: function () { return readRigSeen(); },
-    getCampPool: function () { return campEvents().map(function (e) { return e.id; }); }
+    getCampPool: function () { return campEvents().map(function (e) { return e.id; }); },
+    /* v14 — 검증용 읽기 전용 노출 (탄핵 집회 · 탄핵소추 표결 · 헌법재판소 심판) */
+    getImpeach: function () { return state.impeach ? JSON.parse(JSON.stringify(state.impeach)) : null; },
+    getScandalCount: function () { return scandalCount(); },
+    getImpeachReason: function () { return impeachmentReasonNow(); },
+    getImpeachPreview: function () { return { vote: imVoteCount(), court: imCourtCount() }; }
   };
 
   init();
