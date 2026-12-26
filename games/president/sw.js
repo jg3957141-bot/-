@@ -1,14 +1,14 @@
 /* ==========================================================================
-   내가 대통령이라면 — 단독 서비스 워커 (president-v10 · 네트워크 우선)
+   내가 대통령이라면 — 단독 서비스 워커 (president-v11 · 네트워크 우선)
    - scope: ./games/president/ 안에서만 동작 (피키 오락실 SW와 캐시·범위 분리)
    - 모든 캐시 조회는 president-v10 캐시 안에서만 한다.
    - 활성화 시 같은 앱의 구버전 캐시(president-*)는 통째로 삭제하고,
      다른 앱 캐시에 섞여 들어간 /games/president/ 범위 항목만 골라 정리한다.
    - 설치 시 핵심 파일 프리캐시 → 오프라인에서도 앱 열림
    - 페이지 이동·앱 코드(index.html, manifest): 네트워크 우선
-   - 이미지(icons/*, portraits/*): 캐시 우선
+   - 이미지(icons/*, portraits/*) · 음성(audio/*.mp3): 캐시 우선
    ========================================================================== */
-const CACHE_NAME = "president-v10";
+const CACHE_NAME = "president-v11";
 const SCOPE = self.registration.scope;
 const SCOPE_PATH = new URL(SCOPE).pathname;
 
@@ -49,7 +49,25 @@ const PRECACHE_URLS = [
   "./portraits/spouse_m2.jpg",
   "./portraits/spouse_m3.jpg",
   "./portraits/spouse_m4.jpg",
-  "./portraits/spouse_m5.jpg"
+  "./portraits/spouse_m5.jpg",
+  "./audio/vote_close.mp3",
+  "./audio/vote_win.mp3",
+  "./audio/vote_rigged.mp3",
+  "./audio/inaug_open.mp3",
+  "./audio/inaug_oath.mp3",
+  "./audio/gb_seal.mp3",
+  "./audio/pm_pass.mp3",
+  "./audio/pm_fail.mp3",
+  "./audio/hearing_open.mp3",
+  "./audio/cabinet_force.mp3",
+  "./audio/council_open.mp3",
+  "./audio/council_pass.mp3",
+  "./audio/council_hold.mp3",
+  "./audio/council_seal.mp3",
+  "./audio/alert_crisis.mp3",
+  "./audio/alert_phone.mp3",
+  "./audio/arrest_alert.mp3",
+  "./audio/ending_close.mp3"
 ];
 
 function inScope(url) {
@@ -57,7 +75,7 @@ function inScope(url) {
 }
 
 function isImage(url) {
-  return url.pathname.startsWith(SCOPE_PATH + "icons/") || url.pathname.startsWith(SCOPE_PATH + "portraits/");
+  return url.pathname.startsWith(SCOPE_PATH + "icons/") || url.pathname.startsWith(SCOPE_PATH + "portraits/") || url.pathname.startsWith(SCOPE_PATH + "audio/");
 }
 
 function cacheKeyFor(url) {
