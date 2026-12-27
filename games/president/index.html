@@ -771,7 +771,6 @@ body[data-view="inaug"] #stage{ min-height:0; overflow:hidden; }
 .vn-choice .ch-say{ font-size:13.5px; line-height:1.45; font-weight:700; color:#1c2540; letter-spacing:-.2px; }
 .vn-choice .ch-meta{ display:flex; align-items:center; gap:5px; }
 .vn-choice .ch-tag{ font-size:10px; font-weight:800; letter-spacing:.3px; padding:2px 6px; border-radius:6px; border:1.5px solid currentColor; }
-.vn-choice .ch-hint{ font-size:10.5px; font-weight:700; color:#6a6454; background:#efe3c8; border-radius:99px; padding:2px 8px; }
 .ch-tag.t-win{ color:#1e7a4c; } .ch-tag.t-neu{ color:#8a6a1c; } .ch-tag.t-no{ color:#8e2b24; } .ch-tag.t-go{ color:#1b3f7c; }
 @keyframes choiceUp{ from{ opacity:0; transform:translateY(26px) scale(.97); } to{ opacity:1; transform:none; } }
 
@@ -2035,7 +2034,6 @@ html, body, #app, #stage{ overscroll-behavior: contain; overscroll-behavior-x: n
   .vn-choices{ gap:6px; }
   .vn-choice{ padding:7px 8px; min-height:46px; }
   .vn-choice .ch-say{ font-size:12.8px; line-height:1.42; }
-  .vn-choice .ch-hint{ font-size:10px; padding:2px 6px; }
   .vn-choice .ch-tag{ font-size:9.5px; padding:2px 5px; }
 }
 
@@ -2227,7 +2225,6 @@ body[data-view="story"] .vn-stage:not(.choosing) .vn-actor-wrap{ flex:1 1 0; min
 .vn-stage.choosing .vn-choice{ padding:5px 8px; min-height:44px; box-shadow:0 2px 0 rgba(48,34,10,.4), 0 4px 12px rgba(0,0,0,.24); }
 .vn-stage.choosing .vn-choice .ch-say{ font-size:12.4px; line-height:1.38; }
 .vn-stage.choosing .vn-choice .ch-tag{ font-size:9.5px; padding:1px 5px; }
-.vn-stage.choosing .vn-choice .ch-hint{ font-size:9.5px; padding:1px 6px; }
 @media (max-width:420px){
   .vn-stage.choosing .vn-choice{ padding:5px 7px; min-height:42px; }
   .vn-stage.choosing .vn-choice .ch-say{ font-size:12px; line-height:1.36; }
@@ -3214,11 +3211,11 @@ body[data-view="story"] #view-story.view{ padding-bottom:calc(8px + env(safe-are
         </div>
         <div class="vote-clock-row vote-clock-row2">
           <div class="vote-clock"><span class="lbl">투표수</span><strong id="votedText" class="small-num">0명</strong></div>
-          <div class="vote-clock"><span class="lbl">유권자</span><strong class="small-num">100,000명</strong></div>
+          <div class="vote-clock"><span class="lbl">유권자</span><strong class="small-num">44,133,617명</strong></div>
         </div>
         <div class="vote-prog"><i id="voteProgFill"></i></div>
         <div class="vote-date">한빛력 12월 25일 · 오전 6시 ~ 오후 6시 · 전국 투표소</div>
-        <div class="vote-date" id="voteElectorate">국내 유권자 100,000명 기준 · 총 투표 100,000표 (10만 표 고정) · 외국인·재외국민 제외</div>
+        <div class="vote-date" id="voteElectorate">국내 유권자 44,133,617명 기준 (외국인·재외국민 제외) · 총인구 5,000만 명 · 총 투표 44,133,617표</div>
       </div>
       <div class="box-stage">
         <div class="ballot-box" id="ballotBox" aria-label="투명 아크릴 투표함">
@@ -3252,7 +3249,7 @@ body[data-view="story"] #view-story.view{ padding-bottom:calc(8px + env(safe-are
           </div>
           <div class="count-pill"><span id="countProgress">0 / 300</span></div>
         </div>
-        <div class="count-note"><span>대표 표본 <b>300장</b> · 1장 ≈ <b>333표</b> 환산 · 총 투표 <b>100,000표</b> · 투표율 <b>100.0%</b></span><span class="cn-sub">국내 유권자 100,000명 기준 · 외국인·재외국민 제외 · 총 투표 <b>100,000표</b></span></div>
+        <div class="count-note"><span>대표 표본 <b>300장</b> · 1장 ≈ <b>14.7만 표</b> 환산 · 투표율 <b>100.0%</b></span><span class="cn-sub">국내 유권자 44,133,617명 기준 · 외국인·재외국민 제외 · 총 투표 <b>44,133,617표</b></span></div>
         <div class="paper-wrap">
           <div class="ballot-paper" id="ballotPaper">
             <div class="bp-watermark">한빛</div>
@@ -3528,7 +3525,7 @@ body[data-view="story"] #view-story.view{ padding-bottom:calc(8px + env(safe-are
             <div class="cer-plate-party"><b id="inaugParty">중도실용당</b> 후보 · 제21대 한빛 공화국 대통령 당선</div>
             <div class="cer-tone" id="cerTone" hidden></div>
             <div class="cer-deltas" id="cerDeltas" hidden></div>
-            <div class="cer-record">당선 기록 · 투표율 <b id="cerRecordTurnout">100.0%</b> · <b id="cerRecordVotes">100,000명</b><br>국내 유권자 전원 투표 · 6개 권역 100.0%</div>
+            <div class="cer-record">당선 기록 · 투표율 <b id="cerRecordTurnout">100.0%</b> · <b id="cerRecordVotes">44,133,617명</b><br>국내 유권자 전원 투표 · 6개 권역 100.0%</div>
             <button id="cerStartBtn" class="btn gold big cer-cta" type="button">🕯️ 한빛 국립현충원 참배 · 방명록 →</button>
           </div>
         </div>
@@ -4034,7 +4031,7 @@ body[data-view="story"] #view-story.view{ padding-bottom:calc(8px + env(safe-are
       <h2 id="howTitle" class="modal-title">❓ 플레이 방법</h2>
       <div class="how-steps">
         <div class="how-step"><span class="how-no">1</span><div><b>거리 유세 · 현장 민생 유세 · TV 토론회</b><p>정당을 고르면 6개 권역 중 유세지를 골라 <b>유세 연설 4지선다</b> → <b>현장 민생 유세 4지선다</b>를 고르고, 이어서 <b>5당 중 2명의 경쟁 후보와 붙는 TV 후보자 토론회</b>에서 2라운드 <b>4지선다</b> 공방을 벌입니다. 유세와 토론 성적이 초기 여론과 개표 판세에 반영돼요.</p></div></div>
-        <div class="how-step"><span class="how-no">2</span><div><b>당일투표 · 수개표</b><p>아침 6시부터 저녁 6시까지 투표함이 차오른 뒤, 대표 표본 300장(1장 ≈ 333표 환산 · 총 100,000표)을 한 장씩 펼쳐 5개 정당·무효표 트레이로 직접 분류합니다. <b>⚡ +10장</b>·<b>▶ 자동 개표</b>로 빠르게 넘길 수도 있어요.</p></div></div>
+        <div class="how-step"><span class="how-no">2</span><div><b>당일투표 · 수개표</b><p>아침 6시부터 저녁 6시까지 투표함이 차오른 뒤, 대표 표본 300장(1장 ≈ 14.7만 표 환산)을 한 장씩 펼쳐 5개 정당·무효표 트레이로 직접 분류합니다. <b>⚡ +10장</b>·<b>▶ 자동 개표</b>로 빠르게 넘길 수도 있어요.</p></div></div>
         <div class="how-step"><span class="how-no">3</span><div><b>취임식 · 현충원 방명록</b><p>매 판 다른 비서실장 멘트와 취임 선서 → 배우자의 귓속말과 <b>취임사 첫 마디</b> 4지선다(가·나·다·라) → 임기 명패 → <b>한빛 국립현충원 방명록</b>에 첫 다짐을 쓰고 <b>손가락으로 직접 서명</b>(또는 이름 자동 서명)하면 붉은 대통령 인장이 찍힙니다. 첫날 방명록은 퇴임식에서 다시 돌아옵니다.</p></div></div>
         <div class="how-step"><span class="how-no">4</span><div><b>내각 21석 · 국회 청문회 · 국무회의</b><p>국무총리 3인 중 지명 → <b>국회 본회의 표결 태도 4지선다</b>(부결 시 재지명) → <b>20부처 장관 내각 편성 보드</b> → 국회 일괄 청문회(쟁점 장관 2명은 <b>강행 / 조건부 / 지명 철회 / 청문 재개</b> 4지선다) → <b>국무회의 원탁</b>에서 안건 2건을 <b>4지선다</b>로 의결하고 <b>의사봉 탕탕</b> → <b>제1호 결재 서명</b>까지!</p></div></div>
         <div class="how-step"><span class="how-no">5</span><div><b>드라마형 10장 스토리 — 매 판 새 사건 (정규 155편)</b><p>취임 첫 100일부터 마지막 100일까지, <b>10장 대서사</b>가 매 판 다른 사건 <b>20개 장면 내외</b>로 펼쳐집니다. 대화창을 탭해 대사를 넘기고, 대통령의 실제 대사 <b>네 가지(가·나·다·라)</b> 중에서 고르세요. 선택마다 무대가 움직이고, 앞 선택은 <b>제5장·제10장</b> 부메랑으로 되돌아옵니다!</p></div></div>
@@ -4889,23 +4886,23 @@ window.PRESIDENT_DATA = (function () {
     s = s.replace(/\{pmName\}/g, (cbNow && cbNow.pm) ? cbNow.pm.name : "국무총리");
     return s;
   }
-  var TOTAL_BALLOTS = 300; /* v21 — 대표 표본 300장 유지 (1장 ≈ 333표 환산) */
-  var TOTAL_VOTES = 100000; /* v21 — 총 투표 10만 표 고정 (100,000표) */
+  var TOTAL_BALLOTS = 300; /* v19 — 100장 → 300장 확장 (1장 ≈ 14.7만 표) */
+  var TOTAL_VOTES = 44133617; /* 국내 유권자 44,133,617명 × 투표율 100.0% = 총 투표 44,133,617표 (외국인·재외국민 제외) */
   var TURNOUT_FINAL = 100.0;
   var FAST_MS = 14; /* 자동 개표 간격(ms) — 300장 약 8초 */
   var BURST_MS = 20; /* +10장 간격(ms) */
   var QUICK_STEP = 10;
-  /* 6개 권역 — 유권자 합 100,000명(기존 비율 그대로), 최종 투표율 100.0% (합 100,000표) */
+  /* 6개 권역 — 유권자 합 44,133,617명, 최종 투표율 100.0% (합 44,133,617표) */
   var REGIONS = [
-    { key: "seoul", name: "서울", electorate: 19500, final: 100.0 },
-    { key: "gyeonggi", name: "경기·인천", electorate: 33000, final: 100.0 },
-    { key: "chungcheong", name: "충청", electorate: 10500, final: 100.0 },
-    { key: "honam", name: "호남", electorate: 9500, final: 100.0 },
-    { key: "yeongnam", name: "영남", electorate: 21500, final: 100.0 },
-    { key: "gangwon", name: "강원·제주", electorate: 6000, final: 100.0 }
+    { key: "seoul", name: "서울", electorate: 8606055, final: 100.0 },
+    { key: "gyeonggi", name: "경기·인천", electorate: 14564094, final: 100.0 },
+    { key: "chungcheong", name: "충청", electorate: 4634030, final: 100.0 },
+    { key: "honam", name: "호남", electorate: 4192694, final: 100.0 },
+    { key: "yeongnam", name: "영남", electorate: 9488728, final: 100.0 },
+    { key: "gangwon", name: "강원·제주", electorate: 2648016, final: 100.0 }
   ];
   function convertVotes(n) { return Math.round(n / TOTAL_BALLOTS * TOTAL_VOTES); }
-  /* v21 — 개표 완료 시 환산 합계를 정확히 총 투표 100,000표로 고정 (반올림 잔여는 무효표에 보정, 초과 시 최다 정당에서 차감) */
+  /* v22 — 개표 완료 시 환산 합계를 정확히 총 투표 44,133,617표로 고정 (반올림 잔여는 무효표에 보정, 초과 시 최다 정당에서 차감) */
   function convertAllExact(counts, invalid) {
     var conv = {}, convSum = 0, keys = PARTY_KEYS.slice(), i;
     for (i = 0; i < keys.length; i++) { conv[keys[i]] = convertVotes(Number(counts && counts[keys[i]]) || 0); convSum += conv[keys[i]]; }
@@ -7197,7 +7194,7 @@ window.PRESIDENT_DATA = (function () {
     PARTY_KEYS.forEach(function (k) { counted += c.counts[k]; });
     var pct = function (n) { return counted ? (n / counted * 100).toFixed(1) : "0.0"; };
     var maxKey = null, maxVal = 0, tie = false;
-    /* v21 — 300 / 300 완료 시에는 환산 합계를 정확히 총 투표 100,000표로 고정 (잔여는 무효표에 보정) */
+    /* v22 — 300 / 300 완료 시에는 환산 합계를 정확히 총 투표 44,133,617표로 고정 (잔여는 무효표에 보정) */
     var ex = (counted === TOTAL_BALLOTS) ? convertAllExact(c.counts, c.invalid) : null;
     PARTY_KEYS.forEach(function (k) {
       var n = c.counts[k];
@@ -7282,7 +7279,7 @@ window.PRESIDENT_DATA = (function () {
     $("winPartyName").textContent = D.PARTIES[player].name;
     $("winNick").textContent = state.nick;
     var order = PARTY_KEYS.slice().sort(function (a, b) { return c.counts[b] - c.counts[a]; });
-    /* v21 — 환산 합계를 정확히 총 투표 100,000표로 고정 (잔여 보정) */
+    /* v22 — 환산 합계를 정확히 총 투표 44,133,617표로 고정 (잔여 보정) */
     var ex = convertAllExact(c.counts, c.invalid);
     var conv = ex.conv;
     var invConv = ex.inv;
