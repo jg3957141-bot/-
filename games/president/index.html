@@ -500,14 +500,14 @@ body[data-view="inaug"] #stage{ min-height:0; overflow:hidden; }
   -webkit-mask-image:linear-gradient(180deg, #000 0%, #000 80%, rgba(0,0,0,.4) 95%, transparent 100%);
   mask-image:linear-gradient(180deg, #000 0%, #000 80%, rgba(0,0,0,.4) 95%, transparent 100%);
 }
-.cer-person .cer-photo img{ width:100%; height:100%; display:block; object-fit:cover; object-position:50% 20%; }
+.cer-person .cer-photo img, .cer-person .cer-photo .spr{ width:100%; height:100%; display:block; object-fit:cover; object-position:50% 20%; }
 .cer-person .cer-name{ font-size:10px; font-weight:800; color:#f4e3b6; background:rgba(9,15,30,.74); border:1px solid rgba(238,208,138,.4); border-radius:99px; padding:2px 8px; white-space:nowrap; }
 .cer-chief{ left:4%; }
 .cer-chief .cer-photo{ width:74px; height:96px; filter:brightness(.98) saturate(1.02); transform:rotate(-1.6deg); }
 .cer-lady{ right:4%; bottom:4px; }
 .cer-lady .cer-photo{ width:96px; height:126px; border-color:#f4d27e; filter:brightness(1.07) saturate(1.08) sepia(.04);
   box-shadow:0 10px 24px rgba(4,8,20,.5), 0 0 0 3px rgba(244,210,126,.34), 0 0 34px rgba(255,196,92,.5); }
-.cer-lady .cer-photo img{ object-position:50% 16%; }
+.cer-lady .cer-photo img, .cer-lady .cer-photo .spr{ object-position:50% 16%; }
 .ceremony[data-cer-step="1"] .cer-chief .cer-photo{ box-shadow:0 10px 22px rgba(4,8,20,.5), 0 0 0 3px rgba(238,208,138,.3), 0 0 26px rgba(238,208,138,.34); }
 .ceremony[data-cer-step="2"] .cer-chief{ opacity:.72; }
 .ceremony[data-cer-step="2"] .cer-chief .cer-photo{ filter:brightness(.72) saturate(.8); transform:rotate(-1.6deg) scale(.95); }
@@ -555,7 +555,7 @@ body[data-view="inaug"] #stage{ min-height:0; overflow:hidden; }
 .cer-bubble{ position:relative; display:flex; align-items:flex-start; gap:8px; background:rgba(9,16,32,.72);
   border:1px solid rgba(238,208,138,.32); border-radius:14px; padding:7px 9px; }
 .cer-bubble .cb-avatar{ width:36px; height:36px; border-radius:50%; overflow:hidden; border:1.5px solid #e7c877; flex-shrink:0; background:#141d32; }
-.cer-bubble .cb-avatar img{ width:100%; height:100%; display:block; object-fit:cover; object-position:50% 20%; }
+.cer-bubble .cb-avatar img, .cer-bubble .cb-avatar .spr{ width:100%; height:100%; display:block; object-fit:cover; object-position:50% 20%; }
 .cer-bubble .cb-body{ min-width:0; }
 .cer-bubble .cb-name{ display:flex; align-items:baseline; gap:5px; font-family:var(--f-serif); font-size:12.5px; font-weight:800; color:#f6dc9c; }
 .cer-bubble .cb-name span{ font-family:var(--f-sans); font-size:10px; font-weight:600; color:#a9b6d4; }
@@ -591,7 +591,7 @@ body[data-view="inaug"] #stage{ min-height:0; overflow:hidden; }
 .cer-plate-row .np-name{ font-size:21px; white-space:nowrap; }
 .cer-fl-badge{ display:flex; flex-direction:column; align-items:center; gap:2px; flex-shrink:0; animation:plateIn .7s cubic-bezier(.2,1.3,.4,1) .35s both; }
 .fl-portrait{ width:54px; height:54px; border-radius:50%; overflow:hidden; border:2.5px solid #e7c877; box-shadow:0 4px 12px rgba(0,0,0,.4), 0 0 0 3px rgba(238,208,138,.18); background:#f4e6df; }
-.fl-portrait svg, .fl-portrait img{ width:100%; height:100%; display:block; }
+.fl-portrait svg, .fl-portrait img, .fl-portrait .spr{ width:100%; height:100%; display:block; }
 .fl-tag{ font-size:10.5px; font-weight:700; color:#f3dfae; letter-spacing:.2px; white-space:nowrap; }
 .fl-tag b{ color:#fff3d2; }
 .cer-plate-party{ text-align:center; font-size:11.5px; font-weight:700; color:#c9d3e8; margin-top:-2px; }
@@ -1047,7 +1047,7 @@ body[data-view="story"] .view{ min-height:0; }
 .chapter-card{ min-height:0; overflow-y:auto; }
 
 /* ==========================================================================
-   v5 — 대통령 얼굴 15명 · 배우자 10명 선택 모달
+   v23 — 대통령 얼굴 30명(남 15 · 여 15) · 배우자 30명(영부인 15 · 부군 15) 선택 모달
    ========================================================================== */
 .nick-card{ padding:14px 14px 13px; }
 .nick-emblem{ font-size:28px; }
@@ -1066,7 +1066,7 @@ body[data-view="story"] .view{ min-height:0; }
 .face-grid{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:6px; max-height:min(286px, 36dvh); overflow-y:auto; padding:2px 3px 4px; -webkit-overflow-scrolling:touch; align-content:start; }
 .face-card{ position:relative; appearance:none; border:2px solid var(--line); background:#fffdf7; border-radius:12px; padding:0 0 4px; overflow:hidden; cursor:pointer; text-align:center; display:flex; flex-direction:column; min-width:0; }
 .face-card .fc-img{ display:block; width:100%; aspect-ratio:320/400; overflow:hidden; background:#e8dcc4; }
-.face-card .fc-img img{ width:100%; height:100%; display:block; object-fit:cover; object-position:50% 16%; }
+.face-card .fc-img img, .face-card .fc-img .spr{ width:100%; height:100%; display:block; object-fit:cover; object-position:50% 16%; }
 .face-card .fc-label{ display:block; font-size:10px; font-weight:800; color:#1c2744; padding:3px 2px 0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; letter-spacing:-.2px; }
 .face-card .fc-desc{ display:block; font-size:9px; font-weight:600; color:#7a7464; padding:0 2px 2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .face-card .fc-badge{ position:absolute; right:4px; top:4px; width:20px; height:20px; border-radius:50%; background:#c1963c; color:#fff8e2; font-size:12px; font-weight:900; display:none; align-items:center; justify-content:center; box-shadow:0 2px 5px rgba(0,0,0,.35); }
@@ -1074,7 +1074,7 @@ body[data-view="story"] .view{ min-height:0; }
 .face-card.on .fc-badge{ display:flex; }
 .face-card.on .fc-label{ color:#7a5610; }
 .spouse-picked{ display:flex; align-items:center; justify-content:center; gap:8px; font-size:12px; font-weight:800; color:#3a3f52; background:#f8f1e1; border:1px solid var(--line); border-radius:11px; padding:5px 8px; margin-bottom:6px; }
-.spouse-picked img{ width:30px; height:30px; border-radius:8px; object-fit:cover; object-position:50% 16%; border:1.5px solid #c1963c; }
+.spouse-picked img, .spouse-picked .spr{ width:30px; height:30px; border-radius:8px; object-fit:cover; object-position:50% 16%; border:1.5px solid #c1963c; }
 .spouse-picked .sp-arrow{ color:#a08a5c; font-weight:900; }
 .spouse-picked small{ display:block; font-size:9.5px; color:#7a7464; font-weight:700; }
 .spouse-grid{ max-height:none; overflow:visible; }
@@ -1085,14 +1085,14 @@ body[data-view="story"] .view{ min-height:0; }
 .cer-leader{ left:50%; transform:translateX(-50%); bottom:8px; z-index:3; }
 .cer-leader .cer-photo{ width:112px; height:146px; border-color:#f4d27e; filter:brightness(1.06) saturate(1.06);
   box-shadow:0 12px 28px rgba(4,8,20,.6), 0 0 0 4px rgba(244,210,126,.4), 0 0 46px rgba(255,206,110,.72); }
-.cer-leader .cer-photo img{ object-position:50% 16%; }
+.cer-leader .cer-photo img, .cer-leader .cer-photo .spr{ object-position:50% 16%; }
 .cer-leader .cer-name{ font-size:11px; font-weight:900; color:#2b1f07; background:linear-gradient(180deg,#f6dd98,#dfb757); border:1px solid #8f6a1e; padding:3px 10px; box-shadow:0 3px 8px rgba(0,0,0,.4); }
 .ceremony[data-cer-step="2"] .cer-chief{ opacity:.55; }
 .ceremony[data-cer-step="3"] .cer-leader .cer-photo{ transform:scale(1.02); }
 .cer-twoshot{ display:flex; align-items:flex-end; justify-content:center; gap:12px; margin-top:1px; }
 .cer-shot{ display:flex; flex-direction:column; align-items:center; gap:2px; animation:plateIn .7s cubic-bezier(.2,1.3,.4,1) .4s both; }
 .cer-twoshot .fl-portrait{ width:60px; height:60px; border-radius:14px; }
-.cer-twoshot .fl-portrait img{ object-position:50% 16%; }
+.cer-twoshot .fl-portrait img, .cer-twoshot .fl-portrait .spr{ object-position:50% 16%; }
 .cer-shot-mark{ color:#e7c877; font-size:12px; padding-bottom:18px; opacity:.8; }
 .cer-rigged-ticker{ position:absolute; left:0; right:0; top:0; z-index:7; padding:4px 10px; font-size:10.5px; font-weight:800; letter-spacing:-.2px; color:#ffe1dc; background:linear-gradient(90deg, rgba(140,22,22,.94), rgba(90,14,20,.94)); border-bottom:1px solid rgba(255,160,150,.55); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .cer-rigged-ticker::before{ content:"● "; color:#ffb4a8; }
@@ -1138,9 +1138,9 @@ body[data-view="story"] .view{ min-height:0; }
 .arrest-dots i{ width:22px; height:3px; border-radius:99px; background:rgba(255,178,164,.25); }
 .arrest-dots i.on{ background:#ff9b88; }
 .arrest-portrait{ align-self:center; position:relative; width:138px; aspect-ratio:3/4; border-radius:14px; overflow:hidden; border:2px solid rgba(255,170,150,.55); box-shadow:0 12px 30px rgba(0,0,0,.6), 0 0 30px rgba(200,40,30,.32); background:#140f1c; }
-.arrest-portrait img{ width:100%; height:100%; display:block; object-fit:cover; object-position:50% 16%; filter:brightness(.82) saturate(.72) contrast(1.08); }
-.arrest-portrait[data-mood="worried"] img{ filter:brightness(.76) saturate(.62) hue-rotate(-10deg); }
-.arrest-portrait[data-mood="serious"] img{ filter:contrast(1.14) brightness(.84) saturate(.78); }
+.arrest-portrait img, .arrest-portrait .spr{ width:100%; height:100%; display:block; object-fit:cover; object-position:50% 16%; filter:brightness(.82) saturate(.72) contrast(1.08); }
+.arrest-portrait[data-mood="worried"] img, .arrest-portrait[data-mood="worried"] .spr{ filter:brightness(.76) saturate(.62) hue-rotate(-10deg); }
+.arrest-portrait[data-mood="serious"] img, .arrest-portrait[data-mood="serious"] .spr{ filter:contrast(1.14) brightness(.84) saturate(.78); }
 .arrest-mood{ position:absolute; left:6px; top:6px; font-size:9.5px; font-weight:800; padding:2px 7px; border-radius:99px; background:rgba(20,10,16,.7); color:#ffd7cf; border:1px solid rgba(255,170,150,.4); }
 .arrest-dialog{ background:rgba(8,8,16,.78); border:1px solid rgba(255,170,150,.38); border-radius:14px; padding:9px 11px; min-height:78px; }
 .arrest-name{ display:flex; align-items:baseline; gap:6px; margin-bottom:2px; }
@@ -1276,7 +1276,7 @@ body[data-view="story"] .view{ min-height:0; }
 
 .rally-poster{ position:absolute; right:12px; top:10px; z-index:4; display:flex; flex-direction:column; align-items:center; gap:2px; }
 .rally-poster .rp-frame{ width:58px; height:58px; border-radius:50%; overflow:hidden; border:2.5px solid #e7c877; box-shadow:0 4px 12px rgba(0,0,0,.45), 0 0 0 3px rgba(238,208,138,.18); }
-.rally-poster .rp-frame img{ width:100%; height:100%; object-fit:cover; display:block; }
+.rally-poster .rp-frame img, .rally-poster .rp-frame .spr{ width:100%; height:100%; object-fit:cover; display:block; }
 .rally-poster .rp-tag{ display:flex; flex-direction:column; align-items:center; line-height:1.25; }
 .rally-poster .rp-tag b{ font-family:var(--f-serif); font-size:12px; color:#ffe9b0; }
 .rally-poster .rp-tag span{ font-size:9.5px; font-weight:700; color:#cfd9f0; }
@@ -1367,7 +1367,7 @@ body[data-view="story"] .view{ min-height:0; }
 .debate-pod{ display:flex; flex-direction:column; align-items:center; gap:2px; min-width:0; transition:transform .28s ease, opacity .28s ease; }
 .debate-pod .pod-screen{ width:56px; height:56px; border-radius:12px; overflow:hidden; border:2px solid rgba(140,170,255,.6); box-shadow:0 4px 12px rgba(0,0,0,.45); }
 .debate-pod.is-me .pod-screen{ width:68px; height:68px; border-color:#e7c877; box-shadow:0 4px 14px rgba(0,0,0,.5), 0 0 0 3px rgba(238,208,138,.22); }
-.debate-pod .pod-screen img{ width:100%; height:100%; object-fit:cover; display:block; }
+.debate-pod .pod-screen img, .debate-pod .pod-screen .spr{ width:100%; height:100%; object-fit:cover; display:block; }
 .debate-pod .pod-name{ font-family:var(--f-serif); font-size:12.5px; color:#fff5db; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
 .debate-pod.is-me .pod-name{ color:#ffe6a0; }
 .debate-pod .pod-role{ font-size:9px; font-weight:700; color:#b9c8ee; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
@@ -1387,7 +1387,7 @@ body[data-view="story"] .view{ min-height:0; }
 .debate-q{ display:flex; flex-direction:column; gap:5px; background:rgba(15,24,54,.92); border:1px solid rgba(120,150,240,.4); border-radius:13px; padding:8px 10px; }
 .dq-asker{ display:flex; align-items:center; gap:6px; }
 .dq-pic{ width:30px; height:30px; border-radius:8px; overflow:hidden; border:1.5px solid rgba(140,170,255,.65); flex-shrink:0; }
-.dq-pic img{ width:100%; height:100%; object-fit:cover; display:block; }
+.dq-pic img, .dq-pic .spr{ width:100%; height:100%; object-fit:cover; display:block; }
 .dq-who{ display:flex; align-items:center; gap:5px; flex-wrap:wrap; min-width:0; }
 .dq-who b{ font-size:11.5px; font-weight:800; color:#ffe6ad; }
 .dq-who em{ font-style:normal; font-size:9.5px; font-weight:800; color:#0d1730; background:#9fc0ff; border-radius:5px; padding:1px 5px; }
@@ -1401,7 +1401,7 @@ body[data-view="story"] .view{ min-height:0; }
 .debate-react-row.me{ border-color:rgba(238,208,138,.55); background:rgba(46,36,12,.86); }
 .debate-react-row .dr-pic{ width:28px; height:28px; border-radius:8px; overflow:hidden; flex-shrink:0; border:1.5px solid rgba(140,170,255,.55); }
 .debate-react-row.me .dr-pic{ border-color:#e7c877; }
-.debate-react-row .dr-pic img{ width:100%; height:100%; object-fit:cover; display:block; }
+.debate-react-row .dr-pic img, .debate-react-row .dr-pic .spr{ width:100%; height:100%; object-fit:cover; display:block; }
 .debate-react-row .dr-body{ display:flex; flex-direction:column; gap:1px; min-width:0; }
 .debate-react-row .dr-body b{ font-size:10.5px; font-weight:800; color:#ffe6ad; }
 .debate-react-row .dr-body span{ font-size:12px; line-height:1.45; color:#e9effc; font-weight:600; }
@@ -1470,7 +1470,7 @@ body[data-view="story"] .view{ min-height:0; }
 .gb-sub{ margin:0; font-size:11.5px; line-height:1.45; font-weight:600; color:#4a5266; }
 .gb-spouse{ display:flex; align-items:center; gap:7px; align-self:flex-start; background:rgba(255,253,246,.92); border:1px solid var(--line); border-radius:12px; padding:5px 9px 5px 5px; box-shadow:0 2px 0 rgba(130,104,55,.1); max-width:100%; }
 .gb-sp-pic{ width:34px; height:34px; border-radius:50%; overflow:hidden; border:2px solid #c1963c; flex-shrink:0; }
-.gb-sp-pic img{ width:100%; height:100%; object-fit:cover; display:block; }
+.gb-sp-pic img, .gb-sp-pic .spr{ width:100%; height:100%; object-fit:cover; display:block; }
 .gb-sp-body{ display:flex; flex-wrap:wrap; align-items:baseline; gap:4px; min-width:0; }
 .gb-sp-body b{ font-family:var(--f-serif); font-size:12px; color:#15213b; }
 .gb-sp-body em{ font-style:normal; font-size:9.5px; font-weight:800; color:#7c5a18; background:#f2e4bf; border-radius:99px; padding:1px 6px; }
@@ -1714,7 +1714,7 @@ html, body, #app, #stage{ overscroll-behavior: contain; overscroll-behavior-x: n
 .cb-cand:active{ transform:translateY(2px); }
 .cb-cand.on{ border-color:#e7c877; box-shadow:0 0 0 3px rgba(231,200,119,.35), 0 3px 0 rgba(48,34,10,.35); }
 .cb-cand .cbc-pic{ width:52px; height:52px; border-radius:50%; overflow:hidden; border:2.5px solid #c1963c; flex-shrink:0; background:#dfe5f0; }
-.cb-cand .cbc-pic img{ width:100%; height:100%; object-fit:cover; display:block; }
+.cb-cand .cbc-pic img, .cb-cand .cbc-pic .spr{ width:100%; height:100%; object-fit:cover; display:block; }
 .cb-cand .cbc-body{ flex:1; min-width:0; display:flex; flex-direction:column; gap:3px; }
 .cb-cand .cbc-top{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
 .cb-cand .cbc-name{ font-family:var(--f-serif); font-size:15.5px; font-weight:800; color:#15213b; line-height:1.2; }
@@ -1737,7 +1737,7 @@ html, body, #app, #stage{ overscroll-behavior: contain; overscroll-behavior-x: n
 .cb-atts, .cb-decide, .cc-choices{ display:flex; flex-direction:column; gap:7px; }
 .cb-choices{ display:flex; flex-direction:column; gap:7px; }
 .cb-picked{ display:flex; align-items:center; gap:9px; background:rgba(255,253,246,.95); color:#1c2540; border-radius:14px; padding:8px 10px; border:1px solid #d8c9a4; }
-.cb-picked img{ width:46px; height:46px; border-radius:50%; object-fit:cover; border:2px solid #c1963c; flex-shrink:0; }
+.cb-picked img, .cb-picked .spr{ width:46px; height:46px; border-radius:50%; object-fit:cover; border:2px solid #c1963c; flex-shrink:0; }
 .cb-picked .cbp-txt{ display:flex; flex-direction:column; gap:2px; min-width:0; }
 .cb-picked b{ font-family:var(--f-serif); font-size:15px; color:#15213b; }
 .cb-picked span{ font-size:11px; font-weight:700; color:#4a5266; }
@@ -1788,7 +1788,7 @@ html, body, #app, #stage{ overscroll-behavior: contain; overscroll-behavior-x: n
 .cb-card .cbc-role{ font-size:9px; font-weight:700; color:#7a735f; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .cb-card.empty .cbc-role{ color:#b9c6e8; }
 .cb-card .cbc-pick{ display:flex; align-items:center; gap:5px; margin-top:1px; min-width:0; }
-.cb-card .cbc-pick img{ width:26px; height:26px; border-radius:50%; object-fit:cover; border:1.5px solid #c1963c; flex-shrink:0; }
+.cb-card .cbc-pick img, .cb-card .cbc-pick .spr{ width:26px; height:26px; border-radius:50%; object-fit:cover; border:1.5px solid #c1963c; flex-shrink:0; }
 .cb-card .cbc-pick b{ font-size:12px; font-weight:800; color:#15213b; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .cb-card .cbc-pick span{ font-size:9.5px; font-weight:800; margin-left:auto; flex-shrink:0; }
 .cb-card .cbc-pick .cbc-open{ color:#7c5a18; font-weight:800; font-size:10px; margin-left:auto; }
@@ -1809,7 +1809,7 @@ html, body, #app, #stage{ overscroll-behavior: contain; overscroll-behavior-x: n
 .cb-opt.on{ border-color:#b88414; box-shadow:0 0 0 3px rgba(184,132,20,.22); }
 .cb-opt-top{ display:flex; gap:9px; align-items:flex-start; }
 .cb-opt-pic{ width:50px; height:50px; border-radius:50%; overflow:hidden; border:2px solid #c1963c; flex-shrink:0; }
-.cb-opt-pic img{ width:100%; height:100%; object-fit:cover; display:block; }
+.cb-opt-pic img, .cb-opt-pic .spr{ width:100%; height:100%; object-fit:cover; display:block; }
 .cb-opt-body{ flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
 .cb-opt-body b{ font-family:var(--f-serif); font-size:15px; color:#15213b; }
 .cb-opt-body .cb-opt-strength{ font-size:11px; font-weight:700; color:#3d465c; }
@@ -1836,13 +1836,13 @@ html, body, #app, #stage{ overscroll-behavior: contain; overscroll-behavior-x: n
 .cb-fc-head{ display:flex; align-items:center; gap:6px; font-size:11px; font-weight:800; color:#7c5a18; }
 .cb-fc-head b{ margin-left:auto; font-family:var(--f-serif); font-size:12.5px; color:#15213b; }
 .cb-fc-cand{ display:flex; gap:9px; align-items:flex-start; }
-.cb-fc-cand img{ width:54px; height:54px; border-radius:50%; object-fit:cover; border:2.5px solid #c1963c; flex-shrink:0; }
+.cb-fc-cand img, .cb-fc-cand .spr{ width:54px; height:54px; border-radius:50%; object-fit:cover; border:2.5px solid #c1963c; flex-shrink:0; }
 .cb-fc-cand .cbfc-txt{ display:flex; flex-direction:column; gap:2px; min-width:0; }
 .cb-fc-cand b{ font-family:var(--f-serif); font-size:16px; color:#15213b; }
 .cb-fc-cand span{ font-size:11px; font-weight:700; color:#4a5266; line-height:1.4; }
 .cb-fc-q{ background:#f1ead8; border-radius:10px; padding:8px 9px; display:flex; gap:8px; }
 .cb-fc-q .q-pic{ width:32px; height:32px; border-radius:50%; overflow:hidden; border:2px solid #8a6a2c; flex-shrink:0; }
-.cb-fc-q .q-pic img{ width:100%; height:100%; object-fit:cover; display:block; }
+.cb-fc-q .q-pic img, .cb-fc-q .q-pic .spr{ width:100%; height:100%; object-fit:cover; display:block; }
 .cb-fc-q .q-body{ display:flex; flex-direction:column; gap:2px; min-width:0; }
 .cb-fc-q .q-who{ font-size:10px; font-weight:800; color:#6b4b16; }
 .cb-fc-q p{ margin:0; font-size:12px; line-height:1.5; font-weight:700; color:#1c2540; }
@@ -1863,7 +1863,7 @@ html, body, #app, #stage{ overscroll-behavior: contain; overscroll-behavior-x: n
 .cb-done-badge span{ display:block; font-size:11px; font-weight:700; color:#5b5340; margin-top:2px; }
 .cb-done-list{ display:flex; flex-direction:column; gap:4px; }
 .cb-drow{ display:flex; align-items:center; gap:6px; background:rgba(255,253,246,.94); color:#1c2540; border-radius:9px; padding:4px 8px; min-height:30px; font-size:11px; font-weight:700; }
-.cb-drow img{ width:22px; height:22px; border-radius:50%; object-fit:cover; flex-shrink:0; border:1.5px solid #c1963c; }
+.cb-drow img, .cb-drow .spr{ width:22px; height:22px; border-radius:50%; object-fit:cover; flex-shrink:0; border:1.5px solid #c1963c; }
 .cb-drow .cdr-title{ font-weight:800; color:#15213b; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .cb-drow .cdr-name{ margin-left:auto; flex-shrink:0; color:#3d465c; }
 .cb-drow .cdr-m{ flex-shrink:0; font-size:9px; font-weight:800; border-radius:99px; padding:1px 6px; background:#e3e9f7; color:#26396b; }
@@ -1899,7 +1899,7 @@ html, body, #app, #stage{ overscroll-behavior: contain; overscroll-behavior-x: n
 .cc-seat{ position:absolute; transform:translate(-50%, -50%); display:flex; flex-direction:column; align-items:center; gap:2px; width:74px; pointer-events:none; }
 .cc-seat .ccs-pic{ width:50px; height:50px; border-radius:50%; overflow:hidden; border:2.5px solid #e7c877; box-shadow:0 4px 10px rgba(0,0,0,.4); background:#dfe5f0; }
 .cc-seat.seat-me .ccs-pic{ width:58px; height:58px; border-color:#fff0c0; box-shadow:0 4px 14px rgba(0,0,0,.45), 0 0 0 3px rgba(238,208,138,.3); }
-.cc-seat .ccs-pic img{ width:100%; height:100%; object-fit:cover; display:block; }
+.cc-seat .ccs-pic img, .cc-seat .ccs-pic .spr{ width:100%; height:100%; object-fit:cover; display:block; }
 .cc-seat .ccs-tag{ display:flex; flex-direction:column; align-items:center; line-height:1.2; background:rgba(10,18,38,.78); border-radius:8px; padding:2px 6px; max-width:96px; }
 .cc-seat .ccs-role{ font-size:8.5px; font-weight:800; color:#ffe6ad; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:92px; }
 .cc-seat .ccs-name{ font-family:var(--f-serif); font-size:11.5px; font-weight:800; color:#fff; white-space:nowrap; }
@@ -1931,7 +1931,7 @@ html, body, #app, #stage{ overscroll-behavior: contain; overscroll-behavior-x: n
 .cc-rrow{ display:flex; align-items:center; gap:6px; min-height:28px; font-size:10.5px; font-weight:700; color:#1c2540; border-bottom:1px solid #eee3cb; padding:2px 1px; }
 .cc-rrow:last-child{ border-bottom:none; }
 .cc-rrow .ccr-no{ width:16px; flex-shrink:0; font-family:var(--f-num); font-size:9.5px; color:#8a7f66; text-align:right; }
-.cc-rrow img{ width:22px; height:22px; border-radius:50%; object-fit:cover; border:1.5px solid #c1963c; flex-shrink:0; }
+.cc-rrow img, .cc-rrow .spr{ width:22px; height:22px; border-radius:50%; object-fit:cover; border:1.5px solid #c1963c; flex-shrink:0; }
 .cc-rrow .ccr-title{ font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .cc-rrow .ccr-name{ margin-left:auto; flex-shrink:0; color:#3d465c; font-weight:800; }
 .cc-rrow .ccr-m{ flex-shrink:0; font-size:8.5px; font-weight:800; border-radius:99px; padding:1px 5px; background:#e3e9f7; color:#26396b; }
@@ -1943,7 +1943,7 @@ html, body, #app, #stage{ overscroll-behavior: contain; overscroll-behavior-x: n
 .cc-ag-desc{ margin:0; font-size:11px; line-height:1.5; font-weight:600; color:#c9d6f2; }
 .cc-debate{ display:flex; flex-direction:column; gap:6px; }
 .cc-line{ display:flex; gap:7px; align-items:flex-start; }
-.cc-line img{ width:30px; height:30px; border-radius:50%; object-fit:cover; border:2px solid #c1963c; flex-shrink:0; }
+.cc-line img, .cc-line .spr{ width:30px; height:30px; border-radius:50%; object-fit:cover; border:2px solid #c1963c; flex-shrink:0; }
 .cc-line .ccl-body{ display:flex; flex-direction:column; gap:1px; min-width:0; flex:1; background:rgba(255,253,246,.95); color:#1c2540; border-radius:10px; padding:5px 8px; }
 .cc-line .ccl-who{ font-size:9.5px; font-weight:800; color:#6b4b16; }
 .cc-line .ccl-who em{ font-style:normal; font-size:8.5px; font-weight:800; color:#9b2c22; background:#fbe0dd; border-radius:99px; padding:1px 5px; margin-left:4px; }
@@ -1992,7 +1992,7 @@ html, body, #app, #stage{ overscroll-behavior: contain; overscroll-behavior-x: n
 .end-cab-list{ list-style:none; margin:2px 0 0; padding:0; display:flex; flex-direction:column; gap:2px; }
 .end-cab-list li{ display:flex; align-items:center; gap:5px; font-size:10px; font-weight:700; color:#2a3040; padding:2px 0; border-bottom:1px dashed #e0d3b3; }
 .end-cab-list li:last-child{ border-bottom:none; }
-.end-cab-list img{ width:18px; height:18px; border-radius:50%; object-fit:cover; border:1px solid #c1963c; flex-shrink:0; }
+.end-cab-list img, .end-cab-list .spr{ width:18px; height:18px; border-radius:50%; object-fit:cover; border:1px solid #c1963c; flex-shrink:0; }
 .end-cab-list .ecl-title{ font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .end-cab-list .ecl-name{ margin-left:auto; flex-shrink:0; font-weight:800; color:#15213b; }
 .end-cab-list .ecl-m{ flex-shrink:0; font-size:8.5px; font-weight:800; border-radius:99px; padding:1px 5px; background:#e3e9f7; color:#26396b; }
@@ -2113,7 +2113,7 @@ html, body, #app, #stage{ overscroll-behavior: contain; overscroll-behavior-x: n
 .imp-dialog{ display:flex; gap:9px; align-items:flex-end; margin-top:auto; background:rgba(8,9,20,.8); border:1px solid rgba(255,196,120,.42); border-radius:16px; padding:10px; cursor:pointer; min-height:112px; }
 .imp-dialog:active{ transform:translateY(1px); }
 .imp-portrait{ width:68px; height:88px; border-radius:12px; overflow:hidden; border:1.5px solid rgba(255,200,130,.55); flex-shrink:0; background:#12101f; }
-.imp-portrait img{ width:100%; height:100%; object-fit:cover; object-position:50% 16%; display:block; filter:brightness(.88) saturate(.85); }
+.imp-portrait img, .imp-portrait .spr{ width:100%; height:100%; object-fit:cover; object-position:50% 16%; display:block; filter:brightness(.88) saturate(.85); }
 .imp-bubble{ flex:1; min-width:0; }
 .imp-who{ display:flex; align-items:baseline; gap:6px; margin-bottom:3px; flex-wrap:wrap; }
 .imp-who b{ font-family:var(--f-serif); font-size:13px; color:#ffd79a; }
@@ -2303,7 +2303,7 @@ body[data-view="inaug"] #ceremony[data-cer-step="3"] .cer-step{ gap:5px; }
 .rally-ribbon .rr-slogan{ font-size:9.5px; font-weight:800; color:#7c5a18; letter-spacing:.3px; }
 .rally-ribbon b{ font-family:var(--f-serif); font-size:14.5px; font-weight:900; color:#16224a; letter-spacing:-.3px; white-space:nowrap; }
 .rally-hero .rp-frame{ width:104px; height:110px; border-radius:20px 20px 14px 14px; overflow:hidden; border:3px solid #e7c877; box-shadow:0 8px 22px rgba(0,0,0,.55), 0 0 0 5px rgba(238,208,138,.16), 0 0 26px rgba(255,220,120,.4); background:#1a2442; position:relative; }
-.rally-hero .rp-frame img{ width:100%; height:100%; object-fit:cover; object-position:50% 20%; display:block; }
+.rally-hero .rp-frame img, .rally-hero .rp-frame .spr{ width:100%; height:100%; object-fit:cover; object-position:50% 20%; display:block; }
 .rally-hero .rp-tag{ display:flex; align-items:center; gap:6px; background:rgba(10,18,40,.78); border:1px solid rgba(238,208,138,.45); border-radius:99px; padding:2px 10px; line-height:1.25; }
 .rally-hero .rp-tag b{ font-family:var(--f-serif); font-size:13px; color:#ffe9b0; }
 .rally-hero .rp-tag span{ font-size:10px; font-weight:800; color:#cfd9f0; }
@@ -2441,7 +2441,7 @@ body[data-view="inaug"] #ceremony[data-cer-step="3"] .cer-step{ gap:5px; }
 .rp-duo{ display:flex; align-items:flex-end; justify-content:center; gap:8px; position:relative; }
 .rp-person{ position:relative; display:flex; flex-direction:column; align-items:center; gap:2px; }
 .rally-hero .rp-duo .rp-frame{ width:84px; height:90px; border-radius:18px 18px 12px 12px; }
-.rp-person .rp-frame img{ width:100%; height:100%; object-fit:cover; object-position:50% 18%; display:block; }
+.rp-person .rp-frame img, .rp-person .rp-frame .spr{ width:100%; height:100%; object-fit:cover; object-position:50% 18%; display:block; }
 .rp-person .rp-tag{ font-size:10px; padding:1px 8px; gap:4px; }
 .rp-person .rp-tag b{ font-size:11.5px; }
 .rp-me .rp-frame{ animation:rpNod 1.7s ease-in-out infinite; transform-origin:50% 100%; }
@@ -2514,7 +2514,7 @@ body[data-view="inaug"] #ceremony[data-cer-step="3"] .cer-step{ gap:5px; }
 .sc-bub[data-tone="me"] b{ color:#1b3f7c; }
 .sc-duo{ position:absolute; left:12px; bottom:60px; z-index:3; display:flex; align-items:center; gap:1px; pointer-events:none; }
 .sc-pic{ width:76px; height:82px; border-radius:16px 16px 12px 12px; overflow:hidden; border:2.5px solid #f4d27e; box-shadow:0 8px 20px rgba(0,0,0,.55), 0 0 0 3px rgba(244,210,126,.22); background:#1a2442; animation:scSit 2.5s ease-in-out infinite; }
-.sc-pic img{ width:100%; height:100%; object-fit:cover; object-position:50% 16%; display:block; }
+.sc-pic img, .sc-pic .spr{ width:100%; height:100%; object-fit:cover; object-position:50% 16%; display:block; }
 .sc-pic-sp{ animation-delay:-1.05s; border-color:#f0a9b8; }
 @keyframes scSit{ 0%,100%{ transform:translateY(0) rotate(-.8deg); } 50%{ transform:translateY(-3px) rotate(.9deg); } }
 .sc-heart{ font-size:15px; color:#ff8fa3; text-shadow:0 1px 4px rgba(0,0,0,.65); animation:rpHeart 1.05s ease-in-out infinite alternate; }
@@ -2637,7 +2637,7 @@ body[data-view="inaug"] #ceremony[data-cer-step="3"] .cer-step{ gap:5px; }
 .couple-strip{ position:static; margin-left:auto; flex:0 1 auto; min-width:0; display:inline-flex; align-items:center; gap:5px; max-width:68%; padding:2px 8px 2px 4px; border-radius:99px; background:rgba(9,15,30,.72); border:1px solid rgba(238,208,138,.45); box-shadow:0 2px 8px rgba(0,0,0,.35); backdrop-filter:blur(4px); pointer-events:none; }
 .couple-strip[hidden]{ display:none; }
 .cs-pics{ display:inline-flex; align-items:center; gap:1px; flex-shrink:0; }
-.cs-pics img{ width:19px; height:19px; border-radius:50%; object-fit:cover; object-position:50% 16%; border:1.5px solid #f4d27e; display:block; }
+.cs-pics img, .cs-pics .spr{ width:19px; height:19px; border-radius:50%; object-fit:cover; object-position:50% 16%; border:1.5px solid #f4d27e; display:block; }
 .cs-pics i{ font-style:normal; font-size:9px; color:#ff9fb0; }
 .cs-txt{ font-size:10px; font-weight:800; color:#ffe9b0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
 
@@ -2655,7 +2655,7 @@ body[data-view="inaug"] #ceremony[data-cer-step="3"] .cer-step{ gap:5px; }
 .gb-couple .gb-sp-pic.gb-pres-pic{ animation-delay:-1.4s; }
 
 .cc-couple{ display:inline-flex; align-items:center; gap:4px; margin-top:3px; padding:2px 8px 2px 3px; border-radius:99px; background:rgba(255,251,240,.9); border:1px solid #d9bd82; font-size:10px; font-weight:800; color:#5a3d10; max-width:100%; overflow:hidden; white-space:nowrap; }
-.cc-couple img{ width:18px; height:18px; border-radius:50%; object-fit:cover; object-position:50% 16%; border:1.5px solid #c1963c; display:block; flex-shrink:0; }
+.cc-couple img, .cc-couple .spr{ width:18px; height:18px; border-radius:50%; object-fit:cover; object-position:50% 16%; border:1.5px solid #c1963c; display:block; flex-shrink:0; }
 .cc-couple i{ font-style:normal; color:#d9526b; font-size:9px; }
 .cc-couple span{ overflow:hidden; text-overflow:ellipsis; }
 
@@ -2777,7 +2777,7 @@ body[data-view="story"] .vn-stage:not(.choosing) .vn-actor[data-who="me"] .vn-fr
   aspect-ratio:1/1;
 }
 .vn-actor .vn-frame > img.vn-photo,
-.vn-actor .vn-frame > img.vn-pres-photo{
+.vn-actor .vn-frame > img.vn-pres-photo, .vn-actor .vn-frame > .spr.vn-photo, .vn-actor .vn-frame > .spr.vn-pres-photo{
   width:100%;
   height:100%;
   max-height:100%;
@@ -2831,7 +2831,7 @@ body[data-view="story"] .vn-stage:not(.choosing) .vn-actor[data-who="me"] .vn-fr
   .vn-tagrow{ gap:4px 4px; padding:3px 8px 0; }
   .vn-tagrow .vn-location{ font-size:9.5px; padding:2px 7px; }
   .couple-strip{ gap:4px; padding:1px 7px 1px 3px; }
-  .cs-pics img{ width:17px; height:17px; }
+  .cs-pics img, .cs-pics .spr{ width:17px; height:17px; }
   .cs-txt{ font-size:9.5px; }
 }
 
@@ -2917,6 +2917,86 @@ body[data-view="story"] #view-story.view{ padding-bottom:calc(8px + env(safe-are
 /* v20 — 모션 줄이기 설정에서도 선택지 등장 지연(animation-delay) 없이 즉시 배치 */
 @media (prefers-reduced-motion: reduce){
   .vn-choice, .vn-dialog.beat-pop, .delta-chip{ animation-delay:0s !important; }
+}
+
+
+/* ==========================================================================
+   v23 — 스프라이트 시트 초상 · 30명(남15·여15)/배우자 30명 선택 · 파면 후 형사 법정
+   ========================================================================== */
+.spr{ display:block; overflow:hidden; }
+.spr image{ pointer-events:none; }
+.face-grid{ max-height:min(300px, 38dvh); }
+.spouse-grid{ max-height:min(300px, 38dvh); overflow-y:auto; padding:2px 3px 4px; -webkit-overflow-scrolling:touch; align-content:start; }
+.face-tabs{ position:sticky; top:0; z-index:2; }
+
+/* 파면 후 형사 법정 — 인라인 SVG 무대 + 3컷 */
+.imp-trial{ position:relative; display:flex; flex-direction:column; gap:6px; flex:1; min-height:0; }
+.imp-trial[hidden]{ display:none; }
+.tr-dock{ display:flex; align-items:center; gap:7px; background:rgba(10,7,5,.8); border:1px solid rgba(238,208,138,.4); border-radius:11px; padding:4px 8px 4px 5px; align-self:flex-start; }
+.tr-dock-pic{ width:34px; height:42px; border-radius:7px; overflow:hidden; border:1.5px solid #c9a14a; display:block; flex-shrink:0; background:#1a110b; }
+.tr-dock-pic .spr{ width:100%; height:100%; display:block; }
+.tr-dock-txt{ display:flex; flex-direction:column; line-height:1.15; }
+.tr-dock-txt small{ font-size:8.5px; font-weight:800; color:#c9a14a; letter-spacing:.2px; }
+.tr-dock-txt b{ font-family:var(--f-serif); font-size:11.5px; color:#ffe6ad; }
+.tr-gavel{ position:absolute; right:4px; top:-6px; width:58px; height:58px; pointer-events:none; filter:drop-shadow(0 4px 8px rgba(0,0,0,.55)); z-index:2; }
+.tr-gavel svg{ width:100%; height:100%; display:block; overflow:visible; }
+.tr-gavel .tr-gavel-g{ transform-origin:48% 78%; transform:rotate(-6deg); }
+.tr-gavel .tr-gavel-ring{ opacity:0; transform-origin:60px 92px; }
+.tr-gavel.strike .tr-gavel-g{ animation:trGavelStrike .95s cubic-bezier(.3,1.2,.4,1) both; }
+.tr-gavel.strike .tr-gavel-ring{ animation:trRing .95s ease-out both; }
+@keyframes trGavelStrike{
+  0%{ transform:rotate(-28deg) translateY(-6px); }
+  16%{ transform:rotate(14deg) translateY(2px); }
+  32%{ transform:rotate(-28deg) translateY(-6px); }
+  50%{ transform:rotate(14deg) translateY(2px); }
+  68%{ transform:rotate(-20deg) translateY(-4px); }
+  84%{ transform:rotate(8deg) translateY(1px); }
+  100%{ transform:rotate(-4deg) translateY(0); }
+}
+@keyframes trRing{ 0%,14%{ opacity:0; transform:scale(.65); } 22%{ opacity:.95; } 68%{ opacity:.55; transform:scale(1.15); } 100%{ opacity:0; transform:scale(1.4); } }
+.tr-panel{ margin-top:auto; display:flex; flex-direction:column; gap:6px; background:rgba(12,8,6,.78); border:1px solid rgba(238,208,138,.3); border-radius:14px; padding:9px 10px; }
+.tr-head{ display:flex; flex-direction:column; gap:1px; }
+.tr-kicker{ font-size:9.5px; font-weight:800; letter-spacing:1.6px; color:#e7c877; }
+.tr-head b{ font-family:var(--f-serif); font-size:15.5px; color:#fff3d6; letter-spacing:-.2px; }
+.tr-charge{ display:flex; flex-direction:column; gap:2px; background:rgba(255,247,228,.06); border:1px solid rgba(238,208,138,.26); border-radius:10px; padding:6px 8px; }
+.tr-charge[hidden]{ display:none; }
+.tr-crow{ display:flex; flex-direction:column; gap:1px; padding:3px 0; border-bottom:1px dashed rgba(238,208,138,.18); }
+.tr-crow:last-child{ border-bottom:0; }
+.tr-cno{ font-size:8.5px; font-weight:800; color:#d9b870; letter-spacing:.2px; }
+.tr-crow b{ font-family:var(--f-serif); font-size:11.5px; color:#ffe9b8; }
+.tr-crow small{ font-size:10px; line-height:1.35; color:#d8cdb8; font-weight:600; overflow-wrap:anywhere; }
+.tr-line{ background:rgba(255,247,228,.07); border-left:2.5px solid #c9a14a; border-radius:0 8px 8px 0; padding:6px 8px; font-size:11.5px; line-height:1.5; color:#f7f1e2; font-weight:600; word-break:keep-all; }
+.tr-line[hidden]{ display:none; }
+.tr-line small{ display:block; margin-top:2px; font-size:9px; color:#c9a14a; font-weight:800; }
+.tr-choices{ display:flex; flex-direction:column; gap:5px; }
+.tr-choices[hidden]{ display:none; }
+.tr-choice{ padding:7px 8px; min-height:0; }
+.tr-choice .ch-say{ font-size:11.5px; line-height:1.4; }
+.tr-choice .ch-no{ width:20px; height:20px; font-size:11px; }
+.tr-choice .ch-tag{ font-size:8.5px; }
+.tr-react{ background:rgba(255,247,228,.07); border:1px solid rgba(238,208,138,.28); border-radius:10px; padding:6px 8px; font-size:11.5px; line-height:1.5; color:#f7f1e2; font-weight:600; word-break:keep-all; }
+.tr-react[hidden]{ display:none; }
+.tr-react b{ display:block; font-family:var(--f-serif); font-size:10px; color:#e7c877; margin-bottom:1px; }
+.tr-react .tr-picked{ display:block; font-size:10px; color:#d9b870; margin-top:3px; font-weight:800; }
+.tr-verdict{ display:flex; flex-direction:column; align-items:center; gap:3px; text-align:center; padding:4px 2px 2px; }
+.tr-verdict[hidden]{ display:none; }
+.tr-verdict-kicker{ font-size:8.5px; font-weight:800; letter-spacing:.6px; color:#d9b870; }
+.tr-verdict b{ font-family:var(--f-serif); font-size:19px; line-height:1.25; color:#fff3d6; letter-spacing:-.4px; }
+.tr-verdict[data-v="acquittal"] b{ color:#a8e6b6; }
+.tr-verdict[data-v="suspended"] b{ color:#ffe08a; }
+.tr-verdict[data-v="prison"] b{ color:#ff9d84; }
+.tr-verdict p{ margin:2px 0 3px; font-size:11px; line-height:1.5; color:#e8dfc8; font-weight:600; word-break:keep-all; }
+.tr-basis{ width:100%; display:flex; flex-direction:column; gap:3px; text-align:left; }
+.tr-brow{ display:flex; align-items:center; justify-content:space-between; gap:6px; font-size:9.5px; color:#cfc4a8; font-weight:700; background:rgba(255,247,228,.06); border-radius:6px; padding:3px 6px; }
+.tr-brow b{ font-size:9.5px; color:#ffe6ad; }
+@media (max-height:720px){
+  .tr-gavel{ width:46px; height:46px; }
+  .tr-panel{ padding:7px 8px; gap:5px; }
+  .tr-head b{ font-size:14px; }
+  .tr-verdict b{ font-size:17px; }
+}
+@media (prefers-reduced-motion: reduce){
+  .tr-gavel.strike .tr-gavel-g, .tr-gavel.strike .tr-gavel-ring{ animation:none !important; }
 }
 
 /* 웹 PWA 전용 보강 */
@@ -3055,9 +3135,9 @@ body[data-view="story"] #view-story.view{ padding-bottom:calc(8px + env(safe-are
           </div>
           <div class="sc-bubbles" id="scBubbles"></div>
           <div class="sc-duo" aria-hidden="true">
-            <div class="sc-pic sc-pic-me"><img id="scPresImg" src="portraits/pres_2.jpg" alt=""></div>
+            <div class="sc-pic sc-pic-me"><svg id="scPresImg" class="spr" viewBox="320 0 320 400" preserveAspectRatio="xMidYMin slice" role="img" aria-label=""><image href="portraits/sheet_pres_m.jpg" x="0" y="0" width="1600" height="1200"/></svg></div>
             <span class="sc-heart">♥</span>
-            <div class="sc-pic sc-pic-sp"><img id="scSpouseImg" src="portraits/firstlady.jpg" alt=""></div>
+            <div class="sc-pic sc-pic-sp"><svg id="scSpouseImg" class="spr" viewBox="0 0 320 400" preserveAspectRatio="xMidYMin slice" role="img" aria-label=""><image href="portraits/sheet_spouse_f.jpg" x="0" y="0" width="1600" height="1200"/></svg></div>
           </div>
           <button class="sc-tap" id="scTap" type="button" aria-label="말풍선 다음으로 / 넘기기">탭해서 계속 ▶</button>
         </div>
@@ -3071,7 +3151,7 @@ body[data-view="story"] #view-story.view{ padding-bottom:calc(8px + env(safe-are
           </div>
           <div class="rp-duo" id="rpDuo">
             <div class="rp-person rp-me" id="rpMe">
-              <div class="rp-frame"><img id="rallyFace" src="portraits/pres_2.jpg" alt="후보"></div>
+              <div class="rp-frame"><svg id="rallyFace" class="spr" viewBox="320 0 320 400" preserveAspectRatio="xMidYMin slice" role="img" aria-label="후보"><image href="portraits/sheet_pres_m.jpg" x="0" y="0" width="1600" height="1200"/></svg></div>
               <span class="rp-tag"><b id="rallyName">후보</b><span id="rallyParty">정당</span></span>
               <svg class="rp-arm" viewBox="0 0 64 76" aria-hidden="true">
                 <g class="rp-arm-swing">
@@ -3084,7 +3164,7 @@ body[data-view="story"] #view-story.view{ padding-bottom:calc(8px + env(safe-are
             </div>
             <span class="rp-heart" aria-hidden="true">♥</span>
             <div class="rp-person rp-sp" id="rpSp">
-              <div class="rp-frame"><img id="rallySpouse" src="portraits/firstlady.jpg" alt="배우자"></div>
+              <div class="rp-frame"><svg id="rallySpouse" class="spr" viewBox="0 0 320 400" preserveAspectRatio="xMidYMin slice" role="img" aria-label="배우자"><image href="portraits/sheet_spouse_f.jpg" x="0" y="0" width="1600" height="1200"/></svg></div>
               <span class="rp-tag"><b id="rallySpouseName">서하윤</b><span id="rallySpouseRole">영부인</span></span>
               <svg class="rp-arm rp-arm-sp" viewBox="0 0 64 76" aria-hidden="true">
                 <g class="rp-arm-swing">
@@ -3178,7 +3258,7 @@ body[data-view="story"] #view-story.view{ padding-bottom:calc(8px + env(safe-are
 
         <div class="debate-ui">
           <div class="debate-q" id="debateQ">
-            <div class="dq-asker"><span class="dq-pic"><img id="debateAskImg" src="portraits/pres_4.jpg" alt=""></span><span class="dq-who"><b id="debateAskName"></b><em id="debateTopicTag"></em></span></div>
+            <div class="dq-asker"><span class="dq-pic"><svg id="debateAskImg" class="spr" viewBox="960 0 320 400" preserveAspectRatio="xMidYMin slice" role="img" aria-label=""><image href="portraits/sheet_pres_m.jpg" x="0" y="0" width="1600" height="1200"/></svg></span><span class="dq-who"><b id="debateAskName"></b><em id="debateTopicTag"></em></span></div>
             <p id="debateQuestion"></p>
           </div>
           <div class="debate-choices" id="debateChoices" role="group" aria-label="토론 대응 선택"></div>
@@ -3306,7 +3386,7 @@ body[data-view="story"] #view-story.view{ padding-bottom:calc(8px + env(safe-are
         <div class="arrest-bg" aria-hidden="true"></div>
         <div class="arrest-kicker">한빛 특별검사팀 긴급 수사 · 긴급 속보</div>
         <div class="arrest-dots" id="arrestDots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
-        <div class="arrest-portrait"><img id="arrestPortraitImg" src="portraits/reporter.jpg" alt=""><span class="arrest-mood" id="arrestMood" hidden></span></div>
+        <div class="arrest-portrait"><svg id="arrestPortraitImg" class="spr" viewBox="320 400 320 400" preserveAspectRatio="xMidYMin slice" role="img" aria-label=""><image href="portraits/sheet_npc.jpg" x="0" y="0" width="960" height="800"/></svg><span class="arrest-mood" id="arrestMood" hidden></span></div>
         <div class="arrest-dialog">
           <div class="arrest-name"><b id="arrestName">문지우</b><span id="arrestRole"></span></div>
           <p id="arrestLine"></p>
@@ -3452,15 +3532,15 @@ body[data-view="story"] #view-story.view{ padding-bottom:calc(8px + env(safe-are
           </div>
           <div class="cer-people" aria-hidden="true">
             <div class="cer-person cer-chief" id="cerChief">
-              <div class="cer-photo"><img src="portraits/chief.jpg" alt=""></div>
+              <div class="cer-photo"><svg class="spr" viewBox="0 0 320 400" preserveAspectRatio="xMidYMin slice" role="img" aria-label=""><image href="portraits/sheet_npc.jpg" x="0" y="0" width="960" height="800"/></svg></div>
               <span class="cer-name">비서실장 한정우</span>
             </div>
             <div class="cer-person cer-leader" id="cerLeader">
-              <div class="cer-photo"><img id="cerLeaderImg" src="portraits/pres_2.jpg" alt=""></div>
+              <div class="cer-photo"><svg id="cerLeaderImg" class="spr" viewBox="320 0 320 400" preserveAspectRatio="xMidYMin slice" role="img" aria-label=""><image href="portraits/sheet_pres_m.jpg" x="0" y="0" width="1600" height="1200"/></svg></div>
               <span class="cer-name" id="cerLeaderName">한빛민 대통령</span>
             </div>
             <div class="cer-person cer-lady" id="cerLady">
-              <div class="cer-photo"><img id="cerLadyImg" src="portraits/firstlady.jpg" alt=""></div>
+              <div class="cer-photo"><svg id="cerLadyImg" class="spr" viewBox="0 0 320 400" preserveAspectRatio="xMidYMin slice" role="img" aria-label=""><image href="portraits/sheet_spouse_f.jpg" x="0" y="0" width="1600" height="1200"/></svg></div>
               <span class="cer-name" id="cerLadyName">영부인 서하윤</span>
             </div>
           </div>
@@ -3477,7 +3557,7 @@ body[data-view="story"] #view-story.view{ padding-bottom:calc(8px + env(safe-are
           <!-- Step 1 — 취임 선서 -->
           <div class="cer-step" id="cerStep1">
             <div class="cer-bubble">
-              <span class="cb-avatar"><img src="portraits/chief.jpg" alt=""></span>
+              <span class="cb-avatar"><svg class="spr" viewBox="0 0 320 400" preserveAspectRatio="xMidYMin slice" role="img" aria-label=""><image href="portraits/sheet_npc.jpg" x="0" y="0" width="960" height="800"/></svg></span>
               <div class="cb-body">
                 <div class="cb-name">한정우 <span>대통령 비서실장</span></div>
                 <p id="cerChiefLine">국민 여러분, 제21대 한빛 공화국 대통령의 취임 선서가 있겠습니다.</p>
@@ -3493,7 +3573,7 @@ body[data-view="story"] #view-story.view{ padding-bottom:calc(8px + env(safe-are
           <!-- Step 2 — 영부인 귓속말 & 취임사 첫 마디 4지선다 -->
           <div class="cer-step" id="cerStep2" hidden>
             <div class="cer-bubble lady">
-              <span class="cb-avatar"><img id="cerLadyAvatar" src="portraits/firstlady.jpg" alt=""></span>
+              <span class="cb-avatar"><svg id="cerLadyAvatar" class="spr" viewBox="0 0 320 400" preserveAspectRatio="xMidYMin slice" role="img" aria-label=""><image href="portraits/sheet_spouse_f.jpg" x="0" y="0" width="1600" height="1200"/></svg></span>
               <div class="cb-body">
                 <div class="cb-name"><span id="cerLadyBubbleName" class="cb-nm">서하윤</span> <span id="cerLadyBubbleRole">영부인</span></div>
                 <p id="cerLadyLine">여보, 해냈어요. 저 수많은 박수 소리가… 이제 정말 시작이네요. 첫 마디, 어떻게 꺼낼까요?</p>
@@ -3513,12 +3593,12 @@ body[data-view="story"] #view-story.view{ padding-bottom:calc(8px + env(safe-are
             </div>
             <div class="cer-twoshot" id="cerTwoshot">
               <div class="cer-shot">
-                <div class="fl-portrait cer-shot-p"><img class="photo-avatar" id="presPortraitInaug" src="portraits/pres_2.jpg" alt="대통령"></div>
+                <div class="fl-portrait cer-shot-p"><svg id="presPortraitInaug" class="spr photo-avatar" viewBox="320 0 320 400" preserveAspectRatio="xMidYMin slice" role="img" aria-label="대통령"><image href="portraits/sheet_pres_m.jpg" x="0" y="0" width="1600" height="1200"/></svg></div>
                 <span class="fl-tag"><b id="presNameInaug">한빛민</b> 대통령</span>
               </div>
               <span class="cer-shot-mark" aria-hidden="true">✦</span>
               <div class="cer-shot">
-                <div class="fl-portrait"><img class="photo-avatar" id="flPortraitInaug" src="portraits/firstlady.jpg" alt="영부인 서하윤"></div>
+                <div class="fl-portrait"><svg id="flPortraitInaug" class="spr photo-avatar" viewBox="0 0 320 400" preserveAspectRatio="xMidYMin slice" role="img" aria-label="영부인 서하윤"><image href="portraits/sheet_spouse_f.jpg" x="0" y="0" width="1600" height="1200"/></svg></div>
                 <span class="fl-tag"><b id="flRoleInaug">영부인</b> <b id="flNameInaug">서하윤</b></span>
               </div>
             </div>
@@ -3554,9 +3634,9 @@ body[data-view="story"] #view-story.view{ padding-bottom:calc(8px + env(safe-are
           <p class="gb-sub" id="gbSub">헌화와 묵념을 마쳤습니다. 이제 방명록에 첫 다짐과 서명을 남겨 주세요.</p>
         </div>
         <div class="gb-spouse gb-couple">
-          <span class="gb-sp-pic gb-pres-pic"><img id="gbPresImg" src="portraits/pres_2.jpg" alt=""></span>
+          <span class="gb-sp-pic gb-pres-pic"><svg id="gbPresImg" class="spr" viewBox="320 0 320 400" preserveAspectRatio="xMidYMin slice" role="img" aria-label=""><image href="portraits/sheet_pres_m.jpg" x="0" y="0" width="1600" height="1200"/></svg></span>
           <span class="gb-couple-heart" aria-hidden="true">♥</span>
-          <span class="gb-sp-pic"><img id="gbSpouseImg" src="portraits/firstlady.jpg" alt=""></span>
+          <span class="gb-sp-pic"><svg id="gbSpouseImg" class="spr" viewBox="0 0 320 400" preserveAspectRatio="xMidYMin slice" role="img" aria-label=""><image href="portraits/sheet_spouse_f.jpg" x="0" y="0" width="1600" height="1200"/></svg></span>
           <span class="gb-sp-body"><b id="gbSpouseName">서하윤</b><em id="gbSpouseRole">영부인</em><span id="gbSpouseLine"></span></span>
         </div>
         <div class="gb-paper" id="gbPaper">
@@ -3668,7 +3748,7 @@ body[data-view="story"] #view-story.view{ padding-bottom:calc(8px + env(safe-are
         <div class="cc-head">
           <span class="kicker" id="ccKicker">한빛 공화국 · 국무회의</span>
           <h2 class="cc-title" id="ccTitle">제1호 안건을 상정합니다</h2>
-          <div class="cc-couple" id="councilCouple"><img id="ccCouplePres" src="portraits/pres_2.jpg" alt=""><i aria-hidden="true">♥</i><img id="ccCoupleSpouse" src="portraits/firstlady.jpg" alt=""><span id="councilCoupleText">제21대 대통령 부부</span></div>
+          <div class="cc-couple" id="councilCouple"><svg id="ccCouplePres" class="spr" viewBox="320 0 320 400" preserveAspectRatio="xMidYMin slice" role="img" aria-label=""><image href="portraits/sheet_pres_m.jpg" x="0" y="0" width="1600" height="1200"/></svg><i aria-hidden="true">♥</i><svg id="ccCoupleSpouse" class="spr" viewBox="0 0 320 400" preserveAspectRatio="xMidYMin slice" role="img" aria-label=""><image href="portraits/sheet_spouse_f.jpg" x="0" y="0" width="1600" height="1200"/></svg><span id="councilCoupleText">제21대 대통령 부부</span></div>
           <div class="cc-agenda-chips" id="ccAgendaChips"></div>
         </div>
 
@@ -3828,7 +3908,7 @@ body[data-view="story"] #view-story.view{ padding-bottom:calc(8px + env(safe-are
           <div class="vn-tagrow">
             <div class="vn-location" id="vnLocation"></div>
             <div class="couple-strip" id="coupleStrip" hidden>
-              <span class="cs-pics"><img id="csPres" src="portraits/pres_2.jpg" alt=""><i aria-hidden="true">♥</i><img id="csSpouse" src="portraits/firstlady.jpg" alt=""></span>
+              <span class="cs-pics"><svg id="csPres" class="spr" viewBox="320 0 320 400" preserveAspectRatio="xMidYMin slice" role="img" aria-label=""><image href="portraits/sheet_pres_m.jpg" x="0" y="0" width="1600" height="1200"/></svg><i aria-hidden="true">♥</i><svg id="csSpouse" class="spr" viewBox="0 0 320 400" preserveAspectRatio="xMidYMin slice" role="img" aria-label=""><image href="portraits/sheet_spouse_f.jpg" x="0" y="0" width="1600" height="1200"/></svg></span>
               <span class="cs-txt" id="coupleText">제21대 대통령 부부</span>
             </div>
           </div>
@@ -3928,7 +4008,7 @@ body[data-view="story"] #view-story.view{ padding-bottom:calc(8px + env(safe-are
 
         <!-- 컷 1 — 심야 한빛 광장 집회 속보 무대 -->
         <div class="imp-dialog" id="impDialog" role="button" tabindex="0" aria-label="대화 — 탭해서 다음">
-          <div class="imp-portrait"><img id="impPortraitImg" src="portraits/chief.jpg" alt=""></div>
+          <div class="imp-portrait"><svg id="impPortraitImg" class="spr" viewBox="0 0 320 400" preserveAspectRatio="xMidYMin slice" role="img" aria-label=""><image href="portraits/sheet_npc.jpg" x="0" y="0" width="960" height="800"/></svg></div>
           <div class="imp-bubble">
             <span class="imp-who"><b id="impWhoName">한정우</b><em id="impWhoRole">대통령 비서실장</em></span>
             <p id="impLine"></p>
@@ -3972,6 +4052,47 @@ body[data-view="story"] #view-story.view{ padding-bottom:calc(8px + env(safe-are
           </div>
         </div>
 
+
+        <!-- v23 — 파면 후 형사 법정 (한빛 중앙지방법원 대법정 · 3컷 · 인라인 SVG) -->
+        <div class="imp-trial" id="impTrial" hidden>
+          <div class="tr-dock" id="trDock">
+            <span class="tr-dock-pic" id="trDockPic"></span>
+            <span class="tr-dock-txt"><small>피고인석</small><b id="trDockName">전직 대통령</b></span>
+          </div>
+          <div class="tr-gavel" id="trGavel" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <g class="tr-gavel-g">
+                <rect x="16" y="34" width="64" height="26" rx="9" fill="#8a5a2c" stroke="#f0d28a" stroke-width="3"/>
+                <rect x="16" y="34" width="12" height="26" rx="5" fill="#d4a24c" stroke="#f0d28a" stroke-width="2.4"/>
+                <rect x="70" y="34" width="12" height="26" rx="5" fill="#d4a24c" stroke="#f0d28a" stroke-width="2.4"/>
+                <rect x="42" y="58" width="12" height="44" rx="5" fill="#6b431e" stroke="#f0d28a" stroke-width="2.6"/>
+              </g>
+              <g class="tr-gavel-base">
+                <rect x="18" y="100" width="84" height="12" rx="5" fill="#4a2a14" stroke="#f0d28a" stroke-width="2.4"/>
+              </g>
+              <g class="tr-gavel-ring" fill="none" stroke="#ffe7ad" stroke-width="2.4">
+                <path d="M22 92 Q60 72 98 92"/>
+              </g>
+            </svg>
+          </div>
+          <div class="tr-panel">
+            <div class="tr-head">
+              <span class="tr-kicker" id="trKicker"></span>
+              <b id="trTitle"></b>
+            </div>
+            <div class="tr-charge" id="trCharge" hidden></div>
+            <div class="tr-line" id="trLine" hidden></div>
+            <div class="tr-choices" id="trChoices" role="group" aria-label="최후 변론 선택" hidden></div>
+            <div class="tr-react" id="trReact" hidden></div>
+            <div class="tr-verdict" id="trVerdict" hidden>
+              <span class="tr-verdict-kicker">한빛 중앙지방법원 형사합의부 · 1심 선고</span>
+              <b id="trVerdictBig"></b>
+              <p id="trVerdictSub"></p>
+              <div class="tr-basis" id="trBasis"></div>
+            </div>
+          </div>
+        </div>
+
         <button id="impNext" class="btn gold big imp-next" type="button">다음 ▶</button>
       </div>
     </section>
@@ -3990,16 +4111,16 @@ body[data-view="story"] #view-story.view{ padding-bottom:calc(8px + env(safe-are
       <div class="nick-emblem" aria-hidden="true">🏛️</div>
       <div class="nick-stepbar" aria-hidden="true"><i class="on"></i><i></i></div>
 
-      <!-- Step A: 이름 + 대통령 얼굴 15명 -->
+      <!-- Step A: 이름 + 대통령 얼굴 30명 (남 15 · 여 15) -->
       <div id="nickStepA" class="nick-step">
         <h2 id="nickTitle">이번 임기 대통령</h2>
-        <p class="nick-desc">후보 이름(2~3글자)과 취임식 연단에 설 <b>대통령 얼굴 15명</b> 중 한 명을 골라요.</p>
+        <p class="nick-desc">후보 이름(2~3글자)과 취임식 연단에 설 <b>대통령 얼굴 30명(남 15 · 여 15)</b> 중 한 명을 골라요.</p>
         <input id="nickInput" class="nick-input" type="text" maxlength="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="후보 이름 (2~3글자)" aria-label="후보 이름 (2~3글자)">
         <div id="nickError" class="nick-error" role="alert"></div>
         <div class="face-tabs" id="faceTabs" role="tablist" aria-label="대통령 얼굴 성별 필터">
-          <button type="button" class="face-tab on" data-g="all" role="tab" aria-selected="true">전체 <b>15</b></button>
-          <button type="button" class="face-tab" data-g="m" role="tab" aria-selected="false">남성 <b>8</b></button>
-          <button type="button" class="face-tab" data-g="f" role="tab" aria-selected="false">여성 <b>7</b></button>
+          <button type="button" class="face-tab on" data-g="all" role="tab" aria-selected="true">전체 <b>30</b></button>
+          <button type="button" class="face-tab" data-g="m" role="tab" aria-selected="false">남성 <b>15</b></button>
+          <button type="button" class="face-tab" data-g="f" role="tab" aria-selected="false">여성 <b>15</b></button>
         </div>
         <div class="face-grid" id="faceGrid" role="radiogroup" aria-label="대통령 얼굴 선택"></div>
         <div class="nick-row">
@@ -4009,10 +4130,10 @@ body[data-view="story"] #view-story.view{ padding-bottom:calc(8px + env(safe-are
         <button id="nickNext" class="btn gold big" type="button">다음: 배우자 선택 →</button>
       </div>
 
-      <!-- Step B: 배우자 5명 (대통령 성별에 맞춰 자동 전환) -->
+      <!-- Step B: 배우자 15명 (대통령 성별에 맞춰 자동 전환 · 영부인 15 / 부군 15) -->
       <div id="nickStepB" class="nick-step" hidden>
-        <h2 id="spouseTitle">영부인(아내) 5명</h2>
-        <p class="nick-desc" id="spouseSub">선택한 대통령과 함께 취임식·관저·퇴임식을 함께할 배우자예요.</p>
+        <h2 id="spouseTitle">영부인(아내) 15명</h2>
+        <p class="nick-desc" id="spouseSub">선택한 대통령과 함께 취임식·관저·퇴임식을 함께할 배우자 15명 중 한 명을 골라요.</p>
         <div class="spouse-picked" id="spousePicked"></div>
         <div class="face-grid spouse-grid" id="spouseGrid" role="radiogroup" aria-label="배우자 선택"></div>
         <div class="nick-row">
@@ -4035,7 +4156,7 @@ body[data-view="story"] #view-story.view{ padding-bottom:calc(8px + env(safe-are
         <div class="how-step"><span class="how-no">3</span><div><b>취임식 · 현충원 방명록</b><p>매 판 다른 비서실장 멘트와 취임 선서 → 배우자의 귓속말과 <b>취임사 첫 마디</b> 4지선다(가·나·다·라) → 임기 명패 → <b>한빛 국립현충원 방명록</b>에 첫 다짐을 쓰고 <b>손가락으로 직접 서명</b>(또는 이름 자동 서명)하면 붉은 대통령 인장이 찍힙니다. 첫날 방명록은 퇴임식에서 다시 돌아옵니다.</p></div></div>
         <div class="how-step"><span class="how-no">4</span><div><b>내각 21석 · 국회 청문회 · 국무회의</b><p>국무총리 3인 중 지명 → <b>국회 본회의 표결 태도 4지선다</b>(부결 시 재지명) → <b>20부처 장관 내각 편성 보드</b> → 국회 일괄 청문회(쟁점 장관 2명은 <b>강행 / 조건부 / 지명 철회 / 청문 재개</b> 4지선다) → <b>국무회의 원탁</b>에서 안건 2건을 <b>4지선다</b>로 의결하고 <b>의사봉 탕탕</b> → <b>제1호 결재 서명</b>까지!</p></div></div>
         <div class="how-step"><span class="how-no">5</span><div><b>드라마형 10장 스토리 — 매 판 새 사건 (정규 155편)</b><p>취임 첫 100일부터 마지막 100일까지, <b>10장 대서사</b>가 매 판 다른 사건 <b>20개 장면 내외</b>로 펼쳐집니다. 대화창을 탭해 대사를 넘기고, 대통령의 실제 대사 <b>네 가지(가·나·다·라)</b> 중에서 고르세요. 선택마다 무대가 움직이고, 앞 선택은 <b>제5장·제10장</b> 부메랑으로 되돌아옵니다!</p></div></div>
-        <div class="how-step"><span class="how-no">6</span><div><b>중간 여론조사 · 현장 민생 유세</b><p>유세차 위 <b>연설 라이브</b> 뒤에는 전통시장 국밥·상인 악수·경로당 큰절 같은 <b>현장 민생 유세 4지선다</b>가 이어집니다. 임기 중에는 <b>제2·4·6·8장</b>이 끝날 때마다 <b>한빛리서치 정기 여론조사</b>(긍정/부정/유보 · 추이 그래프 · 세대별 지지)가 발표되고, 여론이 40 미만으로 떨어지거나 스캔들·부메랑이 쌓이면 <b>한빛 광장 탄핵 집회</b>가 열립니다. 마지막 장에서도 최종 상태가 나쁘면 결말 탄핵 심판대에 설 수 있어요!</p></div></div>
+        <div class="how-step"><span class="how-no">6</span><div><b>중간 여론조사 · 현장 민생 유세</b><p>유세차 위 <b>연설 라이브</b> 뒤에는 전통시장 국밥·상인 악수·경로당 큰절 같은 <b>현장 민생 유세 4지선다</b>가 이어집니다. 임기 중에는 <b>제2·4·6·8장</b>이 끝날 때마다 <b>한빛리서치 정기 여론조사</b>(긍정/부정/유보 · 추이 그래프 · 세대별 지지)가 발표되고, 여론이 40 미만으로 떨어지거나 스캔들·부메랑이 쌓이면 <b>한빛 광장 탄핵 집회</b>가 열립니다. 마지막 장에서도 최종 상태가 나쁘면 결말 탄핵 심판대에 설 수 있어요! 헌법재판소가 <b>파면</b>을 선고하면, 파면 뒤에도 민사·형사 책임은 면제되지 않는다는 헌법 제65조 제4항에 따라 <b>한빛 중앙지방법원 형사대법정</b>으로 이어져 공소사실 낭독 → <b>최후 변론 4지선다</b> → 법봉이 내려치는 <b>1심 선고(무죄 · 집행유예 · 실형)</b>까지 진행됩니다.</p></div></div>
       </div>
       <div class="how-box" style="background:#eef4fb;border-color:#b9cfe6">
         <b>💾 이어하기 — 하던 곳에서 자동으로!</b>
@@ -4048,7 +4169,7 @@ body[data-view="story"] #view-story.view{ padding-bottom:calc(8px + env(safe-are
       </div>
       <div class="how-box">
         <b>새 도전마다 후보 이름·대통령 얼굴·배우자를 새로!</b>
-        <p>임기를 마치고 <b>다시 출마하기</b>를 누르면 <b>2~3글자 후보 이름</b>과 <b>대통령 얼굴 15명</b>, <b>배우자 10명</b>을 새로 정해 새 임기를 시작할 수 있어요. 개표 결과도 매번 달라집니다!</p>
+        <p>임기를 마치고 <b>다시 출마하기</b>를 누르면 <b>2~3글자 후보 이름</b>과 <b>대통령 얼굴 30명(남 15 · 여 15)</b>, <b>배우자 30명(영부인 15 · 부군 15)</b>을 새로 정해 새 임기를 시작할 수 있어요. 개표 결과도 매번 달라집니다!</p>
       </div>
       <div class="how-box">
         <b>4대 국정 지표</b>
@@ -4248,13 +4369,13 @@ window.PRESIDENT_DATA = (function () {
 
   /* 100% 가상 인물 — 실사 드라마 캐릭터 포트레이트(portraits/*.jpg) */
   var PERSONS = {
-    chief: { name: "한정우", role: "대통령 비서실장", img: "portraits/chief.jpg", tag: "비서실장" },
-    econ: { name: "강서연", role: "경제부총리 겸 기획재정부 장관", img: "portraits/econ.jpg", tag: "경제부총리" },
-    opp: { name: "정우석", role: "제1야당 대표", img: "portraits/opposition.jpg", tag: "야당 대표" },
-    press: { name: "문지우", role: "한빛일보 청와대 출입기자", img: "portraits/reporter.jpg", tag: "출입기자" },
-    sec: { name: "백태준", role: "국가안보실장", img: "portraits/security.jpg", tag: "안보실장" },
-    citizen: { name: "오미란", role: "한빛 시민연대 대표", img: "portraits/citizen.jpg", tag: "시민 대표" },
-    firstlady: { name: "서하윤", role: "대통령 배우자 · 영부인", img: "portraits/firstlady.jpg", tag: "영부인" }
+    chief: { name: "한정우", role: "대통령 비서실장", img: "npc_chief", tag: "비서실장" },
+    econ: { name: "강서연", role: "경제부총리 겸 기획재정부 장관", img: "npc_econ", tag: "경제부총리" },
+    opp: { name: "정우석", role: "제1야당 대표", img: "npc_opposition", tag: "야당 대표" },
+    press: { name: "문지우", role: "한빛일보 청와대 출입기자", img: "npc_reporter", tag: "출입기자" },
+    sec: { name: "백태준", role: "국가안보실장", img: "npc_security", tag: "안보실장" },
+    citizen: { name: "오미란", role: "한빛 시민연대 대표", img: "npc_citizen", tag: "시민 대표" },
+    firstlady: { name: "서하윤", role: "대통령 배우자 · 영부인", img: "spouse_f1", tag: "영부인" }
   };
 
   var MOODS = {
@@ -4310,7 +4431,7 @@ window.PRESIDENT_DATA = (function () {
   var FIRST_LADY = {
     name: "서하윤",
     role: "영부인",
-    img: "portraits/firstlady.jpg",
+    img: "spouse_f1",
     inaugLine: "“당신의 5년을 국민과 함께, 제가 곁에서 지켜보겠습니다.”",
     inaugWhisper: "여보, 해냈어요. 저 수많은 박수 소리가… 이제 정말 시작이네요. 첫 마디, 어떻게 꺼낼까요?",
     retireLine: "“5년 동안 참 고생 많았어요. 이제는 국민의 곁으로, 당신의 곁으로 돌아가요.”",
@@ -4371,42 +4492,112 @@ window.PRESIDENT_DATA = (function () {
   };
 
   /* ======================================================================
-     선택 가능한 대통령 얼굴 15명 (남성 8 · 여성 7) — 100% 가상 실사 드라마 캐릭터
+     선택 가능한 대통령 얼굴 30명 (남성 15 · 여성 15) — 100% 가상 웹툰 드라마 캐릭터
      ====================================================================== */
   var PRES_FACES = [
-    { id: "pres_1", gender: "m", label: "청년 개혁", desc: "30대 중반 · 또렷한 열정", img: "portraits/pres_1.jpg" },
-    { id: "pres_2", gender: "m", label: "부드러운 소통", desc: "40대 초반 · 온화한 미소", img: "portraits/pres_2.jpg" },
-    { id: "pres_3", gender: "m", label: "스마트 전략", desc: "40대 후반 · 은테 안경", img: "portraits/pres_3.jpg" },
-    { id: "pres_4", gender: "m", label: "카리스마 결단", desc: "50대 초반 · 묵직한 눈빛", img: "portraits/pres_4.jpg" },
-    { id: "pres_5", gender: "m", label: "민생 현장", desc: "50대 중반 · 따뜻한 노타이", img: "portraits/pres_5.jpg" },
-    { id: "pres_6", gender: "m", label: "경륜 원로", desc: "50대 후반 · 은발 클래식", img: "portraits/pres_6.jpg" },
-    { id: "pres_7", gender: "m", label: "강직한 원칙", desc: "40대 중반 · 반듯한 차콜", img: "portraits/pres_7.jpg" },
-    { id: "pres_8", gender: "m", label: "인자한 통합", desc: "60대 초반 · 부드러운 안경", img: "portraits/pres_8.jpg" },
-    { id: "pres_9", gender: "f", label: "미래 혁신", desc: "30대 중반 · 또렷한 패기", img: "portraits/pres_9.jpg" },
-    { id: "pres_10", gender: "f", label: "지적인 실용", desc: "40대 초반 · 깔끔한 단발", img: "portraits/pres_10.jpg" },
-    { id: "pres_11", gender: "f", label: "따뜻한 공감", desc: "40대 후반 · 온화한 미소", img: "portraits/pres_11.jpg" },
-    { id: "pres_12", gender: "f", label: "카리스마 리더", desc: "50대 초반 · 단호한 품격", img: "portraits/pres_12.jpg" },
-    { id: "pres_13", gender: "f", label: "원칙 수호", desc: "50대 중반 · 금테 안경", img: "portraits/pres_13.jpg" },
-    { id: "pres_14", gender: "f", label: "신뢰의 경륜", desc: "50대 후반 · 우아한 숏컷", img: "portraits/pres_14.jpg" },
-    { id: "pres_15", gender: "f", label: "품격 통합", desc: "60대 초반 · 단아한 인상", img: "portraits/pres_15.jpg" }
+    { id: "pres_1", gender: "m", label: "청년 개혁", desc: "30대 중반 · 또렷한 열정", img: "pres_1" },
+    { id: "pres_2", gender: "m", label: "부드러운 소통", desc: "40대 초반 · 온화한 미소", img: "pres_2" },
+    { id: "pres_3", gender: "m", label: "스마트 전략", desc: "40대 후반 · 은테 안경", img: "pres_3" },
+    { id: "pres_4", gender: "m", label: "카리스마 결단", desc: "50대 초반 · 묵직한 눈빛", img: "pres_4" },
+    { id: "pres_5", gender: "m", label: "민생 현장", desc: "50대 중반 · 따뜻한 노타이", img: "pres_5" },
+    { id: "pres_6", gender: "m", label: "경륜 원로", desc: "50대 후반 · 은발 클래식", img: "pres_6" },
+    { id: "pres_7", gender: "m", label: "강직한 원칙", desc: "40대 중반 · 반듯한 차콜", img: "pres_7" },
+    { id: "pres_8", gender: "m", label: "인자한 통합", desc: "60대 초반 · 부드러운 안경", img: "pres_8" },
+    { id: "pres_m9", gender: "m", label: "디지털 돌풍", desc: "30대 초반 · 둥근 안경", img: "pres_m9" },
+    { id: "pres_m10", gender: "m", label: "현장 돌직구", desc: "30대 후반 · 선한 눈매", img: "pres_m10" },
+    { id: "pres_m11", gender: "m", label: "문학적 설득", desc: "40대 초반 · 갈색 웨이브", img: "pres_m11" },
+    { id: "pres_m12", gender: "m", label: "테크 개혁", desc: "40대 후반 · 각진 뿔테", img: "pres_m12" },
+    { id: "pres_m13", gender: "m", label: "협상의 달인", desc: "50대 초반 · 턱수염", img: "pres_m13" },
+    { id: "pres_m14", gender: "m", label: "소박한 일꾼", desc: "50대 후반 · 넓은 미소", img: "pres_m14" },
+    { id: "pres_m15", gender: "m", label: "원로의 지혜", desc: "60대 후반 · 흰 수염", img: "pres_m15" },
+    { id: "pres_9", gender: "f", label: "미래 혁신", desc: "30대 중반 · 또렷한 패기", img: "pres_9" },
+    { id: "pres_10", gender: "f", label: "지적인 실용", desc: "40대 초반 · 깔끔한 단발", img: "pres_10" },
+    { id: "pres_11", gender: "f", label: "따뜻한 공감", desc: "40대 후반 · 온화한 미소", img: "pres_11" },
+    { id: "pres_12", gender: "f", label: "카리스마 리더", desc: "50대 초반 · 단호한 품격", img: "pres_12" },
+    { id: "pres_13", gender: "f", label: "원칙 수호", desc: "50대 중반 · 금테 안경", img: "pres_13" },
+    { id: "pres_14", gender: "f", label: "신뢰의 경륜", desc: "50대 후반 · 우아한 숏컷", img: "pres_14" },
+    { id: "pres_15", gender: "f", label: "품격 통합", desc: "60대 초반 · 단아한 인상", img: "pres_15" },
+    { id: "pres_f8", gender: "f", label: "패기 변호사", desc: "30대 초반 · 숏 픽시", img: "pres_f8" },
+    { id: "pres_f9", gender: "f", label: "데이터 전문가", desc: "30대 후반 · 긴 생머리", img: "pres_f9" },
+    { id: "pres_f10", gender: "f", label: "유쾌한 스피커", desc: "40대 초반 · 밝은 웨이브", img: "pres_f10" },
+    { id: "pres_f11", gender: "f", label: "차분한 의사", desc: "40대 후반 · 낮은 쪽머리", img: "pres_f11" },
+    { id: "pres_f12", gender: "f", label: "단호한 협상가", desc: "50대 초반 · 붉은 립", img: "pres_f12" },
+    { id: "pres_f13", gender: "f", label: "동네의 어머니", desc: "50대 후반 · 곱슬 펌", img: "pres_f13" },
+    { id: "pres_f14", gender: "f", label: "우아한 품격", desc: "60대 초반 · 은발 쪽", img: "pres_f14" },
+    { id: "pres_f15", gender: "f", label: "학자의 연륜", desc: "60대 후반 · 흰 숏컷", img: "pres_f15" }
   ];
   var DEFAULT_FACE = "pres_2";
 
   /* ======================================================================
-     선택 가능한 배우자 10명 — 남성 대통령이면 영부인(아내) 5명, 여성 대통령이면 부군(남편) 5명
+     선택 가능한 배우자 30명 — 남성 대통령이면 영부인(아내) 15명, 여성 대통령이면 부군(남편) 15명
      ====================================================================== */
   var SPOUSES = [
-    { id: "spouse_f1", gender: "f", name: "서하윤", roleShort: "영부인", role: "대통령 배우자 · 영부인", label: "온화한 품격", desc: "모던 한복 · 온화한 미소", img: "portraits/firstlady.jpg" , inaugWhispers: ["여보, 해냈어요. 저 수많은 박수 소리가… 이제 정말 시작이네요. 첫 마디, 어떻게 꺼낼까요?", "당신 손이 떨리고 있어요. 괜찮아요, 내가 옆에 있잖아요. 이제 국민께 첫인사를 해요.", "5년 전 처음 당신을 만났을 때도 이런 눈빛이었어요. 오늘도 그 눈빛 그대로, 첫 마디를 꺼내요."], guestbookLine: "여보, 방명록에 뭐라고 쓸 거예요? 첫 다짐은 짧고 단단한 게 좋대요." },
-    { id: "spouse_f2", gender: "f", name: "한수연", roleShort: "영부인", role: "대통령 배우자 · 영부인", label: "세련된 외교형", desc: "아이보리 정장 · 단정한 업스타일", img: "portraits/spouse_f2.jpg" , inaugWhispers: ["여보, 무대 조명이 다 우리를 보고 있어요. 등은 펴고, 첫 마디는 짧게— 그게 품격이에요.", "외신 기자들이 지금 이 순간을 세고 있어요. 첫 문장 하나로 5년의 인상이 정해집니다.", "박수 소리가 잦아들 때까지 기다렸다가 말해요. 그 한 박자가 당신의 품격을 보여 줍니다."], guestbookLine: "방명록은 외교 문서보다 어려워요. 짧게, 그리고 당신 말로 써요." },
-    { id: "spouse_f3", gender: "f", name: "이채아", roleShort: "영부인", role: "대통령 배우자 · 영부인", label: "친근한 이웃형", desc: "크림 니트 · 밝은 미소", img: "portraits/spouse_f3.jpg" , inaugWhispers: ["여보! 저 할머니, 우리 연단 보고 손 흔드시는데요? 나도 좀 흔들어도 되죠?", "표정 좀 풀어요, 여보. 저기 아이들이 당신 얼굴 보면서 웃고 있잖아요. 첫 마디는 다정하게!", "우리 동네 아주머니들이 다 텔레비전 앞에 앉아 있을 거예요. 으스대지 말고, 편하게 말해요."], guestbookLine: "여보, 방명록엔 어려운 말 말고— 이웃한테 말하듯 써요." },
-    { id: "spouse_f4", gender: "f", name: "윤정민", roleShort: "영부인", role: "대통령 배우자 · 영부인", label: "지적인 전문가형", desc: "차콜 재킷 · 얇은 안경", img: "portraits/spouse_f4.jpg" , inaugWhispers: ["여보, 방금 인사 나누신 분들이 세 문장만 기억한대요. 첫 마디는 그 세 문장 중 하나가 돼야 해요.", "제가 자료를 다시 봤는데, 취임사 첫 문장이 이후 지지율과 상관관계가 있더라고요. 준비됐죠?", "깊게 숨 쉬어요. 판단은 마지막에, 첫 마디는 지금. 당신이 제일 잘하는 일이에요."], guestbookLine: "방명록 문구는 한 문장으로. 길게 쓰면 아무도 기억 못 해요." },
-    { id: "spouse_f5", gender: "f", name: "문소희", roleShort: "영부인", role: "대통령 배우자 · 영부인", label: "경륜의 품격형", desc: "네이비 수트 · 우아한 숏컷", img: "portraits/spouse_f5.jpg" , inaugWhispers: ["여보, 이 자리까지 오느라 참 고생 많았어요. 40년 전 그 교실에서도 당신은 앞에 서 있었죠.", "이제는 젊은 사람들 차례예요. 겸손하게, 그러나 단단하게— 첫 마디를 꺼내요.", "많이 봤고, 많이 겪었으니 오늘은 두려울 게 없어요. 천천히, 또박또박 말해요."], guestbookLine: "방명록엔 화려한 말보다 진심 한 줄이 남아요. 40년 전처럼 써요." },
-    { id: "spouse_m1", gender: "m", name: "서지훈", roleShort: "부군", role: "대통령 배우자 · 부군", label: "다정한 듬직함", desc: "베이지 블레이저 · 따뜻한 미소", img: "portraits/spouse_m1.jpg" , inaugWhispers: ["여보, 해냈어요. 내가 옆에서 다 보고 있었어요. 이제 첫 마디, 천천히 해요.", "당신 어깨가 굳었어요. 내가 뒤에 있으니까, 국민만 보고 말해요.", "여보, 오늘 당신 정말 멋져요. 저 광장의 함성이 다 우리 편이에요. 첫 마디를 꺼내 봐요."], guestbookLine: "여보, 방명록에 뭐라고 쓸래요? 내가 옆에서 잘 봐 줄게요." },
-    { id: "spouse_m2", gender: "m", name: "이도윤", roleShort: "부군", role: "대통령 배우자 · 부군", label: "지적인 교수형", desc: "네이비 정장 · 은테 안경", img: "portraits/spouse_m2.jpg" , inaugWhispers: ["여보, 발표 전에 하나만. 첫 문장은 짧게, 메시지는 하나만 담아요.", "방금 받은 인사말들, 다 패턴이 있어요. 남들과 다른 한 문장을 골라요.", "떨리는 건 정상이에요. 오늘의 떨림이 5년 뒤엔 추억이 됩니다. 첫 마디를 꺼내요."], guestbookLine: "방명록은 논문이 아니에요. 한 문장이면 충분해요." },
-    { id: "spouse_m3", gender: "m", name: "박준서", roleShort: "부군", role: "대통령 배우자 · 부군", label: "따뜻한 미소", desc: "니트 재킷 · 밝은 셔츠", img: "portraits/spouse_m3.jpg" , inaugWhispers: ["여보, 웃어요! 저기 카메라가 당신 얼굴 찍고 있어요. 그 웃음만으로 반은 됐어요.", "아까 시장 아저씨가 ‘이 사람이다’ 하셨어요. 그 마음 그대로 말해요.", "긴장한 거 다 보여요. 괜찮아요, 내가 제일 잘 아니까. 짧게 한마디 해요!"], guestbookLine: "방명록엔 마음 가는 대로 써요. 잘 쓰려고 하지 말고요." },
-    { id: "spouse_m4", gender: "m", name: "조현성", roleShort: "부군", role: "대통령 배우자 · 부군", label: "차분한 듬직함", desc: "차콜 수트 · 뿔테 안경", img: "portraits/spouse_m4.jpg" , inaugWhispers: ["여보, 호흡부터. 들어가서 첫 마디, 그다음엔 다 물 흐르듯 하면 돼요.", "광장의 소리가 잠깐 멈췄어요. 그 침묵을 견디는 사람이 진짜 대통령이죠. 준비됐어요?", "오늘은 국민이 당신을 선택한 날이에요. 선택에 보답하는 말은 어렵지 않아요."], guestbookLine: "방명록은 짧고 차분하게. 당황하지 말고 한 줄만 써요." },
-    { id: "spouse_m5", gender: "m", name: "강태준", roleShort: "부군", role: "대통령 배우자 · 부군", label: "중후한 포근함", desc: "트위드 재킷 · 은빛 헤어", img: "portraits/spouse_m5.jpg", inaugWhispers: ["여보, 내가 이 자리까지 오게 할 줄 알았어요. 대통령이 되어도 우리 집에선 그냥 당신이에요.", "수많은 사람이 보지만, 당신이 마주할 얼굴은 한 사람 한 사람이에요. 그렇게 말해요.", "자, 어깨 펴고. 5년의 첫걸음이네요. 내가 끝까지 곁에 있을게요."], guestbookLine: "방명록엔 오래 남을 한 줄을 써요. 5년 뒤에 다시 읽어도 부끄럽지 않게." }
+    { id: "spouse_f1", gender: "f", name: "서하윤", roleShort: "영부인", role: "대통령 배우자 · 영부인", label: "온화한 품격", desc: "모던 한복 · 온화한 미소", img: "spouse_f1" , inaugWhispers: ["여보, 해냈어요. 저 수많은 박수 소리가… 이제 정말 시작이네요. 첫 마디, 어떻게 꺼낼까요?", "당신 손이 떨리고 있어요. 괜찮아요, 내가 옆에 있잖아요. 이제 국민께 첫인사를 해요.", "5년 전 처음 당신을 만났을 때도 이런 눈빛이었어요. 오늘도 그 눈빛 그대로, 첫 마디를 꺼내요."], guestbookLine: "여보, 방명록에 뭐라고 쓸 거예요? 첫 다짐은 짧고 단단한 게 좋대요." },
+    { id: "spouse_f2", gender: "f", name: "한수연", roleShort: "영부인", role: "대통령 배우자 · 영부인", label: "세련된 외교형", desc: "아이보리 정장 · 단정한 업스타일", img: "spouse_f2" , inaugWhispers: ["여보, 무대 조명이 다 우리를 보고 있어요. 등은 펴고, 첫 마디는 짧게— 그게 품격이에요.", "외신 기자들이 지금 이 순간을 세고 있어요. 첫 문장 하나로 5년의 인상이 정해집니다.", "박수 소리가 잦아들 때까지 기다렸다가 말해요. 그 한 박자가 당신의 품격을 보여 줍니다."], guestbookLine: "방명록은 외교 문서보다 어려워요. 짧게, 그리고 당신 말로 써요." },
+    { id: "spouse_f3", gender: "f", name: "이채아", roleShort: "영부인", role: "대통령 배우자 · 영부인", label: "친근한 이웃형", desc: "크림 니트 · 밝은 미소", img: "spouse_f3" , inaugWhispers: ["여보! 저 할머니, 우리 연단 보고 손 흔드시는데요? 나도 좀 흔들어도 되죠?", "표정 좀 풀어요, 여보. 저기 아이들이 당신 얼굴 보면서 웃고 있잖아요. 첫 마디는 다정하게!", "우리 동네 아주머니들이 다 텔레비전 앞에 앉아 있을 거예요. 으스대지 말고, 편하게 말해요."], guestbookLine: "여보, 방명록엔 어려운 말 말고— 이웃한테 말하듯 써요." },
+    { id: "spouse_f4", gender: "f", name: "윤정민", roleShort: "영부인", role: "대통령 배우자 · 영부인", label: "지적인 전문가형", desc: "차콜 재킷 · 얇은 안경", img: "spouse_f4" , inaugWhispers: ["여보, 방금 인사 나누신 분들이 세 문장만 기억한대요. 첫 마디는 그 세 문장 중 하나가 돼야 해요.", "제가 자료를 다시 봤는데, 취임사 첫 문장이 이후 지지율과 상관관계가 있더라고요. 준비됐죠?", "깊게 숨 쉬어요. 판단은 마지막에, 첫 마디는 지금. 당신이 제일 잘하는 일이에요."], guestbookLine: "방명록 문구는 한 문장으로. 길게 쓰면 아무도 기억 못 해요." },
+    { id: "spouse_f5", gender: "f", name: "문소희", roleShort: "영부인", role: "대통령 배우자 · 영부인", label: "경륜의 품격형", desc: "네이비 수트 · 우아한 숏컷", img: "spouse_f5" , inaugWhispers: ["여보, 이 자리까지 오느라 참 고생 많았어요. 40년 전 그 교실에서도 당신은 앞에 서 있었죠.", "이제는 젊은 사람들 차례예요. 겸손하게, 그러나 단단하게— 첫 마디를 꺼내요.", "많이 봤고, 많이 겪었으니 오늘은 두려울 게 없어요. 천천히, 또박또박 말해요."], guestbookLine: "방명록엔 화려한 말보다 진심 한 줄이 남아요. 40년 전처럼 써요." },
+    { id: "spouse_m1", gender: "m", name: "서지훈", roleShort: "부군", role: "대통령 배우자 · 부군", label: "다정한 듬직함", desc: "베이지 블레이저 · 따뜻한 미소", img: "spouse_m1" , inaugWhispers: ["여보, 해냈어요. 내가 옆에서 다 보고 있었어요. 이제 첫 마디, 천천히 해요.", "당신 어깨가 굳었어요. 내가 뒤에 있으니까, 국민만 보고 말해요.", "여보, 오늘 당신 정말 멋져요. 저 광장의 함성이 다 우리 편이에요. 첫 마디를 꺼내 봐요."], guestbookLine: "여보, 방명록에 뭐라고 쓸래요? 내가 옆에서 잘 봐 줄게요." },
+    { id: "spouse_m2", gender: "m", name: "이도윤", roleShort: "부군", role: "대통령 배우자 · 부군", label: "지적인 교수형", desc: "네이비 정장 · 은테 안경", img: "spouse_m2" , inaugWhispers: ["여보, 발표 전에 하나만. 첫 문장은 짧게, 메시지는 하나만 담아요.", "방금 받은 인사말들, 다 패턴이 있어요. 남들과 다른 한 문장을 골라요.", "떨리는 건 정상이에요. 오늘의 떨림이 5년 뒤엔 추억이 됩니다. 첫 마디를 꺼내요."], guestbookLine: "방명록은 논문이 아니에요. 한 문장이면 충분해요." },
+    { id: "spouse_m3", gender: "m", name: "박준서", roleShort: "부군", role: "대통령 배우자 · 부군", label: "따뜻한 미소", desc: "니트 재킷 · 밝은 셔츠", img: "spouse_m3" , inaugWhispers: ["여보, 웃어요! 저기 카메라가 당신 얼굴 찍고 있어요. 그 웃음만으로 반은 됐어요.", "아까 시장 아저씨가 ‘이 사람이다’ 하셨어요. 그 마음 그대로 말해요.", "긴장한 거 다 보여요. 괜찮아요, 내가 제일 잘 아니까. 짧게 한마디 해요!"], guestbookLine: "방명록엔 마음 가는 대로 써요. 잘 쓰려고 하지 말고요." },
+    { id: "spouse_m4", gender: "m", name: "조현성", roleShort: "부군", role: "대통령 배우자 · 부군", label: "차분한 듬직함", desc: "차콜 수트 · 뿔테 안경", img: "spouse_m4" , inaugWhispers: ["여보, 호흡부터. 들어가서 첫 마디, 그다음엔 다 물 흐르듯 하면 돼요.", "광장의 소리가 잠깐 멈췄어요. 그 침묵을 견디는 사람이 진짜 대통령이죠. 준비됐어요?", "오늘은 국민이 당신을 선택한 날이에요. 선택에 보답하는 말은 어렵지 않아요."], guestbookLine: "방명록은 짧고 차분하게. 당황하지 말고 한 줄만 써요." },
+    { id: "spouse_m5", gender: "m", name: "강태준", roleShort: "부군", role: "대통령 배우자 · 부군", label: "중후한 포근함", desc: "트위드 재킷 · 은빛 헤어", img: "spouse_m5", inaugWhispers: ["여보, 내가 이 자리까지 오게 할 줄 알았어요. 대통령이 되어도 우리 집에선 그냥 당신이에요.", "수많은 사람이 보지만, 당신이 마주할 얼굴은 한 사람 한 사람이에요. 그렇게 말해요.", "자, 어깨 펴고. 5년의 첫걸음이네요. 내가 끝까지 곁에 있을게요."], guestbookLine: "방명록엔 오래 남을 한 줄을 써요. 5년 뒤에 다시 읽어도 부끄럽지 않게." },
+    { id: "spouse_f6", gender: "f", name: "김나연", roleShort: "영부인", role: "대통령 배우자 · 영부인", label: "발랄한 뮤지션", desc: "파우더 블루 니트 · 발랄한 웨이브", img: "spouse_f6", inaugWhispers: ["여보, 무대 밖 함성이 노래보다 크네요! 첫 마디, 큰 목소리로 신나게 가요!", "긴장하면 어깨가 올라가요. 어깨 내리고, 저기 아이들 보면서 웃어요!", "우리 첫 라이브 무대네요. 박자 세고— 하나, 둘, 셋, 첫 마디!"], guestbookLine: "여보, 방명록도 노랫말처럼 솔직하게 한 줄! 멋 부리지 말고요." },
+    { id: "spouse_f7", gender: "f", name: "박서윤", roleShort: "영부인", role: "대통령 배우자 · 영부인", label: "다정한 사서", desc: "베이지 베스트 · 반묶음", img: "spouse_f7", inaugWhispers: ["여보, 여기 와서 보니 책 한 권보다 첫 마디가 더 무겁네요. 천천히 읽듯이 말해요.", "방금 인사 나누신 분들, 다 좋은 이야기를 기다리고 있어요. 차분하게 꺼내요.", "떨려도 괜찮아요. 당신이 제일 잘하는 건, 사람 말을 끝까지 듣는 거잖아요."], guestbookLine: "방명록엔 첫 문장을 또박또박. 마음을 적는 페이지니까요." },
+    { id: "spouse_f8", gender: "f", name: "최지아", roleShort: "영부인", role: "대통령 배우자 · 영부인", label: "세련된 큐레이터", desc: "에메랄드 블라우스 · 단발", img: "spouse_f8", inaugWhispers: ["여보, 오늘 무대 색감 정말 좋아요. 첫 마디도 군더더기 없이— 작품처럼요.", "사람들이 당신의 첫 문장을 오래 기억할 거예요. 짧고 선명하게.", "호흡 한 번 고르고. 당신의 5년을 한 점의 그림처럼 시작해요."], guestbookLine: "방명록은 캡션처럼. 한 줄이면 충분히 아름다워요." },
+    { id: "spouse_f9", gender: "f", name: "정유나", roleShort: "영부인", role: "대통령 배우자 · 영부인", label: "따뜻한 플로리스트", desc: "머스터드 가디건 · 둥근 안경", img: "spouse_f9", inaugWhispers: ["여보, 저 광장에 꽃보다 사람이 많아요. 저 사람들 얼굴 보면서 첫 마디 해요.", "오늘 당신 얼굴에 봄 햇살이 비치네요. 어깨 펴고, 다정하게 첫인사!", "씨앗 심듯 천천히. 오늘 뿌린 한마디가 5년 동안 자랄 거예요."], guestbookLine: "방명록엔 꽃 한 송이 보태는 마음으로, 따뜻한 한 줄 써요." },
+    { id: "spouse_f10", gender: "f", name: "한지원", roleShort: "영부인", role: "대통령 배우자 · 영부인", label: "우아한 클래식", desc: "버건디 트위드 · 진주 목걸이", img: "spouse_f10", inaugWhispers: ["여보, 고전 음악의 첫 음처럼 첫 마디도 여유 있게. 서두르지 않아요.", "품격은 큰 소리가 아니라, 한 박자 늦춰 기다리는 데서 나와요.", "이 자리까지 온 우리 둘의 시간이 있잖아요. 그 마음 그대로 말해요."], guestbookLine: "방명록은 오래된 편지처럼. 한 줄을 정성껏 써요." },
+    { id: "spouse_f11", gender: "f", name: "윤소라", roleShort: "영부인", role: "대통령 배우자 · 영부인", label: "지적인 건축가", desc: "카멜 코트 · 각진 안경", img: "spouse_f11", inaugWhispers: ["여보, 기초가 단단해야 건물이 서듯— 첫 문장이 5년의 기초가 됩니다.", "도면 그리듯 차분하게. 첫 마디에 가장 중요한 기둥 하나만 세워요.", "밖의 소음은 잊고요. 당신이 설계한 나라의 첫 인사를 해요."], guestbookLine: "방명록엔 설계도처럼 간결하게. 핵심 한 줄만 남겨요." },
+    { id: "spouse_f12", gender: "f", name: "임다은", roleShort: "영부인", role: "대통령 배우자 · 영부인", label: "온화한 원예가", desc: "올리브 쇼얼 · 단발 펌", img: "spouse_f12", inaugWhispers: ["여보, 온실 앞에 선 기분이에요. 천천히 숨 쉬고, 봄바람처럼 말해요.", "사람들 얼굴이 다 햇살을 받은 잎사귀 같아요. 그만큼 다정하게.", "기다려 온 시간만큼 오늘 꽃이 활짝 폈어요. 첫 마디, 마음 편히!"], guestbookLine: "방명록엔 물 주는 마음으로— 오래 남을 한 줄을 써요." },
+    { id: "spouse_f13", gender: "f", name: "강미란", roleShort: "영부인", role: "대통령 배우자 · 영부인", label: "다정한 선생님", desc: "라벤더 블라우스 · 금테", img: "spouse_f13", inaugWhispers: ["여보, 수업 시작 전 떨리는 그 마음이 맞아요. 아이들 보듯 편하게 말해요.", "칠판 앞에 선 선생님처럼, 첫 문장은 또박또박 분명하게!", "5년의 교과서를 오늘 첫 페이지부터 쓰는 거예요. 자, 시작해요."], guestbookLine: "방명록엔 출석부 서명처럼 정성스럽게, 한 줄만 써요." },
+    { id: "spouse_f14", gender: "f", name: "조은정", roleShort: "영부인", role: "대통령 배우자 · 영부인", label: "품격의 한복", desc: "로즈빛 한복 · 은발 쪽", img: "spouse_f14", inaugWhispers: ["여보, 한복 고름 매듭처럼 첫 마디도 단정하게. 서두르지 않아요.", "우리 어머니도 이 자리를 보셨으면 좋아하셨을 텐데… 차분히 말해요.", "예와 품을 갖춰, 국민께 첫 절을 올리는 마음으로 첫 마디를 꺼내요."], guestbookLine: "방명록엔 붓글씨처럼 한 글자씩 정성껏 써요." },
+    { id: "spouse_f15", gender: "f", name: "서정희", roleShort: "영부인", role: "대통령 배우자 · 영부인", label: "포근한 연륜", desc: "틸 재킷 · 흰 숏컷", img: "spouse_f15", inaugWhispers: ["여보, 이 나이에 이 자리에 서다니… 우리 평생의 보람이네요. 천천히 말해요.", "아이들도 손주들도 다 지켜보고 있어요. 할머니가 손주에게 말하듯 다정하게.", "긴 세월 견뎌 온 당신이잖아요. 오늘은 겁낼 게 하나도 없어요."], guestbookLine: "방명록엔 손주가 읽어도 좋은 말로, 따뜻한 한 줄 남겨요." },
+    { id: "spouse_m6", gender: "m", name: "김도훈", roleShort: "부군", role: "대통령 배우자 · 부군", label: "싱그러운 청년", desc: "소프트 콤마 헤어 · 밝은 미소", img: "spouse_m6", inaugWhispers: ["여보, 해냈어요! 나도 지금 막 심장이 두근거려요. 첫 마디, 같이 가요!", "저 광장 사람들, 다 우리 편이에요. 긴장 말고 환하게 웃어요!", "5년 전 처음 만난 날처럼 오늘도 당신이 제일 멋져요. 첫 마디 꺼내요!"], guestbookLine: "여보, 방명록에 우리 둘의 첫 마음 적어요. 짧고 솔직하게!" },
+    { id: "spouse_m7", gender: "m", name: "박시우", roleShort: "부군", role: "대통령 배우자 · 부군", label: "다정한 바리스타", desc: "포레스트 가디건 · 둥근 안경", img: "spouse_m7", inaugWhispers: ["여보, 좋은 커피처럼 첫 인사도 천천히 우려내요. 향부터 퍼지게.", "손에 힘 빼고, 어깨 내리고— 사람을 대하듯 편하게 말해요.", "오늘 당신 목소리, 제일 따뜻한 한 잔 같아요. 국민께 내어 드려요."], guestbookLine: "방명록엔 한 잔의 여운처럼, 짧고 따뜻한 한 줄 써요." },
+    { id: "spouse_m8", gender: "m", name: "최준영", roleShort: "부군", role: "대통령 배우자 · 부군", label: "낭만 사진가", desc: "데님 셔츠 · 베이지 재킷", img: "spouse_m8", inaugWhispers: ["여보, 지금 이 순간을 렌즈에 담고 싶네요. 초점은 국민에게, 첫 마디!", "빛 좋은 날이에요. 그림자 걱정 말고, 당신 얼굴 그대로 보여요.", "5년을 필름 한 통에 담는다고 생각해요. 첫 장면부터 진심으로."], guestbookLine: "방명록엔 사진처럼 한 장면만. 마음에 남는 한 줄로." },
+    { id: "spouse_m9", gender: "m", name: "정우진", roleShort: "부군", role: "대통령 배우자 · 부군", label: "듬직한 목수", desc: "브라운 레더 · 짧은 수염", img: "spouse_m9", inaugWhispers: ["여보, 못이 단단히 박혀야 집이 버티듯— 첫 마디부터 단단하게.", "내가 뒤에 딱 서 있을게요. 국민만 보고 당당하게 말해요.", "우리 둘이 짓는 5년이에요. 대들보 같은 첫 인사 해 봐요."], guestbookLine: "방명록엔 나무에 새기듯, 한 줄을 깊고 단단하게 써요." },
+    { id: "spouse_m10", gender: "m", name: "한승민", roleShort: "부군", role: "대통령 배우자 · 부군", label: "엄격한 변호사", desc: "네이비 쓰리피스 · 각진 안경", img: "spouse_m10", inaugWhispers: ["여보, 첫 문장은 짧게, 주장은 분명하게. 법정에서처럼 차분히.", "국민이 배심원이라고 생각해요. 감정 아닌 진심으로 호소해요.", "오늘 증명해야 할 건 하나예요. 당신이 진심이라는 걸."], guestbookLine: "방명록엔 한 문장으로. 군더더기 없는 게 가장 강해요." },
+    { id: "spouse_m11", gender: "m", name: "윤태호", roleShort: "부군", role: "대통령 배우자 · 부군", label: "다정한 의사", desc: "올리브 재킷 · 선한 눈매", img: "spouse_m11", inaugWhispers: ["여보, 환자 보듯 천천히 숨 쉬어요. 첫 마디는 환하게 웃으면서.", "맥박이 빠른 게 느껴져요. 괜찮아요, 제가 옆에서 지켜볼게요.", "오늘부터 5년, 국민의 건강부터 챙긴다는 마음으로 첫 마디를 꺼내요."], guestbookLine: "방명록엔 처방전처럼 간결하게, 따뜻한 한 줄 써요." },
+    { id: "spouse_m12", gender: "m", name: "임재현", roleShort: "부군", role: "대통령 배우자 · 부군", label: "지혜로운 교수", desc: "그레이 하운드투스 · 뿔테", img: "spouse_m12", inaugWhispers: ["여보, 오늘의 첫 마디는 5년 논문의 제목이에요. 신중하게 골라요.", "강의실 앞에 선 기분으로— 청중의 눈을 마주치며 말해요.", "완벽하려 하지 말고 진실하게. 그게 최고의 학문이에요."], guestbookLine: "방명록엔 한 줄의 명제처럼. 5년 뒤에도 읽히게 써요." },
+    { id: "spouse_m13", gender: "m", name: "강성민", roleShort: "부군", role: "대통령 배우자 · 부군", label: "포근한 어부", desc: "차콜 니트 · 은발 크루컷", img: "spouse_m13", inaugWhispers: ["여보, 큰 파도 앞에 선 뱃사공처럼— 숨 고르고, 첫 마디 던져요.", "바다는 넓어도 배는 늘 항구를 향하잖아요. 국민이 항구예요.", "힘든 날을 다 견딘 우리예요. 오늘은 웃으면서 첫 마디!"], guestbookLine: "방명록엔 뱃노래처럼 구수하게, 한 줄 남겨요." },
+    { id: "spouse_m14", gender: "m", name: "조광수", roleShort: "부군", role: "대통령 배우자 · 부군", label: "너그러운 어르신", desc: "베이지 한복 · 둥근 금테", img: "spouse_m14", inaugWhispers: ["여보, 허리 펴고 천천히. 어르신 앞에서 인사하듯 공손하게 시작해요.", "이 많은 사람이 다 우리 아이들 같네요. 나긋하게 첫 마디 해요.", "오늘부터 우리 집 대청마루에 국민이 다 드나드네요. 반갑게 맞이해요."], guestbookLine: "방명록엔 사랑방 글씨처럼 정답고 너그럽게 써요." },
+    { id: "spouse_m15", gender: "m", name: "서동현", roleShort: "부군", role: "대통령 배우자 · 부군", label: "품격의 원로", desc: "네이비 가디건 · 흰 수염", img: "spouse_m15", inaugWhispers: ["여보, 반백 년 세월이 당신을 지금의 자리에 세웠어요. 품위 있게 첫 마디를.", "많이 본 세월이 말해 주는 게 있어요. 서두르지 말고, 한 문장만.", "국민이 당신을 선택한 이유를, 오늘의 첫 마디로 보여 줘요."], guestbookLine: "방명록엔 연륜이 묻어나게— 짧고 무게 있는 한 줄을 써요." }
   ];
+
+
+  /* ======================================================================
+     v23 — 오프라인 스프라이트 시트 메타 (5열×3행 · NPC 3열×2행 · 셀 320×400)
+     개별 portraits/*.jpg 31장 → sheet_*.jpg 5장으로 통합 (스토어 80파일 한도)
+     ====================================================================== */
+  var SPRITE_SHEETS = {
+    pres_m:   { sheet: "portraits/sheet_pres_m.jpg",   cols: 5, rows: 3, w: 320, h: 400 },
+    pres_f:   { sheet: "portraits/sheet_pres_f.jpg",   cols: 5, rows: 3, w: 320, h: 400 },
+    spouse_f: { sheet: "portraits/sheet_spouse_f.jpg", cols: 5, rows: 3, w: 320, h: 400 },
+    spouse_m: { sheet: "portraits/sheet_spouse_m.jpg", cols: 5, rows: 3, w: 320, h: 400 },
+    npc:      { sheet: "portraits/sheet_npc.jpg",      cols: 3, rows: 2, w: 320, h: 400 }
+  };
+  var SPRITE_ORDER = {
+    pres_m: ["pres_1", "pres_2", "pres_3", "pres_4", "pres_5", "pres_6", "pres_7", "pres_8",
+             "pres_m9", "pres_m10", "pres_m11", "pres_m12", "pres_m13", "pres_m14", "pres_m15"],
+    pres_f: ["pres_9", "pres_10", "pres_11", "pres_12", "pres_13", "pres_14", "pres_15",
+             "pres_f8", "pres_f9", "pres_f10", "pres_f11", "pres_f12", "pres_f13", "pres_f14", "pres_f15"],
+    spouse_f: ["spouse_f1", "spouse_f2", "spouse_f3", "spouse_f4", "spouse_f5", "spouse_f6", "spouse_f7", "spouse_f8",
+               "spouse_f9", "spouse_f10", "spouse_f11", "spouse_f12", "spouse_f13", "spouse_f14", "spouse_f15"],
+    spouse_m: ["spouse_m1", "spouse_m2", "spouse_m3", "spouse_m4", "spouse_m5", "spouse_m6", "spouse_m7", "spouse_m8",
+               "spouse_m9", "spouse_m10", "spouse_m11", "spouse_m12", "spouse_m13", "spouse_m14", "spouse_m15"],
+    npc: ["npc_chief", "npc_citizen", "npc_econ", "npc_opposition", "npc_reporter", "npc_security"]
+  };
+  var SPRITE_MAP = (function () {
+    var map = {};
+    Object.keys(SPRITE_ORDER).forEach(function (sk) {
+      var sh = SPRITE_SHEETS[sk];
+      SPRITE_ORDER[sk].forEach(function (k, i) {
+        map[k] = { key: k, sheetKey: sk, sheet: sh.sheet, col: i % sh.cols, row: Math.floor(i / sh.cols), cols: sh.cols, rows: sh.rows, w: sh.w, h: sh.h };
+      });
+    });
+    return map;
+  })();
+  if (typeof window !== "undefined") window.SPRITE_MAP = SPRITE_MAP;
 
   /* ======================================================================
      개표 밤 비밀 보고 — 정직한 재검표 vs 은폐(부정선거 히든 루트)
@@ -4743,6 +4934,8 @@ window.PRESIDENT_DATA = (function () {
     PRES_FACES: PRES_FACES,
     DEFAULT_FACE: DEFAULT_FACE,
     SPOUSES: SPOUSES,
+    SPRITE_SHEETS: SPRITE_SHEETS,
+    SPRITE_MAP: SPRITE_MAP,
     CAMP: CAMP,
     ARREST: ARREST,
     INAUG: INAUG,
@@ -5966,7 +6159,9 @@ window.PRESIDENT_DATA = (function () {
     }
     else if (r.phase === "impeach") {
       var ims = Number((r.impeach && r.impeach.step) || 1);
-      detail = ims === 1 ? "한빛 광장 탄핵 집회 · 속보 무대" : ims === 2 ? "한빛 국회 · 탄핵소추안 표결 전야" : ims === 3 ? "한빛 국회 · 300석 탄핵소추 표결" : "한빛 헌법재판소 · 최종 선고";
+      var imtr = r.impeach && r.impeach.trial;
+      if (imtr && imtr.active) detail = "한빛 중앙지방법원 · 파면 후 형사 법정 " + Math.max(1, Math.min(3, Number(imtr.step) || 1)) + "컷";
+      else detail = ims === 1 ? "한빛 광장 탄핵 집회 · 속보 무대" : ims === 2 ? "한빛 국회 · 탄핵소추안 표결 전야" : ims === 3 ? "한빛 국회 · 300석 탄핵소추 표결" : "한빛 헌법재판소 · 최종 선고";
     }
     else if (r.phase === "chapter") {
       var ch = D.CHAPTERS[Number(r.chapter) || 0] || D.CHAPTERS[0];
@@ -6062,6 +6257,18 @@ window.PRESIDENT_DATA = (function () {
       if (imr.step === 4 && !(imr.vote && imr.vote.passed)) imr.step = 3;
       if (!imr.reason) imr.reason = "public";
       if (!imr.resume || typeof imr.resume !== "object") imr.resume = { chapter: Number(r.chapter) || 0, nextSceneId: null, atEnd: true };
+      /* v23 — 파면 후 형사 법정(trial) 저장값 보정 */
+      if (imr.trial && typeof imr.trial === "object") {
+        var trr = imr.trial;
+        if (!trr.active) imr.trial = null;
+        else {
+          trr.step = Math.max(1, Math.min(3, Number(trr.step) || 1));
+          if (["admit", "principle", "blame", "procedure"].indexOf(trr.choiceKey) < 0) trr.choiceKey = null;
+          if (trr.step >= 3 && !trr.choiceKey) trr.step = 2;
+          if (!(imr.court && imr.court.upheld)) { imr.trial = null; imr.step = 4; }
+          else imr.step = 4;
+        }
+      } else { imr.trial = null; }
       r.impeach = imr;
       if (!r.stats) r.stats = { app: 50, eco: 50, sec: 50, par: 50 };
     }
@@ -6209,7 +6416,7 @@ window.PRESIDENT_DATA = (function () {
     }
     return "한빛민";
   }
-  /* ---------- 후보 이름 + 대통령 얼굴 15명 + 배우자 10명 (2스텝 모달) ---------- */
+  /* ---------- 후보 이름 + 대통령 얼굴 30명(남 15·여 15) + 배우자 30명(영부인 15·부군 15) (2스텝 모달) ---------- */
   var pick = { step: 1, face: D.DEFAULT_FACE || "pres_2", spouse: "spouse_f1", filter: "all" };
 
   function renderFaceGrid() {
@@ -6220,7 +6427,7 @@ window.PRESIDENT_DATA = (function () {
     list.forEach(function (f) {
       var on = f.id === pick.face;
       html += '<button type="button" class="face-card' + (on ? " on" : "") + '" data-face="' + f.id + '" role="radio" aria-checked="' + (on ? "true" : "false") + '" aria-label="' + f.label + ' · ' + f.desc + '">' +
-        '<span class="fc-img"><img src="' + f.img + '" alt="' + f.label + '" loading="lazy"></span>' +
+        '<span class="fc-img">' + sprSvg(f.img, "", f.label) + '</span>' +
         '<span class="fc-badge" aria-hidden="true">✓</span>' +
         '<span class="fc-label">' + f.label + '</span>' +
         '<span class="fc-desc">' + f.desc + '</span>' +
@@ -6248,21 +6455,21 @@ window.PRESIDENT_DATA = (function () {
     var list = (D.SPOUSES || []).filter(function (s) { return s.gender === want; });
     if (!validSpouseFor(pick.face, pick.spouse)) pick.spouse = defaultSpouseIdFor(pick.face);
     var title = $("spouseTitle"), sub = $("spouseSub");
-    if (title) title.textContent = want === "f" ? "영부인(아내) 5명" : "대통령 부군(남편) 5명";
-    if (sub) sub.textContent = want === "f" ? "남성 대통령과 함께 취임식·관저·퇴임식을 함께할 영부인을 골라요." : "여성 대통령과 함께 취임식·관저·퇴임식을 함께할 부군을 골라요.";
+    if (title) title.textContent = (want === "f" ? "영부인(아내) 15명" : "대통령 부군(남편) 15명");
+    if (sub) sub.textContent = (want === "f" ? "남성 대통령과 함께 취임식·관저·퇴임식을 함께할 영부인 15명 중 한 명을 골라요." : "여성 대통령과 함께 취임식·관저·퇴임식을 함께할 부군 15명 중 한 명을 골라요.");
     var pf = faceById(pick.face) || currentFace();
     var ps = spouseById(pick.spouse) || {};
     var picked = $("spousePicked");
     if (picked) {
-      picked.innerHTML = '<span class="sp-item"><img src="' + pf.img + '" alt=""><span><small>대통령</small>' + pf.label + '</span></span>' +
+      picked.innerHTML = '<span class="sp-item">' + sprSvg(pf.img, "", pf.label) + '<span><small>대통령</small>' + pf.label + '</span></span>' +
         '<span class="sp-arrow">＋</span>' +
-        '<span class="sp-item"><img src="' + (ps.img || "") + '" alt=""><span><small>' + (ps.roleShort || "") + '</small>' + (ps.name || "") + '</span></span>';
+        '<span class="sp-item">' + sprSvg(ps.img || "", "", ps.name || "") + '<span><small>' + (ps.roleShort || "") + '</small>' + (ps.name || "") + '</span></span>';
     }
     var html = "";
     list.forEach(function (s) {
       var on = s.id === pick.spouse;
       html += '<button type="button" class="face-card' + (on ? " on" : "") + '" data-spouse="' + s.id + '" role="radio" aria-checked="' + (on ? "true" : "false") + '" aria-label="' + s.name + ' · ' + s.label + '">' +
-        '<span class="fc-img"><img src="' + s.img + '" alt="' + s.name + '"></span>' +
+        '<span class="fc-img">' + sprSvg(s.img, "", s.name) + '</span>' +
         '<span class="fc-badge" aria-hidden="true">✓</span>' +
         '<span class="fc-label">' + s.name + '</span>' +
         '<span class="fc-desc">' + s.label + '</span>' +
@@ -7498,7 +7705,7 @@ window.PRESIDENT_DATA = (function () {
     if (stage) stage.setAttribute("data-who", b.who);
     var img = $("arrestPortraitImg");
     if (img) {
-      img.src = sp.img; img.alt = sp.name;
+      setSprite(img, sp.img, sp.name);
       if (img.parentNode) img.parentNode.setAttribute("data-mood", sp.mood);
     }
     var mood = $("arrestMood");
@@ -7835,7 +8042,7 @@ window.PRESIDENT_DATA = (function () {
     return {
       step: 1, beatIdx: 0,
       reason: reason || impeachmentReasonNow() || "public",
-      choiceKey: null, vote: null, court: null, outcome: null,
+      choiceKey: null, vote: null, court: null, outcome: null, trial: null,
       resume: { chapter: state.chapter, nextSceneId: hasNext ? list[idx + 1] : null, atEnd: !hasNext }
     };
   }
@@ -7952,12 +8159,13 @@ window.PRESIDENT_DATA = (function () {
       '<path d="M170 402 L220 402 L270 660 L120 660 Z" fill="#6a171c" opacity=".85"/>' +
       '</svg>';
   }
-  var IMP_SVG = { plaza: null, assembly: null, court: null };
+  var IMP_SVG = { plaza: null, assembly: null, court: null, trial: null };
   function impSvgFor(kind) {
     if (!IMP_SVG[kind]) {
       if (kind === "plaza") IMP_SVG.plaza = impPlazaSvg();
       else if (kind === "assembly") IMP_SVG.assembly = impAssemblySvg();
       else if (kind === "court") IMP_SVG.court = impCourtSvg();
+      else if (kind === "trial") IMP_SVG.trial = trialCourtSvg();
     }
     return IMP_SVG[kind] || "";
   }
@@ -7974,11 +8182,310 @@ window.PRESIDENT_DATA = (function () {
     }
   }
 
+
+  /* ======================================================================
+     v23 — 파면 후 형사 법정 (한빛 중앙지방법원 형사대법정 · 3컷 · 추가 파일 0)
+     · 헌법 제65조 제4항: 파면 뒤에도 민사·형사 책임은 면제되지 않는다
+     · 1컷 공소사실 낭독 → 2컷 최후 변론 4지선다(보기칸 힌트 0개) → 3컷 1심 선고(무죄/집행유예/실형)
+     ====================================================================== */
+  var TRIAL_CHOICES = [
+    { key: "admit", no: "가", say: "국민께 송구합니다. 제 책임 일부를 인정하고 법의 심판을 겸허히 받겠습니다.", tag: "책임 인정 · 송구" },
+    { key: "principle", no: "나", say: "제 판단은 헌법과 국익에 따른 것이었습니다. 법적 원칙을 차분히 소명하겠습니다.", tag: "원칙 소명 · 무죄 주장" },
+    { key: "blame", no: "다", say: "그 결정은 실무 참모와 부처의 독자적 판단이었습니다. 저는 선을 긋겠습니다.", tag: "책임 회피 · 선 긋기" },
+    { key: "procedure", no: "라", say: "수사와 기소 과정에 절차적 위법이 있습니다. 이를 정면으로 다투겠습니다.", tag: "절차 위법 주장" }
+  ];
+  function trialChoiceByKey(key) {
+    for (var i = 0; i < TRIAL_CHOICES.length; i++) if (TRIAL_CHOICES[i].key === key) return TRIAL_CHOICES[i];
+    return null;
+  }
+  function trialCharges() {
+    var im = state.impeach || {};
+    var r = im.reason || "public";
+    var f = state.flags || {}, t = state.tags || {};
+    var list = [];
+    if (r === "scandal") list.push({ no: "공소사실 1", title: "직권남용 · 불법 압력", body: "탄핵 사유로 확인된 의혹·부메랑 행위가 형법상 직권남용권리행사방해에 해당한다는 혐의" });
+    else list.push({ no: "공소사실 1", title: "직권남용권리행사방해", body: "국민의 신뢰를 저버리고 직무 권한을 남용해 국정을 운영했다는 혐의" });
+    if (f.ruthless === "yes" || Number(t.ruthless) > 0) list.push({ no: "공소사실 " + (list.length + 1), title: "과잉진압 · 공무집행방해 교사", body: "현장 질서 유지 과정에서 과도한 공권력 행사를 지시했다는 혐의" });
+    if (f.cover_up === "yes" || Number(t.cover) > 0) list.push({ no: "공소사실 " + (list.length + 1), title: "증거 은폐 · 공무상 비밀 누설", body: "의혹을 덮기 위해 증거를 숨기거나 사실을 은폐했다는 혐의" });
+    if (f.leak === "yes" || Number(t.leak) > 0) list.push({ no: "공소사실 " + (list.length + 1), title: "허위 사실 유포", body: "역정보를 흘려 여론을 왜곡했다는 혐의" });
+    if (f.cabinetRushed === "yes") list.push({ no: "공소사실 " + (list.length + 1), title: "인사 절차 위반", body: "국회 청문 절차를 무시하고 강행 임명을 밀어붙였다는 혐의" });
+    if (list.length < 2) list.push({ no: "공소사실 2", title: "직무 유기", body: "대통령 직무 수행 과정의 중대한 과실을 물었다는 혐의" });
+    return list.slice(0, 4);
+  }
+  /* 1심 선고 산정 — 스캔들·과잉진압·헌재 인용 수·최후 변론 선택 종합
+     · 무죄: 원칙 소명(나) + 낮은 스캔들(<=2) + 과잉진압 없음 + 헌재 인용 7인 이하 → score <= -1
+     · 징역 2년 집행유예 3년: 중간 책임 (score -1 초과 ~ 2.5 미만)
+     · 징역 5년 실형(법정 구속): 높은 스캔들·회피·과잉진압 (score >= 2.5) */
+  function trialVerdictCalc(choiceOverride, ov) {
+    ov = ov || {};
+    var im = state.impeach || {};
+    var tr = im.trial || {};
+    var key = choiceOverride || tr.choiceKey || "admit";
+    var sc = (typeof ov.scandal === "number") ? ov.scandal : scandalCount().total;
+    var f = state.flags || {}, t = state.tags || {};
+    var ruth = (typeof ov.ruthless === "boolean") ? ov.ruthless : (f.ruthless === "yes" || Number(t.ruthless) > 0);
+    var up = (typeof ov.uphold === "number") ? ov.uphold : ((im.court && im.court.uphold) || 6);
+    var cover = (typeof ov.cover === "boolean") ? ov.cover : (f.cover_up === "yes" || Number(t.cover) > 0);
+    var leak = (typeof ov.leak === "boolean") ? ov.leak : (f.leak === "yes" || Number(t.leak) > 0);
+    var score = 0;
+    if (key === "principle") score -= 2;
+    else if (key === "admit") score -= 1.5;
+    else if (key === "blame") score += 1.5;
+    else if (key === "procedure") score += 2;
+    score += Math.max(0, sc - 2) * 1.5;
+    if (ruth) score += 2.5;
+    score += Math.max(0, up - 6) * 0.6;
+    if (cover) score += 0.8;
+    if (leak) score += 0.4;
+    score = Math.round(score * 100) / 100;
+    var verdict;
+    if (key === "principle" && score <= -1) verdict = "acquittal";
+    else if (score >= 2.5) verdict = "prison";
+    else verdict = "suspended";
+    return { verdict: verdict, score: score, scandal: sc, ruthless: !!ruth, uphold: up, cover: !!cover, leak: !!leak, choiceKey: key };
+  }
+  function trialVerdictText(v) {
+    if (v === "acquittal") return { big: "1심 선고 · 무죄", short: "무죄", sub: "법원은 공소사실에 대한 증명이 충분하지 않다고 판단했습니다. 피고인은 법정에서 석방됩니다.", tone: "gold" };
+    if (v === "prison") return { big: "1심 선고 · 징역 5년 · 실형", short: "징역 5년 실형 · 법정 구속", sub: "법원은 책임이 무겁고 반성이 부족하다고 보아 실형을 선고하고, 피고인을 법정 구속했습니다.", tone: "crimson" };
+    return { big: "1심 선고 · 징역 2년 · 집행유예 3년", short: "징역 2년 · 집행유예 3년", sub: "법원은 책임을 인정하되 국정 수행 경위에 참작할 사정이 있다며 형의 집행을 유예했습니다.", tone: "teal" };
+  }
+  function trialVerdictShort(v) {
+    if (v === "acquittal" || v === "suspended" || v === "prison") return trialVerdictText(v).short;
+    return "";
+  }
+  /* 한빛 중앙지방법원 대법정 — 인라인 SVG 무대 (높은 원목 법대 · 재판장 실루엣 · 검찰/변호인 테이블 · 방청석 · 피고인석) */
+  function trialCourtSvg() {
+    var panels = "", i;
+    for (i = 0; i < 10; i++) panels += '<rect x="' + (i * 43 + 4) + '" y="128" width="3" height="206" fill="#2a150c" opacity=".55"/>';
+    var gallery = "";
+    for (i = 0; i < 9; i++) {
+      gallery += '<g fill="#0b0604" opacity=".82"><circle cx="' + (26 + i * 43) + '" cy="' + (536 + (i % 2) * 3) + '" r="10"/>' +
+        '<path d="M' + (12 + i * 43) + ' 572 c0-18 6-30 14-30 s14 12 14 30z"/></g>';
+    }
+    return '<svg viewBox="0 0 390 660" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+      '<defs>' +
+        '<linearGradient id="trWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1710"/><stop offset=".55" stop-color="#3d2416"/><stop offset="1" stop-color="#140b07"/></linearGradient>' +
+        '<linearGradient id="trWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4a26"/><stop offset="1" stop-color="#4a2a14"/></linearGradient>' +
+        '<linearGradient id="trGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6de96"/><stop offset="1" stop-color="#a9832f"/></linearGradient>' +
+        '<radialGradient id="trSpot" cx="50%" cy="18%" r="62%"><stop offset="0" stop-color="#ffe2a6" stop-opacity=".34"/><stop offset="1" stop-color="#ffe2a6" stop-opacity="0"/></radialGradient>' +
+      '</defs>' +
+      '<rect width="390" height="660" fill="url(#trWall)"/>' +
+      '<g>' + panels + '</g>' +
+      '<rect width="390" height="660" fill="url(#trSpot)"/>' +
+      /* 법원 휘장 */
+      '<g opacity=".9"><circle cx="195" cy="80" r="30" fill="none" stroke="url(#trGold)" stroke-width="2.6"/>' +
+      '<path d="M195 56v48M172 72h46" stroke="#f6de96" stroke-width="2.6" stroke-linecap="round"/>' +
+      '<circle cx="195" cy="80" r="11" fill="none" stroke="#f6de96" stroke-width="2"/>' +
+      '<path d="M177 96c3 8 7 9 10 9M213 96c-3 8-7 9-10 9" fill="none" stroke="#f6de96" stroke-width="2"/></g>' +
+      /* 재판장 의자 + 실루엣 */
+      '<g fill="#160b06"><rect x="148" y="96" width="94" height="144" rx="12"/><rect x="136" y="108" width="118" height="16" rx="6"/></g>' +
+      '<g fill="#090504" opacity=".96">' +
+        '<path d="M136 272V184q0-22 20-22h78q20 0 20 22v88z"/>' +
+        '<circle cx="195" cy="142" r="21"/>' +
+        '<path d="M166 130q29-24 58 0l-4-14q-25-15-50 0z"/>' +
+      '</g>' +
+      '<g><rect x="108" y="268" width="174" height="20" rx="4" fill="url(#trWood)" stroke="#c9a14a" stroke-opacity=".6"/>' +
+      '<rect x="122" y="288" width="146" height="82" fill="#2c190d"/>' +
+      '<path d="M122 370h146" stroke="#c9a14a" stroke-opacity=".5" stroke-width="2"/>' +
+      '<path d="M138 300h114M138 314h96M138 328h108M138 342h84" stroke="#7a5a32" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/></g>' +
+      /* 법봉 받침 + 법전 */
+      '<g><rect x="176" y="256" width="38" height="8" rx="2" fill="#d4a24c"/><rect x="189" y="246" width="12" height="12" rx="2" fill="#8a5a2c"/>' +
+      '<rect x="112" y="250" width="34" height="14" rx="2" fill="#6b3b2a" stroke="#c9a14a" stroke-opacity=".5"/><rect x="282" y="250" width="34" height="14" rx="2" fill="#6b3b2a" stroke="#c9a14a" stroke-opacity=".5"/></g>' +
+      /* 검찰석(왼쪽) · 변호인석(오른쪽) */
+      '<g fill="#3a2212" stroke="#c9a14a" stroke-opacity=".4"><rect x="6" y="422" width="138" height="16" rx="3"/><rect x="16" y="438" width="118" height="58"/></g>' +
+      '<g fill="#3a2212" stroke="#c9a14a" stroke-opacity=".4"><rect x="246" y="422" width="138" height="16" rx="3"/><rect x="256" y="438" width="118" height="58"/></g>' +
+      '<g fill="#e7c877" opacity=".8"><text x="75" y="414" text-anchor="middle" font-size="10" font-weight="800">검 찰</text><text x="315" y="414" text-anchor="middle" font-size="10" font-weight="800">변 호 인</text></g>' +
+      /* 방청석 */
+      '<g fill="#1c0f08"><rect x="0" y="508" width="390" height="16"/><rect x="0" y="592" width="390" height="20"/></g>' +
+      '<g>' + gallery + '</g>' +
+      /* 피고인석 */
+      '<g><rect x="146" y="470" width="98" height="52" rx="4" fill="#2a170d" stroke="#c9a14a" stroke-opacity=".6" stroke-width="1.6"/>' +
+      '<rect x="138" y="522" width="114" height="12" rx="3" fill="url(#trWood)" stroke="#c9a14a" stroke-opacity=".55"/>' +
+      '<text x="195" y="514" text-anchor="middle" fill="#d9b870" font-size="9.5" font-weight="800">피 고 인 석</text></g>' +
+      '<path d="M195 370 L390 660 L0 660 Z" fill="#ffd98a" opacity=".06"/>' +
+    '</svg>';
+  }
+  function trialTriggerGavel(instant) {
+    var g = $("trGavel");
+    if (!g) return;
+    g.classList.remove("strike");
+    void g.offsetWidth;
+    g.classList.add("strike");
+  }
+  function trialToneFor(v) { return trialVerdictText(v).tone; }
+  function renderTrial(instant, opts) {
+    var im = state.impeach;
+    var tr = im && im.trial;
+    if (!im || !tr || !tr.active) return;
+    var step = Math.max(1, Math.min(3, Number(tr.step) || 1));
+    tr.step = step;
+    var st = $("impStage");
+    if (st) {
+      st.setAttribute("data-cut", "trial");
+      st.setAttribute("data-trial-step", String(step));
+      st.setAttribute("data-reason", im.reason || "public");
+    }
+    var dots = document.querySelectorAll("#impDots i");
+    for (var d = 0; d < dots.length; d++) dots[d].classList.toggle("on", true);
+    $("impDialog").hidden = true;
+    $("impChoices").hidden = true;
+    $("impReact").hidden = true;
+    $("impVote").hidden = true;
+    $("impCourt").hidden = true;
+    $("impSub").hidden = false;
+    impStopAnim();
+    $("impTrial").hidden = false;
+    impTone(step === 3 ? trialToneFor(tr.verdict || "suspended") : "gold");
+    impSetBg("trial", instant);
+
+    var nick = state.nick || "전직 대통령";
+    var av = currentFace();
+    if ($("trDockPic")) $("trDockPic").innerHTML = sprSvg(av.img, "", nick + " 피고인");
+    if ($("trDockName")) $("trDockName").textContent = nick + " 전 대통령";
+
+    var chargeEl = $("trCharge"), lineEl = $("trLine"), chEl = $("trChoices"), reactEl = $("trReact"), verEl = $("trVerdict"), gavel = $("trGavel");
+    chargeEl.hidden = true; lineEl.hidden = true; chEl.hidden = true; reactEl.hidden = true; verEl.hidden = true;
+    chEl.innerHTML = ""; reactEl.innerHTML = "";
+    if (gavel) gavel.classList.remove("strike");
+    var next = $("impNext"), subEl = $("impSub"), chipEl = $("impChip"), tickEl = $("impTickerText"), kickEl = $("impKicker"), titleEl = $("impTitle");
+
+    if (step === 1) {
+      chipEl.textContent = "한빛 중앙지방법원 · 형사대법정";
+      tickEl.textContent = "한빛일보 속보 · 파면 뒤 형사 법정 · 한빛 중앙지법 대법정 · 공소사실 낭독 · ";
+      kickEl.textContent = "파면 뒤의 심판 · 형사 1심 공판";
+      titleEl.textContent = "법정에 선 전직 대통령";
+      subEl.textContent = "헌법 제65조 제4항 — 파면됐어도 민사·형사 책임은 면제되지 않습니다.";
+      $("trKicker").textContent = "제1컷 · 공판 출두";
+      $("trTitle").textContent = "공소사실을 낭독합니다";
+      var rows = "";
+      trialCharges().forEach(function (c) {
+        rows += '<div class="tr-crow"><span class="tr-cno">' + c.no + '</span><b>' + c.title + '</b><small>' + c.body + '</small></div>';
+      });
+      chargeEl.innerHTML = rows;
+      chargeEl.hidden = false;
+      lineEl.innerHTML = "“피고인 " + escHtml(nick) + " 전 대통령, 공소사실을 낭독합니다. 파면은 끝이 아니라 형사 책임의 시작입니다.”<small>한빛 중앙지검 특별공판팀</small>";
+      lineEl.hidden = false;
+      next.disabled = false;
+      next.textContent = "최후 변론 ▶";
+      return;
+    }
+    if (step === 2) {
+      chipEl.textContent = "한빛 중앙지방법원 · 최후 변론";
+      tickEl.textContent = "한빛일보 속보 · 최후 변론 · 피고인 최후 진술 · 한빛 중앙지법 대법정 · ";
+      kickEl.textContent = "제2컷 · 최후 변론";
+      titleEl.textContent = "최후 변론 — 마지막 한마디";
+      subEl.textContent = "기록과 이 변론만이 1심 선고의 기준이 됩니다.";
+      $("trKicker").textContent = "피고인 최후 변론";
+      $("trTitle").textContent = "재판부에 드리는 마지막 말";
+      var chosen = tr.choiceKey ? trialChoiceByKey(tr.choiceKey) : null;
+      if (!chosen) {
+        var h = "";
+        TRIAL_CHOICES.forEach(function (c, i) {
+          h += '<button type="button" class="choice vn-choice tr-choice" data-trial="' + c.key + '" style="--i:' + i + '">' +
+            '<span class="ch-no">' + c.no + '</span>' +
+            '<span class="ch-body"><span class="ch-say">“' + escHtml(c.say) + '”</span>' +
+            '<span class="ch-meta"><span class="ch-tag t-go">' + c.tag + '</span></span></span></button>';
+        });
+        chEl.innerHTML = h;
+        chEl.hidden = false;
+        var btns = chEl.querySelectorAll(".tr-choice");
+        for (var i = 0; i < btns.length; i++) btns[i].addEventListener("click", function () { trialChoose(this.getAttribute("data-trial")); });
+        next.disabled = true;
+        next.textContent = "변론을 기다립니다";
+      } else {
+        lineEl.innerHTML = "“" + escHtml(chosen.say) + "”<small>피고인 " + escHtml(nick) + " · 최후 변론</small>";
+        lineEl.hidden = false;
+        var reactTxt = chosen.key === "admit" ? "…피고인이 책임 일부를 인정하고 고개를 숙였습니다. 법정이 잠시 조용해졌습니다."
+          : chosen.key === "principle" ? "…피고인의 법적 소명을 기록했습니다. 재판부는 원칙에 따른 판단이었는지 살피겠습니다."
+          : chosen.key === "blame" ? "…참모와 부처에 책임을 미루는 태도에 재판부가 눈살을 찌푸렸습니다."
+          : "…절차적 위법 주장을 받아 적었습니다. 다만 반성 없는 태도로 읽힐 수 있습니다.";
+        reactEl.innerHTML = "<b>재판장</b>" + reactTxt + '<span class="tr-picked">피고인 변론 · ' + chosen.tag + '</span>';
+        reactEl.hidden = false;
+        next.disabled = false;
+        next.textContent = "1심 선고 ▶";
+      }
+      return;
+    }
+    /* step 3 — 1심 선고 */
+    if (tr.verdict !== "acquittal" && tr.verdict !== "suspended" && tr.verdict !== "prison") tr.verdict = trialVerdictCalc().verdict;
+    var vt = trialVerdictText(tr.verdict);
+    var calc = trialVerdictCalc();
+    chipEl.textContent = "한빛 중앙지방법원 · 1심 선고";
+    tickEl.textContent = "한빛일보 속보 · 한빛 중앙지법 1심 선고 · 법봉이 내려치다 · 형사대법정 · ";
+    kickEl.textContent = "제3컷 · 1심 선고";
+    titleEl.textContent = "법봉이 내려칩니다";
+    subEl.textContent = "한빛 중앙지방법원 형사합의부 — 파면 뒤의 형사 책임을 묻습니다.";
+    $("trKicker").textContent = "1심 판결 선고";
+    $("trTitle").textContent = "피고인에 대한 형을 선고합니다";
+    verEl.setAttribute("data-v", tr.verdict);
+    $("trVerdictBig").textContent = vt.big;
+    $("trVerdictSub").textContent = vt.sub;
+    var reasonTxt = (im.reason === "scandal") ? "스캔들·부메랑 누적" : "여론 40 미만";
+    var chosen3 = trialChoiceByKey(tr.choiceKey || "admit");
+    $("trBasis").innerHTML =
+      '<div class="tr-brow"><span>탄핵 사유</span><b>' + reasonTxt + '</b></div>' +
+      '<div class="tr-brow"><span>스캔들·부메랑 누적</span><b>' + calc.scandal + '회</b></div>' +
+      '<div class="tr-brow"><span>과잉진압 여부</span><b>' + (calc.ruthless ? "있음" : "없음") + '</b></div>' +
+      '<div class="tr-brow"><span>헌재 인용</span><b>' + calc.uphold + '인 / 9인</b></div>' +
+      '<div class="tr-brow"><span>최후 변론</span><b>' + (chosen3 ? chosen3.tag : "—") + '</b></div>';
+    verEl.hidden = false;
+    next.disabled = false;
+    next.textContent = "선고 결과 확인 · 엔딩으로 ▶";
+    impTone(vt.tone);
+    trialTriggerGavel(instant);
+    if (!instant && !state.restoring) {
+      try { Voice.cue(tr.verdict === "acquittal" ? "vote_win" : "council_seal"); } catch (e) {}
+      if (tr.verdict === "prison") sfxOminous(); else if (tr.verdict === "acquittal") sfxFanfare(); else sfxStamp();
+    }
+  }
+  function trialChoose(key) {
+    var im = state.impeach;
+    var tr = im && im.trial;
+    if (!tr || !tr.active || tr.step !== 2 || tr.choiceKey) return;
+    var c = trialChoiceByKey(key);
+    if (!c) return;
+    tr.choiceKey = key;
+    if (!state.flags) state.flags = {};
+    state.flags.trialChoice = key;
+    if (!Array.isArray(state.log)) state.log = [];
+    state.log.push({ scene: "trial_cut2", idx: key, label: c.say, flag: { trialChoice: key } });
+    if (key === "admit" || key === "principle") sfxDing(); else sfxBad();
+    try { Voice.speakChoice({ say: c.say, react: [] }, null); } catch (e) {}
+    renderImpeach(false);
+    if (!state.restoring) saveRun("impeach");
+  }
+  function trialNext() {
+    var im = state.impeach;
+    var tr = im && im.trial;
+    if (!tr || !tr.active) return;
+    if (tr.step === 1) {
+      tr.step = 2;
+      renderImpeach(false);
+      if (!state.restoring) saveRun("impeach");
+      return;
+    }
+    if (tr.step === 2) {
+      if (!tr.choiceKey) return;
+      tr.step = 3;
+      if (tr.verdict !== "acquittal" && tr.verdict !== "suspended" && tr.verdict !== "prison") tr.verdict = trialVerdictCalc().verdict;
+      renderImpeach(false);
+      if (!state.restoring) saveRun("impeach");
+      return;
+    }
+    if (tr.step === 3) {
+      if (tr.verdict !== "acquittal" && tr.verdict !== "suspended" && tr.verdict !== "prison") tr.verdict = trialVerdictCalc().verdict;
+      if (!state.restoring) saveRun("impeach");
+      finishImpeachEnding();
+    }
+  }
+
   /* ---------- 컷별 렌더 ---------- */
   function renderImpeach(instant, opts) {
     opts = opts || {};
     var im = state.impeach;
     if (!im) return;
+    if (im.trial && im.trial.active) { renderTrial(instant, opts); return; }
+    if ($("impTrial")) $("impTrial").hidden = true;
     var cut = Math.max(1, Math.min(4, Number(im.step) || 1));
     im.step = cut;
     var st = $("impStage");
@@ -8009,7 +8516,7 @@ window.PRESIDENT_DATA = (function () {
       im.beatIdx = bi;
       var b = beats[bi];
       var sp = impSpeaker(b.who);
-      $("impPortraitImg").src = sp.img; $("impPortraitImg").alt = sp.name;
+      setSprite($("impPortraitImg"), sp.img, sp.name);
       $("impWhoName").textContent = sp.name;
       $("impWhoRole").textContent = sp.role;
       $("impLine").textContent = loc(b.text);
@@ -8276,7 +8783,7 @@ window.PRESIDENT_DATA = (function () {
     $("impCourtSub").textContent = court.upheld ? (c4.upheldSub || "") : (c4.dismissedSub || "");
     var next = $("impNext");
     next.disabled = false;
-    next.textContent = court.upheld ? "퇴임식 ▶" : "직무 복귀 ▶";
+    next.textContent = court.upheld ? "법정으로 이동 ▶" : "직무 복귀 ▶";
     impTone(court.upheld ? "crimson" : "gold");
     impFinishOrder(court, instant);
     if (!instant && !state.restoring) {
@@ -8296,6 +8803,7 @@ window.PRESIDENT_DATA = (function () {
     if (!im || state.view !== "impeach") return;
     if (impAnim.on) { impSkipAnim(); return; }
     sfxClick();
+    if (im.trial && im.trial.active) { trialNext(); return; }
     if (im.step === 1) {
       var beats = impBeats();
       if (im.beatIdx < beats.length - 1) {
@@ -8336,8 +8844,9 @@ window.PRESIDENT_DATA = (function () {
       if (!im.court) return;
       if (im.court.upheld) {
         im.outcome = "upheld";
+        if (!im.trial) im.trial = { active: true, step: 1, beatIdx: 0, choiceKey: null, verdict: null };
         if (!state.restoring) saveRun("impeach");
-        finishImpeachEnding();
+        renderImpeach(false);
       } else {
         im.outcome = "dismissed";
         if (!state.flags) state.flags = {};
@@ -8372,6 +8881,11 @@ window.PRESIDENT_DATA = (function () {
     res.endingName = endObj.name || "헌정의 시험대";
     res.endingIcon = endObj.icon || "🏛️";
     res.endingDesc = endObj.desc || "";
+    var trEnd = (state.impeach && state.impeach.trial) || null;
+    if (trEnd && (trEnd.verdict === "acquittal" || trEnd.verdict === "suspended" || trEnd.verdict === "prison")) {
+      res.trialVerdict = trEnd.verdict;
+      res.trialVerdictLabel = trialVerdictShort(trEnd.verdict);
+    }
     if (res.total > save.bestScore) { save.bestScore = res.total; save.bestGrade = res.grade; }
     else if (GRADE_RANK[res.grade] > (GRADE_RANK[save.bestGrade] || 0)) { save.bestGrade = res.grade; }
     save.plays = (Number(save.plays) || 0) + 1;
@@ -8620,25 +9134,25 @@ window.PRESIDENT_DATA = (function () {
     var oath = $("cerOathText");
     if (oath) oath.textContent = "“" + oathStr + "”";
     /* 취임식 연단 중앙 — 선택한 대통령 얼굴 */
-    if ($("cerLeaderImg")) { $("cerLeaderImg").src = av.img; $("cerLeaderImg").alt = state.nick + " 대통령"; }
+    setSprite($("cerLeaderImg"), av.img, state.nick + " 대통령");
     if ($("cerLeaderName")) $("cerLeaderName").textContent = state.nick + " 대통령";
     /* 우측 배우자 초상·이름 — 영부인(아내) 또는 대통령 부군(남편) */
-    if ($("cerLadyImg")) { $("cerLadyImg").src = sp.img; $("cerLadyImg").alt = sp.roleShort + " " + sp.name; }
+    setSprite($("cerLadyImg"), sp.img, sp.roleShort + " " + sp.name);
     if ($("cerLadyName")) $("cerLadyName").textContent = sp.roleShort + " " + sp.name;
     var whispers = (sp.inaugWhispers && sp.inaugWhispers.length) ? sp.inaugWhispers : [(D.FIRST_LADY && (D.FIRST_LADY.inaugWhisper || D.FIRST_LADY.inaugLine)) || ""];
     var whisperStr = String(whispers[Math.abs(Number(state.inaugWhisperIdx) || 0) % whispers.length] || "");
     var lady = $("cerLadyLine");
     if (lady) lady.textContent = loc(whisperStr);
-    if ($("cerLadyAvatar")) $("cerLadyAvatar").src = sp.img;
+    setSprite($("cerLadyAvatar"), sp.img, sp.name);
     if ($("cerLadyBubbleName")) $("cerLadyBubbleName").textContent = sp.name;
     if ($("cerLadyBubbleRole")) $("cerLadyBubbleRole").textContent = sp.roleShort;
     renderCerChoices();
     if ($("npName")) $("npName").textContent = state.nick;
     if ($("inaugParty")) $("inaugParty").textContent = (state.party && D.PARTIES[state.party]) ? D.PARTIES[state.party].name : "";
     /* Step 3 공식 투샷 — 대통령 + 배우자 */
-    if ($("presPortraitInaug")) { $("presPortraitInaug").src = av.img; $("presPortraitInaug").alt = "대통령 " + state.nick; }
+    setSprite($("presPortraitInaug"), av.img, "대통령 " + state.nick);
     if ($("presNameInaug")) $("presNameInaug").textContent = state.nick;
-    if ($("flPortraitInaug")) { $("flPortraitInaug").src = sp.img; $("flPortraitInaug").alt = sp.roleShort + " " + sp.name; }
+    setSprite($("flPortraitInaug"), sp.img, sp.roleShort + " " + sp.name);
     if ($("flRoleInaug")) $("flRoleInaug").textContent = sp.roleShort;
     if ($("flNameInaug")) $("flNameInaug").textContent = sp.name;
     if ($("cerRecordTurnout")) $("cerRecordTurnout").textContent = TURNOUT_FINAL.toFixed(1) + "%";
@@ -8816,12 +9330,12 @@ window.PRESIDENT_DATA = (function () {
       frame.innerHTML = "";
     } else if (who === "me") {
       /* 대통령 본인 화자 — 선택한 대통령 실사 포트레이트를 메인 무대로 (표정 4종 연출 동일) */
-      if (changed || !frame.querySelector("img.vn-pres-photo")) {
-        frame.innerHTML = '<img class="vn-photo vn-pres-photo" src="' + img + '" alt="' + state.nick + ' 대통령 초상">';
+      if (changed || !frame.querySelector("svg.vn-pres-photo")) {
+        frame.innerHTML = sprSvg(img, "vn-photo vn-pres-photo", state.nick + " 대통령 초상");
       }
     } else if (img) {
-      if (changed || !frame.querySelector("img")) {
-        frame.innerHTML = '<img class="vn-photo" src="' + img + '" alt="' + sp.name + ' 초상">';
+      if (changed || !frame.querySelector("svg.spr")) {
+        frame.innerHTML = sprSvg(img, "vn-photo", sp.name + " 초상");
       }
     }
     /* v8 — 감정·표정 배지 문구 제거(표정 연출 조명만 data-mood 로 유지) */
@@ -8948,6 +9462,46 @@ window.PRESIDENT_DATA = (function () {
   }
 
   /* ======================================================================
+     v23 — 오프라인 스프라이트 시트 초상 렌더 헬퍼
+     · img 값은 SPRITE_MAP 키(예: "pres_1", "spouse_f6", "npc_chief")
+     · <svg class="spr" viewBox="col*w row*h w h"> 안에 시트 전체 <image>를 깔아
+       셀 영역만 정확히 잘라 보여 준다 (xMidYMin slice = 찌그러짐 0 · 위쪽 얼굴 우선)
+     · shell.html 의 <svg id="..."> 자리표시자는 setSprite(el, key, alt)로 채운다
+     ====================================================================== */
+  function spriteMeta(key) {
+    var map = (typeof window !== "undefined" && window.SPRITE_MAP) || (D && D.SPRITE_MAP) || null;
+    return (map && key && map[key]) || null;
+  }
+  function sprViewBox(m) {
+    return (m.col * m.w) + " " + (m.row * m.h) + " " + m.w + " " + m.h;
+  }
+  function sprFill(m) {
+    return '<image href="' + m.sheet + '" x="0" y="0" width="' + (m.cols * m.w) + '" height="' + (m.rows * m.h) + '"/>';
+  }
+  function sprSvg(key, cls, alt) {
+    var m = spriteMeta(key);
+    if (!m) return "";
+    return '<svg class="spr' + (cls ? " " + cls : "") + '" viewBox="' + sprViewBox(m) + '" preserveAspectRatio="xMidYMin slice" role="img" aria-label="' + escHtml(alt || "") + '" data-spr="' + escHtml(key) + '">' + sprFill(m) + '</svg>';
+  }
+  function setSprite(el, key, alt) {
+    if (!el) return;
+    var m = spriteMeta(key);
+    if (!m) { el.innerHTML = ""; el.removeAttribute("data-spr"); return; }
+    el.setAttribute("viewBox", sprViewBox(m));
+    el.setAttribute("preserveAspectRatio", "xMidYMin slice");
+    el.setAttribute("data-spr", key);
+    el.setAttribute("aria-label", alt || "");
+    var im = el.querySelector("image");
+    if (!im) el.innerHTML = sprFill(m);
+    else {
+      im.setAttribute("href", m.sheet);
+      im.setAttribute("x", "0"); im.setAttribute("y", "0");
+      im.setAttribute("width", String(m.cols * m.w));
+      im.setAttribute("height", String(m.rows * m.h));
+    }
+  }
+
+  /* ======================================================================
      v9 — 거리 선거유세 (view-rally · runPhase "rally")
      ====================================================================== */
   var rallyCutTimer = 0;
@@ -8965,7 +9519,7 @@ window.PRESIDENT_DATA = (function () {
     state.runPhase = "rally";
     var av = currentFace();
     var pk = (state.party && D.PARTIES[state.party]) || null;
-    if ($("rallyFace")) { $("rallyFace").src = av.img; $("rallyFace").alt = (state.nick || "후보") + " 후보"; }
+    setSprite($("rallyFace"), av.img, (state.nick || "후보") + " 후보");
     if ($("rallyName")) $("rallyName").textContent = state.nick || "후보";
     if ($("rallyParty")) $("rallyParty").textContent = pk ? pk.name : "";
     if ($("raBannerParty")) $("raBannerParty").textContent = pk ? pk.name : "한빛";
@@ -9247,7 +9801,7 @@ window.PRESIDENT_DATA = (function () {
     var a = debateCand("a"), me = debateCand("me"), b = debateCand("b");
     var htmlPod = function (side, c, extra) {
       return '<div class="debate-pod pod-' + side + (extra || "") + '">' +
-        '<div class="pod-screen"><img src="' + c.img + '" alt="' + escHtml(c.name) + '"></div>' +
+        '<div class="pod-screen">' + sprSvg(c.img, "", c.name) + '</div>' +
         '<b class="pod-name">' + escHtml(c.name) + '</b><span class="pod-role">' + escHtml(c.role) + '</span></div>';
     };
     if ($("debatePodiums")) {
@@ -9287,7 +9841,7 @@ window.PRESIDENT_DATA = (function () {
     var topic = debateTopicById((state.debateTopics || [])[state.debateRound || 0]); if (!topic) return;
     var asker = topic.ask === 1 ? debateCand("b") : debateCand("a");
     if ($("debateAskName")) $("debateAskName").textContent = asker.name + " · " + asker.role;
-    if ($("debateAskImg")) { $("debateAskImg").src = asker.img; $("debateAskImg").alt = asker.name; }
+    setSprite($("debateAskImg"), asker.img, asker.name);
     if ($("debateTopicTag")) $("debateTopicTag").textContent = topic.tag;
     if ($("debateQuestion")) $("debateQuestion").textContent = "“" + topic.question + "”";
     var box = $("debateChoices"); if (!box) return;
@@ -9306,10 +9860,10 @@ window.PRESIDENT_DATA = (function () {
     var idx = Number(state.debateChoices[state.debateRound || 0]);
     var o = (topic.options || [])[idx] || (topic.options || [])[0]; if (!o) return;
     var box = $("debateReactLines"); if (box) {
-      var html = '<div class="debate-react-row me"><span class="dr-pic"><img src="' + currentFace().img + '" alt=""></span><span class="dr-body"><b>' + escHtml(state.nick || "후보") + '</b><span>' + escHtml(o.say) + '</span></span></div>';
+      var html = '<div class="debate-react-row me"><span class="dr-pic">' + sprSvg(currentFace().img, "", "") + '</span><span class="dr-body"><b>' + escHtml(state.nick || "후보") + '</b><span>' + escHtml(o.say) + '</span></span></div>';
       (o.react || []).forEach(function (r) {
         var c = debateCand(r.who === "b" ? "b" : "a");
-        html += '<div class="debate-react-row" data-mood="' + (r.mood || "neutral") + '"><span class="dr-pic"><img src="' + c.img + '" alt=""></span><span class="dr-body"><b>' + escHtml(c.name) + '</b><span>' + escHtml(r.text) + '</span></span></div>';
+        html += '<div class="debate-react-row" data-mood="' + (r.mood || "neutral") + '"><span class="dr-pic">' + sprSvg(c.img, "", c.name) + '</span><span class="dr-body"><b>' + escHtml(c.name) + '</b><span>' + escHtml(r.text) + '</span></span></div>';
       });
       box.innerHTML = html;
     }
@@ -9452,7 +10006,7 @@ window.PRESIDENT_DATA = (function () {
     var sp = currentSpouse();
     var G = D.GUESTBOOK || {};
     if ($("gbSub")) $("gbSub").textContent = G.sub || "헌화와 묵념을 마쳤습니다. 이제 방명록에 첫 다짐과 서명을 남겨 주세요.";
-    if ($("gbSpouseImg")) { $("gbSpouseImg").src = sp.img; $("gbSpouseImg").alt = sp.roleShort + " " + sp.name; }
+    setSprite($("gbSpouseImg"), sp.img, sp.roleShort + " " + sp.name);
     if ($("gbSpouseName")) $("gbSpouseName").textContent = sp.name;
     if ($("gbSpouseRole")) $("gbSpouseRole").textContent = sp.roleShort;
     if ($("gbSpouseLine")) $("gbSpouseLine").textContent = "“" + (sp.guestbookLine || "첫 다짐을 방명록에 남겨요.") + "”";
@@ -9641,9 +10195,9 @@ window.PRESIDENT_DATA = (function () {
      ====================================================================== */
   var CB_D = D.CABINET;
   var CC_D = D.COUNCIL;
-  var CB_EXTRA_IMGS = ["portraits/chief.jpg", "portraits/econ.jpg", "portraits/opposition.jpg", "portraits/security.jpg", "portraits/citizen.jpg", "portraits/reporter.jpg"];
-  var CB_HAND_PICS = ["portraits/opposition.jpg", "portraits/reporter.jpg", "portraits/citizen.jpg", "portraits/chief.jpg"];
-  var CB_ASKER_PICS = { "한서린": "portraits/reporter.jpg", "표재민": "portraits/opposition.jpg", "윤소하": "portraits/citizen.jpg", "김단아": "portraits/reporter.jpg", "오현석": "portraits/security.jpg", "배수경": "portraits/citizen.jpg", "임강수": "portraits/opposition.jpg", "정의찬": "portraits/security.jpg" };
+  var CB_EXTRA_IMGS = ["npc_chief", "npc_econ", "npc_opposition", "npc_security", "npc_citizen", "npc_reporter"];
+  var CB_HAND_PICS = ["npc_opposition", "npc_reporter", "npc_citizen", "npc_chief"];
+  var CB_ASKER_PICS = { "한서린": "npc_reporter", "표재민": "npc_opposition", "윤소하": "npc_citizen", "김단아": "npc_reporter", "오현석": "npc_security", "배수경": "npc_citizen", "임강수": "npc_opposition", "정의찬": "npc_security" };
   var CB_VOTE_TBL = { defend: [12, 14, 0], outreach: [20, 22, 12], open: [24, 26, 22], appeal: [18, 20, 8] };
   var cbUi = { pmPick: null, pmDocs: {}, pickMk: null, pickDocs: {} };
   var cbVoteTimer = 0;
@@ -9690,7 +10244,7 @@ window.PRESIDENT_DATA = (function () {
     return null;
   }
   /* 31장 기존 웹툰 포트레이트 자동 매핑 (새 이미지 0개 · 플레이어 얼굴·배우자는 제외 · 이름 성별에 맞춤) */
-  var CB_EXTRA_GENDER = { "portraits/chief.jpg": "m", "portraits/econ.jpg": "f", "portraits/opposition.jpg": "m", "portraits/security.jpg": "m", "portraits/citizen.jpg": "f", "portraits/reporter.jpg": "f", "portraits/firstlady.jpg": "f" };
+  var CB_EXTRA_GENDER = { "npc_chief": "m", "npc_econ": "f", "npc_opposition": "m", "npc_security": "m", "npc_citizen": "f", "npc_reporter": "f", "spouse_f1": "f" };
   function cbImgPool(g) {
     var excl = {};
     var av = currentFace(); if (av) excl[av.img] = 1;
@@ -9804,7 +10358,7 @@ window.PRESIDENT_DATA = (function () {
       var on = (cbUi.pmPick === id) || (cb.pmPick === id && cb.stage === "pm_pick");
       var open = !!cbUi.pmDocs[id];
       html += '<div class="cb-cand' + (on ? " on" : "") + '" data-pm="' + id + '" role="button" tabindex="0" aria-pressed="' + (on ? "true" : "false") + '">' +
-        '<span class="cbc-pic"><img src="' + cbFace(0, i, c.g) + '" alt="' + escHtml(c.name) + ' 후보"></span>' +
+        '<span class="cbc-pic">' + sprSvg(cbFace(0, i, c.g), "", c.name + " 후보") + '</span>' +
         '<span class="cbc-body">' +
           '<span class="cbc-top"><span class="cbc-name">' + escHtml(c.name) + '</span><span class="cbc-age">국무총리 후보</span></span>' +
           '<span class="cbc-strength">' + escHtml(c.strength) + '</span>' +
@@ -9832,7 +10386,7 @@ window.PRESIDENT_DATA = (function () {
     var cb = state.cabinet;
     var c = cbPmById(cb.pmPick); if (!c) return;
     var picked = $("cbPmPicked");
-    if (picked) picked.innerHTML = '<img src="' + cbFace(0, cbPmIndex(c.id), c.g) + '" alt=""><span class="cbp-txt"><b>' + escHtml(c.name) + '</b><span class="cbp-role">국무총리 후보 · ' + escHtml(c.strength) + '</span>' + (cbDocsHtml(c, true)) + '</span>';
+    if (picked) picked.innerHTML = sprSvg(cbFace(0, cbPmIndex(c.id), c.g), "", c.name) + '<span class="cbp-txt"><b>' + escHtml(c.name) + '</b><span class="cbp-role">국무총리 후보 · ' + escHtml(c.strength) + '</span>' + (cbDocsHtml(c, true)) + '</span>';
     var box = $("cbPmAtts"); if (!box) return;
     var letters = ["가", "나", "다", "라"];
     var attTag = ["t-go", "t-neu", "t-win", "t-rv"];
@@ -9986,7 +10540,7 @@ window.PRESIDENT_DATA = (function () {
       var on = cbUi.pmPick === id;
       var open = !!cbUi.pmDocs[id];
       html += '<div class="cb-cand' + (on ? " on" : "") + '" data-repm="' + id + '" role="button" tabindex="0" aria-pressed="' + (on ? "true" : "false") + '">' +
-        '<span class="cbc-pic"><img src="' + cbFace(0, i, c.g) + '" alt="' + escHtml(c.name) + ' 후보"></span>' +
+        '<span class="cbc-pic">' + sprSvg(cbFace(0, i, c.g), "", c.name + " 후보") + '</span>' +
         '<span class="cbc-body">' +
           '<span class="cbc-top"><span class="cbc-name">' + escHtml(c.name) + '</span><span class="cbc-age">' + (id === "pmr" ? "클린 예비 후보" : "국무총리 후보") + '</span></span>' +
           '<span class="cbc-strength">' + escHtml(c.strength) + '</span>' +
@@ -10026,7 +10580,7 @@ window.PRESIDENT_DATA = (function () {
         '<span class="cbc-head"><span class="cbc-ic">' + m.icon + '</span><span class="cbc-ministry">' + escHtml(m.short) + '</span></span>' +
         '<span class="cbc-role">' + escHtml(m.name) + '</span>';
       if (c) {
-        html += '<span class="cbc-pick"><img src="' + (st.img || cbFace(mi + 1, st.candIdx, c.g)) + '" alt="">' +
+        html += '<span class="cbc-pick">' + sprSvg((st.img || cbFace(mi + 1, st.candIdx, c.g)), "", c.name) + 
           '<b>' + escHtml(c.name) + '</b>' +
           '<span class="cbc-st ' + lvl + '">' + cbLevelLabel(lvl) + '</span></span>' +
           '<span class="cbc-line">' + escHtml(c.strength) + '</span>';
@@ -10060,7 +10614,7 @@ window.PRESIDENT_DATA = (function () {
     m.cands.forEach(function (c, i) {
       var lvl = cbLevel(c); var open = !!cbUi.pickDocs[c.id]; var on = cur === c.id;
       html += '<div class="cb-opt' + (on ? " on" : "") + '" data-opt="' + c.id + '">' +
-        '<div class="cb-opt-top"><span class="cb-opt-pic"><img src="' + cbFace(mi + 1, i, c.g) + '" alt="' + escHtml(c.name) + '"></span>' +
+        '<div class="cb-opt-top"><span class="cb-opt-pic">' + sprSvg(cbFace(mi + 1, i, c.g), "", c.name) + '</span>' +
         '<span class="cb-opt-body"><b>' + escHtml(c.name) + '</b>' +
         '<span class="cb-opt-strength">' + escHtml(c.strength) + '</span>' +
         '<span><span class="cb-risk ' + lvl + '">' + escHtml(lvl === "clean" ? "흠결 없음" : c.riskTag) + '</span></span></span></div>' +
@@ -10174,11 +10728,11 @@ window.PRESIDENT_DATA = (function () {
     if (!card || !dec) return;
     card.innerHTML =
       '<div class="cb-fc-head">🏛️ 국회 상임위 청문회 <span class="cb-focus-prog">' + (cb.focusIdx + 1) + ' / ' + cb.focus.length + '</span><b>' + escHtml(m.name) + '</b></div>' +
-      '<div class="cb-fc-cand"><img src="' + st.img + '" alt="' + escHtml(c.name) + '">' +
+      '<div class="cb-fc-cand">' + sprSvg(st.img, "", c.name) +
         '<span class="cbfc-txt"><b>' + escHtml(c.name) + '</b><span>' + escHtml(c.strength) + '</span>' +
         '<span class="cb-risk ' + lvl + '">' + escHtml(c.riskTag || "흠결 없음") + '</span>' +
         cbDocsHtml(c, false) + '</span></div>' +
-      '<div class="cb-fc-q"><span class="q-pic"><img src="' + (CB_ASKER_PICS[c.asker] || CB_HAND_PICS[cb.focusIdx % CB_HAND_PICS.length]) + '" alt=""></span>' +
+      '<div class="cb-fc-q"><span class="q-pic">' + sprSvg(CB_ASKER_PICS[c.asker] || CB_HAND_PICS[cb.focusIdx % CB_HAND_PICS.length], "", c.asker || "") + '</span>' +
         '<span class="q-body"><span class="q-who">' + escHtml(c.asker || "한서린 의원") + ' · ' + escHtml(c.askerRole || "한빛개혁당") + '</span>' +
         '<p>“' + escHtml(c.q || "") + '”</p></span></div>' +
       '<div class="cb-fc-report ' + (b ? b.kind : "hold") + '"><b>청문 경과보고서</b><span>' + escHtml(b ? b.report : "") + '</span></div>';
@@ -10292,7 +10846,7 @@ window.PRESIDENT_DATA = (function () {
     var list = $("cbDoneList"); if (!list) return;
     var html = "";
     members.forEach(function (mm) {
-      html += '<div class="cb-drow"><img src="' + mm.img + '" alt="">' +
+      html += '<div class="cb-drow">' + sprSvg(mm.img, "", mm.name) +
         '<span class="cdr-title">' + escHtml(mm.title) + '</span>' +
         '<span class="cdr-name">' + escHtml(mm.name) + '</span>' +
         '<span class="cdr-m ' + cbMethodClass(mm.method) + '">' + escHtml(mm.method) + '</span></div>';
@@ -10458,7 +11012,7 @@ window.PRESIDENT_DATA = (function () {
       seats.forEach(function (s, i) {
         var pos = CC_SEAT_POS[i];
         sh += '<div class="cc-seat ' + pos.cls + '" style="left:' + pos.left + ';top:' + pos.top + '">' +
-          '<span class="ccs-pic"><img src="' + s.img + '" alt="' + escHtml(s.name) + '"></span>' +
+          '<span class="ccs-pic">' + sprSvg(s.img, "", s.name) + '</span>' +
           '<span class="ccs-tag"><span class="ccs-role">' + escHtml(s.key === "me" ? "대통령" : s.roleShort) + '</span>' +
           '<span class="ccs-name">' + escHtml(s.name) + '</span>' +
           (s.method === "강행" ? '<span class="ccs-m">강행 임명</span>' : "") + '</span></div>';
@@ -10478,7 +11032,7 @@ window.PRESIDENT_DATA = (function () {
         var members = cbAllMembers();
         var rh = "";
         members.forEach(function (mm, i) {
-          rh += '<div class="cc-rrow"><span class="ccr-no">' + (i + 1) + '</span><img src="' + mm.img + '" alt="">' +
+          rh += '<div class="cc-rrow"><span class="ccr-no">' + (i + 1) + '</span>' + sprSvg(mm.img, "", mm.name) +
             '<span class="ccr-title">' + escHtml(mm.title) + '</span>' +
             '<span class="ccr-name">' + escHtml(mm.name) + '</span>' +
             '<span class="ccr-m ' + cbMethodClass(mm.method) + '">' + escHtml(mm.method) + '</span></div>';
@@ -10503,11 +11057,11 @@ window.PRESIDENT_DATA = (function () {
           if (!rushUsed && ag.rushLine) { line = line + " " + ag.rushLine; rushUsed = true; }
           else { var q = (CB_D.rushQuips || [])[cbMinIndex(sp.mk) % Math.max(1, (CB_D.rushQuips || []).length)] || ""; line = line + " " + q; }
         }
-        dh += '<div class="cc-line"><img src="' + info.img + '" alt="' + escHtml(info.name) + '">' +
+        dh += '<div class="cc-line">' + sprSvg(info.img, "", info.name) +
           '<span class="ccl-body"><span class="ccl-who">' + escHtml(info.short) + ' ' + escHtml(info.name) + (rush ? '<em>강행 임명</em>' : "") + '</span>' +
           '<p>' + escHtml(line) + '</p></span></div>';
       });
-      if (rushUsed) dh += '<div class="cc-line"><img src="' + currentFace().img + '" alt=""><span class="ccl-body"><span class="ccl-who">대통령 ' + escHtml(state.nick) + '</span><p>강행으로 앉힌 장관이 자기 부처 몫부터 챙기려 하네. 다들 메모해 둬.</p></span></div>';
+      if (rushUsed) dh += '<div class="cc-line">' + sprSvg(currentFace().img, "", state.nick) + '<span class="ccl-body"><span class="ccl-who">대통령 ' + escHtml(state.nick) + '</span><p>강행으로 앉힌 장관이 자기 부처 몫부터 챙기려 하네. 다들 메모해 둬.</p></span></div>';
       debate.innerHTML = dh;
     }
     var choices = $("ccChoices"), result = $("ccResult");
@@ -11103,6 +11657,11 @@ window.PRESIDENT_DATA = (function () {
     var av = currentFace();
     var isArrest = res.endingId === "arrest";
     var isImpeach = res.endingId === "impeach";
+    var trNow = (isImpeach && state.impeach && state.impeach.trial) ? state.impeach.trial : null;
+    var trEndVerdict = (trNow && (trNow.verdict === "acquittal" || trNow.verdict === "suspended" || trNow.verdict === "prison")) ? trNow.verdict : (res.trialVerdict || null);
+    var trEndLine = trEndVerdict
+      ? '<div class="rs-line-row" data-mood="serious"><b>한빛 중앙지방법원</b><span>파면 뒤 형사 법정 — 1심 선고: ' + trialVerdictShort(trEndVerdict) + '. 파면됐어도 책임은 면제되지 않습니다.</span></div>'
+      : '';
     var rb = retireLadyBeats();
     var retireHtml = "";
     rb.forEach(function (b) {
@@ -11114,12 +11673,13 @@ window.PRESIDENT_DATA = (function () {
           '<div class="rs-kicker">한빛 헌법재판소 최종 선고 · 제21대 한빛 공화국</div>' +
           '<div class="rs-row">' +
             '<div class="rs-plate"><span class="rs-plate-top">한빛 헌법재판소 선고</span><b>' + state.nick + ' 대통령 파면</b></div>' +
-            '<div class="rs-pres"><div class="rs-fl-pic"><img class="photo-avatar" src="' + av.img + '" alt="대통령 ' + state.nick + '"></div><span>대통령 ' + state.nick + '</span></div>' +
-            '<div class="rs-fl"><div class="rs-fl-pic"><img class="photo-avatar" src="' + fl.img + '" alt="' + fl.roleShort + ' ' + fl.name + '"></div><span>' + fl.roleShort + ' ' + fl.name + '</span></div>' +
+            '<div class="rs-pres"><div class="rs-fl-pic">' + sprSvg(av.img, "photo-avatar", "대통령 " + state.nick) + '</div><span>대통령 ' + state.nick + '</span></div>' +
+            '<div class="rs-fl"><div class="rs-fl-pic">' + sprSvg(fl.img, "photo-avatar", fl.roleShort + " " + fl.name) + '</div><span>' + fl.roleShort + " " + fl.name + '</span></div>' +
           '</div>' +
           endCoupleBadge + '<div class="rs-dialog" id="flRetireDialog">' +
             '<div class="rs-line-row" data-mood="worried"><b>' + fl.name + '</b><span>여보… 오늘이 끝이 아니라, 다시 서는 자리라고 생각해요. 우리 둘이서 걸어가요.</span></div>' +
             '<div class="rs-line-row" data-mood="serious"><b>한빛 헌법재판소</b><span>주문 — 피청구인 대통령을 파면한다. 이 선고는 즉시 효력이 발생한다.</span></div>' +
+            trEndLine +
           '</div>' +
         '</div>'
       : isArrest
@@ -11127,8 +11687,8 @@ window.PRESIDENT_DATA = (function () {
           '<div class="rs-kicker">한빛 특별검사팀 수사 · 제21대 한빛 공화국</div>' +
           '<div class="rs-row">' +
             '<div class="rs-plate"><span class="rs-plate-top">한빛 중앙지방법원 영장</span><b>' + state.nick + ' 대통령 구속</b></div>' +
-            '<div class="rs-pres"><div class="rs-fl-pic"><img class="photo-avatar" src="' + av.img + '" alt="대통령 ' + state.nick + '"></div><span>대통령 ' + state.nick + '</span></div>' +
-            '<div class="rs-fl"><div class="rs-fl-pic"><img class="photo-avatar" src="' + fl.img + '" alt="' + fl.roleShort + ' ' + fl.name + '"></div><span>' + fl.roleShort + ' ' + fl.name + '</span></div>' +
+            '<div class="rs-pres"><div class="rs-fl-pic">' + sprSvg(av.img, "photo-avatar", "대통령 " + state.nick) + '</div><span>대통령 ' + state.nick + '</span></div>' +
+            '<div class="rs-fl"><div class="rs-fl-pic">' + sprSvg(fl.img, "photo-avatar", fl.roleShort + " " + fl.name) + '</div><span>' + fl.roleShort + " " + fl.name + '</span></div>' +
           '</div>' +
           endCoupleBadge + '<div class="rs-dialog" id="flRetireDialog">' +
             '<div class="rs-line-row" data-mood="worried"><b>' + fl.name + '</b><span>여보… 법정에서도 당신 편은 제가 서 있을게요. 꼭 돌아와요.</span></div>' +
@@ -11139,8 +11699,8 @@ window.PRESIDENT_DATA = (function () {
           '<div class="rs-kicker">퇴임식 · 제21대 한빛 공화국</div>' +
           '<div class="rs-row">' +
             '<div class="rs-plate"><span class="rs-plate-top">한빛 공화국 대통령 집무실</span><b>' + state.nick + ' 대통령</b></div>' +
-            '<div class="rs-pres"><div class="rs-fl-pic"><img class="photo-avatar" src="' + av.img + '" alt="대통령 ' + state.nick + '"></div><span>대통령 ' + state.nick + '</span></div>' +
-            '<div class="rs-fl"><div class="rs-fl-pic"><img class="photo-avatar" src="' + fl.img + '" alt="' + fl.roleShort + ' ' + fl.name + '"></div><span>' + fl.roleShort + ' ' + fl.name + '</span></div>' +
+            '<div class="rs-pres"><div class="rs-fl-pic">' + sprSvg(av.img, "photo-avatar", "대통령 " + state.nick) + '</div><span>대통령 ' + state.nick + '</span></div>' +
+            '<div class="rs-fl"><div class="rs-fl-pic">' + sprSvg(fl.img, "photo-avatar", fl.roleShort + " " + fl.name) + '</div><span>' + fl.roleShort + " " + fl.name + '</span></div>' +
           '</div>' +
           endCoupleBadge + '<div class="rs-dialog" id="flRetireDialog">' + retireHtml + '</div>' +
         '</div>';
@@ -11167,6 +11727,7 @@ window.PRESIDENT_DATA = (function () {
           '<div class="bd-row"><span>한빛 광장 집회 · ' + ((state.flags && state.flags.impeachReason === "scandal") ? "연이은 의혹·부메랑" : "여론 40 미만") + '</span><b>탄핵소추 발의</b></div>' +
           '<div class="bd-row"><span>한빛 국회 탄핵소추안 표결 (찬성 ' + imVoteFor + '석 / 300석)</span><b>가결</b></div>' +
           '<div class="bd-row"><span>한빛 헌법재판소 최종 선고 (인용 ' + imCourtUp + '인 / 9인)</span><b>파면</b></div>' +
+          (trEndVerdict ? '<div class="bd-row" id="endTrialRow"><span>한빛 중앙지방법원 1심 선고 (형사 법정)</span><b>' + trialVerdictShort(trEndVerdict) + '</b></div>' : '') +
           '<div class="bd-row total"><span>국정 점수</span><b>' + res.total + '점</b></div>' +
         '</div>'
       : isArrest
@@ -11225,7 +11786,7 @@ window.PRESIDENT_DATA = (function () {
       cabMembers.forEach(function (mm) { if (mm.method === "강행") rC++; else if (mm.method === "조건부") cC++; else if (mm.method === "재지명") repC++; else passC++; });
       var cabList = "";
       cabMembers.forEach(function (mm) {
-        cabList += '<li><img src="' + mm.img + '" alt=""><span class="ecl-title">' + escHtml(mm.title) + '</span><span class="ecl-name">' + escHtml(mm.name) + '</span><span class="ecl-m ' + cbMethodClass(mm.method) + '">' + escHtml(mm.method) + '</span></li>';
+        cabList += '<li>' + sprSvg(mm.img, "", mm.name) + '<span class="ecl-title">' + escHtml(mm.title) + '</span><span class="ecl-name">' + escHtml(mm.name) + '</span><span class="ecl-m ' + cbMethodClass(mm.method) + '">' + escHtml(mm.method) + '</span></li>';
       });
       var cco = state.council;
       var councilLine = "";
@@ -11641,23 +12202,23 @@ window.PRESIDENT_DATA = (function () {
     var strip = $("coupleStrip");
     if (strip) {
       strip.hidden = !has;
-      if ($("csPres")) { $("csPres").src = av.img; $("csPres").alt = (state.nick || "") + " 대통령"; }
-      if ($("csSpouse")) { $("csSpouse").src = sp.img; $("csSpouse").alt = sp.roleShort + " " + sp.name; }
+      setSprite($("csPres"), av.img, (state.nick || "") + " 대통령");
+      setSprite($("csSpouse"), sp.img, sp.roleShort + " " + sp.name);
       if ($("coupleText")) $("coupleText").textContent = has ? ("부부 · " + state.nick + " ♥ " + sp.name) : txt;
     }
     if ($("raCoupleBadge")) $("raCoupleBadge").textContent = txt;
-    if ($("rallySpouse")) { $("rallySpouse").src = sp.img; $("rallySpouse").alt = sp.roleShort + " " + sp.name; }
+    setSprite($("rallySpouse"), sp.img, sp.roleShort + " " + sp.name);
     if ($("rallySpouseName")) $("rallySpouseName").textContent = sp.name;
     if ($("rallySpouseRole")) $("rallySpouseRole").textContent = sp.roleShort;
     if ($("cerCoupleText")) $("cerCoupleText").textContent = txt;
-    if ($("gbPresImg")) { $("gbPresImg").src = av.img; $("gbPresImg").alt = "대통령 " + (state.nick || ""); }
-    if ($("ccCouplePres")) { $("ccCouplePres").src = av.img; $("ccCouplePres").alt = (state.nick || "") + " 대통령"; }
-    if ($("ccCoupleSpouse")) { $("ccCoupleSpouse").src = sp.img; $("ccCoupleSpouse").alt = sp.roleShort + " " + sp.name; }
+    setSprite($("gbPresImg"), av.img, "대통령 " + (state.nick || ""));
+    setSprite($("ccCouplePres"), av.img, (state.nick || "") + " 대통령");
+    setSprite($("ccCoupleSpouse"), sp.img, sp.roleShort + " " + sp.name);
     if ($("councilCoupleText")) $("councilCoupleText").textContent = txt;
     var sc = $("spotCut");
     if (sc && sc.hidden) {
-      if ($("scPresImg")) $("scPresImg").src = av.img;
-      if ($("scSpouseImg")) $("scSpouseImg").src = sp.img;
+      setSprite($("scPresImg"), av.img, (state.nick || "") + " 대통령");
+      setSprite($("scSpouseImg"), sp.img, sp.roleShort + " " + sp.name);
     }
     var rc = $("rallyStage");
     if (rc) rc.setAttribute("data-couple", has ? "1" : "0");
@@ -11910,8 +12471,8 @@ window.PRESIDENT_DATA = (function () {
   function openSpotCut(sp) {
     var cut = $("spotCut"); if (!cut) return;
     var s = currentSpouse(), av = currentFace();
-    if ($("scPresImg")) { $("scPresImg").src = av.img; $("scPresImg").alt = (state.nick || "") + " 대통령"; }
-    if ($("scSpouseImg")) { $("scSpouseImg").src = s.img; $("scSpouseImg").alt = s.roleShort + " " + s.name; }
+    setSprite($("scPresImg"), av.img, (state.nick || "") + " 대통령");
+    setSprite($("scSpouseImg"), s.img, s.roleShort + " " + s.name);
     if ($("scBadge")) $("scBadge").textContent = sp.place || sp.tag || "현장 민생 유세";
     if ($("scTitle")) $("scTitle").textContent = (sp.icon || "📍") + " " + (sp.title || "");
     var art = $("scArt");
@@ -12071,6 +12632,12 @@ window.PRESIDENT_DATA = (function () {
     getScandalCount: function () { return scandalCount(); },
     getImpeachReason: function () { return impeachmentReasonNow(); },
     getImpeachPreview: function () { return { vote: imVoteCount(), court: imCourtCount() }; },
+    /* v23 — 검증용 읽기 전용 노출 (스프라이트 시트 · 파면 후 형사 법정) */
+    getSprite: function (key) { return spriteMeta(key) ? JSON.parse(JSON.stringify(spriteMeta(key))) : null; },
+    getSpriteMap: function () { return JSON.parse(JSON.stringify(window.SPRITE_MAP || {})); },
+    getTrial: function () { return (state.impeach && state.impeach.trial) ? JSON.parse(JSON.stringify(state.impeach.trial)) : null; },
+    getTrialCharges: function () { return trialCharges(); },
+    calcTrialVerdict: function (choiceKey, ov) { return trialVerdictCalc(choiceKey, ov); },
     /* v18 — 검증용 읽기 전용 노출 (부부 · 컷신 · 말풍선 모션) */
     getCouple: function () {
       var sp = currentSpouse();

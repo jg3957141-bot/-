@@ -1,14 +1,14 @@
 /* ==========================================================================
-   오늘부터 대통령 — 단독 서비스 워커 (president-v22 · 네트워크 우선)
+   오늘부터 대통령 — 단독 서비스 워커 (president-v23 · 네트워크 우선)
    - scope: ./games/president/ 안에서만 동작 (피키 오락실 SW와 캐시·범위 분리)
-   - 모든 캐시 조회는 president-v22 캐시 안에서만 한다.
+   - 모든 캐시 조회는 president-v23 캐시 안에서만 한다.
    - 활성화 시 같은 앱의 구버전 캐시(president-*)는 통째로 삭제하고,
      다른 앱 캐시에 섞여 들어간 /games/president/ 범위 항목만 골라 정리한다.
    - 설치 시 핵심 파일 프리캐시 → 오프라인에서도 앱 열림
    - 페이지 이동·앱 코드(index.html, manifest): 네트워크 우선
    - 이미지(icons/*, portraits/*) · 음성(audio/*.mp3): 캐시 우선
    ========================================================================== */
-const CACHE_NAME = "president-v22";
+const CACHE_NAME = "president-v23";
 const SCOPE = self.registration.scope;
 const SCOPE_PATH = new URL(SCOPE).pathname;
 
@@ -19,37 +19,11 @@ const PRECACHE_URLS = [
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",
-  "./portraits/chief.jpg",
-  "./portraits/econ.jpg",
-  "./portraits/opposition.jpg",
-  "./portraits/reporter.jpg",
-  "./portraits/security.jpg",
-  "./portraits/citizen.jpg",
-  "./portraits/firstlady.jpg",
-  "./portraits/pres_1.jpg",
-  "./portraits/pres_2.jpg",
-  "./portraits/pres_3.jpg",
-  "./portraits/pres_4.jpg",
-  "./portraits/pres_5.jpg",
-  "./portraits/pres_6.jpg",
-  "./portraits/pres_7.jpg",
-  "./portraits/pres_8.jpg",
-  "./portraits/pres_9.jpg",
-  "./portraits/pres_10.jpg",
-  "./portraits/pres_11.jpg",
-  "./portraits/pres_12.jpg",
-  "./portraits/pres_13.jpg",
-  "./portraits/pres_14.jpg",
-  "./portraits/pres_15.jpg",
-  "./portraits/spouse_f2.jpg",
-  "./portraits/spouse_f3.jpg",
-  "./portraits/spouse_f4.jpg",
-  "./portraits/spouse_f5.jpg",
-  "./portraits/spouse_m1.jpg",
-  "./portraits/spouse_m2.jpg",
-  "./portraits/spouse_m3.jpg",
-  "./portraits/spouse_m4.jpg",
-  "./portraits/spouse_m5.jpg",
+  "./portraits/sheet_pres_m.jpg",
+  "./portraits/sheet_pres_f.jpg",
+  "./portraits/sheet_spouse_f.jpg",
+  "./portraits/sheet_spouse_m.jpg",
+  "./portraits/sheet_npc.jpg",
   "./audio/vote_close.mp3",
   "./audio/vote_win.mp3",
   "./audio/vote_rigged.mp3",
