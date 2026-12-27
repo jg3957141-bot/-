@@ -7804,6 +7804,8 @@ window.PRESIDENT_DATA = (function () {
     state.campChoiceKey = chosen.key;
     state.flags.campChoice = chosen.key;
     state.flags.riggedElection = !!chosen.rigged;
+    /* v24 — 개표 밤 위험 선택(은폐·집계 조작)은 공직선거법 위반 위험도 +3 */
+    if (chosen.rigged) state.flags.electionRisk = Math.min(99, (Number(state.flags.electionRisk) || 0) + 3);
     state.flags.rigEventId = state.rigEventId || null;
     state.log.push({ scene: "campsite_night", idx: chosen.key, label: chosen.say, deltas: deltas, flag: { campChoice: chosen.key, riggedElection: !!chosen.rigged, rigEventId: state.rigEventId || null } });
     if (chosen.rigged) sfxBad(); else sfxDing();
@@ -8557,6 +8559,9 @@ window.PRESIDENT_DATA = (function () {
     else if (prior === "suspended") code = (key === "precedent") ? "final_acquit" : "final_suspended";
     else code = (key === "precedent") ? "final_acquit" : ((key === "constitutional") ? "final_prison" : "final_suspended");
     var o = IMPEACH_S3[code];
+    if (code === "final_suspended" && key !== "unity") {
+      o = { verdict: o.verdict, label: "대법원 최종 선고 · 상고 기각 · 원심 확정", short: o.short, tone: o.tone, sub: "대법원은 상고 이유를 받아들이지 않고 원심의 집행유예 선고를 그대로 확정했습니다. 형은 집행되지 않습니다." };
+    }
     return { stage: 3, court: "한빛 대법원", verdict: o.verdict, code: code, label: o.label, short: o.short,
       fineOrTerm: o.short, tone: o.tone, sub: o.sub, choice: key };
   }
