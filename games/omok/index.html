@@ -2833,6 +2833,139 @@
     object-fit: cover;
     pointer-events: none;
   }
+
+  /* 🔑 4자리 친구 방 (1:1 친선전 · 점수 변동 없음) */
+  .grank-banner .grank-banner-btns {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1 0 100%;
+    min-width: 0;
+  }
+  .grank-banner .grank-banner-btns .net-mini-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  .grank-banner .grank-banner-btns .net-mini-btn.grank-start-btn { flex: 1 1 0; }
+  .friend-no-rank {
+    display: inline-flex;
+    align-items: center;
+    font-size: 10.5px;
+    font-weight: 800;
+    color: #FFE2A8;
+    background: rgba(232, 185, 104, 0.14);
+    border: 1px solid rgba(232, 185, 104, 0.38);
+    border-radius: 999px;
+    padding: 2px 7px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  #grankBanner.friend-mode .net-banner-main { flex-wrap: wrap; row-gap: 4px; }
+  #btnGRankBoard { grid-column: 1 / -1; }
+  .friend-room-pane { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+  .friend-pane-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+  .friend-pane-badge {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.15;
+    color: #24190F;
+    background: linear-gradient(180deg, #F0C674 0%, #D59A3A 100%);
+    border-radius: 10px;
+    padding: 4px 10px;
+    white-space: nowrap;
+  }
+  .friend-pane-no-rank { font-size: 11px; color: #FFE2A8; font-weight: 800; }
+  .friend-pane-code-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 9px 10px;
+    border-radius: 13px;
+    background: rgba(0, 0, 0, 0.24);
+    border: 1px solid var(--border);
+    min-width: 0;
+  }
+  .friend-pane-label { font-size: 11px; font-weight: 700; color: var(--muted); }
+  .friend-pane-code {
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: 0.18em;
+    padding-left: 0.18em;
+    color: var(--gold);
+    line-height: 1.05;
+    font-variant-numeric: tabular-nums;
+  }
+  .friend-room-actions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+  .friend-room-actions.single { grid-template-columns: minmax(0, 1fr); }
+  .friend-room-actions .btn { min-width: 0; padding: 0 8px; white-space: normal; line-height: 1.2; word-break: keep-all; }
+  .friend-wait-overlay { z-index: 5; }
+  .friend-wait-card { gap: 5px; }
+  .friend-wait-title { font-size: 15px; font-weight: 800; color: var(--ivory); line-height: 1.3; letter-spacing: -0.01em; word-break: keep-all; }
+  .friend-wait-label { font-size: 11px; color: var(--muted); font-weight: 700; }
+  .friend-wait-code {
+    font-size: 42px;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    padding-left: 0.12em;
+    color: var(--gold);
+    line-height: 1.02;
+    font-variant-numeric: tabular-nums;
+  }
+  .friend-wait-elapsed-row { display: flex; align-items: baseline; justify-content: center; gap: 6px; }
+  .friend-wait-actions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px; width: 100%; min-width: 0; }
+  .friend-wait-btn {
+    min-height: 44px !important;
+    padding: 0 5px !important;
+    font-size: 12px !important;
+    line-height: 1.15;
+    white-space: normal;
+    word-break: keep-all;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .friend-wait-card .grank-overlay-cancel { margin-top: 2px; }
+  @media (max-width: 360px) {
+    .friend-wait-code { font-size: 36px; }
+    .friend-wait-card { padding: 12px 9px 11px; }
+    .friend-wait-btn { font-size: 11.5px !important; }
+    .friend-pane-code { font-size: 28px; }
+  }
+  .modal-card.friend-room-card {
+    position: relative;
+    max-width: 380px;
+    max-height: 90dvh;
+    overflow-y: auto;
+    text-align: left;
+    gap: 10px;
+  }
+  .friend-room-section { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+  .friend-room-section-title { font-size: 13px; font-weight: 800; color: var(--gold); }
+  .friend-room-or { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 11.5px; font-weight: 700; }
+  .friend-room-or::before, .friend-room-or::after { content: ""; height: 1px; flex: 1; background: rgba(242, 214, 162, 0.22); }
+  .friend-code-input {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 0.28em;
+    padding-left: 0.28em;
+    text-align: center;
+    min-height: 48px;
+    font-variant-numeric: tabular-nums;
+  }
+  .friend-room-msg {
+    min-height: 18px;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #FF9C92;
+    text-align: center;
+    word-break: keep-all;
+  }
+  .friend-room-msg.ok { color: #FFD27A; }
 </style>
 </head>
 <body>
@@ -2895,10 +3028,14 @@
       <div class="net-banner-main">
         <span class="net-seat-badge" id="grankBannerBadge">🌐 랭크전</span>
         <span class="net-turn" id="grankBannerMsg">실시간 서버 연결 대기 중</span>
+        <span class="friend-no-rank" id="friendNoRankNote" style="display:none;">친선전 · 점수 변동 없음</span>
       </div>
-      <button class="net-mini-btn primary grank-start-btn" id="btnGRankBannerStart" type="button">🎲 랜덤 매칭 시작</button>
-      <button class="net-mini-btn grank-cancel-btn" id="btnGRankBannerCancel" type="button" style="display:none;">✖ 매칭 취소</button>
-      <button class="net-mini-btn" id="btnGRankRefresh" type="button" style="display:none;">↻ 동기화</button>
+      <div class="grank-banner-btns">
+        <button class="net-mini-btn" id="btnFriendRoomTop" type="button">🔑 친구 방</button>
+        <button class="net-mini-btn primary grank-start-btn" id="btnGRankBannerStart" type="button">🎲 랜덤 매칭 시작</button>
+        <button class="net-mini-btn grank-cancel-btn" id="btnGRankBannerCancel" type="button" style="display:none;">✖ 매칭 취소</button>
+        <button class="net-mini-btn" id="btnGRankRefresh" type="button" style="display:none;">↻ 동기화</button>
+      </div>
     </div>
 
     <div class="net-banner test-banner" id="testBanner">
@@ -2961,6 +3098,22 @@
             <span class="grank-queue-elapsed" id="grankOverlayElapsed">0:00</span>
           </div>
           <button class="grank-overlay-cancel" id="btnGRankOverlayCancel" type="button">✖ 매칭 취소</button>
+        </div>
+      </div>
+      <div class="friend-wait-overlay grank-queue-overlay" id="friendWaitOverlay" role="region" aria-labelledby="friendWaitTitle">
+        <div class="grank-queue-card friend-wait-card">
+          <div class="friend-wait-title" id="friendWaitTitle">친구 입장을 기다리는 중…</div>
+          <div class="friend-wait-label">방 코드</div>
+          <div class="friend-wait-code" id="friendWaitCode">----</div>
+          <div class="friend-wait-elapsed-row">
+            <span class="grank-queue-elapsed-label">기다린 시간</span>
+            <span class="grank-queue-elapsed" id="friendWaitElapsed">0:00</span>
+          </div>
+          <div class="friend-wait-actions">
+            <button class="net-mini-btn friend-wait-btn" id="btnFriendWaitCopyCode" type="button">📋 코드 복사</button>
+            <button class="net-mini-btn friend-wait-btn" id="btnFriendWaitCopyLink" type="button">🔗 초대 링크 복사</button>
+          </div>
+          <button class="grank-overlay-cancel" id="btnFriendWaitClose" type="button">✖ 방 닫기</button>
         </div>
       </div>
       </div>
@@ -3050,6 +3203,7 @@
       </div>
       </div>
       <div class="online-pane" id="onlineRankPane">
+        <div id="onlineRankMain">
         <div class="grank-card" id="grankCard">
           <div class="grank-top">
             <span class="grank-badge" id="grankBadge">18급</span>
@@ -3071,10 +3225,32 @@
         </div>
         <div class="grank-actions">
           <button class="btn primary" id="btnGRankMatch" type="button">🎲 랜덤 매칭 시작</button>
+          <button class="btn" id="btnFriendRoomOpen" type="button">🔑 친구 방</button>
           <button class="btn" id="btnGRankBoard" type="button">🏆 랭킹 보기</button>
         </div>
         <div class="hint-line" style="text-align:left;">렌주룰(흑 금수) · 한 수 20초 · 무르기 없음 · 🤝 무승부는 120수 이상 상호 동의(0P) · 기권/시간패/접속 끊김 반영. 승리 +10P / 패배 -10P / 무승부 0P · +30P 승급 · 17급 이상 -30P 강등(18급은 -30P 바닥) · 최고 9단 +30P 상한.</div>
         <div class="hint-line" id="grankEnvNote" style="text-align:left;">💡 랜덤 매칭·랭킹은 인터넷이 열린 웹(피키 오락실 GitHub Pages: jg3957141-bot.github.io/-/games/omok/)에서 실시간으로 작동해요. 피클 앱 안에서는 외부 서버 연결이 막혀 있어 연결 오류가 날 수 있어요.</div>
+        </div>
+        <div class="friend-room-pane" id="friendRoomPane" style="display:none;">
+          <div class="friend-pane-head">
+            <span class="friend-pane-badge">🔑 친구 방</span>
+            <span class="friend-pane-no-rank">친선전 · 점수 변동 없음</span>
+          </div>
+          <div class="friend-pane-code-box">
+            <div class="friend-pane-label">방 코드</div>
+            <div class="friend-pane-code" id="friendPaneCode">----</div>
+          </div>
+          <div class="grank-status live" id="friendPaneStatus">친구 입장을 기다리는 중…</div>
+          <div class="friend-room-actions" id="friendPaneCopyActions">
+            <button class="btn" id="btnFriendPaneCopyCode" type="button">📋 코드 복사</button>
+            <button class="btn" id="btnFriendPaneCopyLink" type="button">🔗 초대 링크 복사</button>
+          </div>
+          <div class="friend-room-actions single">
+            <button class="btn primary" id="btnFriendPaneRematch" type="button" style="display:none;">🔄 한 판 더</button>
+            <button class="btn" id="btnFriendPaneLeave" type="button">✖ 방 닫기</button>
+          </div>
+          <div class="hint-line" style="text-align:left;">렌주룰(흑 금수) · 한 수 20초 · 무르기 없음 · 🤝 무승부는 120수 이상 상호 동의 · 기권/연결 끊김 승. 방장이 ⚫ 흑(선공), 친구가 ⚪ 백(후공)이에요.</div>
+        </div>
       </div>
     </div>
 
@@ -3438,6 +3614,26 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!-- Save code modal -->
+<div class="modal-backdrop" id="friendRoomBackdrop" role="dialog" aria-modal="true" aria-labelledby="friendRoomTitle">
+  <div class="modal-card friend-room-card">
+    <button class="modal-close" id="btnFriendRoomClose" type="button" aria-label="닫기">✕</button>
+    <h3 class="modal-title" id="friendRoomTitle">🔑 친구 방</h3>
+    <p class="modal-desc">4자리 코드로 1:1 친선전을 해요. 친선전은 점수 변동이 없어요. (렌주룰 · 20초 · 무르기 없음)</p>
+    <div class="friend-room-section">
+      <div class="friend-room-section-title">방 만들기</div>
+      <button class="btn primary" id="btnFriendCreate" type="button">✨ 새 방 만들기</button>
+      <div class="hint-line" style="text-align:left;">방장이 ⚫ 흑(선공)이에요. 친구가 입장하면 바로 시작돼요.</div>
+    </div>
+    <div class="friend-room-or"><span>또는</span></div>
+    <div class="friend-room-section">
+      <label class="friend-room-section-title" for="friendCodeInput">코드로 입장</label>
+      <input class="text-input friend-code-input" id="friendCodeInput" type="text" inputmode="numeric" maxlength="4" placeholder="4자리 숫자" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button class="btn" id="btnFriendJoin" type="button">입장하기</button>
+    </div>
+    <div class="friend-room-msg" id="friendRoomMsg" role="status" aria-live="polite"></div>
+  </div>
+</div>
+
 <div class="modal-backdrop" id="saveBackdrop">
   <div class="modal-card save-card">
     <button class="modal-close" id="btnSaveClose" type="button" aria-label="닫기">✕</button>
@@ -4986,6 +5182,10 @@
     if (rankViewActive() && GRANK.status === "queueing" && grankServerConfigured() && pl.id) {
       fbPatch(GRANK_QUEUE_PATH + "/" + pl.id, { nick: clean }).catch(function () {});
     }
+    if (friendWaitingActive() && GRANK.room && GRANK.room.black && GRANK.room.black.id === pl.id && grankServerConfigured()) {
+      const blk = Object.assign({}, GRANK.room.black, { nick: clean });
+      fbPatch(FRIEND_ROOM_PATH + "/" + GRANK.code, { black: blk }).catch(function () {});
+    }
     if (typeof renderRankPane === "function") renderRankPane();
     updateUI();
     return clean;
@@ -5047,6 +5247,7 @@
     lockPlayerNick(clean);
     closeNickSetup();
     toast("닉네임이 '" + clean + "'(으)로 확정됐어요. 이제 바꿀 수 없어요.");
+    if (pendingFriendCode) setTimeout(function () { tryPendingFriendAutoJoin(); }, 0);
     return true;
   }
   function skipNickSetup() {
@@ -5054,6 +5255,7 @@
     const clean = lockPlayerNick(nickRandomSuggestion());
     closeNickSetup();
     toast("랜덤 닉네임 '" + clean + "'(으)로 시작해요. 이제 바꿀 수 없어요.");
+    if (pendingFriendCode) setTimeout(function () { tryPendingFriendAutoJoin(); }, 0);
     return true;
   }
   function applyNickRandomSuggestion() {
@@ -5085,7 +5287,11 @@
     finishedRoom: "",
     pollBusy: false,
     lastPollAt: 0,
-    overlayTimer: null
+    overlayTimer: null,
+    context: "rank",       // 'rank' | 'friend'
+    code: "",              // 4자리 친구 방 코드
+    friendWaitAt: 0,
+    rematchBusy: false
   };
 
   function rankViewActive() { return mode === "online" && onlineTab === "rank"; }
@@ -5150,7 +5356,7 @@
     room.draw[pl.id] = now;
     GRANK.room = room;
     GRANK.roomSig = grankRoomSig(room);
-    fbPatch(`${GRANK_ROOM_PATH}/${GRANK.roomId}`, { draw: { [pl.id]: now } }).catch(function () {});
+    fbPut(onlineRoomPath(GRANK.roomId) + "/draw/" + pl.id, now).catch(function () {});
     if (grankDrawState() === "both") return rankFinalizeAgreedDraw();
     drawBoard();
     updateUI();
@@ -5158,8 +5364,500 @@
     toast("🤝 무승부를 요청했어요. 상대가 수락하면 무승부로 끝나요. (변동 0P)");
     return true;
   }
-  function rankBusy() { return rankViewActive() && (GRANK.status === "queueing" || (GRANK.status === "playing" && !gameOver)); }
+  function rankBusy() { return rankViewActive() && (GRANK.status === "queueing" || GRANK.status === "waiting" || (GRANK.status === "playing" && !gameOver)); }
   function curOnlineSide() { return mode === "online" ? (rankViewActive() ? GRANK.mySide : mySeat) : mySide; }
+
+  // ---------- 🔑 4자리 친구 방 (1:1 친선전 · 랭크 점수 변동 없음) ----------
+  const FRIEND_ROOM_PATH = "friend_rooms";
+  const FRIEND_STALE_MS = 2 * 60 * 60 * 1000; // 오래된 빈 방 2시간+ → 덮어쓰기/정리 허용
+  const FRIEND_CODE_RE = /^[0-9]{4}$/;
+  const FRIEND_INVITE_BASE = "https://jg3957141-bot.github.io/-/games/omok/index.html";
+  let pendingFriendCode = "";
+  let friendActionBusy = false;
+
+  function friendContextActive() { return GRANK.context === "friend"; }
+  function friendWaitingActive() { return friendContextActive() && GRANK.status === "waiting" && !!GRANK.code; }
+  function friendCodeClean(v) { return String(v == null ? "" : v).replace(/[^0-9]/g, "").slice(0, 4); }
+  function friendCodeValid(v) { return FRIEND_CODE_RE.test(String(v || "")); }
+  function onlineRoomPath(roomId) {
+    return (friendContextActive() ? FRIEND_ROOM_PATH : GRANK_ROOM_PATH) + "/" + String(roomId || "");
+  }
+  function friendInviteLink(code) { return FRIEND_INVITE_BASE + "?room=" + encodeURIComponent(String(code || "")); }
+  function friendElapsedText(nowMs) {
+    const start = Number(GRANK.friendWaitAt) || 0;
+    if (!start) return "0:00";
+    const sec = Math.max(0, Math.floor(((nowMs || Date.now()) - start) / 1000));
+    const mm = Math.floor(sec / 60);
+    const ss = sec % 60;
+    return mm + ":" + (ss < 10 ? "0" + ss : String(ss));
+  }
+  function friendRoomStale(room, now) {
+    if (!room || typeof room !== "object") return true;
+    if (!room.black || typeof room.black !== "object") return true; // 맨몸 hb 등 고아 조각 → 덮어쓰기 허용
+    const created = Number(room.createdAt) || 0;
+    if (!created) return true;
+    return (now - created) > FRIEND_STALE_MS;
+  }
+  function friendRandomCode() {
+    let n = 0;
+    try {
+      if (typeof crypto !== "undefined" && crypto.getRandomValues) {
+        const a = new Uint32Array(1);
+        crypto.getRandomValues(a);
+        n = a[0] % 10000;
+      } else {
+        n = Math.floor(Math.random() * 10000);
+      }
+    } catch (_) { n = Math.floor(Math.random() * 10000); }
+    return String(n).padStart(4, "0");
+  }
+  function friendSetMsg(msg, kind) {
+    if (!friendRoomMsg) return;
+    friendRoomMsg.textContent = msg || "";
+    friendRoomMsg.className = "friend-room-msg" + (kind ? " " + kind : "");
+  }
+  function friendSetBusy(busy) {
+    friendActionBusy = !!busy;
+    if (btnFriendCreate) btnFriendCreate.disabled = !!busy;
+    if (btnFriendJoin) btnFriendJoin.disabled = !!busy;
+  }
+  function openFriendRoomModal(prefillCode, msg) {
+    if (friendWaitingActive() || (friendContextActive() && GRANK.status === "playing" && !gameOver)) {
+      toast("이미 친구 방 대국 중이에요.");
+      return;
+    }
+    if (!friendContextActive() && rankBusy() && !(GRANK.status === "playing" && gameOver)) {
+      toast("진행 중인 대국을 마친 뒤 친구 방을 만들 수 있어요.");
+      return;
+    }
+    if (GRANK.status === "queueing") cancelRankQueue();
+    if (!friendContextActive() && GRANK.status === "playing" && gameOver) leaveRankRoomLocal("idle");
+    if (friendRoomBackdrop) friendRoomBackdrop.classList.add("show");
+    if (friendCodeInput) friendCodeInput.value = friendCodeValid(prefillCode) ? String(prefillCode) : "";
+    friendSetMsg(msg || "", msg ? "err" : "");
+    syncTurnTimer();
+  }
+  function closeFriendRoomModal() {
+    if (friendRoomBackdrop) friendRoomBackdrop.classList.remove("show");
+    friendSetMsg("", "");
+    syncTurnTimer();
+  }
+  async function copyTextSafe(text) {
+    const s = String(text == null ? "" : text);
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function" && window.isSecureContext) {
+        await navigator.clipboard.writeText(s);
+        return true;
+      }
+    } catch (_) {}
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = s;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      ta.style.top = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      let ok = false;
+      try { ok = !!(document.execCommand && document.execCommand("copy")); } catch (_) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    } catch (_) { return false; }
+  }
+  async function friendCopy(text, okMsg, failTitle) {
+    const ok = await copyTextSafe(text);
+    if (ok) { toast(okMsg); return true; }
+    showInfoModal("📋", failTitle || "직접 복사해 주세요", String(text), "확인");
+    return false;
+  }
+  function friendCopyCode() {
+    if (!GRANK.code) return Promise.resolve(false);
+    return friendCopy(GRANK.code, "방 코드 " + GRANK.code + "을 복사했어요.", "방 코드를 직접 복사해 주세요");
+  }
+  function friendCopyLink() {
+    if (!GRANK.code) return Promise.resolve(false);
+    return friendCopy(friendInviteLink(GRANK.code), "초대 링크를 복사했어요.", "초대 링크를 직접 복사해 주세요");
+  }
+
+  function enterFriendWaiting(code, room) {
+    GRANK.context = "friend";
+    GRANK.code = code;
+    GRANK.roomId = code;
+    GRANK.room = room;
+    GRANK.mySide = 1;
+    GRANK.opponent = null;
+    GRANK.status = "waiting";
+    GRANK.queueAt = 0;
+    GRANK.friendWaitAt = Date.now();
+    GRANK.lastHbAt = Date.now();
+    GRANK.lastError = "";
+    GRANK.serverOk = true;
+    GRANK.finishedRoom = "";
+    GRANK.settledRoom = "";
+    GRANK.lastResult = null;
+    GRANK.roomSig = "";
+    try { sessionStorage.setItem(GSESSION_KEY, JSON.stringify({ context: "friend", roomId: code, code: code, side: 1, waiting: true })); } catch (_) {}
+    resetRankLocalBoardForQueue();
+    if (friendRoomBackdrop) friendRoomBackdrop.classList.remove("show");
+    friendSetMsg("", "");
+    renderRankPane();
+    updateUI();
+    grankStartPoll();
+    grankPollTick();
+    toast("🔑 친구 방 " + code + "을 만들었어요. 코드를 친구에게 알려 주세요!");
+  }
+
+  function enterFriendPlaying(code, room, side) {
+    GRANK.context = "friend";
+    GRANK.code = code;
+    GRANK.roomId = code;
+    GRANK.room = room;
+    GRANK.mySide = side;
+    GRANK.opponent = side === 1 ? (room.white || null) : (room.black || null);
+    GRANK.status = "playing";
+    GRANK.queueAt = 0;
+    GRANK.friendWaitAt = 0;
+    GRANK.lastHbAt = Date.now();
+    GRANK.lastError = "";
+    GRANK.serverOk = true;
+    GRANK.finishedRoom = "";
+    GRANK.settledRoom = "";
+    GRANK.lastResult = null;
+    GRANK.roomSig = "";
+    if (friendRoomBackdrop) friendRoomBackdrop.classList.remove("show");
+    friendSetMsg("", "");
+    try { sessionStorage.setItem(GSESSION_KEY, JSON.stringify({ context: "friend", roomId: code, code: code, side: side, waiting: false })); } catch (_) {}
+    applyRankRoomToBoard(room);
+    grankStartPoll();
+    grankPollTick();
+    const opp = GRANK.opponent;
+    toast("🔑 친구 방 " + code + " 대국 시작! " + ((opp && sanitizeNick(opp.nick)) || "친구") + "님과 " + (side === 1 ? "⚫ 흑(선공)" : "⚪ 백(후공)") + "으로 둬요. (점수 변동 없음)");
+    showCharQuote(opp ? sanitizeAvatar(opp.avatar) : "kid", "start");
+    renderRankPane();
+    updateUI();
+  }
+
+  async function createFriendRoom() {
+    if (friendActionBusy) return false;
+    if (!friendContextActive() && GRANK.status === "playing" && !gameOver) {
+      friendSetMsg("진행 중인 대국을 마친 뒤 새 방을 만들 수 있어요.", "err");
+      return false;
+    }
+    if (GRANK.status === "queueing") cancelRankQueue();
+    if (GRANK.status === "playing" && gameOver) leaveRankRoomLocal("idle");
+    if (!grankServerConfigured()) {
+      friendSetMsg("⚠️ 실시간 서버에 연결할 수 없어요. 잠시 후 다시 시도해 주세요.", "err");
+      return false;
+    }
+    const pl = ensureGPlayer();
+    friendSetBusy(true);
+    friendSetMsg("방 코드를 만드는 중…", "ok");
+    let created = null;
+    try {
+      const now = Date.now();
+      for (let attempt = 0; attempt < 25; attempt++) {
+        const code = friendRandomCode();
+        let got = null;
+        try { got = await fbGet(FRIEND_ROOM_PATH + "/" + code, { etag: true }); } catch (_) { got = null; }
+        if (!got || !got.ok) {
+          friendSetMsg("⚠️ 실시간 서버에 연결할 수 없어요. 잠시 후 다시 시도해 주세요.", "err");
+          return false;
+        }
+        if (got.data) {
+          if (!(typeof got.data === "object" && friendRoomStale(got.data, now))) continue;
+        }
+        const meRec = { id: pl.id, nick: sanitizeNick(pl.nick) || grankRandomNick(), avatar: sanitizeAvatar(pl.avatar), rank: gRank.rank, points: gRank.points };
+        const room = {
+          id: code, kind: "friend", code: code, hostId: pl.id, createdAt: now, status: "waiting", gameNo: 1,
+          black: meRec, white: null, turn: BLACK, moves: [], winner: 0, resultReason: "",
+          lastMoveAt: now, turnDeadline: 0, hb: {}, settled: {}, rematch: {}, draw: {}
+        };
+        room.hb[pl.id] = now;
+        const opts = (got && got.etag) ? { ifMatch: got.etag } : undefined;
+        let res = null;
+        try { res = await fbPut(FRIEND_ROOM_PATH + "/" + code, room, opts); } catch (_) { res = null; }
+        if (res && res.ok) { created = { code: code, room: room }; break; }
+        if (res && res.status === 412) continue;
+        if (!res || !res.status) {
+          friendSetMsg("⚠️ 실시간 서버에 연결할 수 없어요. 잠시 후 다시 시도해 주세요.", "err");
+          return false;
+        }
+      }
+      if (!created) {
+        friendSetMsg("방 코드를 만들지 못했어요. 다시 시도해 주세요.", "err");
+        return false;
+      }
+      enterFriendWaiting(created.code, created.room);
+      return true;
+    } finally { friendSetBusy(false); }
+  }
+
+  async function joinFriendRoom(rawCode) {
+    if (friendActionBusy) return false;
+    const code = friendCodeClean(rawCode);
+    if (!friendCodeValid(code)) {
+      friendSetMsg("방 코드는 숫자 4자리로 입력해 주세요.", "err");
+      return false;
+    }
+    if (!grankServerConfigured()) {
+      friendSetMsg("⚠️ 실시간 서버에 연결할 수 없어요. 잠시 후 다시 시도해 주세요.", "err");
+      return false;
+    }
+    if (!friendContextActive() && GRANK.status === "playing" && !gameOver) {
+      friendSetMsg("진행 중인 대국을 마친 뒤 입장해 주세요.", "err");
+      return false;
+    }
+    if (GRANK.status === "queueing") cancelRankQueue();
+    if (GRANK.status === "playing" && gameOver) leaveRankRoomLocal("idle");
+    const pl = ensureGPlayer();
+    friendSetBusy(true);
+    friendSetMsg("방 코드 " + code + "를 확인하는 중…", "ok");
+    try {
+      const now = Date.now();
+      let res = null;
+      try { res = await fbGet(FRIEND_ROOM_PATH + "/" + code, { etag: true }); } catch (_) { res = null; }
+      if (!res || !res.ok) {
+        friendSetMsg("⚠️ 실시간 서버에 연결할 수 없어요. 잠시 후 다시 시도해 주세요.", "err");
+        return false;
+      }
+      const room = res.data;
+      if (!room || typeof room !== "object" || (room.kind && room.kind !== "friend") || !room.black || !room.createdAt) {
+        friendSetMsg("그런 방 코드가 없어요. 코드를 다시 확인해 주세요.", "err");
+        if (room && typeof room === "object" && !room.black) fbDelete(FRIEND_ROOM_PATH + "/" + code).catch(function () {});
+        return false;
+      }
+      if (friendRoomStale(room, now)) {
+        friendSetMsg("오래되어 닫힌 방이에요. 새 방을 만들어 주세요.", "err");
+        return false;
+      }
+      if (grankRoomWinner(room) !== 0) {
+        friendSetMsg("이미 끝난 방이에요. 새 방을 만들어 주세요.", "err");
+        return false;
+      }
+      const bId = room.black && room.black.id ? room.black.id : "";
+      const wId = room.white && room.white.id ? room.white.id : "";
+      if (bId === pl.id) {
+        enterFriendWaiting(code, room);
+        return true;
+      }
+      if (wId && wId !== pl.id) {
+        friendSetMsg("이 방은 이미 친구가 입장해 대국 중이에요.", "err");
+        return false;
+      }
+      if (wId === pl.id) {
+        enterFriendPlaying(code, room, 2);
+        return true;
+      }
+      if (room.white) {
+        friendSetMsg("이 방은 이미 친구가 입장해 대국 중이에요.", "err");
+        return false;
+      }
+      if (room.status !== "waiting") {
+        friendSetMsg("지금은 입장할 수 없는 방이에요. 새 방을 만들어 주세요.", "err");
+        return false;
+      }
+      const meRec = { id: pl.id, nick: sanitizeNick(pl.nick) || grankRandomNick(), avatar: sanitizeAvatar(pl.avatar), rank: gRank.rank, points: gRank.points };
+      // 원자적 좌석 선점: white 슬롯만 ETag 조건부 PUT — 방장 heartbeat와 충돌하지 않고 두 친구가 동시에 못 들어온다.
+      let whiteGet = null;
+      try { whiteGet = await fbGet(FRIEND_ROOM_PATH + "/" + code + "/white", { etag: true }); } catch (_) { whiteGet = null; }
+      if (!whiteGet || !whiteGet.ok) {
+        friendSetMsg("⚠️ 실시간 서버에 연결할 수 없어요. 잠시 후 다시 시도해 주세요.", "err");
+        return false;
+      }
+      if (whiteGet.data) {
+        const w = whiteGet.data;
+        if (!(w && typeof w === "object" && w.id === pl.id)) {
+          friendSetMsg("이 방은 이미 친구가 입장해 대국 중이에요.", "err");
+          return false;
+        }
+      } else {
+        const lockOpts = whiteGet.etag ? { ifMatch: whiteGet.etag } : undefined;
+        let lockRes = null;
+        try { lockRes = await fbPut(FRIEND_ROOM_PATH + "/" + code + "/white", meRec, lockOpts); } catch (_) { lockRes = null; }
+        if (!lockRes || !lockRes.ok) {
+          if (lockRes && lockRes.status === 412) friendSetMsg("이 방은 이미 친구가 입장해 대국 중이에요.", "err");
+          else friendSetMsg("⚠️ 실시간 서버에 연결할 수 없어요. 잠시 후 다시 시도해 주세요.", "err");
+          return false;
+        }
+      }
+      const patch = {
+        status: "playing", turn: BLACK, moves: [], winner: 0, resultReason: "",
+        lastMoveAt: now, turnDeadline: now + TURN_TIME_MS, gameNo: 1, draw: {}, rematch: {}, settled: {}
+      };
+      let pr = null;
+      try { pr = await fbPatch(FRIEND_ROOM_PATH + "/" + code, patch); } catch (_) { pr = null; }
+      if (!pr || !pr.ok) {
+        try { await fbDelete(FRIEND_ROOM_PATH + "/" + code + "/white"); } catch (_) {}
+        friendSetMsg("⚠️ 실시간 서버에 연결할 수 없어요. 잠시 후 다시 시도해 주세요.", "err");
+        return false;
+      }
+      const now2 = Date.now();
+      fbPut(FRIEND_ROOM_PATH + "/" + code + "/hb/" + pl.id, now2).catch(function () {});
+      const updated = Object.assign({}, room, patch, { white: meRec });
+      updated.hb = Object.assign({}, (room.hb && typeof room.hb === "object") ? room.hb : {}, { [pl.id]: now2 });
+      enterFriendPlaying(code, updated, 2);
+      return true;
+    } finally { friendSetBusy(false); }
+  }
+
+  async function friendPollWaitingOnce() {
+    const code = GRANK.code;
+    const pl = gPlayer;
+    if (!code) return;
+    const now = Date.now();
+    if (pl && pl.id && now - GRANK.lastHbAt >= GRANK_HB_MS) {
+      GRANK.lastHbAt = now;
+      fbPut(FRIEND_ROOM_PATH + "/" + code + "/hb/" + pl.id, now).catch(function () {});
+    }
+    let res = null;
+    try { res = await fbGet(FRIEND_ROOM_PATH + "/" + code); } catch (_) {
+      GRANK.serverOk = false; GRANK.lastError = "network"; renderRankPane(); updateUI(); return;
+    }
+    if (GRANK.status !== "waiting" || GRANK.code !== code) return;
+    if (!res.ok) { GRANK.serverOk = false; GRANK.lastError = "network"; renderRankPane(); updateUI(); return; }
+    GRANK.serverOk = true;
+    GRANK.lastError = "";
+    const room = res.data;
+    if (!room || typeof room !== "object" || !room.black || !room.createdAt) {
+      if (room && typeof room === "object") { try { await fbDelete(FRIEND_ROOM_PATH + "/" + code); } catch (_) {} }
+      GRANK.context = "rank"; GRANK.code = ""; GRANK.status = "idle"; GRANK.roomId = ""; GRANK.room = null; GRANK.friendWaitAt = 0;
+      grankStopPoll(); grankOverlayTimerStop();
+      if (modalBackdrop) modalBackdrop.classList.remove("show");
+      try { sessionStorage.removeItem(GSESSION_KEY); } catch (_) {}
+      renderRankPane(); updateUI();
+      toast("친구 방이 닫혔어요.");
+      return;
+    }
+    if (room.white && typeof room.white === "object") {
+      enterFriendPlaying(code, room, 1);
+      return;
+    }
+    renderRankPane();
+    updateUI();
+  }
+
+  function friendRematchState(room) {
+    const r = room || GRANK.room;
+    const pl = gPlayer;
+    if (!r || !pl || !pl.id) return "none";
+    const votes = (r.rematch && typeof r.rematch === "object") ? r.rematch : {};
+    const mine = !!votes[pl.id];
+    const bId = (r.black && r.black.id) ? r.black.id : "";
+    const wId = (r.white && r.white.id) ? r.white.id : "";
+    const oppId = (bId === pl.id) ? wId : bId;
+    const opp = !!(oppId && votes[oppId]);
+    if (mine && opp) return "both";
+    if (mine) return "mine";
+    if (opp) return "opp";
+    return "none";
+  }
+  function friendMaybeRematch(room) {
+    if (!friendContextActive() || !room || !gPlayer) return false;
+    const votes = (room.rematch && typeof room.rematch === "object") ? room.rematch : {};
+    const b = room.black && room.black.id ? room.black.id : "";
+    const w = room.white && room.white.id ? room.white.id : "";
+    if (!b || !w || !votes[b] || !votes[w]) return false;
+    if (room.hostId !== gPlayer.id) return false;
+    if (GRANK.rematchBusy) return false;
+    const now = Date.now();
+    const nextGameNo = (Number(room.gameNo) || 1) + 1;
+    const updated = Object.assign({}, room, {
+      black: room.white, white: room.black, turn: BLACK, moves: [], winner: 0, resultReason: "",
+      lastMoveAt: now, turnDeadline: now + TURN_TIME_MS, gameNo: nextGameNo, draw: {}, rematch: {}, settled: {}
+    });
+    updated.hb = {};
+    updated.hb[updated.black.id] = now;
+    updated.hb[updated.white.id] = now;
+    GRANK.rematchBusy = true;
+    fbPut(onlineRoomPath(GRANK.roomId), updated).catch(function () {}).then(function () { GRANK.rematchBusy = false; });
+    return true;
+  }
+  function friendRequestRematch() {
+    if (!friendContextActive() || !rankInRoom() || !gameOver) return false;
+    const rs = friendRematchState();
+    if (rs === "mine" || rs === "both") {
+      toast("이미 한 판 더를 요청했어요. 상대가 누르면 흑/백을 바꿔 새로 시작해요.");
+      return false;
+    }
+    const pl = ensureGPlayer();
+    const now = Date.now();
+    const room = GRANK.room || {};
+    room.rematch = Object.assign({}, (room.rematch && typeof room.rematch === "object") ? room.rematch : {}, { [pl.id]: now });
+    GRANK.room = room;
+    GRANK.roomSig = grankRoomSig(room);
+    fbPut(onlineRoomPath(GRANK.roomId) + "/rematch/" + pl.id, now).catch(function () {});
+    if (modalBackdrop) modalBackdrop.classList.remove("show");
+    renderRankPane();
+    updateUI();
+    toast("🔄 한 판 더를 요청했어요. 상대가 누르면 흑/백을 바꿔 바로 시작해요.");
+    return true;
+  }
+  function leaveFriendRoom() {
+    if (!friendContextActive()) return false;
+    const pl = gPlayer;
+    const room = GRANK.room || {};
+    const code = GRANK.code || GRANK.roomId;
+    const isHost = !!(pl && ((room.hostId && room.hostId === pl.id) || (room.black && room.black.id === pl.id)));
+    const waiting = GRANK.status === "waiting";
+    const playing = GRANK.status === "playing" && !!room && !gameOver;
+    if (playing && code) {
+      const oppSide = GRANK.mySide === 1 ? 2 : 1;
+      fbPatch(FRIEND_ROOM_PATH + "/" + code, { winner: oppSide, resultReason: "abandon", turnDeadline: 0 }).catch(function () {});
+    } else if (waiting && code) {
+      fbDelete(FRIEND_ROOM_PATH + "/" + code).catch(function () {});
+    } else if (gameOver && isHost && code) {
+      fbDelete(FRIEND_ROOM_PATH + "/" + code).catch(function () {});
+    }
+    if (modalBackdrop) modalBackdrop.classList.remove("show");
+    leaveRankRoomLocal("idle");
+    renderRankPane();
+    updateUI();
+    toast(playing ? "친구 방을 나가 기권 처리됐어요. 상대가 승리해요." : (waiting ? "친구 방을 닫았어요." : "친구 방을 나왔어요."));
+    return true;
+  }
+
+  function onlineKifuGid() {
+    if (mode !== "online") return "";
+    if (!rankViewActive()) return NET.gameId || "";
+    if (friendContextActive()) {
+      return "friend:" + (GRANK.code || GRANK.roomId || "") + ":" + ((GRANK.room && (Number(GRANK.room.gameNo) || 1)) || 1);
+    }
+    return GRANK.roomId || "";
+  }
+  function roomCodeFromUrl() {
+    try {
+      const c = new URLSearchParams(window.location.search || "").get("room");
+      return friendCodeValid(c) ? c : "";
+    } catch (_) { return ""; }
+  }
+  async function tryPendingFriendAutoJoin() {
+    if (!pendingFriendCode || !nickConfirmed() || friendActionBusy) return false;
+    const code = pendingFriendCode;
+    if (mode === "online" && friendContextActive() && GRANK.code === code && (GRANK.status === "waiting" || GRANK.status === "playing")) return false;
+    if (mode === "online" && rankBusy() && !(friendContextActive() && GRANK.code === code)) {
+      pendingFriendCode = "";
+      openFriendRoomModal(code, "진행 중인 대국을 마친 뒤 친구 방에 입장해 주세요.");
+      return false;
+    }
+    pendingFriendCode = "";
+    if (mode !== "online" || onlineTab !== "rank") {
+      alkOn = false; aim = null; aiThinking = false; rule = RULE;
+      mode = "online"; onlineTab = "rank"; gameStarted = true;
+      enterRankView();
+    }
+    if (!grankServerConfigured()) {
+      openFriendRoomModal(code, "⚠️ 실시간 서버에 연결할 수 없어요. 잠시 후 다시 시도해 주세요.");
+      return false;
+    }
+    const ok = await joinFriendRoom(code);
+    if (!ok) {
+      const msg = friendRoomMsg ? friendRoomMsg.textContent : "";
+      openFriendRoomModal(code, msg || "방에 입장하지 못했어요. 코드를 다시 확인해 주세요.");
+    }
+    return ok;
+  }
 
   // ----- Firebase Realtime Database REST 어댑터 (SDK 없이 fetch만 사용) -----
   function grankFbUrl(path) { return grankBaseUrl() + "/" + String(path).replace(/^\/+/, "") + ".json"; }
@@ -5236,9 +5934,16 @@
   function grankOverlayTimerStart() {
     if (GRANK.overlayTimer !== null) return;
     GRANK.overlayTimer = setInterval(function () {
-      const show = GRANK.status === "queueing" && rankViewActive();
-      if (!show) { grankOverlayTimerStop(); if (grankQueueOverlay) grankQueueOverlay.classList.remove("show"); return; }
+      const qShow = GRANK.status === "queueing" && rankViewActive() && !friendContextActive();
+      const fShow = GRANK.status === "waiting" && rankViewActive() && friendContextActive();
+      if (!qShow && !fShow) {
+        grankOverlayTimerStop();
+        if (grankQueueOverlay) grankQueueOverlay.classList.remove("show");
+        if (friendWaitOverlay) friendWaitOverlay.classList.remove("show");
+        return;
+      }
       if (grankOverlayElapsed) grankOverlayElapsed.textContent = grankQueueElapsedText();
+      if (friendWaitElapsed) friendWaitElapsed.textContent = friendElapsedText();
     }, 1000);
   }
   function grankOverlayTimerStop() {
@@ -5253,6 +5958,10 @@
       if (GRANK.status === "queueing") {
         await grankPollQueueOnce();
         if (GRANK.status === "queueing") renderRankPane(); // 경과 시간(0:05…) 갱신
+      }
+      else if (GRANK.status === "waiting") {
+        await friendPollWaitingOnce();
+        if (GRANK.status === "waiting") renderRankPane();
       }
       else if (GRANK.status === "playing" && GRANK.roomId) await grankPollRoomOnce();
       return true;
@@ -5378,6 +6087,9 @@
   }
 
   function enterRankRoom(roomId, room, side) {
+    GRANK.context = "rank";
+    GRANK.code = "";
+    GRANK.friendWaitAt = 0;
     GRANK.status = "playing";
     GRANK.roomId = roomId;
     GRANK.room = room;
@@ -5411,7 +6123,12 @@
     GRANK.lastResult = null;
     GRANK.lastError = "";
     GRANK.lastHbAt = 0;
-    if (GRANK.status !== "queueing" && GRANK.status !== "playing") {
+    GRANK.context = "rank";
+    GRANK.code = "";
+    GRANK.friendWaitAt = 0;
+    GRANK.rematchBusy = false;
+    if (modalBackdrop) modalBackdrop.classList.remove("show");
+    if (GRANK.status !== "queueing" && GRANK.status !== "waiting" && GRANK.status !== "playing") {
       grankStopPoll();
       grankOverlayTimerStop();
       if (grankQueueOverlay) grankQueueOverlay.classList.remove("show");
@@ -5425,7 +6142,28 @@
       if (!raw) return false;
       const s = JSON.parse(raw);
       if (!s || typeof s.roomId !== "string" || !/^[A-Za-z0-9_-]{1,64}$/.test(s.roomId)) return false;
+      if (s.context === "friend") {
+        const code = (typeof s.code === "string" && friendCodeValid(s.code)) ? s.code : s.roomId;
+        if (!friendCodeValid(code)) return false;
+        GRANK.context = "friend";
+        GRANK.code = code;
+        GRANK.roomId = code;
+        GRANK.mySide = (s.side === 1 || s.side === 2) ? s.side : 1;
+        GRANK.room = null;
+        GRANK.roomSig = "";
+        GRANK.finishedRoom = "";
+        GRANK.settledRoom = "";
+        GRANK.lastResult = null;
+        if (s.waiting) { GRANK.status = "waiting"; GRANK.friendWaitAt = Date.now(); GRANK.queueAt = 0; GRANK.mySide = 1; }
+        else { GRANK.status = "playing"; GRANK.friendWaitAt = 0; }
+        GRANK.lastHbAt = Date.now();
+        if (grankServerConfigured()) { grankStartPoll(); grankPollTick(); }
+        return true;
+      }
       if (s.side !== 1 && s.side !== 2) return false;
+      GRANK.context = "rank";
+      GRANK.code = "";
+      GRANK.friendWaitAt = 0;
       GRANK.status = "playing";
       GRANK.roomId = s.roomId;
       GRANK.mySide = s.side;
@@ -5477,6 +6215,9 @@
     }
     const pl = ensureGPlayer();
     grankStopPoll();
+    GRANK.context = "rank";
+    GRANK.code = "";
+    GRANK.friendWaitAt = 0;
     GRANK.status = "queueing";
     GRANK.queueAt = Date.now();
     GRANK.roomId = "";
@@ -5534,7 +6275,8 @@
     const roomId = GRANK.roomId;
     if (!roomId) return;
     let res = null;
-    try { res = await fbGet(`${GRANK_ROOM_PATH}/${roomId}`); } catch (_) {
+    const roomPath = onlineRoomPath(roomId);
+    try { res = await fbGet(roomPath); } catch (_) {
       GRANK.serverOk = false; GRANK.lastError = "network"; renderRankPane(); updateUI(); return;
     }
     if (GRANK.status !== "playing" || GRANK.roomId !== roomId) return;
@@ -5542,8 +6284,13 @@
     GRANK.serverOk = true;
     GRANK.lastError = "";
     const room = res.data;
-    if (!room || typeof room !== "object") {
-      if (GRANK.status === "playing" && !gameOver) toast("대기방 정보를 찾을 수 없어요. 다시 매칭해 주세요.");
+    const friendBroken = friendContextActive() && !!room && typeof room === "object" && (!room.black || !room.white || !room.createdAt);
+    if (!room || typeof room !== "object" || friendBroken) {
+      const wasFriend = friendContextActive();
+      if (wasFriend) {
+        try { await fbDelete(FRIEND_ROOM_PATH + "/" + roomId); } catch (_) {}
+      }
+      if (GRANK.status === "playing" && !gameOver) toast(wasFriend ? "친구 방이 닫혔어요." : "대기방 정보를 찾을 수 없어요. 다시 매칭해 주세요.");
       leaveRankRoomLocal("idle");
       renderRankPane();
       updateUI();
@@ -5556,27 +6303,47 @@
       const incMv = grankNormalizeMoves(room.moves).length;
       const curW = grankRoomWinner(curRoom);
       const incW = grankRoomWinner(room);
-      if (curW !== 0 && incW === 0) return;
-      if (curW === 0 && incW === 0 && curMv > incMv) return;
+      const curGameNo = Number(curRoom.gameNo) || 1;
+      const incGameNo = Number(room.gameNo) || 1;
+      if (incGameNo <= curGameNo) {
+        if (curW !== 0 && incW === 0) return;
+        if (curW === 0 && incW === 0 && curMv > incMv) return;
+        if (friendContextActive() && gPlayer && gPlayer.id) {
+          const myId = gPlayer.id;
+          const curRem = (curRoom.rematch && typeof curRoom.rematch === "object") ? curRoom.rematch : {};
+          const incRem = (room.rematch && typeof room.rematch === "object") ? room.rematch : {};
+          if (curRem[myId] && !incRem[myId]) return; // optimistic rematch vote not yet persisted → stale poll
+          const curDraw = (curRoom.draw && typeof curRoom.draw === "object") ? curRoom.draw : {};
+          const incDraw = (room.draw && typeof room.draw === "object") ? room.draw : {};
+          if (curDraw[myId] && !incDraw[myId]) return; // optimistic draw request not yet persisted
+        }
+      }
     }
+    const prevPollGameNo = Number(GRANK.room && GRANK.room.gameNo) || 1;
+    const incomingGameNo = Number(room.gameNo) || 1;
+    const pollRematchReset = friendContextActive() && incomingGameNo > prevPollGameNo;
     GRANK.room = room;
     const pl = gPlayer;
     if (pl && room.black && room.black.id === pl.id) GRANK.mySide = 1;
     else if (pl && room.white && room.white.id === pl.id) GRANK.mySide = 2;
     GRANK.opponent = GRANK.mySide === 1 ? (room.white || null) : (room.black || null);
     const now = Date.now();
-    if (pl && pl.id && now - GRANK.lastHbAt >= GRANK_HB_MS) {
+    const roomAlreadyOver = grankRoomWinner(room) !== 0;
+    if (pl && pl.id && !gameOver && !roomAlreadyOver && now - GRANK.lastHbAt >= GRANK_HB_MS) {
       GRANK.lastHbAt = now;
-      fbPut(`${GRANK_ROOM_PATH}/${roomId}/hb/${pl.id}`, now).catch(function () {});
+      fbPut(roomPath + "/hb/" + pl.id, now).catch(function () {});
     }
     const sig = grankRoomSig(room);
     if (sig !== GRANK.roomSig) {
-      applyRankRoomToBoard(room);
+      applyRankRoomToBoard(room, pollRematchReset);
     } else {
       renderRankPane();
       updateUI();
     }
-    if (gameOver) return;
+    if (gameOver) {
+      if (friendContextActive()) friendMaybeRematch(room);
+      return;
+    }
     // 🤝 양쪽 모두 무승부 요청 → 상호 동의 무승부 (변동 0P · 기록 저장)
     if (grankDrawState() === "both") { rankFinalizeAgreedDraw(); return; }
     // 상대 접속 끊김(하트비트 타임아웃) → 내 승리
@@ -5635,7 +6402,7 @@
     room.turnDeadline = now + TURN_TIME_MS;
     GRANK.room = room;
     GRANK.roomSig = grankRoomSig(room);
-    fbPatch(`${GRANK_ROOM_PATH}/${GRANK.roomId}`, {
+    fbPatch(onlineRoomPath(GRANK.roomId), {
       moves: room.moves, turn: room.turn, lastMoveAt: now, turnDeadline: room.turnDeadline, winner: 0, resultReason: ""
     }).catch(function () {});
   }
@@ -5652,15 +6419,24 @@
     room.turnDeadline = 0;
     GRANK.room = room;
     GRANK.roomSig = grankRoomSig(room);
-    fbPatch(`${GRANK_ROOM_PATH}/${GRANK.roomId}`, {
+    fbPatch(onlineRoomPath(GRANK.roomId), {
       winner: winnerCode, resultReason: room.resultReason, moves: room.moves,
       turn: room.turn, lastMoveAt: now, turnDeadline: 0
     }).catch(function () {});
   }
 
-  function applyRankRoomToBoard(room) {
+  function applyRankRoomToBoard(room, forceRematchReset) {
     const wasOver = gameOver;
     const prevCount = moves.length;
+    const prevGameNo = Number(GRANK.room && GRANK.room.gameNo) || 1;
+    const nextGameNo = Number(room && room.gameNo) || 1;
+    if (friendContextActive() && (forceRematchReset || nextGameNo > prevGameNo)) {
+      GRANK.finishedRoom = "";
+      GRANK.settledRoom = "";
+      GRANK.lastResult = null;
+      if (modalBackdrop) modalBackdrop.classList.remove("show");
+      toast("🔄 한 판 더! 흑/백을 바꿔 새 대국을 시작해요.");
+    }
     const mv = grankNormalizeMoves(room && room.moves);
     board = createEmptyBoard();
     moves = mv.map(function (m) { return { r: m.r, c: m.c, p: m.p }; });
@@ -5710,6 +6486,16 @@
     const w = grankRoomWinner(room);
     const my = (GRANK.mySide === 1 || GRANK.mySide === 2) ? GRANK.mySide : 0;
     const res = w === 3 ? "d" : ((my && w === my) ? "w" : "l");
+    if (friendContextActive()) {
+      // 친선전: 랭크 점수·전적·ranks 기록을 절대 건드리지 않는다(0P).
+      GRANK.lastResult = {
+        roomId: roomId, result: res, delta: 0, prevRank: gRank.rank, prevPoints: gRank.points,
+        promoted: false, demoted: false, capped: false,
+        rank: gRank.rank, points: gRank.points, reason: room.resultReason || "", winner: w, friend: true
+      };
+      renderRankPane();
+      return;
+    }
     const out = applyRankResult(gRank, res);
     gRank = out.state;
     saveGRankState(gRank);
@@ -5848,6 +6634,12 @@
 
   function renderRankPane() {
     if (!grankBadge) return;
+    const friendMode = friendContextActive();
+    if (onlineRankMain) onlineRankMain.style.display = friendMode ? "none" : "";
+    if (friendRoomPane) friendRoomPane.style.display = friendMode ? "" : "none";
+    if (friendNoRankNote) friendNoRankNote.style.display = friendMode ? "" : "none";
+    if (friendMode) { renderFriendPane(); return; }
+    if (friendWaitOverlay) friendWaitOverlay.classList.remove("show");
     const qElapsed = grankQueueElapsedText();
     const qShowing = GRANK.status === "queueing" && rankViewActive();
     grankBadge.textContent = grankRankLabel(gRank.rank);
@@ -5931,7 +6723,7 @@
       } else if (GRANK.serverOk === false) { badge = "⚠️ 연결 오류"; msg = "잠시 후 다시 시도해 주세요"; cls = "choose"; }
       grankBannerBadge.textContent = badge;
       grankBannerMsg.textContent = msg;
-      grankBanner.classList.remove("mine", "wait", "over", "watch", "choose", "queueing");
+      grankBanner.classList.remove("mine", "wait", "over", "watch", "choose", "queueing", "friend-mode");
       if (cls) grankBanner.classList.add(cls);
       if (grankServerConfigured() && GRANK.status === "queueing") grankBanner.classList.add("queueing");
     }
@@ -5943,7 +6735,9 @@
     }
     if (btnGRankBannerCancel) btnGRankBannerCancel.style.display = qShowing ? "inline-flex" : "none";
     if (btnGRankRefresh) btnGRankRefresh.style.display = (!qShowing && playingBanner) ? "" : "none";
+    if (btnFriendRoomTop) btnFriendRoomTop.style.display = (!qShowing && !playingBanner) ? "inline-flex" : "none";
     if (grankQueueBar) grankQueueBar.classList.toggle("show", qShowing);
+    if (friendWaitOverlay) friendWaitOverlay.classList.remove("show");
     if (grankQueueText) grankQueueText.textContent = "🔍 상대를 찾는 중… " + qElapsed;
     // 바둑판 정중앙 매칭 대기 카드(반투명 오버레이): 대기 중일 때만 표시
     if (grankQueueOverlay) grankQueueOverlay.classList.toggle("show", qShowing);
@@ -5954,7 +6748,83 @@
     }
   }
 
+  function renderFriendPane() {
+    const code = GRANK.code || GRANK.roomId || "";
+    const waiting = GRANK.status === "waiting";
+    const playing = GRANK.status === "playing";
+    const elapsed = friendElapsedText();
+    if (friendPaneCode) friendPaneCode.textContent = code || "----";
+    if (friendWaitCode) friendWaitCode.textContent = code || "----";
+    if (friendWaitElapsed) friendWaitElapsed.textContent = elapsed;
+    if (friendPaneCopyActions) friendPaneCopyActions.style.display = waiting ? "" : "none";
+    if (btnFriendPaneRematch) {
+      const showRematch = playing && gameOver;
+      btnFriendPaneRematch.style.display = showRematch ? "" : "none";
+      const rs = friendRematchState();
+      btnFriendPaneRematch.textContent = rs === "mine" ? "⏳ 한 판 더 요청됨" : (rs === "opp" ? "🔄 한 판 더 수락" : "🔄 한 판 더");
+      btnFriendPaneRematch.disabled = (rs === "mine");
+    }
+    if (btnFriendPaneLeave) btnFriendPaneLeave.textContent = waiting ? "✖ 방 닫기" : "방 나가기";
+    let status = "";
+    let live = false;
+    if (!grankServerConfigured()) {
+      status = "실시간 서버 연결 대기 중이에요.";
+    } else if (GRANK.serverOk === false) {
+      status = "⚠️ 실시간 서버에 연결할 수 없어요. 잠시 후 다시 시도해 주세요.";
+    } else if (waiting) {
+      status = "🔑 친구가 코드를 입력하면 바로 시작돼요 · 기다린 시간 " + elapsed;
+      live = true;
+    } else if (playing && GRANK.room) {
+      const opp = GRANK.opponent;
+      const oppName = (opp && sanitizeNick(opp.nick)) || "친구";
+      if (gameOver) {
+        const w = grankRoomWinner(GRANK.room) || winner;
+        status = w === 3 ? "무승부! 친선전 · 점수 변동 없음" : (w === GRANK.mySide ? "승리! 🎉 친선전 · 점수 변동 없음" : "패배… 친선전 · 점수 변동 없음");
+      } else {
+        status = "⚔️ " + oppName + "님과 친선전 중 · 내 돌 " + (GRANK.mySide === 1 ? "⚫ 흑(선공)" : "⚪ 백(후공)");
+      }
+      live = true;
+    } else if (playing) {
+      status = "🔄 친구 방 정보를 불러오는 중…";
+      live = true;
+    }
+    if (friendPaneStatus) {
+      friendPaneStatus.textContent = status;
+      friendPaneStatus.classList.toggle("live", live);
+    }
+    let badge = "🔑 친선전";
+    let msg = "친구 방 코드로 1:1 대국";
+    let cls = "";
+    if (!grankServerConfigured()) { badge = "🔑 서버 대기 중"; msg = "실시간 서버 연결 대기 중"; cls = "choose"; }
+    else if (waiting) { badge = "🔑 친구 방"; msg = "친구 입장 기다리는 중… " + elapsed; cls = "wait"; }
+    else if (playing && GRANK.room) {
+      badge = GRANK.mySide === 1 ? "내 돌 ⚫ 흑" : "내 돌 ⚪ 백";
+      if (gameOver) {
+        const w = grankRoomWinner(GRANK.room);
+        msg = w === 3 ? "무승부! (점수 변동 없음)" : (w === GRANK.mySide ? "승리! 🎉 (점수 변동 없음)" : "패배… 다음 판에 복수해요!");
+        cls = "over";
+      } else if (rankMyTurn()) { msg = "내 차례예요 (" + (GRANK.mySide === 1 ? "흑" : "백") + ")"; cls = "mine"; }
+      else { msg = "상대 차례 대기 중 (" + (turn === BLACK ? "흑" : "백") + ")"; cls = "wait"; }
+    } else if (GRANK.serverOk === false) { badge = "⚠️ 연결 오류"; msg = "잠시 후 다시 시도해 주세요"; cls = "choose"; }
+    else { msg = "🔄 친구 방 정보를 불러오는 중…"; cls = "wait"; }
+    if (grankBannerBadge) grankBannerBadge.textContent = badge;
+    if (grankBannerMsg) grankBannerMsg.textContent = msg;
+    grankBanner.classList.remove("mine", "wait", "over", "watch", "choose", "queueing");
+    grankBanner.classList.add("friend-mode");
+    if (cls) grankBanner.classList.add(cls);
+    if (btnGRankBannerStart) btnGRankBannerStart.style.display = "none";
+    if (btnGRankBannerCancel) btnGRankBannerCancel.style.display = "none";
+    if (btnFriendRoomTop) btnFriendRoomTop.style.display = "none";
+    if (btnGRankRefresh) btnGRankRefresh.style.display = (playing && GRANK.room) ? "" : "none";
+    if (grankQueueBar) grankQueueBar.classList.remove("show");
+    if (grankQueueOverlay) grankQueueOverlay.classList.remove("show");
+    if (friendWaitOverlay) friendWaitOverlay.classList.toggle("show", waiting && rankViewActive());
+    if (waiting && rankViewActive()) grankOverlayTimerStart();
+    else if (GRANK.status !== "queueing") grankOverlayTimerStop();
+  }
+
   function showRankResultModal() {
+    if (friendContextActive()) { showFriendResultModal(); return; }
     const r = GRANK.lastResult;
     const room = GRANK.room || {};
     const w = grankRoomWinner(room) || winner;
@@ -5999,6 +6869,63 @@
       grankStopPoll();
       leaveRankRoomLocal("idle");
       startRankMatch();
+    };
+    const kifuForModal = findKifuForResultModal();
+    if (kifuForModal) {
+      btnModalKifu.style.display = "";
+      btnModalKifu.onclick = function () {
+        modalBackdrop.classList.remove("show");
+        kifuEntries = loadKifuList();
+        refreshKifuButton();
+        openKifuReplay(kifuForModal.id);
+      };
+    } else {
+      btnModalKifu.style.display = "none";
+      btnModalKifu.onclick = null;
+    }
+    modalBackdrop.classList.add("show");
+    syncTurnTimer();
+  }
+
+  function showFriendResultModal() {
+    const room = GRANK.room || {};
+    const w = grankRoomWinner(room) || winner;
+    const reason = room.resultReason || "";
+    const my = GRANK.mySide;
+    let emoji = "🏆", title = "", desc = "";
+    if (w === 3) {
+      emoji = "🤝";
+      title = "무승부!";
+      desc = "승패 없이 무승부로 끝났어요.";
+    } else if (w === my) {
+      if (reason === "abandon") { emoji = "🔌"; title = "상대 접속 끊김 — 승리!"; desc = "상대의 연결이 끊겨 승리로 처리됐어요."; }
+      else if (reason === "timeout") { emoji = "⏰"; title = "상대 시간 초과 — 승리!"; desc = "상대가 20초 안에 착수하지 못해 승리했어요."; }
+      else if (reason === "resign") { emoji = "🏳️"; title = "상대 기권 — 승리!"; desc = "상대가 기권해 승리했어요."; }
+      else { emoji = "🏆"; title = "승리! 🎉"; desc = moves.length + "수 만에 5목을 완성해 승리했어요."; }
+    } else {
+      if (reason === "timeout") { emoji = "⏰"; title = "시간 초과 — 시간패!"; desc = "20초 안에 착수하지 못해 시간패 했어요."; }
+      else if (reason === "resign") { emoji = "🏳️"; title = "기권 — 패배"; desc = "기권으로 판을 마쳤어요."; }
+      else if (reason === "abandon") { emoji = "🔌"; title = "연결 끊김 — 패배"; desc = "연결이 끊겨 패배로 처리됐어요."; }
+      else { emoji = "😅"; title = "패배…"; desc = "상대가 " + moves.length + "수 만에 5목을 완성했어요."; }
+    }
+    desc += "\n\n🔑 친선전 · 점수 변동 없음 (0P)";
+    const rs = friendRematchState(room);
+    setModalSingle(false);
+    renderModalAvatars(avatarPref, opponentAvatarId());
+    showCharQuote(avatarPref, w === 3 ? "draw" : (w === my ? "win" : "lose"));
+    modalEmoji.textContent = emoji;
+    modalTitle.textContent = title;
+    modalDesc.textContent = desc;
+    modalSecondary.textContent = "방 나가기";
+    modalSecondary.onclick = function () {
+      modalBackdrop.classList.remove("show");
+      leaveFriendRoom();
+    };
+    modalPrimary.disabled = false;
+    modalPrimary.textContent = rs === "mine" ? "⏳ 한 판 더 요청됨" : (rs === "opp" ? "🔄 한 판 더 수락" : "🔄 한 판 더");
+    modalPrimary.onclick = function () {
+      if (friendRematchState() === "mine") return;
+      friendRequestRematch();
     };
     const kifuForModal = findKifuForResultModal();
     if (kifuForModal) {
@@ -6129,6 +7056,31 @@
   const grankBoardNote = document.getElementById("grankBoardNote");
   const btnGRankBoardClose = document.getElementById("btnGRankBoardClose");
   const btnGRankBoardRefresh = document.getElementById("btnGRankBoardRefresh");
+  // 🔑 친구 방 elements
+  const btnFriendRoomTop = document.getElementById("btnFriendRoomTop");
+  const btnFriendRoomOpen = document.getElementById("btnFriendRoomOpen");
+  const friendNoRankNote = document.getElementById("friendNoRankNote");
+  const onlineRankMain = document.getElementById("onlineRankMain");
+  const friendRoomPane = document.getElementById("friendRoomPane");
+  const friendPaneCode = document.getElementById("friendPaneCode");
+  const friendPaneStatus = document.getElementById("friendPaneStatus");
+  const friendPaneCopyActions = document.getElementById("friendPaneCopyActions");
+  const btnFriendPaneCopyCode = document.getElementById("btnFriendPaneCopyCode");
+  const btnFriendPaneCopyLink = document.getElementById("btnFriendPaneCopyLink");
+  const btnFriendPaneRematch = document.getElementById("btnFriendPaneRematch");
+  const btnFriendPaneLeave = document.getElementById("btnFriendPaneLeave");
+  const friendWaitOverlay = document.getElementById("friendWaitOverlay");
+  const friendWaitCode = document.getElementById("friendWaitCode");
+  const friendWaitElapsed = document.getElementById("friendWaitElapsed");
+  const btnFriendWaitCopyCode = document.getElementById("btnFriendWaitCopyCode");
+  const btnFriendWaitCopyLink = document.getElementById("btnFriendWaitCopyLink");
+  const btnFriendWaitClose = document.getElementById("btnFriendWaitClose");
+  const friendRoomBackdrop = document.getElementById("friendRoomBackdrop");
+  const btnFriendRoomClose = document.getElementById("btnFriendRoomClose");
+  const btnFriendCreate = document.getElementById("btnFriendCreate");
+  const btnFriendJoin = document.getElementById("btnFriendJoin");
+  const friendCodeInput = document.getElementById("friendCodeInput");
+  const friendRoomMsg = document.getElementById("friendRoomMsg");
 
   // 5-game test elements
   const testBanner = document.getElementById("testBanner");
@@ -7645,7 +8597,7 @@
     if (mode === "online") {
       if (rankViewActive()) {
         const opp = GRANK.opponent;
-        return (opp && sanitizeNick(opp.nick)) || "글로벌 랭커";
+        return (opp && sanitizeNick(opp.nick)) || (friendContextActive() ? "친구" : "글로벌 랭커");
       }
       let other = "";
       if (mySeat === 1) other = NET.whiteLabel || "";
@@ -7712,7 +8664,7 @@
   function recordKifu(byResign) {
     if (!moves || moves.length === 0) return null;
     if (mode !== "ai" && mode !== "challenge" && mode !== "test" && mode !== "online") return null;
-    const kifuGid = mode === "online" ? (rankViewActive() ? (GRANK.roomId || "") : (NET.gameId || "")) : "";
+    const kifuGid = onlineKifuGid();
     let list = loadKifuList();
     if (mode === "online" && kifuGid) {
       const dup = list.find(function (e) { return e.mode === "online" && e.gameId === kifuGid; });
@@ -7750,7 +8702,7 @@
       const e = findKifuEntry(currentKifuId);
       if (e) return e;
     }
-    const kifuGid = mode === "online" ? (rankViewActive() ? (GRANK.roomId || "") : (NET.gameId || "")) : "";
+    const kifuGid = onlineKifuGid();
     if (mode === "online" && kifuGid) {
       for (const e of kifuEntries) {
         if (e.mode === "online" && e.gameId === kifuGid) return e;
@@ -9034,7 +9986,7 @@
   let turnTimerVisible = false;
 
   function anyGameModalOpen() {
-    const ids = ["modalBackdrop", "testBackdrop", "saveBackdrop", "kifuBackdrop", "skillBackdrop", "alkResultBackdrop", "grankBackdrop", "styleBackdrop"];
+    const ids = ["modalBackdrop", "testBackdrop", "saveBackdrop", "kifuBackdrop", "skillBackdrop", "alkResultBackdrop", "grankBackdrop", "styleBackdrop", "friendRoomBackdrop"];
     for (const id of ids) {
       const el = document.getElementById(id);
       if (el && el.classList && el.classList.contains("show")) return true;
@@ -9060,7 +10012,7 @@
   function turnTimerKeyBase() {
     return [
       mode, diff, mySide, turn, moves.length,
-      mode === "online" ? (rankViewActive() ? "rank:" + (GRANK.roomId || "") + ":" + GRANK.mySide : (NET.gameId || "") + ":" + NET.turn + ":" + String(mySeat)) : "",
+      mode === "online" ? (rankViewActive() ? (friendContextActive() ? "friend:" : "rank:") + (GRANK.roomId || "") + ":" + ((GRANK.room && (Number(GRANK.room.gameNo) || 1)) || 1) + ":" + GRANK.mySide : (NET.gameId || "") + ":" + NET.turn + ":" + String(mySeat)) : "",
       mode === "test" ? testState.results.length + ":" + (testActive() ? 1 : 0) : ""
     ].join("|");
   }
@@ -9194,14 +10146,17 @@
     if (challengePanel) challengePanel.classList.toggle("show", mode === "challenge");
     netBanner.classList.toggle("show", mode === "online" && !rankView);
     grankBanner.classList.toggle("show", mode === "online" && rankView);
-    if (grankQueueBar) grankQueueBar.classList.toggle("show", rankView && GRANK.status === "queueing");
-    if (grankQueueOverlay) grankQueueOverlay.classList.toggle("show", rankView && GRANK.status === "queueing");
-    if (!(rankView && GRANK.status === "queueing")) grankOverlayTimerStop();
+    const queueTimerShow = rankView && !friendContextActive() && GRANK.status === "queueing";
+    const friendTimerShow = rankView && friendContextActive() && GRANK.status === "waiting";
+    if (grankQueueBar) grankQueueBar.classList.toggle("show", queueTimerShow);
+    if (grankQueueOverlay) grankQueueOverlay.classList.toggle("show", queueTimerShow);
+    if (friendWaitOverlay) friendWaitOverlay.classList.toggle("show", friendTimerShow);
+    if (!(queueTimerShow || friendTimerShow)) grankOverlayTimerStop();
     testBanner.classList.toggle("show", mode === "test");
     if (onlineFriendPane) onlineFriendPane.style.display = onlineTab === "friend" ? "" : "none";
     if (onlineRankPane) onlineRankPane.style.display = onlineTab === "rank" ? "" : "none";
     if (onlineTabGroup) setSegActive("onlineTabGroup", onlineTab);
-    if (onlinePanelTitle) onlinePanelTitle.textContent = onlineTab === "rank" ? "🌐 랜덤 매칭 랭크전" : "온라인 · 함께 쓰기";
+    if (onlinePanelTitle) onlinePanelTitle.textContent = onlineTab === "rank" ? (friendContextActive() ? "🔑 친구 방" : "🌐 랜덤 매칭 랭크전") : "온라인 · 함께 쓰기";
     if (btnNetHelp) btnNetHelp.style.display = onlineTab === "rank" ? "none" : "";
 
     const myNickName = myDisplayNick();
@@ -9209,14 +10164,20 @@
       if (rankView) {
         const blk = (GRANK.room && GRANK.room.black) ? GRANK.room.black : null;
         const wht = (GRANK.room && GRANK.room.white) ? GRANK.room.white : null;
+        const friendModeNow = friendContextActive();
+        const friendWaitNow = friendWaitingActive();
         nameBlack.textContent = blk ? (sanitizeNick(blk.nick) || "흑돌") : ((GRANK.mySide !== 2 && myNickName) ? myNickName : "흑돌");
-        subBlack.textContent = GRANK.mySide === 1
-          ? ("선공 · 나" + (blk ? " · " + grankRankLabel(blk.rank) : ""))
-          : (GRANK.mySide === 2 ? ("선공 · 상대" + (blk ? " · " + grankRankLabel(blk.rank) : "")) : "선공");
-        nameWhite.textContent = wht ? (sanitizeNick(wht.nick) || "백돌") : ((GRANK.mySide === 2 && myNickName) ? myNickName : "백돌");
-        subWhite.textContent = GRANK.mySide === 2
-          ? ("후공 · 나" + (wht ? " · " + grankRankLabel(wht.rank) : ""))
-          : (GRANK.mySide === 1 ? ("후공 · 상대" + (wht ? " · " + grankRankLabel(wht.rank) : "")) : "후공");
+        subBlack.textContent = friendModeNow
+          ? (GRANK.mySide === 1 ? "선공 · 나 ⚫" : (GRANK.mySide === 2 ? "선공 · 상대" : "선공"))
+          : (GRANK.mySide === 1
+            ? ("선공 · 나" + (blk ? " · " + grankRankLabel(blk.rank) : ""))
+            : (GRANK.mySide === 2 ? ("선공 · 상대" + (blk ? " · " + grankRankLabel(blk.rank) : "")) : "선공"));
+        nameWhite.textContent = wht ? (sanitizeNick(wht.nick) || "백돌") : (friendWaitNow ? "친구 대기 중" : ((GRANK.mySide === 2 && myNickName) ? myNickName : "백돌"));
+        subWhite.textContent = friendModeNow
+          ? (GRANK.mySide === 2 ? "후공 · 나 ⚪" : (GRANK.mySide === 1 ? "후공 · 상대" : "후공"))
+          : (GRANK.mySide === 2
+            ? ("후공 · 나" + (wht ? " · " + grankRankLabel(wht.rank) : ""))
+            : (GRANK.mySide === 1 ? ("후공 · 상대" + (wht ? " · " + grankRankLabel(wht.rank) : "")) : "후공"));
       } else {
         nameBlack.textContent = NET.blackLabel || (((mySeat === 1 || mySeat === null) && myNickName) ? myNickName : "흑돌");
         nameWhite.textContent = NET.whiteLabel || ((mySeat === 2 && myNickName) ? myNickName : "백돌");
@@ -9375,9 +10336,15 @@
       if (mode === "online") {
         const wside = winnerSideCode(winner);
         if (rankView) {
-          if (winner === 3) statusText.textContent = "무승부! 승패 없이 0P예요.";
-          else if (wside === GRANK.mySide) statusText.textContent = "내가 이겼어요! 🎉";
-          else statusText.textContent = (wside === BLACK ? "흑 승리!" : "백 승리!") + " 다음 판에 복수해요!";
+          if (friendContextActive()) {
+            if (winner === 3) statusText.textContent = "무승부! 친선전 · 점수 변동 없음.";
+            else if (wside === GRANK.mySide) statusText.textContent = "내가 이겼어요! 🎉 (친선전)";
+            else statusText.textContent = (wside === BLACK ? "흑 승리!" : "백 승리!") + " 다음 판에 복수해요!";
+          } else {
+            if (winner === 3) statusText.textContent = "무승부! 승패 없이 0P예요.";
+            else if (wside === GRANK.mySide) statusText.textContent = "내가 이겼어요! 🎉";
+            else statusText.textContent = (wside === BLACK ? "흑 승리!" : "백 승리!") + " 다음 판에 복수해요!";
+          }
         } else if (winner === 3) statusText.textContent = moves.length >= SIZE * SIZE ? "무승부! 판이 꽉 찼어요." : "무승부! 더 놓아도 오목이 안 돼요.";
         else if (winner === 4) statusText.textContent = "흑 기권 — 백 승리!";
         else if (winner === 5) statusText.textContent = "백 기권 — 흑 승리!";
@@ -9403,9 +10370,16 @@
       statusText.textContent = "렌주룰 금수 자리(3·3 / 4·4 / 장목)예요.";
     } else if (mode === "online") {
       if (rankView) {
-        if (!rankInRoom()) statusText.textContent = GRANK.status === "queueing" ? "🎲 상대를 찾는 중이에요…" : "🌐 랜덤 매칭을 시작하면 전 세계 플레이어와 대국할 수 있어요.";
-        else if (rankMyTurn()) statusText.textContent = `${GRANK.mySide === BLACK ? "흑" : "백"} 차례예요.${confirmTap && !aim ? " 자리를 눌러 겨냥해 주세요." : " 원하는 교차점을 눌러 주세요."} (20초)`;
-        else statusText.textContent = "상대 차례 대기 중이에요. 상대가 두면 자동으로 동기화돼요.";
+        if (friendContextActive()) {
+          if (GRANK.status === "waiting") statusText.textContent = "🔑 친구 입장을 기다리는 중이에요… (방 코드 " + (GRANK.code || "----") + ")";
+          else if (!rankInRoom()) statusText.textContent = "🔑 친구 방을 만들거나 4자리 코드로 입장해 보세요.";
+          else if (rankMyTurn()) statusText.textContent = `${GRANK.mySide === BLACK ? "흑" : "백"} 차례예요.${confirmTap && !aim ? " 자리를 눌러 겨냥해 주세요." : " 원하는 교차점을 눌러 주세요."} (20초 · 친선전)`;
+          else statusText.textContent = "상대 차례 대기 중이에요. 상대가 두면 자동으로 동기화돼요.";
+        } else {
+          if (!rankInRoom()) statusText.textContent = GRANK.status === "queueing" ? "🎲 상대를 찾는 중이에요…" : "🌐 랜덤 매칭을 시작하면 전 세계 플레이어와 대국할 수 있어요.";
+          else if (rankMyTurn()) statusText.textContent = `${GRANK.mySide === BLACK ? "흑" : "백"} 차례예요.${confirmTap && !aim ? " 자리를 눌러 겨냥해 주세요." : " 원하는 교차점을 눌러 주세요."} (20초)`;
+          else statusText.textContent = "상대 차례 대기 중이에요. 상대가 두면 자동으로 동기화돼요.";
+        }
       } else if (mySeat === null) statusText.textContent = "온라인 대국이에요. 위에서 내 자리를 선택해 주세요.";
       else if (mySeat === 0) statusText.textContent = `관전 중이에요 · ${turn === BLACK ? "흑" : "백"} 차례`;
       else if (onlineMyTurn()) statusText.textContent = `${mySeat === BLACK ? "흑" : "백"} 차례예요.${confirmTap && !aim ? " 자리를 눌러 겨냥해 주세요." : " 원하는 교차점을 눌러 주세요."}`;
@@ -9888,7 +10862,10 @@
   }
 
   function resetGame() {
-    if (rankViewActive()) { toast("🌐 랭크전에서는 🎲 랜덤 매칭 시작 / 🔄 재매칭을 사용해 주세요."); return; }
+    if (rankViewActive()) {
+      if (friendContextActive()) { toast("🔑 친선전에서는 결과 화면의 🔄 한 판 더 또는 방 나가기를 사용해 주세요."); return; }
+      toast("🌐 랭크전에서는 🎲 랜덤 매칭 시작 / 🔄 재매칭을 사용해 주세요."); return;
+    }
     if (mode === "online") { startNewOnlineGame(); return; }
     resetLocalBoard();
   }
@@ -9896,7 +10873,7 @@
   function undoMove() {
     // 사람끼리의 대국(온라인 친구 함께하기 · 글로벌 랜덤 매칭 랭크전)은 무르기 완전 제외
     if (mode === "online") {
-      toast(rankViewActive() ? "🌐 랭크전에서는 무르기를 사용할 수 없어요." : "🤝 온라인 대국에서는 무르기를 사용할 수 없어요.");
+      toast(rankViewActive() ? (friendContextActive() ? "🔑 친선전에서는 무르기를 사용할 수 없어요." : "🌐 랭크전에서는 무르기를 사용할 수 없어요.") : "🤝 온라인 대국에서는 무르기를 사용할 수 없어요.");
       updateUI();
       return;
     }
@@ -12338,7 +13315,10 @@
     else onlineRequestDraw();
   });
   btnNewGame.addEventListener("click", () => {
-    if (rankViewActive()) { toast("🌐 랭크전에서는 🎲 랜덤 매칭 시작 / 🔄 재매칭 버튼을 사용해 주세요."); return; }
+    if (rankViewActive()) {
+      if (friendContextActive()) { toast("🔑 친선전에서는 결과 화면의 🔄 한 판 더 또는 방 나가기를 사용해 주세요."); return; }
+      toast("🌐 랭크전에서는 🎲 랜덤 매칭 시작 / 🔄 재매칭 버튼을 사용해 주세요."); return;
+    }
     if (!gameOver) { toast("경기가 끝난 뒤에 새 대국을 시작할 수 있어요."); return; }
     if (mode === "online") {
       if (!onlineSeated()) { toast("자리를 선택한 뒤 새 대국을 시작할 수 있어요."); return; }
@@ -12352,7 +13332,8 @@
   btnResign.addEventListener("click", () => {
     if (rankViewActive()) {
       if (!rankCanResign()) return;
-      showConfirmModal("🏳️", "기권하시겠어요?", "기권하면 패배(-10P)로 처리되고 상대가 승리해요.", "기권하기", () => {
+      const resignDescFriend = friendContextActive() ? "기권하면 패배로 처리되고 상대가 승리해요. 친선전이라 점수 변동은 없어요." : "기권하면 패배(-10P)로 처리되고 상대가 승리해요.";
+      showConfirmModal("🏳️", "기권하시겠어요?", resignDescFriend, "기권하기", () => {
         if (!rankCanResign()) return;
         const oppSide = GRANK.mySide === 1 ? 2 : 1;
         gameOver = true;
@@ -12452,7 +13433,7 @@
       resetRankLocalBoardForQueue();
       updateUI();
     }
-    if (grankServerConfigured() && (GRANK.status === "queueing" || GRANK.status === "playing")) {
+    if (grankServerConfigured() && (GRANK.status === "queueing" || GRANK.status === "waiting" || GRANK.status === "playing")) {
       grankStartPoll();
     }
     renderRankPane();
@@ -12501,7 +13482,7 @@
     if (!b) return;
     const val = b.dataset.val;
     if (rankBusy() && val !== "online") {
-      toast("🌐 랭크전 진행 중에는 다른 모드로 바꿀 수 없어요. 기권은 '기권' 버튼으로 해주세요.");
+      toast(friendContextActive() ? "🔑 친구 방 진행 중에는 다른 모드로 바꿀 수 없어요. 기권은 '기권' 버튼으로 해주세요." : "🌐 랭크전 진행 중에는 다른 모드로 바꿀 수 없어요. 기권은 '기권' 버튼으로 해주세요.");
       return;
     }
     if (val === "alkkagi") {
@@ -12605,7 +13586,7 @@
     if (val !== "friend" && val !== "rank") return;
     if (val === onlineTab) return;
     if (rankBusy()) {
-      toast("🌐 랭크전 진행 중에는 다른 탭으로 바꿀 수 없어요. 기권은 '기권' 버튼으로 해주세요.");
+      toast(friendContextActive() ? "🔑 친구 방 진행 중에는 다른 탭으로 바꿀 수 없어요. 기권은 '기권' 버튼으로 해주세요." : "🌐 랭크전 진행 중에는 다른 탭으로 바꿀 수 없어요. 기권은 '기권' 버튼으로 해주세요.");
       return;
     }
     if (onlineTab === "rank" && val === "friend") {
@@ -12656,9 +13637,40 @@
   });
   btnGRankRefresh.addEventListener("click", () => {
     if (!grankServerConfigured()) { toast("실시간 서버 연결 대기 중이에요. (Firebase URL 설정 필요)"); return; }
-    if (GRANK.status === "idle") { toast("먼저 🎲 랜덤 매칭을 시작해 주세요."); return; }
+    if (GRANK.status === "idle" || GRANK.status === "waiting") { toast(friendContextActive() ? "친구 입장을 기다리는 중이에요." : "먼저 🎲 랜덤 매칭을 시작해 주세요."); return; }
     grankPollTick();
     toast("최신 상태를 동기화했어요.");
+  });
+  // 🔑 친구 방 이벤트
+  if (btnFriendRoomOpen) btnFriendRoomOpen.addEventListener("click", () => openFriendRoomModal());
+  if (btnFriendRoomTop) btnFriendRoomTop.addEventListener("click", () => openFriendRoomModal());
+  if (btnFriendRoomClose) btnFriendRoomClose.addEventListener("click", closeFriendRoomModal);
+  if (friendRoomBackdrop) friendRoomBackdrop.addEventListener("click", (e) => { if (e.target === friendRoomBackdrop) closeFriendRoomModal(); });
+  if (btnFriendCreate) btnFriendCreate.addEventListener("click", () => { createFriendRoom(); });
+  if (btnFriendJoin) btnFriendJoin.addEventListener("click", () => { joinFriendRoom(friendCodeInput ? friendCodeInput.value : ""); });
+  if (friendCodeInput) {
+    friendCodeInput.addEventListener("input", () => {
+      const clean = friendCodeClean(friendCodeInput.value);
+      if (friendCodeInput.value !== clean) friendCodeInput.value = clean;
+      if (clean.length === 4) friendSetMsg("", "");
+    });
+    friendCodeInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); joinFriendRoom(friendCodeInput.value); }
+    });
+  }
+  if (btnFriendWaitCopyCode) btnFriendWaitCopyCode.addEventListener("click", () => { friendCopyCode(); });
+  if (btnFriendWaitCopyLink) btnFriendWaitCopyLink.addEventListener("click", () => { friendCopyLink(); });
+  if (btnFriendPaneCopyCode) btnFriendPaneCopyCode.addEventListener("click", () => { friendCopyCode(); });
+  if (btnFriendPaneCopyLink) btnFriendPaneCopyLink.addEventListener("click", () => { friendCopyLink(); });
+  if (btnFriendWaitClose) btnFriendWaitClose.addEventListener("click", () => { leaveFriendRoom(); });
+  if (btnFriendPaneRematch) btnFriendPaneRematch.addEventListener("click", () => { friendRequestRematch(); });
+  if (btnFriendPaneLeave) btnFriendPaneLeave.addEventListener("click", () => {
+    if (!friendContextActive()) return;
+    if (GRANK.status === "playing" && !gameOver) {
+      showConfirmModal("🚪", "방을 나가시겠어요?", "나가면 기권 패배로 처리되고 상대가 승리해요. 친선전이라 점수 변동은 없어요.", "나가기", () => { leaveFriendRoom(); });
+    } else {
+      leaveFriendRoom();
+    }
   });
   grankNickInput.addEventListener("input", () => {
     const clean = sanitizeNick(grankNickInput.value);
@@ -12717,7 +13729,7 @@
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden && mode === "online") {
       if (rankViewActive()) {
-        if (GRANK.status === "queueing" || GRANK.status === "playing") grankPollTick();
+        if (GRANK.status === "queueing" || GRANK.status === "waiting" || GRANK.status === "playing") grankPollTick();
       } else {
         resyncOnline(false);
       }
@@ -12844,8 +13856,12 @@
   }
 
   // ✏️ 첫 진입(미확정)이면 닉네임 설정 모달을 바로 띄운다 — 한 번 정하면 바꿀 수 없음(확정 후 재오픈 불가)
+  pendingFriendCode = roomCodeFromUrl();
   applyNickLock();
   if (!nickConfirmed()) openNickSetup();
+  if (pendingFriendCode && nickConfirmed()) {
+    setTimeout(function () { tryPendingFriendAutoJoin(); }, 0);
+  }
 
   // Test-only hook (inert unless a harness sets window.__OMOK_DEBUG__ before load)
   if (typeof window !== "undefined" && window.__OMOK_DEBUG__) {
@@ -12887,9 +13903,26 @@
           player: gPlayer, status: GRANK.status, queueAt: GRANK.queueAt, roomId: GRANK.roomId,
           mySide: GRANK.mySide, opponent: GRANK.opponent, room: GRANK.room,
           polling: GRANK.pollTimer !== null, overlayTimer: GRANK.overlayTimer !== null, serverOk: GRANK.serverOk, lastError: GRANK.lastError,
-          lastResult: GRANK.lastResult, settledRoom: GRANK.settledRoom, finishedRoom: GRANK.finishedRoom
+          lastResult: GRANK.lastResult, settledRoom: GRANK.settledRoom, finishedRoom: GRANK.finishedRoom,
+          context: GRANK.context, code: GRANK.code, friendWaitAt: GRANK.friendWaitAt
         }));
       },
+      friend() {
+        return JSON.parse(JSON.stringify({
+          context: GRANK.context, code: GRANK.code, status: GRANK.status, roomId: GRANK.roomId, room: GRANK.room,
+          mySide: GRANK.mySide, opponent: GRANK.opponent, serverOk: GRANK.serverOk, lastError: GRANK.lastError,
+          lastResult: GRANK.lastResult, polling: GRANK.pollTimer !== null, overlayTimer: GRANK.overlayTimer !== null,
+          modalOpen: !!(friendRoomBackdrop && friendRoomBackdrop.classList.contains("show")),
+          msg: friendRoomMsg ? friendRoomMsg.textContent : "", busy: friendActionBusy
+        }));
+      },
+      friendCreate() { return createFriendRoom(); },
+      friendJoin(code) { return joinFriendRoom(code); },
+      friendLeave() { return leaveFriendRoom(); },
+      friendRematch() { return friendRequestRematch(); },
+      friendOpen(code) { openFriendRoomModal(code || ""); return true; },
+      friendCopyCode() { return friendCopyCode(); },
+      friendCopyLink() { return friendCopyLink(); },
       grankConfig(opts) {
         if (opts && typeof opts.url === "string") grankUrlOverride = opts.url;
         return grankBaseUrl();
