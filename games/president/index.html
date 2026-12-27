@@ -2862,7 +2862,7 @@ body[data-view="story"] .vn-stage:not(.choosing) .vn-actor[data-who="me"] .vn-fr
 }
 
 /* v20 — 청사·광장 불법 폭력 난동 무대: 인라인 SVG 경광등·실드 방어선·바리케이드·긴급 경보 */
-.vn-riot{ position:absolute; inset:0; z-index:3; pointer-events:none; opacity:0; transition:opacity .35s ease; }
+.vn-riot{ position:absolute; inset:0 0 46px 0; z-index:3; pointer-events:none; opacity:0; transition:opacity .35s ease; } /* v21 — 하단 46px 띄워 바리케이드가 장면 제목 줄 위에서 끝나게 */
 .vn-stage[data-riot="1"] .vn-riot{ opacity:1; }
 .vn-riot svg{ width:100%; height:100%; display:block; }
 .vn-riot .rt-red{ animation:rtRedFlash 1.05s ease-in-out infinite alternate; }
@@ -2879,6 +2879,39 @@ body[data-view="story"] .vn-stage:not(.choosing) .vn-actor[data-who="me"] .vn-fr
 @keyframes rtVignette{ 0%{ opacity:.5; } 100%{ opacity:1; } }
 @media (prefers-reduced-motion: reduce){
   .vn-riot .rt-red, .vn-riot .rt-blue, .vn-riot .rt-beam-r, .vn-riot .rt-beam-b, .vn-riot .rt-dot, .vn-riot .rt-vignette{ animation:none !important; }
+}
+
+/* v21 — 청사 광장 난동 화면: 장면 제목이 노란 바리케이드 띠 위에 겹치지 않도록 어두운 캡션 칩으로 띄운다 */
+.vn-stage[data-riot="1"] .vn-scene-title{
+  align-self:flex-start; max-width:100%;
+  background:linear-gradient(180deg, rgba(9,14,28,.94), rgba(9,14,28,.8));
+  border:1px solid rgba(238,208,138,.42); border-radius:8px;
+  padding:3px 9px; box-shadow:0 2px 8px rgba(0,0,0,.5);
+  position:relative; z-index:9;
+}
+
+/* v21 — 360×680·390×680: 탄핵소추 표결 컷(3컷)이 스크롤 없이 한 화면에 들어오도록 좌석 25열×12행 컴팩트 */
+@media (max-height:720px){
+  .imp-stage{ gap:6px; padding:10px 12px; }
+  .imp-title{ font-size:19px; }
+  .imp-sub{ font-size:11.5px; line-height:1.42; }
+  .imp-vote{ gap:5px; }
+  .imp-vote-track{ margin-top:12px; }
+  .imp-seats{ grid-template-columns:repeat(25, 1fr); gap:2px; padding:6px; }
+  .imp-verdict, .imp-court-verdict{ padding:8px 10px; }
+  .imp-verdict b, .imp-court-verdict b{ font-size:17px; }
+}
+
+/* v21 — 360×680 취임식 1단계: 무대 높이·간격 컴팩트로 부부 배지·선서 버튼이 잘리지 않게 */
+@media (max-height:700px){
+  body[data-view="inaug"] #ceremony[data-cer-step="1"] .cer-stage{ height:clamp(204px, 31vh, 280px); }
+  body[data-view="inaug"] #ceremony[data-cer-step="1"] .cer-ui{ gap:5px; padding:6px 11px calc(8px + env(safe-area-inset-bottom)); }
+  body[data-view="inaug"] #ceremony[data-cer-step="1"] .cer-step{ gap:5px; }
+  body[data-view="inaug"] #ceremony[data-cer-step="1"] .cer-bubble{ padding:6px 8px; }
+  body[data-view="inaug"] #ceremony[data-cer-step="1"] .cer-bubble p{ line-height:1.46; }
+  body[data-view="inaug"] #ceremony[data-cer-step="1"] .oath-card{ padding:6px 11px 7px; }
+  body[data-view="inaug"] #ceremony[data-cer-step="1"] .oath-card p{ line-height:1.48; margin-top:2px; }
+  .cer-couple, .cer-kicker, .cer-progress{ flex-shrink:0; }
 }
 
 /* v20 — 스토리 화면 하단 2px 넘침 제거(360×680·390×680 문서 높이 = 뷰포트) */
@@ -3181,11 +3214,11 @@ body[data-view="story"] #view-story.view{ padding-bottom:calc(8px + env(safe-are
         </div>
         <div class="vote-clock-row vote-clock-row2">
           <div class="vote-clock"><span class="lbl">투표수</span><strong id="votedText" class="small-num">0명</strong></div>
-          <div class="vote-clock"><span class="lbl">유권자</span><strong class="small-num">44,133,617명</strong></div>
+          <div class="vote-clock"><span class="lbl">유권자</span><strong class="small-num">100,000명</strong></div>
         </div>
         <div class="vote-prog"><i id="voteProgFill"></i></div>
         <div class="vote-date">한빛력 12월 25일 · 오전 6시 ~ 오후 6시 · 전국 투표소</div>
-        <div class="vote-date" id="voteElectorate">국내 유권자 44,133,617명 기준 (외국인·재외국민 제외) · 총인구 5,000만 명 · 총 투표 44,133,617표</div>
+        <div class="vote-date" id="voteElectorate">국내 유권자 100,000명 기준 · 총 투표 100,000표 (10만 표 고정) · 외국인·재외국민 제외</div>
       </div>
       <div class="box-stage">
         <div class="ballot-box" id="ballotBox" aria-label="투명 아크릴 투표함">
@@ -3219,7 +3252,7 @@ body[data-view="story"] #view-story.view{ padding-bottom:calc(8px + env(safe-are
           </div>
           <div class="count-pill"><span id="countProgress">0 / 300</span></div>
         </div>
-        <div class="count-note"><span>대표 표본 <b>300장</b> · 1장 ≈ <b>14.7만 표</b> 환산 · 투표율 <b>100.0%</b></span><span class="cn-sub">국내 유권자 44,133,617명 기준 · 외국인·재외국민 제외 · 총 투표 <b>44,133,617표</b></span></div>
+        <div class="count-note"><span>대표 표본 <b>300장</b> · 1장 ≈ <b>333표</b> 환산 · 총 투표 <b>100,000표</b> · 투표율 <b>100.0%</b></span><span class="cn-sub">국내 유권자 100,000명 기준 · 외국인·재외국민 제외 · 총 투표 <b>100,000표</b></span></div>
         <div class="paper-wrap">
           <div class="ballot-paper" id="ballotPaper">
             <div class="bp-watermark">한빛</div>
@@ -3495,7 +3528,7 @@ body[data-view="story"] #view-story.view{ padding-bottom:calc(8px + env(safe-are
             <div class="cer-plate-party"><b id="inaugParty">중도실용당</b> 후보 · 제21대 한빛 공화국 대통령 당선</div>
             <div class="cer-tone" id="cerTone" hidden></div>
             <div class="cer-deltas" id="cerDeltas" hidden></div>
-            <div class="cer-record">당선 기록 · 투표율 <b id="cerRecordTurnout">100.0%</b> · <b id="cerRecordVotes">44,133,617명</b><br>국내 유권자 전원 투표 · 6개 권역 100.0%</div>
+            <div class="cer-record">당선 기록 · 투표율 <b id="cerRecordTurnout">100.0%</b> · <b id="cerRecordVotes">100,000명</b><br>국내 유권자 전원 투표 · 6개 권역 100.0%</div>
             <button id="cerStartBtn" class="btn gold big cer-cta" type="button">🕯️ 한빛 국립현충원 참배 · 방명록 →</button>
           </div>
         </div>
@@ -3728,7 +3761,7 @@ body[data-view="story"] #view-story.view{ padding-bottom:calc(8px + env(safe-are
           <div class="vn-scrim" aria-hidden="true"></div>
           <!-- v20 — 청사·광장 불법 폭력 난동 대응: 인라인 SVG 경광등·바리케이드·실드 방어선 (파일 추가 0) -->
           <div class="vn-riot" id="vnRiot" aria-hidden="true">
-            <svg viewBox="0 0 390 660" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <svg viewBox="0 0 390 660" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
               <defs>
                 <radialGradient id="rtRedGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff5a52" stop-opacity=".95"/><stop offset=".45" stop-color="#ff2f2f" stop-opacity=".45"/><stop offset="1" stop-color="#ff2f2f" stop-opacity="0"/></radialGradient>
                 <radialGradient id="rtBlueGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#7fc4ff" stop-opacity=".95"/><stop offset=".45" stop-color="#2f7dff" stop-opacity=".45"/><stop offset="1" stop-color="#2f7dff" stop-opacity="0"/></radialGradient>
@@ -4001,11 +4034,11 @@ body[data-view="story"] #view-story.view{ padding-bottom:calc(8px + env(safe-are
       <h2 id="howTitle" class="modal-title">❓ 플레이 방법</h2>
       <div class="how-steps">
         <div class="how-step"><span class="how-no">1</span><div><b>거리 유세 · 현장 민생 유세 · TV 토론회</b><p>정당을 고르면 6개 권역 중 유세지를 골라 <b>유세 연설 4지선다</b> → <b>현장 민생 유세 4지선다</b>를 고르고, 이어서 <b>5당 중 2명의 경쟁 후보와 붙는 TV 후보자 토론회</b>에서 2라운드 <b>4지선다</b> 공방을 벌입니다. 유세와 토론 성적이 초기 여론과 개표 판세에 반영돼요.</p></div></div>
-        <div class="how-step"><span class="how-no">2</span><div><b>당일투표 · 수개표</b><p>아침 6시부터 저녁 6시까지 투표함이 차오른 뒤, 대표 표본 300장(1장 ≈ 14.7만 표 환산)을 한 장씩 펼쳐 5개 정당·무효표 트레이로 직접 분류합니다. <b>⚡ +10장</b>·<b>▶ 자동 개표</b>로 빠르게 넘길 수도 있어요.</p></div></div>
+        <div class="how-step"><span class="how-no">2</span><div><b>당일투표 · 수개표</b><p>아침 6시부터 저녁 6시까지 투표함이 차오른 뒤, 대표 표본 300장(1장 ≈ 333표 환산 · 총 100,000표)을 한 장씩 펼쳐 5개 정당·무효표 트레이로 직접 분류합니다. <b>⚡ +10장</b>·<b>▶ 자동 개표</b>로 빠르게 넘길 수도 있어요.</p></div></div>
         <div class="how-step"><span class="how-no">3</span><div><b>취임식 · 현충원 방명록</b><p>매 판 다른 비서실장 멘트와 취임 선서 → 배우자의 귓속말과 <b>취임사 첫 마디</b> 4지선다(가·나·다·라) → 임기 명패 → <b>한빛 국립현충원 방명록</b>에 첫 다짐을 쓰고 <b>손가락으로 직접 서명</b>(또는 이름 자동 서명)하면 붉은 대통령 인장이 찍힙니다. 첫날 방명록은 퇴임식에서 다시 돌아옵니다.</p></div></div>
         <div class="how-step"><span class="how-no">4</span><div><b>내각 21석 · 국회 청문회 · 국무회의</b><p>국무총리 3인 중 지명 → <b>국회 본회의 표결 태도 4지선다</b>(부결 시 재지명) → <b>20부처 장관 내각 편성 보드</b> → 국회 일괄 청문회(쟁점 장관 2명은 <b>강행 / 조건부 / 지명 철회 / 청문 재개</b> 4지선다) → <b>국무회의 원탁</b>에서 안건 2건을 <b>4지선다</b>로 의결하고 <b>의사봉 탕탕</b> → <b>제1호 결재 서명</b>까지!</p></div></div>
         <div class="how-step"><span class="how-no">5</span><div><b>드라마형 10장 스토리 — 매 판 새 사건 (정규 155편)</b><p>취임 첫 100일부터 마지막 100일까지, <b>10장 대서사</b>가 매 판 다른 사건 <b>20개 장면 내외</b>로 펼쳐집니다. 대화창을 탭해 대사를 넘기고, 대통령의 실제 대사 <b>네 가지(가·나·다·라)</b> 중에서 고르세요. 선택마다 무대가 움직이고, 앞 선택은 <b>제5장·제10장</b> 부메랑으로 되돌아옵니다!</p></div></div>
-        <div class="how-step"><span class="how-no">6</span><div><b>중간 여론조사 · 현장 민생 유세</b><p>유세차 위 <b>연설 라이브</b> 뒤에는 전통시장 국밥·상인 악수·경로당 큰절 같은 <b>현장 민생 유세 4지선다</b>가 이어집니다. 임기 중에는 <b>제2·4·6·8장</b>이 끝날 때마다 <b>한빛리서치 정기 여론조사</b>(긍정/부정/유보 · 추이 그래프 · 세대별 지지)가 발표되고, 여론이 25 이하로 떨어지거나 스캔들·부메랑이 쌓이면 <b>한빛 광장 탄핵 집회</b>가 열립니다. 마지막 장에서도 최종 상태가 나쁘면 결말 탄핵 심판대에 설 수 있어요!</p></div></div>
+        <div class="how-step"><span class="how-no">6</span><div><b>중간 여론조사 · 현장 민생 유세</b><p>유세차 위 <b>연설 라이브</b> 뒤에는 전통시장 국밥·상인 악수·경로당 큰절 같은 <b>현장 민생 유세 4지선다</b>가 이어집니다. 임기 중에는 <b>제2·4·6·8장</b>이 끝날 때마다 <b>한빛리서치 정기 여론조사</b>(긍정/부정/유보 · 추이 그래프 · 세대별 지지)가 발표되고, 여론이 40 미만으로 떨어지거나 스캔들·부메랑이 쌓이면 <b>한빛 광장 탄핵 집회</b>가 열립니다. 마지막 장에서도 최종 상태가 나쁘면 결말 탄핵 심판대에 설 수 있어요!</p></div></div>
       </div>
       <div class="how-box" style="background:#eef4fb;border-color:#b9cfe6">
         <b>💾 이어하기 — 하던 곳에서 자동으로!</b>
@@ -4579,7 +4612,7 @@ window.PRESIDENT_DATA = (function () {
     { id: "kingmaker", icon: "🃏", name: "밀실의 제왕", desc: "룸 안의 거래, 종이 한 장의 밀약 — 보이지 않는 손으로 판을 짰어요. 국회는 움직였지만, 그 모든 문은 닫힌 방에서 열렸습니다." },
     { id: "clean", icon: "🕊️", name: "투명한 승부사", desc: "숨길 수 있었던 것을 매번 먼저 꺼내 보였어요. 아팠지만, ‘저 사람은 덮지 않는다’는 말이 5년의 재산이 되었습니다." },
     { id: "spin", icon: "🎭", name: "여론의 연출가", desc: "흘리고, 뒤집고, 다시 흘렸어요. 국민의 눈길을 판 위에 올려놓는 데는 누구보다 능했던 임기였습니다." },
-    { id: "impeach", icon: "🏛️", name: "헌정의 시험대", desc: "한빛 광장의 불빛이 국회로, 국회가 헌법재판소로 이어졌습니다. 탄핵소추안이 가결되고 헌법재판소가 파면을 선고한 임기 — 권력은 헌법 앞에 멈춰 섰고, 헌정은 시험대를 통과했습니다. 여론 급락(25 이하)이나 스캔들·부메랑 누적이 크면 임기 중은 물론 마지막 장에서도 심판에 설 수 있습니다." }
+    { id: "impeach", icon: "🏛️", name: "헌정의 시험대", desc: "한빛 광장의 불빛이 국회로, 국회가 헌법재판소로 이어졌습니다. 탄핵소추안이 가결되고 헌법재판소가 파면을 선고한 임기 — 권력은 헌법 앞에 멈춰 섰고, 헌정은 시험대를 통과했습니다. 여론 급락(40 미만)이나 스캔들·부메랑 누적이 크면 임기 중은 물론 마지막 장에서도 심판에 설 수 있습니다." }
   ];
 
   /* 대사 한 줄 헬퍼: B(화자, 표정, 대사, 조건flags) */
@@ -4613,7 +4646,7 @@ window.PRESIDENT_DATA = (function () {
 
   /* v14 — 100% 가상 헌법 드라마: 한빛 광장 탄핵 집회 · 한빛 국회 탄핵소추 표결 · 한빛 헌법재판소 심판 */
   var IMPEACH = {
-    trigger: { pollMin: 25, scandalMin: 2, need: 200, seats: 300, justices: 9, upholdMin: 6 },
+    trigger: { pollMin: 40, scandalMin: 2, need: 200, seats: 300, justices: 9, upholdMin: 6 },
     cut1: {
       chip: "한빛일보 호외",
       kicker: "심야 속보 · 한빛 광장",
@@ -4622,7 +4655,7 @@ window.PRESIDENT_DATA = (function () {
       beats: {
         public: [
           { who: "chief", mood: "worried", text: "대통령님… 창밖을 보십시오. 한빛 광장이 불빛으로 가득 찼습니다." },
-          { who: "press", mood: "serious", text: "여론이 25 밑으로 떨어졌습니다. 오늘 밤 집회는 올해 최대 규모입니다. 제 기사 제목도 바꿔야겠습니다." },
+          { who: "press", mood: "serious", text: "여론이 40 밑으로 떨어졌습니다. 오늘 밤 집회는 올해 최대 규모입니다. 제 기사 제목도 바꿔야겠습니다." },
           { who: "citizen", mood: "serious", text: "광장에 나온 시민들은 ‘더는 못 참겠다’고 말합니다. 저도 그 마음을 압니다." },
           { who: "chief", mood: "worried", text: "한빛 국회가 움직입니다. 탄핵소추안 발의가 예고됐습니다. 대통령님, 어떻게 하시겠습니까?" }
         ],
@@ -4856,22 +4889,36 @@ window.PRESIDENT_DATA = (function () {
     s = s.replace(/\{pmName\}/g, (cbNow && cbNow.pm) ? cbNow.pm.name : "국무총리");
     return s;
   }
-  var TOTAL_BALLOTS = 300; /* v19 — 100장 → 300장 확장 (1장 ≈ 14.7만 표) */
-  var TOTAL_VOTES = 44133617; /* 국내 유권자 44,133,617명 × 투표율 100.0% = 총 투표 44,133,617표 (외국인·재외국민 제외) */
+  var TOTAL_BALLOTS = 300; /* v21 — 대표 표본 300장 유지 (1장 ≈ 333표 환산) */
+  var TOTAL_VOTES = 100000; /* v21 — 총 투표 10만 표 고정 (100,000표) */
   var TURNOUT_FINAL = 100.0;
   var FAST_MS = 14; /* 자동 개표 간격(ms) — 300장 약 8초 */
   var BURST_MS = 20; /* +10장 간격(ms) */
   var QUICK_STEP = 10;
-  /* 6개 권역 — 유권자 합 44,133,617명, 최종 투표율 100.0% (합 44,133,617표) */
+  /* 6개 권역 — 유권자 합 100,000명(기존 비율 그대로), 최종 투표율 100.0% (합 100,000표) */
   var REGIONS = [
-    { key: "seoul", name: "서울", electorate: 8606055, final: 100.0 },
-    { key: "gyeonggi", name: "경기·인천", electorate: 14564094, final: 100.0 },
-    { key: "chungcheong", name: "충청", electorate: 4634030, final: 100.0 },
-    { key: "honam", name: "호남", electorate: 4192694, final: 100.0 },
-    { key: "yeongnam", name: "영남", electorate: 9488728, final: 100.0 },
-    { key: "gangwon", name: "강원·제주", electorate: 2648016, final: 100.0 }
+    { key: "seoul", name: "서울", electorate: 19500, final: 100.0 },
+    { key: "gyeonggi", name: "경기·인천", electorate: 33000, final: 100.0 },
+    { key: "chungcheong", name: "충청", electorate: 10500, final: 100.0 },
+    { key: "honam", name: "호남", electorate: 9500, final: 100.0 },
+    { key: "yeongnam", name: "영남", electorate: 21500, final: 100.0 },
+    { key: "gangwon", name: "강원·제주", electorate: 6000, final: 100.0 }
   ];
   function convertVotes(n) { return Math.round(n / TOTAL_BALLOTS * TOTAL_VOTES); }
+  /* v21 — 개표 완료 시 환산 합계를 정확히 총 투표 100,000표로 고정 (반올림 잔여는 무효표에 보정, 초과 시 최다 정당에서 차감) */
+  function convertAllExact(counts, invalid) {
+    var conv = {}, convSum = 0, keys = PARTY_KEYS.slice(), i;
+    for (i = 0; i < keys.length; i++) { conv[keys[i]] = convertVotes(Number(counts && counts[keys[i]]) || 0); convSum += conv[keys[i]]; }
+    var invConv = TOTAL_VOTES - convSum;
+    var guard = 0;
+    while (invConv < 0 && guard < 30) {
+      var mx = null;
+      for (i = 0; i < keys.length; i++) if (conv[keys[i]] > 0 && (mx === null || conv[keys[i]] > conv[mx])) mx = keys[i];
+      if (mx === null) break;
+      conv[mx] -= 1; invConv += 1; guard++;
+    }
+    return { conv: conv, inv: invConv };
+  }
   var NICK_BAD = D.NICK.BAD;
 
   /* ---------- localStorage helpers ---------- */
@@ -7150,11 +7197,11 @@ window.PRESIDENT_DATA = (function () {
     PARTY_KEYS.forEach(function (k) { counted += c.counts[k]; });
     var pct = function (n) { return counted ? (n / counted * 100).toFixed(1) : "0.0"; };
     var maxKey = null, maxVal = 0, tie = false;
-    var convSum = 0;
+    /* v21 — 300 / 300 완료 시에는 환산 합계를 정확히 총 투표 100,000표로 고정 (잔여는 무효표에 보정) */
+    var ex = (counted === TOTAL_BALLOTS) ? convertAllExact(c.counts, c.invalid) : null;
     PARTY_KEYS.forEach(function (k) {
       var n = c.counts[k];
-      var cv = convertVotes(n);
-      convSum += cv;
+      var cv = ex ? ex.conv[k] : convertVotes(n);
       $("tCount_" + k).textContent = n + "표";
       $("tPct_" + k).textContent = pct(n) + "%";
       $("tConv_" + k).textContent = cv.toLocaleString() + "표";
@@ -7163,8 +7210,7 @@ window.PRESIDENT_DATA = (function () {
       if (n > maxVal) { maxVal = n; maxKey = k; tie = false; }
       else if (n === maxVal && n > 0) { tie = true; }
     });
-    /* 300 / 300 완료 시에는 남은 잔여를 무효표에 보정해 합계가 총 투표 44,133,617표와 딱 맞는다. */
-    var invConv = (counted === TOTAL_BALLOTS) ? (TOTAL_VOTES - convSum) : convertVotes(c.invalid);
+    var invConv = ex ? ex.inv : convertVotes(c.invalid);
     $("tCountInvalid").textContent = c.invalid + "표";
     $("tPctInvalid").textContent = pct(c.invalid) + "%";
     $("tConvInvalid").textContent = invConv.toLocaleString() + "표";
@@ -7236,10 +7282,10 @@ window.PRESIDENT_DATA = (function () {
     $("winPartyName").textContent = D.PARTIES[player].name;
     $("winNick").textContent = state.nick;
     var order = PARTY_KEYS.slice().sort(function (a, b) { return c.counts[b] - c.counts[a]; });
-    var convSum = 0;
-    var conv = {};
-    PARTY_KEYS.forEach(function (k) { conv[k] = convertVotes(c.counts[k]); convSum += conv[k]; });
-    var invConv = TOTAL_VOTES - convSum; /* 잔여 보정 → 합계가 정확히 44,133,617표 */
+    /* v21 — 환산 합계를 정확히 총 투표 100,000표로 고정 (잔여 보정) */
+    var ex = convertAllExact(c.counts, c.invalid);
+    var conv = ex.conv;
+    var invConv = ex.inv;
     var html = "";
     order.forEach(function (k) {
       var n = c.counts[k];
@@ -7355,8 +7401,8 @@ window.PRESIDENT_DATA = (function () {
       html += '<button type="button" class="choice vn-choice camp-choice" data-camp="' + c.key + '" style="--i:' + i + '">' +
         '<span class="ch-no">' + letters[i] + '</span>' +
         '<span class="ch-body"><span class="ch-say">' + c.say + '</span>' +
-        '<span class="ch-meta"><span class="ch-tag ' + tagCls + '">' + c.tag + '</span>' +
-        '<span class="ch-hint">' + c.hint + '</span></span></span></button>';
+        '<span class="ch-meta"><span class="ch-tag ' + tagCls + '">' + String(c.tag || "").split("·")[0].trim() + '</span>' +
+        '</span></span></button>';
     });
     box.innerHTML = html;
     var btns = box.querySelectorAll(".camp-choice");
@@ -7543,7 +7589,7 @@ window.PRESIDENT_DATA = (function () {
   /* ======================================================================
      v14 — 100% 가상 헌법 드라마: 한빛 광장 탄핵 집회 · 한빛 국회 탄핵소추 표결
             · 한빛 헌법재판소 최종 선고 (view-impeach · runPhase "impeach")
-     · 발동: 제2장 말미 ~ 제4장, 여론 25 이하 OR 스캔들·부메랑 누적 2회 이상 (한 판 최대 1회)
+     · 발동(v21): 제1장~제10장 모든 스토리 장면 종료 시 — 여론 40 미만(39 이하) OR 스캔들·부메랑 누적 2회 이상 (한 판 최대 1회)
      ====================================================================== */
   var IMP_D = D.IMPEACH || {};
   var IMP_SCANDAL_TAGS = ["cover", "ruthless", "leak"];
@@ -7572,13 +7618,14 @@ window.PRESIDENT_DATA = (function () {
     var rushed = (f.cabinetRushed === "yes" && !seen["epB_cabinet"]) ? 1 : 0;
     return { total: choices + bom + rushed, choices: choices, boomerang: bom, rushed: rushed };
   }
-  /* 발동 사유 — "public"(여론 25 이하) / "scandal"(스캔들·부메랑 2회 이상) / null */
+  /* 발동 사유 — "public"(여론 40 미만 · 39 이하) / "scandal"(스캔들·부메랑 2회 이상) / null */
   function impeachmentReasonNow() {
     var s = state.stats;
     if (!s) return null;
-    var pollMin = (IMP_D.trigger && IMP_D.trigger.pollMin) || 25;
+    var pollMin = (IMP_D.trigger && IMP_D.trigger.pollMin) || 40;
     var scMin = (IMP_D.trigger && IMP_D.trigger.scandalMin) || 2;
-    if ((Number(s.app) || 0) <= pollMin) return "public";
+    /* v21 — 여론 40 미만(< 40, 39 이하)에서만 발동. 40은 미발동 */
+    if ((Number(s.app) || 0) < pollMin) return "public";
     if (scandalCount().total >= scMin) return "scandal";
     return null;
   }
@@ -7587,22 +7634,21 @@ window.PRESIDENT_DATA = (function () {
     if (f.impeachedDone) return false;
     if (f.riggedElection || state.riggedElection) return false;
     if (f.arrestDone) return false;
-    /* v16 — 제3장 말미(index 2)는 마지막 장면이 끝날 때만, 제4장~제8장(index 3..7)은 모든 장면 종료 후 확인 */
-    if (state.chapter === 2) { if (!atChapterEnd) return false; }
-    else if (!(state.chapter >= 3 && state.chapter <= 7)) return false;
+    /* v21 — 제1장~제10장 모든 스토리 장면 종료 후 즉시 확인 (한 판 최대 1회 · atChapterEnd는 호환용 인자) */
     return impeachmentReasonNow();
   }
-  /* v16 — 결말 탄핵: 제10장(마지막 장) 종료 시점, 한 번도 탄핵이 없었다면 최종 상태로 심판대에 선다 */
+  /* v16 — 결말 탄핵: 제10장(마지막 장) 종료 시점, 한 번도 탄핵이 없었다면 최종 상태로 심판대에 선다 (v21 — 여론 40 미만) */
   function finalImpeachReason() {
     var f = state.flags || {};
     if (f.impeachedDone || f.riggedElection || state.riggedElection || f.arrestDone) return null;
     var s = state.stats || {};
-    if ((Number(s.app) || 0) <= 30) return "public";
+    var pollMin = (IMP_D.trigger && IMP_D.trigger.pollMin) || 40;
+    if ((Number(s.app) || 0) < pollMin) return "public";
     if (scandalCount().total >= 2) return "scandal";
     var h = Array.isArray(state.pollHistory) ? state.pollHistory : [];
     if (h.length) {
       var lastPos = Number(h[h.length - 1].pos);
-      if (isFinite(lastPos) && lastPos <= 30) return "public";
+      if (isFinite(lastPos) && lastPos < pollMin) return "public";
     }
     return null;
   }
@@ -7631,7 +7677,7 @@ window.PRESIDENT_DATA = (function () {
     return best ? Number(best.pos) : pollBaseApproval();
   }
   function pollHeadlineKey(pos, delta) {
-    if (pos <= 30) return "low";
+    if (pos < 40) return "low"; /* v21 — 여론 40 미만 경고 헤드라인 */
     if (pos >= 60) return "high";
     if (delta >= 5) return "upBig";
     if (delta >= 1) return "up";
@@ -7765,7 +7811,8 @@ window.PRESIDENT_DATA = (function () {
     var im = state.impeach || {};
     var adj = { honest: 14, coop: 12, bold: 2, ruthless: -22 };
     var cAdj = adj[im.choiceKey] || 0;
-    var defend = Math.round(96 + ((Number(s.app) || 0) - 25) * 1.15 + ((Number(s.par) || 0) - 35) * 1.2 +
+    /* v21 — 여론 기준선 25 → 40: 40 미만(39 이하)에서 발동하는 새 문턱에 맞춘 표결 밸런스 */
+    var defend = Math.round(96 + ((Number(s.app) || 0) - 40) * 1.15 + ((Number(s.par) || 0) - 35) * 1.2 +
       ((Number(s.eco) || 0) - 45) * 0.25 + ((Number(s.sec) || 0) - 45) * 0.25 + cAdj);
     defend = Math.max(15, Math.min(285, defend));
     var voteFor = IMP_NUM.seats - defend;
@@ -7777,7 +7824,8 @@ window.PRESIDENT_DATA = (function () {
     var adj = { honest: -2.2, coop: -1.8, bold: -0.6, ruthless: 2.4 };
     var cAdj = adj[im.choiceKey] || 0;
     var sc = scandalCount().total;
-    var score = 4.6 + (35 - (Number(s.app) || 0)) * 0.055 + (35 - (Number(s.par) || 0)) * 0.05 +
+    /* v21 — 헌재 심판 여론 기준선 35 → 40 */
+    var score = 4.6 + (40 - (Number(s.app) || 0)) * 0.055 + (35 - (Number(s.par) || 0)) * 0.05 +
       (48 - (Number(s.eco) || 0)) * 0.02 + (48 - (Number(s.sec) || 0)) * 0.02 + cAdj +
       Math.max(-0.5, Math.min(1.2, (sc - 2) * 0.3));
     var uphold = Math.max(0, Math.min(IMP_NUM.justices, Math.round(score)));
@@ -8045,8 +8093,7 @@ window.PRESIDENT_DATA = (function () {
       html += '<button type="button" class="choice vn-choice imp-choice" data-key="' + c.key + '" style="--i:' + i + '">' +
         '<span class="ch-no">' + c.no + '</span>' +
         '<span class="ch-body"><span class="ch-say">“' + loc(c.say) + '”</span>' +
-        '<span class="ch-meta"><span class="ch-tag ' + cls + '">' + c.tag + '</span>' +
-        '<span class="ch-hint">' + c.hint + '</span></span></span></button>';
+        '<span class="ch-meta"><span class="ch-tag ' + cls + '">' + c.tag + '</span></span></span></button>';
     });
     box.innerHTML = html;
     var btns = box.querySelectorAll(".imp-choice");
@@ -8431,8 +8478,7 @@ window.PRESIDENT_DATA = (function () {
       html += '<button type="button" class="choice vn-choice cer-choice" data-tone="' + t.key + '" data-idx="' + i + '" style="--i:' + i + '">' +
         '<span class="ch-no">' + letters[i] + '</span>' +
         '<span class="ch-body"><span class="ch-say">“' + t.say + '”</span>' +
-        '<span class="ch-meta"><span class="ch-tag ' + (tagCls[i] || "t-alt") + '">' + t.tag + '</span>' +
-        '<span class="ch-hint">' + t.hint + '</span></span></span></button>';
+        '<span class="ch-meta"><span class="ch-tag ' + (tagCls[i] || "t-alt") + '">' + t.tag + '</span></span></span></button>';
     });
     box.innerHTML = html;
     var btns = box.querySelectorAll(".cer-choice");
@@ -8977,8 +9023,7 @@ window.PRESIDENT_DATA = (function () {
       html += '<button type="button" class="choice vn-choice rally-choice" data-speech="' + sp.key + '" style="--i:' + i + '">' +
         '<span class="ch-no">' + letters[i] + '</span>' +
         '<span class="ch-body"><span class="ch-say">“' + sp.say + '”</span>' +
-        '<span class="ch-meta"><span class="ch-tag ' + (i === 0 ? "t-win" : (i === 1 ? "t-neu" : (i === 2 ? "t-go" : "t-rv"))) + '">' + sp.tag + '</span>' +
-        '<span class="ch-hint">' + sp.hint + '</span></span></span></button>';
+        '<span class="ch-meta"><span class="ch-tag ' + (i === 0 ? "t-win" : (i === 1 ? "t-neu" : (i === 2 ? "t-go" : "t-rv"))) + '">' + sp.tag + '</span></span></span></button>';
     });
     box.innerHTML = html;
   }
@@ -8998,8 +9043,7 @@ window.PRESIDENT_DATA = (function () {
       html += '<button type="button" class="choice vn-choice rally-choice rally-spot-choice" data-spot="' + sp.key + '" style="--i:' + i + '">' +
         '<span class="ch-no">' + letters[i] + '</span>' +
         '<span class="ch-body"><span class="ch-say"><span class="rsc-ic" aria-hidden="true">' + (sp.icon || "📍") + '</span>“' + sp.say + '”</span>' +
-        '<span class="ch-meta"><span class="ch-tag ' + (i === 0 ? "t-win" : (i === 1 ? "t-neu" : (i === 2 ? "t-go" : "t-rv"))) + '">' + sp.tag + '</span>' +
-        '<span class="ch-hint">' + sp.hint + '</span></span></span></button>';
+        '<span class="ch-meta"><span class="ch-tag ' + (i === 0 ? "t-win" : (i === 1 ? "t-neu" : (i === 2 ? "t-go" : "t-rv"))) + '">' + sp.tag + '</span></span></span></button>';
     });
     box.innerHTML = html;
   }
@@ -9256,8 +9300,7 @@ window.PRESIDENT_DATA = (function () {
       html += '<button type="button" class="choice vn-choice debate-choice" data-opt="' + i + '" data-style="' + o.key + '" style="--i:' + i + '">' +
         '<span class="ch-no">' + letters[i] + '</span>' +
         '<span class="ch-body"><span class="ch-say">“' + escHtml(o.say) + '”</span>' +
-        '<span class="ch-meta"><span class="ch-tag ' + (o.key === "attack" ? "t-go" : (o.key === "policy" ? "t-win" : (o.key === "reverse" ? "t-rv" : "t-neu"))) + '">' + escHtml(o.style) + '</span>' +
-        '<span class="ch-hint">' + escHtml(o.hint) + '</span></span></span></button>';
+        '<span class="ch-meta"><span class="ch-tag ' + (o.key === "attack" ? "t-go" : (o.key === "policy" ? "t-win" : (o.key === "reverse" ? "t-rv" : "t-neu"))) + '">' + escHtml(o.style) + '</span></span></span></button>';
     });
     box.innerHTML = html;
   }
@@ -9801,8 +9844,7 @@ window.PRESIDENT_DATA = (function () {
       html += '<button type="button" class="choice vn-choice cb-att-choice" data-att="' + a.key + '" style="--i:' + i + '">' +
         '<span class="ch-no">' + letters[i] + '</span>' +
         '<span class="ch-body"><span class="ch-say">' + escHtml(a.label) + '</span>' +
-        '<span class="ch-meta"><span class="ch-tag ' + attTag[i] + '">' + escHtml(a.tag || "") + '</span>' +
-        '<span class="ch-hint">' + escHtml(a.hint) + '</span></span></span></button>';
+        '<span class="ch-meta"><span class="ch-tag ' + attTag[i] + '">' + escHtml(a.tag || "") + '</span></span></span></button>';
     });
     box.innerHTML = html;
   }
@@ -10152,8 +10194,7 @@ window.PRESIDENT_DATA = (function () {
         html += '<button type="button" class="choice vn-choice cb-dec-choice" data-dec="' + d.key + '" style="--i:' + i + '">' +
           '<span class="ch-no">' + letters[i] + '</span>' +
           '<span class="ch-body"><span class="ch-say">' + escHtml(d.label) + '</span>' +
-          '<span class="ch-meta"><span class="ch-tag ' + decTag[i] + '">' + escHtml(decWord[i]) + '</span>' +
-          '<span class="ch-hint">' + escHtml(d.hint) + '</span></span></span></button>';
+          '<span class="ch-meta"><span class="ch-tag ' + decTag[i] + '">' + escHtml(decWord[i]) + '</span></span></span></button>';
       });
       dec.innerHTML = html;
     } else {
@@ -10492,8 +10533,7 @@ window.PRESIDENT_DATA = (function () {
           chHtml += '<button type="button" class="choice vn-choice cc-choice" data-cc="' + c.key + '" style="--i:' + i + '">' +
             '<span class="ch-no">' + letters[i] + '</span>' +
             '<span class="ch-body"><span class="ch-say">' + escHtml(c.label) + '</span>' +
-            '<span class="ch-meta"><span class="ch-tag ' + ccTag[i] + '">' + escHtml(c.key === "pass" ? "가결" : (c.key === "revise" ? "조건부" : (c.key === "hold" ? "보류" : "회부"))) + '</span>' +
-            '<span class="ch-hint">' + escHtml(c.hint) + '</span></span></span></button>';
+            '<span class="ch-meta"><span class="ch-tag ' + ccTag[i] + '">' + escHtml(c.key === "pass" ? "가결" : (c.key === "revise" ? "조건부" : (c.key === "hold" ? "보류" : "회부"))) + '</span></span></span></button>';
         });
         choices.innerHTML = chHtml;
       }
@@ -10786,8 +10826,7 @@ window.PRESIDENT_DATA = (function () {
       html += '<button type="button" class="choice vn-choice" data-idx="' + i + '" style="--i:' + i + '">' +
         '<span class="ch-no">' + letters[i] + '</span>' +
         '<span class="ch-body"><span class="ch-say">“' + loc(c.say) + '”</span>' +
-        '<span class="ch-meta"><span class="ch-tag ' + tagClass(c.stamp) + '">' + c.stamp + '</span>' +
-        '<span class="ch-hint">' + loc(c.hint || "") + '</span></span></span></button>';
+        '<span class="ch-meta"><span class="ch-tag ' + tagClass(c.stamp) + '">' + c.stamp + '</span></span></span></button>';
     });
     $("choices").innerHTML = html;
     var btns = $("choices").querySelectorAll(".choice");
@@ -11128,7 +11167,7 @@ window.PRESIDENT_DATA = (function () {
           '<p class="ec-desc">' + res.endingDesc + '</p>' +
         '</div>' +
         '<div class="breakdown">' +
-          '<div class="bd-row"><span>한빛 광장 집회 · ' + ((state.flags && state.flags.impeachReason === "scandal") ? "연이은 의혹·부메랑" : "여론 25 이하") + '</span><b>탄핵소추 발의</b></div>' +
+          '<div class="bd-row"><span>한빛 광장 집회 · ' + ((state.flags && state.flags.impeachReason === "scandal") ? "연이은 의혹·부메랑" : "여론 40 미만") + '</span><b>탄핵소추 발의</b></div>' +
           '<div class="bd-row"><span>한빛 국회 탄핵소추안 표결 (찬성 ' + imVoteFor + '석 / 300석)</span><b>가결</b></div>' +
           '<div class="bd-row"><span>한빛 헌법재판소 최종 선고 (인용 ' + imCourtUp + '인 / 9인)</span><b>파면</b></div>' +
           '<div class="bd-row total"><span>국정 점수</span><b>' + res.total + '점</b></div>' +
