@@ -2966,6 +2966,7 @@
     word-break: keep-all;
   }
   .friend-room-msg.ok { color: #FFD27A; }
+  .modal-desc { user-select: text; -webkit-user-select: text; }
 </style>
 </head>
 <body>
@@ -5445,12 +5446,8 @@
   async function copyTextSafe(text) {
     const s = String(text == null ? "" : text);
     try {
-      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function" && window.isSecureContext) {
-        await navigator.clipboard.writeText(s);
-        return true;
-      }
-    } catch (_) {}
-    try {
+      // 모바일 피클 WebView에서는 navigator.clipboard가 없거나 거부되므로,
+      // 클릭 제스처 안에서 곧바로 textarea 선택 + execCommand 복사를 시도한다.
       const ta = document.createElement("textarea");
       ta.value = s;
       ta.setAttribute("readonly", "");
