@@ -2101,9 +2101,10 @@ html, body, #app, #stage{ overscroll-behavior: contain; overscroll-behavior-x: n
 .imp-dots{ display:flex; gap:4px; }
 .imp-dots i{ width:18px; height:3px; border-radius:99px; background:rgba(255,228,170,.25); }
 .imp-dots i.on{ background:#ffd67a; }
-.imp-ticker{ position:relative; height:20px; overflow:hidden; max-width:100%; border-top:1px solid rgba(255,214,122,.28); border-bottom:1px solid rgba(255,214,122,.28); background:rgba(76,12,12,.42); }
-.imp-ticker i{ display:inline-block; white-space:nowrap; font-size:10.5px; font-weight:800; letter-spacing:.4px; color:#ffe1a6; line-height:20px; padding-left:100%; animation:impTicker 15s linear infinite; }
-@keyframes impTicker{ 0%{ transform:translateX(0); } 100%{ transform:translateX(-100%); } }
+/* v32 — 탄핵 배경 티커: 2벌 이어 붙인 글자를 -50%까지 무한 스크롤(항상 채워짐) + 양끝 부드러운 페이드 마스크로 잘림 제거 */
+.imp-ticker{ position:relative; height:20px; overflow:hidden; max-width:100%; border-top:1px solid rgba(255,214,122,.28); border-bottom:1px solid rgba(255,214,122,.28); background:rgba(76,12,12,.42); -webkit-mask-image:linear-gradient(90deg, rgba(0,0,0,0) 0, #000 12px, #000 calc(100% - 12px), rgba(0,0,0,0) 100%); mask-image:linear-gradient(90deg, rgba(0,0,0,0) 0, #000 12px, #000 calc(100% - 12px), rgba(0,0,0,0) 100%); }
+.imp-ticker i{ display:inline-block; white-space:nowrap; font-size:10.5px; font-weight:800; letter-spacing:.4px; color:#ffe1a6; line-height:20px; padding-left:0; animation:impTicker 18s linear infinite; will-change:transform; }
+@keyframes impTicker{ 0%{ transform:translateX(0); } 100%{ transform:translateX(-50%); } }
 .imp-head{ display:flex; flex-direction:column; gap:2px; }
 .imp-kicker{ font-size:10.5px; font-weight:800; letter-spacing:1.3px; color:#ffc98a; }
 .imp-title{ font-family:var(--f-serif); font-size:21px; line-height:1.25; margin:0; color:#fff0cd; letter-spacing:-.4px; word-break:keep-all; }
@@ -3146,7 +3147,7 @@ body[data-view="story"] #view-story.view{ padding-bottom:calc(8px + env(safe-are
 
 /* ==========================================================================
    v27 — ① 선택 직후 화면 정리(배지 비겹침 · 도장 비가림 · 빈 공간 해소 · 배경 도형 정리)
-        ② 임기 여론·경제 추이 미니 그래프(인라인 SVG · 탄핵 위험선 40 · 후폭풍 🔥)
+        ② 임기 여론·경제 추이 미니 그래프(인라인 SVG · 탄핵 위험선 48 · 후폭풍 🔥)
         ③ 「한빛일보 · 호외」 엔딩 레코드 카드
         ④ 취임식 광장 대규모 인파 (추가 파일 0 · 순수 인라인 SVG + CSS)
    ========================================================================== */
@@ -3436,7 +3437,7 @@ body[data-view="story"] .vn-stage:not(.choosing) .vn-actor.is-speaking:not([data
 .cut-title{ font-family:var(--f-serif); font-size:17px; font-weight:900; letter-spacing:-.5px; color:#fff1c9; line-height:1.28; word-break:keep-all; overflow-wrap:anywhere; }
 .cut-sub{ margin:4px 0 0; font-size:12px; line-height:1.5; font-weight:700; color:#d9def0; word-break:keep-all; overflow-wrap:anywhere; }
 .cut-hint{ margin:5px 0 0; font-size:10px; font-weight:700; color:#9fb0cf; letter-spacing:-.1px; }
-/* v30 — 컷신 예고 한 줄(대표 오프닝 → 내 캐릭터 본편 무대) · 컷신 소리 44px 토글 버튼 */
+/* v30 — 컷신 예고 한 줄(잠시 후 내 캐릭터 무대 시작 예고) · 컷신 소리 44px 토글 버튼 */
 .cut-next{ display:flex; align-items:center; justify-content:center; margin:6px 0 0; padding:5px 9px; border-radius:10px; background:rgba(238,208,138,.13); border:1px solid rgba(238,208,138,.45); color:#ffe9b8; font-size:10.5px; line-height:1.35; font-weight:800; letter-spacing:-.2px; text-align:center; word-break:keep-all; overflow-wrap:anywhere; }
 .cut-next[hidden]{ display:none !important; }
 .cut-sound{ position:absolute; right:10px; bottom:12px; z-index:6; width:44px; height:44px; min-width:44px; min-height:44px; padding:0; display:inline-flex; align-items:center; justify-content:center; border-radius:50%; border:1px solid rgba(255,240,200,.55); background:rgba(8,14,28,.78); color:#fff7e4; font-size:18px; line-height:1; box-shadow:0 3px 10px rgba(0,0,0,.45); cursor:pointer; }
@@ -3672,6 +3673,23 @@ body[data-view="story"] .vn-stage.choosing .vn-choice{ padding:4px 7px; min-heig
   .debate-q p{ font-size:11.4px; line-height:1.32; }
   .dbar-row{ grid-template-columns:48px 1fr 34px; }
 }
+
+/* ==========================================================================
+   v32 — ① '💬 내 한마디' 배지 ↔ 이름표 비겹침(4해상도 gap ≥ 2.7px)
+          ② 뒷모습·원경 AI 컷신 5편(360×640) — 컷 오버레이 레이아웃 점검용 보강
+   ========================================================================== */
+/* 배지를 대화창 상단 테두리 위로 살짝 띄우고(top:-7px), 이름표가 시작되는 padding-top을 배지 높이(12.3px)보다
+   크게 둬 배지 아랫변이 이름표 윗변에 절대 닿지 않게 한다. (v31 360×680: 배지 bottom 384.7 > 이름표 top 382.4 → 겹침 2.3px) */
+.vn-dialog.me::before{ top:-7px; }
+body[data-view="story"] .vn-stage.choosing .vn-dialog.me{ padding-top:11px; padding-bottom:6px; }
+@media (max-height:720px){
+  body[data-view="story"] .vn-stage.choosing .vn-dialog.me{ padding-top:10px; padding-bottom:4px; }
+}
+@media (max-height:700px){
+  body[data-view="story"] .vn-stage.choosing .vn-dialog.me{ padding-top:10px; padding-bottom:3px; }
+}
+/* v32 — 뒷모습 컷신(360×640 9:16, 크롭 0): 좁은 화면에서도 영상이 컷 스크린 안에 온전히 중앙 정렬 */
+.cut-video{ object-position:center center; }
 
 /* 웹 PWA 전용 보강 */
 .end-rank-wrap{ display:flex; flex-direction:column; gap:8px; margin-top:2px; }
@@ -4669,11 +4687,11 @@ body[data-view="story"] .vn-stage.choosing .vn-choice{ padding:4px 7px; min-heig
             <div class="poll-trend-head"><span>임기 중 지지율 추이</span><b>취임 → 현재</b></div>
             <svg class="poll-trend-svg" id="pollTrendSvg" viewBox="0 0 340 96" role="img" aria-label="지지율 추이 그래프"></svg>
           </div>
-          <!-- v27 — 임기 여론·경제 추이 미니 그래프(탄핵 위험선 40 · 후폭풍 🔥) -->
+          <!-- v27 — 임기 여론·경제 추이 미니 그래프(탄핵 위험선 48 · 후폭풍 🔥) -->
           <div class="poll-hist" id="pollHist">
             <div class="poll-hist-head"><span>📈 임기 여론·경제 추이</span><b class="ph-legend"><i class="ph-l ph-app"></i>여론 <em id="pollHistApp">50</em> · <i class="ph-l ph-eco"></i>경제 <em id="pollHistEco">50</em></b></div>
             <svg class="poll-hist-svg" id="pollHistSvg" viewBox="0 0 340 156" role="img" aria-label="임기 여론·경제 추이 그래프"></svg>
-            <div class="poll-hist-foot"><span>점선 <b>40</b> = 탄핵 위험선</span><span><b class="ph-fire">🔥</b> 후폭풍 발동 지점</span></div>
+            <div class="poll-hist-foot"><span>점선 <b>48</b> = 탄핵 위험선</span><span><b class="ph-fire">🔥</b> 후폭풍 발동 지점</span></div>
           </div>
           <div class="poll-gens" id="pollGens"></div>
         </div>
@@ -4698,7 +4716,7 @@ body[data-view="story"] .vn-stage.choosing .vn-choice{ padding:4px 7px; min-heig
             <button id="impCutBtn" class="cut-replay imp-cut-replay" type="button" hidden aria-label="법정 컷신 다시보기">🎬 컷신</button>
           </span>
         </div>
-        <div class="imp-ticker" aria-hidden="true"><i id="impTickerText">한빛일보 호외 · 대규모 집회 ·</i></div>
+        <div class="imp-ticker" aria-hidden="true"><i id="impTickerText">한빛일보 호외 · 대규모 집회 · · 한빛일보 호외 · 대규모 집회 · · </i></div>
         <div class="imp-head">
           <span class="imp-kicker" id="impKicker">심야 속보 · 한빛 광장</span>
           <h2 class="imp-title" id="impTitle">광장이 불빛으로 가득 찼습니다</h2>
@@ -4881,13 +4899,13 @@ body[data-view="story"] .vn-stage.choosing .vn-choice{ padding:4px 7px; min-heig
           <div class="sg-card sg-app">
             <div class="sg-head"><span class="sg-ic">📣</span><span class="sg-name">여론</span><span class="sg-eng">app · 국민 인심</span></div>
             <div class="sg-oneline">국민들이 나를 얼마나 좋아하나?</div>
-            <div class="sg-bar"><i style="width:50%"></i><em style="left:40%"></em></div>
-            <div class="sg-scale"><span>0 · 위험</span><span class="sg-mark">▲ 40 미만 탄핵!</span><span>100</span></div>
+            <div class="sg-bar"><i style="width:50%"></i><em style="left:48%"></em></div>
+            <div class="sg-scale"><span>0 · 위험</span><span class="sg-mark">▲ 48 미만 탄핵!</span><span>100</span></div>
             <ul>
-              <li><b>39점 이하</b>가 되면 <b>즉시 탄핵소추</b> 발동!</li>
+              <li><b>47점 이하</b>가 되면 <b>즉시 탄핵소추</b> 발동!</li>
               <li>정기 여론조사(3·6·9·12·15장) 반영</li>
               <li>탄핵 표결 영향: <b>1점당 1.15석</b></li>
-              <li>시작 50~58점 · 40 미만 → 탄핵 발동</li>
+              <li>시작 50~58점 · 48 미만 → 탄핵 발동</li>
             </ul>
           </div>
           <div class="sg-card sg-par">
@@ -4929,17 +4947,17 @@ body[data-view="story"] .vn-stage.choosing .vn-choice{ padding:4px 7px; min-heig
         </div>
         <div class="sg-step-title">⚖️ 탄핵소추는 이 3단계로 진행돼요</div>
         <div class="sg-steps">
-          <div class="sg-step"><b>1단계 · 발동</b><span><b>여론 40 미만(39 이하)</b> 또는 <b>의회 35 이하</b> 또는 <b>스캔들·부메랑 2회↑</b> (1~15장 언제든 즉시!)</span></div>
+          <div class="sg-step"><b>1단계 · 발동</b><span><b>여론 48 미만(47 이하)</b> 또는 <b>의회 35 이하</b> 또는 <b>스캔들·부메랑 2회↑</b> (1~15장 언제든 즉시!)</span></div>
           <div class="sg-step"><b>2단계 · 국회 표결</b><span><b>300석 중 200석</b> — 의회·여론이 제일 중요! + 경제·안보·결단 선택. 찬성 200석↑면 헌재행</span></div>
           <div class="sg-step"><b>3단계 · 헌재 심판</b><span><b>9명 중 6명 인용</b> → 파면! → 중앙지법·고법·대법원 <b>3심제</b> &amp; 실형 시 <b>구치소</b></span></div>
         </div>
         <div class="sg-step-title">💡 잠깐! 실제 현실과 게임은 이 점이 달라요</div>
         <div class="sg-reality">
           <div><b>🌍 실제 현실에서는?</b><p>탄핵소추안을 올리고 통과시키는 건 <b>국회(의회)</b>예요. 여당 의석이 적거나 의원들이 등을 돌릴 때(의회 지지가 낮을 때) 통과돼요.</p></div>
-          <div><b>🎮 우리 게임에서는?</b><p><b>여론 40 미만 · 의회 35 이하 · 스캔들 2회↑</b>이 발동 스위치이고, 의회 점수는 국회 표결과 헌재 심판에서 살아남을지를 크게 갈라요!</p></div>
+          <div><b>🎮 우리 게임에서는?</b><p><b>여론 48 미만 · 의회 35 이하 · 스캔들 2회↑</b>이 발동 스위치이고, 의회 점수는 국회 표결과 헌재 심판에서 살아남을지를 크게 갈라요!</p></div>
         </div>
         <div class="sg-chap">📚 한 판은 <b>15장 × 5편 = 75편</b> · 장면 <b>209편</b> 풀 · 모든 선택지 <b>5지선다(가·나·다·라·마)</b></div>
-        <div class="sg-note">오늘부터 대통령 v31 기준 실제 수치를 정리했어요 · 100% 가상 국가 한빛 공화국</div>
+        <div class="sg-note">오늘부터 대통령 v32 기준 실제 수치를 정리했어요 · 100% 가상 국가 한빛 공화국</div>
       </div>
       <div id="howPanelPlay" class="how-panel" role="tabpanel" hidden>
       <div class="how-steps">
@@ -4948,7 +4966,7 @@ body[data-view="story"] .vn-stage.choosing .vn-choice{ padding:4px 7px; min-heig
         <div class="how-step"><span class="how-no">3</span><div><b>취임식 · 현충원 방명록</b><p>매 판 다른 비서실장 멘트와 취임 선서 → 배우자의 귓속말과 <b>취임사 첫 마디</b> 5지선다(가·나·다·라·마) → 임기 명패 → <b>한빛 국립현충원 방명록</b>에 첫 다짐을 쓰고 <b>손가락으로 직접 서명</b>(또는 이름 자동 서명)하면 붉은 대통령 인장이 찍힙니다. 첫날 방명록은 퇴임식에서 다시 돌아옵니다.</p></div></div>
         <div class="how-step"><span class="how-no">4</span><div><b>내각 21석 · 국회 청문회 · 국무회의</b><p>국무총리 3인 중 지명 → <b>국회 본회의 표결 태도 5지선다</b>(부결 시 재지명) → <b>20부처 장관 내각 편성 보드</b> → 국회 일괄 청문회(쟁점 장관 2명은 <b>강행 / 조건부 / 지명 철회 / 청문 재개 / 검증 연장</b> 5지선다) → <b>국무회의 원탁</b>에서 안건 2건을 <b>5지선다</b>로 의결하고 <b>의사봉 탕탕</b> → <b>제1호 결재 서명</b>까지!</p></div></div>
         <div class="how-step"><span class="how-no">5</span><div><b>드라마형 15장 스토리 — 매 판 새 사건 (정규 209편)</b><p>취임 첫 100일부터 선거법 수사, 민생·물가, AI·반도체, 기후·에너지, 청년·주거까지 <b>15장 대서사</b>가 매 판 다른 사건 <b>75개 장면(15장 × 5편)</b>로 펼쳐집니다. 대화창을 탭해 대사를 넘기고, 대통령의 실제 대사 <b>다섯 가지(가·나·다·라·마)</b> 중에서 고르세요. 선택마다 무대가 움직이고, 앞 선택은 <b>제7장·제15장</b> 부메랑으로 되돌아옵니다! 돈 풀기·보조금·최고상한제·임대료 동결 같은 선택지는 고르는 <b>즉시 여론·경제가 떨어지고</b>, <b>2~3장 뒤 후폭풍 속보</b>로 한 번 더 되돌아옵니다!</p></div></div>
-        <div class="how-step"><span class="how-no">6</span><div><b>중간 여론조사 · 3심제 법정 · 공직선거법 당선무효</b><p>유세차 위 <b>연설 라이브</b> 뒤에는 전통시장 국밥·상인 악수·경로당 큰절 같은 <b>현장 민생 유세 5지선다</b>가 이어집니다. 임기 중에는 <b>제3·6·9·12·15장</b>이 끝날 때마다 <b>한빛리서치 정기 여론조사</b>(긍정/부정/유보 · 추이 그래프 · 세대별 지지)가 발표되고, 여론이 40 미만으로 떨어지거나, 의회 지지가 35 이하로 추락하거나, 스캔들·부메랑이 쌓이면 <b>한빛 광장 탄핵 집회</b>가 열립니다. 헌법재판소가 <b>파면</b>을 선고하면 <b>한빛 중앙지방법원 1심 → 한빛 고등법원 2심(항소심) → 한빛 대법원 3심(상고심)</b>까지 정식 3심제로 이어집니다. 실형(법정 구속)이 확정되면 <b>구치소·교도소 수감 컷신</b>이 이어집니다. 또 캠프 회계·허위사실·여론조작 등 <b>공직선거법 위반 위험도</b>가 3 이상 쌓이면 <b>직무를 유지한 채 선거재판</b>에 서게 되고, 대법원에서 <b>벌금 100만 원 이상 또는 징역형</b>이 확정되면 <b>당선무효 · 60일 내 재선거</b>, 무죄나 벌금 80만 원 이하면 <b>직위 유지 · 임기 복귀</b>로 15장을 이어 갑니다!</p></div></div>
+        <div class="how-step"><span class="how-no">6</span><div><b>중간 여론조사 · 3심제 법정 · 공직선거법 당선무효</b><p>유세차 위 <b>연설 라이브</b> 뒤에는 전통시장 국밥·상인 악수·경로당 큰절 같은 <b>현장 민생 유세 5지선다</b>가 이어집니다. 임기 중에는 <b>제3·6·9·12·15장</b>이 끝날 때마다 <b>한빛리서치 정기 여론조사</b>(긍정/부정/유보 · 추이 그래프 · 세대별 지지)가 발표되고, 여론이 48 미만으로 떨어지거나, 의회 지지가 35 이하로 추락하거나, 스캔들·부메랑이 쌓이면 <b>한빛 광장 탄핵 집회</b>가 열립니다. 헌법재판소가 <b>파면</b>을 선고하면 <b>한빛 중앙지방법원 1심 → 한빛 고등법원 2심(항소심) → 한빛 대법원 3심(상고심)</b>까지 정식 3심제로 이어집니다. 실형(법정 구속)이 확정되면 <b>구치소·교도소 수감 컷신</b>이 이어집니다. 또 캠프 회계·허위사실·여론조작 등 <b>공직선거법 위반 위험도</b>가 3 이상 쌓이면 <b>직무를 유지한 채 선거재판</b>에 서게 되고, 대법원에서 <b>벌금 100만 원 이상 또는 징역형</b>이 확정되면 <b>당선무효 · 60일 내 재선거</b>, 무죄나 벌금 80만 원 이하면 <b>직위 유지 · 임기 복귀</b>로 15장을 이어 갑니다!</p></div></div>
       </div>
       <div class="how-box" style="background:#eef4fb;border-color:#b9cfe6">
         <b>💾 이어하기 — 하던 곳에서 자동으로!</b>
@@ -5017,12 +5035,12 @@ body[data-view="story"] .vn-stage.choosing .vn-choice{ padding:4px 7px; min-heig
       <div class="hist-legend">
         <span><i class="hl-sw hl-app"></i>여론 <b id="histNowApp">50</b></span>
         <span><i class="hl-sw hl-eco"></i>경제 <b id="histNowEco">50</b></span>
-        <span><i class="hl-sw hl-th"></i>탄핵 위험선 40</span>
+        <span><i class="hl-sw hl-th"></i>탄핵 위험선 48</span>
         <span><i class="hl-sw hl-boom">🔥</i>후폭풍</span>
       </div>
       <svg class="hist-svg" id="histSheetSvg" viewBox="0 0 340 156" role="img" aria-label="임기 여론·경제 추이 그래프"></svg>
       <ul class="hist-list" id="histSheetList"></ul>
-      <div class="hist-note">여론이 40 아래로 떨어지면 한빛 광장 탄핵 집회가 열립니다. 돈 풀기·상한제를 고르면 2~3장 뒤 🔥 후폭풍이 돌아옵니다.</div>
+      <div class="hist-note">여론이 48 아래로 떨어지면 한빛 광장 탄핵 집회가 열립니다. 돈 풀기·상한제를 고르면 2~3장 뒤 🔥 후폭풍이 돌아옵니다.</div>
     </div>
   </div>
 
@@ -5054,8 +5072,8 @@ body[data-view="story"] .vn-stage.choosing .vn-choice{ padding:4px 7px; min-heig
     </div>
   </div>
 
-  <!-- ============ v30 — AI 컷신 4편 (취임식·기자회견 = 대표 오프닝 손 흔드는 영상 → 이어서 내 캐릭터 본편 무대 · 법정·난동 = AI 영상)
-       (animated WebP 4초 + 원본 오디오 clip_*.mp3 동시 재생 · 소리 토글 44px · 종료/건너뛰기 시 즉시 정지 · 세션당 자동 1회 · 다시보기 · 실패 시 즉시 폴백) ============ -->
+  <!-- ============ v32 — 뒷모습·원경 AI 컷신 5편 (취임식 남/여 뒷모습 자동 분기 · 기자회견 공통 뒷모습 · 법정·난동 기존 유지)
+       (360×640 animated WebP 4초 + 오디오 clip_*.mp3 동시 재생 · 소리 토글 44px · 종료/건너뛰기 시 즉시 정지 · 세션당 자동 1회 · 다시보기 · 실패 시 즉시 폴백) ============ -->
   <div id="cutOverlay" class="cut-overlay" role="dialog" aria-modal="true" aria-labelledby="cutTitle" hidden>
     <div class="cut-inner" id="cutInner" data-clip="">
       <div class="cut-top">
@@ -5668,7 +5686,7 @@ window.PRESIDENT_DATA = (function () {
     { id: "kingmaker", icon: "🃏", name: "밀실의 제왕", desc: "룸 안의 거래, 종이 한 장의 밀약 — 보이지 않는 손으로 판을 짰어요. 국회는 움직였지만, 그 모든 문은 닫힌 방에서 열렸습니다." },
     { id: "clean", icon: "🕊️", name: "투명한 승부사", desc: "숨길 수 있었던 것을 매번 먼저 꺼내 보였어요. 아팠지만, ‘저 사람은 덮지 않는다’는 말이 5년의 재산이 되었습니다." },
     { id: "spin", icon: "🎭", name: "여론의 연출가", desc: "흘리고, 뒤집고, 다시 흘렸어요. 국민의 눈길을 판 위에 올려놓는 데는 누구보다 능했던 임기였습니다." },
-    { id: "impeach", icon: "🏛️", name: "헌정의 시험대", desc: "한빛 광장의 불빛이 국회로, 국회가 헌법재판소로 이어졌습니다. 탄핵소추안이 가결되고 헌법재판소가 파면을 선고한 임기 — 권력은 헌법 앞에 멈춰 섰고, 헌정은 시험대를 통과했습니다. 여론 급락(40 미만)·의회 지지 35 이하 추락이나 스캔들·부메랑 누적이 크면 임기 중은 물론 마지막 장에서도 심판에 설 수 있습니다." },
+    { id: "impeach", icon: "🏛️", name: "헌정의 시험대", desc: "한빛 광장의 불빛이 국회로, 국회가 헌법재판소로 이어졌습니다. 탄핵소추안이 가결되고 헌법재판소가 파면을 선고한 임기 — 권력은 헌법 앞에 멈춰 섰고, 헌정은 시험대를 통과했습니다. 여론 급락(48 미만)·의회 지지 35 이하 추락이나 스캔들·부메랑 누적이 크면 임기 중은 물론 마지막 장에서도 심판에 설 수 있습니다." },
     {"id": "election_void", "icon": "⚖️", "name": "당선무효 · 재선거", "desc": "공직선거법 위반으로 벌금 100만 원 이상 또는 징역형이 확정되면서 대통령직을 잃었습니다. 대법원의 최종 선고는 60일 안에 제22대 재선거를 치르라고 명했습니다 — 국민은 다시, 처음부터 선택하게 됩니다."},
   ];
 
@@ -5703,7 +5721,7 @@ window.PRESIDENT_DATA = (function () {
 
   /* v14 — 100% 가상 헌법 드라마: 한빛 광장 탄핵 집회 · 한빛 국회 탄핵소추 표결 · 한빛 헌법재판소 심판 */
   var IMPEACH = {
-    trigger: { pollMin: 40, scandalMin: 2, parMax: 35, need: 200, seats: 300, justices: 9, upholdMin: 6 },
+    trigger: { pollMin: 48, scandalMin: 2, parMax: 35, need: 200, seats: 300, justices: 9, upholdMin: 6 },
     cut1: {
       chip: "한빛일보 호외",
       kicker: "심야 속보 · 한빛 광장",
@@ -5712,7 +5730,7 @@ window.PRESIDENT_DATA = (function () {
       beats: {
         public: [
           { who: "chief", mood: "worried", text: "대통령님… 창밖을 보십시오. 한빛 광장이 불빛으로 가득 찼습니다." },
-          { who: "press", mood: "serious", text: "여론이 40 밑으로 떨어졌습니다. 오늘 밤 집회는 올해 최대 규모입니다. 제 기사 제목도 바꿔야겠습니다." },
+          { who: "press", mood: "serious", text: "여론이 48 밑으로 떨어졌습니다. 오늘 밤 집회는 올해 최대 규모입니다. 제 기사 제목도 바꿔야겠습니다." },
           { who: "citizen", mood: "serious", text: "광장에 나온 시민들은 ‘더는 못 참겠다’고 말합니다. 저도 그 마음을 압니다." },
           { who: "chief", mood: "worried", text: "한빛 국회가 움직입니다. 탄핵소추안 발의가 예고됐습니다. 대통령님, 어떻게 하시겠습니까?" }
         ],
@@ -6900,7 +6918,7 @@ window.PRESIDENT_DATA = (function () {
     var inNews = vn.phase === "news";
     return {
       v: 2,
-      ver: 31,
+      ver: 32,
       phase: state.runPhase || "party",
       nick: state.nick,
       avatar: state.avatar,
@@ -7718,6 +7736,7 @@ window.PRESIDENT_DATA = (function () {
     var views = document.querySelectorAll(".view");
     for (var i = 0; i < views.length; i++) views[i].classList.toggle("active", views[i].id === "view-" + name);
     document.body.setAttribute("data-view", name);
+    if (name === "impeach") { try { impTickerApply(); } catch (eTk) {} }
     if (name !== "rally") { try { closeSpotCut(); } catch (e2) {} }
     try { updateCoupleUI(); } catch (e3) {}
     window.scrollTo(0, 0);
@@ -8967,7 +8986,7 @@ window.PRESIDENT_DATA = (function () {
   /* ======================================================================
      v14 — 100% 가상 헌법 드라마: 한빛 광장 탄핵 집회 · 한빛 국회 탄핵소추 표결
             · 한빛 헌법재판소 최종 선고 (view-impeach · runPhase "impeach")
-     · 발동(v21): 제1장~제15장 모든 스토리 장면 종료 시 — 여론 40 미만(39 이하) OR 스캔들·부메랑 누적 2회 이상 (한 판 최대 1회)
+     · 발동(v32): 제1장~제15장 모든 스토리 장면 종료 시 — 여론 48 미만(47 이하) OR 의회 35 이하 OR 스캔들·부메랑 누적 2회 이상 (한 판 최대 1회)
      ====================================================================== */
   var IMP_D = D.IMPEACH || {};
   var IMP_SCANDAL_TAGS = ["cover", "ruthless", "leak"];
@@ -8996,25 +9015,25 @@ window.PRESIDENT_DATA = (function () {
     var rushed = (f.cabinetRushed === "yes" && !seen["epB_cabinet"]) ? 1 : 0;
     return { total: choices + bom + rushed, choices: choices, boomerang: bom, rushed: rushed };
   }
-  /* 발동 사유 — "public"(여론 40 미만 · 39 이하) / "scandal"(스캔들·부메랑 2회 이상) /
+  /* 발동 사유 — "public"(여론 48 미만 · 47 이하) / "scandal"(스캔들·부메랑 2회 이상) /
      "assembly"(v31 — 의회 지지 35 이하 추락 · 국회 탄핵소추안 발의) / null */
   function impeachReasonLabel(r) {
     if (r === "scandal") return "스캔들·부메랑 누적";
     if (r === "assembly") return "의회 지지 35점 이하 추락";
-    return "여론 40 미만";
+    return "여론 48 미만";
   }
   function impeachReasonTitle(r) {
     if (r === "scandal") return "탄핵소추 — 연이은 의혹·부메랑 누적";
     if (r === "assembly") return "탄핵소추 — 의회 지지 35점 이하 추락 · 국회 탄핵소추안 발의";
-    return "탄핵소추 — 여론 40 미만";
+    return "탄핵소추 — 여론 48 미만";
   }
   function impeachmentReasonNow() {
     var s = state.stats;
     if (!s) return null;
-    var pollMin = (IMP_D.trigger && IMP_D.trigger.pollMin) || 40;
+    var pollMin = (IMP_D.trigger && IMP_D.trigger.pollMin) || 48;
     var scMin = (IMP_D.trigger && IMP_D.trigger.scandalMin) || 2;
     var parMax = (IMP_D.trigger && IMP_D.trigger.parMax) || 35;
-    /* v21 — 여론 40 미만(< 40, 39 이하)에서만 발동. 40은 미발동 */
+    /* v32 — 여론 48 미만(< 48, 47 이하)에서만 발동. 48은 미발동 (v21~v31 문턱은 40) */
     if ((Number(s.app) || 0) < pollMin) return "public";
     if (scandalCount().total >= scMin) return "scandal";
     /* v31 — 의회 지지 35 이하(<= 35)로 추락하면 국회 탄핵소추안 발의. 36은 미발동 */
@@ -9029,12 +9048,12 @@ window.PRESIDENT_DATA = (function () {
     /* v21 — 제1장~제15장 모든 스토리 장면 종료 후 즉시 확인 (한 판 최대 1회 · atChapterEnd는 호환용 인자) */
     return impeachmentReasonNow();
   }
-  /* v16 — 결말 탄핵: 제15장(마지막 장) 종료 시점, 한 번도 탄핵이 없었다면 최종 상태로 심판대에 선다 (v21 — 여론 40 미만) */
+  /* v16 — 결말 탄핵: 제15장(마지막 장) 종료 시점, 한 번도 탄핵이 없었다면 최종 상태로 심판대에 선다 (v32 — 여론 48 미만) */
   function finalImpeachReason() {
     var f = state.flags || {};
     if (f.impeachedDone || f.riggedElection || state.riggedElection || f.arrestDone) return null;
     var s = state.stats || {};
-    var pollMin = (IMP_D.trigger && IMP_D.trigger.pollMin) || 40;
+    var pollMin = (IMP_D.trigger && IMP_D.trigger.pollMin) || 48;
     var parMax = (IMP_D.trigger && IMP_D.trigger.parMax) || 35;
     if ((Number(s.app) || 0) < pollMin) return "public";
     if (scandalCount().total >= 2) return "scandal";
@@ -9071,7 +9090,7 @@ window.PRESIDENT_DATA = (function () {
     return best ? Number(best.pos) : pollBaseApproval();
   }
   function pollHeadlineKey(pos, delta) {
-    if (pos < 40) return "low"; /* v21 — 여론 40 미만 경고 헤드라인 */
+    if (pos < 48) return "low"; /* v32 — 여론 48 미만 경고 헤드라인 */
     if (pos >= 60) return "high";
     if (delta >= 5) return "upBig";
     if (delta >= 1) return "up";
@@ -9264,7 +9283,7 @@ window.PRESIDENT_DATA = (function () {
       advanceScene();
       return;
     }
-    /* 장 진입 직후 정산 — 부메랑으로 여론 40 미만이 됐다면 곧바로 탄핵소추 */
+    /* 장 진입 직후 정산 — 부메랑으로 여론 48 미만이 됐다면 곧바로 탄핵소추 */
     var imReason = shouldTriggerImpeachment(true);
     if (imReason) { startImpeachment(imReason); return; }
     try { saveRun("chapter"); } catch (e) {}
@@ -9272,7 +9291,7 @@ window.PRESIDENT_DATA = (function () {
 
   /* ======================================================================
      v27 — 임기 여론·경제 추이(state.history) · 호외 핵심 3대 사건(state.highlights)
-           · 인라인 SVG 꺾임선 차트(탄핵 위험선 40 · 후폭풍 🔥) · 「한빛일보 · 호외」 엔딩 레코드 카드
+           · 인라인 SVG 꺾임선 차트(탄핵 위험선 48 · 후폭풍 🔥) · 「한빛일보 · 호외」 엔딩 레코드 카드
      (추가 파일 0개 · 순수 인라인 SVG + DOM)
      ====================================================================== */
   var HIST_MAX = 80, HL_MAX = 24;
@@ -9365,7 +9384,7 @@ window.PRESIDENT_DATA = (function () {
     }
     return arr;
   }
-  /* 순수 인라인 SVG 꺾임선 차트 — 여론(코랄)·경제(시안) 2선 + 탄핵 위험선 40(점선) + 후폭풍 🔥 마커 */
+  /* 순수 인라인 SVG 꺾임선 차트 — 여론(코랄)·경제(시안) 2선 + 탄핵 위험선 48(점선) + 후폭풍 🔥 마커 */
   function renderHistoryChartSvg() {
     var pts = historyChartPoints();
     var W = 340, H = 156, L = 26, R = 8, T = 16, B = 24;
@@ -9377,9 +9396,9 @@ window.PRESIDENT_DATA = (function () {
       g += '<line x1="' + L + '" y1="' + py(v).toFixed(1) + '" x2="' + (W - R) + '" y2="' + py(v).toFixed(1) + '" class="hc-grid' + (v === 100 ? " top" : "") + '"/>';
       if (v === 0 || v === 50 || v === 100) g += '<text x="' + (L - 5) + '" y="' + (py(v) + 3).toFixed(1) + '" text-anchor="end" class="hc-axis">' + v + '</text>';
     });
-    var y40 = py(40);
-    g += '<line x1="' + L + '" y1="' + y40.toFixed(1) + '" x2="' + (W - R) + '" y2="' + y40.toFixed(1) + '" class="hc-thresh"/>';
-    g += '<text x="' + (L + 4) + '" y="' + (y40 + 10).toFixed(1) + '" text-anchor="start" class="hc-thresh-lbl">탄핵 위험선 40</text>';
+    var y48 = py(48);
+    g += '<line x1="' + L + '" y1="' + y48.toFixed(1) + '" x2="' + (W - R) + '" y2="' + y48.toFixed(1) + '" class="hc-thresh"/>';
+    g += '<text x="' + (L + 4) + '" y="' + (y48 + 10).toFixed(1) + '" text-anchor="start" class="hc-thresh-lbl">탄핵 위험선 48</text>';
     /* v31 — 의회 35 이하 탄핵소추 위험선(은은한 금색 점선) */
     var ypar = py(35);
     g += '<line x1="' + L + '" y1="' + ypar.toFixed(1) + '" x2="' + (W - R) + '" y2="' + ypar.toFixed(1) + '" class="hc-thresh hc-thresh-par"/>';
@@ -9527,7 +9546,7 @@ window.PRESIDENT_DATA = (function () {
       '<div class="hoei-sec"><span class="hoei-sec-t">핵심 3대 사건</span><span class="hoei-sec-s">실제 플레이 기록</span></div>' +
       '<ol class="hoei-hls" id="hoeiHighlights">' + hoeiHighlightsHtml(tops) + '</ol>' +
       '<div class="hoei-sec"><span class="hoei-sec-t">임기 여론·경제 추이</span><span class="hoei-sec-s">여론 <b class="v-app">' + last.app + '</b> · 경제 <b class="v-eco">' + last.eco + '</b>' + (boomN ? ' · 후폭풍 ' + boomN + '회' : '') + '</span></div>' +
-      '<div class="hoei-legend"><span><i class="hl-sw hl-app"></i>여론</span><span><i class="hl-sw hl-eco"></i>경제</span><span><i class="hl-sw hl-th"></i>탄핵 위험선 40</span><span><i class="hl-sw hl-th-par"></i>의회 위험선 35</span><span><i class="hl-sw hl-boom">🔥</i>후폭풍</span></div>' +
+      '<div class="hoei-legend"><span><i class="hl-sw hl-app"></i>여론</span><span><i class="hl-sw hl-eco"></i>경제</span><span><i class="hl-sw hl-th"></i>탄핵 위험선 48</span><span><i class="hl-sw hl-th-par"></i>의회 위험선 35</span><span><i class="hl-sw hl-boom">🔥</i>후폭풍</span></div>' +
       '<svg class="hoei-chart" id="hoeiChart" viewBox="0 0 340 156" role="img" aria-label="임기 여론·경제 추이 그래프">' + renderHistoryChartSvg() + '</svg>' +
       '<div class="hoei-verdict" id="hoeiVerdict"><span class="hv-tag">최종 기록</span><b>' + escHtml(verdict) + '</b></div>' +
       '<button id="hoeiCopyBtn" class="hoei-copy" type="button">📋 호외 요약 복사</button>' +
@@ -9542,7 +9561,7 @@ window.PRESIDENT_DATA = (function () {
     if (tops.length) tops.forEach(function (h, i) { lines.push((i + 1) + ". " + (h.title || "") + " — " + (h.text || "") + " (" + hoeiHlMeta(h) + ")"); });
     else lines.push("(상세 사건 기록 없음)");
     lines.push("");
-    lines.push("■ 임기 여론·경제 추이 (탄핵 위험선 40 · 의회 위험선 35)");
+    lines.push("■ 임기 여론·경제 추이 (탄핵 위험선 48 · 의회 위험선 35)");
     lines.push("여론 " + first.app + " → " + last.app + " · 경제 " + first.eco + " → " + last.eco + (boomN ? " · 후폭풍 발동 " + boomN + "회" : ""));
     lines.push("■ 최종 기록: " + verdict);
     lines.push("- 오늘부터 대통령 (100% 가상)");
@@ -9622,7 +9641,7 @@ window.PRESIDENT_DATA = (function () {
     if ($("pollBarNeg")) { $("pollBarNeg").style.width = neg + "%"; $("pollBarNeg").textContent = "부정 " + neg + "%"; }
     if ($("pollBarUnd")) { $("pollBarUnd").style.width = und + "%"; $("pollBarUnd").textContent = und + "%"; }
     if ($("pollTrendSvg")) $("pollTrendSvg").innerHTML = pollTrendSvg();
-    /* v27 — 여론조사 화면에도 임기 여론·경제 추이 미니 그래프(탄핵 위험선 40 · 후폭풍 🔥) */
+    /* v27 — 여론조사 화면에도 임기 여론·경제 추이 미니 그래프(탄핵 위험선 48 · 후폭풍 🔥) */
     if ($("pollHistSvg")) $("pollHistSvg").innerHTML = renderHistoryChartSvg();
     if ($("pollHistApp") || $("pollHistEco")) {
       var hpArr = historyChartPoints(), hpLast = hpArr[hpArr.length - 1] || { app: 0, eco: 0 };
@@ -9660,8 +9679,8 @@ window.PRESIDENT_DATA = (function () {
     var im = state.impeach || {};
     var adj = { honest: 14, coop: 12, bold: 2, ruthless: -22, verify: 10 };
     var cAdj = adj[im.choiceKey] || 0;
-    /* v21 — 여론 기준선 25 → 40: 40 미만(39 이하)에서 발동하는 새 문턱에 맞춘 표결 밸런스 */
-    var defend = Math.round(96 + ((Number(s.app) || 0) - 40) * 1.15 + ((Number(s.par) || 0) - 35) * 1.2 +
+    /* v32 — 여론 기준선 40 → 48: 48 미만(47 이하)에서 발동하는 새 문턱에 맞춘 표결 밸런스 */
+    var defend = Math.round(96 + ((Number(s.app) || 0) - 48) * 1.15 + ((Number(s.par) || 0) - 35) * 1.2 +
       ((Number(s.eco) || 0) - 45) * 0.25 + ((Number(s.sec) || 0) - 45) * 0.25 + cAdj);
     defend = Math.max(15, Math.min(285, defend));
     var voteFor = IMP_NUM.seats - defend;
@@ -9673,8 +9692,8 @@ window.PRESIDENT_DATA = (function () {
     var adj = { honest: -2.2, coop: -1.8, bold: -0.6, ruthless: 2.4, verify: -1.2 };
     var cAdj = adj[im.choiceKey] || 0;
     var sc = scandalCount().total;
-    /* v21 — 헌재 심판 여론 기준선 35 → 40 */
-    var score = 4.6 + (40 - (Number(s.app) || 0)) * 0.055 + (35 - (Number(s.par) || 0)) * 0.05 +
+    /* v32 — 헌재 심판 여론 기준선 40 → 48 */
+    var score = 4.6 + (48 - (Number(s.app) || 0)) * 0.055 + (35 - (Number(s.par) || 0)) * 0.05 +
       (48 - (Number(s.eco) || 0)) * 0.02 + (48 - (Number(s.sec) || 0)) * 0.02 + cAdj +
       Math.max(-0.5, Math.min(1.2, (sc - 2) * 0.3));
     var uphold = Math.max(0, Math.min(IMP_NUM.justices, Math.round(score)));
@@ -9714,6 +9733,38 @@ window.PRESIDENT_DATA = (function () {
       saveRun("impeach");
     }
   }
+  /* v32 — 탄핵 배경 티커: 같은 문구를 짝수 벌(2k) 이어 붙여 transform:-50% 무한 스크롤 →
+     한 주기 이동(글자 k벌 폭)이 트랙 폭 이상이라 양쪽 끝이 하얗게 비거나 잘려 보이지 않고 항상 채워진다. */
+  function impTickerApply() {
+    var el = $("impTickerText");
+    if (!el) return;
+    var t = el.getAttribute("data-tick") || "";
+    if (!t) return;
+    var unit = t + "\u00a0·\u00a0";
+    el.style.animation = "none";
+    el.textContent = unit;
+    var u = el.scrollWidth || 0;
+    var box = (el.parentNode && el.parentNode.clientWidth) || 0;
+    if (!u || !box) { el.style.animation = ""; return; }   /* 아직 화면에 안 보임 → 다음 호출에서 재시도 */
+    var k = Math.max(2, Math.ceil((box * 2) / u));
+    if (k % 2) k += 1;
+    el.textContent = new Array(k + 1).join(unit);
+    el.style.animation = "";
+    el.style.animationDuration = Math.max(8, Math.round(((k * u) / 2) / 30 * 10) / 10) + "s";
+    el.setAttribute("data-tick-k", String(k));
+    el.setAttribute("data-tick-u", String(u));
+  }
+  function setImpTicker(text) {
+    var el = $("impTickerText");
+    if (!el) return;
+    var t = String(text == null ? "" : text).replace(/\s+$/, "");
+    el.setAttribute("data-tick", t);
+    if (!t) { el.textContent = ""; return; }
+    impTickerApply();
+    setTimeout(impTickerApply, 60);
+    setTimeout(impTickerApply, 260);
+  }
+
   function impStopAnim() {
     if (impAnim.timer) { clearInterval(impAnim.timer); impAnim.timer = 0; }
     impAnim.on = false; impAnim.kind = "";
@@ -10702,7 +10753,7 @@ window.PRESIDENT_DATA = (function () {
 
     if (step === 1) {
       chipEl.textContent = trialCourtChip(mode, stage, 1);
-      tickEl.textContent = "한빛일보 속보 · " + courtName + " " + stageName + " 공판 · " + modeWord + " · ";
+      setImpTicker("한빛일보 속보 · " + courtName + " " + stageName + " 공판 · " + modeWord + " · ");
       kickEl.textContent = (mode === "election" ? "공직선거법 위반 · " : "") + stageName + " " + (stage === 1 ? "공판" : (stage === 2 ? "항소심 공판" : "상고심 공판"));
       if (stage === 1) {
         if (mode === "election") {
@@ -10764,7 +10815,7 @@ window.PRESIDENT_DATA = (function () {
 
     if (step === 2) {
       chipEl.textContent = trialCourtChip(mode, stage, 2);
-      tickEl.textContent = "한빛일보 속보 · " + courtName + " " + stageName + " " + (stage === 1 ? "변론" : (stage === 2 ? "항소 공방" : "상고 이유")) + " · ";
+      setImpTicker("한빛일보 속보 · " + courtName + " " + stageName + " " + (stage === 1 ? "변론" : (stage === 2 ? "항소 공방" : "상고 이유")) + " · ");
       kickEl.textContent = stageName + " · " + (stage === 1 ? (mode === "election" ? "1심 변론" : "최후 변론") : (stage === 2 ? "항소 공방" : "상고 이유 심리"));
       titleEl.textContent = stage === 1 ? (mode === "election" ? "1심 법정 — 피고인의 변론" : "최후 변론 — 마지막 한마디") : (stage === 2 ? "항소 공방 — 다시 묻습니다" : "상고 이유 — 최종 쟁점");
       subEl.textContent = stage === 1 ? "기록과 이 변론이 1심 선고의 기준이 됩니다." : (stage === 2 ? "항소 이유와 기록을 살펴 2심 선고의 기준을 정합니다." : "법률 해석과 헌법적 쟁점을 두고 대법원의 최종 판단이 내려집니다.");
@@ -10810,7 +10861,7 @@ window.PRESIDENT_DATA = (function () {
     var verdictCourtKicker = (mode === "election" && stage === 1) ? "한빛 중앙지방법원 · 공직선거법 선거재판 1심 선고"
       : (courtName + (stage === 1 ? (mode === "election" ? " · 1심 선고" : " 형사합의부 · 1심 선고") : (stage === 2 ? " 항소합의부 · 2심 선고" : " 전원합의체 · 3심 최종 선고")));
     chipEl.textContent = trialCourtChip(mode, stage, 3);
-    tickEl.textContent = "한빛일보 속보 · " + courtName + " " + stageName + " 선고 · 법봉이 내려치다 · ";
+    setImpTicker("한빛일보 속보 · " + courtName + " " + stageName + " 선고 · 법봉이 내려치다 · ");
     kickEl.textContent = stageName + " · " + (mode === "election" ? "선거재판 " : "") + "선고";
     titleEl.textContent = stage === 1 ? "법봉이 내려칩니다" : (stage === 2 ? "항소심 법봉이 내려칩니다" : "대법원 최종 법봉이 내려칩니다");
     subEl.textContent = mode === "election" ? "공직선거법 위반 — 벌금 100만 원 이상 또는 징역형이 확정되면 당선은 무효가 됩니다." : "파면 뒤의 형사 책임을 최종 판단합니다.";
@@ -11024,7 +11075,7 @@ window.PRESIDENT_DATA = (function () {
     chEl.hidden = true; reactEl.hidden = true; epiEl.hidden = true; sceneEl.hidden = true;
     chEl.innerHTML = ""; reactEl.innerHTML = ""; epiEl.innerHTML = "";
     if ($("impChip")) $("impChip").textContent = step === 1 ? "법정 구속 · 한빛 구치소 호송" : (step === 2 ? "한빛 구치소 · 입소" : (step === 3 ? "한빛 구치소 · 독방" : "한빛 구치소 · 철창 너머의 계절"));
-    if ($("impTickerText")) $("impTickerText").textContent = "한빛일보 속보 · 법정 구속 · 한빛 구치소 호송 · " + (mode === "election" ? "공직선거법 위반 실형 확정 · " : "파면 뒤 형사 실형 확정 · ");
+    setImpTicker("한빛일보 속보 · 법정 구속 · 한빛 구치소 호송 · " + (mode === "election" ? "공직선거법 위반 실형 확정 · " : "파면 뒤 형사 실형 확정 · "));
     impTone("night");
     impSetBg(prisonBgKind(step), instant);
 
@@ -11156,7 +11207,7 @@ window.PRESIDENT_DATA = (function () {
     if (cut === 1) {
       var c1 = IMP_D.cut1 || {};
       $("impChip").textContent = c1.chip || "한빛일보 호외";
-      $("impTickerText").textContent = (c1.ticker || "한빛일보 호외 · 대규모 집회 · ") + (c1.ticker || "한빛일보 호외 · 대규모 집회 · ");
+      setImpTicker(c1.ticker || "한빛일보 호외 · 대규모 집회 · ");
       $("impKicker").textContent = c1.kicker || "심야 속보 · 한빛 광장";
       $("impTitle").textContent = c1.title || "";
       impTone("night");
@@ -11183,7 +11234,7 @@ window.PRESIDENT_DATA = (function () {
     if (cut === 2) {
       var c2 = IMP_D.cut2 || {};
       $("impChip").textContent = c2.chip || "한빛 국회 · 표결 전야";
-      $("impTickerText").textContent = "한빛일보 속보 · 탄핵소추안 표결 전야 · 여야 의원 총출동 · 한빛 국회 표결 전야 · ";
+      setImpTicker("한빛일보 속보 · 탄핵소추안 표결 전야 · 여야 의원 총출동 · 한빛 국회 표결 전야 · ");
       $("impKicker").textContent = c2.kicker || "";
       $("impTitle").textContent = c2.title || "";
       $("impSub").hidden = false; $("impSub").textContent = c2.sub || "";
@@ -11209,7 +11260,7 @@ window.PRESIDENT_DATA = (function () {
     if (cut === 3) {
       var c3 = IMP_D.cut3 || {};
       $("impChip").textContent = c3.chip || "한빛 국회 · 탄핵소추안 표결";
-      $("impTickerText").textContent = "한빛일보 속보 · 국회 본회의 탄핵소추안 표결 · 가결 정족수 200석 · 한빛 국회 표결 중계 · ";
+      setImpTicker("한빛일보 속보 · 국회 본회의 탄핵소추안 표결 · 가결 정족수 200석 · 한빛 국회 표결 중계 · ");
       $("impKicker").textContent = c3.kicker || "";
       $("impTitle").textContent = c3.title || "";
       $("impSub").hidden = false; $("impSub").textContent = c3.sub || "";
@@ -11224,7 +11275,7 @@ window.PRESIDENT_DATA = (function () {
 
     var c4 = IMP_D.cut4 || {};
     $("impChip").textContent = c4.chip || "한빛 헌법재판소 · 최종 선고";
-    $("impTickerText").textContent = "한빛일보 속보 · 한빛 헌법재판소 최종 선고 · 재판관 9인 · 인용 정족수 6인 · ";
+    setImpTicker("한빛일보 속보 · 한빛 헌법재판소 최종 선고 · 재판관 9인 · 인용 정족수 6인 · ");
     $("impKicker").textContent = c4.kicker || "";
     $("impTitle").textContent = c4.title || "";
     $("impSub").hidden = false; $("impSub").textContent = c4.sub || "";
@@ -11905,7 +11956,15 @@ window.PRESIDENT_DATA = (function () {
       var cores = (D.POOLS && D.POOLS.ch4Core) || [];
       if (typeof cores === "string") cores = [cores];
       var idx = -1;
-      for (var i = 0; i < list.length; i++) if (cores.indexOf(list[i]) >= 0) { idx = i; break; }
+      /* v32 — 계엄을 선포한 바로 그 장면(flags.martialCore) 뒤에 ep4_martial을 끼워 넣는다.
+         (v31 버그: cores 중 '리스트에 처음 나오는' 장면 뒤에 넣어서, 두 번째 코어 장면에서 계엄을 선포하면
+          ep4_martial 종료 후 advanceScene이 그 코어 장면(예: ep4_sub)으로 되돌아가 무한 루프가 났다.) */
+      var mc = state.flags && state.flags.martialCore;
+      if (mc) idx = list.indexOf(mc);
+      if (idx < 0 && state.currentSceneId && cores.indexOf(state.currentSceneId) >= 0) idx = list.indexOf(state.currentSceneId);
+      if (idx < 0) {
+        for (var i = 0; i < list.length; i++) if (cores.indexOf(list[i]) >= 0) { idx = i; break; }
+      }
       if (idx >= 0) list.splice(idx + 1, 0, "ep4_martial");
       else list.push("ep4_martial");
     }
@@ -14154,6 +14213,8 @@ window.PRESIDENT_DATA = (function () {
       if (IMP_SCANDAL_TAGS.indexOf(t) >= 0) state.flags.scandalCount = (Number(state.flags.scandalCount) || 0) + 1;
     });
     if (c.flag) { for (var k in c.flag) if (Object.prototype.hasOwnProperty.call(c.flag, k)) state.flags[k] = c.flag[k]; }
+    /* v32 — 계엄을 선포한 장면을 기억한다(ep4_drone처럼 flag에 martialCore가 없는 장면 보강) → chapterSceneIds가 그 바로 뒤에 ep4_martial 배치 */
+    if ((c.martial || c.next === "ep4_martial") && state.flags && !state.flags.martialCore) state.flags.martialCore = state.currentSceneId;
     /* v24 — 공직선거법 위반 위험도 누적 (신규 선거법 에피소드 er + 기존 위험 태그) */
     var erGain = electionRiskGain(state.currentSceneId, c);
     if (erGain) state.flags.electionRisk = Math.min(99, (Number(state.flags.electionRisk) || 0) + erGain);
@@ -14234,7 +14295,16 @@ window.PRESIDENT_DATA = (function () {
     sfxClick();
     var c = state.lastChoice;
     $("newsCard").hidden = true;
-    if (c && c.next) { showScene(c.next); return; }
+    if (c && c.next) {
+      /* v32 — 계엄 컷신(ep4_martial)은 한 판에 한 번만: 이미 연출됐거나 해제 결정(martialLift)이 끝난 뒤라면
+         이미 발동된 계엄으로 또 점프하지 않고 앞으로 진행한다(무한 루프 2차 방어) */
+      if (c.next === "ep4_martial") {
+        var already = (state.playedScenes || []).indexOf("ep4_martial") >= 0;
+        var lifted = !!(state.flags && state.flags.martialLift);
+        if (already || lifted) { advanceScene(); return; }
+      }
+      showScene(c.next); return;
+    }
     advanceScene();
   }
   /* v16 — 장 종료 후 흐름: 중간 여론조사(제2·4·6·8장) → 다음 장 / 마지막 장이면 퇴임식 */
@@ -14268,8 +14338,21 @@ window.PRESIDENT_DATA = (function () {
       }
     }
     if (idx >= 0 && idx < list.length - 1) {
-      showScene(list[idx + 1]);
-    } else if (arrestNow) {
+      /* v32 — 앞으로만 진행(3차 방어): 다음 후보가 이미 본 계엄(ep4_martial)·ch4Core 장면 또는 방금 지나온 장면이면 건너뛴다 */
+      var cores4 = (D.POOLS && D.POOLS.ch4Core) || [];
+      if (typeof cores4 === "string") cores4 = [cores4];
+      var playedNow = state.playedScenes || [];
+      var mcNow = state.flags && state.flags.martialCore;
+      var ni = idx + 1;
+      while (ni < list.length) {
+        var cand = list[ni];
+        var guarded = (cand === "ep4_martial" || cores4.indexOf(cand) >= 0 || cand === mcNow);
+        if (guarded && (playedNow.indexOf(cand) >= 0 || cand === state.currentSceneId)) { ni++; continue; }
+        break;
+      }
+      if (ni < list.length) { showScene(list[ni]); return; }
+    }
+    if (arrestNow) {
       /* 부정선거 은폐 루트 — 제3장 말미, 한빛 특별검사팀 긴급 수사 */
       gotoArrest(0);
     } else {
@@ -14539,7 +14622,7 @@ window.PRESIDENT_DATA = (function () {
           '<p class="ec-desc">' + res.endingDesc + '</p>' +
         '</div>' +
         '<div class="breakdown">' +
-          '<div class="bd-row"><span>한빛 광장 집회 · ' + ((state.flags && state.flags.impeachReason === "scandal") ? "연이은 의혹·부메랑" : ((state.flags && state.flags.impeachReason === "assembly") ? "의회 지지 35점 이하 추락" : "여론 40 미만")) + '</span><b>탄핵소추 발의</b></div>' +
+          '<div class="bd-row"><span>한빛 광장 집회 · ' + ((state.flags && state.flags.impeachReason === "scandal") ? "연이은 의혹·부메랑" : ((state.flags && state.flags.impeachReason === "assembly") ? "의회 지지 35점 이하 추락" : "여론 48 미만")) + '</span><b>탄핵소추 발의</b></div>' +
           '<div class="bd-row"><span>한빛 국회 탄핵소추안 표결 (찬성 ' + imVoteFor + '석 / 300석)</span><b>가결</b></div>' +
           '<div class="bd-row"><span>한빛 헌법재판소 최종 선고 (인용 ' + imCourtUp + '인 / 9인)</span><b>파면</b></div>' +
           imTrialRowHtml +
@@ -15008,6 +15091,19 @@ window.PRESIDENT_DATA = (function () {
 
     /* 대화창 탭 → 타자기 완성/다음 대사, 키보드(Enter·Space)도 지원 */
     $("dialog").addEventListener("click", onDialogTap);
+    /* v32 — 모바일 UX: 대화 진행(intro/react) 중에는 대화창뿐 아니라 무대 빈 공간·배경·초상 탭도 다음 대사로 넘어간다.
+       선택지(choice)·뉴스(news) 화면과 버튼·링크·HUD·대화창 등은 제외해 잘못 넘어가지 않게 한다. */
+    if ($("vnStage")) $("vnStage").addEventListener("click", function (e) {
+      if (state.view !== "story") return;
+      if (vn.phase !== "intro" && vn.phase !== "react") return;
+      if ($("newsCard") && !$("newsCard").hidden) return;
+      if ($("choices") && !$("choices").hidden) return;
+      var t = e && e.target;
+      if (t && t.closest) {
+        if (t.closest("#dialog, #choices, #newsCard, #advisor, #storyHud, #vnTrendBtn, #vnReplayBtn, #skipDialogueBtn, #historyBtn, #cutReplayBtn, .vn-hist-btn, .vn-cut-btn, .vn-skip, .vn-speed, button, a, input, select, textarea")) return;
+      }
+      onDialogTap(e);
+    });
     $("dialog").addEventListener("keydown", function (e) {
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onDialogTap(); }
     });
@@ -15725,24 +15821,45 @@ window.PRESIDENT_DATA = (function () {
     }
   }
 
-  /* ③ B안 — 실제 AI 말하기·모션 컷신 4편 (animated WebP 4초 · v30 컷신 사운드 동반)
+  /* ③ B안 — 실제 AI 말하기·모션 컷신 5편 (animated WebP 4초 · v30 컷신 사운드 동반)
      · 원본은 4초 H.264 mp4(720×1280 · AAC 48k 스테레오 4.032s)로 생성 → 스토어 미니앱은 .mp4 를 거부(files_left_out · reason "format")하므로
-       영상은 스토어 허용 형식인 animated WebP(360px · 10fps · 4초)로, 원본 오디오는 audio/clip_{key}.mp3(24kHz 모노 64k · 4.032s)로 분리해 배포한다.
+       영상은 스토어 허용 형식인 animated WebP(360px · 10fps · 4초)로, 원본 오디오는 audio/clip_*.mp3(24kHz 모노 64k · 4.032s)로 분리해 배포한다.
      · <img src="video/clip_*.webp"> + <audio audio/clip_*.mp3> 동시 재생 → 4초 경과 시 자동 종료 · 건너뛰기 · 실패 시 즉시 폴백
-     · v30: 취임식(inaug)·기자회견(press) = 대표 AI 오프닝(손 흔드는 영상) → 4초 뒤 이어서 '내 캐릭터'(고른 실제 얼굴) 본편 무대로 이동 */
+     · v30: 취임식(inaug)·기자회견(press) = 대표 AI 오프닝 → 4초 뒤 이어서 '내 캐릭터'(고른 실제 얼굴) 본편 무대로 이동
+     · v32: 얼굴이 나오던 앞얼굴 컷신을 얼굴 비노출 '뒷모습·원경' 컷신으로 교체(360×640 · 9:16 무크롭 · 5편)
+            — 취임식은 고른 캐릭터의 성별(currentFace().gender)에 따라 남성(m)/여성(f) 뒷모습을 자동 분기,
+              기자회견은 남/여 공통 뒷모습(clip_press_back.webp) + 또렷한 v30 오디오(clip_press.mp3, -19.2dB) 재사용,
+              법정(court)·난동(riot)은 기존 AI 영상·오디오 그대로 유지한다. */
   var V28_CLIPS = {
-    inaug: { src: "video/clip_inaug.webp", audio: "audio/clip_inaug.mp3", kicker: "🎬 AI 컷신 · 제21대 대통령 취임식", title: "취임식 — 오른손을 높이 들고, 꽃가루가 쏟아지다", sub: "수만 인파의 환호와 폭죽 속에서 대통령이 취임의 첫 인사를 건넨다.", dur: 4 },
-    press: { src: "video/clip_press.webp", audio: "audio/clip_press.mp3", kicker: "🎬 AI 컷신 · 정부 언론 브리핑룸", title: "대통령, 마이크 앞에 서다", sub: "카메라 플래시 세례 속, 진지한 목소리로 첫 발언이 시작된다.", dur: 4 },
+    inaug: { src: "video/clip_inaug_back_m.webp", audio: "audio/clip_inaug_back_m.mp3", kicker: "🎬 AI 컷신 · 제21대 대통령 취임식", title: "취임식 — 오른손을 높이 들고, 꽃가루가 쏟아지다", sub: "수만 인파의 환호와 폭죽 속에서 대통령이 취임의 첫 인사를 건넨다.", dur: 4 },
+    press: { src: "video/clip_press_back.webp", audio: "audio/clip_press.mp3", kicker: "🎬 AI 컷신 · 정부 언론 브리핑룸", title: "대통령, 마이크 앞에 서다", sub: "카메라 플래시 세례 속, 진지한 목소리로 첫 발언이 시작된다.", dur: 4 },
     court: { src: "video/clip_court.webp", audio: "audio/clip_court.mp3", kicker: "🎬 AI 컷신 · 한빛 대법정", title: "법봉이 내려친다 — 최종 선고", sub: "엄숙한 법대 위, 판사의 한마디가 임기의 방향을 가른다.", dur: 4 },
     riot: { src: "video/clip_riot.webp", audio: "audio/clip_riot.mp3", kicker: "🎬 AI 컷신 · 청사 광장 위기 상황", title: "경광등이 켜진 밤, 긴급 보고", sub: "빗속의 청사 광장 — 비서실장이 무전을 잡고 다급하게 보고한다.", dur: 4 }
   };
+  /* v32 — 컷신 파일 선택: 취임식은 현재 캐릭터 성별에 맞는 뒷모습(m/f)을 고른다. 나머지는 V28_CLIPS 그대로. */
+  function v32InaugVariant() {
+    try {
+      var f = (typeof currentFace === "function") ? currentFace() : null;
+      return (f && f.gender === "f") ? "f" : "m";
+    } catch (e) { return "m"; }
+  }
+  function v32Clip(key) {
+    var clip = V28_CLIPS[key];
+    if (!clip) return null;
+    if (key === "inaug") {
+      var g = v32InaugVariant();
+      return { src: "video/clip_inaug_back_" + g + ".webp", audio: "audio/clip_inaug_back_" + g + ".mp3",
+        kicker: clip.kicker, title: clip.title, sub: clip.sub, dur: clip.dur, variant: g };
+    }
+    return clip;
+  }
   var v28Cut = { open: false, key: "", shown: {}, endTimer: 0, barTimer: 0, closeTimer: 0, t0: 0 };
   var v28CutAudio = null;          /* v30 — 컷신 전용 <audio> (영상과 동시 재생 · 종료/건너뛰기/화면 이탈 시 즉시 정지) */
   var v28CutAudioState = "off";    /* "on" 재생 중 | "off" 소리 끔 | "blocked" 자동재생 차단(탭하면 켜짐) */
 
   function v28CutElapsed() { return v28Cut.t0 ? (Date.now() - v28Cut.t0) / 1000 : 0; }
   function v28CutBarTick() {
-    var bar = $("cutBar"), clip = V28_CLIPS[v28Cut.key];
+    var bar = $("cutBar"), clip = v32Clip(v28Cut.key);
     if (!v28Cut.open || !bar) return;
     var dur = clip ? clip.dur : 4;
     var p = Math.max(0, Math.min(1, v28CutElapsed() / dur));
@@ -15752,11 +15869,11 @@ window.PRESIDENT_DATA = (function () {
 
   /* v30 — 컷신 문구: 대표 AI 오프닝 + 이어지는 내 캐릭터 본편 예고 한 줄 */
   function v30CutCopy(key) {
-    var clip = V28_CLIPS[key] || {};
+    var clip = v32Clip(key) || {};
     var nick = state.nick || "대통령";
     var next = "";
-    if (key === "inaug") next = "대표 오프닝 · 이어서 내 캐릭터(" + nick + ") 취임 무대로 이동합니다";
-    else if (key === "press") next = "대표 오프닝 · 이어서 내 캐릭터(" + nick + ") 기자회견으로 이동합니다";
+    if (key === "inaug") next = "잠시 후 내 캐릭터(" + nick + ")의 취임 무대가 시작됩니다";
+    else if (key === "press") next = "잠시 후 내 캐릭터(" + nick + ")의 기자회견이 시작됩니다";
     return { kicker: clip.kicker || "🎬 AI 컷신", title: clip.title || "", sub: clip.sub || "", badge: (clip.dur || 4) + "초 · AI 모션", next: next };
   }
 
@@ -15789,7 +15906,7 @@ window.PRESIDENT_DATA = (function () {
     } catch (e) {}
   }
   function v28CutPlayAudio(key, fromTap) {
-    var clip = V28_CLIPS[key] || {};
+    var clip = v32Clip(key) || {};
     if (!fromTap && !save.sound) { v28CutAudioState = "off"; v28CutSoundUI(); return; }
     if (!clip.audio) { v28CutAudioState = "off"; v28CutSoundUI(); return; }
     var el = v28CutEnsureAudio();
@@ -15828,7 +15945,7 @@ window.PRESIDENT_DATA = (function () {
   }
 
   function v28CutPlay(key) {
-    var clip = V28_CLIPS[key], ov = $("cutOverlay"), img = $("cutImg"), inner = $("cutInner");
+    var clip = v32Clip(key), ov = $("cutOverlay"), img = $("cutImg"), inner = $("cutInner");
     if (!clip || !ov || !img || !inner) return false;
     var copy = v30CutCopy(key);
     v28Cut.key = key; v28Cut.shown[key] = true;
@@ -16155,9 +16272,9 @@ window.PRESIDENT_DATA = (function () {
       },
       classify: function (text, mood, eff) { return v28PickEmotion(text, mood, eff); },
       getCut: function () {
-        var img = $("cutImg"), ov = $("cutOverlay"), clip = V28_CLIPS[v28Cut.key] || {};
+        var img = $("cutImg"), ov = $("cutOverlay"), clip = v32Clip(v28Cut.key) || {};
         var bar = $("cutBar"), nx = $("cutNext"), hint = $("cutHint"), sb = $("cutSoundBtn");
-        return { open: !!v28Cut.open, key: v28Cut.key || "", shown: Object.keys(v28Cut.shown || []),
+        return { open: !!v28Cut.open, key: v28Cut.key || "", variant: clip.variant || "", shown: Object.keys(v28Cut.shown || []),
           overlayHidden: ov ? !!ov.hidden : true, src: img ? (img.getAttribute("src") || "") : "",
           media: "animated-webp",
           loaded: !!(img && img.complete && img.naturalWidth > 0),
