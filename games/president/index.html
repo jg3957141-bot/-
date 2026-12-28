@@ -3144,6 +3144,207 @@ body[data-view="story"] #view-story.view{ padding-bottom:calc(8px + env(safe-are
   .eb-b{ font-size:11px; }
 }
 
+/* ==========================================================================
+   v27 — ① 선택 직후 화면 정리(배지 비겹침 · 도장 비가림 · 빈 공간 해소 · 배경 도형 정리)
+        ② 임기 여론·경제 추이 미니 그래프(인라인 SVG · 탄핵 위험선 40 · 후폭풍 🔥)
+        ③ 「한빛일보 · 호외」 엔딩 레코드 카드
+        ④ 취임식 광장 대규모 인파 (추가 파일 0 · 순수 인라인 SVG + CSS)
+   ========================================================================== */
+
+/* ---------- ①-1 상단 배지: AI 성우 배지를 부부 배지와 같은 flex 행에 둬 겹침 0 ---------- */
+.vn-tagrow{ flex-wrap:wrap; align-items:center; gap:4px 5px; }
+.vn-tagrow .vn-location{ flex:0 1 auto; min-width:0; max-width:100%; }
+.vn-tagrow .vn-badge-group{ display:inline-flex; align-items:center; gap:5px; margin-left:auto; flex:0 1 auto; min-width:0; max-width:100%; }
+.vn-tagrow .couple-strip{ margin-left:0; flex:0 1 auto; min-width:0; max-width:none; }
+.vn-tagrow .vn-voice-badge{ position:static; top:auto; right:auto; margin-left:0; flex:0 0 auto; max-width:100%; }
+
+/* ---------- ①-2 결단 도장: 대화 박스 위 바깥(인물 프레임 우하단 코너)에 찍히도록 JS가 위치 지정 ---------- */
+.stamp-layer .seal{ position:absolute; }
+/* ‘💬 내 한마디’ 말풍선 라벨을 왼쪽 위로 옮겨 📈 추이 버튼·효과 칩과 겹치지 않게 */
+.vn-dialog.me::before{ left:12px; right:auto; top:-6px; padding:1px 7px; font-size:9.5px; line-height:1.3; }
+
+/* ---------- ①-3 선택 직후 빈 공간 해소: 인물 영역이 남는 높이를 채우고 초상이 자연스럽게 커진다 ---------- */
+body[data-view="story"] .vn-stage:not(.choosing) .vn-actor-wrap{
+  flex:1 1 0; height:auto; min-height:0; max-height:none; padding:6px 10px 0;
+  align-items:flex-end; overflow:hidden;
+}
+body[data-view="story"] .vn-stage:not(.choosing) .vn-actor{ height:100%; max-height:100%; max-width:100%; }
+body[data-view="story"] .vn-stage:not(.choosing) .vn-frame{
+  height:100%; max-height:calc(min(90vw, 360px) * 1.3334); width:auto; max-width:min(90vw, 360px); aspect-ratio:3/4;
+}
+body[data-view="story"] .vn-stage:not(.choosing) .vn-actor[data-who="me"]{ height:100%; }
+body[data-view="story"] .vn-stage:not(.choosing) .vn-actor[data-who="me"] .vn-frame{
+  height:100%; max-height:calc(min(90vw, 360px) * 1.3334); width:auto; max-width:min(90vw, 360px); aspect-ratio:3/4; border-radius:18px 18px 10px 10px;
+}
+
+/* ---------- ①-4 배경 장식 정리: 모션 컷신 fx 기본 숨김 버그 수정(.fx-radar opacity) · 레이더는 작게 코너로 ---------- */
+.vn-stage .choice-fx > *{ opacity:0; }
+.fx-radar{ right:8px; top:auto; bottom:176px; width:88px; height:88px; opacity:.42; }
+/* 위기상황실·지도실·언론 브리핑실·의결실 배경의 조준선/시계/마이크 장식은 v27에서 정리(하단 여백용) */
+.vn-stage[data-bg="council"] .vn-bg svg, .vn-stage[data-bg="press"] .vn-bg svg, .vn-stage[data-bg="situation"] .vn-bg svg{ filter:saturate(.92) brightness(1.02); }
+
+/* ---------- ② 장면 제목 줄 + 📈 추이 버튼 (상단바를 좁히지 않는다) ---------- */
+.vn-title-row{ display:flex; align-items:center; gap:6px; min-width:0; }
+.vn-title-row .vn-scene-title{ flex:1 1 auto; min-width:0; }
+.vn-hist-btn{
+  flex:0 0 auto; appearance:none; display:inline-flex; align-items:center; gap:2px;
+  min-height:28px; padding:2px 9px; border-radius:99px;
+  border:1px solid rgba(238,208,138,.55); background:rgba(9,15,30,.66); color:#ffe9b8;
+  font-size:10.5px; font-weight:800; letter-spacing:-.1px; white-space:nowrap;
+  box-shadow:0 2px 6px rgba(0,0,0,.3); backdrop-filter:blur(4px);
+}
+.vn-hist-btn:active{ transform:scale(.95); background:rgba(238,208,138,.25); }
+
+/* ---------- ②-2 인라인 SVG 차트 공통 (호외 카드 · 추이 시트 · 여론조사 화면) ---------- */
+.hc-grid{ stroke:#e2d8bf; stroke-width:1; stroke-dasharray:2 3; }
+.hc-grid.top{ stroke:#cdbf9e; }
+.hc-axis{ font-size:8px; fill:#8a8474; font-weight:700; }
+.hc-thresh{ stroke:#c0392b; stroke-width:1.2; stroke-dasharray:5 4; opacity:.8; }
+.hc-thresh-lbl{ font-size:8px; fill:#b03025; font-weight:800; }
+.hc-line{ fill:none; stroke-width:2.4; stroke-linejoin:round; stroke-linecap:round; }
+.hc-line.hc-app{ stroke:#e8663c; }
+.hc-line.hc-eco{ stroke:#1e8fc4; }
+.hc-dot{ stroke:#fff; stroke-width:1.1; }
+.hc-dot.hc-app{ fill:#e8663c; }
+.hc-dot.hc-eco{ fill:#1e8fc4; }
+.hc-evline{ stroke:#8e6bd0; stroke-width:1; stroke-dasharray:2 2; opacity:.5; }
+.hc-evline.boom{ stroke:#d6452f; opacity:.55; }
+.hc-boom-halo{ fill:rgba(214,69,47,.16); stroke:#d6452f; stroke-width:1; }
+.hc-boom-dot{ fill:#d6452f; }
+.hc-boom-ic{ font-size:8.5px; }
+.hc-ev-halo{ fill:rgba(142,107,208,.16); stroke:#7a55c2; stroke-width:1; }
+.hc-ev-dot{ fill:#7a55c2; }
+.hc-xl{ font-size:8px; fill:#6a6f80; font-weight:700; }
+
+/* 여론조사 화면 — 임기 여론·경제 추이 미니 그래프 */
+.poll-hist{ background:#fbf7ea; border:1px solid #e6dcc0; border-radius:12px; padding:6px 8px 5px; margin-top:6px; }
+.poll-hist-head{ display:flex; justify-content:space-between; align-items:baseline; gap:6px; font-size:10.5px; font-weight:800; color:#4a4f60; }
+.poll-hist-head .ph-legend{ font-weight:800; color:#3c4257; white-space:nowrap; }
+.poll-hist-head .ph-legend em{ font-style:normal; font-family:var(--f-num); font-size:11.5px; color:#16224a; }
+.ph-l{ display:inline-block; width:12px; height:3px; border-radius:2px; vertical-align:middle; margin-right:2px; }
+.ph-l.ph-app{ background:#e8663c; }
+.ph-l.ph-eco{ background:#1e8fc4; }
+.poll-hist-svg{ width:100%; height:auto; aspect-ratio:340/156; display:block; margin-top:2px; }
+.poll-hist-foot{ display:flex; justify-content:space-between; gap:6px; font-size:9.5px; font-weight:700; color:#6a6f80; }
+.poll-hist-foot b{ color:#b03025; }
+.poll-hist-foot .ph-fire{ color:#d6452f; }
+
+/* 추이 시트 모달 */
+.modal-card.hist-card{ max-width:380px; }
+.hist-legend{ display:flex; flex-wrap:wrap; gap:4px 10px; font-size:10.5px; font-weight:800; color:#4a4f60; margin:2px 0 4px; }
+.hist-legend span{ display:inline-flex; align-items:center; gap:4px; }
+.hist-legend b{ font-family:var(--f-num); font-size:12px; color:#16224a; }
+.hl-sw{ display:inline-block; width:14px; height:3px; border-radius:2px; }
+.hl-sw.hl-app{ background:#e8663c; }
+.hl-sw.hl-eco{ background:#1e8fc4; }
+.hl-sw.hl-th{ height:0; border-top:2px dashed #c0392b; background:none; }
+.hl-sw.hl-boom{ width:auto; height:auto; background:none; font-size:10px; }
+.hist-svg{ width:100%; height:auto; aspect-ratio:340/156; display:block; background:#fbf7ea; border:1px solid #e6dcc0; border-radius:10px; }
+.hist-list{ list-style:none; margin:8px 0 4px; padding:0; display:flex; flex-direction:column; gap:4px; max-height:150px; overflow-y:auto; }
+.hist-list li{ display:flex; align-items:center; gap:6px; font-size:10.5px; font-weight:700; color:#3c4257; background:#f8f3e6; border:1px solid #e6dcc0; border-radius:8px; padding:4px 7px; }
+.hist-list .hsl-ch{ flex-shrink:0; font-size:9.5px; font-weight:800; color:#8a6a1c; background:#f1e3bd; border-radius:6px; padding:1px 5px; }
+.hist-list .hsl-lb{ flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.hist-list .hsl-lb em{ font-style:normal; font-size:9px; color:#b03025; font-weight:800; margin-left:3px; }
+.hist-list .hsl-v{ flex-shrink:0; display:inline-flex; gap:5px; font-family:var(--f-num); font-size:10px; }
+.hist-list .hsl-v .v-app{ color:#d4552c; }
+.hist-list .hsl-v .v-eco{ color:#187aa8; }
+.hist-list .hsl-empty{ justify-content:center; color:#8a8474; }
+.hist-note{ font-size:10px; line-height:1.45; color:#6a655c; font-weight:600; margin-top:4px; word-break:keep-all; }
+
+/* ---------- ③ 「한빛일보 · 호외」 엔딩 레코드 카드 ---------- */
+.hoei-card{
+  position:relative; margin:0 0 10px; padding:11px 12px 12px; border-radius:10px;
+  background: repeating-linear-gradient(0deg, rgba(150,130,90,.045) 0 1px, transparent 1px 5px), #fbf5e6;
+  border:1px solid #c9b993; box-shadow:0 8px 22px rgba(16,26,48,.22), inset 0 0 0 3px #fbf5e6, inset 0 0 24px rgba(160,130,70,.12);
+  color:#1c2540;
+}
+.hoei-card::before{ content:""; position:absolute; inset:5px; border:1px solid rgba(150,120,60,.35); border-radius:6px; pointer-events:none; }
+.hoei-card > *{ position:relative; z-index:1; }
+.hoei-mast{ display:flex; align-items:flex-end; justify-content:space-between; gap:8px; }
+.hoei-mast-l{ font-family:var(--f-serif); font-weight:900; font-size:25px; letter-spacing:-1.6px; line-height:1; color:#161f36; white-space:nowrap; }
+.hoei-mast-l em{ font-style:normal; display:inline-block; margin-left:4px; padding:1px 7px 2px; border-radius:5px; background:#b3261e; color:#fff7ea; font-size:15px; letter-spacing:1px; vertical-align:3px; }
+.hoei-mast-r{ text-align:right; font-size:9px; line-height:1.35; color:#6a655c; font-weight:700; }
+.hoei-mast-r span{ font-size:7.5px; letter-spacing:1.2px; color:#9a927f; }
+.hoei-rule{ height:3px; border-top:2px solid #1c2540; border-bottom:1px solid #1c2540; margin:6px 0 6px; }
+.hoei-kicker{ font-size:9.5px; font-weight:900; letter-spacing:1.4px; color:#b3261e; }
+.hoei-kicker .hoei-new{ font-style:normal; margin-left:3px; padding:1px 5px; border-radius:99px; background:#b3261e; color:#fff7ea; font-size:8px; letter-spacing:.2px; }
+.hoei-head{ font-family:var(--f-serif); font-weight:900; font-size:22px; line-height:1.22; letter-spacing:-.9px; margin:2px 0 4px; color:#131c34; word-break:keep-all; }
+.hoei-lead{ font-size:10.5px; line-height:1.5; color:#4a4f60; margin:0 0 7px; font-weight:600; word-break:keep-all; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+.hoei-meta{ display:flex; flex-wrap:wrap; gap:4px 6px; margin-bottom:8px; }
+.hoei-meta span{ font-size:10px; font-weight:800; border-radius:99px; padding:2px 8px; white-space:nowrap; }
+.hoei-couple{ background:#1c2540; color:#ffe9b0; }
+.hoei-couple i{ font-style:normal; color:#ff8fa8; }
+.hoei-party{ background:#f1e3bd; color:#6b4a12; border:1px solid #dcc588; }
+.hoei-grade{ background:#fff8e6; color:#3c2a08; border:1px solid #d9bd82; }
+.hoei-grade b{ font-family:var(--f-num); font-size:12px; color:#16224a; }
+.hoei-sec{ display:flex; align-items:baseline; justify-content:space-between; gap:6px; margin:6px 0 4px; padding-left:6px; border-left:3px solid #b3261e; }
+.hoei-sec-t{ font-family:var(--f-serif); font-size:12px; font-weight:900; letter-spacing:-.2px; color:#161f36; }
+.hoei-sec-s{ font-size:9.5px; font-weight:800; color:#6a655c; white-space:nowrap; }
+.hoei-sec-s .v-app{ color:#d4552c; font-family:var(--f-num); font-size:11px; }
+.hoei-sec-s .v-eco{ color:#187aa8; font-family:var(--f-num); font-size:11px; }
+.hoei-hls{ list-style:none; margin:0 0 4px; padding:0; display:flex; flex-direction:column; gap:5px; counter-reset:hh; }
+.hoei-hl{ display:flex; align-items:flex-start; gap:7px; background:#fffdf6; border:1px solid #d8ccb0; border-radius:8px; padding:6px 8px; }
+.hoei-hl .hh-ic{ flex-shrink:0; width:24px; height:24px; border-radius:7px; display:inline-flex; align-items:center; justify-content:center; font-size:13px; background:#f3e7c9; border:1px solid #d9c491; }
+.hoei-hl[data-kind="boomerang"] .hh-ic{ background:#fbe0d8; border-color:#e0a99b; }
+.hoei-hl[data-kind="impeach"] .hh-ic, .hoei-hl[data-kind="trial"] .hh-ic, .hoei-hl[data-kind="election"] .hh-ic{ background:#e6dff5; border-color:#c2b2e6; }
+.hoei-hl .hh-body{ min-width:0; flex:1 1 auto; }
+.hoei-hl .hh-body b{ display:block; font-family:var(--f-serif); font-size:12px; font-weight:900; line-height:1.32; color:#151e38; letter-spacing:-.2px; word-break:keep-all; }
+.hoei-hl .hh-body p{ margin:2px 0 2px; font-size:10.5px; line-height:1.44; color:#454a5c; font-weight:600; word-break:keep-all; overflow-wrap:anywhere; }
+.hoei-hl .hh-body small{ font-size:9px; font-weight:800; color:#8a6a1c; letter-spacing:.1px; }
+.hoei-hl.hh-empty .hh-body b{ color:#5a5548; }
+.hoei-legend{ display:flex; flex-wrap:wrap; gap:3px 9px; font-size:9.5px; font-weight:800; color:#5a5548; margin:0 0 2px; }
+.hoei-legend span{ display:inline-flex; align-items:center; gap:4px; }
+.hoei-chart{ width:100%; height:auto; aspect-ratio:340/156; display:block; background:#fffdf6; border:1px solid #e2d6b6; border-radius:8px; }
+.hoei-verdict{ display:flex; align-items:center; gap:7px; margin-top:7px; background:#1c2540; color:#ffe9b0; border-radius:8px; padding:6px 9px; }
+.hoei-verdict .hv-tag{ flex-shrink:0; font-size:8.5px; font-weight:900; letter-spacing:.6px; color:#1c2540; background:#e7c877; border-radius:5px; padding:1px 6px; white-space:nowrap; }
+.hoei-verdict b{ font-family:var(--f-serif); font-size:12.5px; font-weight:900; line-height:1.32; letter-spacing:-.2px; word-break:keep-all; overflow-wrap:anywhere; }
+.hoei-copy{
+  width:100%; margin-top:7px; min-height:42px; appearance:none; cursor:pointer;
+  border:1.5px solid #b3261e; border-radius:10px; background:linear-gradient(180deg,#fff7ea,#f6e5c8);
+  color:#8e1f1a; font-size:13px; font-weight:900; letter-spacing:-.1px;
+  box-shadow:0 2px 0 rgba(120,60,20,.25);
+}
+.hoei-copy:active{ transform:translateY(1px); box-shadow:0 1px 0 rgba(120,60,20,.25); background:#fff9ee; }
+@media (max-width:379px){
+  .hoei-mast-l{ font-size:22px; }
+  .hoei-head{ font-size:20px; }
+  .hoei-mast-r{ font-size:8px; }
+}
+
+/* ---------- ④ 취임식 광장 대규모 인파 ---------- */
+.cer-crowd{ position:absolute; inset:0; z-index:1; pointer-events:none; overflow:hidden; }
+.cer-crowd svg{ width:100%; height:100%; display:block; }
+.in-crowd-row{ transform-box:fill-box; transform-origin:50% 100%; animation:inCrowdSway 2.8s ease-in-out infinite alternate; }
+.in-crowd-row.r2{ animation-duration:3.3s; animation-delay:-.7s; }
+.in-crowd-row.r3{ animation-duration:3.8s; animation-delay:-1.4s; }
+.in-crowd-row.r4{ animation-duration:4.3s; animation-delay:-2.1s; }
+@keyframes inCrowdSway{ from{ transform:translateY(1.6px) scaleY(.994); } to{ transform:translateY(-2.6px) scaleY(1.006); } }
+.in-hand{ transform-box:fill-box; transform-origin:50% 100%; animation:inHandWave .78s ease-in-out infinite alternate; }
+@keyframes inHandWave{ from{ rotate:-9deg; } to{ rotate:9deg; } }
+.in-flaglet{ transform-box:fill-box; animation:inFlagWave 1.15s ease-in-out infinite alternate; }
+@keyframes inFlagWave{ from{ rotate:-6deg; } to{ rotate:8deg; } }
+.in-phone{ animation:inPhoneBlink 1.5s ease-in-out infinite; }
+@keyframes inPhoneBlink{ 0%,100%{ opacity:.4; } 50%{ opacity:1; } }
+.in-beam{ animation:inBeamPulse 3.4s ease-in-out infinite alternate; }
+.in-beam.b2{ animation-delay:-1.1s; }
+.in-beam.b3{ animation-delay:-.5s; }
+.in-beam.b4{ animation-delay:-1.9s; }
+@keyframes inBeamPulse{ from{ opacity:.1; } to{ opacity:.4; } }
+.in-firework{ transform-box:fill-box; animation:inFw 2.6s ease-out infinite; }
+@keyframes inFw{ 0%{ transform:scale(.25); opacity:0; } 16%{ opacity:.95; } 55%{ transform:scale(1.04); opacity:.8; } 100%{ transform:scale(1.3); opacity:0; } }
+.in-flash{ animation:inFlash 2.4s steps(1,end) infinite; }
+@keyframes inFlash{ 0%,90%,100%{ opacity:0; } 92%{ opacity:.95; } 95%{ opacity:0; } 97%{ opacity:.7; } }
+.in-confetti{ transform-box:fill-box; animation-name:inConfettiFall; animation-timing-function:linear; animation-iteration-count:infinite; animation-fill-mode:both; }
+@keyframes inConfettiFall{
+  0%{ transform:translate(0,-40px) rotate(0deg); opacity:0; }
+  10%{ opacity:1; }
+  100%{ transform:translate(var(--dx, 12px), 380px) rotate(var(--rot, 320deg)); opacity:.9; }
+}
+@media (prefers-reduced-motion: reduce){
+  .in-crowd-row, .in-hand, .in-flaglet, .in-phone, .in-beam, .in-firework, .in-flash, .in-confetti{ animation:none !important; }
+  .in-confetti{ opacity:.8; }
+}
+
 /* 웹 PWA 전용 보강 */
 .end-rank-wrap{ display:flex; flex-direction:column; gap:8px; margin-top:2px; }
 .end-rank-wrap .rank-my{ margin-top:0; background:#f6eeda; border:1px solid #dcccab; border-radius:12px; padding:8px 10px; }
@@ -3675,6 +3876,8 @@ body[data-view="story"] #view-story.view{ padding-bottom:calc(8px + env(safe-are
               </g>
             </svg>
           </div>
+          <!-- v27 — 취임식 광장 대규모 인파 레이어(원경·중경·근경 군중 + 손·깃발·휴대폰 불빛 + 꽃가루·스포트라이트·플래시) -->
+          <div class="cer-crowd" id="cerCrowd" aria-hidden="true"></div>
           <div class="cer-people" aria-hidden="true">
             <div class="cer-person cer-chief" id="cerChief">
               <div class="cer-photo"><svg class="spr" viewBox="0 0 320 400" preserveAspectRatio="xMidYMin slice" role="img" aria-label=""><image href="portraits/sheet_npc.jpg" x="0" y="0" width="960" height="800"/></svg></div>
@@ -4052,12 +4255,15 @@ body[data-view="story"] #view-story.view{ padding-bottom:calc(8px + env(safe-are
           </div>
           <div class="vn-tagrow">
             <div class="vn-location" id="vnLocation"></div>
-            <div class="couple-strip" id="coupleStrip" hidden>
-              <span class="cs-pics"><svg id="csPres" class="spr" viewBox="320 0 320 400" preserveAspectRatio="xMidYMin slice" role="img" aria-label=""><image href="portraits/sheet_pres_m.jpg" x="0" y="0" width="1600" height="1200"/></svg><i aria-hidden="true">♥</i><svg id="csSpouse" class="spr" viewBox="0 0 320 400" preserveAspectRatio="xMidYMin slice" role="img" aria-label=""><image href="portraits/sheet_spouse_f.jpg" x="0" y="0" width="1600" height="1200"/></svg></span>
-              <span class="cs-txt" id="coupleText">제21대 대통령 부부</span>
+            <!-- v27 — 부부 배지 + AI 성우 배지: 한 그룹으로 묶어 절대 위치 겹침 제거 · 필요하면 오른쪽 정렬로 한 줄 통째로 다음 행 -->
+            <div class="vn-badge-group" id="vnBadgeGroup">
+              <div class="couple-strip" id="coupleStrip" hidden>
+                <span class="cs-pics"><svg id="csPres" class="spr" viewBox="320 0 320 400" preserveAspectRatio="xMidYMin slice" role="img" aria-label=""><image href="portraits/sheet_pres_m.jpg" x="0" y="0" width="1600" height="1200"/></svg><i aria-hidden="true">♥</i><svg id="csSpouse" class="spr" viewBox="0 0 320 400" preserveAspectRatio="xMidYMin slice" role="img" aria-label=""><image href="portraits/sheet_spouse_f.jpg" x="0" y="0" width="1600" height="1200"/></svg></span>
+                <span class="cs-txt" id="coupleText">제21대 대통령 부부</span>
+              </div>
+              <div class="vn-voice-badge" id="vnVoiceBadge" hidden aria-live="off"></div>
             </div>
           </div>
-          <div class="vn-voice-badge" id="vnVoiceBadge" hidden aria-live="off"></div>
           <div class="vn-actor-wrap" id="vnActorWrap">
             <div class="vn-actor" id="vnActor" data-who="chief" data-mood="neutral">
               <div class="vn-frame" id="portrait"></div>
@@ -4076,7 +4282,10 @@ body[data-view="story"] #view-story.view{ padding-bottom:calc(8px + env(safe-are
             </div>
           </div>
           <div class="vn-foot">
-            <div class="vn-scene-title" id="sceneTitle"></div>
+            <div class="vn-title-row">
+              <div class="vn-scene-title" id="sceneTitle"></div>
+              <button id="historyBtn" class="vn-hist-btn" type="button" aria-label="임기 여론·경제 추이 보기" title="임기 여론·경제 추이">📈 추이</button>
+            </div>
             <div class="delta-row" id="deltaRow" hidden></div>
             <!-- v15 — 대화창(내 한마디·상대 대사)을 선택지 위에 두어 절대 가리지 않는다: 제목 → 대화창 → 4지선다 -->
             <div class="vn-dialog" id="dialog" role="button" tabindex="0" aria-label="대화창 — 탭해서 다음 대사">
@@ -4123,6 +4332,12 @@ body[data-view="story"] #view-story.view{ padding-bottom:calc(8px + env(safe-are
           <div class="poll-trend">
             <div class="poll-trend-head"><span>임기 중 지지율 추이</span><b>취임 → 현재</b></div>
             <svg class="poll-trend-svg" id="pollTrendSvg" viewBox="0 0 340 96" role="img" aria-label="지지율 추이 그래프"></svg>
+          </div>
+          <!-- v27 — 임기 여론·경제 추이 미니 그래프(탄핵 위험선 40 · 후폭풍 🔥) -->
+          <div class="poll-hist" id="pollHist">
+            <div class="poll-hist-head"><span>📈 임기 여론·경제 추이</span><b class="ph-legend"><i class="ph-l ph-app"></i>여론 <em id="pollHistApp">50</em> · <i class="ph-l ph-eco"></i>경제 <em id="pollHistEco">50</em></b></div>
+            <svg class="poll-hist-svg" id="pollHistSvg" viewBox="0 0 340 156" role="img" aria-label="임기 여론·경제 추이 그래프"></svg>
+            <div class="poll-hist-foot"><span>점선 <b>40</b> = 탄핵 위험선</span><span><b class="ph-fire">🔥</b> 후폭풍 발동 지점</span></div>
           </div>
           <div class="poll-gens" id="pollGens"></div>
         </div>
@@ -4380,6 +4595,23 @@ body[data-view="story"] #view-story.view{ padding-bottom:calc(8px + env(safe-are
       <h2 id="bookTitle" class="modal-title">📖 엔딩 도감 <span id="bookCount" class="book-count">0 / 12</span></h2>
       <div class="book-grid" id="bookGrid"></div>
       <div class="book-note">임기를 마치면 엔딩이 하나씩 도감에 영구 저장됩니다.</div>
+    </div>
+  </div>
+
+  <!-- ============ v27: 임기 여론·경제 추이 시트 ============ -->
+  <div id="histModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="histTitle">
+    <div class="modal-card hist-card">
+      <button class="modal-close" data-close="histModal" type="button" aria-label="닫기">✕</button>
+      <h2 id="histTitle" class="modal-title">📈 임기 여론·경제 추이</h2>
+      <div class="hist-legend">
+        <span><i class="hl-sw hl-app"></i>여론 <b id="histNowApp">50</b></span>
+        <span><i class="hl-sw hl-eco"></i>경제 <b id="histNowEco">50</b></span>
+        <span><i class="hl-sw hl-th"></i>탄핵 위험선 40</span>
+        <span><i class="hl-sw hl-boom">🔥</i>후폭풍</span>
+      </div>
+      <svg class="hist-svg" id="histSheetSvg" viewBox="0 0 340 156" role="img" aria-label="임기 여론·경제 추이 그래프"></svg>
+      <ul class="hist-list" id="histSheetList"></ul>
+      <div class="hist-note">여론이 40 아래로 떨어지면 한빛 광장 탄핵 집회가 열립니다. 돈 풀기·상한제를 고르면 2~3장 뒤 🔥 후폭풍이 돌아옵니다.</div>
     </div>
   </div>
 
@@ -5374,7 +5606,9 @@ window.PRESIDENT_DATA = (function () {
     /* v16 — 한빛리서치 중간 여론조사 기록 · 현장 민생 유세 */
     pollHistory: [], pollChIdx: null,
     /* v26 — 경제 선택(돈 풀기·상한제 등) 시차 부메랑 대기열 · 발동 기록 */
-    econQueue: [], econLog: []
+    econQueue: [], econLog: [],
+    /* v27 — 임기 여론·경제 추이 스냅샷(state.history) · 호외 핵심 3대 사건 후보(state.highlights) */
+    history: [], highlights: []
   };
 
 
@@ -6215,7 +6449,7 @@ window.PRESIDENT_DATA = (function () {
     var inNews = vn.phase === "news";
     return {
       v: 2,
-      ver: 26,
+      ver: 27,
       phase: state.runPhase || "party",
       nick: state.nick,
       avatar: state.avatar,
@@ -6279,6 +6513,9 @@ window.PRESIDENT_DATA = (function () {
       /* v26 — 경제 선택 시차 부메랑 대기열 · 발동 기록 저장 */
       econQueue: Array.isArray(state.econQueue) ? JSON.parse(JSON.stringify(state.econQueue)) : [],
       econLog: Array.isArray(state.econLog) ? JSON.parse(JSON.stringify(state.econLog)) : [],
+      /* v27 — 임기 여론·경제 추이 · 호외 핵심 사건 후보 저장 */
+      history: Array.isArray(state.history) ? JSON.parse(JSON.stringify(state.history)) : [],
+      highlights: Array.isArray(state.highlights) ? JSON.parse(JSON.stringify(state.highlights)) : [],
       savedAt: Date.now()
     };
   }
@@ -6552,6 +6789,36 @@ window.PRESIDENT_DATA = (function () {
       if (!eq.eff || typeof eq.eff !== "object") eq.eff = { app: -2, eco: -2 };
     }
     if (!Array.isArray(r.econLog)) r.econLog = [];
+    /* v27 — 구 v26 세이브에 history·highlights 가 없으면 현재 스탯 1점으로 안전 정규화 */
+    if (!Array.isArray(r.history)) r.history = [];
+    r.history = r.history.filter(function (h) {
+      return h && typeof h === "object" && isFinite(Number(h.app)) && isFinite(Number(h.eco));
+    }).map(function (h) {
+      var hch = Number(h.ch); if (!isFinite(hch)) hch = 0;
+      return {
+        ch: Math.max(0, Math.min(D.CHAPTERS.length - 1, Math.floor(hch))),
+        label: String(h.label || ""),
+        app: Math.max(0, Math.min(100, Math.round(Number(h.app)))),
+        eco: Math.max(0, Math.min(100, Math.round(Number(h.eco)))),
+        sec: Math.max(0, Math.min(100, Math.round(Number(h.sec) || 0))),
+        par: Math.max(0, Math.min(100, Math.round(Number(h.par) || 0))),
+        event: (typeof h.event === "string" && h.event) ? h.event : null,
+        note: (typeof h.note === "string" && h.note) ? h.note.slice(0, 80) : null
+      };
+    });
+    if (r.history.length > 30) r.history = r.history.slice(r.history.length - 30);
+    if (!r.history.length && r.stats) {
+      r.history = [{
+        ch: Math.max(0, Math.min(D.CHAPTERS.length - 1, Number(r.chapter) || 0)),
+        label: "현재", app: Math.max(0, Math.min(100, Math.round(Number(r.stats.app) || 0))),
+        eco: Math.max(0, Math.min(100, Math.round(Number(r.stats.eco) || 0))),
+        sec: Math.max(0, Math.min(100, Math.round(Number(r.stats.sec) || 0))),
+        par: Math.max(0, Math.min(100, Math.round(Number(r.stats.par) || 0))), event: null, note: null
+      }];
+    }
+    if (!Array.isArray(r.highlights)) r.highlights = [];
+    r.highlights = r.highlights.filter(function (h) { return h && typeof h === "object" && typeof h.kind === "string"; });
+    if (r.highlights.length > 24) r.highlights = r.highlights.slice(r.highlights.length - 24);
     if (r.phase === "poll") {
       var pch = Number(r.pollChIdx);
       if (!(pch >= 0 && pch < D.CHAPTERS.length)) pch = r.chapter;
@@ -6744,6 +7011,10 @@ window.PRESIDENT_DATA = (function () {
       /* v26 — 경제 선택 시차 부메랑 대기열 · 발동 기록 복원 (구 v25 세이브는 []) */
       state.econQueue = Array.isArray(r.econQueue) ? JSON.parse(JSON.stringify(r.econQueue)) : [];
       state.econLog = Array.isArray(r.econLog) ? JSON.parse(JSON.stringify(r.econLog)) : [];
+      /* v27 — 임기 추이 · 호외 핵심 사건 후보 복원 (구 v26 세이브는 현재 스탯 1점) */
+      state.history = Array.isArray(r.history) ? JSON.parse(JSON.stringify(r.history)) : [];
+      if (!state.history.length && state.stats) state.history = [{ ch: Number(r.chapter) || 0, label: "현재", app: state.stats.app, eco: state.stats.eco, sec: state.stats.sec, par: state.stats.par, event: null, note: null }];
+      state.highlights = Array.isArray(r.highlights) ? JSON.parse(JSON.stringify(r.highlights)) : [];
       state.rallySpotKeys = Array.isArray(r.rallySpotKeys) ? v18NormalizeSpotKeys(r.rallySpotKeys) : null;
       state.rallySpotChoice = r.rallySpotChoice || null;
       state.rallySpotGain = Number(r.rallySpotGain) || 0;
@@ -7116,12 +7387,9 @@ window.PRESIDENT_DATA = (function () {
       '<path d="M80 0 L20 480 L180 480 Z" fill="#bfe0ff" opacity=".1"/><path d="M310 0 L220 480 L380 480 Z" fill="#bfe0ff" opacity=".1"/>' +
       '<g fill="#0a152b" opacity=".92"><path d="M0 660 V580 C10 540 40 530 62 548 C74 520 98 522 108 552 V660 Z"/><path d="M282 660 V560 C296 530 330 524 348 550 C366 536 388 546 390 580 V660 Z"/><path d="M118 660 V604 C122 584 146 578 162 590 C176 574 200 578 210 600 V660 Z"/></g>' +
       '<g fill="#12203c"><rect x="50" y="528" width="26" height="18" rx="3"/><circle cx="63" cy="528" r="7"/><rect x="308" y="514" width="30" height="20" rx="3"/><circle cx="323" cy="514" r="8"/></g>' +
-      '<path d="M138 660 L142 470 L248 470 L252 660 Z" fill="#0f2348"/><rect x="136" y="456" width="118" height="20" rx="6" fill="#1d3a6a"/><rect x="136" y="456" width="118" height="5" rx="2.5" fill="#e7c877" opacity=".8"/>' +
-      '<circle cx="195" cy="540" r="26" fill="none" stroke="#e7c877" stroke-width="3"/><circle cx="195" cy="540" r="7" fill="#e7c877"/>' +
-      '<g stroke="#c9d6ee" stroke-width="3" fill="none"><path d="M178 456 L170 378"/><path d="M195 456 L195 362"/><path d="M212 456 L222 384"/><path d="M160 456 L142 400"/><path d="M230 456 L250 400"/></g>' +
-      '<g fill="#1a1a22"><ellipse cx="170" cy="372" rx="9" ry="12"/><ellipse cx="195" cy="355" rx="9" ry="12"/><ellipse cx="223" cy="378" rx="9" ry="12"/><ellipse cx="141" cy="395" rx="8" ry="11"/><ellipse cx="251" cy="395" rx="8" ry="11"/></g>' +
-      '<g fill="#e7c877"><circle cx="170" cy="372" r="3"/><circle cx="195" cy="355" r="3"/><circle cx="223" cy="378" r="3"/></g>' +
-      '<g class="bg-flash" fill="#ffffff"><path d="M52 300 l6 20 20 6 -20 6 -6 20 -6 -20 -20 -6 20 -6z"/><path d="M330 250 l5 16 16 5 -16 5 -5 16 -5 -16 -16 -5 16 -5z" style="animation-delay:.7s"/><path d="M296 360 l4 12 12 4 -12 4 -4 12 -4 -12 -12 -4 12 -4z" style="animation-delay:1.3s"/><circle cx="72" cy="270" r="5" style="animation-delay:.4s"/></g>' +
+      /* v27 — 브리핑실: 막대사탕처럼 보이던 마이크 스탠드·반짝임 별 장식을 제거하고 낮은 단상만 남긴다 */
+      '<path d="M132 660 L140 566 H250 L258 660 Z" fill="#0f2348" opacity=".82"/>' +
+      '<rect x="124" y="556" width="142" height="12" rx="4" fill="#1d3a6a" opacity=".9"/><rect x="124" y="556" width="142" height="4" rx="2" fill="#e7c877" opacity=".5"/>' +
       '</svg>',
 
     assembly: '<svg viewBox="0 0 390 660" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
@@ -7231,15 +7499,14 @@ window.PRESIDENT_DATA = (function () {
       '<g stroke="#4a2c12" stroke-width="2" opacity=".5"><path d="M0 340 H390 M0 400 H390 M0 460 H390"/></g>' +
       '<path d="M0 40 H70 C58 180 76 320 50 470 H0 Z" fill="#1d2d55"/><path d="M390 40 H320 C332 180 314 320 340 470 H390 Z" fill="#1d2d55"/>' +
       '<circle cx="195" cy="150" r="58" fill="#1b2a4a" stroke="#e7c877" stroke-width="3"/><circle cx="195" cy="150" r="46" fill="none" stroke="#e7c877" stroke-width="1.5" opacity=".7"/><circle cx="195" cy="150" r="16" fill="none" stroke="#e7c877" stroke-width="4"/><circle cx="195" cy="150" r="5" fill="#b3261e"/>' +
-      '<rect x="82" y="120" width="4" height="180" fill="#8a6a2c"/><path d="M86 132 C100 126 108 138 120 132 V182 C108 188 100 176 86 182 Z" fill="#1d2d55" stroke="#e7c877" stroke-width="1.5"/>' +
-      '<rect x="304" y="120" width="4" height="180" fill="#8a6a2c"/><path d="M304 132 C290 126 282 138 270 132 V182 C282 188 290 176 304 182 Z" fill="#1d2d55" stroke="#e7c877" stroke-width="1.5"/>' +
+      '<rect x="82" y="120" width="4" height="180" fill="#8a6a2c" opacity=".5"/><path d="M86 132 C100 126 108 138 120 132 V182 C108 188 100 176 86 182 Z" fill="#1d2d55" stroke="#e7c877" stroke-width="1.5" opacity=".5"/>' +
+      '<rect x="304" y="120" width="4" height="180" fill="#8a6a2c" opacity=".5"/><path d="M304 132 C290 126 282 138 270 132 V182 C282 188 290 176 304 182 Z" fill="#1d2d55" stroke="#e7c877" stroke-width="1.5" opacity=".5"/>' +
       '<g class="bg-lamps"><circle cx="195" cy="34" r="44" fill="url(#co-glow)"/><circle cx="96" cy="34" r="34" fill="url(#co-glow)"/><circle cx="294" cy="34" r="34" fill="url(#co-glow)"/><circle cx="195" cy="34" r="16" fill="#fff3c8"/><circle cx="96" cy="34" r="10" fill="#fff3c8"/><circle cx="294" cy="34" r="10" fill="#fff3c8"/></g>' +
       '<path d="M20 520 L370 520 L390 660 L0 660 Z" fill="url(#co-table)"/><path d="M20 520 L370 520 L376 548 L14 548 Z" fill="#b07a42"/><path d="M40 560 L350 560 L360 640 L30 640 Z" fill="#2c1908" opacity=".35"/>' +
       '<g fill="#3a2412"><rect x="24" y="446" width="44" height="76" rx="10"/><rect x="96" y="466" width="40" height="70" rx="10"/><rect x="254" y="466" width="40" height="70" rx="10"/><rect x="322" y="446" width="44" height="76" rx="10"/></g>' +
       '<g fill="#fffaf0"><rect x="120" y="590" width="46" height="10" rx="2"/><rect x="160" y="600" width="46" height="10" rx="2"/><rect x="200" y="590" width="46" height="10" rx="2"/><rect x="176" y="576" width="46" height="10" rx="2"/></g>' +
       '<g stroke="#c9d6ee" stroke-width="2.5"><path d="M150 560 L146 530"/><path d="M195 560 L195 522"/><path d="M240 560 L244 530"/></g>' +
       '<g fill="#1a1a22"><ellipse cx="146" cy="526" rx="6" ry="8"/><ellipse cx="195" cy="518" rx="6" ry="8"/><ellipse cx="244" cy="526" rx="6" ry="8"/></g>' +
-      '<circle cx="318" cy="106" r="22" fill="#fffaf0" stroke="#8a6a2c" stroke-width="3"/><path d="M318 106 V92 M318 106 L328 112" stroke="#2a1a0c" stroke-width="2.5" stroke-linecap="round"/>' +
       '</svg>',
 
     situation: '<svg viewBox="0 0 390 660" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
@@ -7254,9 +7521,10 @@ window.PRESIDENT_DATA = (function () {
       '<path d="M34 210 L70 180 L96 196 L126 160 L160 186 L196 150 L222 172" fill="none" stroke="#6fe0c0" stroke-width="2.4"/>' +
       '<g fill="#ff5a4a"><circle class="bg-twinkle" cx="72" cy="182" r="4"/><circle class="bg-twinkle" cx="128" cy="164" r="4" style="animation-delay:.5s"/><circle class="bg-twinkle" cx="198" cy="152" r="4" style="animation-delay:1s"/></g>' +
       '<rect x="26" y="130" width="60" height="8" rx="3" fill="#2a5a7e"/></g>' +
+      /* v27 — 위기상황실 우측 화면: 조준선 레이더를 막대 그래프로 교체 */
       '<g><rect x="250" y="120" width="124" height="128" rx="6" fill="url(#si-screen)" stroke="#3c6ea0" stroke-width="2"/>' +
-      '<g fill="none" stroke="#7fe0a8" opacity=".85"><circle cx="312" cy="184" r="20" stroke-width="1.6"/><circle cx="312" cy="184" r="40" stroke-width="1.6"/><path d="M312 134 V234 M262 184 H362" stroke-width="1"/></g>' +
-      '<path d="M312 184 L312 144 A40 40 0 0 1 340 160 Z" fill="#7fe0a8" opacity=".5"/></g>' +
+      '<g fill="#5fd0b8" opacity=".7"><rect x="264" y="206" width="12" height="30" rx="2"/><rect x="282" y="188" width="12" height="48" rx="2"/><rect x="300" y="172" width="12" height="64" rx="2"/><rect x="318" y="196" width="12" height="40" rx="2"/><rect x="336" y="182" width="12" height="54" rx="2"/><rect x="354" y="200" width="10" height="36" rx="2"/></g>' +
+      '<rect x="262" y="132" width="72" height="8" rx="3" fill="#2a5a7e"/><rect x="262" y="146" width="46" height="6" rx="3" fill="#1f4868"/></g>' +
       '<g class="bg-twinkle"><rect x="16" y="60" width="358" height="22" rx="4" fill="#7a1d1a" stroke="#ff5a4a" stroke-width="1.5"/><rect x="24" y="67" width="140" height="8" rx="3" fill="#ff7a6a"/><rect x="174" y="67" width="60" height="8" rx="3" fill="#ff9a8a" opacity=".8"/></g>' +
       '<circle cx="350" cy="71" r="5" fill="#ff4b3e"/><circle cx="350" cy="71" r="20" fill="url(#si-red)"/>' +
       '<path d="M0 470 L390 470 L390 660 L0 660 Z" fill="#081326"/>' +
@@ -8209,6 +8477,8 @@ window.PRESIDENT_DATA = (function () {
     }
   }
   function finishArrest() {
+    /* v27 — 체포·구속 최종 스냅샷 */
+    if (state.stats) pushHistory({ ch: state.chapter, label: "체포 · 구속", event: "ending", note: "특별검사팀" });
     var isNew = save.endings.indexOf("arrest") < 0;
     if (isNew) save.endings.push("arrest");
     save.plays = (Number(save.plays) || 0) + 1;
@@ -8459,6 +8729,9 @@ window.PRESIDENT_DATA = (function () {
         srcChoiceIdx: it.srcChoiceIdx, queuedCh: it.queuedCh, dueCh: it.dueCh, firedCh: firedCh,
         title: it.title, headline: it.headline, body: it.body, eff: { app: da, eco: de }
       });
+      /* v27 — 후폭풍 발동 지점을 추이 그래프(🔥)와 호외 핵심 사건에 기록 */
+      pushHistory({ ch: firedCh, label: "후폭풍 · " + econKindLabel(it.kind), event: "boomerang", note: it.title || "" });
+      addHighlight({ kind: "boomerang", ch: firedCh, code: (it.srcCode || "EP") + "-boom-" + (it.kind || ""), title: it.title || econKindLabel(it.kind), text: it.headline || it.body || "", dApp: da, dEco: de, weight: 18 + Math.abs(da) + Math.abs(de) });
     }
     state.econQueue = econQueueArr().filter(function (q) { return q && !q.fired; });
     return tot;
@@ -8529,6 +8802,307 @@ window.PRESIDENT_DATA = (function () {
     try { saveRun("chapter"); } catch (e) {}
   }
 
+  /* ======================================================================
+     v27 — 임기 여론·경제 추이(state.history) · 호외 핵심 3대 사건(state.highlights)
+           · 인라인 SVG 꺾임선 차트(탄핵 위험선 40 · 후폭풍 🔥) · 「한빛일보 · 호외」 엔딩 레코드 카드
+     (추가 파일 0개 · 순수 인라인 SVG + DOM)
+     ====================================================================== */
+  var HIST_MAX = 30, HL_MAX = 24;
+  function historyArr() { if (!Array.isArray(state.history)) state.history = []; return state.history; }
+  function highlightsArr() { if (!Array.isArray(state.highlights)) state.highlights = []; return state.highlights; }
+  function histNum(v) { v = Number(v); if (!isFinite(v)) v = 0; return Math.max(0, Math.min(100, Math.round(v))); }
+  function histChapterNo(ch) { var c = D.CHAPTERS[ch]; return (c && c.no) || ((Number(ch) || 0) + 1); }
+  function pushHistory(entry) {
+    if (!state.stats) return null;
+    entry = entry || {};
+    var ch = Math.max(0, Math.min(D.CHAPTERS.length - 1, Math.floor(Number(entry.ch != null ? entry.ch : state.chapter) || 0)));
+    var p = {
+      ch: ch, label: String(entry.label || ("제" + histChapterNo(ch) + "장")),
+      app: histNum(entry.app != null ? entry.app : state.stats.app),
+      eco: histNum(entry.eco != null ? entry.eco : state.stats.eco),
+      sec: histNum(entry.sec != null ? entry.sec : state.stats.sec),
+      par: histNum(entry.par != null ? entry.par : state.stats.par),
+      event: entry.event || null
+    };
+    if (entry.note) p.note = String(entry.note).slice(0, 80);
+    var arr = historyArr();
+    for (var i = arr.length - 1; i >= 0; i--) {
+      var h = arr[i];
+      if (!h) continue;
+      if (Number(h.ch) === p.ch && (h.event || null) === p.event && String(h.label) === p.label) return h;
+    }
+    arr.push(p);
+    if (arr.length > HIST_MAX) state.history = arr.slice(arr.length - HIST_MAX);
+    return p;
+  }
+  function addHighlight(h) {
+    if (!h) return null;
+    var ch = Math.max(0, Math.min(D.CHAPTERS.length - 1, Math.floor(Number(h.ch != null ? h.ch : state.chapter) || 0)));
+    var it = {
+      kind: String(h.kind || "choice"), ch: ch, code: String(h.code || ""),
+      title: String(h.title || "").slice(0, 52), text: String(h.text || "").slice(0, 84),
+      dApp: Number(h.dApp) || 0, dEco: Number(h.dEco) || 0, weight: Number(h.weight) || 0
+    };
+    var arr = highlightsArr();
+    for (var i = 0; i < arr.length; i++) {
+      if (arr[i] && arr[i].kind === it.kind && arr[i].code === it.code && arr[i].title === it.title) return arr[i];
+    }
+    arr.push(it);
+    if (arr.length > HL_MAX) {
+      /* 넘치면 사건·후폭풍은 유지하고 '선택지' 후보만 변화폭 큰 순으로 추린다 */
+      var keep = arr.filter(function (x) { return x && x.kind !== "choice"; });
+      var chs = arr.filter(function (x) { return x && x.kind === "choice"; }).sort(function (a, b) { return (Number(b.weight) || 0) - (Number(a.weight) || 0); });
+      var room = Math.max(6, HL_MAX - keep.length);
+      state.highlights = keep.concat(chs.slice(0, room));
+    }
+    return it;
+  }
+  function pickTopHighlights(max) {
+    max = max || 3;
+    var arr = highlightsArr().slice();
+    var out = [], used = [];
+    function best(pred) {
+      var b = null;
+      for (var i = 0; i < arr.length; i++) {
+        var h = arr[i];
+        if (!h || used.indexOf(h) >= 0) continue;
+        if (!pred(h)) continue;
+        if (!b || (Number(h.weight) || 0) > (Number(b.weight) || 0)) b = h;
+      }
+      return b;
+    }
+    function take(pred, cap) {
+      for (var n = 0; n < cap && out.length < max; n++) {
+        var b = best(pred);
+        if (!b) break;
+        used.push(b); out.push(b);
+      }
+    }
+    /* ① 탄핵·선거재판·3심 확정(사법 절차, 최대 2건 — 탄핵 + 3심) ② 난동 제압 ③ 후폭풍 발동 ④ 변화폭 최대 선택지 */
+    take(function (h) { return h.kind === "impeach" || h.kind === "election" || h.kind === "trial"; }, 2);
+    take(function (h) { return h.kind === "riot"; }, 1);
+    take(function (h) { return h.kind === "boomerang"; }, 1);
+    take(function (h) { return h.kind === "choice"; }, 1);
+    while (out.length < max) {
+      var rest = best(function () { return true; });
+      if (!rest) break;
+      used.push(rest); out.push(rest);
+    }
+    return out;
+  }
+  function historyChartPoints() {
+    var arr = historyArr().filter(function (h) { return h && isFinite(Number(h.app)) && isFinite(Number(h.eco)); });
+    if (!arr.length && state.stats) {
+      arr = [{ ch: Number(state.chapter) || 0, label: "현재", app: histNum(state.stats.app), eco: histNum(state.stats.eco), event: null }];
+    }
+    return arr;
+  }
+  /* 순수 인라인 SVG 꺾임선 차트 — 여론(코랄)·경제(시안) 2선 + 탄핵 위험선 40(점선) + 후폭풍 🔥 마커 */
+  function renderHistoryChartSvg() {
+    var pts = historyChartPoints();
+    var W = 340, H = 156, L = 26, R = 8, T = 16, B = 24;
+    var n = pts.length, ph = H - T - B;
+    function px(i) { return n <= 1 ? (L + (W - L - R) / 2) : (L + (W - L - R) * (i / (n - 1))); }
+    function py(v) { return T + ph * (1 - Math.max(0, Math.min(100, Number(v) || 0)) / 100); }
+    var g = "";
+    [0, 25, 50, 75, 100].forEach(function (v) {
+      g += '<line x1="' + L + '" y1="' + py(v).toFixed(1) + '" x2="' + (W - R) + '" y2="' + py(v).toFixed(1) + '" class="hc-grid' + (v === 100 ? " top" : "") + '"/>';
+      if (v === 0 || v === 50 || v === 100) g += '<text x="' + (L - 5) + '" y="' + (py(v) + 3).toFixed(1) + '" text-anchor="end" class="hc-axis">' + v + '</text>';
+    });
+    var y40 = py(40);
+    g += '<line x1="' + L + '" y1="' + y40.toFixed(1) + '" x2="' + (W - R) + '" y2="' + y40.toFixed(1) + '" class="hc-thresh"/>';
+    g += '<text x="' + (L + 4) + '" y="' + (y40 + 10).toFixed(1) + '" text-anchor="start" class="hc-thresh-lbl">탄핵 위험선 40</text>';
+    var i, d = "";
+    for (i = 0; i < n; i++) {
+      if (pts[i].event === "boomerang" || pts[i].event === "impeach" || pts[i].event === "election" || pts[i].event === "trial") {
+        g += '<line x1="' + px(i).toFixed(1) + '" y1="' + T + '" x2="' + px(i).toFixed(1) + '" y2="' + (H - B) + '" class="hc-evline' + (pts[i].event === "boomerang" ? " boom" : "") + '"/>';
+      }
+    }
+    ["app", "eco"].forEach(function (key) {
+      d = "";
+      for (var k = 0; k < n; k++) d += (k ? " L" : "M") + px(k).toFixed(1) + " " + py(pts[k][key]).toFixed(1);
+      g += '<path d="' + d + '" class="hc-line hc-' + key + '"/>';
+    });
+    for (i = 0; i < n; i++) {
+      var h = pts[i], last = (i === n - 1);
+      g += '<circle cx="' + px(i).toFixed(1) + '" cy="' + py(h.app).toFixed(1) + '" r="' + (last ? 3.4 : 2.2) + '" class="hc-dot hc-app"/>';
+      g += '<circle cx="' + px(i).toFixed(1) + '" cy="' + py(h.eco).toFixed(1) + '" r="' + (last ? 3.4 : 2.2) + '" class="hc-dot hc-eco"/>';
+      if (h.event === "boomerang") {
+        g += '<circle cx="' + px(i).toFixed(1) + '" cy="' + py(h.app).toFixed(1) + '" r="6" class="hc-boom-halo"/>';
+        g += '<circle cx="' + px(i).toFixed(1) + '" cy="' + py(h.app).toFixed(1) + '" r="3" class="hc-boom-dot"/>';
+        g += '<text x="' + px(i).toFixed(1) + '" y="' + Math.max(T + 7, py(h.app) - 7).toFixed(1) + '" text-anchor="middle" class="hc-boom-ic">🔥</text>';
+      } else if (h.event === "impeach" || h.event === "election" || h.event === "trial") {
+        g += '<circle cx="' + px(i).toFixed(1) + '" cy="' + py(h.app).toFixed(1) + '" r="4.6" class="hc-ev-halo"/>';
+        g += '<circle cx="' + px(i).toFixed(1) + '" cy="' + py(h.app).toFixed(1) + '" r="2.6" class="hc-ev-dot"/>';
+      }
+    }
+    /* x축 라벨 — 촘촘하면 겹치지 않게 건너뛴다 */
+    var step = Math.max(1, Math.ceil(n / 6)), lastX = -999, lastLb = "";
+    for (i = 0; i < n; i++) {
+      var show = (i === 0 || i === n - 1 || i % step === 0);
+      if (!show) continue;
+      var x = px(i);
+      var ev = pts[i].event;
+      var lb = ev === "boomerang" ? "🔥" : (ev === "ending" ? "🏁" : ((ev === "impeach" || ev === "election" || ev === "trial") ? "⚖" : ("제" + histChapterNo(pts[i].ch) + "장")));
+      if (lb === lastLb && (x - lastX < 34)) continue;
+      if (x - lastX < 24 && i !== n - 1) continue;
+      var anchor = (n > 1 && i === 0) ? "start" : ((n > 1 && i === n - 1) ? "end" : "middle");
+      var tx = (n > 1 && i === 0) ? L : ((n > 1 && i === n - 1) ? (W - R) : x);
+      g += '<text x="' + tx.toFixed(1) + '" y="' + (H - 7) + '" text-anchor="' + anchor + '" class="hc-xl">' + lb + '</text>';
+      lastX = x; lastLb = lb;
+    }
+    return g;
+  }
+  function renderHistorySheet() {
+    var svg = $("histSheetSvg");
+    if (svg) svg.innerHTML = renderHistoryChartSvg();
+    var pts = historyChartPoints(), last = pts[pts.length - 1] || { app: 0, eco: 0 };
+    if ($("histNowApp")) $("histNowApp").textContent = String(last.app);
+    if ($("histNowEco")) $("histNowEco").textContent = String(last.eco);
+    var list = $("histSheetList");
+    if (list) {
+      var html = "", arr = historyArr().slice(-8).reverse();
+      for (var i = 0; i < arr.length; i++) {
+        var h = arr[i], tag = h.event === "boomerang" ? "🔥 후폭풍" : h.event === "impeach" ? "🏛️ 탄핵" : h.event === "election" ? "⚖️ 선거재판" : h.event === "trial" ? "⚖️ 3심" : h.event === "ending" ? "🏁 임기 종료" : "";
+        html += '<li><span class="hsl-ch">제' + histChapterNo(h.ch) + '장</span>' +
+          '<span class="hsl-lb">' + escHtml(h.label || "") + (tag ? ' <em>' + tag + '</em>' : '') + '</span>' +
+          '<span class="hsl-v"><b class="v-app">여론 ' + h.app + '</b><b class="v-eco">경제 ' + h.eco + '</b></span></li>';
+      }
+      list.innerHTML = html || '<li class="hsl-empty">아직 기록된 추이가 없습니다.</li>';
+    }
+  }
+  function openHistorySheet() {
+    try { sfxClick(); } catch (e) {}
+    renderHistorySheet();
+    openModal("histModal");
+  }
+  /* 3심 확정(파면 후 형사 재판 · 공직선거법 선거재판) 시점의 추이 스냅샷 + 호외 핵심 사건 */
+  function v27TrialFinalHistory(mode, fin) {
+    pushHistory({ ch: state.chapter, label: mode === "election" ? "선거재판 확정" : "형사 3심 확정", event: "trial", note: (fin && (fin.short || fin.label)) || "" });
+    addHighlight({ kind: "trial", ch: state.chapter, code: "trial-" + mode + "-" + ((fin && (fin.code || fin.verdict)) || ""), title: mode === "election" ? "공직선거법 선거재판 3심 확정" : "파면 후 형사 3심 확정", text: (fin && (fin.label || fin.short)) || "", weight: 26 });
+  }
+  /* ---------- 「한빛일보 · 호외」 엔딩 레코드 카드 ---------- */
+  function hoeiPartyName() { return (state.party && D.PARTIES[state.party]) ? D.PARTIES[state.party].name : ""; }
+  function hoeiPrisonInfo() {
+    var tr = (state.impeach && state.impeach.trial) ? state.impeach.trial : null;
+    var pr = (tr && tr.prison) ? tr.prison : null;
+    if (pr && pr.inmateNo && pr.choiceKey) {
+      var c = prisonChoiceByKey(pr.choiceKey);
+      return { pr: pr, label: c ? c.label : "옥중 행보" };
+    }
+    return null;
+  }
+  function hoeiVerdictLine(res) {
+    var pr = hoeiPrisonInfo();
+    if (pr) return "한빛 구치소 수용번호 " + pr.pr.inmateNo + " · " + pr.label;
+    if (res.endingId === "election_void") {
+      var ft = (res.electionVoid && res.electionVoid.fineOrTerm) || res.trialVerdictLabel || "";
+      return "당선무효 · 60일 내 재선거" + (ft ? " (" + ft + ")" : "");
+    }
+    if (res.endingId === "impeach") {
+      var tv = res.trialVerdictLabel || "";
+      var tr = (state.impeach && state.impeach.trial) ? state.impeach.trial : null;
+      var last = tr ? trialFinalEntry(tr) : null;
+      if (!tv && last) tv = last.short || last.fineOrTerm || "";
+      return "헌법재판소 파면" + (tv ? " · 형사 3심 " + tv : " · 심판 즉시 효력");
+    }
+    if (res.endingId === "arrest") return "한빛 특별검사팀 체포 · 법원 영장 구속";
+    return "5년 임기 완주 · 「" + res.endingName + "」";
+  }
+  function hoeiHlIcon(kind) { return kind === "impeach" ? "🏛️" : (kind === "election" || kind === "trial") ? "⚖️" : kind === "riot" ? "🛡️" : kind === "boomerang" ? "🔥" : "✦"; }
+  function hoeiHlMeta(h) {
+    var parts = ["제" + histChapterNo(h.ch) + "장"];
+    if (h.kind === "choice") {
+      var a = Number(h.dApp) || 0, e = Number(h.dEco) || 0;
+      if (a) parts.push("여론 " + (a > 0 ? "+" : "−") + Math.abs(a));
+      if (e) parts.push("경제 " + (e > 0 ? "+" : "−") + Math.abs(e));
+    } else if (h.kind === "boomerang") parts.push("후폭풍 발동");
+    else if (h.kind === "riot") parts.push("난동 제압");
+    else if (h.kind === "impeach") parts.push("탄핵소추");
+    else if (h.kind === "election") parts.push("공직선거법 위반");
+    else if (h.kind === "trial") parts.push("3심 확정");
+    return parts.join(" · ");
+  }
+  function hoeiHighlightsHtml(tops) {
+    if (!tops.length) return '<li class="hoei-hl hh-empty"><span class="hh-ic">📰</span><div class="hh-body"><b>상세 사건 기록 없음</b><p>이번 임기의 선택 기록이 남아 있지 않아 추이 그래프와 최종 기록으로 정리했습니다.</p><small>구버전 세이브 · 안전 폴백</small></div></li>';
+    var html = "";
+    tops.forEach(function (h) {
+      html += '<li class="hoei-hl" data-kind="' + escHtml(h.kind) + '"><span class="hh-ic" aria-hidden="true">' + hoeiHlIcon(h.kind) + '</span>' +
+        '<div class="hh-body"><b>' + escHtml(h.title || "주요 사건") + '</b>' +
+        '<p>' + escHtml(h.text || "") + '</p>' +
+        '<small>' + escHtml(hoeiHlMeta(h)) + '</small></div></li>';
+    });
+    return html;
+  }
+  function buildHoeiCard(res, isNew) {
+    var fl = currentSpouse(), nn = state.nick || "";
+    var tops = pickTopHighlights(3);
+    var pts = historyChartPoints(), last = pts[pts.length - 1] || { app: 0, eco: 0 }, first = pts[0] || last;
+    var boomN = historyArr().filter(function (h) { return h && h.event === "boomerang"; }).length;
+    var verdict = hoeiVerdictLine(res);
+    var html = '<div class="hoei-card" id="endHoei">' +
+      '<div class="hoei-mast"><div class="hoei-mast-l">한빛일보 <em>호외</em></div>' +
+      '<div class="hoei-mast-r">제21대 한빛 공화국 · 임기 기록<br><span>HANBIT DAILY · EXTRA</span></div></div>' +
+      '<div class="hoei-rule"></div>' +
+      '<div class="hoei-kicker">대통령 임기 최종판' + (isNew ? ' <em class="hoei-new">NEW</em>' : '') + '</div>' +
+      '<h2 class="hoei-head" id="hoeiHeadline">' + escHtml(res.endingName || "") + '</h2>' +
+      '<p class="hoei-lead">' + escHtml(res.endingDesc || "") + '</p>' +
+      '<div class="hoei-meta">' +
+        '<span class="hoei-couple">👤 ' + escHtml(nn) + ' <i>♥</i> ' + escHtml(fl.name || "") + '</span>' +
+        '<span class="hoei-party">' + escHtml(hoeiPartyName()) + '</span>' +
+        '<span class="hoei-grade">국정 점수 <b>' + res.total + '</b>점 · <b>' + escHtml(res.grade) + '</b> ' + escHtml(res.gradeWord || "") + '</span>' +
+      '</div>' +
+      '<div class="hoei-sec"><span class="hoei-sec-t">핵심 3대 사건</span><span class="hoei-sec-s">실제 플레이 기록</span></div>' +
+      '<ol class="hoei-hls" id="hoeiHighlights">' + hoeiHighlightsHtml(tops) + '</ol>' +
+      '<div class="hoei-sec"><span class="hoei-sec-t">임기 여론·경제 추이</span><span class="hoei-sec-s">여론 <b class="v-app">' + last.app + '</b> · 경제 <b class="v-eco">' + last.eco + '</b>' + (boomN ? ' · 후폭풍 ' + boomN + '회' : '') + '</span></div>' +
+      '<div class="hoei-legend"><span><i class="hl-sw hl-app"></i>여론</span><span><i class="hl-sw hl-eco"></i>경제</span><span><i class="hl-sw hl-th"></i>탄핵 위험선 40</span><span><i class="hl-sw hl-boom">🔥</i>후폭풍</span></div>' +
+      '<svg class="hoei-chart" id="hoeiChart" viewBox="0 0 340 156" role="img" aria-label="임기 여론·경제 추이 그래프">' + renderHistoryChartSvg() + '</svg>' +
+      '<div class="hoei-verdict" id="hoeiVerdict"><span class="hv-tag">최종 기록</span><b>' + escHtml(verdict) + '</b></div>' +
+      '<button id="hoeiCopyBtn" class="hoei-copy" type="button">📋 호외 요약 복사</button>' +
+    '</div>';
+    /* 복사용 텍스트 미리 구성 */
+    var lines = [];
+    lines.push("【한빛일보 · 호외】 제21대 한빛 공화국 임기 최종판");
+    lines.push("「" + (res.endingName || "") + "」");
+    lines.push(nn + " ♥ " + (fl.name || "") + " · " + hoeiPartyName() + " · 국정 점수 " + res.total + "점 (" + res.grade + " " + (res.gradeWord || "") + ")");
+    lines.push("");
+    lines.push("■ 핵심 3대 사건");
+    if (tops.length) tops.forEach(function (h, i) { lines.push((i + 1) + ". " + (h.title || "") + " — " + (h.text || "") + " (" + hoeiHlMeta(h) + ")"); });
+    else lines.push("(상세 사건 기록 없음)");
+    lines.push("");
+    lines.push("■ 임기 여론·경제 추이 (탄핵 위험선 40)");
+    lines.push("여론 " + first.app + " → " + last.app + " · 경제 " + first.eco + " → " + last.eco + (boomN ? " · 후폭풍 발동 " + boomN + "회" : ""));
+    lines.push("■ 최종 기록: " + verdict);
+    lines.push("- 오늘부터 대통령 (100% 가상)");
+    state.hoeiCopyText = lines.join("\n");
+    return html;
+  }
+  function fallbackCopyText(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.left = "-9999px"; ta.style.top = "0";
+      document.body.appendChild(ta);
+      ta.select(); try { ta.setSelectionRange(0, text.length); } catch (e1) {}
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e2) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e3) { return false; }
+  }
+  function copyHoeiSummary() {
+    var text = state.hoeiCopyText || "";
+    if (!text) return;
+    function done(ok) { try { toast(ok ? "📋 호외 요약을 복사했습니다" : "복사가 안 됐어요 — 길게 눌러 직접 선택해 주세요", 2400); } catch (e) {} }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }).catch(function () { done(fallbackCopyText(text)); });
+        return;
+      }
+    } catch (e1) {}
+    done(fallbackCopyText(text));
+  }
+
   function pollTrendSvg() {
     var h = pollHistoryArr();
     var pts = [{ label: "취임", pos: pollBaseApproval() }];
@@ -8576,6 +9150,13 @@ window.PRESIDENT_DATA = (function () {
     if ($("pollBarNeg")) { $("pollBarNeg").style.width = neg + "%"; $("pollBarNeg").textContent = "부정 " + neg + "%"; }
     if ($("pollBarUnd")) { $("pollBarUnd").style.width = und + "%"; $("pollBarUnd").textContent = und + "%"; }
     if ($("pollTrendSvg")) $("pollTrendSvg").innerHTML = pollTrendSvg();
+    /* v27 — 여론조사 화면에도 임기 여론·경제 추이 미니 그래프(탄핵 위험선 40 · 후폭풍 🔥) */
+    if ($("pollHistSvg")) $("pollHistSvg").innerHTML = renderHistoryChartSvg();
+    if ($("pollHistApp") || $("pollHistEco")) {
+      var hpArr = historyChartPoints(), hpLast = hpArr[hpArr.length - 1] || { app: 0, eco: 0 };
+      if ($("pollHistApp")) $("pollHistApp").textContent = String(hpLast.app);
+      if ($("pollHistEco")) $("pollHistEco").textContent = String(hpLast.eco);
+    }
     var gens = POLL_D.gens || [{ key: "g20", label: "20·30대" }, { key: "g40", label: "40·50대" }, { key: "g60", label: "60대+" }];
     var gh = "";
     for (var gi = 0; gi < gens.length; gi++) {
@@ -8644,6 +9225,9 @@ window.PRESIDENT_DATA = (function () {
     var r = reason || impeachmentReasonNow() || "public";
     state.flags.impeachedDone = "yes";
     state.flags.impeachReason = r;
+    /* v27 — 탄핵소추 시점 스냅샷 + 호외 핵심 사건 */
+    pushHistory({ ch: state.chapter, label: "탄핵소추 발의", event: "impeach", note: r === "scandal" ? "스캔들·부메랑 누적" : "여론 40 미만" });
+    addHighlight({ kind: "impeach", ch: state.chapter, code: "impeach-" + state.chapter, title: r === "scandal" ? "탄핵소추 — 연이은 의혹·부메랑 누적" : "탄핵소추 — 여론 40 미만", text: "한빛 국회 탄핵소추안 가결 · 헌법재판소 심판", weight: 26 });
     state.impeach = newImpeachState(r);
     gotoImpeach(false);
   }
@@ -8855,6 +9439,9 @@ window.PRESIDENT_DATA = (function () {
     var hasNext = idx >= 0 && idx < list.length - 1;
     if (!state.flags) state.flags = {};
     state.flags.electionTrialDone = "yes";
+    /* v27 — 선거재판 개시 스냅샷 + 호외 핵심 사건 */
+    pushHistory({ ch: state.chapter, label: "공직선거법 선거재판", event: "election", note: "위험도 " + electionRiskNow() });
+    addHighlight({ kind: "election", ch: state.chapter, code: "election-trial-" + state.chapter, title: "공직선거법 위반 선거재판", text: "직무를 유지한 채 3심 선거재판에 서다", weight: 24 });
     state.impeach = {
       mode: "election", step: 1, beatIdx: 0, reason: "election",
       choiceKey: null, vote: null, court: null, outcome: null,
@@ -9869,6 +10456,7 @@ window.PRESIDENT_DATA = (function () {
     }
     tr.finalized = true;
     var fin = trialFinalEntry(tr);
+    v27TrialFinalHistory(mode, fin);
     if (mode === "election") {
       if (fin && fin.void) {
         if (trialEntryIsPrison(fin)) { startPrison(); return; }
@@ -9889,6 +10477,7 @@ window.PRESIDENT_DATA = (function () {
     var cur = tr.history && tr.history[stage - 1];
     if (!cur) return;
     tr.finalized = true;
+    v27TrialFinalHistory(mode, cur);
     if (mode === "election") {
       if (cur.void) {
         if (trialEntryIsPrison(cur)) { startPrison(); return; }
@@ -10444,6 +11033,8 @@ window.PRESIDENT_DATA = (function () {
   }
   /* 인용(파면) → 히든 엔딩 "헌정의 시험대" · president_save_v1 저장 */
   function finishImpeachEnding() {
+    /* v27 — 파면(수감 포함) 최종 스냅샷 */
+    if (state.stats) pushHistory({ ch: state.chapter, label: (hoeiPrisonInfo() ? "파면 · 수감" : "파면 · 임기 종료"), event: "ending", note: "탄핵 인용" });
     var endObj = D.ENDINGS.filter(function (x) { return x.id === "impeach"; })[0] || {};
     var isNew = save.endings.indexOf("impeach") < 0;
     if (isNew) save.endings.push("impeach");
@@ -10488,6 +11079,8 @@ window.PRESIDENT_DATA = (function () {
 
   /* v24 — 공직선거법 위반 · 벌금 100만 원 이상(또는 징역형) 확정 → 당선무효 · 60일 내 제22대 재선거 엔딩 */
   function finishElectionVoidEnding() {
+    /* v27 — 당선무효 최종 스냅샷 */
+    if (state.stats) pushHistory({ ch: state.chapter, label: "당선무효 · 임기 종료", event: "ending", note: "대법원 확정" });
     var endObj = D.ENDINGS.filter(function (x) { return x.id === "election_void"; })[0] || {};
     var isNew = save.endings.indexOf("election_void") < 0;
     if (isNew) save.endings.push("election_void");
@@ -13041,6 +13634,10 @@ window.PRESIDENT_DATA = (function () {
     /* v26 — 돈 풀기·최고상한제 등 경제 선택은 2~3장 뒤 시차 부메랑(후폭풍)을 예약한다 */
     if (c.econBoomerang) queueEconBoomerang(c, ss, idx);
     state.log.push({ scene: state.currentSceneId, idx: idx, label: c.say, deltas: deltas, flag: c.flag || null });
+    /* v27 — 호외 핵심 3대 사건 후보: 여론·경제 변화폭이 컸던 선택지 · 난동 제압 */
+    var hlW = Math.abs(Number(deltas.app) || 0) + Math.abs(Number(deltas.eco) || 0);
+    addHighlight({ kind: "choice", ch: state.chapter, code: (ss.code || "EP") + "[" + idx + "]", title: ss.title || "", text: c.say || "", dApp: Number(deltas.app) || 0, dEco: Number(deltas.eco) || 0, weight: 4 + hlW });
+    if (ss.riot && c.flag && c.flag.riotCrackdown === "yes") addHighlight({ kind: "riot", ch: state.chapter, code: (ss.code || "EP") + "[" + idx + "]riot", title: "청사 광장 난동 제압", text: c.say || "", weight: 20 });
 
     renderHud(deltas);
     $("choices").hidden = true; $("choices").innerHTML = "";
@@ -13114,6 +13711,8 @@ window.PRESIDENT_DATA = (function () {
   }
   /* v16 — 장 종료 후 흐름: 중간 여론조사(제2·4·6·8장) → 다음 장 / 마지막 장이면 퇴임식 */
   function gotoAfterChapterEnd(chIdx) {
+    /* v27 — 장 종료 시점 여론·경제 추이 스냅샷(중복 방지) */
+    if (state.stats) pushHistory({ ch: chIdx, label: "제" + histChapterNo(chIdx) + "장 종료", event: null });
     if (pollDue(chIdx)) { gotoPoll(chIdx); return; }
     if (chIdx < D.CHAPTERS.length - 1) { enterChapter(chIdx + 1); return; }
     finishEnding();
@@ -13157,11 +13756,29 @@ window.PRESIDENT_DATA = (function () {
     var layer = $("stampLayer");
     if (layer) { layer.classList.remove("show"); layer.classList.remove("hide"); }
   }
+  /* v27 — 결단 도장은 대화 박스를 가리지 않게: 무대 오른쪽 · 대화 박스(발자국) 위 바깥(인물 프레임 우하단 코너)에 찍는다 */
+  function positionSeal() {
+    var layer = $("stampLayer"), seal = $("seal"), stage = $("vnStage");
+    var foot = document.querySelector("#vnStage .vn-foot"), tagrow = document.querySelector("#vnStage .vn-tagrow");
+    if (!layer || !seal || !stage || !foot) return;
+    var lr = layer.getBoundingClientRect(), sr = stage.getBoundingClientRect(), fr = foot.getBoundingClientRect();
+    var tr = tagrow ? tagrow.getBoundingClientRect() : null;
+    var sw = seal.offsetWidth || 72, sh = seal.offsetHeight || 72;
+    var left = sr.right - sw - 12 - lr.left;
+    var top = fr.top - sh - 8 - lr.top;
+    if (tr && (top + lr.top) < tr.bottom + 4) top = tr.bottom + 4 - lr.top;
+    if (left < 4) left = 4;
+    if (lr.width > 0 && left + sw > lr.width - 4) left = lr.width - sw - 4;
+    if (top < 2) top = 2;
+    seal.style.left = Math.round(left) + "px";
+    seal.style.top = Math.round(top) + "px";
+  }
   function playStamp(text) {
     var layer = $("stampLayer");
     $("sealText").textContent = text;
     layer.classList.remove("hide");
     layer.classList.add("show");
+    positionSeal();
     sfxStamp();
     for (var i = 0; i < stampTimers.length; i++) clearTimeout(stampTimers[i]);
     stampTimers = [];
@@ -13218,6 +13835,8 @@ window.PRESIDENT_DATA = (function () {
   }
   var GRADE_RANK = { S: 5, A: 4, B: 3, C: 2, D: 1 };
   function finishEnding() {
+    /* v27 — 임기 종료 시점 최종 스냅샷(5년 완주) */
+    if (state.stats) pushHistory({ ch: D.CHAPTERS.length - 1, label: "5년 임기 완주", event: "ending", note: "임기 종료" });
     var res = computeResult();
     var isNew = save.endings.indexOf(res.endingId) < 0;
     if (isNew) save.endings.push(res.endingId);
@@ -13494,7 +14113,10 @@ window.PRESIDENT_DATA = (function () {
         '<details class="end-cab-details"><summary>전체 명단 보기 (' + cabMembers.length + '석)</summary><ul class="end-cab-list">' + cabList + '</ul></details>' +
       '</div>';
     }
+    /* v27 — 「한빛일보 · 호외」 엔딩 레코드 카드 (자랑·스크린샷 공유용 1면) */
+    var hoeiHtml = buildHoeiCard(res, isNew);
     var html =
+      hoeiHtml +
       retireStage +
       gbHtml +
       endCabHtml +
@@ -13511,6 +14133,8 @@ window.PRESIDENT_DATA = (function () {
     $("endingScroll").innerHTML = html;
     var rbtn = $("replayBtn");
     if (rbtn) rbtn.addEventListener("click", replay);
+    var hcBtn = $("hoeiCopyBtn");
+    if (hcBtn) hcBtn.addEventListener("click", copyHoeiSummary);
   }
   function renderBook() {
     var grid = $("bookGrid");
@@ -13546,6 +14170,7 @@ window.PRESIDENT_DATA = (function () {
     state.log = []; state.playedScenes = []; state.resultFull = null; state.voteDone = false;
     state.ballotPlan = null; state.planKey = null; state.arrestBeat = 0;
     state.econQueue = []; state.econLog = [];
+    state.history = []; state.highlights = [];
     state.runPhase = null; state.pendingRun = null; state.runPlan = null;
     stopTyping(); vn.typing = false; vn.phase = ""; vn.scene = null; vn.sceneId = null;
     vn.intro = []; vn.react = []; vn.idx = 0; vn.ridx = 0; vn.chosenIdx = null;
@@ -13626,6 +14251,7 @@ window.PRESIDENT_DATA = (function () {
 
     $("howBtn").addEventListener("click", function () { sfxClick(); updateSoundUI(); openModal("howModal"); });
     $("bookBtn").addEventListener("click", function () { sfxClick(); renderBook(); openModal("bookModal"); });
+    if ($("historyBtn")) $("historyBtn").addEventListener("click", function (e) { if (e && e.stopPropagation) e.stopPropagation(); openHistorySheet(); });
     $("soundBtn").addEventListener("click", function () { setSound(!save.sound); });
     $("soundToggle").addEventListener("click", function () { setSound(!save.sound); });
     if ($("voiceBtn")) $("voiceBtn").addEventListener("click", toggleVoice);
@@ -13834,6 +14460,8 @@ window.PRESIDENT_DATA = (function () {
     renderTrays();
     renderRegions();
     bindEvents();
+    /* v27 — 취임식 광장 대규모 인파 레이어(원경·중경·근경 군중 + 손·깃발·휴대폰 불빛 + 꽃가루·스포트라이트·폭죽) 1회 생성 */
+    try { buildInaugCrowd(); } catch (eCrowd) {}
     updateSoundUI();
     if (typeof Voice !== "undefined" && Voice) Voice.init();
     renderBook();
@@ -14210,6 +14838,179 @@ window.PRESIDENT_DATA = (function () {
     if (cut) cut.addEventListener("click", v18SpotTap);
   })();
 
+  /* ======================================================================
+     v27 — 취임식 광장 대규모 인파 (원경 4단·중경·근경 군중 + 손·깃발·휴대폰 불빛
+           + 꽃가루·스포트라이트·카메라 플래시·폭죽) — 순수 인라인 SVG + CSS, 추가 파일 0
+     ====================================================================== */
+  function buildInaugCrowd() {
+    var box = $("cerCrowd");
+    if (!box || box.getAttribute("data-built") === "1") return;
+    var seed = 20261228;
+    function rnd() { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+    var farCoats = ["#22355f", "#2f4a7a", "#3d5a86", "#4a4f6e", "#1f2d52", "#2b4c66", "#33405f", "#3b4f7c"];
+    var coats = ["#22355f", "#2f4a7a", "#3d5a86", "#7a3340", "#8c3b45", "#3b6b55", "#6a5a2e", "#4a4f6e", "#2b6a72", "#5a3a6e", "#1f2d52", "#84512f"];
+    var hairs = ["#1a1a22", "#2a1e18", "#3a2a20", "#111827", "#4a3524", "#26262e"];
+    var skins = ["#f1c7a0", "#e8b98e", "#d9a77a", "#f4d1b0"];
+    var farSkins = ["#e8b98e", "#d9a77a", "#e0b184"];
+    var flagCols = [["#1d2d55", "#e7c877"], ["#c8322f", "#fff3d6"], ["#1e8f7a", "#ffe08a"], ["#e88a3c", "#fff6dc"], ["#5b3d9a", "#ffd76b"]];
+    var g = "";
+
+    /* 1) 스포트라이트 빔 (좌우 상단에서 광장으로) */
+    g += '<g class="in-beams">' +
+      '<polygon class="in-beam b1" points="0,0 46,0 150,340 24,340" fill="#fff6d8" opacity=".22"/>' +
+      '<polygon class="in-beam b2" points="390,0 344,0 240,340 366,340" fill="#fff6d8" opacity=".22"/>' +
+      '<polygon class="in-beam b3" points="150,0 178,0 250,220 196,220" fill="#ffe9a8" opacity=".16"/>' +
+      '<polygon class="in-beam b4" points="240,0 212,0 140,220 194,220" fill="#ffe9a8" opacity=".16"/>' +
+      '</g>';
+
+    /* 2) 상공 폭죽 (좌·우·중앙 상단) */
+    function firework(cx, cy, r, col, delay) {
+      var s = '<g class="in-firework" style="animation-delay:' + delay + 's;transform-origin:' + cx + 'px ' + cy + 'px">';
+      for (var k = 0; k < 12; k++) {
+        var a = (Math.PI * 2 * k) / 12;
+        var x1 = cx + Math.cos(a) * r * 0.28, y1 = cy + Math.sin(a) * r * 0.28;
+        var x2 = cx + Math.cos(a) * r, y2 = cy + Math.sin(a) * r;
+        s += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + col + '" stroke-width="1.6" stroke-linecap="round"/>';
+        s += '<circle cx="' + x2.toFixed(1) + '" cy="' + y2.toFixed(1) + '" r="1.9" fill="' + col + '"/>';
+      }
+      return s + '</g>';
+    }
+    g += firework(58, 42, 26, "#ffd76b", 0) + firework(332, 50, 24, "#ff9fb0", 0.9) + firework(196, 30, 20, "#8fe0ff", 1.7);
+
+    /* 몸통(어깨) 아치 패스 헬퍼 */
+    function bodyPath(x, jy, rr, h, coat) {
+      return '<path d="M' + (x - rr * 2.1).toFixed(1) + ' ' + (jy + h).toFixed(1) + ' V' + (jy + rr * 0.7).toFixed(1) +
+        ' Q' + x.toFixed(1) + ' ' + (jy - rr * 1.7).toFixed(1) + ' ' + (x + rr * 2.1).toFixed(1) + ' ' + (jy + rr * 0.7).toFixed(1) +
+        ' V' + (jy + h).toFixed(1) + ' Z" fill="' + coat + '"/>';
+    }
+
+    /* 3) 원경 군중 4단 — 광장 끝까지 빽빽한 관중 물결 (머리+어깨 실루엣) */
+    g += '<g class="in-crowd-far">';
+    var rows = [
+      { y: 186, r: 2.7, step: 4.5, coatOp: .78, h: 16, anim: "r1" },
+      { y: 195, r: 3.0, step: 4.9, coatOp: .86, h: 20, anim: "r2" },
+      { y: 206, r: 3.5, step: 5.5, coatOp: .93, h: 25, anim: "r3" },
+      { y: 219, r: 4.0, step: 6.2, coatOp: 1, h: 31, anim: "r4" }
+    ];
+    rows.forEach(function (row, ri) {
+      g += '<g class="in-crowd-row ' + row.anim + '" opacity="' + row.coatOp + '">';
+      var off = (ri % 2) ? row.step / 2 : 0;
+      for (var x = -4 + off; x < 394; x += row.step + (rnd() * 0.9 - 0.45)) {
+        var jy = row.y + (rnd() * 2.2 - 1.1);
+        var rr = row.r * (0.9 + rnd() * 0.2);
+        var coat = farCoats[Math.floor(rnd() * farCoats.length)];
+        var skin = farSkins[Math.floor(rnd() * farSkins.length)];
+        var hair = hairs[Math.floor(rnd() * hairs.length)];
+        g += '<circle cx="' + x.toFixed(1) + '" cy="' + jy.toFixed(1) + '" r="' + rr.toFixed(1) + '" fill="' + skin + '"/>' +
+          '<path d="M' + (x - rr).toFixed(1) + ' ' + (jy - rr * 0.25).toFixed(1) + ' a' + rr.toFixed(1) + ' ' + rr.toFixed(1) + ' 0 0 1 ' + (rr * 2).toFixed(1) + ' 0 z" fill="' + hair + '"/>' +
+          bodyPath(x, jy, rr, row.h, coat);
+        if (rnd() < 0.16) g += '<rect x="' + (x - rr * 1.1).toFixed(1) + '" y="' + (jy - rr * 1.5).toFixed(1) + '" width="' + (rr * 2.2).toFixed(1) + '" height="' + (rr * 0.5).toFixed(1) + '" rx="1" fill="' + (rnd() < 0.5 ? "#e7c877" : "#c8322f") + '"/>';
+        if (rnd() < 0.1) g += '<rect class="in-phone" x="' + (x + rr * 0.4).toFixed(1) + '" y="' + (jy - rr * 2.2).toFixed(1) + '" width="2" height="3.2" rx=".8" fill="#fff2b8" style="animation-delay:' + (rnd() * 1.6).toFixed(2) + 's"/>';
+      }
+      g += '</g>';
+    });
+    g += '</g>';
+
+    /* 4) 중경 관중 — 박수·환호 손·작은 깃발·휴대폰 불빛 (2단, 물결 모션) */
+    g += '<g class="in-crowd-mid">';
+    var midRows = [{ y: 244, r: 5.6, step: 9.5, h: 44, anim: "r2" }, { y: 266, r: 6.6, step: 11.2, h: 54, anim: "r4" }];
+    midRows.forEach(function (row, ri) {
+      g += '<g class="in-crowd-row ' + row.anim + '">';
+      var off = (ri % 2) ? row.step / 2 : 0;
+      for (var x = -4 + off; x < 394; x += row.step + (rnd() * 1.2 - 0.6)) {
+        var jy = row.y + (rnd() * 3 - 1.5);
+        var rr = row.r * (0.9 + rnd() * 0.22);
+        var coat = coats[Math.floor(rnd() * coats.length)];
+        var skin = skins[Math.floor(rnd() * skins.length)];
+        var hair = hairs[Math.floor(rnd() * hairs.length)];
+        g += '<circle cx="' + x.toFixed(1) + '" cy="' + jy.toFixed(1) + '" r="' + rr.toFixed(1) + '" fill="' + skin + '"/>' +
+          '<path d="M' + (x - rr).toFixed(1) + ' ' + (jy - rr * 0.2).toFixed(1) + ' a' + rr.toFixed(1) + ' ' + rr.toFixed(1) + ' 0 0 1 ' + (rr * 2).toFixed(1) + ' 0 z" fill="' + hair + '"/>' +
+          bodyPath(x, jy, rr, row.h, coat);
+        var roll = rnd();
+        if (roll < 0.42) {
+          /* 환호하는 손 */
+          var dir = rnd() < 0.5 ? -1 : 1;
+          var hx = x + dir * rr * 1.9, hy = jy - rr * 1.6 - rnd() * 6;
+          g += '<g class="in-hand" style="animation-delay:-' + (rnd() * 0.9).toFixed(2) + 's">' +
+            '<path d="M' + x.toFixed(1) + ' ' + (jy + rr * 1.2).toFixed(1) + ' L' + hx.toFixed(1) + ' ' + hy.toFixed(1) + '" stroke="' + coat + '" stroke-width="' + (rr * 0.95).toFixed(1) + '" stroke-linecap="round" fill="none"/>' +
+            '<circle cx="' + hx.toFixed(1) + '" cy="' + (hy - rr * 0.3).toFixed(1) + '" r="' + (rr * 0.62).toFixed(1) + '" fill="' + skin + '"/>' +
+            '</g>';
+        } else if (roll < 0.62) {
+          /* 추상 응원 깃발 (한빛 공화국 색 리본 · 실제 국가 국기 아님) */
+          var fc = flagCols[Math.floor(rnd() * flagCols.length)];
+          var fx = x + (rnd() < 0.5 ? -1 : 1) * rr * 1.5, fy = jy - rr * 2.4 - rnd() * 5;
+          g += '<g class="in-flaglet" style="animation-delay:-' + (rnd() * 1.2).toFixed(2) + 's;transform-origin:' + fx.toFixed(1) + 'px ' + (fy + 20).toFixed(1) + 'px">' +
+            '<rect x="' + fx.toFixed(1) + '" y="' + (fy + 6).toFixed(1) + '" width="1.4" height="20" fill="#f3e6c4"/>' +
+            '<path d="M' + fx.toFixed(1) + ' ' + fy.toFixed(1) + ' l13 3.2 -13 4.2 z" fill="' + fc[0] + '"/>' +
+            '<circle cx="' + (fx + 5).toFixed(1) + '" cy="' + (fy + 4.2).toFixed(1) + '" r="1.4" fill="' + fc[1] + '"/>' +
+            '</g>';
+        } else if (roll < 0.78) {
+          g += '<rect class="in-phone" x="' + (x + rr * 0.5).toFixed(1) + '" y="' + (jy - rr * 2.4).toFixed(1) + '" width="2.8" height="4.4" rx="1" fill="#fff4c0" style="animation-delay:' + (rnd() * 1.6).toFixed(2) + 's"/>';
+        }
+      }
+      g += '</g>';
+    });
+    g += '</g>';
+
+    /* 5) 근경 관중 — 좌우 측면·하단 모서리 (가운데 연단·카펫은 비워 둔다) */
+    g += '<g class="in-crowd-near">';
+    [[16, 302, 9.5], [50, 314, 10.5], [86, 306, 9], [300, 304, 9.5], [334, 316, 10.5], [368, 302, 9]].forEach(function (p, pi) {
+      var x = p[0], y = p[1], rr = p[2], coat = coats[(pi * 3 + 2) % coats.length], skin = skins[pi % skins.length], hair = hairs[(pi + 1) % hairs.length];
+      g += '<g class="in-crowd-row r' + ((pi % 4) + 1) + '">';
+      g += '<circle cx="' + x + '" cy="' + (y - 2) + '" r="' + rr + '" fill="' + skin + '"/>' +
+        '<path d="M' + (x - rr) + ' ' + (y - 4) + ' a' + rr + ' ' + rr + ' 0 0 1 ' + (rr * 2) + ' 0 z" fill="' + hair + '"/>' +
+        '<path d="M' + (x - rr * 2.4) + ' 342 v-30 c0-16 11-30 24-30 s24 14 24 30 v30 z" fill="' + coat + '"/>';
+      if (pi % 2 === 0) {
+        var hx2 = x + rr * 2.1, hy2 = y - rr * 3.2;
+        g += '<g class="in-hand" style="animation-delay:-' + (0.2 * pi).toFixed(2) + 's">' +
+          '<path d="M' + (x + rr * 1.2) + ' ' + (y + rr * 1.2) + ' L' + hx2 + ' ' + hy2 + '" stroke="' + coat + '" stroke-width="' + (rr * 0.95) + '" stroke-linecap="round"/>' +
+          '<circle cx="' + hx2 + '" cy="' + (hy2 - 4) + '" r="' + (rr * 0.62) + '" fill="' + skin + '"/>' +
+          '</g>';
+      } else {
+        var fcol = flagCols[pi % flagCols.length];
+        g += '<g class="in-flaglet" style="transform-origin:' + (x - rr * 2) + 'px ' + (y - rr * 2) + 'px;animation-delay:-' + (0.3 * pi).toFixed(2) + 's">' +
+          '<rect x="' + (x - rr * 2.1) + '" y="' + (y - rr * 5) + '" width="1.8" height="26" fill="#f3e6c4"/>' +
+          '<path d="M' + (x - rr * 2.1) + ' ' + (y - rr * 5) + ' l17 4.4 -17 5.4 z" fill="' + fcol[0] + '"/>' +
+          '<circle cx="' + (x - rr * 2.1 + 6.5) + '" cy="' + (y - rr * 5 + 5.4) + '" r="1.8" fill="' + fcol[1] + '"/>' +
+          '</g>';
+      }
+      g += '<rect class="in-phone" x="' + (x - rr * 0.5) + '" y="' + (y - rr * 3.4) + '" width="3" height="5" rx="1" fill="#fff4c0" style="animation-delay:' + (0.4 * pi).toFixed(2) + 's"/>';
+      g += '</g>';
+    });
+    g += '</g>';
+
+    /* 6) 기자단 카메라 플래시 (근경 좌우) */
+    g += '<g class="in-press">';
+    [[40, 286, 0], [92, 292, .7], [318, 288, .35], [356, 294, 1.1], [130, 300, .55], [260, 298, .9]].forEach(function (p) {
+      g += '<g class="in-flash" style="animation-delay:' + p[2] + 's;transform-origin:' + p[0] + 'px ' + p[1] + 'px">' +
+        '<path d="M' + p[0] + ' ' + (p[1] - 9) + ' l2.2 6.8 6.8 2.2 -6.8 2.2 -2.2 6.8 -2.2-6.8 -6.8-2.2 6.8-2.2z" fill="#ffffff"/>' +
+        '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="7" fill="#fff8dc" opacity=".4"/>' +
+        '</g>';
+    });
+    g += '</g>';
+
+    /* 7) 꽃가루 · 리본 폭죽 (상공에서 흩날림) */
+    var confCols = ["#f6d878", "#e7c877", "#ff9fb0", "#8fe0ff", "#ffffff", "#9ce5a8", "#ff8a5c"];
+    g += '<g class="in-confetti-layer">';
+    for (var ci = 0; ci < 42; ci++) {
+      var cx2 = (rnd() * 390).toFixed(1), cy2 = (rnd() * 90 - 40).toFixed(1);
+      var ccol = confCols[Math.floor(rnd() * confCols.length)];
+      var cdx = (rnd() * 44 - 22).toFixed(0), crot = (rnd() * 720 - 240).toFixed(0);
+      var cdur = (2.8 + rnd() * 2.6).toFixed(2), cdel = (-rnd() * 5).toFixed(2);
+      var cw = (3 + rnd() * 3.6).toFixed(1), chh = (4 + rnd() * 4.4).toFixed(1);
+      if (ci % 4 === 0) g += '<rect class="in-confetti" x="' + cx2 + '" y="' + cy2 + '" width="' + cw + '" height="' + chh + '" rx=".6" fill="' + ccol + '" style="--dx:' + cdx + 'px;--rot:' + crot + 'deg;animation-duration:' + cdur + 's;animation-delay:' + cdel + 's"/>';
+      else g += '<ellipse class="in-confetti" cx="' + cx2 + '" cy="' + cy2 + '" rx="' + (cw * 0.9) + '" ry="' + (chh * 0.75) + '" fill="' + ccol + '" style="--dx:' + cdx + 'px;--rot:' + crot + 'deg;animation-duration:' + cdur + 's;animation-delay:' + cdel + 's"/>';
+    }
+    g += '</g>';
+
+    /* 8) 하단 자연 페이드(무대 하단 어두운 네이비와 이어지게) */
+    g += '<defs><linearGradient id="in-crowd-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17284a" stop-opacity="0"/><stop offset="1" stop-color="#17284a" stop-opacity=".92"/></linearGradient></defs>' +
+      '<rect x="0" y="296" width="390" height="44" fill="url(#in-crowd-fade)"/>';
+
+    box.innerHTML = '<svg viewBox="0 0 390 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + g + '</svg>';
+    box.setAttribute("data-built", "1");
+  }
+
   /* 테스트·웹 패치용 최소 노출 (읽기 전용 정보) */
   window.PRESIDENT_APP = {
     getNick: function () { return state.nick; },
@@ -14339,6 +15140,24 @@ window.PRESIDENT_DATA = (function () {
     getTrialPath: function () { return trialPathText(trialHistoryOf(state.impeach)); },
     getChapterCount: function () { return chapterCount(); },
     getPollDueChs: function () { return POLL_CH_IDX.slice(); },
+    /* v27 — 검증용 읽기 전용 노출 (임기 추이 · 호외 핵심 사건) */
+    getHistory: function () { return Array.isArray(state.history) ? JSON.parse(JSON.stringify(state.history)) : []; },
+    getHighlights: function () { return Array.isArray(state.highlights) ? JSON.parse(JSON.stringify(state.highlights)) : []; },
+    getTopHighlights: function () { return pickTopHighlights(3); },
+    getHistoryChartSvg: function () { return renderHistoryChartSvg(); },
+    getHoei: function () {
+      var c = $("endHoei");
+      if (!c) return null;
+      return { shown: true, head: $("hoeiHeadline") ? $("hoeiHeadline").textContent : "",
+        couple: c.querySelector(".hoei-couple") ? c.querySelector(".hoei-couple").textContent : "",
+        party: c.querySelector(".hoei-party") ? c.querySelector(".hoei-party").textContent : "",
+        grade: c.querySelector(".hoei-grade") ? c.querySelector(".hoei-grade").textContent : "",
+        verdict: $("hoeiVerdict") ? $("hoeiVerdict").innerText.replace(/\s+/g, " ") : "",
+        highlights: Array.prototype.map.call(c.querySelectorAll(".hoei-hl"), function (li) { return li.innerText.replace(/\s+/g, " "); }),
+        svgNodes: $("hoeiChart") ? $("hoeiChart").querySelectorAll("path,line,circle,text").length : 0,
+        boomDots: $("hoeiChart") ? $("hoeiChart").querySelectorAll(".hc-boom-dot").length : 0,
+        copyBtn: !!$("hoeiCopyBtn") };
+    },
     /* v26 — 검증용 읽기 전용 노출 (경제 선택 시차 부메랑) */
     getEconQueue: function () { return Array.isArray(state.econQueue) ? JSON.parse(JSON.stringify(state.econQueue)) : []; },
     getEconLog: function () { return Array.isArray(state.econLog) ? JSON.parse(JSON.stringify(state.econLog)) : []; },
