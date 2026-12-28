@@ -1,15 +1,15 @@
 /* ==========================================================================
-   오늘부터 대통령 — 단독 서비스 워커 (president-v29 · 네트워크 우선)
+   오늘부터 대통령 — 단독 서비스 워커 (president-v30 · 네트워크 우선)
    - scope: ./games/president/ 안에서만 동작 (피키 오락실 SW와 캐시·범위 분리)
-   - 모든 캐시 조회는 president-v29 캐시 안에서만 한다.
+   - 모든 캐시 조회는 president-v30 캐시 안에서만 한다.
    - 활성화 시 같은 앱의 구버전 캐시(president-*)는 통째로 삭제하고,
      다른 앱 캐시에 섞여 들어간 /games/president/ 범위 항목만 골라 정리한다.
    - 설치 시 핵심 파일 프리캐시 → 오프라인에서도 앱 열림
    - 페이지 이동·앱 코드(index.html, manifest): 네트워크 우선
-   - 이미지(icons/*, portraits/*) · 음성(audio/*.mp3) · AI 컷신(video/clip_court·clip_riot.webp): 캐시 우선
-   - v29: 취임식(inaug)·기자회견(press)은 동적 레이어 무대로 바뀌어 clip_inaug.webp · clip_press.webp 는 싣지 않는다
+   - 이미지(icons/*, portraits/*) · 음성(audio/*.mp3) · AI 컷신(video/*.webp · audio/clip_*.mp3): 캐시 우선
+   - v30: AI 컷신 4편(inaug·press·court·riot) 영상(webp) + 원본 오디오(clip_*.mp3)를 모두 프리캐시한다
    ========================================================================== */
-const CACHE_NAME = "president-v29";
+const CACHE_NAME = "president-v30";
 const SCOPE = self.registration.scope;
 const SCOPE_PATH = new URL(SCOPE).pathname;
 
@@ -25,8 +25,14 @@ const PRECACHE_URLS = [
   "./portraits/sheet_spouse_f.jpg",
   "./portraits/sheet_spouse_m.jpg",
   "./portraits/sheet_npc.jpg",
+  "./video/clip_inaug.webp",
+  "./video/clip_press.webp",
   "./video/clip_court.webp",
   "./video/clip_riot.webp",
+  "./audio/clip_inaug.mp3",
+  "./audio/clip_press.mp3",
+  "./audio/clip_court.mp3",
+  "./audio/clip_riot.mp3",
   "./audio/vote_close.mp3",
   "./audio/vote_win.mp3",
   "./audio/vote_rigged.mp3",
