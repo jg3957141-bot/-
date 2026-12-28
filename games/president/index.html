@@ -3429,18 +3429,63 @@ body[data-view="story"] .vn-stage:not(.choosing) .vn-actor.is-speaking:not([data
 .cut-fallback{ display:flex; flex-direction:column; align-items:center; gap:8px; padding:20px; text-align:center; color:#ffe9b8; font-size:12px; font-weight:700; }
 .cut-fallback[hidden]{ display:none !important; }
 .cut-fallback span{ font-size:42px; }
-.cut-badge{ position:absolute; left:10px; top:10px; z-index:2; font-size:10px; font-weight:900; letter-spacing:.2px; color:#1b1405; background:linear-gradient(180deg,#ffe6a6,#e2b453); border-radius:99px; padding:3px 8px; box-shadow:0 2px 6px rgba(0,0,0,.45); }
-.cut-bar{ position:absolute; left:0; right:0; bottom:0; height:4px; background:rgba(255,255,255,.16); z-index:2; }
+.cut-badge{ position:absolute; left:10px; top:10px; z-index:5; font-size:10px; font-weight:900; letter-spacing:.2px; color:#1b1405; background:linear-gradient(180deg,#ffe6a6,#e2b453); border-radius:99px; padding:3px 8px; box-shadow:0 2px 6px rgba(0,0,0,.45); }
+.cut-bar{ position:absolute; left:0; right:0; bottom:0; height:4px; background:rgba(255,255,255,.16); z-index:5; }
 .cut-bar i{ display:block; height:100%; width:0%; background:linear-gradient(90deg,#f6d878,#ffb64d); box-shadow:0 0 8px rgba(255,200,90,.7); }
 .cut-cap{ flex:0 0 auto; padding:2px 4px 0; }
 .cut-title{ font-family:var(--f-serif); font-size:17px; font-weight:900; letter-spacing:-.5px; color:#fff1c9; line-height:1.28; word-break:keep-all; overflow-wrap:anywhere; }
 .cut-sub{ margin:4px 0 0; font-size:12px; line-height:1.5; font-weight:700; color:#d9def0; word-break:keep-all; overflow-wrap:anywhere; }
 .cut-hint{ margin:5px 0 0; font-size:10px; font-weight:700; color:#9fb0cf; letter-spacing:-.1px; }
-/* 취임식 컷신은 상단 크롭(480×494)이라 화면 박스를 영상 비율에 맞춰 카드처럼 보여준다 */
-.cut-inner[data-clip="inaug"]{ justify-content:flex-start; }
-.cut-inner[data-clip="inaug"] .cut-screen{ flex:0 1 auto; width:100%; aspect-ratio:480/494; max-height:58vh; margin-top:auto; margin-bottom:10px; }
-.cut-inner[data-clip="inaug"] .cut-cap{ margin-bottom:auto; }
-.cut-inner[data-clip="inaug"] .cut-video{ width:100%; height:100%; object-fit:contain; }
+/* ⑥-b v29 — 내 얼굴로 움직이는 동적 컷신 무대 (취임식 inaug · 기자회견 press)
+   현재 고른 대통령·배우자 스프라이트를 setSprite()로 즉석 배치 · 배경/폭죽/꽃가루/인파/플래시는 전부 인라인 SVG+CSS(추가 파일 0) */
+.cut-stage{ position:absolute; inset:0; z-index:1; overflow:hidden; background:#060b18; }
+.cut-stage[hidden]{ display:none !important; }
+.cut-stage > svg.c29-bg, .cut-stage > svg.c29-fg{ position:absolute; inset:0; width:100%; height:100%; display:block; }
+.cut-stage > svg.c29-bg{ z-index:0; }
+.cut-stage > svg.c29-fg{ z-index:3; pointer-events:none; }
+.c29-figures{ position:absolute; left:0; right:0; bottom:5.2%; z-index:2; display:flex; align-items:flex-end; justify-content:center; padding:0 3%; pointer-events:none; }
+.c29-fig{ position:relative; flex:0 0 auto; min-width:0; display:flex; flex-direction:column; align-items:center; animation:c29FigIn .52s cubic-bezier(.2,.9,.3,1) both; }
+.c29-inaug-couple .c29-fig.c29-pres{ width:47%; z-index:2; margin-right:-2%; }
+.c29-inaug-couple .c29-fig.c29-spouse{ width:38%; z-index:1; margin-bottom:5%; animation-delay:.12s; }
+.c29-press-fig{ bottom:24%; }
+.c29-press-fig .c29-fig{ width:54%; }
+.c29-frame{ position:relative; width:100%; aspect-ratio:4/5; border-radius:13px; overflow:hidden; background:#0d1830;
+  border:2.5px solid #f4d580; box-shadow:0 0 0 2px rgba(231,200,119,.28), 0 12px 26px rgba(0,0,0,.62), 0 0 26px rgba(255,200,90,.42);
+  transform-origin:50% 24%; animation:c29Ken 4.2s cubic-bezier(.25,.62,.35,1) both; }
+.c29-spouse .c29-frame{ box-shadow:0 0 0 2px rgba(231,200,119,.22), 0 10px 22px rgba(0,0,0,.55), 0 0 18px rgba(255,200,90,.32); }
+.c29-frame::after{ content:""; position:absolute; inset:0; border-radius:10px; pointer-events:none; z-index:2;
+  box-shadow:inset 0 0 20px rgba(255,214,120,.26), inset 0 0 0 1.5px rgba(255,238,176,.55); animation:c29Glow 1.5s ease-in-out infinite alternate; }
+.c29-frame svg.spr{ display:block; width:100%; height:100%; background:#0d1830; animation:c29Breath 2.1s ease-in-out infinite alternate; transform-origin:50% 32%; }
+.c29-wave{ position:absolute; right:6%; bottom:5%; z-index:3; display:flex; align-items:flex-end; gap:2px; height:17px; padding:3px 5px; border-radius:99px; background:rgba(6,11,24,.74); border:1px solid rgba(244,213,128,.6); box-shadow:0 2px 6px rgba(0,0,0,.5); }
+.c29-wave i{ display:block; width:2.6px; height:100%; border-radius:2px; background:linear-gradient(180deg,#fff4c8,#f2b94b); transform-origin:50% 100%; animation:c29Wave .42s ease-in-out infinite alternate; }
+.c29-wave i:nth-child(1){ animation-delay:-.30s; }
+.c29-wave i:nth-child(2){ animation-delay:-.12s; }
+.c29-wave i:nth-child(3){ animation-delay:-.24s; }
+.c29-wave i:nth-child(4){ animation-delay:-.05s; }
+.c29-wave i:nth-child(5){ animation-delay:-.18s; }
+.c29-name{ margin-top:5px; max-width:100%; padding:3px 9px; border-radius:99px; background:rgba(8,14,30,.88); border:1px solid rgba(244,213,128,.68); color:#fff3cf;
+  font-size:10.5px; line-height:1.3; font-weight:900; letter-spacing:-.2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; box-shadow:0 3px 8px rgba(0,0,0,.45); }
+.c29-name b{ color:#ffe08a; font-weight:900; }
+.c29-flash{ position:absolute; inset:0; z-index:4; pointer-events:none; overflow:hidden; }
+.c29-flash i{ position:absolute; display:block; border-radius:50%; opacity:0; filter:blur(2px); animation:c29Flash 1.35s ease-out infinite; }
+.c29-flash i:nth-child(1){ left:6%; top:56%; width:46%; height:46%; background:radial-gradient(circle, rgba(255,255,255,.95) 0%, rgba(255,244,200,.45) 34%, transparent 70%); animation-delay:.1s; }
+.c29-flash i:nth-child(2){ right:5%; top:52%; width:44%; height:44%; background:radial-gradient(circle, rgba(255,255,255,.9) 0%, rgba(190,225,255,.4) 34%, transparent 70%); animation-delay:.72s; }
+.c29-flash i:nth-child(3){ left:30%; top:70%; width:54%; height:36%; background:radial-gradient(circle, rgba(255,255,255,.85) 0%, rgba(255,236,180,.38) 34%, transparent 70%); animation-delay:1.08s; }
+.c29-flash.soft i{ animation-duration:2.3s; }
+.c29-confetti{ transform-box:fill-box; animation-name:c29ConfFall; animation-timing-function:linear; animation-iteration-count:infinite; animation-fill-mode:both; }
+@keyframes c29ConfFall{ 0%{ transform:translate(0,-60px) rotate(0deg); opacity:0; } 8%{ opacity:1; } 100%{ transform:translate(var(--dx,12px), 680px) rotate(var(--rot,320deg)); opacity:.9; } }
+@keyframes c29FigIn{ from{ opacity:0; transform:translateY(26px) scale(.955); } to{ opacity:1; transform:translateY(0) scale(1); } }
+@keyframes c29Ken{ from{ transform:scale(1); } to{ transform:scale(1.088); } }
+@keyframes c29Breath{ from{ transform:scale(1); } to{ transform:scale(1.018); } }
+@keyframes c29Glow{ from{ opacity:.5; } to{ opacity:1; } }
+@keyframes c29Wave{ from{ transform:scaleY(.26); } to{ transform:scaleY(1); } }
+@keyframes c29Flash{ 0%,70%,100%{ opacity:0; transform:scale(.55); } 77%{ opacity:1; transform:scale(1); } 87%{ opacity:.12; transform:scale(1.16); } }
+@media (max-height:720px){
+  .c29-inaug-couple .c29-fig.c29-pres{ width:46%; }
+  .c29-inaug-couple .c29-fig.c29-spouse{ width:37%; }
+  .c29-press-fig{ bottom:22.5%; }
+  .c29-press-fig .c29-fig{ width:51%; }
+}
 
 /* v28 — v15 립싱크·음파 배지가 프레임 밖으로 나가 잘리던 것 수정: 프레임 안쪽 우하단 코너에 고정 */
 .vn-actor .talk-mouth{ right:4px; bottom:6px; width:70px; height:25px; padding:3px 6px; }
@@ -3448,6 +3493,7 @@ body[data-view="story"] .vn-stage:not(.choosing) .vn-actor.is-speaking:not([data
 @media (prefers-reduced-motion: reduce){
   .vn-emo.pop .ve-mark, .vn-stage.emo-anger .vn-emo-vig, .vn-stage.emo-solemn .vn-emo-lines{ animation:none !important; }
   .cut-overlay{ transition:none; }
+  .c29-fig, .c29-frame, .c29-frame::after, .c29-frame svg.spr, .c29-wave i, .c29-flash i, .c29-confetti{ animation:none !important; }
   body[data-view="story"] .vn-stage:not(.choosing) .vn-actor .vn-photo{ transition:none; }
 }
 
@@ -4001,8 +4047,8 @@ body[data-view="story"] .vn-stage:not(.choosing) .vn-actor.is-speaking:not([data
           <div class="cer-rigged-ticker" id="cerRiggedTicker" hidden>한빛일보 단독 · 개표 집계 조작 의심 정황… 선관위 “확인 중”</div>
           <div class="cer-petals" id="cerPetals" aria-hidden="true"></div>
           <div class="cer-flash" id="cerFlash" aria-hidden="true"></div>
-          <!-- v28 — 실제 AI 취임식 컷신 다시보기 (무대 우상단 · 44px 터치) -->
-          <button id="inaugCutBtn" class="cut-replay cer-cut-replay" type="button" aria-label="취임식 AI 컷신 다시보기">🎬 컷신</button>
+          <!-- v29 — 내 얼굴로 움직이는 취임식 컷신 다시보기 (무대 우상단 · 44px 터치) -->
+          <button id="inaugCutBtn" class="cut-replay cer-cut-replay" type="button" aria-label="취임식 컷신 다시보기">🎬 컷신</button>
         </div>
 
         <div class="cer-ui" id="cerUi">
@@ -4398,7 +4444,7 @@ body[data-view="story"] .vn-stage:not(.choosing) .vn-actor.is-speaking:not([data
             <div class="vn-title-row">
               <div class="vn-scene-title" id="sceneTitle"></div>
               <button id="historyBtn" class="vn-hist-btn" type="button" aria-label="임기 여론·경제 추이 보기" title="임기 여론·경제 추이">📈 추이</button>
-              <button id="cutReplayBtn" class="vn-hist-btn vn-cut-btn" type="button" hidden aria-label="AI 컷신 다시보기" title="AI 컷신 다시보기">🎬 컷신</button>
+              <button id="cutReplayBtn" class="vn-hist-btn vn-cut-btn" type="button" hidden aria-label="컷신 다시보기" title="컷신 다시보기">🎬 컷신</button>
             </div>
             <div class="delta-row" id="deltaRow" hidden></div>
             <!-- v15 — 대화창(내 한마디·상대 대사)을 선택지 위에 두어 절대 가리지 않는다: 제목 → 대화창 → 4지선다 -->
@@ -4473,7 +4519,7 @@ body[data-view="story"] .vn-stage:not(.choosing) .vn-actor.is-speaking:not([data
           <span class="imp-chip" id="impChip">한빛일보 호외</span>
           <span class="imp-top-r">
             <span class="imp-dots" id="impDots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span>
-            <button id="impCutBtn" class="cut-replay imp-cut-replay" type="button" hidden aria-label="법정 AI 컷신 다시보기">🎬 컷신</button>
+            <button id="impCutBtn" class="cut-replay imp-cut-replay" type="button" hidden aria-label="법정 컷신 다시보기">🎬 컷신</button>
           </span>
         </div>
         <div class="imp-ticker" aria-hidden="true"><i id="impTickerText">한빛일보 호외 · 대규모 집회 ·</i></div>
@@ -4760,16 +4806,19 @@ body[data-view="story"] .vn-stage:not(.choosing) .vn-actor.is-speaking:not([data
     </div>
   </div>
 
-  <!-- ============ v28 — 실제 AI 말하기·모션 컷신 4편 (video/clip_*.mp4 · 무음 자동재생 · 건너뛰기 · 실패 시 즉시 폴백) ============ -->
+  <!-- ============ v29 — 내 얼굴로 움직이는 모션 컷신 (취임식·기자회견 = 동적 레이어 무대 · 법정·난동 = AI animated WebP)
+       (무음 4초 자동 종료 · 건너뛰기 44px · 세션당 자동 1회 · 다시보기 · 실패 시 즉시 폴백) ============ -->
   <div id="cutOverlay" class="cut-overlay" role="dialog" aria-modal="true" aria-labelledby="cutTitle" hidden>
     <div class="cut-inner" id="cutInner" data-clip="">
       <div class="cut-top">
-        <span class="cut-kicker" id="cutKicker">🎬 AI 컷신</span>
+        <span class="cut-kicker" id="cutKicker">🎬 컷신</span>
         <button id="cutSkip" class="cut-skip" type="button" aria-label="컷신 건너뛰기">건너뛰기 ✕</button>
       </div>
       <div class="cut-screen" id="cutScreen">
-        <!-- v28 — 스토어가 .mp4를 거부(format)해 실제 배포는 animated WebP 로 재생한다 (스토어 허용 확장자: gif jpg png webp …) -->
+        <!-- v28 — AI 컷신(court·riot)은 animated WebP 로 재생한다 (스토어 허용 확장자: gif jpg png webp …) -->
         <img id="cutImg" class="cut-video" alt="AI 컷신" draggable="false">
+        <!-- v29 — 취임식(inaug)·기자회견(press)은 현재 고른 대통령·배우자 얼굴로 즉석에서 그리는 동적 레이어 무대 -->
+        <div id="cutStage" class="cut-stage" hidden aria-hidden="true"></div>
         <div class="cut-fallback" id="cutFallback" hidden aria-hidden="true"><span>🎬</span><b>컷신을 재생할 수 없어 장면으로 이어갑니다</b></div>
         <span class="cut-badge" id="cutBadge">4초 · AI 모션</span>
         <div class="cut-bar" aria-hidden="true"><i id="cutBar"></i></div>
@@ -6573,7 +6622,7 @@ window.PRESIDENT_DATA = (function () {
     var inNews = vn.phase === "news";
     return {
       v: 2,
-      ver: 28,
+      ver: 29,
       phase: state.runPhase || "party",
       nick: state.nick,
       avatar: state.avatar,
@@ -15317,10 +15366,10 @@ window.PRESIDENT_DATA = (function () {
        스토어 허용 형식인 animated WebP(360px · 10fps · 4초 · 무음)로 재인코딩해 배포한다.
      · <img src="video/clip_*.webp"> 자동 재생 → 4초 경과 시 자동 종료 · 건너뛰기 · 실패 시 즉시 폴백 */
   var V28_CLIPS = {
-    inaug: { src: "video/clip_inaug.webp", kicker: "🎬 AI 컷신 · 제21대 대통령 취임식", title: "취임식 — 오른손을 높이 들고, 꽃가루가 쏟아지다", sub: "수만 인파의 환호와 폭죽 속에서 대통령이 취임의 첫 인사를 건넨다.", dur: 4 },
-    press: { src: "video/clip_press.webp", kicker: "🎬 AI 컷신 · 정부 언론 브리핑룸", title: "대통령, 마이크 앞에 서다", sub: "카메라 플래시 세례 속, 진지한 목소리로 첫 발언이 시작된다.", dur: 4 },
-    court: { src: "video/clip_court.webp", kicker: "🎬 AI 컷신 · 한빛 대법정", title: "법봉이 내려친다 — 최종 선고", sub: "엄숙한 법대 위, 판사의 한마디가 임기의 방향을 가른다.", dur: 4 },
-    riot: { src: "video/clip_riot.webp", kicker: "🎬 AI 컷신 · 청사 광장 위기 상황", title: "경광등이 켜진 밤, 긴급 보고", sub: "빗속의 청사 광장 — 비서실장이 무전을 잡고 다급하게 보고한다.", dur: 4 }
+    inaug: { media: "dynamic", dur: 4 },
+    press: { media: "dynamic", dur: 4 },
+    court: { media: "ai", src: "video/clip_court.webp", kicker: "🎬 AI 컷신 · 한빛 대법정", title: "법봉이 내려친다 — 최종 선고", sub: "엄숙한 법대 위, 판사의 한마디가 임기의 방향을 가른다.", dur: 4 },
+    riot: { media: "ai", src: "video/clip_riot.webp", kicker: "🎬 AI 컷신 · 청사 광장 위기 상황", title: "경광등이 켜진 밤, 긴급 보고", sub: "빗속의 청사 광장 — 비서실장이 무전을 잡고 다급하게 보고한다.", dur: 4 }
   };
   var v28Cut = { open: false, key: "", shown: {}, endTimer: 0, barTimer: 0, closeTimer: 0, t0: 0 };
 
@@ -15333,31 +15382,380 @@ window.PRESIDENT_DATA = (function () {
     bar.style.width = (p * 100).toFixed(1) + "%";
     if (v28Cut.open) v28Cut.barTimer = setTimeout(v28CutBarTick, 90);
   }
+
+  /* v29 — 컷신 문구: inaug·press 는 지금 고른 이름·배우자로 매번 새로 만든다 */
+  function v29CutCopy(key) {
+    var nick = state.nick || "대통령";
+    if (key === "inaug") {
+      var sp = currentSpouse();
+      return {
+        kicker: "🎬 내 캐릭터 모션 · 제21대 대통령 취임식",
+        title: "취임식 — " + nick + " 대통령 · " + sp.name + " 첫 인사",
+        sub: sp.roleShort + " " + sp.name + "와 나란히 선 " + nick + " 대통령 — 폭죽과 꽃가루, 환호 속에 첫 인사를 건넨다.",
+        badge: "4초 · 내 캐릭터 모션"
+      };
+    }
+    if (key === "press") {
+      return {
+        kicker: "🎬 내 캐릭터 모션 · 정부 언론 브리핑룸",
+        title: nick + " 대통령, 마이크 앞에 서다",
+        sub: "카메라 플래시 세례 속, " + nick + " 대통령의 첫 발언이 시작된다.",
+        badge: "4초 · 내 캐릭터 모션"
+      };
+    }
+    var clip = V28_CLIPS[key] || {};
+    return { kicker: clip.kicker || "🎬 AI 컷신", title: clip.title || "", sub: clip.sub || "", badge: (clip.dur || 4) + "초 · AI 모션" };
+  }
+
+  /* v29 — 취임식(inaug) 동적 무대 배경: 가상 남색·금색 배너 · 폭죽 여러 발 · 꽃가루 · 스포트라이트 스윕 · 다층 환호 인파 */
+  function v29InaugBgSvg() {
+    var seed = 291228;
+    function rnd() { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+    var farCoats = ["#1f2d52", "#2b3f6a", "#33507f", "#3f5583", "#22355f", "#2b4c66", "#33405f"];
+    var coats = ["#22355f", "#2f4a7a", "#3d5a86", "#7a3340", "#8c3b45", "#3b6b55", "#6a5a2e", "#4a4f6e", "#2b6a72", "#5a3a6e", "#1f2d52", "#84512f"];
+    var hairs = ["#16161e", "#2a1e18", "#3a2a20", "#111827", "#4a3524", "#26262e"];
+    var skins = ["#f1c7a0", "#e8b98e", "#d9a77a", "#f4d1b0"];
+    var farSkins = ["#e8b98e", "#d9a77a", "#e0b184"];
+    var flagCols = [["#1d2d55", "#e7c877"], ["#c8322f", "#fff3d6"], ["#1e8f7a", "#ffe08a"], ["#e88a3c", "#fff6dc"], ["#5b3d9a", "#ffd76b"]];
+    var g = "";
+    g += '<defs>' +
+      '<linearGradient id="c29i-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050a1c"/><stop offset=".4" stop-color="#10245a"/><stop offset=".7" stop-color="#27478a"/><stop offset="1" stop-color="#54488a"/></linearGradient>' +
+      '<radialGradient id="c29i-hor" cx=".5" cy=".76" r=".62"><stop offset="0" stop-color="#ffd98a" stop-opacity=".58"/><stop offset=".55" stop-color="#ffb85c" stop-opacity=".18"/><stop offset="1" stop-color="#ffb85c" stop-opacity="0"/></radialGradient>' +
+      '<linearGradient id="c29i-banner" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#182d64"/><stop offset="1" stop-color="#0b1636"/></linearGradient>' +
+      '<linearGradient id="c29i-carpet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b52f3a"/><stop offset="1" stop-color="#651629"/></linearGradient>' +
+      '<linearGradient id="c29i-bld" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3160"/><stop offset="1" stop-color="#0a122c"/></linearGradient>' +
+      '<linearGradient id="c29i-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070d20" stop-opacity="0"/><stop offset="1" stop-color="#070d20" stop-opacity=".9"/></linearGradient>' +
+    '</defs>';
+    g += '<rect x="0" y="0" width="360" height="600" fill="url(#c29i-sky)"/>';
+    g += '<rect x="0" y="160" width="360" height="440" fill="url(#c29i-hor)"/>';
+    var s;
+    for (s = 0; s < 26; s++) g += '<circle cx="' + (rnd() * 360).toFixed(1) + '" cy="' + (rnd() * 170).toFixed(1) + '" r="' + (0.5 + rnd() * 1.1).toFixed(1) + '" fill="#fff3c8" opacity="' + (0.25 + rnd() * 0.5).toFixed(2) + '"/>';
+    /* 스포트라이트 스윕 */
+    g += '<g class="in-beams">' +
+      '<polygon class="in-beam b1" points="0,0 44,0 154,440 28,440" fill="#fff2cf" opacity=".22"/>' +
+      '<polygon class="in-beam b2" points="360,0 316,0 206,440 332,440" fill="#fff2cf" opacity=".22"/>' +
+      '<polygon class="in-beam b3" points="148,0 176,0 248,310 196,310" fill="#ffe7a4" opacity=".16"/>' +
+      '<polygon class="in-beam b4" points="212,0 184,0 112,310 164,310" fill="#ffe7a4" opacity=".16"/>' +
+      '</g>';
+    /* 원경 청사·광장 건물 실루엣 (가상) */
+    g += '<g opacity=".92">' +
+      '<path d="M0 336 V238 h26 v-18 h22 v18 h20 v-36 h28 v36 h16 v-22 h24 v-18 h32 v18 h20 v38 h26 v-26 h22 v26 h26 v-32 h26 v32 h22 v-16 h22 v16 H360 V446 H0 Z" fill="url(#c29i-bld)"/>' +
+      '<g fill="#ffd97a" opacity=".55">';
+    for (s = 0; s < 20; s++) g += '<rect x="' + (10 + s * 18 + rnd() * 3).toFixed(0) + '" y="' + (206 + rnd() * 76).toFixed(0) + '" width="3.4" height="4.8" rx=".6"/>';
+    g += '</g></g>';
+    /* 가상 남색·금색 배너 (실제 국기·문자 없음) */
+    function banner(x, y, w) {
+      var h = Math.round(w * 1.95);
+      return '<g>' +
+        '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="3" fill="url(#c29i-banner)" stroke="#e7c877" stroke-width="1.4"/>' +
+        '<rect x="' + (x + 3) + '" y="' + (y + 4) + '" width="' + (w - 6) + '" height="' + (h - 8) + '" rx="2" fill="none" stroke="#e7c877" stroke-width=".6" opacity=".6"/>' +
+        '<circle cx="' + (x + w / 2) + '" cy="' + Math.round(y + w * 0.62) + '" r="' + Math.round(w * 0.24) + '" fill="none" stroke="#f2d27a" stroke-width="1.6"/>' +
+        '<path d="M' + (x + w / 2) + ' ' + Math.round(y + w * 0.44) + ' l2.6 5.4 6 .8 -4.4 4.2 1.1 6 -5.3-2.8 -5.3 2.8 1.1-6 -4.4-4.2 6-.8z" fill="#f2d27a"/>' +
+        '<path d="M' + (x + w / 2) + ' ' + Math.round(y + w * 1.42) + ' l' + Math.round(-w * 0.3) + ' 12 h' + Math.round(w * 0.6) + ' z" fill="#e7c877" opacity=".82"/>' +
+      '</g>';
+    }
+    g += banner(14, 92, 34) + banner(312, 92, 34);
+    /* 폭죽 여러 발 */
+    function firework(cx, cy, r, col, delay, rays) {
+      var st = '<g class="in-firework c29-fw" style="animation-delay:' + delay + 's;transform-origin:' + cx + 'px ' + cy + 'px">';
+      var n = rays || 14, k, a, x1, y1, x2, y2;
+      for (k = 0; k < n; k++) {
+        a = (Math.PI * 2 * k) / n;
+        x1 = cx + Math.cos(a) * r * 0.26; y1 = cy + Math.sin(a) * r * 0.26;
+        x2 = cx + Math.cos(a) * r; y2 = cy + Math.sin(a) * r;
+        st += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + col + '" stroke-width="1.7" stroke-linecap="round"/>' +
+          '<circle cx="' + x2.toFixed(1) + '" cy="' + y2.toFixed(1) + '" r="2" fill="' + col + '"/>';
+      }
+      st += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r * 0.16).toFixed(1) + '" fill="#fff8dc" opacity=".85"/>';
+      return st + '</g>';
+    }
+    g += firework(64, 76, 34, "#ffd76b", 0) + firework(298, 68, 32, "#ff9fb0", 0.55) +
+         firework(182, 42, 26, "#8fe0ff", 1.1) + firework(118, 140, 22, "#ffe08c", 1.6) +
+         firework(248, 134, 24, "#b7a4ff", 0.3) + firework(180, 108, 18, "#ffffff", 1.9);
+    /* 광장 계단 · 붉은 카펫 */
+    g += '<path d="M0 478 H360 V600 H0 Z" fill="#0c1734"/>' +
+         '<path d="M98 468 H262 L298 600 H62 Z" fill="url(#c29i-carpet)"/>' +
+         '<path d="M98 468 H262" stroke="#f0cf7a" stroke-width="2" opacity=".82"/>' +
+         '<g fill="#e7c877" opacity=".8"><rect x="120" y="500" width="120" height="2.4" rx="1.2"/><rect x="110" y="538" width="140" height="2.4" rx="1.2"/><rect x="100" y="576" width="160" height="2.4" rx="1.2"/></g>';
+    function bodyPath(x, jy, rr, h, coat) {
+      return '<path d="M' + (x - rr * 2.1).toFixed(1) + ' ' + (jy + h).toFixed(1) + ' V' + (jy + rr * 0.7).toFixed(1) +
+        ' Q' + x.toFixed(1) + ' ' + (jy - rr * 1.7).toFixed(1) + ' ' + (x + rr * 2.1).toFixed(1) + ' ' + (jy + rr * 0.7).toFixed(1) +
+        ' V' + (jy + h).toFixed(1) + ' Z" fill="' + coat + '"/>';
+    }
+    /* 원경 인파 3단 — 초상 두 사람 머리 위로 보이는 광장 관중 물결 */
+    g += '<g class="in-crowd-far">';
+    var farRows = [{ y: 300, r: 3.2, step: 5.2, op: .74, h: 20, anim: "r1" }, { y: 314, r: 3.7, step: 5.9, op: .84, h: 26, anim: "r2" }, { y: 331, r: 4.3, step: 6.6, op: .93, h: 32, anim: "r3" }];
+    farRows.forEach(function (row, ri) {
+      g += '<g class="in-crowd-row ' + row.anim + '" opacity="' + row.op + '">';
+      var off = (ri % 2) ? row.step / 2 : 0, x;
+      for (x = -4 + off; x < 364; x += row.step + (rnd() * 0.9 - 0.45)) {
+        var jy = row.y + (rnd() * 2.2 - 1.1), rr = row.r * (0.9 + rnd() * 0.2);
+        var coat = farCoats[Math.floor(rnd() * farCoats.length)], skin = farSkins[Math.floor(rnd() * farSkins.length)], hair = hairs[Math.floor(rnd() * hairs.length)];
+        g += '<circle cx="' + x.toFixed(1) + '" cy="' + jy.toFixed(1) + '" r="' + rr.toFixed(1) + '" fill="' + skin + '"/>' +
+          '<path d="M' + (x - rr).toFixed(1) + ' ' + (jy - rr * 0.25).toFixed(1) + ' a' + rr.toFixed(1) + ' ' + rr.toFixed(1) + ' 0 0 1 ' + (rr * 2).toFixed(1) + ' 0 z" fill="' + hair + '"/>' +
+          bodyPath(x, jy, rr, row.h, coat);
+        if (rnd() < 0.16) g += '<rect x="' + (x - rr * 1.1).toFixed(1) + '" y="' + (jy - rr * 1.5).toFixed(1) + '" width="' + (rr * 2.2).toFixed(1) + '" height="' + (rr * 0.5).toFixed(1) + '" rx="1" fill="' + (rnd() < 0.5 ? "#e7c877" : "#c8322f") + '"/>';
+        if (rnd() < 0.14) g += '<rect class="in-phone" x="' + (x + rr * 0.4).toFixed(1) + '" y="' + (jy - rr * 2.2).toFixed(1) + '" width="2" height="3.2" rx=".8" fill="#fff2b8" style="animation-delay:' + (rnd() * 1.6).toFixed(2) + 's"/>';
+      }
+      g += '</g>';
+    });
+    g += '</g>';
+    /* 환호 인파 — 초상 위쪽 보이는 띠(손·깃발·휴대폰 불빛) + 좌우 측면 */
+    g += '<g class="in-crowd-mid">';
+    [{ y: 352, r: 5.6, step: 11.5, h: 38, anim: "r4", band: true }, { y: 472, r: 6.4, step: 11, h: 50, anim: "r2" }, { y: 502, r: 7.6, step: 13, h: 62, anim: "r4" }].forEach(function (row, ri) {
+      g += '<g class="in-crowd-row ' + row.anim + '">';
+      var off = (ri % 2) ? row.step / 2 : 0, x;
+      for (x = -4 + off; x < 366; x += row.step + (rnd() * 1.2 - 0.6)) {
+        if (!row.band && x > 40 && x < 320) continue;   /* 좌우 측면만 — 가운데는 대통령 부부 프레임 자리 */
+        var jy = row.y + (rnd() * 3 - 1.5), rr = row.r * (0.9 + rnd() * 0.22);
+        var coat = coats[Math.floor(rnd() * coats.length)], skin = skins[Math.floor(rnd() * skins.length)], hair = hairs[Math.floor(rnd() * hairs.length)];
+        g += '<circle cx="' + x.toFixed(1) + '" cy="' + jy.toFixed(1) + '" r="' + rr.toFixed(1) + '" fill="' + skin + '"/>' +
+          '<path d="M' + (x - rr).toFixed(1) + ' ' + (jy - rr * 0.2).toFixed(1) + ' a' + rr.toFixed(1) + ' ' + rr.toFixed(1) + ' 0 0 1 ' + (rr * 2).toFixed(1) + ' 0 z" fill="' + hair + '"/>' +
+          bodyPath(x, jy, rr, row.h, coat);
+        var roll = rnd();
+        if (roll < 0.44) {
+          var dir = x < 180 ? 1 : -1;
+          var hx = x + dir * rr * 1.9, hy = jy - rr * 1.6 - rnd() * 6;
+          g += '<g class="in-hand" style="animation-delay:-' + (rnd() * 0.9).toFixed(2) + 's">' +
+            '<path d="M' + x.toFixed(1) + ' ' + (jy + rr * 1.2).toFixed(1) + ' L' + hx.toFixed(1) + ' ' + hy.toFixed(1) + '" stroke="' + coat + '" stroke-width="' + (rr * 0.95).toFixed(1) + '" stroke-linecap="round" fill="none"/>' +
+            '<circle cx="' + hx.toFixed(1) + '" cy="' + (hy - rr * 0.3).toFixed(1) + '" r="' + (rr * 0.62).toFixed(1) + '" fill="' + skin + '"/></g>';
+        } else if (roll < 0.68) {
+          var fc = flagCols[Math.floor(rnd() * flagCols.length)];
+          var fx = x + (x < 180 ? 1 : -1) * rr * 1.5, fy = jy - rr * 2.4 - rnd() * 5;
+          g += '<g class="in-flaglet" style="animation-delay:-' + (rnd() * 1.2).toFixed(2) + 's;transform-origin:' + fx.toFixed(1) + 'px ' + (fy + 20).toFixed(1) + 'px">' +
+            '<rect x="' + fx.toFixed(1) + '" y="' + (fy + 6).toFixed(1) + '" width="1.4" height="20" fill="#f3e6c4"/>' +
+            '<path d="M' + fx.toFixed(1) + ' ' + fy.toFixed(1) + ' l13 3.2 -13 4.2 z" fill="' + fc[0] + '"/>' +
+            '<circle cx="' + (fx + 5).toFixed(1) + '" cy="' + (fy + 4.2).toFixed(1) + '" r="1.4" fill="' + fc[1] + '"/></g>';
+        } else if (roll < 0.84) {
+          g += '<rect class="in-phone" x="' + (x + rr * 0.5).toFixed(1) + '" y="' + (jy - rr * 2.4).toFixed(1) + '" width="2.8" height="4.4" rx="1" fill="#fff4c0" style="animation-delay:' + (rnd() * 1.6).toFixed(2) + 's"/>';
+        }
+      }
+      g += '</g>';
+    });
+    g += '</g>';
+    /* 근경 인파 — 좌우 하단 모서리 */
+    g += '<g class="in-crowd-near">';
+    [[14, 548, 10], [42, 566, 11], [318, 550, 10], [344, 568, 11]].forEach(function (p, pi) {
+      var x = p[0], y = p[1], rr = p[2], coat = coats[(pi * 3 + 2) % coats.length], skin = skins[pi % skins.length], hair = hairs[(pi + 1) % hairs.length];
+      g += '<g class="in-crowd-row r' + ((pi % 4) + 1) + '">' +
+        '<circle cx="' + x + '" cy="' + (y - 2) + '" r="' + rr + '" fill="' + skin + '"/>' +
+        '<path d="M' + (x - rr) + ' ' + (y - 4) + ' a' + rr + ' ' + rr + ' 0 0 1 ' + (rr * 2) + ' 0 z" fill="' + hair + '"/>' +
+        '<path d="M' + (x - rr * 2.4) + ' 600 v-34 c0-16 11-30 24-30 s24 14 24 30 v34 z" fill="' + coat + '"/>';
+      if (pi % 2 === 0) {
+        var hx2 = x + rr * 2.1, hy2 = y - rr * 3.2;
+        g += '<g class="in-hand" style="animation-delay:-' + (0.2 * pi).toFixed(2) + 's">' +
+          '<path d="M' + (x + rr * 1.2) + ' ' + (y + rr * 1.2) + ' L' + hx2 + ' ' + hy2 + '" stroke="' + coat + '" stroke-width="' + (rr * 0.95) + '" stroke-linecap="round"/>' +
+          '<circle cx="' + hx2 + '" cy="' + (hy2 - 4) + '" r="' + (rr * 0.62) + '" fill="' + skin + '"/></g>';
+      } else {
+        var fcol = flagCols[pi % flagCols.length];
+        g += '<g class="in-flaglet" style="transform-origin:' + (x - rr * 2) + 'px ' + (y - rr * 2) + 'px;animation-delay:-' + (0.3 * pi).toFixed(2) + 's">' +
+          '<rect x="' + (x - rr * 2.1) + '" y="' + (y - rr * 5) + '" width="1.8" height="26" fill="#f3e6c4"/>' +
+          '<path d="M' + (x - rr * 2.1) + ' ' + (y - rr * 5) + ' l17 4.4 -17 5.4 z" fill="' + fcol[0] + '"/>' +
+          '<circle cx="' + (x - rr * 2.1 + 6.5) + '" cy="' + (y - rr * 5 + 5.4) + '" r="1.8" fill="' + fcol[1] + '"/></g>';
+      }
+      g += '</g>';
+    });
+    g += '</g>';
+    /* 기자단 카메라 플래시 (근경 좌우) */
+    g += '<g class="in-press">';
+    [[26, 524, 0], [62, 540, .7], [300, 526, .35], [336, 544, 1.1], [46, 462, .9], [318, 466, .55]].forEach(function (p) {
+      g += '<g class="in-flash" style="animation-delay:' + p[2] + 's;transform-origin:' + p[0] + 'px ' + p[1] + 'px">' +
+        '<path d="M' + p[0] + ' ' + (p[1] - 10) + ' l2.4 7.6 7.6 2.4 -7.6 2.4 -2.4 7.6 -2.4-7.6 -7.6-2.4 7.6-2.4z" fill="#ffffff"/>' +
+        '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="8" fill="#fff8dc" opacity=".42"/></g>';
+    });
+    g += '</g>';
+    /* 꽃가루 · 리본 (상공에서 흩날림) */
+    var confCols = ["#f6d878", "#e7c877", "#ff9fb0", "#8fe0ff", "#ffffff", "#9ce5a8", "#ff8a5c"];
+    g += '<g class="c29-confetti-layer">';
+    for (var ci = 0; ci < 46; ci++) {
+      var cx2 = (rnd() * 360).toFixed(1), cy2 = (rnd() * 120 - 60).toFixed(1);
+      var ccol = confCols[Math.floor(rnd() * confCols.length)];
+      var cdx = (rnd() * 44 - 22).toFixed(0), crot = (rnd() * 720 - 240).toFixed(0);
+      var cdur = (2.6 + rnd() * 2.2).toFixed(2), cdel = (-rnd() * 4.5).toFixed(2);
+      var cw = (3 + rnd() * 3.8).toFixed(1), chh = (4 + rnd() * 4.6).toFixed(1);
+      if (ci % 4 === 0) g += '<rect class="c29-confetti" x="' + cx2 + '" y="' + cy2 + '" width="' + cw + '" height="' + chh + '" rx=".6" fill="' + ccol + '" style="--dx:' + cdx + 'px;--rot:' + crot + 'deg;animation-duration:' + cdur + 's;animation-delay:' + cdel + 's"/>';
+      else g += '<ellipse class="c29-confetti" cx="' + cx2 + '" cy="' + cy2 + '" rx="' + (cw * 0.9).toFixed(1) + '" ry="' + (chh * 0.75).toFixed(1) + '" fill="' + ccol + '" style="--dx:' + cdx + 'px;--rot:' + crot + 'deg;animation-duration:' + cdur + 's;animation-delay:' + cdel + 's"/>';
+    }
+    g += '</g>';
+    g += '<rect x="0" y="520" width="360" height="80" fill="url(#c29i-fade)"/>';
+    return '<svg class="c29-bg" viewBox="0 0 360 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + g + '</svg>';
+  }
+
+  /* v29 — 기자회견(press) 동적 무대 배경: 묵직한 네이비 브리핑룸 · 가상 황금 문양 엠블럼 · 취재진 실루엣 */
+  function v29PressBgSvg() {
+    var g = "";
+    g += '<defs>' +
+      '<linearGradient id="c29p-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#060c1e"/><stop offset=".5" stop-color="#0e1c40"/><stop offset="1" stop-color="#0a132e"/></linearGradient>' +
+      '<radialGradient id="c29p-spot" cx=".5" cy=".15" r=".75"><stop offset="0" stop-color="#9dc0ff" stop-opacity=".34"/><stop offset=".45" stop-color="#4f76c8" stop-opacity=".16"/><stop offset="1" stop-color="#4f76c8" stop-opacity="0"/></radialGradient>' +
+      '<linearGradient id="c29p-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".55" stop-color="#e2b453"/><stop offset="1" stop-color="#a97a22"/></linearGradient>' +
+      '<linearGradient id="c29p-drape" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a3270"/><stop offset="1" stop-color="#0a1738"/></linearGradient>' +
+      '<linearGradient id="c29p-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2c2a"/><stop offset="1" stop-color="#17111a"/></linearGradient>' +
+      '<linearGradient id="c29p-floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1734"/><stop offset="1" stop-color="#050916"/></linearGradient>' +
+    '</defs>';
+    g += '<rect x="0" y="0" width="360" height="600" fill="url(#c29p-wall)"/>';
+    g += '<rect x="0" y="0" width="360" height="520" fill="url(#c29p-spot)"/>';
+    /* 벽 패널 세로 리브 */
+    g += '<g stroke="#27417c" stroke-width="1" opacity=".55">';
+    var i;
+    for (i = 30; i < 360; i += 30) g += '<line x1="' + i + '" y1="0" x2="' + i + '" y2="470"/>';
+    g += '</g>';
+    g += '<g fill="#0a1430" opacity=".55"><rect x="0" y="0" width="18" height="470"/><rect x="342" y="0" width="18" height="470"/></g>';
+    /* 좌우 커튼 (묵직한 네이비) */
+    g += '<path d="M0 0 H58 C40 110 44 300 22 470 H0 Z" fill="url(#c29p-drape)"/>' +
+         '<path d="M360 0 H302 C320 110 316 300 338 470 H360 Z" fill="url(#c29p-drape)"/>' +
+         '<g stroke="#33539c" stroke-width="1" opacity=".5" fill="none">' +
+         '<path d="M18 0 C14 150 10 320 8 470"/><path d="M36 0 C30 150 28 320 20 470"/>' +
+         '<path d="M342 0 C346 150 350 320 352 470"/><path d="M324 0 C330 150 332 320 340 470"/></g>';
+    /* 가상 황금 문양 엠블럼 (추상 날개 + 방패 + 별 — 실제 휘장/국기 아님) */
+    g += '<g transform="translate(180 92)">' +
+      '<circle r="62" fill="#0a1534" stroke="#e2b453" stroke-width="1.6" opacity=".95"/>' +
+      '<circle r="54" fill="none" stroke="#f2d27a" stroke-width=".8" opacity=".6"/>' +
+      '<g fill="url(#c29p-gold)">' +
+      '<path d="M0 -46 L10 -20 L36 -30 L22 -6 L46 6 L18 12 L26 32 L4 20 L0 34 L-4 20 L-26 32 L-18 12 L-46 6 L-22 -6 L-36 -30 L-10 -20 Z" opacity=".92"/>' +
+      '<path d="M-56 -8 L-22 -2 L-30 16 L-52 10 Z" opacity=".85"/><path d="M56 -8 L22 -2 L30 16 L52 10 Z" opacity=".85"/>' +
+      '</g>' +
+      '<path d="M0 -22 L7 -8 L22 -6 L11 4 L14 19 L0 11 L-14 19 L-11 4 L-22 -6 L-7 -8 Z" fill="#0e1c40" stroke="#ffe9a8" stroke-width="1.4"/>' +
+      '<circle r="4.2" fill="#ffe9a8"/>' +
+    '</g>';
+    /* 하단 벽 우드 패널 */
+    g += '<rect x="0" y="380" width="360" height="120" fill="url(#c29p-wood)" opacity=".72"/>' +
+         '<rect x="0" y="378" width="360" height="4" fill="#e2b453" opacity=".55"/>';
+    /* 바닥 */
+    g += '<rect x="0" y="486" width="360" height="114" fill="url(#c29p-floor)"/>' +
+         '<ellipse cx="180" cy="540" rx="150" ry="36" fill="#2a4a8c" opacity=".22"/>';
+    /* 취재진 실루엣 (원경) */
+    g += '<g fill="#050b1c">';
+    [[36, 508, 13], [74, 520, 12], [292, 516, 12], [328, 506, 13]].forEach(function (p) {
+      var x = p[0], y = p[1], rr = p[2];
+      g += '<circle cx="' + x + '" cy="' + y + '" r="' + rr + '"/>' +
+        '<path d="M' + (x - rr * 2.3) + ' 560 v-24 c0-18 10-32 23-32 s23 14 23 32 v24 z"/>';
+    });
+    g += '</g>';
+    g += '<g fill="#0a1228" stroke="#3a5596" stroke-width="1">' +
+         '<rect x="24" y="482" width="34" height="22" rx="4"/><circle cx="58" cy="493" r="8" fill="#1b2a52" stroke="#5f7dc0"/>' +
+         '<rect x="300" y="480" width="34" height="22" rx="4"/><circle cx="300" cy="491" r="8" fill="#1b2a52" stroke="#5f7dc0"/>' +
+         '</g>';
+    /* 네이비 무대 조명 반사 */
+    g += '<g fill="#8fb4ff" opacity=".16"><ellipse cx="60" cy="16" rx="44" ry="10"/><ellipse cx="300" cy="16" rx="44" ry="10"/></g>';
+    return '<svg class="c29-bg" viewBox="0 0 360 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + g + '</svg>';
+  }
+
+  /* v29 — 기자회견 전경: 단상·마이크 3개·전경 취재진 실루엣 + 카메라 플래시 (프레임/얼굴 아래쪽만 가린다) */
+  function v29PressFgSvg() {
+    var g = "";
+    g += '<defs>' +
+      '<linearGradient id="c29pf-pod" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3a68"/><stop offset=".25" stop-color="#16224a"/><stop offset="1" stop-color="#0a1128"/></linearGradient>' +
+      '<linearGradient id="c29pf-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#b98a2e"/></linearGradient>' +
+    '</defs>';
+    /* 단상 (앞면) */
+    g += '<path d="M96 512 H264 L278 600 H82 Z" fill="url(#c29pf-pod)" stroke="#e2b453" stroke-width="1.6"/>' +
+         '<rect x="96" y="512" width="168" height="7" rx="3" fill="url(#c29pf-gold)"/>' +
+         '<g transform="translate(180 560) scale(.56)"><circle r="26" fill="none" stroke="#e2b453" stroke-width="2.2"/>' +
+         '<path d="M0 -16 L5 -6 L16 -4 L8 3 L10 14 L0 8 L-10 14 L-8 3 L-16 -4 L-5 -6 Z" fill="#e7c877"/></g>';
+    /* 마이크 3개 (짧게 — 이름표 아래쪽부터 단상 위로만 솟는다) */
+    g += '<g stroke="#c9d6ee" stroke-width="2.6" fill="none" stroke-linecap="round">' +
+         '<path d="M164 512 L158 486"/><path d="M180 512 L180 480"/><path d="M196 512 L202 486"/></g>' +
+         '<g fill="#151821" stroke="#6b7ca6" stroke-width="1.2"><ellipse cx="158" cy="480" rx="6" ry="8.4" transform="rotate(-14 158 480)"/><ellipse cx="180" cy="474" rx="6" ry="8.4"/><ellipse cx="202" cy="480" rx="6" ry="8.4" transform="rotate(14 202 480)"/></g>' +
+         '<g fill="#e7c877"><circle cx="158" cy="477" r="1.8"/><circle cx="180" cy="471" r="1.8"/><circle cx="202" cy="477" r="1.8"/></g>';
+    /* 전경 취재진 실루엣 (좌우 하단) + 카메라 */
+    g += '<g fill="#040915">' +
+         '<path d="M0 600 V556 c0-24 18-42 44-42 s44 18 44 42 v44 z"/><circle cx="44" cy="506" r="22"/>' +
+         '<path d="M360 600 V558 c0-24-18-42-44-42 s-44 18-44 42 v42 z"/><circle cx="316" cy="508" r="22"/>' +
+         '</g>' +
+         '<g fill="#0b1226" stroke="#405a9c" stroke-width="1.2"><rect x="14" y="486" width="42" height="26" rx="5"/><circle cx="56" cy="499" r="10" fill="#17264e" stroke="#6f8dcc"/>' +
+         '<rect x="304" y="488" width="42" height="26" rx="5"/><circle cx="304" cy="501" r="10" fill="#17264e" stroke="#6f8dcc"/></g>';
+    /* 카메라 플래시 섬광 (전경) */
+    g += '<g class="in-press">';
+    [[56, 478, 0], [304, 480, .45], [108, 492, .8], [252, 492, 1.15]].forEach(function (p) {
+      g += '<g class="in-flash" style="animation-delay:' + p[2] + 's;transform-origin:' + p[0] + 'px ' + p[1] + 'px">' +
+        '<path d="M' + p[0] + ' ' + (p[1] - 12) + ' l2.8 8.8 8.8 2.8 -8.8 2.8 -2.8 8.8 -2.8-8.8 -8.8-2.8 8.8-2.8z" fill="#ffffff"/>' +
+        '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="10" fill="#fff8dc" opacity=".5"/></g>';
+    });
+    g += '</g>';
+    return '<svg class="c29-fg" viewBox="0 0 360 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + g + '</svg>';
+  }
+
+  /* v29 — 동적 무대에 현재 대통령·배우자 스프라이트를 setSprite()로 배치 (얼굴 100% 일치) */
+  function v29RenderCutStage(key) {
+    var stage = $("cutStage");
+    if (!stage) return false;
+    var av = currentFace(), sp = currentSpouse();
+    var nick = state.nick || "대통령";
+    if (key === "inaug") {
+      if (!spriteMeta(av.img) || !spriteMeta(sp.img)) return false;
+      stage.innerHTML = v29InaugBgSvg() +
+        '<div class="c29-figures c29-inaug-couple">' +
+          '<div class="c29-fig c29-pres">' +
+            '<div class="c29-frame"><svg id="cutInaugPres" class="spr c29-spr" viewBox="0 0 320 400" preserveAspectRatio="xMidYMin slice" role="img" aria-label=""><image href="portraits/sheet_pres_m.jpg" x="0" y="0" width="1600" height="1200"/></svg>' +
+              '<span class="c29-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>' +
+            '<div class="c29-name"><b>' + escHtml(nick) + '</b> 대통령</div>' +
+          '</div>' +
+          '<div class="c29-fig c29-spouse">' +
+            '<div class="c29-frame"><svg id="cutInaugSpouse" class="spr c29-spr" viewBox="0 0 320 400" preserveAspectRatio="xMidYMin slice" role="img" aria-label=""><image href="portraits/sheet_spouse_f.jpg" x="0" y="0" width="1600" height="1200"/></svg></div>' +
+            '<div class="c29-name"><b>' + escHtml(sp.roleShort) + '</b> ' + escHtml(sp.name) + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="c29-flash soft" aria-hidden="true"><i></i><i></i><i></i></div>';
+      setSprite($("cutInaugPres"), av.img, nick + " 대통령");
+      setSprite($("cutInaugSpouse"), sp.img, sp.roleShort + " " + sp.name);
+      return true;
+    }
+    if (key === "press") {
+      if (!spriteMeta(av.img)) return false;
+      stage.innerHTML = v29PressBgSvg() + v29PressFgSvg() +
+        '<div class="c29-figures c29-press-fig">' +
+          '<div class="c29-fig c29-solo">' +
+            '<div class="c29-frame"><svg id="cutPressPres" class="spr c29-spr" viewBox="0 0 320 400" preserveAspectRatio="xMidYMin slice" role="img" aria-label=""><image href="portraits/sheet_pres_m.jpg" x="0" y="0" width="1600" height="1200"/></svg>' +
+              '<span class="c29-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>' +
+            '<div class="c29-name"><b>' + escHtml(nick) + '</b> 대통령</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="c29-flash" aria-hidden="true"><i></i><i></i><i></i></div>';
+      setSprite($("cutPressPres"), av.img, nick + " 대통령");
+      return true;
+    }
+    return false;
+  }
+
   function v28CutPlay(key) {
-    var clip = V28_CLIPS[key], ov = $("cutOverlay"), img = $("cutImg"), inner = $("cutInner");
-    if (!clip || !ov || !img || !inner) return false;
+    var clip = V28_CLIPS[key], ov = $("cutOverlay"), img = $("cutImg"), inner = $("cutInner"), stage = $("cutStage");
+    if (!clip || !ov || !img || !inner || !stage) return false;
+    var copy = v29CutCopy(key);
+    var isDyn = clip.media === "dynamic";
     v28Cut.key = key; v28Cut.shown[key] = true;
     inner.setAttribute("data-clip", key);
-    $("cutKicker").textContent = clip.kicker;
-    $("cutTitle").textContent = clip.title;
-    $("cutSub").textContent = clip.sub;
-    $("cutBadge").textContent = clip.dur + "초 · AI 모션";
+    $("cutKicker").textContent = copy.kicker;
+    $("cutTitle").textContent = copy.title;
+    $("cutSub").textContent = copy.sub;
+    $("cutBadge").textContent = copy.badge;
     $("cutBar").style.width = "0%";
     $("cutFallback").hidden = true;
-    img.hidden = false;
-    img.style.visibility = "hidden";   /* 로드 완료 전 빈 이미지 깜빡임 방지 */
-    img.setAttribute("src", "");
     if (v28Cut.endTimer) { clearTimeout(v28Cut.endTimer); v28Cut.endTimer = 0; }
     if (v28Cut.barTimer) { clearTimeout(v28Cut.barTimer); v28Cut.barTimer = 0; }
     if (v28Cut.closeTimer) { clearTimeout(v28Cut.closeTimer); v28Cut.closeTimer = 0; }
+    var okStage = true;
+    if (isDyn) {
+      okStage = v29RenderCutStage(key);
+      if (!okStage) { stage.hidden = true; stage.innerHTML = ""; }
+      img.hidden = true; img.style.visibility = "hidden"; img.setAttribute("src", "");
+      stage.hidden = !okStage;
+    } else {
+      stage.hidden = true; stage.innerHTML = "";
+      img.hidden = false;
+      img.style.visibility = "hidden";   /* 로드 완료 전 빈 이미지 깜빡임 방지 */
+      img.setAttribute("src", "");
+    }
     ov.hidden = false;
     ov.classList.remove("show"); void ov.offsetWidth; ov.classList.add("show");
     v28Cut.open = true;
     document.body.classList.add("cut-open");
     try { if ($("cutSkip")) $("cutSkip").focus({ preventScroll: true }); } catch (e3) {}
-    /* src=""로 비운 뒤 다시 넣어야 animated WebP가 첫 프레임부터 다시 시작한다 */
-    void img.offsetWidth;
-    img.setAttribute("src", clip.src);
+    if (isDyn && !okStage) { v28CutFallback(); return true; }
+    if (!isDyn) {
+      /* src=""로 비운 뒤 다시 넣어야 animated WebP가 첫 프레임부터 다시 시작한다 */
+      void img.offsetWidth;
+      img.setAttribute("src", clip.src);
+    }
     v28Cut.t0 = Date.now();
     v28Cut.barTimer = setTimeout(v28CutBarTick, 90);
     v28Cut.endTimer = setTimeout(function () { if (v28Cut.open && v28Cut.key === key) v28CutClose(); }, clip.dur * 1000 + 150);
@@ -15365,12 +15763,13 @@ window.PRESIDENT_DATA = (function () {
   }
   function v28CutClose() {
     if (!v28Cut.open) return;
-    var ov = $("cutOverlay"), img = $("cutImg");
+    var ov = $("cutOverlay"), img = $("cutImg"), stage = $("cutStage");
     v28Cut.open = false;
     if (v28Cut.endTimer) { clearTimeout(v28Cut.endTimer); v28Cut.endTimer = 0; }
     if (v28Cut.barTimer) { clearTimeout(v28Cut.barTimer); v28Cut.barTimer = 0; }
     if (v28Cut.closeTimer) { clearTimeout(v28Cut.closeTimer); v28Cut.closeTimer = 0; }
     try { if (img) { img.setAttribute("src", ""); img.hidden = true; } } catch (e) {}
+    try { if (stage) { stage.hidden = true; stage.innerHTML = ""; } } catch (e2) {}
     if (ov) {
       ov.classList.remove("show");
       v28Cut.closeTimer = setTimeout(function () { if (!v28Cut.open && ov) ov.hidden = true; v28Cut.closeTimer = 0; }, 240);
@@ -15391,8 +15790,9 @@ window.PRESIDENT_DATA = (function () {
     }, 300);
   }
   function v28CutFallback() {
-    var img = $("cutImg"), fb = $("cutFallback");
+    var img = $("cutImg"), fb = $("cutFallback"), stage = $("cutStage");
     if (img) img.hidden = true;
+    if (stage) { stage.hidden = true; stage.innerHTML = ""; }
     if (fb) fb.hidden = false;
     if (v28Cut.endTimer) { clearTimeout(v28Cut.endTimer); v28Cut.endTimer = 0; }
     v28Cut.endTimer = setTimeout(function () { v28CutClose(); }, 900);
@@ -15630,15 +16030,43 @@ window.PRESIDENT_DATA = (function () {
       },
       classify: function (text, mood, eff) { return v28PickEmotion(text, mood, eff); },
       getCut: function () {
-        var img = $("cutImg"), ov = $("cutOverlay"), clip = V28_CLIPS[v28Cut.key];
+        var img = $("cutImg"), ov = $("cutOverlay"), stage = $("cutStage"), clip = V28_CLIPS[v28Cut.key] || {};
         var bar = $("cutBar");
+        var isDyn = clip.media === "dynamic";
+        var sprites = stage ? Array.prototype.slice.call(stage.querySelectorAll("svg.spr")) : [];
+        function spr(id) {
+          var el = $(id); if (!el) return null;
+          var im = el.querySelector("image"), cs = getComputedStyle(el);
+          return { id: id, spr: el.getAttribute("data-spr") || "", viewBox: el.getAttribute("viewBox") || "",
+            href: im ? (im.getAttribute("href") || "") : "", label: el.getAttribute("aria-label") || "",
+            w: Math.round(el.getBoundingClientRect().width), h: Math.round(el.getBoundingClientRect().height),
+            visible: !!(el.getClientRects().length && cs.visibility !== "hidden") };
+        }
+        var stageVisible = !!(stage && !stage.hidden && stage.getClientRects().length);
+        var dynLoaded = isDyn && stageVisible && sprites.length >= (v28Cut.key === "inaug" ? 2 : 1) && sprites.every(function (s) {
+          var im = s.querySelector("image"); return !!(im && im.getAttribute("href"));
+        });
         return { open: !!v28Cut.open, key: v28Cut.key || "", shown: Object.keys(v28Cut.shown || []),
-          overlayHidden: ov ? !!ov.hidden : true, src: img ? (img.getAttribute("src") || "") : "", media: "animated-webp",
-          loaded: !!(img && img.complete && img.naturalWidth > 0),
-          videoWidth: img ? img.naturalWidth : 0, videoHeight: img ? img.naturalHeight : 0,
-          elapsed: Math.round(v28CutElapsed() * 100) / 100, duration: clip ? clip.dur : 0,
+          overlayHidden: ov ? !!ov.hidden : true, src: img ? (img.getAttribute("src") || "") : "",
+          media: isDyn ? "dynamic" : "animated-webp",
+          loaded: isDyn ? dynLoaded : !!(img && img.complete && img.naturalWidth > 0),
+          videoWidth: isDyn ? 0 : (img ? img.naturalWidth : 0), videoHeight: isDyn ? 0 : (img ? img.naturalHeight : 0),
+          elapsed: Math.round(v28CutElapsed() * 100) / 100, duration: clip.dur || 0,
           progress: bar ? (parseFloat(bar.style.width) || 0) : 0,
-          visible: !!(img && !img.hidden && getComputedStyle(img).visibility === "visible"),
+          visible: isDyn ? stageVisible : !!(img && !img.hidden && getComputedStyle(img).visibility === "visible"),
+          stageHidden: stage ? !!stage.hidden : true,
+          stageSprites: sprites.length,
+          pres: isDyn ? spr(v28Cut.key === "inaug" ? "cutInaugPres" : "cutPressPres") : null,
+          spouse: (isDyn && v28Cut.key === "inaug") ? spr("cutInaugSpouse") : null,
+          layers: stage ? { fireworks: stage.querySelectorAll(".in-firework").length, confetti: stage.querySelectorAll(".c29-confetti").length,
+            crowd: stage.querySelectorAll(".in-crowd-row").length, beams: stage.querySelectorAll(".in-beam").length,
+            flashes: stage.querySelectorAll(".in-flash").length + stage.querySelectorAll(".c29-flash i").length,
+            waves: stage.querySelectorAll(".c29-wave i").length, figures: stage.querySelectorAll(".c29-fig").length,
+            names: Array.prototype.map.call(stage.querySelectorAll(".c29-name"), function (e) { return e.textContent.replace(/\s+/g, " ").trim(); }) } : null,
+          badgeText: $("cutBadge") ? $("cutBadge").textContent : "",
+          kickerText: $("cutKicker") ? $("cutKicker").textContent : "",
+          titleText: $("cutTitle") ? $("cutTitle").textContent : "",
+          subText: $("cutSub") ? $("cutSub").textContent : "",
           replayVisible: $("cutReplayBtn") ? !$("cutReplayBtn").hidden : false,
           replayClip: $("cutReplayBtn") ? ($("cutReplayBtn").getAttribute("data-clip") || "") : "",
           inaugBtn: $("inaugCutBtn") ? !$("inaugCutBtn").hidden : false,
