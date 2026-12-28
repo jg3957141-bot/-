@@ -1,14 +1,14 @@
 /* ==========================================================================
-   오늘부터 대통령 — 단독 서비스 워커 (president-v27 · 네트워크 우선)
+   오늘부터 대통령 — 단독 서비스 워커 (president-v28 · 네트워크 우선)
    - scope: ./games/president/ 안에서만 동작 (피키 오락실 SW와 캐시·범위 분리)
-   - 모든 캐시 조회는 president-v27 캐시 안에서만 한다.
+   - 모든 캐시 조회는 president-v28 캐시 안에서만 한다.
    - 활성화 시 같은 앱의 구버전 캐시(president-*)는 통째로 삭제하고,
      다른 앱 캐시에 섞여 들어간 /games/president/ 범위 항목만 골라 정리한다.
    - 설치 시 핵심 파일 프리캐시 → 오프라인에서도 앱 열림
    - 페이지 이동·앱 코드(index.html, manifest): 네트워크 우선
-   - 이미지(icons/*, portraits/*) · 음성(audio/*.mp3): 캐시 우선
+   - 이미지(icons/*, portraits/*) · 음성(audio/*.mp3) · v28 컷신(video/*.webp): 캐시 우선
    ========================================================================== */
-const CACHE_NAME = "president-v27";
+const CACHE_NAME = "president-v28";
 const SCOPE = self.registration.scope;
 const SCOPE_PATH = new URL(SCOPE).pathname;
 
@@ -24,6 +24,10 @@ const PRECACHE_URLS = [
   "./portraits/sheet_spouse_f.jpg",
   "./portraits/sheet_spouse_m.jpg",
   "./portraits/sheet_npc.jpg",
+  "./video/clip_inaug.webp",
+  "./video/clip_press.webp",
+  "./video/clip_court.webp",
+  "./video/clip_riot.webp",
   "./audio/vote_close.mp3",
   "./audio/vote_win.mp3",
   "./audio/vote_rigged.mp3",
@@ -80,7 +84,7 @@ function inScope(url) {
 }
 
 function isImage(url) {
-  return url.pathname.startsWith(SCOPE_PATH + "icons/") || url.pathname.startsWith(SCOPE_PATH + "portraits/") || url.pathname.startsWith(SCOPE_PATH + "audio/");
+  return url.pathname.startsWith(SCOPE_PATH + "icons/") || url.pathname.startsWith(SCOPE_PATH + "portraits/") || url.pathname.startsWith(SCOPE_PATH + "audio/") || url.pathname.startsWith(SCOPE_PATH + "video/");
 }
 
 function cacheKeyFor(url) {

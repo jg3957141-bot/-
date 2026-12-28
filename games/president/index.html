@@ -3269,7 +3269,7 @@ body[data-view="story"] .vn-stage:not(.choosing) .vn-actor[data-who="me"] .vn-fr
 .hoei-kicker{ font-size:9.5px; font-weight:900; letter-spacing:1.4px; color:#b3261e; }
 .hoei-kicker .hoei-new{ font-style:normal; margin-left:3px; padding:1px 5px; border-radius:99px; background:#b3261e; color:#fff7ea; font-size:8px; letter-spacing:.2px; }
 .hoei-head{ font-family:var(--f-serif); font-weight:900; font-size:22px; line-height:1.22; letter-spacing:-.9px; margin:2px 0 4px; color:#131c34; word-break:keep-all; }
-.hoei-lead{ font-size:10.5px; line-height:1.5; color:#4a4f60; margin:0 0 7px; font-weight:600; word-break:keep-all; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+.hoei-lead{ font-size:10.5px; line-height:1.5; color:#4a4f60; margin:0 0 7px; font-weight:600; word-break:keep-all; overflow-wrap:anywhere; display:block; overflow:visible; } /* v28 — 호외 리드 문구 끝까지 표시(3줄 line-clamp 잘림 제거) */
 .hoei-meta{ display:flex; flex-wrap:wrap; gap:4px 6px; margin-bottom:8px; }
 .hoei-meta span{ font-size:10px; font-weight:800; border-radius:99px; padding:2px 8px; white-space:nowrap; }
 .hoei-couple{ background:#1c2540; color:#ffe9b0; }
@@ -3343,6 +3343,112 @@ body[data-view="story"] .vn-stage:not(.choosing) .vn-actor[data-who="me"] .vn-fr
 @media (prefers-reduced-motion: reduce){
   .in-crowd-row, .in-hand, .in-flaglet, .in-phone, .in-beam, .in-firework, .in-flash, .in-confetti{ animation:none !important; }
   .in-confetti{ opacity:.8; }
+}
+
+
+/* ==========================================================================
+   v28 — A안: 라이브 말하기(타이프라이터 + AI 성우 동기화) · 감정·상황 만화 연출
+   (인라인 CSS · 추가 파일 0 · 선택지/대사/도장 절대 안 가림)
+   ========================================================================== */
+/* ① 발화 중 금빛 호흡 링 + 미세 줌인(기존 v20 고개 끄덕임 위에 scale 강조) */
+.vn-actor.is-speaking .vn-frame{ box-shadow:0 12px 30px rgba(4,8,20,.55), 0 0 0 3px rgba(255,215,107,.6), 0 0 36px rgba(255,196,92,.66) !important; }
+.vn-stage:not(.choosing) .vn-actor.is-speaking .vn-photo{ transition:transform .5s ease; }
+/* 비발화 순간에는 살짝 가라앉은 채 대기 (초상 자체만 미세 조정 — 대사·버튼 영향 0) */
+body[data-view="story"] .vn-stage:not(.choosing) .vn-actor:not(.is-speaking):not([data-who="narr"]) .vn-photo{ filter:saturate(.94) brightness(.97); }
+body[data-view="story"] .vn-stage:not(.choosing) .vn-actor.is-speaking:not([data-who="narr"]) .vn-photo{ filter:saturate(1.03) brightness(1.02); }
+
+/* ② 감정 마크 — 인물 프레임 상단 우측 코너 (얼굴·대사·선택지 침범 0) */
+.vn-emo{ position:absolute; top:10px; right:6px; z-index:9; width:52px; height:52px; display:none; align-items:center; justify-content:center; pointer-events:none; }
+.vn-emo[data-kind="anger"], .vn-emo[data-kind="surprise"], .vn-emo[data-kind="joy"], .vn-emo[data-kind="worry"]{ display:flex; }
+.ve-mark{
+  width:46px; height:46px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  font-size:25px; line-height:1; font-family:"Apple Color Emoji","Noto Color Emoji","Segoe UI Emoji",sans-serif;
+  background:radial-gradient(circle at 50% 35%, #fffdf4 0%, #fff2cc 55%, #f2d37e 100%);
+  border:2.5px solid #1b2746; box-shadow:0 4px 12px rgba(0,0,0,.5), 0 0 0 2px rgba(255,240,196,.55);
+}
+.vn-emo[data-kind="anger"] .ve-mark{ background:radial-gradient(circle at 50% 35%, #fff3ee 0%, #ffd0c4 55%, #ff8a73 100%); border-color:#7a1611; }
+.vn-emo[data-kind="surprise"] .ve-mark{ background:radial-gradient(circle at 50% 35%, #fffbe2 0%, #ffe680 60%, #ffc531 100%); border-color:#5a3b00; }
+.vn-emo[data-kind="joy"] .ve-mark{ background:radial-gradient(circle at 50% 35%, #fffdf0 0%, #ffe9a0 55%, #ffd05a 100%); border-color:#6b4700; }
+.vn-emo[data-kind="worry"] .ve-mark{ background:radial-gradient(circle at 50% 35%, #f4fbff 0%, #c9e9ff 60%, #7cc0f0 100%); border-color:#0f3a5c; }
+.vn-emo.pop .ve-mark{ animation:v28EmoPop .46s cubic-bezier(.2,1.55,.4,1) both; }
+@keyframes v28EmoPop{ 0%{ transform:scale(.15) rotate(-22deg); opacity:0; } 62%{ transform:scale(1.18) rotate(5deg); opacity:1; } 100%{ transform:scale(1) rotate(0deg); opacity:1; } }
+@media (max-width:370px){ .vn-emo{ top:9px; right:4px; width:46px; height:46px; } .ve-mark{ width:41px; height:41px; font-size:22px; } }
+
+/* ③ 비장·결단·담화·선고 — 집중선(스피드라인) 오버레이: 프레임 외곽/코너만, 중심(얼굴)은 투명 */
+.vn-emo-lines{ position:absolute; inset:0; z-index:3; pointer-events:none; opacity:0; transition:opacity .3s ease; border-radius:18px 18px 10px 10px; overflow:hidden;
+  background:repeating-conic-gradient(from 0deg at 50% 44%, rgba(255,246,214,0) 0deg 3.4deg, rgba(255,246,214,.62) 4deg 4.9deg, rgba(255,246,214,0) 5.5deg 9deg);
+  -webkit-mask-image:radial-gradient(ellipse 62% 60% at 50% 44%, transparent 0 64%, #000 86%);
+  mask-image:radial-gradient(ellipse 62% 60% at 50% 44%, transparent 0 64%, #000 86%);
+}
+.vn-stage.emo-solemn .vn-emo-lines{ opacity:.9; animation:v28LinesBreath 1.8s ease-in-out infinite alternate; }
+@keyframes v28LinesBreath{ from{ opacity:.55; } to{ opacity:.95; } }
+
+/* ④ 분노 미세 붉은 비네팅 (무대 가장자리만 · pointer-events none · z3 = 인물/대사 아래) */
+.vn-emo-vig{ position:absolute; inset:0; z-index:3; pointer-events:none; opacity:0; transition:opacity .28s ease;
+  background:radial-gradient(ellipse at 50% 42%, transparent 48%, rgba(255,48,48,.30) 100%); }
+.vn-stage.emo-anger .vn-emo-vig{ opacity:1; animation:v28VigPulse 1.1s ease-in-out infinite alternate; }
+@keyframes v28VigPulse{ from{ opacity:.5; } to{ opacity:1; } }
+/* 놀람·기쁨·곤란의 프레임 테두리 미세 강조(색만, 크기 변화 0) */
+.vn-stage.emo-surprise .vn-frame{ border-color:#ffd65a !important; }
+.vn-stage.emo-joy .vn-frame{ border-color:#ffe08c !important; }
+.vn-stage.emo-worry .vn-frame{ border-color:#9fd0f0 !important; }
+
+/* ⑤ 컷신(영상) 다시보기 토글 버튼 */
+.cut-replay{
+  appearance:none; position:relative; display:inline-flex; align-items:center; justify-content:center; gap:3px;
+  min-height:44px; padding:0 12px; border-radius:99px;
+  border:1px solid rgba(238,208,138,.65); background:rgba(9,15,30,.78); color:#ffe9b8;
+  font-size:11.5px; font-weight:900; letter-spacing:-.2px; white-space:nowrap;
+  box-shadow:0 3px 10px rgba(0,0,0,.4); backdrop-filter:blur(4px); cursor:pointer;
+}
+.cut-replay:active{ transform:scale(.95); background:rgba(238,208,138,.28); }
+.cut-replay[hidden]{ display:none !important; }
+.cer-cut-replay{ position:absolute; top:8px; right:8px; z-index:12; min-height:44px; padding:0 11px; font-size:11px; box-shadow:0 3px 10px rgba(0,0,0,.5), 0 0 0 1px rgba(0,0,0,.25); }
+.vn-cut-btn{ position:relative; }
+.vn-cut-btn::after{ content:""; position:absolute; inset:-8px; border-radius:99px; }
+.imp-top-r{ display:inline-flex; align-items:center; gap:8px; min-width:0; }
+.imp-cut-replay{ min-height:28px; padding:0 9px; font-size:10.5px; }
+.imp-cut-replay::after{ content:""; position:absolute; inset:-8px; border-radius:99px; }
+
+/* ⑥ 컷신 오버레이 (전체 화면 · 무음 자동재생 · 4초 후 자동 종료 · 건너뛰기 44px) */
+.cut-overlay{ position:fixed; inset:0; z-index:1400; display:flex; align-items:center; justify-content:center;
+  padding:calc(8px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom));
+  background:radial-gradient(ellipse at 50% 26%, #1b294c 0%, #0a1124 56%, #03060e 100%);
+  opacity:0; transition:opacity .22s ease; }
+.cut-overlay.show{ opacity:1; }
+.cut-inner{ width:100%; max-width:440px; height:100%; max-height:100%; display:flex; flex-direction:column; gap:8px; min-height:0; }
+.cut-top{ flex:0 0 auto; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.cut-kicker{ min-width:0; font-size:11px; font-weight:900; letter-spacing:.3px; color:#ffe29a; background:rgba(10,17,34,.72); border:1px solid rgba(231,200,119,.55); border-radius:99px; padding:6px 11px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.cut-skip{ flex:0 0 auto; min-height:44px; padding:0 14px; border-radius:99px; border:1px solid rgba(255,240,200,.45); background:rgba(8,14,28,.78); color:#fff7e4; font-size:12.5px; font-weight:800; letter-spacing:-.1px; cursor:pointer; }
+.cut-skip:active{ transform:scale(.96); background:rgba(238,208,138,.24); }
+.cut-screen{ position:relative; flex:1 1 auto; min-height:0; display:flex; align-items:center; justify-content:center; border-radius:16px; overflow:hidden;
+  background:radial-gradient(ellipse at 50% 46%, #15213d 0%, #080e1e 70%, #040812 100%);
+  border:1.5px solid rgba(231,200,119,.6); box-shadow:0 16px 40px rgba(0,0,0,.6), 0 0 0 3px rgba(231,200,119,.12); }
+.cut-video{ display:block; width:auto; height:auto; max-width:100%; max-height:100%; object-fit:contain; background:#040812; -webkit-user-drag:none; user-select:none; -webkit-user-select:none; }
+.cut-video[hidden]{ display:none !important; }
+.cut-fallback{ display:flex; flex-direction:column; align-items:center; gap:8px; padding:20px; text-align:center; color:#ffe9b8; font-size:12px; font-weight:700; }
+.cut-fallback[hidden]{ display:none !important; }
+.cut-fallback span{ font-size:42px; }
+.cut-badge{ position:absolute; left:10px; top:10px; z-index:2; font-size:10px; font-weight:900; letter-spacing:.2px; color:#1b1405; background:linear-gradient(180deg,#ffe6a6,#e2b453); border-radius:99px; padding:3px 8px; box-shadow:0 2px 6px rgba(0,0,0,.45); }
+.cut-bar{ position:absolute; left:0; right:0; bottom:0; height:4px; background:rgba(255,255,255,.16); z-index:2; }
+.cut-bar i{ display:block; height:100%; width:0%; background:linear-gradient(90deg,#f6d878,#ffb64d); box-shadow:0 0 8px rgba(255,200,90,.7); }
+.cut-cap{ flex:0 0 auto; padding:2px 4px 0; }
+.cut-title{ font-family:var(--f-serif); font-size:17px; font-weight:900; letter-spacing:-.5px; color:#fff1c9; line-height:1.28; word-break:keep-all; overflow-wrap:anywhere; }
+.cut-sub{ margin:4px 0 0; font-size:12px; line-height:1.5; font-weight:700; color:#d9def0; word-break:keep-all; overflow-wrap:anywhere; }
+.cut-hint{ margin:5px 0 0; font-size:10px; font-weight:700; color:#9fb0cf; letter-spacing:-.1px; }
+/* 취임식 컷신은 상단 크롭(480×494)이라 화면 박스를 영상 비율에 맞춰 카드처럼 보여준다 */
+.cut-inner[data-clip="inaug"]{ justify-content:flex-start; }
+.cut-inner[data-clip="inaug"] .cut-screen{ flex:0 1 auto; width:100%; aspect-ratio:480/494; max-height:58vh; margin-top:auto; margin-bottom:10px; }
+.cut-inner[data-clip="inaug"] .cut-cap{ margin-bottom:auto; }
+.cut-inner[data-clip="inaug"] .cut-video{ width:100%; height:100%; object-fit:contain; }
+
+/* v28 — v15 립싱크·음파 배지가 프레임 밖으로 나가 잘리던 것 수정: 프레임 안쪽 우하단 코너에 고정 */
+.vn-actor .talk-mouth{ right:4px; bottom:6px; width:70px; height:25px; padding:3px 6px; }
+
+@media (prefers-reduced-motion: reduce){
+  .vn-emo.pop .ve-mark, .vn-stage.emo-anger .vn-emo-vig, .vn-stage.emo-solemn .vn-emo-lines{ animation:none !important; }
+  .cut-overlay{ transition:none; }
+  body[data-view="story"] .vn-stage:not(.choosing) .vn-actor .vn-photo{ transition:none; }
 }
 
 /* 웹 PWA 전용 보강 */
@@ -3895,6 +4001,8 @@ body[data-view="story"] .vn-stage:not(.choosing) .vn-actor[data-who="me"] .vn-fr
           <div class="cer-rigged-ticker" id="cerRiggedTicker" hidden>한빛일보 단독 · 개표 집계 조작 의심 정황… 선관위 “확인 중”</div>
           <div class="cer-petals" id="cerPetals" aria-hidden="true"></div>
           <div class="cer-flash" id="cerFlash" aria-hidden="true"></div>
+          <!-- v28 — 실제 AI 취임식 컷신 다시보기 (무대 우상단 · 44px 터치) -->
+          <button id="inaugCutBtn" class="cut-replay cer-cut-replay" type="button" aria-label="취임식 AI 컷신 다시보기">🎬 컷신</button>
         </div>
 
         <div class="cer-ui" id="cerUi">
@@ -4228,6 +4336,8 @@ body[data-view="story"] .vn-stage:not(.choosing) .vn-actor[data-who="me"] .vn-fr
           </div>
           <span class="stage-sweep" aria-hidden="true"></span>
           <div class="vn-ambient" id="vnAmbient" aria-hidden="true"></div>
+          <!-- v28 — 감정·상황 비네팅(분노 붉은 숨결 등) · 선택지/대사 위 절대 안 침범 -->
+          <div class="vn-emo-vig" id="vnEmoVig" aria-hidden="true"></div>
           <div class="vn-speed" id="vnSpeed" aria-hidden="true"></div>
           <div class="choice-fx" id="choiceFx" aria-hidden="true">
             <span class="fx-flash"></span>
@@ -4279,12 +4389,16 @@ body[data-view="story"] .vn-stage:not(.choosing) .vn-actor[data-who="me"] .vn-fr
                   <rect class="tm-bar b5" x="50.6" y="4" width="3.6" height="16" rx="1.8"/>
                 </svg>
               </span>
+              <!-- v28 — 감정·상황 만화 마크(💢❗✨💧) + 비장 집중선 · 인물 프레임 상단 코너/외곽만 -->
+              <div class="vn-emo" id="vnEmo" data-kind="" aria-hidden="true"><span class="ve-mark" id="vnEmoMark"></span></div>
+              <div class="vn-emo-lines" id="vnEmoLines" aria-hidden="true"></div>
             </div>
           </div>
           <div class="vn-foot">
             <div class="vn-title-row">
               <div class="vn-scene-title" id="sceneTitle"></div>
               <button id="historyBtn" class="vn-hist-btn" type="button" aria-label="임기 여론·경제 추이 보기" title="임기 여론·경제 추이">📈 추이</button>
+              <button id="cutReplayBtn" class="vn-hist-btn vn-cut-btn" type="button" hidden aria-label="AI 컷신 다시보기" title="AI 컷신 다시보기">🎬 컷신</button>
             </div>
             <div class="delta-row" id="deltaRow" hidden></div>
             <!-- v15 — 대화창(내 한마디·상대 대사)을 선택지 위에 두어 절대 가리지 않는다: 제목 → 대화창 → 4지선다 -->
@@ -4357,7 +4471,10 @@ body[data-view="story"] .vn-stage:not(.choosing) .vn-actor[data-who="me"] .vn-fr
         <div class="imp-scrim" aria-hidden="true"></div>
         <div class="imp-top">
           <span class="imp-chip" id="impChip">한빛일보 호외</span>
-          <span class="imp-dots" id="impDots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span>
+          <span class="imp-top-r">
+            <span class="imp-dots" id="impDots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span>
+            <button id="impCutBtn" class="cut-replay imp-cut-replay" type="button" hidden aria-label="법정 AI 컷신 다시보기">🎬 컷신</button>
+          </span>
         </div>
         <div class="imp-ticker" aria-hidden="true"><i id="impTickerText">한빛일보 호외 · 대규모 집회 ·</i></div>
         <div class="imp-head">
@@ -4640,6 +4757,28 @@ body[data-view="story"] .vn-stage:not(.choosing) .vn-actor[data-who="me"] .vn-fr
       <div class="eb-list" id="econBoomList"></div>
       <div class="eb-total" id="econBoomTotal"></div>
       <button id="econBoomOk" class="btn gold big" type="button">후폭풍 확인 ▶</button>
+    </div>
+  </div>
+
+  <!-- ============ v28 — 실제 AI 말하기·모션 컷신 4편 (video/clip_*.mp4 · 무음 자동재생 · 건너뛰기 · 실패 시 즉시 폴백) ============ -->
+  <div id="cutOverlay" class="cut-overlay" role="dialog" aria-modal="true" aria-labelledby="cutTitle" hidden>
+    <div class="cut-inner" id="cutInner" data-clip="">
+      <div class="cut-top">
+        <span class="cut-kicker" id="cutKicker">🎬 AI 컷신</span>
+        <button id="cutSkip" class="cut-skip" type="button" aria-label="컷신 건너뛰기">건너뛰기 ✕</button>
+      </div>
+      <div class="cut-screen" id="cutScreen">
+        <!-- v28 — 스토어가 .mp4를 거부(format)해 실제 배포는 animated WebP 로 재생한다 (스토어 허용 확장자: gif jpg png webp …) -->
+        <img id="cutImg" class="cut-video" alt="AI 컷신" draggable="false">
+        <div class="cut-fallback" id="cutFallback" hidden aria-hidden="true"><span>🎬</span><b>컷신을 재생할 수 없어 장면으로 이어갑니다</b></div>
+        <span class="cut-badge" id="cutBadge">4초 · AI 모션</span>
+        <div class="cut-bar" aria-hidden="true"><i id="cutBar"></i></div>
+      </div>
+      <div class="cut-cap">
+        <div class="cut-title" id="cutTitle">제21대 대통령 취임식</div>
+        <p class="cut-sub" id="cutSub"></p>
+        <p class="cut-hint">🔇 컷신은 무음 · 대사는 기존 AI 성우 목소리로 이어집니다</p>
+      </div>
     </div>
   </div>
 
@@ -6102,26 +6241,11 @@ window.PRESIDENT_DATA = (function () {
       }
       return isFemalePres(state.avatar) ? 1.02 : 0.96;
     }
+    /* v28 — 라이브 말하기: 음성 재생(v28Speak.voice)과 타이프라이터 출력(v28Speak.typing) 중
+       하나라도 켜져 있으면 현재 화자에 .is-speaking. 실제 DOM 반영은 v28ApplySpeaking 이 담당한다. */
     function setSpeaking(on) {
-      var onNow = !!on;
-      var dlg = $("dialog");
-      if (dlg) dlg.classList.toggle("speaking", onNow);
-      var w = $("vnWave");
-      if (w) w.hidden = !onNow;
-      /* v15 — 말하는 인물 연출: 발화 중인 포트레이트에 is-speaking (움직임·입모양·금색 링), 듣는 인물은 is-listening */
-      var actor = $("vnActor");
-      if (actor) actor.classList.toggle("is-speaking", onNow);
-      var map = [["impeach", ".imp-portrait"], ["arrest", ".arrest-portrait"], ["rally", ".rp-frame"], ["debate", ".dq-pic"]];
-      for (var m = 0; m < map.length; m++) {
-        var list = document.querySelectorAll(map[m][1]);
-        for (var q = 0; q < list.length; q++) list[q].classList.toggle("is-speaking", onNow && state.view === map[m][0]);
-      }
-      var pods = document.querySelectorAll(".debate-pod");
-      for (var pd = 0; pd < pods.length; pd++) {
-        var mine = pods[pd].classList.contains("pod-me");
-        pods[pd].classList.toggle("is-speaking", onNow && state.view === "debate" && mine);
-        pods[pd].classList.toggle("is-listening", onNow && state.view === "debate" && !mine);
-      }
+      v28Speak.voice = !!on;
+      v28ApplySpeaking();
     }
     /* v12 — 작은 음성 상태 배지: 실제 재생 방식을 솔직히 구분 (🔊 AI 성우 / 🔊 기기 음성) */
     function setBadge(mode) {
@@ -6449,7 +6573,7 @@ window.PRESIDENT_DATA = (function () {
     var inNews = vn.phase === "news";
     return {
       v: 2,
-      ver: 27,
+      ver: 28,
       phase: state.runPhase || "party",
       nick: state.nick,
       avatar: state.avatar,
@@ -7259,6 +7383,7 @@ window.PRESIDENT_DATA = (function () {
 
   /* ---------- view switch ---------- */
   function showView(name) {
+    try { if (v28Cut.open) v28CutClose(); } catch (eCutV) {}
     try { if (typeof Voice !== "undefined" && Voice) Voice.stop(); } catch (e) {}
     /* v15 — 탄핵 컷신으로 넘어올 때 직전 장면의 도장(playStamp) 잔상·타이머를 즉시 지운다 */
     if (name === "impeach") { try { hideStampNow(); } catch (e) {} }
@@ -10189,6 +10314,7 @@ window.PRESIDENT_DATA = (function () {
     impStopAnim();
     $("impTrial").hidden = false;
     if ($("impPrison")) $("impPrison").hidden = true;
+    try { if (Number(tr.step) !== 3) v28SetImpCutBtn(false); } catch (eCut9) {}
     var curEntry = tr.history && tr.history[stage - 1];
     impTone(step === 3 && curEntry ? (curEntry.tone || "gold") : (stage === 1 ? "gold" : (stage === 2 ? "blue" : "gold")));
     impSetBg(trialCourtKind(stage), instant);
@@ -10397,6 +10523,8 @@ window.PRESIDENT_DATA = (function () {
       }
       if (skipBtn) skipBtn.hidden = true;
     }
+    /* v28 — B안: 1~3심·선거재판 선고 컷신 (세션 첫 선고에 자동 1회 · 🎬 컷신 버튼으로 다시보기) */
+    try { v28CourtCut(!instant && !state.restoring); } catch (eCut5) {}
     if (!instant && !state.restoring) {
       try { Voice.cue(cssV === "acquittal" ? "vote_win" : "council_seal"); } catch (e) {}
       if (cssV === "prison") sfxOminous(); else if (cssV === "acquittal") sfxFanfare(); else sfxStamp();
@@ -10518,6 +10646,7 @@ window.PRESIDENT_DATA = (function () {
     if ($("impTrial")) $("impTrial").hidden = true;
     var box = $("impPrison");
     if (box) box.hidden = false;
+    try { v28SetImpCutBtn(false); } catch (eCut8) {}
     var next = $("impNext"), skipBtn = $("impSkip");
     if (skipBtn) skipBtn.hidden = true;
 
@@ -10660,6 +10789,7 @@ window.PRESIDENT_DATA = (function () {
     $("impCourt").hidden = true;
     $("impSub").hidden = true;
     impStopAnim();
+    try { v28SetImpCutBtn(false); } catch (eCut6) {}
 
     if (cut === 1) {
       var c1 = IMP_D.cut1 || {};
@@ -10741,6 +10871,7 @@ window.PRESIDENT_DATA = (function () {
     if (!im.court) im.court = imCourtCount();
     $("impCourt").hidden = false;
     renderImpCourt(im.court, instant);
+    try { v28SetImpCutBtn(true); } catch (eCut7) {}
   }
   function impTone(tone) {
     var st = $("impStage"); if (st) st.setAttribute("data-tone", tone || "night");
@@ -10953,6 +11084,8 @@ window.PRESIDENT_DATA = (function () {
       im.courtDone = true;
       if (!state.restoring) saveRun("impeach");
     }
+    /* v28 — B안: 헌법재판소 최종 선고 컷신 + 🎬 컷신 다시보기 버튼 */
+    try { v28CourtCut(!instant && !state.restoring); } catch (eCut4) {}
   }
 
   /* ---------- 진행 버튼 ---------- */
@@ -11377,6 +11510,8 @@ window.PRESIDENT_DATA = (function () {
     if (rigged) sfxOminous(); else sfxFanfare();
     if (!state.restoring) Voice.cue("inaug_open");
     if (!state.restoring) saveRun("inaug");
+    /* v28 — B안: 취임식 AI 컷신 (처음 진입 시 자동 1회 · 🎬 컷신 버튼으로 언제든 다시보기) */
+    try { v28BindInaugCut(!state.restoring && Number(state.inaugStep) === 1); } catch (eCut3) {}
   }
 
   /* ======================================================================
@@ -11570,13 +11705,19 @@ window.PRESIDENT_DATA = (function () {
   }
 
   /* ---------- 타자기 대사 ---------- */
-  function stopTyping() { if (vn.timer) { clearTimeout(vn.timer); vn.timer = 0; } }
+  function stopTyping() {
+    if (vn.timer) { clearTimeout(vn.timer); vn.timer = 0; }
+    /* v28 — 타자기 출력이 멈추면 라이브 말하기 상태도 함께 내린다 */
+    if (v28Speak.typing) { v28Speak.typing = false; v28ApplySpeaking(); }
+  }
   function finishTyping() {
     stopTyping();
     vn.typing = false;
+    v28Speak.typing = false;
     $("vnLine").textContent = vn.full;
     $("dialog").classList.remove("typing");
     $("vnNext").hidden = false;
+    v28ApplySpeaking();
   }
   function typeLine(text, instant) {
     stopTyping();
@@ -11585,9 +11726,11 @@ window.PRESIDENT_DATA = (function () {
     var el = $("vnLine");
     $("vnNext").hidden = true;
     $("dialog").classList.add("typing");
-    if (instant) { el.textContent = vn.full; vn.typing = false; $("dialog").classList.remove("typing"); $("vnNext").hidden = false; return; }
+    if (instant) { el.textContent = vn.full; vn.typing = false; v28Speak.typing = false; $("dialog").classList.remove("typing"); $("vnNext").hidden = false; v28ApplySpeaking(); return; }
     el.textContent = "";
     vn.typing = true;
+    /* v28 — 타이프라이터 출력 중에도 현재 화자가 말하는 연출(.is-speaking) */
+    v28Speak.typing = true; v28ApplySpeaking();
     var i = 0;
     vn.timer = setTimeout(function step() {
       if (!vn.typing) return;
@@ -11625,6 +11768,11 @@ window.PRESIDENT_DATA = (function () {
     $("vnNext").hidden = true;
     showAlert(b.alert || null);
     typeLine(loc(b.text), instant);
+    /* v28 — A안: 대사 키워드 + 표정(mood) + 선택 수치 변화(eff)로 감정·상황 만화 연출 자동 분류 */
+    try {
+      var v28Eff = (b.who === "me" && vn.phase === "react" && state.lastChoice) ? state.lastChoice.eff : null;
+      v28ApplyEmotion(loc(b.text), b.mood || "neutral", v28Eff, !!instant);
+    } catch (eEmo) {}
     /* v18 — 현재 발화 말풍선만 톡 튀어나오는 포커스 + 고개 끄덕 */
     dlg.classList.remove("beat-pop"); void dlg.offsetWidth; dlg.classList.add("beat-pop");
     try { setTimeout(v18FitStoryStage, 30); } catch (e6) {}
@@ -13534,6 +13682,9 @@ window.PRESIDENT_DATA = (function () {
     $("sceneTitle").textContent = ss.title || "";
     $("vnStage").setAttribute("data-riot", ss.riot ? "1" : "");
     setBackground(ss.bg || "office", ss.weather || "", !!ss.alert, "");
+    /* v28 — A안 감정 이펙트 초기화 + B안 장면별 AI 컷신(riot · press) 연결 */
+    try { v28ClearEmotion(); } catch (eEmo2) {}
+    try { v28BindSceneCut(sceneId, ss, !opts.restore && !state.restoring); } catch (eCut2) {}
     if (state.view !== "story") showView("story");
     renderAdvisor();
     renderHud();
@@ -13584,6 +13735,7 @@ window.PRESIDENT_DATA = (function () {
     vn.phase = "choice";
     state.awaiting = true;
     hideAlert();
+    try { v28ClearEmotion(); } catch (eEmo3) {}
     try { Voice.stopSpeech(); } catch (e) {}
     var html = "";
     var letters = ["가", "나", "다", "라"];
@@ -14460,6 +14612,7 @@ window.PRESIDENT_DATA = (function () {
     renderTrays();
     renderRegions();
     bindEvents();
+    try { v28Init(); } catch (eCutInit) {}
     /* v27 — 취임식 광장 대규모 인파 레이어(원경·중경·근경 군중 + 손·깃발·휴대폰 불빛 + 꽃가루·스포트라이트·폭죽) 1회 생성 */
     try { buildInaugCrowd(); } catch (eCrowd) {}
     updateSoundUI();
@@ -15011,6 +15164,282 @@ window.PRESIDENT_DATA = (function () {
     box.setAttribute("data-built", "1");
   }
 
+  /* ======================================================================
+     v28 — A안: 라이브 말하기(타이프라이터 + AI 성우 박자) · 감정·상황 만화 연출
+            B안: 실제 AI 말하기·모션 컷신 4편 (video/clip_*.mp4 · 무음 4초)
+     추가 이미지/음성 파일 0 · 모든 연출은 인라인 CSS/SVG · 컷신 실패 시 즉시 폴백
+     ====================================================================== */
+  var v28Speak = { voice: false, typing: false };
+  var v28EmoKind = "";
+  var V28_EMO_MARK = { anger: "💢", surprise: "❗", joy: "✨", worry: "💧" };
+  /* 강한 키워드(가중치 2) · 약한 키워드(가중치 1) — brief의 5감정 키워드 + 실제 대본 빈출 어휘 튜닝 */
+  var V28_EMO_KW = {
+    anger: ["화남", "강경", "격노", "경고", "탄핵", "위기", "폭력", "난동", "분노", "기소", "체포", "처벌", "엄정", "숙청", "진압", "파면", "해임", "경질", "단호", "규탄", "배신", "용서할 수 없", "참을 수 없", "끝장", "권력 남용", "내란"],
+    surprise: ["놀람", "속보", "충격", "긴급", "급락", "부메랑", "후폭풍", "폭락", "급등", "뜻밖", "발칵", "폭로", "유출", "터졌", "무너졌", "뒤집", "깜짝", "세상에", "말도 안"],
+    joy: ["기쁨", "환호", "통과", "타결", "상승", "무죄", "축하", "만세", "박수", "성공", "호평", "환영", "기적", "감사합니다", "잘됐", "기뻐", "다행"],
+    worry: ["곤란", "우려", "하락", "실형", "구속", "사과", "고민", "걱정", "불안", "흔들", "추락", "악화", "위축", "눈물", "실망", "한숨", "질타", "책망", "후회", "미안"],
+    solemn: ["비장", "결단", "담화", "선고", "엄숙", "최후", "역사", "헌법", "선서", "맹세", "다짐", "각오", "국민 여러분", "책임을 다하", "명령"]
+  };
+  var V28_EMO_KW_SOFT = {
+    anger: ["책임을 물", "물러나", "거부", "맞서", "공격", "고발", "고소", "압수수색", "수사", "법정", "경계", "숨기", "덮", "조작", "부정", "여론전", "공세", "밀실"],
+    surprise: ["갑자기", "결국", "설마", "믿을 수", "터집", "터진", "술렁", "울리", "충돌", "폭발", "번진", "번집"],
+    joy: ["좋소", "좋아요", "좋습니다", "고맙", "기대", "해냈", "함께", "도움", "살렸", "이겼", "기분", "선물"],
+    worry: ["어렵", "힘들", "위험", "막힙니다", "멈춥니다", "늘면", "늦", "문제", "부담", "논란", "의혹", "비판", "반발", "피해", "손해", "무서", "두려", "비상", "혼란", "차질", "공백", "고통", "타격"],
+    solemn: ["약속", "책임", "기록", "시대", "임기", "마지막", "원칙", "존엄", "소신"]
+  };
+
+  /* ① 라이브 말하기 — 타이프라이터(v28Speak.typing) 또는 AI 성우(v28Speak.voice) 중 하나라도 켜져 있으면 발화 중 */
+  function v28ApplySpeaking() {
+    var onNow = !!(v28Speak.voice || v28Speak.typing);
+    var dlg = $("dialog");
+    if (dlg) dlg.classList.toggle("speaking", onNow);
+    var w = $("vnWave");
+    if (w) w.hidden = !onNow;   /* 금빛 음파(eqBars)를 타자기·성우 박자에 동기화 */
+    /* v15 — 말하는 인물 연출: 발화 중인 포트레이트에 is-speaking (줌인·고개 끄덕임·금빛 링·립싱크), 듣는 인물은 is-listening */
+    var actor = $("vnActor");
+    if (actor) actor.classList.toggle("is-speaking", onNow);
+    var map = [["impeach", ".imp-portrait"], ["arrest", ".arrest-portrait"], ["rally", ".rp-frame"], ["debate", ".dq-pic"]];
+    for (var m = 0; m < map.length; m++) {
+      var list = document.querySelectorAll(map[m][1]);
+      for (var q = 0; q < list.length; q++) list[q].classList.toggle("is-speaking", onNow && state.view === map[m][0]);
+    }
+    var pods = document.querySelectorAll(".debate-pod");
+    for (var pd = 0; pd < pods.length; pd++) {
+      var mine = pods[pd].classList.contains("pod-me");
+      pods[pd].classList.toggle("is-speaking", onNow && state.view === "debate" && mine);
+      pods[pd].classList.toggle("is-listening", onNow && state.view === "debate" && !mine);
+    }
+  }
+
+  /* ② 감정·상황 자동 분류 — 대사 키워드 + 표정(mood) + 선택 수치 변화(eff, app/eco/sec/par) */
+  function v28CountKw(t, list) {
+    var n = 0;
+    for (var i = 0; i < list.length; i++) { if (list[i] && t.indexOf(list[i]) >= 0) n++; }
+    return n;
+  }
+  function v28EmotionScores(text, mood, eff) {
+    var t = String(text || "");
+    var sc = { anger: 0, surprise: 0, joy: 0, worry: 0, solemn: 0 };
+    for (var k in V28_EMO_KW) {
+      if (!Object.prototype.hasOwnProperty.call(V28_EMO_KW, k)) continue;
+      sc[k] = 2 * v28CountKw(t, V28_EMO_KW[k]) + v28CountKw(t, V28_EMO_KW_SOFT[k] || []);
+    }
+    if (mood === "smile") sc.joy += 1;
+    else if (mood === "worried") sc.worry += 1;
+    else if (mood === "serious") sc.solemn += 1;
+    if (eff) {
+      var app = Number(eff.app) || 0, eco = Number(eff.eco) || 0, sec = Number(eff.sec) || 0, par = Number(eff.par) || 0;
+      if (app <= -4 || eco <= -4) sc.worry += 2;
+      if (app <= -8 || eco <= -8) sc.anger += 1;
+      if (app >= 4 || eco >= 4) sc.joy += 2;
+      if (sec <= -4) sc.surprise += 2;
+      if (par <= -4) sc.anger += 1;
+      if (sec >= 4) sc.solemn += 1;
+    }
+    return sc;
+  }
+  function v28PickEmotion(text, mood, eff) {
+    var sc = v28EmotionScores(text, mood, eff);
+    var order = ["anger", "surprise", "joy", "worry", "solemn"];
+    var best = "", bestScore = 0;
+    for (var i = 0; i < order.length; i++) {
+      var k = order[i];
+      if (sc[k] > bestScore) { bestScore = sc[k]; best = k; }
+    }
+    if (bestScore < 2) return "";
+    return best;
+  }
+  function v28ReduceMotion() {
+    try { return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) { return false; }
+  }
+  function v28ClearEmotion() {
+    var stage = $("vnStage"), emo = $("vnEmo"), mark = $("vnEmoMark");
+    v28EmoKind = "";
+    if (stage) stage.classList.remove("emo-anger", "emo-surprise", "emo-joy", "emo-worry", "emo-solemn");
+    if (emo) { emo.setAttribute("data-kind", ""); emo.classList.remove("pop"); }
+    if (mark) mark.textContent = "";
+  }
+  function v28EmoMotion(kind) {
+    if (v28ReduceMotion()) return;
+    var actor = $("vnActor"), frame = $("portrait");
+    if (!actor) return;
+    try {
+      if (kind === "anger" && frame && frame.animate) {
+        frame.animate([{ translate: "0 0" }, { translate: "-3px 0" }, { translate: "3px 0" }, { translate: "-2px 0" }, { translate: "2px 0" }, { translate: "0 0" }], { duration: 320, easing: "ease-out" });
+      } else if (kind === "surprise" && actor.animate) {
+        actor.animate([{ scale: "1" }, { scale: "1.055" }, { scale: "1" }], { duration: 360, easing: "cubic-bezier(.2,1.4,.4,1)" });
+      } else if (kind === "joy" && actor.animate) {
+        actor.animate([{ translate: "0 0" }, { translate: "0 -9px" }, { translate: "0 0" }, { translate: "0 -4px" }, { translate: "0 0" }], { duration: 620, easing: "ease-out" });
+      } else if (kind === "worry" && actor.animate) {
+        actor.animate([{ translate: "0 0" }, { translate: "0 5px" }, { translate: "0 3px" }], { duration: 420, easing: "ease-out" });
+      }
+    } catch (e) {}
+  }
+  function v28ApplyEmotion(text, mood, eff, instant) {
+    var actor = $("vnActor"), stage = $("vnStage"), emo = $("vnEmo"), mark = $("vnEmoMark");
+    if (!actor || !stage || !emo || !mark) return;
+    if (actor.getAttribute("data-who") === "narr") { v28ClearEmotion(); return; }
+    var kind = v28PickEmotion(text, mood, eff);
+    if (!kind) { v28ClearEmotion(); return; }
+    v28ClearEmotion();
+    v28EmoKind = kind;
+    stage.classList.add("emo-" + kind);
+    emo.setAttribute("data-kind", kind);
+    /* v28 — 대통령(me)은 프레임이 정사각형이라 actor 위쪽에 여백이 생긴다 → 실제 프레임(#portrait) 우상단 코너에 맞춘다 */
+    try {
+      var fr = $("portrait");
+      if (fr) {
+        var ar = actor.getBoundingClientRect(), pr = fr.getBoundingClientRect();
+        if (ar.height > 0 && pr.height > 0) {
+          emo.style.top = Math.max(2, Math.round(pr.top - ar.top + 8)) + "px";
+          emo.style.right = Math.max(2, Math.round(ar.right - pr.right + 4)) + "px";
+          var ln = $("vnEmoLines");
+          if (ln) {
+            ln.style.top = Math.max(0, Math.round(pr.top - ar.top)) + "px";
+            ln.style.left = Math.max(0, Math.round(pr.left - ar.left)) + "px";
+            ln.style.right = Math.max(0, Math.round(ar.right - pr.right)) + "px";
+            ln.style.bottom = Math.max(0, Math.round(ar.bottom - pr.bottom)) + "px";
+          }
+        }
+      }
+    } catch (ePos) {}
+    if (kind === "solemn") { mark.textContent = ""; return; }   /* 비장·결단·담화·선고 → 집중선만 */
+    mark.textContent = V28_EMO_MARK[kind] || "";
+    if (!instant) {
+      emo.classList.remove("pop"); void emo.offsetWidth; emo.classList.add("pop");
+      v28EmoMotion(kind);
+    }
+  }
+
+  /* ③ B안 — 실제 AI 말하기·모션 컷신 4편
+     · 원본은 4초 H.264 mp4 로 생성(Playwright Chromium에서 재생 확인: readyState 4 · videoWidth 420 · currentTime 진행)했으나,
+       스토어 미니앱은 .mp4 확장자를 거부(files_left_out · reason "format")하므로
+       스토어 허용 형식인 animated WebP(360px · 10fps · 4초 · 무음)로 재인코딩해 배포한다.
+     · <img src="video/clip_*.webp"> 자동 재생 → 4초 경과 시 자동 종료 · 건너뛰기 · 실패 시 즉시 폴백 */
+  var V28_CLIPS = {
+    inaug: { src: "video/clip_inaug.webp", kicker: "🎬 AI 컷신 · 제21대 대통령 취임식", title: "취임식 — 오른손을 높이 들고, 꽃가루가 쏟아지다", sub: "수만 인파의 환호와 폭죽 속에서 대통령이 취임의 첫 인사를 건넨다.", dur: 4 },
+    press: { src: "video/clip_press.webp", kicker: "🎬 AI 컷신 · 정부 언론 브리핑룸", title: "대통령, 마이크 앞에 서다", sub: "카메라 플래시 세례 속, 진지한 목소리로 첫 발언이 시작된다.", dur: 4 },
+    court: { src: "video/clip_court.webp", kicker: "🎬 AI 컷신 · 한빛 대법정", title: "법봉이 내려친다 — 최종 선고", sub: "엄숙한 법대 위, 판사의 한마디가 임기의 방향을 가른다.", dur: 4 },
+    riot: { src: "video/clip_riot.webp", kicker: "🎬 AI 컷신 · 청사 광장 위기 상황", title: "경광등이 켜진 밤, 긴급 보고", sub: "빗속의 청사 광장 — 비서실장이 무전을 잡고 다급하게 보고한다.", dur: 4 }
+  };
+  var v28Cut = { open: false, key: "", shown: {}, endTimer: 0, barTimer: 0, closeTimer: 0, t0: 0 };
+
+  function v28CutElapsed() { return v28Cut.t0 ? (Date.now() - v28Cut.t0) / 1000 : 0; }
+  function v28CutBarTick() {
+    var bar = $("cutBar"), clip = V28_CLIPS[v28Cut.key];
+    if (!v28Cut.open || !bar) return;
+    var dur = clip ? clip.dur : 4;
+    var p = Math.max(0, Math.min(1, v28CutElapsed() / dur));
+    bar.style.width = (p * 100).toFixed(1) + "%";
+    if (v28Cut.open) v28Cut.barTimer = setTimeout(v28CutBarTick, 90);
+  }
+  function v28CutPlay(key) {
+    var clip = V28_CLIPS[key], ov = $("cutOverlay"), img = $("cutImg"), inner = $("cutInner");
+    if (!clip || !ov || !img || !inner) return false;
+    v28Cut.key = key; v28Cut.shown[key] = true;
+    inner.setAttribute("data-clip", key);
+    $("cutKicker").textContent = clip.kicker;
+    $("cutTitle").textContent = clip.title;
+    $("cutSub").textContent = clip.sub;
+    $("cutBadge").textContent = clip.dur + "초 · AI 모션";
+    $("cutBar").style.width = "0%";
+    $("cutFallback").hidden = true;
+    img.hidden = false;
+    img.style.visibility = "hidden";   /* 로드 완료 전 빈 이미지 깜빡임 방지 */
+    img.setAttribute("src", "");
+    if (v28Cut.endTimer) { clearTimeout(v28Cut.endTimer); v28Cut.endTimer = 0; }
+    if (v28Cut.barTimer) { clearTimeout(v28Cut.barTimer); v28Cut.barTimer = 0; }
+    if (v28Cut.closeTimer) { clearTimeout(v28Cut.closeTimer); v28Cut.closeTimer = 0; }
+    ov.hidden = false;
+    ov.classList.remove("show"); void ov.offsetWidth; ov.classList.add("show");
+    v28Cut.open = true;
+    document.body.classList.add("cut-open");
+    try { if ($("cutSkip")) $("cutSkip").focus({ preventScroll: true }); } catch (e3) {}
+    /* src=""로 비운 뒤 다시 넣어야 animated WebP가 첫 프레임부터 다시 시작한다 */
+    void img.offsetWidth;
+    img.setAttribute("src", clip.src);
+    v28Cut.t0 = Date.now();
+    v28Cut.barTimer = setTimeout(v28CutBarTick, 90);
+    v28Cut.endTimer = setTimeout(function () { if (v28Cut.open && v28Cut.key === key) v28CutClose(); }, clip.dur * 1000 + 150);
+    return true;
+  }
+  function v28CutClose() {
+    if (!v28Cut.open) return;
+    var ov = $("cutOverlay"), img = $("cutImg");
+    v28Cut.open = false;
+    if (v28Cut.endTimer) { clearTimeout(v28Cut.endTimer); v28Cut.endTimer = 0; }
+    if (v28Cut.barTimer) { clearTimeout(v28Cut.barTimer); v28Cut.barTimer = 0; }
+    if (v28Cut.closeTimer) { clearTimeout(v28Cut.closeTimer); v28Cut.closeTimer = 0; }
+    try { if (img) { img.setAttribute("src", ""); img.hidden = true; } } catch (e) {}
+    if (ov) {
+      ov.classList.remove("show");
+      v28Cut.closeTimer = setTimeout(function () { if (!v28Cut.open && ov) ov.hidden = true; v28Cut.closeTimer = 0; }, 240);
+    }
+    document.body.classList.remove("cut-open");
+    try { if (document.activeElement && document.activeElement.blur && document.activeElement.id === "cutSkip") document.activeElement.blur(); } catch (e5) {}
+  }
+  function v28CutAuto(key, tries) {
+    if (!V28_CLIPS[key] || v28Cut.shown[key] || v28Cut.open) return;
+    var t = Number(tries) || 0;
+    setTimeout(function () {
+      if (v28Cut.open || v28Cut.shown[key]) return;
+      /* 후폭풍 속보 등 다른 오버레이가 떠 있으면 그게 닫힌 뒤로 미룬다 */
+      var eb = $("econBoom");
+      if (eb && !eb.hidden && t < 6) { v28CutAuto(key, t + 1); return; }
+      if (state.view === "story" && $("newsCard") && !$("newsCard").hidden) return;
+      v28CutPlay(key);
+    }, 300);
+  }
+  function v28CutFallback() {
+    var img = $("cutImg"), fb = $("cutFallback");
+    if (img) img.hidden = true;
+    if (fb) fb.hidden = false;
+    if (v28Cut.endTimer) { clearTimeout(v28Cut.endTimer); v28Cut.endTimer = 0; }
+    v28Cut.endTimer = setTimeout(function () { v28CutClose(); }, 900);
+  }
+  function v28ClipForScene(sceneId, ss) {
+    if (sceneId === "ep6m_riot_crisis" || sceneId === "ep6m_riot_after") return "riot";
+    if (ss && ss.bg === "press") return "press";
+    return "";
+  }
+  function v28SetReplayBtn(btn, key) {
+    if (!btn) return;
+    if (key && V28_CLIPS[key]) { btn.hidden = false; btn.setAttribute("data-clip", key); }
+    else { btn.hidden = true; btn.removeAttribute("data-clip"); }
+  }
+  function v28BindSceneCut(sceneId, ss, live) {
+    var key = v28ClipForScene(sceneId, ss);
+    v28SetReplayBtn($("cutReplayBtn"), key);
+    if (key && live) v28CutAuto(key);
+  }
+  function v28BindInaugCut(live) {
+    v28SetReplayBtn($("inaugCutBtn"), "inaug");
+    if (live) v28CutAuto("inaug");
+  }
+  function v28SetImpCutBtn(on) { v28SetReplayBtn($("impCutBtn"), on ? "court" : ""); }
+  function v28CourtCut(live) { v28SetImpCutBtn(true); if (live) v28CutAuto("court"); }
+  function v28Init() {
+    var ov = $("cutOverlay"), img = $("cutImg"), skip = $("cutSkip");
+    if (!ov || !img) return;
+    if (skip) skip.addEventListener("click", function (e) { e.stopPropagation(); sfxClick(); v28CutClose(); });
+    img.addEventListener("load", function () {
+      if (v28Cut.open && img.getAttribute("src")) { img.style.visibility = "visible"; v28Cut.t0 = Date.now(); }
+    });
+    img.addEventListener("error", function () {
+      if (v28Cut.open && img.getAttribute("src")) v28CutFallback();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (!v28Cut.open) return;
+      if (e.key === "Escape" || e.key === "Enter" || e.key === " ") { e.preventDefault(); v28CutClose(); }
+    });
+    var rb = $("cutReplayBtn");
+    if (rb) rb.addEventListener("click", function () { sfxClick(); v28CutPlay(this.getAttribute("data-clip") || "press"); });
+    var ib = $("inaugCutBtn");
+    if (ib) ib.addEventListener("click", function (e) { e.stopPropagation(); sfxClick(); v28CutPlay("inaug"); });
+    var cb = $("impCutBtn");
+    if (cb) cb.addEventListener("click", function (e) { e.stopPropagation(); sfxClick(); v28CutPlay("court"); });
+  }
+
   /* 테스트·웹 패치용 최소 노출 (읽기 전용 정보) */
   window.PRESIDENT_APP = {
     getNick: function () { return state.nick; },
@@ -15184,6 +15613,40 @@ window.PRESIDENT_DATA = (function () {
       var c = $("spotCut");
       return c ? { open: !c.hidden, spot: c.getAttribute("data-spot") || "", bubbles: $("scBubbles") ? $("scBubbles").children.length : 0,
         title: $("scTitle") ? $("scTitle").textContent : "", svgNodes: $("scArt") ? $("scArt").querySelectorAll("svg").length : 0 } : null;
+    },
+    /* v28 — 검증용 읽기 전용 노출 (라이브 말하기 · 감정 이펙트 · AI 컷신) */
+    v28: {
+      getSpeak: function () {
+        return { voice: !!v28Speak.voice, typing: !!v28Speak.typing,
+          speaking: !!($("vnActor") && $("vnActor").classList.contains("is-speaking")),
+          waveHidden: $("vnWave") ? !!$("vnWave").hidden : true,
+          dialogSpeaking: !!($("dialog") && $("dialog").classList.contains("speaking")) };
+      },
+      getEmotion: function () {
+        var st = $("vnStage"), emo = $("vnEmo"), mk = $("vnEmoMark");
+        return { kind: v28EmoKind, stageClass: st ? st.className : "", mark: emo ? (emo.getAttribute("data-kind") || "") : "",
+          markText: mk ? mk.textContent : "", vig: !!(st && st.classList.contains("emo-anger")),
+          lines: !!(st && st.classList.contains("emo-solemn")) };
+      },
+      classify: function (text, mood, eff) { return v28PickEmotion(text, mood, eff); },
+      getCut: function () {
+        var img = $("cutImg"), ov = $("cutOverlay"), clip = V28_CLIPS[v28Cut.key];
+        var bar = $("cutBar");
+        return { open: !!v28Cut.open, key: v28Cut.key || "", shown: Object.keys(v28Cut.shown || []),
+          overlayHidden: ov ? !!ov.hidden : true, src: img ? (img.getAttribute("src") || "") : "", media: "animated-webp",
+          loaded: !!(img && img.complete && img.naturalWidth > 0),
+          videoWidth: img ? img.naturalWidth : 0, videoHeight: img ? img.naturalHeight : 0,
+          elapsed: Math.round(v28CutElapsed() * 100) / 100, duration: clip ? clip.dur : 0,
+          progress: bar ? (parseFloat(bar.style.width) || 0) : 0,
+          visible: !!(img && !img.hidden && getComputedStyle(img).visibility === "visible"),
+          replayVisible: $("cutReplayBtn") ? !$("cutReplayBtn").hidden : false,
+          replayClip: $("cutReplayBtn") ? ($("cutReplayBtn").getAttribute("data-clip") || "") : "",
+          inaugBtn: $("inaugCutBtn") ? !$("inaugCutBtn").hidden : false,
+          impBtn: $("impCutBtn") ? !$("impCutBtn").hidden : false,
+          fallback: $("cutFallback") ? !$("cutFallback").hidden : false };
+      },
+      play: function (key) { return v28CutPlay(key); },
+      close: function () { v28CutClose(); }
     },
     getSceneMotion: function () {
       var a = $("vnActor"), d = $("dialog"), s2 = $("vnSpeed");
