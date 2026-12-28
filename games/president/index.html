@@ -2162,18 +2162,50 @@ html, body, #app, #stage{ overscroll-behavior: contain; overscroll-behavior-x: n
 
 /* 컷 4 — 헌법재판소 최종 선고 */
 .imp-court{ display:flex; flex-direction:column; gap:8px; }
-.imp-bench{ display:grid; grid-template-columns:repeat(9, 1fr); gap:4px; padding:10px 8px 4px; border-radius:14px 14px 6px 6px;
+/* v33 — 재판관 9인 얼굴 벤치 (윗줄 5 + 아랫줄 4 · 첫 줄 가운데 = 재판소장 · 탭하면 평결 상세) */
+.imp-bench{ display:flex; flex-wrap:wrap; justify-content:center; gap:5px; padding:9px 5px 7px; border-radius:14px 14px 6px 6px;
   background:linear-gradient(180deg, rgba(64,22,22,.55), rgba(18,8,10,.8)); border:1px solid rgba(255,190,140,.28); border-bottom:3px solid rgba(190,130,70,.55); }
-.imp-justice{ display:block; }
-.imp-justice svg{ display:block; width:100%; height:auto; }
-.imp-justice .ij-body{ fill:#4a3340; transition:fill .3s ease; }
-.imp-justice .ij-face{ fill:#5d4450; transition:fill .3s ease; }
-.imp-justice .ij-glow{ opacity:0; transition:opacity .3s ease; }
-.imp-justice.on[data-v="uphold"] .ij-body{ fill:#e2543c; }
-.imp-justice.on[data-v="uphold"] .ij-face{ fill:#ffb49a; }
-.imp-justice.on[data-v="uphold"] .ij-glow{ opacity:.35; }
-.imp-justice.on[data-v="dismiss"] .ij-body{ fill:#5b76b0; }
-.imp-justice.on[data-v="dismiss"] .ij-face{ fill:#b9c8ea; }
+.imp-justice{ position:relative; flex:0 0 calc((100% - 20px) / 5); display:flex; flex-direction:column; align-items:center; gap:2px;
+  min-height:44px; padding:3px 2px 4px; border-radius:10px; border:1px solid rgba(255,220,170,.18); background:rgba(10,10,16,.55);
+  color:#f4ead2; font:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; transition:transform .12s ease, border-color .25s ease, background .25s ease, box-shadow .25s ease; }
+.imp-justice:active{ transform:scale(.96); }
+.imp-justice:focus-visible{ outline:2px solid #ffd98a; outline-offset:1px; }
+.imp-justice .ij-pic{ display:block; width:100%; aspect-ratio:1/1; border-radius:7px; overflow:hidden; background:#0b1020; box-shadow:0 0 0 1px rgba(255,255,255,.06) inset; }
+.imp-justice .ij-spr{ display:block; width:100%; height:100%; }
+.imp-justice .ij-name{ display:block; font-size:10px; font-weight:800; line-height:1.15; letter-spacing:-.4px; white-space:nowrap; color:#f0e6cf; }
+.imp-justice .ij-badge{ display:none; font-size:9.5px; font-weight:900; line-height:1.3; padding:0 6px; border-radius:99px; white-space:nowrap; }
+.imp-justice.on .ij-badge{ display:inline-block; }
+.imp-justice.on[data-v="uphold"]{ border-color:#ff9d84; background:linear-gradient(180deg, rgba(120,26,18,.86), rgba(48,10,10,.92)); box-shadow:0 0 12px rgba(255,110,80,.34); }
+.imp-justice.on[data-v="uphold"] .ij-badge{ background:#ffd98a; color:#3a1406; box-shadow:0 0 8px rgba(255,150,110,.7); }
+.imp-justice.on[data-v="dismiss"]{ border-color:#7fb6d8; background:linear-gradient(180deg, rgba(20,46,72,.86), rgba(7,18,32,.92)); box-shadow:0 0 10px rgba(110,170,220,.25); }
+.imp-justice.on[data-v="dismiss"] .ij-badge{ background:#9ad9ec; color:#05202b; }
+.imp-justice.chief{ border-color:rgba(255,217,138,.62); }
+.imp-justice.chief .ij-pic{ box-shadow:0 0 0 2px #e8c169 inset; }
+.imp-justice .ij-chief{ position:absolute; top:5px; left:50%; transform:translateX(-50%); font-size:8px; font-weight:900; letter-spacing:-.2px; line-height:1.3; padding:0 5px; border-radius:99px; background:#e8c169; color:#241a05; white-space:nowrap; pointer-events:none; }
+/* v33 — 재판관 1인 평결 상세 시트 */
+.jm-card{ max-width:380px; }
+.jm-top{ display:flex; align-items:center; gap:12px; margin:4px 30px 10px 0; }
+.jm-pic{ flex:0 0 84px; width:84px; height:84px; border-radius:16px; overflow:hidden; background:#0b1020; box-shadow:0 0 0 2px #e8c169 inset; }
+.jm-pic svg{ display:block; width:100%; height:100%; }
+.jm-info{ display:flex; flex-direction:column; gap:2px; min-width:0; }
+.jm-role{ font-size:11px; font-weight:800; color:#8a6a2e; letter-spacing:-.2px; }
+.jm-name{ font-family:var(--f-serif); font-size:24px; line-height:1.15; margin:0; letter-spacing:-.4px; color:var(--ink); }
+.jm-style{ align-self:flex-start; font-size:11px; font-weight:900; color:#fff3d6; background:#2d3a55; border-radius:99px; padding:2px 9px; }
+.jm-desc{ margin:0 0 10px; font-size:13px; line-height:1.6; color:var(--muted); word-break:keep-all; }
+.jm-verdict{ display:flex; flex-direction:column; gap:4px; border-radius:14px; padding:10px 12px; margin-bottom:12px; }
+.jm-verdict[data-v="uphold"]{ background:linear-gradient(180deg, rgba(110,16,16,.92), rgba(50,6,10,.94)); border:1.5px solid #ff8f78; }
+.jm-verdict[data-v="dismiss"]{ background:linear-gradient(180deg, rgba(16,52,74,.92), rgba(6,20,32,.94)); border:1.5px solid #8fd3e8; }
+.jm-vlabel{ font-size:10.5px; font-weight:900; letter-spacing:.6px; color:#ffe6b8; }
+.jm-verdict[data-v="dismiss"] .jm-vlabel{ color:#bde9f5; }
+.jm-quote{ margin:0; font-family:var(--f-serif); font-size:15.5px; line-height:1.5; color:#fff3d6; word-break:keep-all; }
+.jm-close{ width:100%; }
+/* v33 — 다른 29명 캐릭터 기자회견 셔터 플래시 / 취임 무대 연출 */
+.vn-flash{ position:absolute; inset:0; z-index:6; pointer-events:none; opacity:0;
+  background:radial-gradient(circle at 28% 18%, rgba(255,255,255,.95), rgba(255,255,255,.32) 22%, rgba(255,255,255,0) 52%), radial-gradient(circle at 80% 62%, rgba(255,255,255,.9), rgba(255,255,255,.22) 18%, rgba(255,255,255,0) 46%); }
+.vn-stage.v33-press-flash .vn-flash{ animation:v33PressFlash 1.35s ease-out both; }
+@keyframes v33PressFlash{ 0%{ opacity:0; } 6%{ opacity:.95; } 16%{ opacity:.05; } 28%{ opacity:.85; } 42%{ opacity:.1; } 56%{ opacity:.7; } 70%{ opacity:.05; } 100%{ opacity:0; } }
+.cer-stage.v33-inaug-fx{ animation:v33InaugGlow 2.4s ease-out both; }
+@keyframes v33InaugGlow{ 0%{ box-shadow:0 0 0 0 rgba(255,224,150,.9); } 30%{ box-shadow:0 0 42px 10px rgba(255,224,150,.55); } 100%{ box-shadow:0 0 0 0 rgba(255,224,150,0); } }
 .imp-court-num{ display:flex; align-items:baseline; gap:4px; flex-wrap:wrap; }
 .imp-court-num b{ font-family:var(--f-serif); font-size:30px; line-height:1; color:#ff9d84; font-variant-numeric:tabular-nums; }
 .imp-court-num span{ font-size:11.5px; font-weight:800; color:#eadfc6; }
@@ -2962,6 +2994,14 @@ body[data-view="story"] .vn-stage:not(.choosing) .vn-actor[data-who="me"] .vn-fr
   .imp-seats{ grid-template-columns:repeat(25, 1fr); gap:2px; padding:6px; }
   .imp-verdict, .imp-court-verdict{ padding:8px 10px; }
   .imp-verdict b, .imp-court-verdict b{ font-size:17px; }
+  /* v33 — 360×680·390×680: 재판관 9인 얼굴 벤치 + 주문·판정이 스크롤 없이 한 화면에 */
+  .imp-court{ gap:5px; }
+  .imp-bench{ gap:4px; padding:7px 5px 6px; }
+  .imp-justice{ gap:1px; padding:2px 2px 3px; }
+  .imp-justice .ij-name{ font-size:9.5px; }
+  .imp-justice .ij-badge{ font-size:9px; line-height:1.2; padding:0 5px; }
+  .imp-order-wrap{ min-height:84px; padding:8px 10px; }
+  .imp-order{ font-size:15px; min-height:44px; }
 }
 
 /* v21 — 360×680 취임식 1단계: 무대 높이·간격 컴팩트로 부부 배지·선서 버튼이 잘리지 않게 */
@@ -4532,6 +4572,7 @@ body[data-view="story"] .vn-stage.choosing .vn-dialog.me{ padding-top:11px; padd
           <div class="vn-bg" id="vnBg" aria-hidden="true"></div>
           <div class="vn-weather" aria-hidden="true"></div>
           <div class="vn-scrim" aria-hidden="true"></div>
+          <div class="vn-flash" id="vnFlash" aria-hidden="true"></div>
           <!-- v20 — 청사·광장 불법 폭력 난동 대응: 인라인 SVG 경광등·바리케이드·실드 방어선 (파일 추가 0) -->
           <div class="vn-riot" id="vnRiot" aria-hidden="true">
             <svg viewBox="0 0 390 660" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -4760,7 +4801,7 @@ body[data-view="story"] .vn-stage.choosing .vn-dialog.me{ padding-top:11px; padd
 
         <!-- 컷 4 — 한빛 헌법재판소 최종 선고 -->
         <div class="imp-court" id="impCourt" hidden>
-          <div class="imp-bench" id="impBench" aria-hidden="true"></div>
+          <div class="imp-bench" id="impBench" role="group" aria-label="한빛 헌법재판소 재판관 9인 — 탭하면 평결을 보여 줍니다"></div>
           <div class="imp-court-num"><b id="impCourtUp">0</b><span> / 9 재판관 인용 <em>인용 정족수 6인</em></span></div>
           <div class="imp-order-wrap"><span class="imp-order-tag">최종 선고</span><p class="imp-order" id="impOrder"></p></div>
           <div class="imp-court-verdict" id="impCourtVerdict" data-up="0" hidden>
@@ -4957,7 +4998,7 @@ body[data-view="story"] .vn-stage.choosing .vn-dialog.me{ padding-top:11px; padd
           <div><b>🎮 우리 게임에서는?</b><p><b>여론 48 미만 · 의회 35 이하 · 스캔들 2회↑</b>이 발동 스위치이고, 의회 점수는 국회 표결과 헌재 심판에서 살아남을지를 크게 갈라요!</p></div>
         </div>
         <div class="sg-chap">📚 한 판은 <b>15장 × 5편 = 75편</b> · 장면 <b>209편</b> 풀 · 모든 선택지 <b>5지선다(가·나·다·라·마)</b></div>
-        <div class="sg-note">오늘부터 대통령 v32 기준 실제 수치를 정리했어요 · 100% 가상 국가 한빛 공화국</div>
+        <div class="sg-note">오늘부터 대통령 v33 기준 실제 수치를 정리했어요 · 100% 가상 국가 한빛 공화국</div>
       </div>
       <div id="howPanelPlay" class="how-panel" role="tabpanel" hidden>
       <div class="how-steps">
@@ -5069,6 +5110,27 @@ body[data-view="story"] .vn-stage.choosing .vn-dialog.me{ padding-top:11px; padd
       <div class="eb-list" id="econBoomList"></div>
       <div class="eb-total" id="econBoomTotal"></div>
       <button id="econBoomOk" class="btn gold big" type="button">후폭풍 확인 ▶</button>
+    </div>
+  </div>
+
+  <!-- ============ v33 — 헌법재판소 재판관 1인 평결 상세 시트 (재판관 얼굴 카드 탭) ============ -->
+  <div id="justiceModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="jmName">
+    <div class="modal-card jm-card">
+      <button class="modal-close" data-close="justiceModal" type="button" aria-label="닫기">✕</button>
+      <div class="jm-top">
+        <span class="jm-pic" id="jmPic"></span>
+        <div class="jm-info">
+          <span class="jm-role" id="jmRole">한빛 헌법재판소 · 재판관</span>
+          <h2 id="jmName" class="jm-name">재판관</h2>
+          <span class="jm-style" id="jmStyle">헌법 수호</span>
+        </div>
+      </div>
+      <p class="jm-desc" id="jmDesc"></p>
+      <div class="jm-verdict" id="jmVerdict" data-v="uphold">
+        <span class="jm-vlabel" id="jmVlabel">이번 사건 평결</span>
+        <p class="jm-quote" id="jmQuote"></p>
+      </div>
+      <button class="btn gold big jm-close" data-close="justiceModal" type="button">확인</button>
     </div>
   </div>
 
@@ -5444,7 +5506,9 @@ window.PRESIDENT_DATA = (function () {
     pres_f:   { sheet: "portraits/sheet_pres_f.jpg",   cols: 5, rows: 3, w: 320, h: 400 },
     spouse_f: { sheet: "portraits/sheet_spouse_f.jpg", cols: 5, rows: 3, w: 320, h: 400 },
     spouse_m: { sheet: "portraits/sheet_spouse_m.jpg", cols: 5, rows: 3, w: 320, h: 400 },
-    npc:      { sheet: "portraits/sheet_npc.jpg",      cols: 3, rows: 2, w: 320, h: 400 }
+    npc:      { sheet: "portraits/sheet_npc.jpg",      cols: 3, rows: 2, w: 320, h: 400 },
+    /* v33 — 한빛 헌법재판소 재판관 9인 (3×3 · 240×240 정사각 셀 · 가운데 셀이 재판소장) */
+    justices: { sheet: "img/sheet_justices.jpg",        cols: 3, rows: 3, w: 240, h: 240 }
   };
   var SPRITE_ORDER = {
     pres_m: ["pres_1", "pres_2", "pres_3", "pres_4", "pres_5", "pres_6", "pres_7", "pres_8",
@@ -5455,7 +5519,8 @@ window.PRESIDENT_DATA = (function () {
                "spouse_f9", "spouse_f10", "spouse_f11", "spouse_f12", "spouse_f13", "spouse_f14", "spouse_f15"],
     spouse_m: ["spouse_m1", "spouse_m2", "spouse_m3", "spouse_m4", "spouse_m5", "spouse_m6", "spouse_m7", "spouse_m8",
                "spouse_m9", "spouse_m10", "spouse_m11", "spouse_m12", "spouse_m13", "spouse_m14", "spouse_m15"],
-    npc: ["npc_chief", "npc_citizen", "npc_econ", "npc_opposition", "npc_reporter", "npc_security"]
+    npc: ["npc_chief", "npc_citizen", "npc_econ", "npc_opposition", "npc_reporter", "npc_security"],
+    justices: ["just_1", "just_2", "just_3", "just_4", "just_5", "just_6", "just_7", "just_8", "just_9"]
   };
   var SPRITE_MAP = (function () {
     var map = {};
@@ -5811,6 +5876,33 @@ window.PRESIDENT_DATA = (function () {
     }
   };
 
+  /* ======================================================================
+     v33 — 한빛 헌법재판소 재판관 9인 (100% 가상 인물 · 실존 재판관 이름 금지)
+     · index 4(가운데) = 윤정호 헌법재판소장 · just_5
+     · view-impeach 4컷(#impBench · renderImpCourt)에서 9명 얼굴 카드로 표시되고
+       탭하면 이름·직책·성향·이번 사건 평결 한마디(인용/기각)를 보여 준다.
+     ====================================================================== */
+  var JUSTICES = [
+    { id: "just_1", img: "just_1", name: "강서연", role: "재판관", style: "절차 엄정", desc: "법정 절차와 기록을 한 줄도 건너뛰지 않는 원칙주의자. 소송 서류의 날짜와 서명 하나까지 직접 확인한다.",
+      quoteUp: "“절차가 흔들리면 결론도 흔들립니다. 기록이 인용을 가리켰습니다.”", quoteDown: "“혐의는 보이나, 절차와 증거가 정족수에 이르지 못했습니다. 기각입니다.”" },
+    { id: "just_2", img: "just_2", name: "박민재", role: "재판관", style: "의회 존중", desc: "대의기관 국회의 판단을 넓게 존중하는 온화한 법관. 다만 헌법 위반의 선을 넘을 때는 단호하다.",
+      quoteUp: "“국회의 탄핵 의지는 국민의 대리 의사입니다. 존중해야 합니다.”", quoteDown: "“국회의 판단을 존중하되, 헌법 위반까지는 이르지 않았습니다.”" },
+    { id: "just_3", img: "just_3", name: "이수진", role: "재판관", style: "기본권 균형", desc: "기본권 침해 여부를 가장 세심하게 따지는 재판관. 약자의 목소리에 오래 귀 기울여 왔다.",
+      quoteUp: "“국민의 기본권을 짓밟은 권력은 더 이상 보호받을 수 없습니다.”", quoteDown: "“권력의 남용은 보이나, 기본권 침해의 직접 증명이 부족합니다.”" },
+    { id: "just_4", img: "just_4", name: "최현우", role: "재판관", style: "법리 원칙", desc: "감정도 여론도 아닌 오직 헌법 조문과 법리로만 판단하는 냉철한 법관.",
+      quoteUp: "“헌법 조문에 비추어 볼 때, 위반은 명백합니다.”", quoteDown: "“헌법 조문에 근거가 없습니다. 법리는 기각을 말합니다.”" },
+    { id: "just_5", img: "just_5", name: "윤정호", role: "헌법재판소장", style: "헌법 수호", chief: true, desc: "재판관 9인의 수장. 평의를 조용히 이끌며 마지막에 선고문을 읽는다. 헌법만을 권력 위에 두겠다는 소신의 법관.",
+      quoteUp: "“헌법은 권력 위에 서 있습니다. 오늘, 그 사실을 확인합니다.”", quoteDown: "“헌법 수호는 권력의 교체가 아니라 절차의 엄정함으로 이룹니다.”" },
+    { id: "just_6", img: "just_6", name: "정하늘", role: "재판관", style: "민생 안정", desc: "파면이 초래할 국정 공백과 민생 혼란을 먼저 살피는 현실주의 법관.",
+      quoteUp: "“민생이 무너진 책임은 결국 청구인에게 있습니다.”", quoteDown: "“국정의 혼란은 크지만, 파면보다 안정이 우선입니다.”" },
+    { id: "just_7", img: "just_7", name: "한도윤", role: "재판관", style: "국가 안보", desc: "안보와 치안의 공백에 엄격한 재판관. 군 출신 법무 장교로 알려져 있다.",
+      quoteUp: "“안보의 공백을 만든 권력은 책임을 피할 수 없습니다.”", quoteDown: "“안보 위기 속 권력 공백은 더 큰 위험입니다. 기각합니다.”" },
+    { id: "just_8", img: "just_8", name: "조혜림", role: "재판관", style: "공익 엄격", desc: "공적 권한을 사적 이익에 썼다면 한 치도 봐주지 않는 엄정한 재판관.",
+      quoteUp: "“공적 권한을 사익에 썼다면, 그것이야말로 헌법 위반입니다.”", quoteDown: "“공익 침해를 인정할 만한 증거가 부족합니다.”" },
+    { id: "just_9", img: "just_9", name: "오태석", role: "재판관", style: "헌정 관행", desc: "오랜 헌정 관행과 대통령제의 관례를 중시하는 원로 법관. 판결문이 간결하기로 유명하다.",
+      quoteUp: "“헌정 관행을 무시한 통치는 오래가지 못합니다. 인용합니다.”", quoteDown: "“헌정 관행에 비추어 이 사안은 파면 사유에 이르지 않습니다.”" }
+  ];
+
 /* v16 — 한빛리서치 중간 여론조사 데이터 */
   var POLL = {"brand": "한빛리서치", "paper": "한빛일보", "sample": "가상 조사 · 전국 성인 1,000명 · 95% 신뢰수준 ±3.1%p", "badgePrefix": "제", "badgeSuffix": "차 정기 여론조사 속보", "posLabel": "긍정(지지)", "negLabel": "부정", "undLabel": "유보", "gens": [{"key": "g20", "label": "20·30대"}, {"key": "g40", "label": "40·50대"}, {"key": "g60", "label": "60대+"}], "headlines": {"high": ["지지율 {pos}%로 고공행진… “이대로 가면 임기 마무리도 무난”", "긍정 평가 {pos}%… 한빛리서치 “집권 후반 최고 수준”", "지지율 {pos}% 회복… “위기 넘겼다” 평가 우세"], "upBig": ["지지율 {pos}%… 한 달 만에 반등, “{delta}%p 급등”", "긍정 평가 {pos}%까지 상승… 지지층 다시 결집", "“국정 동력 살아나나” 지지율 {pos}%로 껑충"], "up": ["지지율 {pos}%… 소폭 상승, “숨 고르기 성공”", "긍정 평가 {pos}%, 완만한 회복세", "한빛리서치 “긍정 {pos}%… 하락세 멈췄다”"], "flat": ["지지율 {pos}% 제자리… 팽팽한 여론 지형", "긍정 {pos}%·부정 {neg}%… 여전히 오차범위 안팎 접전", "“숫자로는 보합” 지지율 {pos}%… 여론은 안갯속"], "down": ["지지율 {pos}%로 소폭 하락… “경제·민생이 발목”", "긍정 평가 {pos}%… 한빛리서치 “지지층 이탈 조짐”", "지지율 {pos}%로 내려… “국감·당대표 갈등 여파”"], "downBig": ["지지율 {pos}%… {delta}%p 급락, “임기 반환점 빨간불”", "긍정 평가 {pos}%까지 추락… 한빛리서치 “위기감 확산”", "“등 돌린 민심” 지지율 {pos}%… 부정이 긍정 교차"], "low": ["지지율 {pos}%… “레임덕 경고음” 한빛리서치 속보", "긍정 평가 {pos}%… 홍보가 아니라 쇄신이 필요하다는 목소리", "지지율 {pos}%… “이대로면 탄핵·심판 여론까지” 우려"]}};
 
@@ -5844,6 +5936,7 @@ window.PRESIDENT_DATA = (function () {
     CABINET: CABINET,
     COUNCIL: COUNCIL,
     IMPEACH: IMPEACH,
+    JUSTICES: JUSTICES,
     NICK: {
       MIN: 2, MAX: 3,
       BAD: ["시발", "씨발", "병신", "존나", "개새", "새끼", "미친", "꺼져", "닥쳐", "애미", "애비",
@@ -6918,7 +7011,7 @@ window.PRESIDENT_DATA = (function () {
     var inNews = vn.phase === "news";
     return {
       v: 2,
-      ver: 32,
+      ver: 33,
       phase: state.runPhase || "party",
       nick: state.nick,
       avatar: state.avatar,
@@ -11415,23 +11508,41 @@ window.PRESIDENT_DATA = (function () {
     }
   }
 
-  /* ---------- 컷 4 — 한빛 헌법재판소 최종 선고 ---------- */
+  /* ---------- 컷 4 — 한빛 헌법재판소 최종 선고 (v33: 재판관 9인 얼굴 초상 카드 · 5+4 벤치 · 탭하면 상세 평결) ---------- */
+  function justicesList() {
+    var list = (typeof D !== "undefined" && D.JUSTICES && D.JUSTICES.length === 9) ? D.JUSTICES : null;
+    if (list) return list;
+    var fb = [];
+    for (var i = 0; i < 9; i++) fb.push({ id: "just_" + (i + 1), img: "just_" + (i + 1), name: "재판관 " + (i + 1), role: i === 4 ? "헌법재판소장" : "재판관", style: i === 4 ? "헌법 수호" : "헌법 수호", chief: i === 4, quoteUp: "", quoteDown: "" });
+    return fb;
+  }
+  /* 윗줄 5명(가운데 = 재판소장) + 아랫줄 4명 — index 4(재판소장)가 첫 줄 한가운데 */
+  var V33_BENCH_ORDER = [0, 1, 4, 2, 3, 5, 6, 7, 8];
+  function v33BenchHtml() {
+    var list = justicesList(), html = "";
+    for (var n = 0; n < V33_BENCH_ORDER.length; n++) {
+      var i = V33_BENCH_ORDER[n], j = list[i] || {};
+      var name = j.name || "재판관";
+      var role = j.role || "재판관";
+      html += '<button type="button" class="imp-justice' + (j.chief ? " chief" : "") + '" data-i="' + i + '" aria-label="' + escHtml(name + " " + role + " · 평결 보기") + '">' +
+        '<span class="ij-pic">' + sprSvg(j.img || ("just_" + (i + 1)), "ij-spr", name + " " + role) + '</span>' +
+        (j.chief ? '<span class="ij-chief">재판소장</span>' : '') +
+        '<span class="ij-name">' + escHtml(name) + '</span>' +
+        '<span class="ij-badge" aria-hidden="true"></span>' +
+        '</button>';
+    }
+    return html;
+  }
   function renderImpCourt(court, instant) {
     var bench = $("impBench");
     if (bench && bench.getAttribute("data-n") !== "9") {
-      var bh = "";
-      for (var i = 0; i < 9; i++) {
-        bh += '<span class="imp-justice" data-i="' + i + '"><svg viewBox="0 0 40 50" aria-hidden="true">' +
-          '<ellipse class="ij-glow" cx="20" cy="14" rx="14" ry="14" fill="#ff9d84" opacity="0"/>' +
-          '<circle class="ij-face" cx="20" cy="14" r="8"/>' +
-          '<path class="ij-body" d="M5 50c0-11 6-19 15-19s15 8 15 19z"/>' +
-          '<path d="M20 31v10" stroke="#ffd98a" stroke-width="1.6" opacity=".65"/>' +
-          '</svg></span>';
-      }
-      bench.innerHTML = bh; bench.setAttribute("data-n", "9");
+      bench.innerHTML = v33BenchHtml();
+      bench.setAttribute("data-n", "9");
+      bench.setAttribute("role", "group");
+      bench.setAttribute("aria-label", "한빛 헌법재판소 재판관 9인 — 탭하면 평결을 보여 줍니다");
     }
     var els = document.querySelectorAll("#impBench .imp-justice");
-    for (var k = 0; k < els.length; k++) { els[k].classList.remove("on"); els[k].removeAttribute("data-v"); }
+    for (var k = 0; k < els.length; k++) { els[k].classList.remove("on"); els[k].removeAttribute("data-v"); var bb = els[k].querySelector(".ij-badge"); if (bb) bb.textContent = ""; }
     $("impCourtUp").textContent = "0";
     $("impOrder").textContent = "";
     $("impCourtVerdict").hidden = true;
@@ -11453,8 +11564,43 @@ window.PRESIDENT_DATA = (function () {
   function impLightJustice(i, court) {
     var el = document.querySelector('#impBench .imp-justice[data-i="' + i + '"]');
     if (!el) return;
-    el.setAttribute("data-v", i < court.uphold ? "uphold" : "dismiss");
+    var up = i < court.uphold;
+    el.setAttribute("data-v", up ? "uphold" : "dismiss");
+    var b = el.querySelector(".ij-badge");
+    if (b) b.textContent = up ? "인용" : "기각";
     el.classList.add("on");
+  }
+  /* v33 — 재판관 1명의 이번 사건 평결(인용/기각) */
+  function v33JusticeVerdict(i) {
+    var im = state.impeach || {};
+    var c = im.court;
+    if (!c) return null;
+    return (Number(i) < (Number(c.uphold) || 0)) ? "uphold" : "dismiss";
+  }
+  function v33OpenJusticeModal(i) {
+    var list = justicesList(), j = list[i];
+    if (!j) return;
+    var v = v33JusticeVerdict(i);
+    var pic = $("jmPic");
+    if (pic) pic.innerHTML = sprSvg(j.img || ("just_" + (i + 1)), "jm-spr", j.name + " " + (j.role || "재판관"));
+    if ($("jmRole")) $("jmRole").textContent = "한빛 헌법재판소 · " + (j.role || "재판관");
+    if ($("jmName")) $("jmName").textContent = j.name || "";
+    if ($("jmStyle")) $("jmStyle").textContent = j.style || "";
+    if ($("jmDesc")) $("jmDesc").textContent = j.desc || "";
+    var box = $("jmVerdict"), lab = $("jmVlabel"), q = $("jmQuote");
+    if (box) {
+      if (v) {
+        box.hidden = false;
+        box.setAttribute("data-v", v);
+        if (lab) lab.textContent = "이번 사건 평결 · " + (v === "uphold" ? "인용" : "기각");
+        if (q) q.textContent = (v === "uphold" ? j.quoteUp : j.quoteDown) || "";
+      } else {
+        box.hidden = true; box.removeAttribute("data-v");
+        if (lab) lab.textContent = "이번 사건 평결";
+        if (q) q.textContent = "";
+      }
+    }
+    openModal("justiceModal");
   }
   function impFinishOrder(court, instant) {
     var c4 = IMP_D.cut4 || {};
@@ -11476,7 +11622,14 @@ window.PRESIDENT_DATA = (function () {
     if (!court) return;
     var c4 = IMP_D.cut4 || {};
     var els = document.querySelectorAll("#impBench .imp-justice");
-    for (var i = 0; i < els.length; i++) { els[i].setAttribute("data-v", i < court.uphold ? "uphold" : "dismiss"); els[i].classList.add("on"); }
+    for (var i = 0; i < els.length; i++) {
+      var idx = Number(els[i].getAttribute("data-i")) || 0;
+      var up = idx < court.uphold;
+      els[i].setAttribute("data-v", up ? "uphold" : "dismiss");
+      var bb = els[i].querySelector(".ij-badge");
+      if (bb) bb.textContent = up ? "인용" : "기각";
+      els[i].classList.add("on");
+    }
     $("impCourtUp").textContent = String(court.uphold);
     var v = $("impCourtVerdict");
     v.hidden = false;
@@ -15827,32 +15980,34 @@ window.PRESIDENT_DATA = (function () {
      · <img src="video/clip_*.webp"> + <audio audio/clip_*.mp3> 동시 재생 → 4초 경과 시 자동 종료 · 건너뛰기 · 실패 시 즉시 폴백
      · v30: 취임식(inaug)·기자회견(press) = 대표 AI 오프닝 → 4초 뒤 이어서 '내 캐릭터'(고른 실제 얼굴) 본편 무대로 이동
      · v32: 얼굴이 나오던 앞얼굴 컷신을 얼굴 비노출 '뒷모습·원경' 컷신으로 교체(360×640 · 9:16 무크롭 · 5편)
-            — 취임식은 고른 캐릭터의 성별(currentFace().gender)에 따라 남성(m)/여성(f) 뒷모습을 자동 분기,
-              기자회견은 남/여 공통 뒷모습(clip_press_back.webp) + 또렷한 v30 오디오(clip_press.mp3, -19.2dB) 재사용,
-              법정(court)·난동(riot)은 기존 AI 영상·오디오 그대로 유지한다. */
+     · v33: 사용자가 고른 캐릭터(pres_5)의 정면 얼굴 그대로 취임식 손인사·기자회견 AI 컷신(clip_inaug_p5 · clip_press_p5)을 새로 제작.
+            — inaug·press 는 v33IsP5()===true 일 때만 재생하고, 다른 29명 캐릭터에게는 pres_5 영상이 1프레임도 나오지 않는다
+              (다른 캐릭터는 본인 정면 무대 + 폭죽/꽃가루/함성, 기자회견 장면 + 셔터 플래시로 바로 진입).
+            — court(법정 판사)·riot(비서실장)은 제3자 인물 컷신이므로 모든 캐릭터에서 그대로 재생한다. */
   var V28_CLIPS = {
-    inaug: { src: "video/clip_inaug_back_m.webp", audio: "audio/clip_inaug_back_m.mp3", kicker: "🎬 AI 컷신 · 제21대 대통령 취임식", title: "취임식 — 오른손을 높이 들고, 꽃가루가 쏟아지다", sub: "수만 인파의 환호와 폭죽 속에서 대통령이 취임의 첫 인사를 건넨다.", dur: 4 },
-    press: { src: "video/clip_press_back.webp", audio: "audio/clip_press.mp3", kicker: "🎬 AI 컷신 · 정부 언론 브리핑룸", title: "대통령, 마이크 앞에 서다", sub: "카메라 플래시 세례 속, 진지한 목소리로 첫 발언이 시작된다.", dur: 4 },
+    inaug: { src: "video/clip_inaug_p5.webp", audio: "audio/clip_inaug_p5.mp3", kicker: "🎬 AI 컷신 · 제21대 대통령 취임식", title: "취임식 — 손을 높이 들고, 꽃가루가 쏟아지다", sub: "수만 인파의 환호와 폭죽 속에서 대통령이 취임의 첫 인사를 건넨다.", dur: 4 },
+    press: { src: "video/clip_press_p5.webp", audio: "audio/clip_press_p5.mp3", kicker: "🎬 AI 컷신 · 정부 언론 브리핑룸", title: "대통령, 마이크 앞에 서다", sub: "카메라 플래시 세례 속, 진지한 목소리로 첫 발언이 시작된다.", dur: 4 },
     court: { src: "video/clip_court.webp", audio: "audio/clip_court.mp3", kicker: "🎬 AI 컷신 · 한빛 대법정", title: "법봉이 내려친다 — 최종 선고", sub: "엄숙한 법대 위, 판사의 한마디가 임기의 방향을 가른다.", dur: 4 },
     riot: { src: "video/clip_riot.webp", audio: "audio/clip_riot.mp3", kicker: "🎬 AI 컷신 · 청사 광장 위기 상황", title: "경광등이 켜진 밤, 긴급 보고", sub: "빗속의 청사 광장 — 비서실장이 무전을 잡고 다급하게 보고한다.", dur: 4 }
   };
-  /* v32 — 컷신 파일 선택: 취임식은 현재 캐릭터 성별에 맞는 뒷모습(m/f)을 고른다. 나머지는 V28_CLIPS 그대로. */
-  function v32InaugVariant() {
-    try {
-      var f = (typeof currentFace === "function") ? currentFace() : null;
-      return (f && f.gender === "f") ? "f" : "m";
-    } catch (e) { return "m"; }
+  /* v33 — 내가 고른 캐릭터가 pres_5 인지 여부 */
+  function v33IsP5() {
+    try { var f = currentFace(); return !!(f && f.id === "pres_5"); } catch (e) { return false; }
   }
-  function v32Clip(key) {
+  /* v33 — 컷신 파일 선택: inaug·press 는 pres_5 일 때만 정면 AI 컷신을 돌려준다.
+     다른 29명에게는 null → 절대 pres_5 영상이 나오지 않는다. court·riot 는 항상 그대로. */
+  function v33Clip(key) {
     var clip = V28_CLIPS[key];
     if (!clip) return null;
-    if (key === "inaug") {
-      var g = v32InaugVariant();
-      return { src: "video/clip_inaug_back_" + g + ".webp", audio: "audio/clip_inaug_back_" + g + ".mp3",
-        kicker: clip.kicker, title: clip.title, sub: clip.sub, dur: clip.dur, variant: g };
+    if (key === "inaug" || key === "press") {
+      if (!v33IsP5()) return null;
+      return { src: clip.src, audio: clip.audio, kicker: clip.kicker, title: clip.title, sub: clip.sub, dur: clip.dur, variant: "p5" };
     }
     return clip;
   }
+  /* v32 호환 별칭 */
+  function v32Clip(key) { return v33Clip(key); }
+  function v32InaugVariant() { return v33IsP5() ? "p5" : "own"; }
   var v28Cut = { open: false, key: "", shown: {}, endTimer: 0, barTimer: 0, closeTimer: 0, t0: 0 };
   var v28CutAudio = null;          /* v30 — 컷신 전용 <audio> (영상과 동시 재생 · 종료/건너뛰기/화면 이탈 시 즉시 정지) */
   var v28CutAudioState = "off";    /* "on" 재생 중 | "off" 소리 끔 | "blocked" 자동재생 차단(탭하면 켜짐) */
@@ -15869,11 +16024,11 @@ window.PRESIDENT_DATA = (function () {
 
   /* v30 — 컷신 문구: 대표 AI 오프닝 + 이어지는 내 캐릭터 본편 예고 한 줄 */
   function v30CutCopy(key) {
-    var clip = v32Clip(key) || {};
+    var clip = v33Clip(key) || {};
     var nick = state.nick || "대통령";
     var next = "";
-    if (key === "inaug") next = "잠시 후 내 캐릭터(" + nick + ")의 취임 무대가 시작됩니다";
-    else if (key === "press") next = "잠시 후 내 캐릭터(" + nick + ")의 기자회견이 시작됩니다";
+    if (key === "inaug") next = "내 캐릭터(" + nick + ") 취임 무대로 바로 이어집니다";
+    else if (key === "press") next = "내 캐릭터(" + nick + ") 기자회견으로 이어집니다";
     return { kicker: clip.kicker || "🎬 AI 컷신", title: clip.title || "", sub: clip.sub || "", badge: (clip.dur || 4) + "초 · AI 모션", next: next };
   }
 
@@ -16000,6 +16155,8 @@ window.PRESIDENT_DATA = (function () {
   }
   function v28CutAuto(key, tries) {
     if (!V28_CLIPS[key] || v28Cut.shown[key] || v28Cut.open) return;
+    /* v33 — 내 캐릭터가 pres_5 가 아니면 inaug·press AI 컷신은 자동 재생하지 않는다 */
+    if (!v33Clip(key)) return;
     var t = Number(tries) || 0;
     setTimeout(function () {
       if (v28Cut.open || v28Cut.shown[key]) return;
@@ -16027,17 +16184,63 @@ window.PRESIDENT_DATA = (function () {
   }
   function v28SetReplayBtn(btn, key) {
     if (!btn) return;
-    if (key && V28_CLIPS[key]) { btn.hidden = false; btn.setAttribute("data-clip", key); }
+    if (key && v33Clip(key)) { btn.hidden = false; btn.setAttribute("data-clip", key); }
     else { btn.hidden = true; btn.removeAttribute("data-clip"); }
+  }
+  /* v33 — 다른 29명 캐릭터용 정면 연출 (pres_5 영상 없이 본인 얼굴만 나오는 무대/장면에서 연출) */
+  var v33PressTimer = 0, v33PressAudio = null, v33InaugFxTimer = 0;
+  function v33StopPressAudio() {
+    try { if (v33PressAudio) { v33PressAudio.pause(); v33PressAudio.currentTime = 0; } } catch (e) {}
+  }
+  function v33PressFx(withSound) {
+    var st = $("vnStage");
+    if (st) {
+      st.classList.remove("v33-press-flash"); void st.offsetWidth; st.classList.add("v33-press-flash");
+      if (v33PressTimer) clearTimeout(v33PressTimer);
+      v33PressTimer = setTimeout(function () { if (st) st.classList.remove("v33-press-flash"); v33PressTimer = 0; }, 1500);
+    }
+    if (withSound && save.sound) {
+      try {
+        if (!v33PressAudio) { v33PressAudio = new Audio(); v33PressAudio.preload = "auto"; }
+        v33StopPressAudio();
+        v33PressAudio.src = "audio/clip_press_p5.mp3";
+        v33PressAudio.volume = 0.9;
+        var p = v33PressAudio.play();
+        if (p && p.catch) p.catch(function () {});
+      } catch (e) {}
+    }
+  }
+  function v33InaugFx() {
+    /* 본인 정면 취임 무대 — 꽃가루·플래시·함성 (컷신 없이 바로 연출) */
+    try { flashCeremony(); burstPetals(); } catch (e) {}
+    try { if (typeof sfxCheer === "function") sfxCheer(); } catch (e2) {}
+    var st = $("cerStage");
+    if (st) {
+      st.classList.remove("v33-inaug-fx"); void st.offsetWidth; st.classList.add("v33-inaug-fx");
+      if (v33InaugFxTimer) clearTimeout(v33InaugFxTimer);
+      v33InaugFxTimer = setTimeout(function () { if (st) st.classList.remove("v33-inaug-fx"); v33InaugFxTimer = 0; }, 2600);
+    }
   }
   function v28BindSceneCut(sceneId, ss, live) {
     var key = v28ClipForScene(sceneId, ss);
-    v28SetReplayBtn($("cutReplayBtn"), key);
+    var hasAi = !!(key && v33Clip(key));
+    v28SetReplayBtn($("cutReplayBtn"), hasAi ? key : "");
+    if (key === "press" && !hasAi) {
+      /* v33 — pres_5 가 아닌 캐릭터: pres_5 기자회견 영상 대신 본인 기자회견 장면 + 셔터 플래시 */
+      if (live) v33PressFx(true);
+      return;
+    }
     if (key && live) v28CutAuto(key);
   }
   function v28BindInaugCut(live) {
-    v28SetReplayBtn($("inaugCutBtn"), "inaug");
-    if (live) v28CutAuto("inaug");
+    if (v33IsP5()) {
+      v28SetReplayBtn($("inaugCutBtn"), "inaug");
+      if (live) v28CutAuto("inaug");
+      return;
+    }
+    /* v33 — 다른 29명: pres_5 컷신 없이 본인 취임 무대 + 꽃가루·폭죽·함성 바로 진입 */
+    v28SetReplayBtn($("inaugCutBtn"), "");
+    if (live) v33InaugFx();
   }
   function v28SetImpCutBtn(on) { v28SetReplayBtn($("impCutBtn"), on ? "court" : ""); }
   function v28CourtCut(live) { v28SetImpCutBtn(true); if (live) v28CutAuto("court"); }
@@ -16070,6 +16273,14 @@ window.PRESIDENT_DATA = (function () {
     if (ib) ib.addEventListener("click", function (e) { e.stopPropagation(); sfxClick(); v28CutPlay("inaug"); });
     var cb = $("impCutBtn");
     if (cb) cb.addEventListener("click", function (e) { e.stopPropagation(); sfxClick(); v28CutPlay("court"); });
+    /* v33 — 헌법재판소 재판관 얼굴 카드 탭 → 평결 상세 모달 (이벤트 위임: 벤치는 innerHTML로 다시 그려진다) */
+    var jb = $("impBench");
+    if (jb) jb.addEventListener("click", function (e) {
+      var t = e.target && e.target.closest ? e.target.closest(".imp-justice") : null;
+      if (!t) return;
+      try { sfxClick(); } catch (e0) {}
+      v33OpenJusticeModal(Number(t.getAttribute("data-i")));
+    });
   }
 
   /* 테스트·웹 패치용 최소 노출 (읽기 전용 정보) */
@@ -16304,6 +16515,47 @@ window.PRESIDENT_DATA = (function () {
       },
       play: function (key) { return v28CutPlay(key); },
       close: function () { v28CutClose(); }
+    },
+    /* v33 — 검증용 읽기 전용 노출 (pres_5 정면 컷신 분기 · 재판관 9인 벤치 · 상세 모달) */
+    v33: {
+      isP5: function () { return v33IsP5(); },
+      clipFor: function (key) { var c = v33Clip(key); return c ? { src: c.src, audio: c.audio, dur: c.dur } : null; },
+      getJustices: function () { return JSON.parse(JSON.stringify(D.JUSTICES || [])); },
+      getBench: function () {
+        var els = document.querySelectorAll("#impBench .imp-justice");
+        var out = [];
+        for (var i = 0; i < els.length; i++) {
+          var e = els[i], b = e.getBoundingClientRect();
+          var pic = e.querySelector(".ij-pic");
+          var pb = pic ? pic.getBoundingClientRect() : null;
+          out.push({ i: Number(e.getAttribute("data-i")), name: e.querySelector(".ij-name") ? e.querySelector(".ij-name").textContent : "",
+            chief: e.classList.contains("chief"), on: e.classList.contains("on"), v: e.getAttribute("data-v") || "",
+            badge: e.querySelector(".ij-badge") ? e.querySelector(".ij-badge").textContent : "",
+            sq: e.querySelector(".ij-spr") ? e.querySelector(".ij-spr").getAttribute("data-spr") : "",
+            t: Math.round(b.top), b: Math.round(b.bottom), l: Math.round(b.left), r: Math.round(b.right), w: Math.round(b.width), h: Math.round(b.height),
+            picW: pb ? Math.round(pb.width) : 0, picH: pb ? Math.round(pb.height) : 0 });
+        }
+        var be = $("impBench");
+        return { n: els.length, items: out, bench: be ? (function () { var r = be.getBoundingClientRect(); return { t: Math.round(r.top), b: Math.round(r.bottom), l: Math.round(r.left), r: Math.round(r.right), w: Math.round(r.width), h: Math.round(r.height) }; })() : null,
+          up: $("impCourtUp") ? $("impCourtUp").textContent : "", order: $("impOrder") ? $("impOrder").textContent : "" };
+      },
+      openJustice: function (i) { v33OpenJusticeModal(i); },
+      getJusticeModal: function () {
+        var m = $("justiceModal"), v = $("jmVerdict");
+        return { open: !!(m && m.classList.contains("open")), name: $("jmName") ? $("jmName").textContent : "",
+          role: $("jmRole") ? $("jmRole").textContent : "", style: $("jmStyle") ? $("jmStyle").textContent : "",
+          v: v ? (v.getAttribute("data-v") || "") : "", vHidden: v ? !!v.hidden : true,
+          vlabel: $("jmVlabel") ? $("jmVlabel").textContent : "", quote: $("jmQuote") ? $("jmQuote").textContent : "",
+          pic: $("jmPic") ? !!$("jmPic").querySelector("svg") : false };
+      },
+      getFx: function () {
+        var st = $("vnStage"), cs = $("cerStage");
+        return { pressFlash: !!(st && st.classList.contains("v33-press-flash")), inaugFx: !!(cs && cs.classList.contains("v33-inaug-fx")),
+          petals: $("cerPetals") ? $("cerPetals").children.length : 0 };
+      },
+      pressFx: function () { v33PressFx(false); },
+      bindInaugCut: function (live) { try { v28BindInaugCut(!!live); return true; } catch (e) { return false; } },
+      bindSceneCut: function (sceneId, bg, live) { try { v28BindSceneCut(sceneId, { bg: bg || "" }, !!live); return true; } catch (e) { return false; } }
     },
     getSceneMotion: function () {
       var a = $("vnActor"), d = $("dialog"), s2 = $("vnSpeed");

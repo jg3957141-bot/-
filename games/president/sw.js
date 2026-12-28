@@ -1,16 +1,17 @@
 /* ==========================================================================
-   오늘부터 대통령 — 단독 서비스 워커 (president-v32 · 네트워크 우선)
+   오늘부터 대통령 — 단독 서비스 워커 (president-v33 · 네트워크 우선)
    - scope: ./games/president/ 안에서만 동작 (피키 오락실 SW와 캐시·범위 분리)
-   - 모든 캐시 조회는 president-v32 캐시 안에서만 한다.
+   - 모든 캐시 조회는 president-v33 캐시 안에서만 한다.
    - 활성화 시 같은 앱의 구버전 캐시(president-*)는 통째로 삭제하고,
      다른 앱 캐시에 섞여 들어간 /games/president/ 범위 항목만 골라 정리한다.
    - 설치 시 핵심 파일 프리캐시 → 오프라인에서도 앱 열림
    - 페이지 이동·앱 코드(index.html, manifest): 네트워크 우선
-   - 이미지(icons/*, portraits/*) · 음성(audio/*.mp3) · AI 컷신(video/*.webp · audio/clip_*.mp3): 캐시 우선
-   - v32: 뒷모습·원경 AI 컷신 5편(inaug_back_m·inaug_back_f·press_back·court·riot) 영상(webp) + 오디오(clip_*.mp3 5개)를 모두 프리캐시한다
-     (앞얼굴이 나오던 구 취임식·기자회견 컷신 3파일은 제거됨)
+   - 이미지(icons/*, portraits/*, img/*) · 음성(audio/*.mp3) · AI 컷신(video/*.webp · audio/clip_*.mp3): 캐시 우선
+   - v33: 사용자가 고른 캐릭터(pres_5)의 정면 얼굴 AI 컷신 2편(inaug_p5·press_p5) + 제3자 컷신(court·riot) = 4편(webp)과
+     오디오(clip_*.mp3 4개)를 모두 프리캐시한다. 헌법재판소 재판관 9인 시트(img/sheet_justices.jpg)도 프리캐시한다.
+     (뒷모습·원경 컷신 5파일과 구 기자회견 오디오는 제거됨)
    ========================================================================== */
-const CACHE_NAME = "president-v32";
+const CACHE_NAME = "president-v33";
 const SCOPE = self.registration.scope;
 const SCOPE_PATH = new URL(SCOPE).pathname;
 
@@ -26,14 +27,13 @@ const PRECACHE_URLS = [
   "./portraits/sheet_spouse_f.jpg",
   "./portraits/sheet_spouse_m.jpg",
   "./portraits/sheet_npc.jpg",
-  "./video/clip_inaug_back_m.webp",
-  "./video/clip_inaug_back_f.webp",
-  "./video/clip_press_back.webp",
+  "./img/sheet_justices.jpg",
+  "./video/clip_inaug_p5.webp",
+  "./video/clip_press_p5.webp",
   "./video/clip_court.webp",
   "./video/clip_riot.webp",
-  "./audio/clip_inaug_back_m.mp3",
-  "./audio/clip_inaug_back_f.mp3",
-  "./audio/clip_press.mp3",
+  "./audio/clip_inaug_p5.mp3",
+  "./audio/clip_press_p5.mp3",
   "./audio/clip_court.mp3",
   "./audio/clip_riot.mp3",
   "./audio/vote_close.mp3",
@@ -92,7 +92,7 @@ function inScope(url) {
 }
 
 function isImage(url) {
-  return url.pathname.startsWith(SCOPE_PATH + "icons/") || url.pathname.startsWith(SCOPE_PATH + "portraits/") || url.pathname.startsWith(SCOPE_PATH + "audio/") || url.pathname.startsWith(SCOPE_PATH + "video/");
+  return url.pathname.startsWith(SCOPE_PATH + "icons/") || url.pathname.startsWith(SCOPE_PATH + "portraits/") || url.pathname.startsWith(SCOPE_PATH + "img/") || url.pathname.startsWith(SCOPE_PATH + "audio/") || url.pathname.startsWith(SCOPE_PATH + "video/");
 }
 
 function cacheKeyFor(url) {
