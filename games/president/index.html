@@ -2692,7 +2692,71 @@ body[data-view="story"] .vn-stage{ flex:1 1 auto; }
 }
 
 /* ==========================================================================
-   v19 — 수개표(300장) 한 화면 컴팩트 레이아웃
+   v25 — 법정 구속 → 구치소·교도소 수감 컷신 (인라인 SVG 무대 · 4컷)
+   · 1컷 호송 → 2컷 독방 → 3컷 옥중 첫 행보 4지선다 → 4컷 철창 너머의 계절
+   ========================================================================== */
+.imp-prison{ position:relative; display:flex; flex-direction:column; gap:6px; flex:1; min-height:0; }
+.imp-prison[hidden]{ display:none; }
+/* 수감 컷신에서는 법정용 상단 제목(.imp-head) 대신 패널 제목(pr-head)을 쓴다 */
+.imp-stage[data-cut="prison"] .imp-head{ display:none; }
+.pr-dock{ display:flex; align-items:center; gap:7px; background:rgba(8,11,18,.82); border:1px solid rgba(190,208,232,.4); border-radius:11px; padding:4px 8px 4px 5px; align-self:flex-start; max-width:100%; }
+.pr-dock-pic{ width:34px; height:42px; border-radius:7px; overflow:hidden; border:1.5px solid #8fa3bf; display:block; flex-shrink:0; background:#131a26; }
+.pr-dock-pic .spr{ width:100%; height:100%; display:block; }
+.pr-dock-txt{ display:flex; flex-direction:column; line-height:1.15; min-width:0; }
+.pr-dock-txt small{ font-size:8.5px; font-weight:800; color:#a9c2e2; letter-spacing:.2px; white-space:nowrap; }
+.pr-dock-txt b{ font-family:var(--f-serif); font-size:11.5px; color:#eaf2ff; white-space:nowrap; }
+.pr-badge{ margin-left:auto; flex-shrink:0; font-family:var(--f-num); font-size:9.5px; font-weight:800; color:#ffe6ad; background:rgba(201,161,74,.2); border:1px solid rgba(201,161,74,.55); border-radius:99px; padding:2px 7px; white-space:nowrap; }
+.pr-panel{ margin-top:auto; display:flex; flex-direction:column; gap:6px; background:rgba(9,12,18,.8); border:1px solid rgba(190,208,232,.3); border-radius:14px; padding:9px 10px; }
+.pr-head{ display:flex; flex-direction:column; gap:1px; }
+.pr-kicker{ font-size:9.5px; font-weight:800; letter-spacing:1.6px; color:#a9c2e2; }
+.pr-head b{ font-family:var(--f-serif); font-size:15.5px; color:#f3f7ff; letter-spacing:-.2px; word-break:keep-all; }
+.pr-scene{ background:rgba(230,240,255,.06); border-left:2.5px solid #8fa3bf; border-radius:0 8px 8px 0; padding:6px 8px; display:flex; flex-direction:column; gap:4px; }
+.pr-scene[hidden]{ display:none; }
+.pr-scene p{ margin:0; font-size:11.5px; line-height:1.5; color:#eef3fb; font-weight:600; word-break:keep-all; }
+.pr-tag{ align-self:flex-start; max-width:100%; font-size:9px; font-weight:800; color:#ffe6ad; background:rgba(201,161,74,.18); border:1px solid rgba(201,161,74,.45); border-radius:99px; padding:2px 8px; word-break:keep-all; }
+.pr-choices{ display:flex; flex-direction:column; gap:5px; }
+.pr-choices[hidden]{ display:none; }
+.pr-choice{ padding:7px 8px; min-height:0; }
+.pr-choice .ch-say{ font-size:11.5px; line-height:1.4; }
+.pr-choice .ch-no{ width:20px; height:20px; font-size:11px; }
+.pr-choice .ch-tag{ font-size:8.5px; }
+.pr-react{ background:rgba(230,240,255,.07); border:1px solid rgba(190,208,232,.28); border-radius:10px; padding:6px 8px; font-size:11.5px; line-height:1.5; color:#eef3fb; font-weight:600; word-break:keep-all; }
+.pr-react[hidden]{ display:none; }
+.pr-react b{ display:block; font-family:var(--f-serif); font-size:10px; color:#a9c2e2; margin-bottom:1px; }
+.pr-react .tr-picked{ display:block; font-size:10px; color:#ffd98a; margin-top:3px; font-weight:800; }
+.pr-epilogue{ background:rgba(230,240,255,.07); border:1px solid rgba(190,208,232,.28); border-radius:10px; padding:7px 9px; display:flex; flex-direction:column; gap:5px; }
+.pr-epilogue[hidden]{ display:none; }
+.pr-epilogue p{ margin:0; font-size:12px; line-height:1.55; color:#eef3fb; font-weight:600; word-break:keep-all; }
+.imp-bg .pr-beacon{ animation:prBeacon 1.2s ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
+.imp-bg .pr-beacon.pb-b{ animation-delay:.6s; }
+@keyframes prBeacon{ 0%,100%{ opacity:.28; } 50%{ opacity:1; } }
+.imp-bg .pr-gate-leaf, .imp-bg .pr-gate-leaf2, .imp-bg .pr-gate-close{ transform-box:fill-box; }
+.imp-stage[data-cut="prison"][data-prison-step="1"] .pr-gate-leaf{ animation:prGateClose 1.5s cubic-bezier(.4,.05,.2,1) both; }
+.imp-stage[data-cut="prison"][data-prison-step="1"] .pr-gate-leaf2{ animation:prGateClose2 1.5s cubic-bezier(.4,.05,.2,1) both; }
+.imp-bg .pr-gate-close{ animation:prGateClose 1.7s cubic-bezier(.4,.05,.2,1) both; }
+@keyframes prGateClose{ from{ transform:translateX(-54px); opacity:.45; } to{ transform:translateX(0); opacity:1; } }
+@keyframes prGateClose2{ from{ transform:translateX(54px); opacity:.45; } to{ transform:translateX(0); opacity:1; } }
+.imp-bg .pr-leaf{ animation:prLeaf 4.8s ease-in-out infinite alternate; transform-box:fill-box; transform-origin:center; }
+.imp-bg .pr-leaf.l2{ animation-delay:-1.6s; }
+.imp-bg .pr-leaf.l3{ animation-delay:-3.1s; }
+@keyframes prLeaf{ 0%{ transform:translate(0,0) rotate(-8deg); } 100%{ transform:translate(10px,16px) rotate(12deg); } }
+@media (max-height:720px){
+  .pr-panel{ padding:7px 8px; gap:5px; }
+  .pr-head b{ font-size:14px; }
+  .pr-scene p, .pr-react, .pr-choice .ch-say{ font-size:11px; }
+  .pr-epilogue p{ font-size:11.5px; }
+  .pr-dock-pic{ width:30px; height:38px; }
+}
+@media (prefers-reduced-motion: reduce){
+  .imp-bg .pr-beacon, .imp-bg .pr-gate-leaf, .imp-bg .pr-gate-leaf2, .imp-bg .pr-gate-close, .imp-bg .pr-leaf{ animation:none !important; }
+}
+/* 결말 요약 — 수감 기록 행 */
+.bd-row.prison-record{ flex-direction:column; align-items:flex-start; gap:2px; padding:5px 0; border-bottom:1px dashed rgba(150,120,60,.35); }
+.bd-row.prison-record span{ display:block; width:100%; font-size:11px; line-height:1.45; color:#4a463d; font-weight:800; }
+.bd-row.prison-record b{ display:block; width:100%; text-align:left; font-family:var(--f-sans); font-size:12px; line-height:1.4; color:#1f3a5c; font-weight:900; word-break:keep-all; overflow-wrap:anywhere; }
+
+/* ==========================================================================
+   v25 — 수개표(대표 표본 10,000장) 한 화면 컴팩트 레이아웃
    · 360×680 · 390×680 에서도 안내 + 투표용지 5당 + 5당 집계 + 트레이 + 버튼이
      스크롤 없이 한 화면에 들어오도록 조인다 (잘림 0px).
    ========================================================================== */
@@ -3363,9 +3427,9 @@ body[data-view="story"] #view-story.view{ padding-bottom:calc(8px + env(safe-are
             <span class="kicker">개표소 · 한 장씩 수개표</span>
             <h2>용지를 펼쳐 확인해 주세요</h2>
           </div>
-          <div class="count-pill"><span id="countProgress">0 / 300</span></div>
+          <div class="count-pill"><span id="countProgress">0 / 10,000</span></div>
         </div>
-        <div class="count-note"><span>대표 표본 <b>300장</b> · 1장 ≈ <b>14.7만 표</b> 환산 · 투표율 <b>100.0%</b></span><span class="cn-sub">국내 유권자 44,133,617명 기준 · 외국인·재외국민 제외 · 총 투표 <b>44,133,617표</b></span></div>
+        <div class="count-note"><span>대표 표본 <b>10,000장</b> · 1장 ≈ <b>4,413표</b> 환산 · 투표율 <b>100.0%</b></span><span class="cn-sub">국내 유권자 44,133,617명 기준 · 외국인·재외국민 제외 · 총 투표 <b>44,133,617표</b></span></div>
         <div class="paper-wrap">
           <div class="ballot-paper" id="ballotPaper">
             <div class="bp-watermark">한빛</div>
@@ -3380,7 +3444,7 @@ body[data-view="story"] #view-story.view{ padding-bottom:calc(8px + env(safe-are
         <div class="tally" id="tallyBox"></div>
         <div class="trays" id="trayBox" role="group" aria-label="표 분류 트레이"></div>
         <div class="count-actions">
-          <button id="quick10Btn" class="btn ghost" type="button">⚡ +10매</button>
+          <button id="quick100Btn" class="btn ghost" type="button">⚡ +100매</button>
           <button id="fastBtn" class="btn ghost" type="button" aria-pressed="false">▶ 자동 개표</button>
           <button id="instantBtn" class="btn ghost" type="button">⏩ 즉시 완료</button>
         </div>
@@ -4129,6 +4193,25 @@ body[data-view="story"] #view-story.view{ padding-bottom:calc(8px + env(safe-are
           </div>
         </div>
 
+        <!-- v25 — 법정 구속 · 구치소·교도소 수감 (인라인 SVG 무대 · 추가 파일 0 · 4컷) -->
+        <div class="imp-prison" id="impPrison" hidden>
+          <div class="pr-dock" id="prDock">
+            <span class="pr-dock-pic" id="prDockPic"></span>
+            <span class="pr-dock-txt"><small id="prDockSmall">피고인 → 수용 대기</small><b id="prDockName">전직 대통령</b></span>
+            <span class="pr-badge" id="prBadge">수용번호 한빛-0247</span>
+          </div>
+          <div class="pr-panel">
+            <div class="pr-head">
+              <span class="pr-kicker" id="prKicker"></span>
+              <b id="prTitle"></b>
+            </div>
+            <div class="pr-scene" id="prScene" hidden></div>
+            <div class="pr-choices" id="prChoices" role="group" aria-label="옥중 첫 행보 선택" hidden></div>
+            <div class="pr-react" id="prReact" hidden></div>
+            <div class="pr-epilogue" id="prEpilogue" hidden></div>
+          </div>
+        </div>
+
         <div class="imp-actions">
           <button id="impSkip" class="btn ghost imp-skip" type="button" hidden>형 확정 · 엔딩</button>
           <button id="impNext" class="btn gold big imp-next" type="button">다음 ▶</button>
@@ -4191,11 +4274,11 @@ body[data-view="story"] #view-story.view{ padding-bottom:calc(8px + env(safe-are
       <h2 id="howTitle" class="modal-title">❓ 플레이 방법</h2>
       <div class="how-steps">
         <div class="how-step"><span class="how-no">1</span><div><b>거리 유세 · 현장 민생 유세 · TV 토론회</b><p>정당을 고르면 6개 권역 중 유세지를 골라 <b>유세 연설 4지선다</b> → <b>현장 민생 유세 4지선다</b>를 고르고, 이어서 <b>5당 중 2명의 경쟁 후보와 붙는 TV 후보자 토론회</b>에서 2라운드 <b>4지선다</b> 공방을 벌입니다. 유세와 토론 성적이 초기 여론과 개표 판세에 반영돼요.</p></div></div>
-        <div class="how-step"><span class="how-no">2</span><div><b>당일투표 · 수개표</b><p>아침 6시부터 저녁 6시까지 투표함이 차오른 뒤, 대표 표본 300장(1장 ≈ 14.7만 표 환산)을 한 장씩 펼쳐 5개 정당·무효표 트레이로 직접 분류합니다. <b>⚡ +10매</b>·<b>▶ 자동 개표</b>로 빠르게 넘길 수도 있어요.</p></div></div>
+        <div class="how-step"><span class="how-no">2</span><div><b>당일투표 · 수개표</b><p>아침 6시부터 저녁 6시까지 투표함이 차오른 뒤, 대표 표본 10,000장(1장 ≈ 4,413표 환산)을 한 장씩 펼쳐 5개 정당·무효표 트레이로 직접 분류합니다. <b>⚡ +100매</b>·<b>▶ 자동 개표</b>로 빠르게 넘길 수도 있어요.</p></div></div>
         <div class="how-step"><span class="how-no">3</span><div><b>취임식 · 현충원 방명록</b><p>매 판 다른 비서실장 멘트와 취임 선서 → 배우자의 귓속말과 <b>취임사 첫 마디</b> 4지선다(가·나·다·라) → 임기 명패 → <b>한빛 국립현충원 방명록</b>에 첫 다짐을 쓰고 <b>손가락으로 직접 서명</b>(또는 이름 자동 서명)하면 붉은 대통령 인장이 찍힙니다. 첫날 방명록은 퇴임식에서 다시 돌아옵니다.</p></div></div>
         <div class="how-step"><span class="how-no">4</span><div><b>내각 21석 · 국회 청문회 · 국무회의</b><p>국무총리 3인 중 지명 → <b>국회 본회의 표결 태도 4지선다</b>(부결 시 재지명) → <b>20부처 장관 내각 편성 보드</b> → 국회 일괄 청문회(쟁점 장관 2명은 <b>강행 / 조건부 / 지명 철회 / 청문 재개</b> 4지선다) → <b>국무회의 원탁</b>에서 안건 2건을 <b>4지선다</b>로 의결하고 <b>의사봉 탕탕</b> → <b>제1호 결재 서명</b>까지!</p></div></div>
         <div class="how-step"><span class="how-no">5</span><div><b>드라마형 15장 스토리 — 매 판 새 사건 (정규 197편)</b><p>취임 첫 100일부터 선거법 수사, 민생·물가, AI·반도체, 기후·에너지, 청년·주거까지 <b>15장 대서사</b>가 매 판 다른 사건 <b>30개 장면 내외</b>로 펼쳐집니다. 대화창을 탭해 대사를 넘기고, 대통령의 실제 대사 <b>네 가지(가·나·다·라)</b> 중에서 고르세요. 선택마다 무대가 움직이고, 앞 선택은 <b>제7장·제15장</b> 부메랑으로 되돌아옵니다!</p></div></div>
-        <div class="how-step"><span class="how-no">6</span><div><b>중간 여론조사 · 3심제 법정 · 공직선거법 당선무효</b><p>유세차 위 <b>연설 라이브</b> 뒤에는 전통시장 국밥·상인 악수·경로당 큰절 같은 <b>현장 민생 유세 4지선다</b>가 이어집니다. 임기 중에는 <b>제3·6·9·12·15장</b>이 끝날 때마다 <b>한빛리서치 정기 여론조사</b>(긍정/부정/유보 · 추이 그래프 · 세대별 지지)가 발표되고, 여론이 40 미만으로 떨어지거나 스캔들·부메랑이 쌓이면 <b>한빛 광장 탄핵 집회</b>가 열립니다. 헌법재판소가 <b>파면</b>을 선고하면 <b>한빛 중앙지방법원 1심 → 한빛 고등법원 2심(항소심) → 한빛 대법원 3심(상고심)</b>까지 정식 3심제로 이어집니다. 또 캠프 회계·허위사실·여론조작 등 <b>공직선거법 위반 위험도</b>가 3 이상 쌓이면 <b>직무를 유지한 채 선거재판</b>에 서게 되고, 대법원에서 <b>벌금 100만 원 이상 또는 징역형</b>이 확정되면 <b>당선무효 · 60일 내 재선거</b>, 무죄나 벌금 80만 원 이하면 <b>직위 유지 · 임기 복귀</b>로 15장을 이어 갑니다!</p></div></div>
+        <div class="how-step"><span class="how-no">6</span><div><b>중간 여론조사 · 3심제 법정 · 공직선거법 당선무효</b><p>유세차 위 <b>연설 라이브</b> 뒤에는 전통시장 국밥·상인 악수·경로당 큰절 같은 <b>현장 민생 유세 4지선다</b>가 이어집니다. 임기 중에는 <b>제3·6·9·12·15장</b>이 끝날 때마다 <b>한빛리서치 정기 여론조사</b>(긍정/부정/유보 · 추이 그래프 · 세대별 지지)가 발표되고, 여론이 40 미만으로 떨어지거나 스캔들·부메랑이 쌓이면 <b>한빛 광장 탄핵 집회</b>가 열립니다. 헌법재판소가 <b>파면</b>을 선고하면 <b>한빛 중앙지방법원 1심 → 한빛 고등법원 2심(항소심) → 한빛 대법원 3심(상고심)</b>까지 정식 3심제로 이어집니다. 실형(법정 구속)이 확정되면 <b>구치소·교도소 수감 컷신</b>이 이어집니다. 또 캠프 회계·허위사실·여론조작 등 <b>공직선거법 위반 위험도</b>가 3 이상 쌓이면 <b>직무를 유지한 채 선거재판</b>에 서게 되고, 대법원에서 <b>벌금 100만 원 이상 또는 징역형</b>이 확정되면 <b>당선무효 · 60일 내 재선거</b>, 무죄나 벌금 80만 원 이하면 <b>직위 유지 · 임기 복귀</b>로 15장을 이어 갑니다!</p></div></div>
       </div>
       <div class="how-box" style="background:#eef4fb;border-color:#b9cfe6">
         <b>💾 이어하기 — 하던 곳에서 자동으로!</b>
@@ -5024,15 +5107,15 @@ window.PRESIDENT_DATA = (function () {
   var SEEN_MAX = 180; /* v24: 최근 본 에피소드 기억 130 → 180 ( 15장 197편 · 2판 연속 중복 최소화 ) */
   var ENDING_IDS = D.ENDINGS.map(function (e) { return e.id; });
   var PARTY_KEYS = Object.keys(D.PARTIES);
-  /* v19 — 5당 구도(플레이어 당 = A, 경쟁 4당 = B·C·D·E, 무효 = X) · 300장 합계 정확히 300장 */
-  var BALLOT_PLAN = { A: 87, B: 66, C: 60, D: 48, E: 30, X: 9 }; /* 기본값(안정 승리 ×3) — 실제 개표는 매 판 랜덤 프리셋으로 생성한다 */
-  /* 매 출마마다 달라지는 개표 결과 프리셋 — 플레이어 당(A)이 항상 1위, 300장 합계 정확히 300장 (5당 + 무효) */
+  /* v25 — 5당 구도(플레이어 당 = A, 경쟁 4당 = B·C·D·E, 무효 = X) · 대표 표본 10,000장 합계 */
+  var BALLOT_PLAN = { A: 2900, B: 2200, C: 2000, D: 1600, E: 1000, X: 300 }; /* 기본값(안정 승리) — 실제 개표는 매 판 랜덤 프리셋으로 생성한다 */
+  /* 매 출마마다 달라지는 개표 결과 프리셋 — 플레이어 당(A)이 항상 1위, 합계 정확히 10,000장 (5당 + 무효) */
   var VOTE_PRESETS = [
-    { key: "photo", name: "초박빙 신승", tail: "초박빙 접전 끝에 당선이 확정되었습니다.", plan: { A: 78, B: 75, C: 60, D: 51, E: 27, X: 9 } },
-    { key: "threeway", name: "다자 접전", tail: "다섯 당이 치고받은 접전 끝에 당선이 확정되었습니다.", plan: { A: 75, B: 69, C: 66, D: 51, E: 30, X: 9 } },
-    { key: "steady", name: "안정 승리", tail: "여유 있는 승리로 당선이 확정되었습니다.", plan: { A: 87, B: 66, C: 60, D: 48, E: 30, X: 9 } },
-    { key: "landslide", name: "압승", tail: "압도적인 지지 속에 당선이 확정되었습니다.", plan: { A: 102, B: 57, C: 51, D: 45, E: 33, X: 12 } },
-    { key: "invalid", name: "무효표 변수", tail: "무효표가 변수가 된 박빙 승부 끝에 당선이 확정되었습니다.", plan: { A: 78, B: 72, C: 60, D: 48, E: 27, X: 15 } }
+    { key: "photo", name: "초박빙 신승", tail: "초박빙 접전 끝에 당선이 확정되었습니다.", plan: { A: 2600, B: 2500, C: 2000, D: 1700, E: 900, X: 300 } },
+    { key: "threeway", name: "다자 접전", tail: "다섯 당이 치고받은 접전 끝에 당선이 확정되었습니다.", plan: { A: 2500, B: 2300, C: 2200, D: 1700, E: 1000, X: 300 } },
+    { key: "steady", name: "안정 승리", tail: "여유 있는 승리로 당선이 확정되었습니다.", plan: { A: 2900, B: 2200, C: 2000, D: 1600, E: 1000, X: 300 } },
+    { key: "landslide", name: "압승", tail: "압도적인 지지 속에 당선이 확정되었습니다.", plan: { A: 3400, B: 1900, C: 1700, D: 1500, E: 1100, X: 400 } },
+    { key: "invalid", name: "무효표 변수", tail: "무효표가 변수가 된 박빙 승부 끝에 당선이 확정되었습니다.", plan: { A: 2600, B: 2400, C: 2000, D: 1600, E: 900, X: 500 } }
   ];
   function votePresetByKey(key) {
     for (var i = 0; i < VOTE_PRESETS.length; i++) if (VOTE_PRESETS[i].key === key) return VOTE_PRESETS[i];
@@ -5119,12 +5202,12 @@ window.PRESIDENT_DATA = (function () {
     s = s.replace(/\{pmName\}/g, (cbNow && cbNow.pm) ? cbNow.pm.name : "국무총리");
     return s;
   }
-  var TOTAL_BALLOTS = 300; /* v19 — 100장 → 300장 확장 (1장 ≈ 14.7만 표) */
+  var TOTAL_BALLOTS = 10000; /* v25 — 대표 표본 10,000장 확장 (1장 ≈ 4,413표) */
   var TOTAL_VOTES = 44133617; /* 국내 유권자 44,133,617명 × 투표율 100.0% = 총 투표 44,133,617표 (외국인·재외국민 제외) */
   var TURNOUT_FINAL = 100.0;
-  var FAST_MS = 14; /* 자동 개표 간격(ms) — 300장 약 8초 */
-  var BURST_MS = 20; /* +10매 간격(ms) */
-  var QUICK_STEP = 10;
+  var FAST_MS = 60; /* v25 — 자동 개표 배치 간격(ms) · 100장 × 100배치 ≈ 6초에 10,000장 */
+  var FAST_BATCH = 100; /* v25 — 자동 개표 1배치 = 100장 */
+  var QUICK_STEP = 100; /* v25 — ⚡ +100매 */
   /* 6개 권역 — 유권자 합 44,133,617명, 최종 투표율 100.0% (합 44,133,617표) */
   var REGIONS = [
     { key: "seoul", name: "서울", electorate: 8606055, final: 100.0 },
@@ -6069,7 +6152,7 @@ window.PRESIDENT_DATA = (function () {
     var inNews = vn.phase === "news";
     return {
       v: 2,
-      ver: 24,
+      ver: 25,
       phase: state.runPhase || "party",
       nick: state.nick,
       avatar: state.avatar,
@@ -6183,7 +6266,7 @@ window.PRESIDENT_DATA = (function () {
     var detail = "";
     if (r.phase === "party") detail = "정당 선택 중";
     else if (r.phase === "vote") detail = r.voteDone ? "당일투표 마감 · 봉인 해제 대기" : "당일투표 진행 중";
-    else if (r.phase === "count") detail = "수개표 " + Math.min(TOTAL_BALLOTS, Number(r.count && r.count.idx) || 0) + " / " + TOTAL_BALLOTS;
+    else if (r.phase === "count") detail = "수개표 " + ballotProgressText(Math.min(TOTAL_BALLOTS, Number(r.count && r.count.idx) || 0));
     else if (r.phase === "result") detail = "당선 확정 · 취임식 대기";
     else if (r.phase === "camp") detail = (r.flags && r.flags.campChoice) ? "개표 밤 비밀 보고 완료 · 취임식 대기" : "개표 밤 · 캠프 상황실 비밀 보고";
     else if (r.phase === "arrest") detail = "한빛 특검 수사 · 체포·구속 절차";
@@ -6236,8 +6319,22 @@ window.PRESIDENT_DATA = (function () {
   }
   /* v13 — 저장된 런을 버리지 않고 보정한다: 구버전(v11/v12 이하)에서 빠진 필드는 기본값으로 채우고,
      사라진 장면 ID·개표 데이터처럼 복원이 어려운 조각만 안전한 앞 단계로 되돌린다. (이름 입력 화면으로 튕기지 않는다) */
+  /* v25 — 수감(prison) 저장값 보정: 구버전(v24) 세이브에는 prison 필드가 없으므로 null로 안전 정규화 */
+  function normalizePrisonValue(pr, r) {
+    if (!pr || typeof pr !== "object" || !pr.active) return null;
+    var out = { active: true, step: Math.max(1, Math.min(4, Number(pr.step) || 1)), choiceKey: null, epilogue: "", inmateNo: "" };
+    var ch = (typeof pr.choiceKey === "string") ? prisonChoiceByKey(pr.choiceKey) : null;
+    if (ch) {
+      out.choiceKey = ch.key;
+      out.epilogue = (typeof pr.epilogue === "string" && pr.epilogue) ? pr.epilogue : ch.epilogue;
+    }
+    if (out.step === 4 && !out.choiceKey) out.step = 3;
+    out.inmateNo = (typeof pr.inmateNo === "string" && /^한빛-\d{4}$/.test(pr.inmateNo)) ? pr.inmateNo
+      : ("한빛-" + prisonInmateNoFor(r && r.nick, r && r.party, r && r.avatar));
+    return out;
+  }
   /* v24 — 3심제·선거재판 trial 저장값 보정 (v23 구 trial 스키마도 stage 1로 안전 정규화) */
-  function normalizeTrialValue(tr, im) {
+  function normalizeTrialValue(tr, im, r) {
     if (!tr || typeof tr !== "object" || !tr.active) return null;
     var mode = (tr.mode === "election" || (im && im.mode === "election")) ? "election" : "impeach";
     tr.mode = mode;
@@ -6254,11 +6351,62 @@ window.PRESIDENT_DATA = (function () {
     if (tr.step === 1 && tr.choiceKey) tr.choiceKey = null;
     if (tr.step === 3 && !tr.choiceKey) tr.step = 2;
     if (tr.step === 3 && tr.choiceKey) {
-      var res = trialStageResult(mode, tr.stage, tr.choiceKey, tr);
-      tr.history[tr.stage - 1] = res;
-      tr.verdict = res.verdict;
+      /* v25 — 이미 저장된 선고 결과가 현재 choiceKey와 같으면 그대로 보존한다 (리로드 시 state가 비어 있는
+         정규화 단계에서 1심 판결이 다르게 재계산되는 것을 막는다 · 선택이 바뀌었거나 없는 경우에만 재계산) */
+      var storedRes = tr.history[tr.stage - 1];
+      if (!storedRes || storedRes.choice !== tr.choiceKey) {
+        storedRes = trialStageResult(mode, tr.stage, tr.choiceKey, tr);
+        tr.history[tr.stage - 1] = storedRes;
+      }
+      tr.verdict = storedRes.verdict;
     }
+    /* v25 — 수감 컷신 저장값 (없거나 꺼져 있으면 null) */
+    tr.prison = normalizePrisonValue(tr.prison, r);
     return tr;
+  }
+  /* v25 — 대표 표본 확장 마이그레이션 도우미: 문자(A·B·C·D·E·X) → 정당 키 매핑 (state.party 없이 r.party 기준) */
+  function partyKeyForChar(party, ch) {
+    if (ch === "X") return "invalid";
+    if (ch === "A") return party;
+    var rivals = (D.PARTIES[party] && D.PARTIES[party].rivals) || PARTY_KEYS.filter(function (k) { return k !== party; });
+    var i = ch.charCodeAt(0) - 66; /* B→0, C→1, D→2, E→3 */
+    return (i >= 0 && i < rivals.length) ? rivals[i] : "invalid";
+  }
+  /* 문자별 개수를 dstTotal 합이 되도록 최대잔여법으로 비율 배분 */
+  function scaleCharCounts(src, srcTotal, dstTotal) {
+    var chars = ["A", "B", "C", "D", "E", "X"], out = {}, rem = [], sum = 0, i, ch;
+    for (i = 0; i < chars.length; i++) {
+      ch = chars[i];
+      var exact = srcTotal > 0 ? ((Number(src[ch]) || 0) * dstTotal / srcTotal) : 0;
+      var fl = Math.floor(exact);
+      out[ch] = fl; sum += fl;
+      rem.push({ ch: ch, frac: exact - fl });
+    }
+    rem.sort(function (a, b) { return (b.frac - a.frac) || (a.ch < b.ch ? -1 : 1); });
+    for (i = 0; i < rem.length && sum < dstTotal; i++) { out[rem[i].ch] += 1; sum += 1; }
+    while (sum > dstTotal) {
+      var mx = null;
+      for (i = 0; i < chars.length; i++) if (out[chars[i]] > 0 && (mx === null || out[chars[i]] > out[mx])) mx = chars[i];
+      if (mx === null) break;
+      out[mx] -= 1; sum -= 1;
+    }
+    return out;
+  }
+  function charsFromCounts(counts) {
+    var s = "";
+    ["A", "B", "C", "D", "E", "X"].forEach(function (ch) {
+      var n = Math.max(0, Math.floor(Number(counts[ch]) || 0));
+      if (n > 0) s += new Array(n + 1).join(ch);
+    });
+    return s;
+  }
+  function shuffleChars(str) {
+    var a = str.split("");
+    for (var j = a.length - 1; j > 0; j--) {
+      var r = Math.floor(Math.random() * (j + 1));
+      var t = a[j]; a[j] = a[r]; a[r] = t;
+    }
+    return a.join("");
   }
   function normalizeRun(r) {
     if (!r || typeof r !== "object") return null;
@@ -6333,26 +6481,55 @@ window.PRESIDENT_DATA = (function () {
         r.beatIdx = 0; r.inChoice = false; r.inReaction = false; r.inNews = false; r.chosenIdx = null; r.reactionIdx = 0;
       } else { r.phase = "chapter"; r.sceneId = null; }
     }
-    /* v19 — 구버전(100장) 수개표 세이브를 300장으로 자동 확장: 각 표를 3장으로 늘리고 남은 꼬리는 다시 섞는다 */
-    if ((r.phase === "count" || r.phase === "result") && r.count && typeof r.count.order === "string" && r.count.order.length === 100 && TOTAL_BALLOTS === 300) {
-      var oldOrder = r.count.order, tripled = "";
-      for (var oi = 0; oi < oldOrder.length; oi++) { var oc = oldOrder.charAt(oi); tripled += oc + oc + oc; }
-      var oldIdx = Math.max(0, Math.min(100, Number(r.count.idx) || 0));
-      var newIdx = (r.phase === "result" || r.count.done) ? TOTAL_BALLOTS : Math.min(TOTAL_BALLOTS, oldIdx * 3);
-      var mHead = tripled.slice(0, newIdx), mTail = tripled.slice(newIdx).split("");
-      for (var mj = mTail.length - 1; mj > 0; mj--) { var mr = Math.floor(Math.random() * (mj + 1)); var mt = mTail[mj]; mTail[mj] = mTail[mr]; mTail[mr] = mt; }
-      r.count.order = mHead + mTail.join("");
-      r.count.idx = newIdx;
-      var migCounts = {};
-      PARTY_KEYS.forEach(function (k) { migCounts[k] = (Number(r.count.counts && r.count.counts[k]) || 0) * 3; });
-      r.count.counts = migCounts;
-      r.count.invalid = (Number(r.count.invalid) || 0) * 3;
-      if (r.plan && typeof r.plan === "object") {
-        var migPlan = {};
-        ["A", "B", "C", "D", "E", "X"].forEach(function (k) { migPlan[k] = (Number(r.plan[k]) || 0) * 3; });
-        r.plan = migPlan;
+    /* v25 — 구버전 수개표 세이브(order 100자·300자)를 대표 표본 10,000장으로 비율 자동 확장:
+       개표 완료분(머리)과 남은 표(꼬리)를 각각 비율 배분해 다시 섞고, idx·counts·invalid·plan을 일관되게 재계산한다 */
+    if ((r.phase === "count" || r.phase === "result") && r.count && typeof r.count.order === "string"
+        && (r.count.order.length === 100 || r.count.order.length === 300) && r.count.order.length !== TOTAL_BALLOTS) {
+      var oldLen = r.count.order.length, oldOrder = r.count.order;
+      var oldIdx = Math.max(0, Math.min(oldLen, Number(r.count.idx) || 0));
+      var isDoneOld = (r.phase === "result" || !!r.count.done || oldIdx >= oldLen);
+      var newIdx = isDoneOld ? TOTAL_BALLOTS : Math.max(0, Math.min(TOTAL_BALLOTS, Math.round(oldIdx / oldLen * TOTAL_BALLOTS)));
+      var oldHead = {}, oldFull = {};
+      ["A", "B", "C", "D", "E", "X"].forEach(function (ch) { oldHead[ch] = 0; oldFull[ch] = 0; });
+      for (var mi = 0; mi < oldLen; mi++) {
+        var mch = oldOrder.charAt(mi);
+        if (!oldFull.hasOwnProperty(mch)) mch = "X";
+        oldFull[mch] += 1;
+        if (mi < oldIdx) oldHead[mch] += 1;
       }
-      r.migrated100 = true;
+      var fullChar = scaleCharCounts(oldFull, oldLen, TOTAL_BALLOTS);
+      var headChar = scaleCharCounts(oldHead, oldIdx, newIdx);
+      /* 머리가 전체 배분을 넘는 반올림 예외 보정 (꼬리가 음수가 되지 않게) */
+      var mDeficit = 0;
+      ["A", "B", "C", "D", "E", "X"].forEach(function (ch) {
+        if (headChar[ch] > fullChar[ch]) { mDeficit += headChar[ch] - fullChar[ch]; headChar[ch] = fullChar[ch]; }
+      });
+      if (mDeficit > 0) {
+        ["A", "B", "C", "D", "E", "X"].forEach(function (ch) {
+          while (mDeficit > 0 && headChar[ch] < fullChar[ch]) { headChar[ch] += 1; mDeficit -= 1; }
+        });
+      }
+      var tailChar = {};
+      ["A", "B", "C", "D", "E", "X"].forEach(function (ch) { tailChar[ch] = Math.max(0, fullChar[ch] - headChar[ch]); });
+      var migratedOrder = shuffleChars(charsFromCounts(headChar)) + shuffleChars(charsFromCounts(tailChar));
+      r.count.order = migratedOrder;
+      r.count.idx = newIdx;
+      /* counts·invalid는 새 머리(앞 newIdx장)에서 그대로 다시 센다 */
+      var mCounts = {};
+      PARTY_KEYS.forEach(function (k) { mCounts[k] = 0; });
+      var mInvalid = 0;
+      if (r.party) {
+        for (var ci = 0; ci < newIdx; ci++) {
+          var mKey = partyKeyForChar(r.party, migratedOrder.charAt(ci));
+          if (mKey === "invalid") mInvalid += 1;
+          else mCounts[mKey] = (mCounts[mKey] || 0) + 1;
+        }
+      }
+      r.count.counts = mCounts;
+      r.count.invalid = mInvalid;
+      r.plan = { A: fullChar.A, B: fullChar.B, C: fullChar.C, D: fullChar.D, E: fullChar.E, X: fullChar.X };
+      r.ver = Math.max(Number(r.ver) || 0, 25);
+      r.migratedBallots = true;
     }
     /* v13 — 구버전(3당) 프리셋 계획(3당 + 무효)은 D·E가 없으므로 비우고 5당 프리셋을 새로 뽑게 한다 */
     if (r.plan && typeof r.plan === "object" && (typeof r.plan.D !== "number" || typeof r.plan.E !== "number")) {
@@ -6377,7 +6554,7 @@ window.PRESIDENT_DATA = (function () {
       if (!(rc0 >= 0 && rc0 < D.CHAPTERS.length)) imr.resume.chapter = r.chapter;
       if (isElectionCase) {
         imr.reason = "election";
-        imr.trial = normalizeTrialValue(imr.trial, imr);
+        imr.trial = normalizeTrialValue(imr.trial, imr, r);
         if (!imr.trial) {
           /* 재판 상태가 손상된 경우: 임기 진행으로 안전 복귀 */
           r.impeach = null;
@@ -6391,7 +6568,7 @@ window.PRESIDENT_DATA = (function () {
         if (imr.step >= 3 && !imr.choiceKey) imr.step = 2;
         if (imr.step === 4 && !(imr.vote && imr.vote.passed)) imr.step = 3;
         /* v24 — 파면 후 형사 3심제 trial 저장값 보정 (v23 구 스키마는 1심 stage 1로) */
-        imr.trial = normalizeTrialValue(imr.trial, imr);
+        imr.trial = normalizeTrialValue(imr.trial, imr, r);
         if (imr.trial && !(imr.court && imr.court.upheld)) { imr.trial = null; imr.step = 4; }
         else if (imr.trial) imr.step = 4;
         r.impeach = imr;
@@ -7364,7 +7541,7 @@ window.PRESIDENT_DATA = (function () {
   }
 
   /* ======================================================================
-     수개표 미니게임 — 300장 표본 · 5개 정당 + 무효표 (v19: 100장 → 300장)
+     수개표 미니게임 — 대표 표본 10,000장 · 5개 정당 + 무효표 (v25: 100장 → … → 10,000장 확장)
      ====================================================================== */
   function buildCountOrder() {
     var plan = state.ballotPlan || BALLOT_PLAN;
@@ -7439,7 +7616,7 @@ window.PRESIDENT_DATA = (function () {
     }
   }
   function gotoCount() {
-    /* 매 출마마다 달라지는 랜덤 개표 프리셋 (300장 합계 300) — 이 판의 결과는 order와 함께 저장된다 */
+    /* 매 출마마다 달라지는 랜덤 개표 프리셋 (10,000장 합계 10,000) — 이 판의 결과는 order와 함께 저장된다 */
     if (!state.ballotPlan) {
       /* v9 — TV 토론 성적(state.debateScore)에 따라 개표 프리셋 확률을 가중한다 */
       var pre = pickVotePresetByDebate(Number(state.debateScore) || 0);
@@ -7455,19 +7632,32 @@ window.PRESIDENT_DATA = (function () {
     $("fastBtn").setAttribute("aria-pressed", "false");
     $("fastBtn").textContent = "▶ 자동 개표";
     setTrays(true);
-    $("countProgress").textContent = "0 / " + TOTAL_BALLOTS;
+    $("countProgress").textContent = ballotProgressText(0);
     updateTally(true);
     showView("count");
     nextBallot();
     state.runPhase = "count";
     saveRun();
   }
-  function nextBallot() {
-    var c = state.count;
-    if (!c) return;
-    if (c.idx >= TOTAL_BALLOTS) { finishCount(); return; }
-    var cand = candFromChar(c.order.charAt(c.idx));
-    c.current = cand; c.busy = false;
+  /* v25 — 진행도 텍스트 "10,000 / 10,000" (쉼표 포맷) */
+  function ballotProgressText(n) {
+    return (Number(n) || 0).toLocaleString() + " / " + TOTAL_BALLOTS.toLocaleString();
+  }
+  /* v25 — 순서 문자열에서 다음 n장을 집계에 반영한다 (O(n) · DOM 갱신 없음 · +100매·자동 배치·즉시 완료 공용) */
+  function consumeBallots(c, n) {
+    var end = Math.min(TOTAL_BALLOTS, c.idx + n), i, ch, cand;
+    for (i = c.idx; i < end; i++) {
+      ch = c.order.charAt(i);
+      if (ch === "X") { c.invalid = c.invalid + 1; continue; }
+      cand = candFromChar(ch);
+      if (cand === "invalid") c.invalid = c.invalid + 1;
+      else c.counts[cand] = (Number(c.counts[cand]) || 0) + 1;
+    }
+    var moved = end - c.idx;
+    c.idx = end;
+    return moved;
+  }
+  function paintBallot(cand) {
     var paper = $("ballotPaper");
     paper.className = "ballot-paper";
     var rows = paper.querySelectorAll(".bp-row");
@@ -7480,20 +7670,47 @@ window.PRESIDENT_DATA = (function () {
     } else {
       paper.querySelector('.bp-row[data-cand="' + cand + '"]').classList.add("stamped");
     }
-    $("countProgress").textContent = (c.idx + 1) + " / " + TOTAL_BALLOTS;
-    sfxFlip();
-    if (c.fast) c.autoTimer = setTimeout(autoClassify, FAST_MS);
-    else if (c.burst > 0) c.autoTimer = setTimeout(autoClassify, BURST_MS);
   }
-  function autoClassify() {
+  function nextBallot() {
     var c = state.count;
+    if (!c) return;
+    if (c.idx >= TOTAL_BALLOTS) { finishCount(); return; }
+    var cand = candFromChar(c.order.charAt(c.idx));
+    c.current = cand; c.busy = false;
+    paintBallot(cand);
+    $("countProgress").textContent = ballotProgressText(c.idx + 1);
+    sfxFlip();
+    if (c.fast) c.autoTimer = setTimeout(autoTick, FAST_MS);
+  }
+  /* v25 — ▶ 자동 개표: FAST_MS마다 FAST_BATCH(100장)씩 일괄 집계 — 100배치 ≈ 6초에 10,000장 */
+  function autoTick() {
+    var c = state.count;
+    if (!c) return;
     c.autoTimer = 0;
-    if (!c || c.done || c.busy || !c.current) return;
-    classify(c.current);
+    if (c.done || !c.fast || c.busy) return;
+    consumeBallots(c, FAST_BATCH);
+    updateTally(false);
+    if (c.idx >= TOTAL_BALLOTS) {
+      c.current = null;
+      $("countProgress").textContent = ballotProgressText(TOTAL_BALLOTS);
+      c.fast = false; c.busy = true;
+      $("fastBtn").classList.remove("on");
+      $("fastBtn").setAttribute("aria-pressed", "false");
+      $("fastBtn").textContent = "▶ 자동 개표";
+      saveRun();
+      setTimeout(function () { c.busy = false; finishCount(); }, 260);
+      return;
+    }
+    c.current = candFromChar(c.order.charAt(c.idx));
+    paintBallot(c.current);
+    $("countProgress").textContent = ballotProgressText(c.idx);
+    sfxPaper();
+    if (c.idx % 1000 === 0) saveRun();
+    c.autoTimer = setTimeout(autoTick, FAST_MS);
   }
   function classify(tray) {
     var c = state.count;
-    if (!c || c.done || c.busy || !c.current) return;
+    if (!c || c.done || c.busy || !c.current || c.fast) return;
     var cand = c.current;
     var paper = $("ballotPaper");
     if (tray !== cand) {
@@ -7516,12 +7733,10 @@ window.PRESIDENT_DATA = (function () {
     paper.classList.add(tray === "invalid" ? "out-x" : (trayPos % 2 === 0 ? "out-l" : "out-r"));
     sfxPaper();
     updateTally(false);
-    if (c.burst > 0) c.burst = c.burst - 1;
-    var quickMode = c.fast || c.burst > 0;
-    /* 수개표 매 분류 저장 (자동·연속 개표 중에는 15장마다) */
-    if (state.runPhase === "count" && (!quickMode || c.idx % 15 === 0)) saveRun();
+    /* 수개표 매 분류 저장 (사용자가 한 장씩 누를 때마다 저장) */
+    if (state.runPhase === "count") saveRun();
     if (c.idx >= TOTAL_BALLOTS) { setTimeout(function () { c.busy = false; finishCount(); }, 260); return; }
-    setTimeout(nextBallot, c.fast ? FAST_MS : (c.burst > 0 ? BURST_MS : 150));
+    setTimeout(nextBallot, 150);
   }
   function updateTally(silent) {
     var c = state.count; if (!c) return;
@@ -7556,48 +7771,64 @@ window.PRESIDENT_DATA = (function () {
   function instantFinish() {
     var c = state.count;
     if (!c || c.done || c.busy) return;
-    c.fast = false; c.burst = 0;
+    c.fast = false;
     $("fastBtn").classList.remove("on");
     $("fastBtn").setAttribute("aria-pressed", "false");
     $("fastBtn").textContent = "▶ 자동 개표";
     if (c.autoTimer) { clearTimeout(c.autoTimer); c.autoTimer = 0; }
     c.busy = true;
-    for (var i = c.idx; i < TOTAL_BALLOTS; i++) {
-      var cand = candFromChar(c.order.charAt(i));
-      if (cand === "invalid") c.invalid = c.invalid + 1;
-      else c.counts[cand] = c.counts[cand] + 1;
-    }
-    c.idx = TOTAL_BALLOTS; c.current = null;
-    $("countProgress").textContent = TOTAL_BALLOTS + " / " + TOTAL_BALLOTS;
+    consumeBallots(c, TOTAL_BALLOTS - c.idx);
+    c.current = null;
+    $("countProgress").textContent = ballotProgressText(TOTAL_BALLOTS);
     updateTally(false);
     saveRun();
     setTimeout(function () { c.busy = false; finishCount(); }, 230);
   }
   function toggleFast() {
     var c = state.count;
-    if (!c || c.done) return;
+    if (!c || c.done || c.busy) return;
     c.fast = !c.fast;
-    if (c.fast) c.burst = 0;
     var btn = $("fastBtn");
     btn.classList.toggle("on", c.fast);
     btn.setAttribute("aria-pressed", c.fast ? "true" : "false");
     btn.textContent = c.fast ? "⏸ 자동 중지" : "▶ 자동 개표";
     setTrays(!c.fast);
     if (c.fast) {
-      if (!c.busy && c.current && !c.autoTimer) c.autoTimer = setTimeout(autoClassify, FAST_MS);
-    } else if (c.autoTimer) {
-      clearTimeout(c.autoTimer); c.autoTimer = 0;
+      if (c.idx < TOTAL_BALLOTS && !c.autoTimer) c.autoTimer = setTimeout(autoTick, FAST_MS);
+    } else {
+      if (c.autoTimer) { clearTimeout(c.autoTimer); c.autoTimer = 0; }
+      if (c.idx < TOTAL_BALLOTS) {
+        c.current = candFromChar(c.order.charAt(c.idx));
+        paintBallot(c.current);
+        $("countProgress").textContent = ballotProgressText(c.idx + 1);
+      }
     }
     saveRun();
   }
-  /* v19 — ⚡ +10매: 300장 개표가 지겹지 않게, 손맛은 그대로 두고 10매씩 빠르게 넘긴다 */
-  function quickTen() {
+  /* v25 — ⚡ +100매: 한 장씩 누르는 손맛은 그대로 두고, 100장을 O(1) 일괄 집계로 즉시 넘긴다 */
+  function quickHundred() {
     var c = state.count;
-    if (!c || c.done || c.idx >= TOTAL_BALLOTS) return;
-    c.burst = QUICK_STEP;
+    if (!c || c.done || c.busy || c.idx >= TOTAL_BALLOTS) return;
     if (c.autoTimer) { clearTimeout(c.autoTimer); c.autoTimer = 0; }
-    if (!c.busy && c.current) c.autoTimer = setTimeout(autoClassify, 8);
+    consumeBallots(c, QUICK_STEP);
+    updateTally(false);
+    if (c.idx >= TOTAL_BALLOTS) {
+      c.current = null; c.fast = false;
+      $("fastBtn").classList.remove("on");
+      $("fastBtn").setAttribute("aria-pressed", "false");
+      $("fastBtn").textContent = "▶ 자동 개표";
+      $("countProgress").textContent = ballotProgressText(TOTAL_BALLOTS);
+      setTrays(false);
+      saveRun();
+      finishCount();
+      return;
+    }
+    c.current = candFromChar(c.order.charAt(c.idx));
+    paintBallot(c.current);
+    $("countProgress").textContent = ballotProgressText(c.idx + 1);
+    sfxPaper();
     saveRun();
+    if (c.fast) c.autoTimer = setTimeout(autoTick, FAST_MS);
   }
   function finalizeCount() {
     var c = state.count;
@@ -7608,7 +7839,7 @@ window.PRESIDENT_DATA = (function () {
     var inv = c.invalid;
     var diff = pv - rv;
     state.result = { playerVotes: pv, otherVotes: rv, rivalKey: rvKey, invalid: inv, pct: pv / TOTAL_BALLOTS * 100, turnout: TURNOUT_FINAL, diff: diff, counts: JSON.parse(JSON.stringify(c.counts)) };
-    $("countProgress").textContent = TOTAL_BALLOTS + " / " + TOTAL_BALLOTS;
+    $("countProgress").textContent = ballotProgressText(TOTAL_BALLOTS);
     $("countMain").hidden = true;
     $("countResult").hidden = false;
     $("winPartyName").textContent = D.PARTIES[player].name;
@@ -7621,12 +7852,12 @@ window.PRESIDENT_DATA = (function () {
     var html = "";
     order.forEach(function (k) {
       var n = c.counts[k];
-      html += '<div class="win-row' + (k === player ? " win" : "") + '" data-p="' + k + '"><span>' + D.PARTIES[k].name + '</span><b>' + n + '표 = ' + conv[k].toLocaleString() + '표 (' + (n / TOTAL_BALLOTS * 100).toFixed(1) + '%)</b></div>';
+      html += '<div class="win-row' + (k === player ? " win" : "") + '" data-p="' + k + '"><span>' + D.PARTIES[k].name + '</span><b>' + n.toLocaleString() + '표 = ' + conv[k].toLocaleString() + '표 (' + (n / TOTAL_BALLOTS * 100).toFixed(1) + '%)</b></div>';
     });
-    html += '<div class="win-row small"><span>무효</span><b>' + inv + '표 = ' + invConv.toLocaleString() + '표 (' + (inv / TOTAL_BALLOTS * 100).toFixed(1) + '%)</b></div>';
+    html += '<div class="win-row small"><span>무효</span><b>' + inv.toLocaleString() + '표 = ' + invConv.toLocaleString() + '표 (' + (inv / TOTAL_BALLOTS * 100).toFixed(1) + '%)</b></div>';
     $("winBoard").innerHTML = html;
     var pre = votePresetByKey(state.planKey);
-    var note = diff + "표 차(약 " + convertVotes(diff).toLocaleString() + "표 차)" + (pre ? " · " + pre.name + " — " + pre.tail : " — 당선이 확정되었습니다.");
+    var note = diff.toLocaleString() + "표 차(약 " + convertVotes(diff).toLocaleString() + "표 차)" + (pre ? " · " + pre.name + " — " + pre.tail : " — 당선이 확정되었습니다.");
     if ($("winNote")) $("winNote").textContent = note;
     setTrays(false);
     sfxWin();
@@ -7655,7 +7886,7 @@ window.PRESIDENT_DATA = (function () {
     $("fastBtn").setAttribute("aria-pressed", "false");
     $("fastBtn").textContent = "▶ 자동 개표";
     setTrays(true);
-    $("countProgress").textContent = idx + " / " + TOTAL_BALLOTS;
+    $("countProgress").textContent = ballotProgressText(idx);
     updateTally(true);
     showView("count");
     nextBallot();
@@ -8289,7 +8520,7 @@ window.PRESIDENT_DATA = (function () {
       '<path d="M170 402 L220 402 L270 660 L120 660 Z" fill="#6a171c" opacity=".85"/>' +
       '</svg>';
   }
-  var IMP_SVG = { plaza: null, assembly: null, court: null, trial: null, appeal: null, supreme: null };
+  var IMP_SVG = { plaza: null, assembly: null, court: null, trial: null, appeal: null, supreme: null, prisonEscort: null, prisonCell: null, prisonEpilogue: null };
   function impSvgFor(kind) {
     if (!IMP_SVG[kind]) {
       if (kind === "plaza") IMP_SVG.plaza = impPlazaSvg();
@@ -8298,6 +8529,9 @@ window.PRESIDENT_DATA = (function () {
       else if (kind === "trial") IMP_SVG.trial = trialCourtSvg();
       else if (kind === "appeal") IMP_SVG.appeal = trialAppealCourtSvg();
       else if (kind === "supreme") IMP_SVG.supreme = trialSupremeCourtSvg();
+      else if (kind === "prisonEscort") IMP_SVG.prisonEscort = prisonEscortSvg();
+      else if (kind === "prisonCell") IMP_SVG.prisonCell = prisonCellSvg();
+      else if (kind === "prisonEpilogue") IMP_SVG.prisonEpilogue = prisonEpilogueSvg();
     }
     return IMP_SVG[kind] || "";
   }
@@ -8336,7 +8570,7 @@ window.PRESIDENT_DATA = (function () {
     return {
       active: true, mode: (mode === "election") ? "election" : "impeach",
       stage: 1, step: 1, beatIdx: 0, choiceKey: null, verdict: null, finalized: false,
-      history: [], risk: (mode === "election") ? electionRiskNow() : null
+      history: [], risk: (mode === "election") ? electionRiskNow() : null, prison: null
     };
   }
 
@@ -8734,6 +8968,60 @@ window.PRESIDENT_DATA = (function () {
     return null;
   }
 
+  /* ======================================================================
+     v25 — 법정 구속 → 구치소·교도소 수감 컷신 (인라인 SVG · 추가 파일 0)
+     · 발동: 실형(법정 구속) 확정 시에만 (파면 후 형사 3심 · 공직선거법 선거재판 공통)
+     · 1컷 법정 구속·호송 → 2컷 구치소 입소·독방 → 3컷 옥중 첫 행보 4지선다 → 4컷 철창 너머의 계절
+     · state.impeach.trial.prison = { active, step(1..4), choiceKey, epilogue, inmateNo }
+     ====================================================================== */
+  var PRISON_CHOICES = [
+    { key: "memoir", no: "가", title: "옥중 회고록 집필 시작 — 국정의 공과를 기록으로 남김",
+      say: "재임 시절의 결정들을 있는 그대로 기록으로 남기겠습니다. 공과를 숨기지 않겠습니다.",
+      tag: "옥중 회고록 집필", label: "옥중 회고록 집필",
+      react: "…교도관이 원고지와 연필 한 자루를 건넸습니다. 회고록의 첫 문장이 적히기 시작합니다.",
+      epilogue: "한 계절이 지나 원고지는 한 권의 회고록으로 묶였습니다. 국정의 공과를 적은 그 기록은 훗날 역사의 자료로 남았습니다." },
+    { key: "reflect", no: "나", title: "조용히 독서와 성찰로 시간 보냄 — 언론 노출 최소화",
+      say: "말을 줄이고 책을 읽겠습니다. 하루하루 조용히 지내며 스스로를 돌아보겠습니다.",
+      tag: "독서와 성찰", label: "독서와 성찰",
+      react: "…독방의 창가에 앉아 책장을 넘기는 소리만 들립니다. 하루가 길게 지나갑니다.",
+      epilogue: "독방의 창으로 계절이 바뀌었습니다. 말 없는 시간 속에서 자신을 돌아본 날들이 조용히 쌓였습니다." },
+    { key: "retrial", no: "다", title: "변호인을 통해 재심·사면 탄원 준비 — 명예 회복 시도",
+      say: "변호인과 함께 기록을 다시 살피겠습니다. 법이 허락하는 절차를 통해 다투겠습니다.",
+      tag: "재심·사면 탄원", label: "재심·사면 탄원 준비",
+      react: "…변호인이 접견실에 앉아 재심 청구서와 탄원서를 펼쳐 보였습니다.",
+      epilogue: "재심·사면 탄원은 오랜 절차의 문을 두드렸습니다. 기록을 다시 살피는 일은 계절이 지나도 이어졌습니다." },
+    { key: "letter", no: "라", title: "옥중 대국민 편지 공개 — 지지층에 마지막 호소",
+      say: "국민께 직접 편지를 드리겠습니다. 제 진심을 마지막으로 전하고 싶습니다.",
+      tag: "옥중 대국민 편지", label: "옥중 대국민 편지",
+      react: "…면회실을 거쳐 편지가 세상으로 나갔습니다. 지지층 사이로 조용히 퍼져 나갑니다.",
+      epilogue: "옥중에서 보낸 편지는 한동안 사람들 사이에서 읽혔습니다. 지지층의 기억 속에 마지막 호소로 남았습니다." }
+  ];
+  function prisonChoiceByKey(key) {
+    for (var i = 0; i < PRISON_CHOICES.length; i++) if (PRISON_CHOICES[i].key === key) return PRISON_CHOICES[i];
+    return null;
+  }
+  function trialEntryIsPrison(entry) {
+    return !!entry && (entry.verdict === "prison" || entry.code === "prison");
+  }
+  /* 판별 고정 수용번호(4자리) — 이름·정당·얼굴에서 결정적 생성되므로 새로고침해도 같다 */
+  function prisonInmateNoFor(nick, party, avatar) {
+    var s = String(nick || "수용자") + "|" + String(party || "") + "|" + String(avatar || "");
+    var seed = 247;
+    for (var i = 0; i < s.length; i++) seed = (seed * 31 + s.charCodeAt(i)) % 10000;
+    return ("0000" + seed).slice(-4);
+  }
+  function newPrisonState() {
+    return {
+      active: true, step: 1, choiceKey: null, epilogue: "",
+      inmateNo: "한빛-" + prisonInmateNoFor(state.nick, state.party, state.avatar)
+    };
+  }
+  function prisonRecordText(pr) {
+    if (!pr || !pr.inmateNo) return "";
+    var c = pr.choiceKey ? prisonChoiceByKey(pr.choiceKey) : null;
+    return "한빛 구치소 입소 (수용번호 " + pr.inmateNo + ")" + (c ? " · " + c.label : "");
+  }
+
   /* ---------- 인라인 SVG 법정 무대 3종 (1심 원목 · 2심 청회색 항소심 · 3심 금빛 대법원) ---------- */
   function trialCourtSvg() {
     var panels = "", i;
@@ -8868,6 +9156,128 @@ window.PRESIDENT_DATA = (function () {
       '<path d="M195 380 L390 660 L0 660 Z" fill="#ffe7a8" opacity=".07"/>' +
     '</svg>';
   }
+  /* ---------- v25 — 수감 무대 인라인 SVG 3종 (호송 · 독방 · 철창 너머의 계절) ---------- */
+  function prisonEscortSvg() {
+    var bars = "", i;
+    for (i = 0; i < 7; i++) bars += '<rect x="' + (244 + i * 16) + '" y="300" width="5" height="176" rx="2" fill="#2e3642"/>';
+    var fence = "";
+    for (i = 0; i < 13; i++) fence += '<rect x="' + (10 + i * 30) + '" y="474" width="4" height="92" fill="#131a26" opacity=".85"/>';
+    return '<svg viewBox="0 0 390 660" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+      '<defs>' +
+        '<linearGradient id="prE-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121a2c"/><stop offset=".55" stop-color="#2b374f"/><stop offset="1" stop-color="#111722"/></linearGradient>' +
+        '<linearGradient id="prE-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4250"/><stop offset="1" stop-color="#1c212b"/></linearGradient>' +
+        '<linearGradient id="prE-bus" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f88a8"/><stop offset=".55" stop-color="#48607f"/><stop offset="1" stop-color="#2f4058"/></linearGradient>' +
+        '<linearGradient id="prE-win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe0f5"/><stop offset="1" stop-color="#7d96b3"/></linearGradient>' +
+        '<radialGradient id="prE-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe7ad" stop-opacity=".85"/><stop offset="1" stop-color="#ffe7ad" stop-opacity="0"/></radialGradient>' +
+        '<radialGradient id="prE-glowb" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8fc2ff" stop-opacity=".85"/><stop offset="1" stop-color="#8fc2ff" stop-opacity="0"/></radialGradient>' +
+      '</defs>' +
+      '<rect width="390" height="660" fill="url(#prE-sky)"/>' +
+      '<g fill="#0e1523" opacity=".9"><rect x="0" y="196" width="54" height="284"/><rect x="58" y="228" width="42" height="252"/><rect x="336" y="210" width="54" height="270"/></g>' +
+      '<g fill="#ffd98a" opacity=".55"><rect x="12" y="226" width="8" height="10"/><rect x="34" y="256" width="8" height="10"/><rect x="70" y="250" width="8" height="10"/><rect x="352" y="238" width="8" height="10"/><rect x="372" y="272" width="8" height="10"/></g>' +
+      /* 법원 후문 건물 */
+      '<rect x="0" y="118" width="232" height="362" fill="url(#prE-wall)"/>' +
+      '<g stroke="#0d1119" stroke-opacity=".35" stroke-width="1"><path d="M0 168h232M0 228h232M0 288h232M0 348h232M0 408h232"/><path d="M58 118v50M118 168v60M176 118v50M74 288v60M142 348v60"/></g>' +
+      '<rect x="26" y="140" width="168" height="32" rx="4" fill="#182236" stroke="#c9a14a" stroke-opacity=".55"/>' +
+      '<text x="110" y="161" text-anchor="middle" fill="#f2d992" font-size="12" font-weight="800">한빛 중앙지방법원 후문</text>' +
+      '<rect x="42" y="196" width="52" height="284" fill="#151c2a" stroke="#3b4557" stroke-width="2"/>' +
+      '<g fill="#ffd98a" opacity=".4"><rect x="50" y="210" width="36" height="26" rx="2"/><rect x="50" y="246" width="36" height="26" rx="2"/></g>' +
+      /* 닫히는 철문 */
+      '<rect x="232" y="288" width="136" height="192" fill="#0a0e16" stroke="#39445a" stroke-width="3"/>' +
+      '<g class="pr-gate-leaf"><rect x="236" y="292" width="64" height="184" fill="#1c2434" stroke="#55637a" stroke-width="2"/>' +
+      '<g fill="#3c4a62"><rect x="244" y="298" width="5" height="172"/><rect x="258" y="298" width="5" height="172"/><rect x="272" y="298" width="5" height="172"/><rect x="286" y="298" width="5" height="172"/></g></g>' +
+      '<g class="pr-gate-leaf2"><rect x="300" y="292" width="64" height="184" fill="#1c2434" stroke="#55637a" stroke-width="2"/>' +
+      '<g fill="#3c4a62"><rect x="308" y="298" width="5" height="172"/><rect x="322" y="298" width="5" height="172"/><rect x="336" y="298" width="5" height="172"/><rect x="350" y="298" width="5" height="172"/></g></g>' +
+      /* 지면 · 울타리 */
+      '<rect x="0" y="480" width="390" height="180" fill="#121926"/>' +
+      '<rect x="0" y="480" width="390" height="10" fill="#2a3445"/>' +
+      '<g>' + fence + '</g>' +
+      '<rect x="0" y="474" width="390" height="4" fill="#0c121c"/>' +
+      /* 호송차 */
+      '<ellipse cx="195" cy="436" rx="150" ry="18" fill="#060a11" opacity=".55"/>' +
+      '<g transform="translate(0,-64)"><rect x="62" y="352" width="252" height="124" rx="16" fill="url(#prE-bus)" stroke="#93a9c4" stroke-opacity=".55" stroke-width="2"/>' +
+      '<rect x="62" y="426" width="252" height="18" fill="#1f2c40" opacity=".8"/>' +
+      '<rect x="62" y="410" width="252" height="7" fill="#ffd67a" opacity=".85"/>' +
+      '<g fill="url(#prE-win)" stroke="#22314a" stroke-width="2"><rect x="84" y="370" width="48" height="34" rx="4"/><rect x="140" y="370" width="48" height="34" rx="4"/><rect x="196" y="370" width="48" height="34" rx="4"/><rect x="252" y="370" width="44" height="34" rx="4"/></g>' +
+      '<text x="152" y="461" text-anchor="middle" fill="#dbe7f4" font-size="12" font-weight="800" letter-spacing="1.5">한빛 구치소 호송</text>' +
+      '<circle cx="104" cy="476" r="19" fill="#0d121b"/><circle cx="104" cy="476" r="8" fill="#5b6b80"/>' +
+      '<circle cx="276" cy="476" r="19" fill="#0d121b"/><circle cx="276" cy="476" r="8" fill="#5b6b80"/>' +
+      /* 경광등 (부드럽게 점멸) */
+      '<rect x="166" y="338" width="44" height="12" rx="5" fill="#1d2838" stroke="#93a9c4" stroke-opacity=".5"/>' +
+      '<circle class="pr-beacon" cx="178" cy="336" r="24" fill="url(#prE-glow)"/><circle class="pr-beacon" cx="178" cy="336" r="5" fill="#ffd98a"/>' +
+      '<circle class="pr-beacon pb-b" cx="198" cy="336" r="24" fill="url(#prE-glowb)"/><circle class="pr-beacon pb-b" cx="198" cy="336" r="5" fill="#8fc2ff"/>' +
+      '<ellipse cx="314" cy="438" rx="14" ry="9" fill="#ffe7ad" opacity=".5"/>' +
+      '</g>' +
+      '<path d="M0 560 L390 520 L390 660 L0 660 Z" fill="#0b111b" opacity=".55"/>' +
+    '</svg>';
+  }
+  function prisonCellSvg() {
+    var bars = "", i;
+    for (i = 0; i < 8; i++) bars += '<rect x="' + (216 + i * 23) + '" y="96" width="6" height="472" rx="2" fill="#78828f" opacity=".9"/>' +
+      '<rect x="' + (218 + i * 23) + '" y="96" width="2" height="472" fill="#c6d0dc" opacity=".45"/>';
+    var seams = "";
+    for (i = 1; i < 10; i++) seams += '<path d="M0 ' + (70 + i * 50) + 'h204"/>';
+    for (i = 0; i < 6; i++) seams += '<path d="M' + (34 + (i % 2) * 96) + ' ' + (70 + i * 100) + 'v50"/>';
+    return '<svg viewBox="0 0 390 660" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+      '<defs>' +
+        '<linearGradient id="prC-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#454a52"/><stop offset=".55" stop-color="#2c3037"/><stop offset="1" stop-color="#14161a"/></linearGradient>' +
+        '<linearGradient id="prC-win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6dc"/><stop offset="1" stop-color="#bcd4f0"/></linearGradient>' +
+        '<linearGradient id="prC-beam" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9b0" stop-opacity=".55"/><stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/></linearGradient>' +
+        '<linearGradient id="prC-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6b3c"/><stop offset="1" stop-color="#5c3d1f"/></linearGradient>' +
+      '</defs>' +
+      '<rect width="390" height="660" fill="url(#prC-wall)"/>' +
+      '<g stroke="#111317" stroke-opacity=".45" stroke-width="1.5">' + seams + '</g>' +
+      /* 높은 창 + 햇살 줄기 */
+      '<rect x="34" y="96" width="108" height="122" rx="4" fill="#0d1015" stroke="#767f8b" stroke-width="3"/>' +
+      '<rect x="40" y="102" width="96" height="110" fill="url(#prC-win)"/>' +
+      '<g stroke="#3a414b" stroke-width="4"><path d="M72 102v110M104 102v110M40 138h96M40 174h96"/></g>' +
+      '<path d="M40 212 L136 212 L358 610 L92 610 Z" fill="url(#prC-beam)" opacity=".5"/>' +
+      '<path d="M62 212 L112 212 L292 610 L164 610 Z" fill="url(#prC-beam)" opacity=".35"/>' +
+      /* 철창 격자 */
+      '<rect x="208" y="88" width="182" height="488" fill="#0c0f14" opacity=".55"/>' +
+      '<g>' + bars + '</g>' +
+      '<g fill="#606a77"><rect x="208" y="200" width="182" height="9" rx="2"/><rect x="208" y="360" width="182" height="9" rx="2"/><rect x="208" y="512" width="182" height="9" rx="2"/></g>' +
+      '<g fill="#cfd8e4" opacity=".3"><rect x="208" y="200" width="182" height="2"/><rect x="208" y="360" width="182" height="2"/><rect x="208" y="512" width="182" height="2"/></g>' +
+      /* 바닥 · 작은 원목 책상 */
+      '<rect x="0" y="576" width="390" height="84" fill="#14161a"/>' +
+      '<rect x="0" y="576" width="390" height="5" fill="#3d434c"/>' +
+      '<g><rect x="46" y="436" width="130" height="15" rx="3" fill="url(#prC-wood)" stroke="#3a2613" stroke-width="1.5"/>' +
+      '<rect x="56" y="451" width="11" height="58" fill="#4a3018"/><rect x="156" y="451" width="11" height="58" fill="#4a3018"/>' +
+      '<rect x="84" y="424" width="58" height="12" rx="2" fill="#efe6d2" stroke="#9c8d70"/></g>' +
+      /* 수용번호 명판 */
+      '<rect x="26" y="330" width="132" height="42" rx="6" fill="#1a1e25" stroke="#c9a14a" stroke-opacity=".6"/>' +
+      '<text x="92" y="349" text-anchor="middle" fill="#d9b870" font-size="9" font-weight="800">한빛 구치소 · 수용번호</text>' +
+      '<text x="92" y="364" text-anchor="middle" fill="#ffe6ad" font-size="12" font-weight="800">한빛-0247</text>' +
+    '</svg>';
+  }
+  function prisonEpilogueSvg() {
+    var bars = "", i;
+    for (i = 0; i < 8; i++) bars += '<rect x="' + (216 + i * 23) + '" y="96" width="6" height="472" rx="2" fill="#69737f" opacity=".85"/>';
+    var leaves = "", ly = [128, 168, 198], lx = [54, 104, 78];
+    for (i = 0; i < 3; i++) leaves += '<path class="pr-leaf l' + (i + 1) + '" d="M' + lx[i] + ' ' + ly[i] + 'c8-10 20-10 26 0-8 10-18 10-26 0z" fill="' + (i === 1 ? "#d98c3c" : "#b8622e") + '" opacity=".85"/>';
+    return '<svg viewBox="0 0 390 660" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+      '<defs>' +
+        '<linearGradient id="prX-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b414a"/><stop offset=".55" stop-color="#262a31"/><stop offset="1" stop-color="#111318"/></linearGradient>' +
+        '<linearGradient id="prX-win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7c877"/><stop offset=".6" stop-color="#d98c4a"/><stop offset="1" stop-color="#6f4a3c"/></linearGradient>' +
+        '<linearGradient id="prX-beam" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffcf8a" stop-opacity=".45"/><stop offset="1" stop-color="#ffcf8a" stop-opacity="0"/></linearGradient>' +
+      '</defs>' +
+      '<rect width="390" height="660" fill="url(#prX-wall)"/>' +
+      '<g stroke="#111317" stroke-opacity=".4" stroke-width="1.5"><path d="M0 120h204M0 220h204M0 320h204M0 420h204M0 520h204"/></g>' +
+      '<rect x="34" y="96" width="108" height="122" rx="4" fill="#0d1015" stroke="#767f8b" stroke-width="3"/>' +
+      '<rect x="40" y="102" width="96" height="110" fill="url(#prX-win)"/>' +
+      '<g stroke="#3a414b" stroke-width="4"><path d="M72 102v110M104 102v110M40 138h96M40 174h96"/></g>' +
+      '<g>' + leaves + '</g>' +
+      '<path d="M40 212 L136 212 L358 610 L92 610 Z" fill="url(#prX-beam)" opacity=".5"/>' +
+      '<rect x="208" y="88" width="182" height="488" fill="#0c0f14" opacity=".55"/>' +
+      '<g>' + bars + '</g>' +
+      '<g fill="#555f6c"><rect x="208" y="200" width="182" height="9" rx="2"/><rect x="208" y="360" width="182" height="9" rx="2"/><rect x="208" y="512" width="182" height="9" rx="2"/></g>' +
+      '<rect x="0" y="576" width="390" height="84" fill="#121419"/>' +
+      '<rect x="0" y="576" width="390" height="5" fill="#353b44"/>' +
+      /* 스르륵 닫히는 철문 */
+      '<g class="pr-gate-close"><rect x="150" y="120" width="116" height="456" rx="4" fill="#1c222d" fill-opacity=".92" stroke="#6f7b8b" stroke-width="3"/>' +
+      '<g fill="#4a5564"><rect x="166" y="134" width="7" height="428"/><rect x="190" y="134" width="7" height="428"/><rect x="214" y="134" width="7" height="428"/><rect x="238" y="134" width="7" height="428"/></g>' +
+      '<circle cx="262" cy="350" r="8" fill="#c9a14a"/></g>' +
+    '</svg>';
+  }
   function trialTriggerGavel(instant) {
     var g = $("trGavel");
     if (!g) return;
@@ -8935,6 +9345,8 @@ window.PRESIDENT_DATA = (function () {
     var im = state.impeach;
     var tr = im && im.trial;
     if (!im || !tr || !tr.active) return;
+    /* v25 — 법정 구속 후에는 수감 컷신(prison)이 법정 화면을 이어받는다 */
+    if (tr.prison && tr.prison.active) { renderPrison(instant, opts); return; }
     var mode = (tr.mode === "election") ? "election" : "impeach";
     var stage = Math.max(1, Math.min(3, Number(tr.stage) || 1));
     var step = Math.max(1, Math.min(3, Number(tr.step) || 1));
@@ -8957,6 +9369,7 @@ window.PRESIDENT_DATA = (function () {
     $("impSub").hidden = false;
     impStopAnim();
     $("impTrial").hidden = false;
+    if ($("impPrison")) $("impPrison").hidden = true;
     var curEntry = tr.history && tr.history[stage - 1];
     impTone(step === 3 && curEntry ? (curEntry.tone || "gold") : (stage === 1 ? "gold" : (stage === 2 ? "blue" : "gold")));
     impSetBg(trialCourtKind(stage), instant);
@@ -9150,15 +9563,18 @@ window.PRESIDENT_DATA = (function () {
       } else {
         next.textContent = "3심(대법원) 상고 ▶";
       }
-      if (skipBtn) skipBtn.hidden = false;
+      if (skipBtn) {
+        skipBtn.hidden = false;
+        if (trialEntryIsPrison(res)) skipBtn.textContent = (mode === "election") ? "항소 포기 · 구치소 수감" : "형 확정 · 구치소 수감";
+      }
     } else {
       tr.finalized = true;
       next.disabled = false;
       if (mode === "election") {
-        if (res.void) next.textContent = "최종 선고 확인 · 엔딩으로 ▶";
+        if (res.void) next.textContent = trialEntryIsPrison(res) ? "구치소·교도소 수감 ▶" : "최종 선고 확인 · 엔딩으로 ▶";
         else next.textContent = "직위 유지! 임기 복귀 ▶";
       } else {
-        next.textContent = "최종 선고 확인 · 엔딩으로 ▶";
+        next.textContent = trialEntryIsPrison(res) ? "구치소·교도소 수감 ▶" : "최종 선고 확인 · 엔딩으로 ▶";
       }
       if (skipBtn) skipBtn.hidden = true;
     }
@@ -9191,6 +9607,7 @@ window.PRESIDENT_DATA = (function () {
     var im = state.impeach;
     var tr = im && im.trial;
     if (!tr || !tr.active) return;
+    if (tr.prison && tr.prison.active) { prisonNext(); return; }
     var mode = (tr.mode === "election") ? "election" : "impeach";
     var stage = Math.max(1, Math.min(3, Number(tr.stage) || 1));
     if (tr.step === 1) {
@@ -9221,9 +9638,12 @@ window.PRESIDENT_DATA = (function () {
     tr.finalized = true;
     var fin = trialFinalEntry(tr);
     if (mode === "election") {
-      if (fin && fin.void) finishElectionVoidEnding();
-      else finishElectionSurvive();
+      if (fin && fin.void) {
+        if (trialEntryIsPrison(fin)) { startPrison(); return; }
+        finishElectionVoidEnding();
+      } else finishElectionSurvive();
     } else {
+      if (trialEntryIsPrison(fin)) { startPrison(); return; }
       finishImpeachEnding();
     }
   }
@@ -9238,11 +9658,161 @@ window.PRESIDENT_DATA = (function () {
     if (!cur) return;
     tr.finalized = true;
     if (mode === "election") {
-      if (cur.void) finishElectionVoidEnding();
-      else finishElectionSurvive();
+      if (cur.void) {
+        if (trialEntryIsPrison(cur)) { startPrison(); return; }
+        finishElectionVoidEnding();
+      } else finishElectionSurvive();
+    } else {
+      if (trialEntryIsPrison(cur)) { startPrison(); return; }
+      finishImpeachEnding();
+    }
+  }
+
+  /* ======================================================================
+     v25 — 수감 컷신 렌더 (1컷 호송 → 2컷 독방 → 3컷 4지선다 → 4컷 철창 너머의 계절)
+     ====================================================================== */
+  function prisonBgKind(step) { return step === 1 ? "prisonEscort" : (step === 4 ? "prisonEpilogue" : "prisonCell"); }
+  function renderPrison(instant, opts) {
+    var im = state.impeach, tr = im && im.trial, pr = tr && tr.prison;
+    if (!im || !tr || !pr || !pr.active) return;
+    var mode = (tr.mode === "election") ? "election" : "impeach";
+    var step = Math.max(1, Math.min(4, Number(pr.step) || 1));
+    pr.step = step;
+    var st = $("impStage");
+    if (st) {
+      st.setAttribute("data-cut", "prison");
+      st.setAttribute("data-prison-step", String(step));
+      st.setAttribute("data-prison-mode", mode);
+      st.setAttribute("data-reason", im.reason || "public");
+    }
+    var dots = document.querySelectorAll("#impDots i");
+    for (var d = 0; d < dots.length; d++) dots[d].classList.toggle("on", d <= step - 1);
+    $("impDialog").hidden = true;
+    $("impChoices").hidden = true;
+    $("impReact").hidden = true;
+    $("impVote").hidden = true;
+    $("impCourt").hidden = true;
+    $("impSub").hidden = true;
+    impStopAnim();
+    if ($("impTrial")) $("impTrial").hidden = true;
+    var box = $("impPrison");
+    if (box) box.hidden = false;
+    var next = $("impNext"), skipBtn = $("impSkip");
+    if (skipBtn) skipBtn.hidden = true;
+
+    var nick = state.nick || (mode === "election" ? "대통령" : "전직 대통령");
+    var av = currentFace();
+    var dockLabel = step === 1 ? "피고인 → 수용 대기" : "수용자";
+    if ($("prDockPic")) $("prDockPic").innerHTML = sprSvg(av.img, "", nick + " 피고인");
+    if ($("prDockSmall")) $("prDockSmall").textContent = dockLabel;
+    if ($("prDockName")) $("prDockName").textContent = nick + (mode === "election" ? " 대통령" : " 전 대통령");
+    if ($("prBadge")) $("prBadge").textContent = "수용번호 " + pr.inmateNo;
+
+    var kickEl = $("prKicker"), titleEl = $("prTitle"), sceneEl = $("prScene"), chEl = $("prChoices"), reactEl = $("prReact"), epiEl = $("prEpilogue");
+    chEl.hidden = true; reactEl.hidden = true; epiEl.hidden = true; sceneEl.hidden = true;
+    chEl.innerHTML = ""; reactEl.innerHTML = ""; epiEl.innerHTML = "";
+    if ($("impChip")) $("impChip").textContent = step === 1 ? "법정 구속 · 한빛 구치소 호송" : (step === 2 ? "한빛 구치소 · 입소" : (step === 3 ? "한빛 구치소 · 독방" : "한빛 구치소 · 철창 너머의 계절"));
+    if ($("impTickerText")) $("impTickerText").textContent = "한빛일보 속보 · 법정 구속 · 한빛 구치소 호송 · " + (mode === "election" ? "공직선거법 위반 실형 확정 · " : "파면 뒤 형사 실형 확정 · ");
+    impTone("night");
+    impSetBg(prisonBgKind(step), instant);
+
+    if (step === 1) {
+      kickEl.textContent = "법정 구속 · 한빛 구치소 호송";
+      titleEl.textContent = "호송차가 법원 후문을 빠져나갑니다";
+      sceneEl.hidden = false;
+      sceneEl.innerHTML = '<p>법봉이 내려진 직후, 법정 경위가 피고인 양옆에 섰습니다. 파란 호송차의 경광등이 조용히 점멸하고, 무거운 철문이 등 뒤에서 스르륵 닫힙니다.</p>' +
+        '<span class="pr-tag">한빛 중앙지방법원 후문 · 호송 대기</span>';
+      next.disabled = false;
+      next.textContent = "한빛 구치소로 ▶";
+      return;
+    }
+    if (step === 2) {
+      kickEl.textContent = "한빛 구치소 · 입소 절차";
+      titleEl.textContent = "작은 독방에 수용번호가 붙습니다";
+      sceneEl.hidden = false;
+      sceneEl.innerHTML = '<p>회색 콘크리트 벽과 철창 격자 사이로 창밖의 햇살 한 줄기가 비칩니다. 작은 원목 책상 위에 수용번호 배지가 놓였습니다.</p>' +
+        '<span class="pr-tag">수용번호 ' + escHtml(pr.inmateNo) + '</span>';
+      next.disabled = false;
+      next.textContent = "옥중 첫 행보 ▶";
+      return;
+    }
+    if (step === 3) {
+      kickEl.textContent = "수감 중 · 첫 행보";
+      titleEl.textContent = "철창 안에서 무엇을 하시겠습니까?";
+      var chosen = pr.choiceKey ? prisonChoiceByKey(pr.choiceKey) : null;
+      if (!chosen) {
+        var h = "";
+        PRISON_CHOICES.forEach(function (c, i) {
+          h += '<button type="button" class="choice vn-choice tr-choice pr-choice" data-prison="' + c.key + '" style="--i:' + i + '">' +
+            '<span class="ch-no">' + c.no + '</span>' +
+            '<span class="ch-body"><span class="ch-say">' + escHtml(c.title) + '</span>' +
+            '<span class="ch-meta"><span class="ch-tag t-go">' + escHtml(c.tag) + '</span></span></span></button>';
+        });
+        chEl.innerHTML = h;
+        chEl.hidden = false;
+        var btns = chEl.querySelectorAll(".pr-choice");
+        for (var i = 0; i < btns.length; i++) btns[i].addEventListener("click", function () { prisonChoose(this.getAttribute("data-prison")); });
+        next.disabled = true;
+        next.textContent = "행보를 기다립니다";
+      } else {
+        reactEl.innerHTML = "<b>한빛 구치소</b>" + escHtml(chosen.react) + '<span class="tr-picked">옥중 첫 행보 · ' + escHtml(chosen.label) + '</span>';
+        reactEl.hidden = false;
+        next.disabled = false;
+        next.textContent = "철창 너머의 계절 ▶";
+      }
+      return;
+    }
+    /* step 4 — 철창 너머의 계절 (수감 에필로그) */
+    kickEl.textContent = "수감 에필로그 · 철창 너머의 계절";
+    titleEl.textContent = "철문이 스르륵 닫힙니다";
+    epiEl.hidden = false;
+    epiEl.innerHTML = '<p>' + escHtml(pr.epilogue || "철창 너머로 계절이 바뀌었습니다. 수감의 시간은 조용히 기록으로 남았습니다.") + '</p>' +
+      '<span class="pr-tag">수용번호 ' + escHtml(pr.inmateNo) + ' · ' + escHtml((prisonChoiceByKey(pr.choiceKey) || {}).label || "") + '</span>';
+    next.disabled = false;
+    next.textContent = "수감 기록 확인 · 엔딩으로 ▶";
+  }
+  function prisonChoose(key) {
+    var im = state.impeach, tr = im && im.trial, pr = tr && tr.prison;
+    if (!pr || !pr.active || Number(pr.step) !== 3 || pr.choiceKey) return;
+    var c = prisonChoiceByKey(key);
+    if (!c) return;
+    pr.choiceKey = key;
+    pr.epilogue = c.epilogue;
+    if (!Array.isArray(state.log)) state.log = [];
+    state.log.push({ scene: "prison_cut3", idx: key, label: c.say, flag: { prisonChoice: key } });
+    sfxDing();
+    try { Voice.speakChoice({ say: c.say, react: [] }, null); } catch (e) {}
+    renderImpeach(false);
+    if (!state.restoring) saveRun("impeach");
+  }
+  function prisonNext() {
+    var im = state.impeach, tr = im && im.trial, pr = tr && tr.prison;
+    if (!tr || !pr || !pr.active) return;
+    var mode = (tr.mode === "election") ? "election" : "impeach";
+    var step = Math.max(1, Math.min(4, Number(pr.step) || 1));
+    if (step === 1) { pr.step = 2; renderImpeach(false); if (!state.restoring) saveRun("impeach"); return; }
+    if (step === 2) { pr.step = 3; renderImpeach(false); if (!state.restoring) saveRun("impeach"); return; }
+    if (step === 3) {
+      if (!pr.choiceKey) return;
+      pr.step = 4; renderImpeach(false); if (!state.restoring) saveRun("impeach"); return;
+    }
+    /* step 4 → 엔딩 (수감 기록 포함) */
+    pr.active = false;
+    tr.finalized = true;
+    if (mode === "election") {
+      var fin = trialFinalEntry(tr);
+      if (fin && fin.void) finishElectionVoidEnding(); else finishElectionSurvive();
     } else {
       finishImpeachEnding();
     }
+  }
+  function startPrison() {
+    var im = state.impeach, tr = im && im.trial;
+    if (!tr) return;
+    tr.finalized = true;
+    tr.prison = newPrisonState();
+    renderImpeach(false);
+    if (!state.restoring) saveRun("impeach");
   }
 
   /* ---------- 컷별 렌더 ---------- */
@@ -9252,6 +9822,7 @@ window.PRESIDENT_DATA = (function () {
     if (!im) return;
     if (im.trial && im.trial.active) { renderTrial(instant, opts); return; }
     if ($("impTrial")) $("impTrial").hidden = true;
+    if ($("impPrison")) $("impPrison").hidden = true;
     var cut = Math.max(1, Math.min(4, Number(im.step) || 1));
     im.step = cut;
     var st = $("impStage");
@@ -12390,7 +12961,7 @@ window.PRESIDENT_DATA = (function () {
     var constBonus = Math.max(0, Math.min(60, Number(state.constitution) || 0));
     var pct = state.result ? state.result.pct : 40;
     var diff = state.result ? state.result.diff : 0;
-    /* v13 — 5당 구도(표본 300장)에서는 당선 득표율이 25~34% 사이이므로 60점 만점으로 환산·상한한다. */
+    /* v25 — 5당 구도(대표 표본 10,000장)에서도 당선 득표율은 25~34% 사이이므로 60점 만점으로 환산·상한한다. */
     var election = Math.min(60, Math.round(pct * 2.2));
     var total = base + balance + constBonus + election;
     var grade = total >= D.SCORE.sMin ? "S" : total >= D.SCORE.aMin ? "A" : total >= D.SCORE.bMin ? "B" : total >= D.SCORE.cMin ? "C" : "D";
@@ -12481,6 +13052,12 @@ window.PRESIDENT_DATA = (function () {
     var trHist = (trNow && Array.isArray(trNow.history) && trNow.history.length) ? trNow.history : (Array.isArray(res.trialHistory) ? res.trialHistory : []);
     var trLast = trHist.length ? trHist[trHist.length - 1] : null;
     var trPath = trialPathText(trHist);
+    /* v25 — 수감(prison) 컷신을 마친 뒤 엔딩 요약에 남기는 수감 기록 행 */
+    var prNow = (trNow && trNow.prison) ? trNow.prison : null;
+    var prisonTxt = (prNow && prNow.inmateNo && prNow.choiceKey) ? prisonRecordText(prNow) : "";
+    var imPrisonRowHtml = prisonTxt
+      ? '<div class="bd-row prison-record" id="endPrisonRow"><span>수감 기록:</span><b>' + escHtml(prisonTxt) + '</b></div>'
+      : '';
     var trEndVerdict = (trNow && (trNow.verdict === "acquittal" || trNow.verdict === "suspended" || trNow.verdict === "prison")) ? trNow.verdict : (res.trialVerdict || null);
     if (!trEndVerdict && trLast) trEndVerdict = trLast.verdict;
     var voidFineTxt = (res.electionVoid && res.electionVoid.fineOrTerm) || (trLast && (trLast.fineOrTerm || trLast.short)) || res.trialVerdictLabel || "";
@@ -12577,6 +13154,7 @@ window.PRESIDENT_DATA = (function () {
           '<div class="bd-row"><span>한빛 국회 탄핵소추안 표결 (찬성 ' + imVoteFor + '석 / 300석)</span><b>가결</b></div>' +
           '<div class="bd-row"><span>한빛 헌법재판소 최종 선고 (인용 ' + imCourtUp + '인 / 9인)</span><b>파면</b></div>' +
           imTrialRowHtml +
+          imPrisonRowHtml +
           '<div class="bd-row total"><span>국정 점수</span><b>' + res.total + '점</b></div>' +
         '</div>'
       : isElectionVoid
@@ -12594,6 +13172,7 @@ window.PRESIDENT_DATA = (function () {
           '<div class="bd-row"><span>공직선거법 위반 위험도</span><b>' + (Number(res.electionRisk) || Number((state.flags && state.flags.electionRisk) || 0)) + '</b></div>' +
           '<div class="bd-row"><span>한빛 대법원 최종 선고</span><b>' + escHtml(voidFineTxt) + ' · 당선무효</b></div>' +
           '<div class="bd-row trial-path" id="endTrialRow"><span>' + escHtml(trPath) + '</span><b>' + escHtml(voidText) + '</b></div>' +
+          imPrisonRowHtml +
           '<div class="bd-row"><span>4대 지표 합계 (' + s.app + '+' + s.eco + '+' + s.sec + '+' + s.par + ') × 2</span><b>' + res.base + '</b></div>' +
           '<div class="bd-row"><span>균형 보너스 (최대−최소 격차 ' + res.gap + ')</span><b>+' + res.balance + '</b></div>' +
           '<div class="bd-row"><span>비상사태 헌법 준수</span><b>+' + res.constBonus + '</b></div>' +
@@ -12827,7 +13406,7 @@ window.PRESIDENT_DATA = (function () {
     $("skipVoteBtn").addEventListener("click", function () { sfxClick(); finishVote(); });
     $("unsealBtn").addEventListener("click", onUnseal);
 
-    $("quick10Btn").addEventListener("click", function () { sfxClick(); quickTen(); });
+    $("quick100Btn").addEventListener("click", function () { sfxClick(); quickHundred(); });
     $("fastBtn").addEventListener("click", function () { sfxClick(); toggleFast(); });
     $("instantBtn").addEventListener("click", function () { sfxClick(); instantFinish(); });
     $("toInaug").addEventListener("click", function () { sfxClick(); toInaugFlow(); });
@@ -13027,7 +13606,7 @@ window.PRESIDENT_DATA = (function () {
     if (run && runValid(run)) {
       state.pendingRun = null;
       state.autoResumed = true;
-      if (run.migrated100 || run.v24Migrated) { try { delete run.migrated100; delete run.v24Migrated; storeSet(K_RUN, JSON.stringify(run)); } catch (e) {} }
+      if (run.migrated100 || run.v24Migrated || run.migratedBallots) { try { delete run.migrated100; delete run.v24Migrated; delete run.migratedBallots; storeSet(K_RUN, JSON.stringify(run)); } catch (e) {} }
       applyRun(run);
       try { toast("▶ 이어서 진행 중 — " + (run.phase === "story" ? "하던 장면부터 계속합니다" : "하던 곳부터 계속합니다"), 2600); } catch (e) {}
       return;
