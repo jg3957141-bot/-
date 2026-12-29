@@ -1,17 +1,18 @@
 /* ==========================================================================
-   오늘부터 대통령 — 단독 서비스 워커 (president-v35 · 네트워크 우선)
+   오늘부터 대통령 — 단독 서비스 워커 (president-v36 · 네트워크 우선)
    - scope: ./games/president/ 안에서만 동작 (피키 오락실 SW와 캐시·범위 분리)
-   - 모든 캐시 조회는 president-v35 캐시 안에서만 한다.
+   - 모든 캐시 조회는 president-v36 캐시 안에서만 한다.
    - 활성화 시 같은 앱의 구버전 캐시(president-*)는 통째로 삭제하고,
      다른 앱 캐시에 섞여 들어간 /games/president/ 범위 항목만 골라 정리한다.
    - 설치 시 핵심 파일 프리캐시 → 오프라인에서도 앱 열림
    - 페이지 이동·앱 코드(index.html, manifest): 네트워크 우선
    - 이미지(icons/*, portraits/*, img/*) · 음성(audio/*.mp3) · AI 컷신(video/*.webp · audio/clip_*.mp3): 캐시 우선
    - v35: 선관위 연쇄 구속(ARREST)·본편 특별감사 2편은 새 파일 없이 index.html 안에 들어간다(파일 수 64 유지).
+   - v36: 15장 40편 편성·배우자 이름 직접 입력·구치소 step3/구속 엔딩 UI 수정도 새 파일 없이 index.html 안에 들어간다(파일 수 64 유지).
      사용자가 고른 캐릭터(pres_5)의 정면 얼굴 AI 컷신 2편(inaug_p5·press_p5) + 제3자 컷신(court·riot) = 4편(webp)과
      오디오(clip_*.mp3 4개), 헌법재판소 재판관 9인 시트(img/sheet_justices.jpg)를 프리캐시한다.
    ========================================================================== */
-const CACHE_NAME = "president-v35";
+const CACHE_NAME = "president-v36";
 const SCOPE = self.registration.scope;
 const SCOPE_PATH = new URL(SCOPE).pathname;
 

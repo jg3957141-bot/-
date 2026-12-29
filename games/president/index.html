@@ -3849,6 +3849,31 @@ body[data-view="story"] .vn-stage.choosing .vn-dialog.me{ padding-top:11px; padd
 .imp-bg .pr-face-ring{ pointer-events:none; }
 .imp-bg .pr-figure .pr-face-img{ filter:brightness(.9) saturate(.72) contrast(1.04) sepia(.06); }
 
+
+/* ======================================================================
+   v36 — 배우자 이름 직접 입력(영부인 이름 / 부군 이름) · 엔딩 카드 이름 잘림 수정
+   ====================================================================== */
+.spouse-name-box{ margin:2px 0 8px; padding:8px 10px 7px; background:#f8f1e1; border:1px solid var(--line); border-radius:12px; text-align:left; }
+.spouse-name-label{ display:block; font-size:12.5px; font-weight:900; color:#1c2744; letter-spacing:-.1px; margin-bottom:4px; }
+.spouse-name-field{ display:flex; gap:6px; align-items:center; }
+.spouse-name-input{ flex:1 1 auto; min-width:0; height:46px; min-height:46px; border:2px solid var(--line2); border-radius:11px; background:#fffdf7; padding:6px 12px; font-size:16px; font-weight:800; color:#1d2640; outline:none; }
+.spouse-name-input:focus{ border-color:var(--gold); box-shadow:0 0 0 3px rgba(193,150,60,.22); }
+.spouse-name-reset{ flex:0 0 auto; height:46px; min-height:46px; padding:0 10px; border-radius:11px; border:1.5px solid var(--line2); background:#fff; color:#4a4636; font-size:11.5px; font-weight:800; white-space:nowrap; cursor:pointer; }
+.spouse-name-reset[hidden]{ display:none; }
+.spouse-name-hint{ margin:4px 0 0; font-size:10.5px; line-height:1.4; color:#7a7464; font-weight:600; word-break:keep-all; }
+
+/* 퇴임식 · 구속 엔딩 카드 — 좌우 철창 띠(26px) 안쪽으로 내용을 모으고, 배우자 이름은 줄바꿈으로 긴 이름(8자)도 카드 밖으로 나가지 않게 */
+.retire-stage .rs-row{ width:100%; box-sizing:border-box; padding:0 10px; gap:6px; justify-content:center; }
+.retire-stage .rs-plate{ flex:0 1 auto; min-width:0; padding:7px 8px 6px; }
+.retire-stage .rs-plate b{ font-size:14px; max-width:136px; }
+.retire-stage .rs-pres{ flex-shrink:0; }
+.retire-stage .rs-pres .rs-fl-pic{ width:42px; height:42px; }
+.retire-stage .rs-pres span{ font-size:9px; }
+.retire-stage .rs-fl{ flex:0 1 auto; min-width:0; max-width:80px; }
+.retire-stage .rs-fl .rs-fl-pic{ width:42px; height:42px; }
+.retire-stage .rs-fl span{ font-size:8.5px; line-height:1.18; white-space:normal; word-break:keep-all; overflow-wrap:anywhere; text-align:center; }
+.retire-stage.arrest-ending .rs-fl span{ color:#f3dfae; }
+
 /* 웹 PWA 전용 보강 */
 .end-rank-wrap{ display:flex; flex-direction:column; gap:8px; margin-top:2px; }
 .end-rank-wrap .rank-my{ margin-top:0; background:#f6eeda; border:1px solid #dcccab; border-radius:12px; padding:8px 10px; }
@@ -5047,6 +5072,15 @@ body[data-view="story"] .vn-stage.choosing .vn-dialog.me{ padding-top:11px; padd
           <button id="spouseBack" class="btn ghost" type="button">← 대통령 다시 고르기</button>
           <button id="spouseRandom" class="btn ghost" type="button">🎲 랜덤</button>
         </div>
+        <!-- v36 — 배우자 이름 직접 입력: 선택한 배우자 성별에 따라 라벨이 영부인 이름 ↔ 부군 이름으로 바뀐다 -->
+        <div class="spouse-name-box" id="spouseNameBox">
+          <label class="spouse-name-label" id="spouseNameLabel" for="spouseNameInput">영부인 이름</label>
+          <div class="spouse-name-field">
+            <input id="spouseNameInput" class="spouse-name-input" type="text" maxlength="8" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="영부인 이름 (최대 8자)" aria-label="영부인 이름 직접 입력 (최대 8자)">
+            <button id="spouseNameReset" class="spouse-name-reset" type="button" hidden>기본 이름</button>
+          </div>
+          <p class="spouse-name-hint" id="spouseNameHint">영부인 이름을 직접 바꿔 쓸 수 있어요(최대 8자 · 비우면 기본 이름). 취임식·대화·호외·엔딩에 이 이름으로 나와요.</p>
+        </div>
         <button id="spouseConfirm" class="btn gold big" type="button">이 부부로 출마하기!</button>
       </div>
     </div>
@@ -5134,16 +5168,17 @@ body[data-view="story"] .vn-stage.choosing .vn-dialog.me{ padding-top:11px; padd
           <div><b>🌍 실제 현실에서는?</b><p>탄핵소추안을 올리고 통과시키는 건 <b>국회(의회)</b>예요. 여당 의석이 적거나 의원들이 등을 돌릴 때(의회 지지가 낮을 때) 통과돼요.</p></div>
           <div><b>🎮 우리 게임에서는?</b><p><b>여론 47 이하 · 의회 35 이하 · 스캔들 2회↑</b>이 1차 발동 스위치이고, 생존하면 <b>−5점 더 떨어질 때</b> 장관 → 대통령 순으로 재탄핵! 의회 점수는 국회 표결과 헌재 심판에서 살아남을지를 크게 갈라요!</p></div>
         </div>
-        <div class="sg-chap">📚 한 판은 <b>15장 × 5편 = 75편</b> · 장면 <b>211편</b> 풀 · 모든 선택지 <b>5지선다(가·나·다·라·마)</b></div>
-        <div class="sg-note">오늘부터 대통령 v35 기준 실제 수치를 정리했어요 · 100% 가상 국가 한빛 공화국</div>
+        <div class="sg-chap">📚 한 판은 <b>15장 40편</b> (핵심 장 10곳 × 3편 · 브리지 장 5곳 × 2편) · 장면 <b>211편</b> 풀 · 모든 선택지 <b>5지선다(가·나·다·라·마)</b></div>
+        <div class="sg-chap sg-spname">👤 배우자 선택 화면에서 <b>영부인 이름(부군 이름)</b>을 직접 입력할 수 있어요 — 취임식·대화·호외·엔딩에 그 이름으로 나와요(최대 8자 · 비우면 기본 이름)</div>
+        <div class="sg-note">오늘부터 대통령 v36 기준 실제 수치를 정리했어요 · 100% 가상 국가 한빛 공화국</div>
       </div>
       <div id="howPanelPlay" class="how-panel" role="tabpanel" hidden>
       <div class="how-steps">
         <div class="how-step"><span class="how-no">1</span><div><b>거리 유세 · 현장 민생 유세 · TV 토론회</b><p>정당을 고르면 6개 권역 중 유세지를 골라 <b>유세 연설 5지선다</b> → <b>현장 민생 유세 5지선다</b>를 고르고, 이어서 <b>5당 중 2명의 경쟁 후보와 붙는 TV 후보자 토론회</b>에서 2라운드 <b>5지선다</b> 공방을 벌입니다. 유세와 토론 성적이 초기 여론과 개표 판세에 반영돼요.</p></div></div>
         <div class="how-step"><span class="how-no">2</span><div><b>당일투표 · 수개표</b><p>아침 6시부터 저녁 6시까지 투표함이 차오른 뒤, 대표 표본 10,000장(1장 ≈ 4,413표 환산)을 한 장씩 펼쳐 5개 정당·무효표 트레이로 직접 분류합니다. <b>⚡ +100매</b>·<b>▶ 자동 개표</b>로 빠르게 넘길 수도 있어요.</p></div></div>
-        <div class="how-step"><span class="how-no">3</span><div><b>취임식 · 현충원 방명록</b><p>매 판 다른 비서실장 멘트와 취임 선서 → 배우자의 귓속말과 <b>취임사 첫 마디</b> 5지선다(가·나·다·라·마) → 임기 명패 → <b>한빛 국립현충원 방명록</b>에 첫 다짐을 쓰고 <b>손가락으로 직접 서명</b>(또는 이름 자동 서명)하면 붉은 대통령 인장이 찍힙니다. 첫날 방명록은 퇴임식에서 다시 돌아옵니다.</p></div></div>
+        <div class="how-step"><span class="how-no">3</span><div><b>취임식 · 현충원 방명록</b><p>배우자 선택 화면에서 <b>영부인 이름(부군 이름)</b>을 직접 입력할 수 있어요(최대 8자 · 비우면 기본 이름 · 취임식·대화·호외·엔딩에 반영). 매 판 다른 비서실장 멘트와 취임 선서 → 배우자의 귓속말과 <b>취임사 첫 마디</b> 5지선다(가·나·다·라·마) → 임기 명패 → <b>한빛 국립현충원 방명록</b>에 첫 다짐을 쓰고 <b>손가락으로 직접 서명</b>(또는 이름 자동 서명)하면 붉은 대통령 인장이 찍힙니다. 첫날 방명록은 퇴임식에서 다시 돌아옵니다.</p></div></div>
         <div class="how-step"><span class="how-no">4</span><div><b>내각 21석 · 국회 청문회 · 국무회의</b><p>국무총리 3인 중 지명 → <b>국회 본회의 표결 태도 5지선다</b>(부결 시 재지명) → <b>20부처 장관 내각 편성 보드</b> → 국회 일괄 청문회(쟁점 장관 2명은 <b>강행 / 조건부 / 지명 철회 / 청문 재개 / 검증 연장</b> 5지선다) → <b>국무회의 원탁</b>에서 안건 2건을 <b>5지선다</b>로 의결하고 <b>의사봉 탕탕</b> → <b>제1호 결재 서명</b>까지!</p></div></div>
-        <div class="how-step"><span class="how-no">5</span><div><b>드라마형 15장 스토리 — 매 판 새 사건 (정규 211편)</b><p>취임 첫 100일부터 선거법 수사, 민생·물가, AI·반도체, 기후·에너지, 청년·주거까지 <b>15장 대서사</b>가 매 판 다른 사건 <b>75개 장면(15장 × 5편)</b>로 펼쳐집니다. 대화창을 탭해 대사를 넘기고, 대통령의 실제 대사 <b>다섯 가지(가·나·다·라·마)</b> 중에서 고르세요. 선택마다 무대가 움직이고, 앞 선택은 <b>제7장·제15장</b> 부메랑으로 되돌아옵니다! 돈 풀기·보조금·최고상한제·임대료 동결 같은 선택지는 고르는 <b>즉시 여론·경제가 떨어지고</b>, <b>2~3장 뒤 후폭풍 속보</b>로 한 번 더 되돌아옵니다!</p></div></div>
+        <div class="how-step"><span class="how-no">5</span><div><b>드라마형 15장 스토리 — 매 판 새 사건 (정규 211편)</b><p>취임 첫 100일부터 선거법 수사, 민생·물가, AI·반도체, 기후·에너지, 청년·주거까지 <b>15장 대서사</b>가 매 판 다른 사건 <b>총 40편(핵심 장 10곳 × 3편 + 브리지 장 5곳 × 2편)</b>으로 펼쳐집니다. 대화창을 탭해 대사를 넘기고, 대통령의 실제 대사 <b>다섯 가지(가·나·다·라·마)</b> 중에서 고르세요. 선택마다 무대가 움직이고, 앞 선택은 <b>제7장·제15장</b> 부메랑으로 되돌아옵니다! 돈 풀기·보조금·최고상한제·임대료 동결 같은 선택지는 고르는 <b>즉시 여론·경제가 떨어지고</b>, <b>2~3장 뒤 후폭풍 속보</b>로 한 번 더 되돌아옵니다!</p></div></div>
         <div class="how-step"><span class="how-no">6</span><div><b>중간 여론조사 · 3심제 법정 · 공직선거법 당선무효</b><p>유세차 위 <b>연설 라이브</b> 뒤에는 전통시장 국밥·상인 악수·경로당 큰절 같은 <b>현장 민생 유세 5지선다</b>가 이어집니다. 임기 중에는 <b>제3·6·9·12·15장</b>이 끝날 때마다 <b>한빛리서치 정기 여론조사</b>(긍정/부정/유보 · 추이 그래프 · 세대별 지지)가 발표되고, 여론이 48 미만으로 떨어지거나, 의회 지지가 35 이하로 추락하거나, 스캔들·부메랑이 쌓이면 <b>한빛 광장 탄핵 집회</b>가 열립니다. 헌법재판소가 <b>파면</b>을 선고하면 <b>한빛 중앙지방법원 1심 → 한빛 고등법원 2심(항소심) → 한빛 대법원 3심(상고심)</b>까지 정식 3심제로 이어집니다. 실형(법정 구속)이 확정되면 <b>구치소·교도소 수감 컷신</b>이 이어집니다. 또 캠프 회계·허위사실·여론조작 등 <b>공직선거법 위반 위험도</b>가 3 이상 쌓이면 <b>직무를 유지한 채 선거재판</b>에 서게 되고, 대법원에서 <b>벌금 100만 원 이상 또는 징역형</b>이 확정되면 <b>당선무효 · 60일 내 재선거</b>, 무죄나 벌금 80만 원 이하면 <b>직위 유지 · 임기 복귀</b>로 15장을 이어 갑니다!</p></div></div>
       </div>
       <div class="how-box" style="background:#eef4fb;border-color:#b9cfe6">
@@ -6123,12 +6158,12 @@ window.PRESIDENT_DATA = (function () {
   var K_RUN = "president_run_v1";
   var K_AVATAR = "president_avatar";
   var K_SPOUSE = "president_spouse";
-  var K_SEEN = "president_seen_eps_v1"; /* v31: 최근에 본 에피소드 ID(최대 200개) — 15장 209편 · 75편/판 연속 중복 회피 */
+  var K_SEEN = "president_seen_eps_v1"; /* v31: 최근에 본 에피소드 ID(최대 200개) — 15장 211편 풀 · 40편/판(v36) 연속 중복 회피 */
   var K_LASTRUN = "president_last_run_eps_v1"; /* v9: 직전 판에 나온 사건 — 연속 2판 중복 0건 최후순위 */
   var K_V9MEM = "president_v9_mem_v1"; /* v9: 취임식·유세·토론 직전 판 중복 회피 기억 */
   var K_VOICE = "president_voice_on"; /* v11: 🎙️ 음성 ON/OFF (기본 ON) */
   var K_RIGSEEN = "president_seen_rig_v1"; /* v13: 최근에 본 개표 밤 변형 ID — 매 판 다른 개표 밤 사건이 뜨도록 회전 */
-  var SEEN_MAX = 200; /* v31: 15장 × 5편 = 75편 한 판 → 최근 200편 기억으로 풀 고갈·중복 방지 */
+  var SEEN_MAX = 200; /* v31: 최근 200편 기억으로 풀 고갈·중복 방지 (v36: 15장 40편 한 판 · 풀 211편) */
   var ENDING_IDS = D.ENDINGS.map(function (e) { return e.id; });
   var PARTY_KEYS = Object.keys(D.PARTIES);
   /* v25 — 5당 구도(플레이어 당 = A, 경쟁 4당 = B·C·D·E, 무효 = X) · 대표 표본 10,000장 합계 */
@@ -6188,11 +6223,35 @@ window.PRESIDENT_DATA = (function () {
   function currentFace() {
     return faceById(state.avatar) || faceById(D.DEFAULT_FACE) || (D.PRES_FACES && D.PRES_FACES[0]);
   }
+  /* v36 — 배우자 이름 직접 입력: 앞뒤 공백 정리 · 연속 공백 1칸 · HTML 특수문자 제거 · 최대 8자 (빈 값이면 기본 이름) */
+  function sanitizeSpouseName(raw) {
+    var t = String(raw == null ? "" : raw)
+      .replace(/[<>&"'`\\\/]/g, "")
+      .replace(/[\u0000-\u001f\u007f]/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (t.length > 8) t = t.slice(0, 8);
+    return t;
+  }
+  function customSpouseName() {
+    var c = sanitizeSpouseName(state && state.spouseCustomName ? state.spouseCustomName : "");
+    return c;
+  }
+  /* 선택한 배우자 기본값 위에 사용자가 입력한 이름(spouseCustomName)을 덮어쓴 복사본을 돌려준다.
+     기본 이름과 같거나 비어 있으면 원본 그대로 → 기존 세이브·미입력은 100% 기존과 동일. */
   function currentSpouse() {
     var av = currentFace().id;
     var s = spouseById(state.spouseId);
     if (!s || !validSpouseFor(av, s.id)) s = spouseById(defaultSpouseIdFor(av));
-    return s || (D.SPOUSES && D.SPOUSES[0]);
+    s = s || (D.SPOUSES && D.SPOUSES[0]);
+    if (!s) return s;
+    var custom = customSpouseName();
+    if (!custom || custom === s.name) return s;
+    var out = {};
+    for (var k in s) if (Object.prototype.hasOwnProperty.call(s, k)) out[k] = s[k];
+    out.name = custom;
+    out.baseName = s.name;
+    return out;
   }
   /* 선택한 배우자에 맞춰 대사·뉴스·초상의 이름·호칭을 치환한다 (영부인 ↔ 부군, 서하윤 → 선택한 배우자 이름) */
   function loc(text) {
@@ -6291,6 +6350,7 @@ window.PRESIDENT_DATA = (function () {
     nick: "",
     avatar: D.DEFAULT_FACE || "pres_2",
     spouseId: null,
+    spouseCustomName: "", /* v36 — 직접 입력한 배우자 이름(영부인 이름/부군 이름). 빈 값이면 배우자 기본 이름 */
     party: null,
     stats: null,
     tags: null,
@@ -6508,17 +6568,22 @@ window.PRESIDENT_DATA = (function () {
     if (!hit.length) return null;
     return hit[Math.floor(Math.random() * hit.length)];
   }
-  /* v31 — 15장 대서사: 장마다 5장면(+부메랑·계엄 6번째) → 한 판 75편 내외 (v35: 211편 풀 · 선관위 감사·구속 2편 포함)
-     1장 open+ch1 · 2장 ch1+ch2_cabinet · 3장 ch3_election(선거법 수사) · 4장 ch2(+강행 임명) · 5장 ch4_local
-     6장 ch6_livelihood(민생·물가) · 7장 ch3+부메랑(7) · 8장 ch6_midterm · 9장 ch9_ai(AI·반도체) · 열째 장 ch7_global
-     11장 ch11_climate(기후·에너지) · 12장 ch4Core+ch4(안보) · 13장 ch13_youth(청년·주거) · 14장 ch9_twilight · 15장 ch5+부메랑(15) */
+  /* v36 — 15장 40편 대서사: 핵심 장 10곳 × 3편 + 브리지 장 5곳 × 2편 = 기본 정확히 40편
+     · 핵심(3편): 제1장(취임 첫 100일)·제3장(선거법 수사)·제4장(의회와 뒷방)·제5장(지방선거)·제7장(폭로의 계절)
+                  · 제8장(중간 평가)·제10장(글로벌 격랑)·제12장(안보의 밤)·제14장(레임덕의 그림자)·제15장(마지막 100일)
+     · 브리지(2편): 제2장(내각의 균열)·제6장(민생·물가)·제9장(AI·반도체)·제11장(기후·에너지)·제13장(청년·주거)
+     · 211편 SCENES 풀은 그대로 두고 매 판 랜덤 추첨으로 리플레이를 살린다.
+     · 특수 보강: 제3장 ep_iec_audit 첫 편 보장 · 제7장 ep_iec_arrest 첫 편 보장 + 1차 부메랑(7) ·
+                  제4장 강행 임명 부메랑(4번째) · 제12장 계엄 장면 chapterSceneIds 주입(최대 4번째) · 제15장 최종 부메랑(15) */
+  var V36_CHAPTER_SIZE = [3, 2, 3, 3, 3, 2, 3, 3, 2, 3, 2, 3, 2, 3, 3];
+  function chapterEpisodeCount(chIdx) { return V36_CHAPTER_SIZE[chIdx] || 2; }
   function buildChapterPlan(chIdx) {
     var seen = readSeen();
     var P = D.POOLS || {};
     var list = [];
-    var FIVE = 5; /* v31 — 1챕터당 5편 (15장 × 5 = 75편) */
+    var N = chapterEpisodeCount(chIdx); /* v36 — 핵심 장 3편 · 브리지 장 2편 (15장 합계 40편) */
     if (chIdx === 0) {
-      /* 제1장 — 오픈 1 + 1장 풀 4 = 5편 (우리 당 전용 사건 우선) */
+      /* 제1장(핵심 3편) — 오픈 1 + 우리 당 전용 1 + 1장 풀 1 = 3편 */
       var hook = pickFresh(P.open || [], 1, seen)[0];
       var c1all = partyPool(P.ch1 || [], state.party);
       var own = ownPartyPool(P.ch1 || [], state.party);
@@ -6527,38 +6592,38 @@ window.PRESIDENT_DATA = (function () {
       var ownFresh = own.length ? pickFresh(own, 1, seen) : [];
       if (ownFresh.length && seen.indexOf(ownFresh[0]) < 0 && parts.indexOf(ownFresh[0]) < 0) parts = parts.concat(ownFresh);
       var restPool = c1all.filter(function (id) { return own.indexOf(id) < 0 && parts.indexOf(id) < 0; });
-      list = parts.concat(pickFresh(restPool, Math.max(0, FIVE - parts.length), seen));
+      list = parts.concat(pickFresh(restPool, Math.max(0, N - parts.length), seen));
     } else if (chIdx === 1) {
-      /* 제2장 — 1장 풀 2 + 신규 내각 풀 3 = 5편 */
-      list = pickFresh(partyPool(P.ch1 || [], state.party), 2, seen).concat(pickFresh(P.ch2_cabinet || [], 3, seen));
+      /* 제2장(브리지 2편) — 1장 풀 1 + 신규 내각 풀 1 = 2편 */
+      list = pickFresh(partyPool(P.ch1 || [], state.party), 1, seen).concat(pickFresh(P.ch2_cabinet || [], N - 1, seen));
     } else if (chIdx === 2) {
-      /* 제3장 — 선거법 수사와 첫 폭풍: 한빛선관위 특별감사(ep_iec_audit) 첫 등장 보장 + 4편 = 5편 */
+      /* 제3장(핵심 3편) — 한빛선관위 특별감사(ep_iec_audit) 첫 등장 보장 + 2편 = 3편 */
       var iecAuditId = "ep_iec_audit";
       var pool3e = P.ch3_election || [];
       if (D.SCENES[iecAuditId] && seen.indexOf(iecAuditId) < 0) {
         var rest3e = pool3e.filter(function (id) { return id !== iecAuditId; });
-        list = [iecAuditId].concat(pickFresh(rest3e, FIVE - 1, seen));
+        list = [iecAuditId].concat(pickFresh(rest3e, N - 1, seen));
       } else {
-        list = pickFresh(pool3e, FIVE, seen);
+        list = pickFresh(pool3e, N, seen);
       }
     } else if (chIdx === 3) {
-      /* 제4장 — 2장 풀 5편 (+ 강행 임명 부메랑은 6번째로 추가) */
-      list = pickFresh(partyPool(P.ch2 || [], state.party), FIVE, seen);
+      /* 제4장(핵심 3편) — 2장 풀 3편 (+ 강행 임명 부메랑은 4번째로 추가) */
+      list = pickFresh(partyPool(P.ch2 || [], state.party), N, seen);
       if (state.flags && state.flags.cabinetRushed === "yes" && seen.indexOf("epB_cabinet") < 0 && list.indexOf("epB_cabinet") < 0) {
         list = list.concat(["epB_cabinet"]);
       }
     } else if (chIdx === 4) {
-      /* 제5장 — 지방선거와 민심 5편 */
-      list = pickFresh(P.ch4_local || [], FIVE, seen);
+      /* 제5장(핵심 3편) — 지방선거와 민심 3편 */
+      list = pickFresh(P.ch4_local || [], N, seen);
     } else if (chIdx === 5) {
-      /* 제6장 — 민생·물가 대전 5편 */
-      list = pickFresh(P.ch6_livelihood || [], FIVE, seen);
+      /* 제6장(브리지 2편) — 민생·물가 대전 2편 */
+      list = pickFresh(P.ch6_livelihood || [], N, seen);
     } else if (chIdx === 6) {
-      /* 제7장 — 3장 풀 + 1차 부메랑(제7장): 선관위 구속영장(ep_iec_arrest) 첫 등장 보장 + 나머지 4편(+부메랑) */
+      /* 제7장(핵심 3편) — 선관위 구속영장(ep_iec_arrest) 첫 등장 보장 + 나머지(+ 1차 부메랑) = 3편 */
       var bom7 = boomerangFor(6, seen);
       var iecArrestId = "ep_iec_arrest";
       var pool7 = partyPool(P.ch3 || [], state.party);
-      var n7 = bom7 ? FIVE - 1 : FIVE;
+      var n7 = bom7 ? N - 1 : N;
       if (D.SCENES[iecArrestId] && seen.indexOf(iecArrestId) < 0) {
         var rest7a = pickFresh(pool7.filter(function (id) { return id !== iecArrestId; }), Math.max(0, n7 - 1), seen);
         list = [iecArrestId].concat(rest7a);
@@ -6568,44 +6633,44 @@ window.PRESIDENT_DATA = (function () {
         list = bom7 ? rest7.concat([bom7]) : rest7;
       }
     } else if (chIdx === 7) {
-      /* 제8장 — 중간 평가: 청사·광장 난동 2편 우선 + 중간 평가 풀 3편 = 5편 */
+      /* 제8장(핵심 3편) — 청사·광장 난동 2편 우선 + 중간 평가 풀 1편 = 3편 */
       var riotPair = ["ep6m_riot_crisis", "ep6m_riot_after"];
       var riotFresh = riotPair.filter(function (id) { return D.SCENES[id] && seen.indexOf(id) < 0; });
       var pool8 = (P.ch6_midterm || []).filter(function (id) { return riotPair.indexOf(id) < 0; });
       if (riotFresh.length >= 2) {
-        list = riotFresh.slice(0, 2).concat(pickFresh(pool8, FIVE - 2, seen));
+        list = riotFresh.slice(0, 2).concat(pickFresh(pool8, N - 2, seen));
       } else if (riotFresh.length === 1) {
-        list = riotFresh.concat(pickFresh(pool8, FIVE - 1, seen));
+        list = riotFresh.concat(pickFresh(pool8, N - 1, seen));
       } else {
-        list = pickFresh(P.ch6_midterm || [], FIVE, seen);
+        list = pickFresh(P.ch6_midterm || [], N, seen);
       }
     } else if (chIdx === 8) {
-      /* 제9장 — AI·반도체 패권 5편 */
-      list = pickFresh(P.ch9_ai || [], FIVE, seen);
+      /* 제9장(브리지 2편) — AI·반도체 패권 2편 */
+      list = pickFresh(P.ch9_ai || [], N, seen);
     } else if (chIdx === 9) {
-      /* 열째 장 — 글로벌 격랑 5편 */
-      list = pickFresh(P.ch7_global || [], FIVE, seen);
+      /* 제10장(핵심 3편) — 글로벌 격랑 3편 */
+      list = pickFresh(P.ch7_global || [], N, seen);
     } else if (chIdx === 10) {
-      /* 제11장 — 기후·에너지 대타협 5편 */
-      list = pickFresh(P.ch11_climate || [], FIVE, seen);
+      /* 제11장(브리지 2편) — 기후·에너지 대타협 2편 */
+      list = pickFresh(P.ch11_climate || [], N, seen);
     } else if (chIdx === 11) {
-      /* 제12장 — 안보의 밤: 4장 핵심 2 + 4장 보조 3 = 5편 (+ 계엄 장면은 chapterSceneIds가 6번째로 주입) */
+      /* 제12장(핵심 3편) — 4장 핵심 2 + 4장 보조 1 = 3편 (+ 계엄 장면은 chapterSceneIds가 다음 자리에 주입) */
       var cores = P.ch4Core || [];
       if (typeof cores === "string") cores = [cores];
       var corePick = pickFresh(cores, 2, seen);
       if (!corePick.length) corePick = ["ep4_drone"];
       var auxPool = (P.ch4 || []).filter(function (id) { return corePick.indexOf(id) < 0; });
-      list = corePick.concat(pickFresh(auxPool, Math.max(0, FIVE - corePick.length), seen));
+      list = corePick.concat(pickFresh(auxPool, Math.max(0, N - corePick.length), seen));
     } else if (chIdx === 12) {
-      /* 제13장 — 청년·주거·지방소멸 5편 */
-      list = pickFresh(P.ch13_youth || [], FIVE, seen);
+      /* 제13장(브리지 2편) — 청년·주거·지방소멸 2편 */
+      list = pickFresh(P.ch13_youth || [], N, seen);
     } else if (chIdx === 13) {
-      /* 제14장 — 레임덕의 그림자 5편 */
-      list = pickFresh(P.ch9_twilight || [], FIVE, seen);
+      /* 제14장(핵심 3편) — 레임덕의 그림자 3편 */
+      list = pickFresh(P.ch9_twilight || [], N, seen);
     } else {
-      /* 제15장 — 5장 풀 + 2차 부메랑(제15장) = 5편 (ep5_lastnight는 마지막 정렬 유지) */
+      /* 제15장(핵심 3편) — 5장 풀 + 2차 부메랑(제15장) = 3편 (ep5_lastnight는 마지막 정렬 유지) */
       var bom15 = boomerangFor(14, seen);
-      var rest15 = pickFresh(P.ch5 || [], bom15 ? FIVE - 1 : FIVE, seen);
+      var rest15 = pickFresh(P.ch5 || [], bom15 ? N - 1 : N, seen);
       list = bom15 ? rest15.concat([bom15]) : rest15;
       list = list.sort(function (a, b) {
         if (a === "ep5_lastnight") return 1;
@@ -6617,7 +6682,7 @@ window.PRESIDENT_DATA = (function () {
     var uniq = [];
     for (var ui = 0; ui < list.length; ui++) if (list[ui] && uniq.indexOf(list[ui]) < 0) uniq.push(list[ui]);
     list = uniq.filter(function (id) { return !!D.SCENES[id]; });
-    if (!list.length) list = (D.CHAPTERS[chIdx] && D.CHAPTERS[chIdx].scenes || []).slice(0, FIVE);
+    if (!list.length) list = (D.CHAPTERS[chIdx] && D.CHAPTERS[chIdx].scenes || []).slice(0, N);
     if (list.length) markSeen(list);
     return list;
   }
@@ -7182,11 +7247,12 @@ window.PRESIDENT_DATA = (function () {
     var inNews = vn.phase === "news";
     return {
       v: 2,
-      ver: 35,
+      ver: 36,
       phase: state.runPhase || "party",
       nick: state.nick,
       avatar: state.avatar,
       spouseId: currentSpouse().id,
+      spouseCustomName: customSpouseName(),
       party: state.party,
       voteDone: !!state.voteDone,
       inaugStep: state.inaugStep || 1,
@@ -7687,6 +7753,7 @@ window.PRESIDENT_DATA = (function () {
     state.nick = "";
     state.avatar = validFaceId(storeGet(K_AVATAR)) || D.DEFAULT_FACE || "pres_2";
     state.spouseId = validSpouseFor(state.avatar, storeGet(K_SPOUSE)) || defaultSpouseIdFor(state.avatar);
+    state.spouseCustomName = "";
     storeSet(K_NICKC, "0");
     updateNickChip();
     gotoParty();
@@ -7698,6 +7765,7 @@ window.PRESIDENT_DATA = (function () {
       state.nick = r.nick; state.party = r.party || null; applyParty(state.party);
       state.avatar = validFaceId(r.avatar) || D.DEFAULT_FACE || "pres_2";
       state.spouseId = validSpouseFor(state.avatar, r.spouseId) || defaultSpouseIdFor(state.avatar);
+      state.spouseCustomName = sanitizeSpouseName(r.spouseCustomName || "");
       if (r.plan && typeof r.plan === "object") {
         state.ballotPlan = { A: Number(r.plan.A) || 0, B: Number(r.plan.B) || 0, C: Number(r.plan.C) || 0, D: Number(r.plan.D) || 0, E: Number(r.plan.E) || 0, X: Number(r.plan.X) || 0 };
         state.planKey = r.planKey || null;
@@ -7816,7 +7884,7 @@ window.PRESIDENT_DATA = (function () {
     return "한빛민";
   }
   /* ---------- 후보 이름 + 대통령 얼굴 30명(남 15·여 15) + 배우자 30명(영부인 15·부군 15) (2스텝 모달) ---------- */
-  var pick = { step: 1, face: D.DEFAULT_FACE || "pres_2", spouse: "spouse_f1", filter: "all" };
+  var pick = { step: 1, face: D.DEFAULT_FACE || "pres_2", spouse: "spouse_f1", filter: "all", spouseNameTouched: false }; /* v36 — spouseNameTouched: 사용자가 이름을 직접 고쳤는지 */
 
   function renderFaceGrid() {
     var box = $("faceGrid");
@@ -7847,6 +7915,37 @@ window.PRESIDENT_DATA = (function () {
       tabs[j].setAttribute("aria-selected", onTab ? "true" : "false");
     }
   }
+  /* v36 — 배우자 이름 입력칸: 라벨(영부인 이름 ↔ 부군 이름) · 기본 이름 prefill · 직접 수정 여부 추적 */
+  function spouseNameBase(sid) { var sp = spouseById(sid || pick.spouse); return sp ? sp.name : ""; }
+  function syncSpouseNameInput(force) {
+    var inp = $("spouseNameInput"), lbl = $("spouseNameLabel"), rst = $("spouseNameReset"), hint = $("spouseNameHint");
+    var want = isFemalePres(pick.face) ? "m" : "f";
+    var roleWord = want === "f" ? "영부인" : "부군";
+    var base = spouseNameBase(pick.spouse);
+    if (lbl) lbl.textContent = roleWord + " 이름";
+    if (inp) {
+      if (force || !pick.spouseNameTouched) { inp.value = base; pick.spouseNameTouched = false; }
+      inp.setAttribute("aria-label", roleWord + " 이름 직접 입력 (최대 8자)");
+      inp.setAttribute("placeholder", roleWord + " 이름 (최대 8자)");
+    }
+    var cur = inp ? sanitizeSpouseName(inp.value) : "";
+    if (rst) rst.hidden = !(pick.spouseNameTouched && cur && cur !== base);
+    if (hint) hint.textContent = roleWord + " 이름을 직접 바꿔 쓸 수 있어요(최대 8자 · 비우면 기본 이름 " + base + "). 취임식·대화·호외·엔딩에 이 이름으로 나와요.";
+  }
+  function refreshSpousePickedName() {
+    var picked = $("spousePicked");
+    if (!picked) return;
+    var ps = spouseById(pick.spouse) || {};
+    var inp = $("spouseNameInput");
+    var shown = (inp ? sanitizeSpouseName(inp.value) : "") || ps.name || "";
+    var spSpan = picked.querySelectorAll(".sp-item")[1];
+    if (spSpan) {
+      var txt = spSpan.querySelector("span");
+      if (txt) txt.innerHTML = '<small>' + escHtml(ps.roleShort || "") + '</small>' + escHtml(shown);
+      var sv = spSpan.querySelector("svg.spr");
+      if (sv) sv.setAttribute("aria-label", (ps.roleShort || "") + " " + shown);
+    }
+  }
   function renderSpouseGrid() {
     var box = $("spouseGrid");
     if (!box) return;
@@ -7855,29 +7954,34 @@ window.PRESIDENT_DATA = (function () {
     if (!validSpouseFor(pick.face, pick.spouse)) pick.spouse = defaultSpouseIdFor(pick.face);
     var title = $("spouseTitle"), sub = $("spouseSub");
     if (title) title.textContent = (want === "f" ? "영부인(아내) 15명" : "대통령 부군(남편) 15명");
-    if (sub) sub.textContent = (want === "f" ? "남성 대통령과 함께 취임식·관저·퇴임식을 함께할 영부인 15명 중 한 명을 골라요." : "여성 대통령과 함께 취임식·관저·퇴임식을 함께할 부군 15명 중 한 명을 골라요.");
+    if (sub) sub.textContent = (want === "f" ? "남성 대통령과 함께 취임식·관저·퇴임식을 함께할 영부인 15명 중 한 명을 골라요. 이름은 아래에서 직접 바꿔 쓸 수도 있어요." : "여성 대통령과 함께 취임식·관저·퇴임식을 함께할 부군 15명 중 한 명을 골라요. 이름은 아래에서 직접 바꿔 쓸 수도 있어요.");
     var pf = faceById(pick.face) || currentFace();
     var ps = spouseById(pick.spouse) || {};
+    var inpNow = $("spouseNameInput");
+    var shownNow = (!pick.spouseNameTouched && inpNow) ? (ps.name || "") : ((inpNow ? sanitizeSpouseName(inpNow.value) : "") || ps.name || "");
     var picked = $("spousePicked");
     if (picked) {
-      picked.innerHTML = '<span class="sp-item">' + sprSvg(pf.img, "", pf.label) + '<span><small>대통령</small>' + pf.label + '</span></span>' +
+      picked.innerHTML = '<span class="sp-item">' + sprSvg(pf.img, "", pf.label) + '<span><small>대통령</small>' + escHtml(pf.label) + '</span></span>' +
         '<span class="sp-arrow">＋</span>' +
-        '<span class="sp-item">' + sprSvg(ps.img || "", "", ps.name || "") + '<span><small>' + (ps.roleShort || "") + '</small>' + (ps.name || "") + '</span></span>';
+        '<span class="sp-item">' + sprSvg(ps.img || "", "", (ps.roleShort || "") + " " + shownNow) + '<span><small>' + escHtml(ps.roleShort || "") + '</small>' + escHtml(shownNow) + '</span></span>';
     }
+    syncSpouseNameInput(false);
     var html = "";
     list.forEach(function (s) {
       var on = s.id === pick.spouse;
-      html += '<button type="button" class="face-card' + (on ? " on" : "") + '" data-spouse="' + s.id + '" role="radio" aria-checked="' + (on ? "true" : "false") + '" aria-label="' + s.name + ' · ' + s.label + '">' +
+      html += '<button type="button" class="face-card' + (on ? " on" : "") + '" data-spouse="' + s.id + '" role="radio" aria-checked="' + (on ? "true" : "false") + '" aria-label="' + escHtml(s.name + ' · ' + s.label) + '">' +
         '<span class="fc-img">' + sprSvg(s.img, "", s.name) + '</span>' +
         '<span class="fc-badge" aria-hidden="true">✓</span>' +
-        '<span class="fc-label">' + s.name + '</span>' +
-        '<span class="fc-desc">' + s.label + '</span>' +
+        '<span class="fc-label">' + escHtml(s.name) + '</span>' +
+        '<span class="fc-desc">' + escHtml(s.label) + '</span>' +
         '</button>';
     });
     box.innerHTML = html;
     var btns = box.querySelectorAll(".face-card");
     for (var i = 0; i < btns.length; i++) btns[i].addEventListener("click", function () {
       pick.spouse = this.getAttribute("data-spouse");
+      if (!pick.spouseNameTouched) syncSpouseNameInput(true); /* 직접 수정 전에는 새 배우자 기본 이름으로 갱신 */
+      refreshSpousePickedName();
       sfxClick();
       renderSpouseGrid();
     });
@@ -7888,7 +7992,7 @@ window.PRESIDENT_DATA = (function () {
     $("nickStepB").hidden = step !== 2;
     var bars = document.querySelectorAll(".nick-stepbar i");
     for (var i = 0; i < bars.length; i++) bars[i].classList.toggle("on", i < step);
-    if (step === 1) renderFaceGrid(); else renderSpouseGrid();
+    if (step === 1) renderFaceGrid(); else { syncSpouseNameInput(true); renderSpouseGrid(); }
     var card = $("nickModal").querySelector(".modal-card");
     if (card) card.scrollTop = 0;
   }
@@ -7901,6 +8005,7 @@ window.PRESIDENT_DATA = (function () {
     pick.filter = "all";
     pick.face = validFaceId(state.avatar) || validFaceId(storeGet(K_AVATAR)) || D.DEFAULT_FACE || "pres_2";
     pick.spouse = validSpouseFor(pick.face, state.spouseId) || validSpouseFor(pick.face, storeGet(K_SPOUSE)) || defaultSpouseIdFor(pick.face);
+    pick.spouseNameTouched = false;
     showNickStep(1);
     setTimeout(function () { try { inp.focus(); inp.select(); } catch (e) {} }, 120);
   }
@@ -7919,6 +8024,10 @@ window.PRESIDENT_DATA = (function () {
     var av = faceById(avatarId) || faceById(pick.face) || faceById(D.DEFAULT_FACE) || D.PRES_FACES[0];
     var sp = spouseById(spouseId) || spouseById(pick.spouse);
     if (!sp || !validSpouseFor(av.id, sp.id)) sp = spouseById(defaultSpouseIdFor(av.id));
+    /* v36 — 배우자 이름 직접 입력(영부인 이름/부군 이름): 빈 값·기본 이름과 같으면 ""(기본 이름 사용) */
+    var sniEl = $("spouseNameInput");
+    var customName = sniEl ? sanitizeSpouseName(sniEl.value) : "";
+    if (customName === sp.name) customName = "";
     storeSet(K_NICK, v);
     storeSet(K_NICKC, "1");
     storeSet(K_AVATAR, av.id);
@@ -7926,6 +8035,7 @@ window.PRESIDENT_DATA = (function () {
     state.nick = v;
     state.avatar = av.id;
     state.spouseId = sp.id;
+    state.spouseCustomName = customName;
     state.party = null;
     state.stats = null; state.tags = null; state.flags = {};
     state.hadLow = false; state.martial = false; state.constitution = 30;
@@ -7954,8 +8064,9 @@ window.PRESIDENT_DATA = (function () {
     var f = faces[Math.floor(Math.random() * faces.length)];
     var pool = (D.SPOUSES || []).filter(function (s) { return s.gender === (f.gender === "f" ? "m" : "f"); });
     var sp = pool[Math.floor(Math.random() * pool.length)];
-    pick.face = f.id; pick.spouse = sp.id;
+    pick.face = f.id; pick.spouse = sp.id; pick.spouseNameTouched = false;
     $("nickInput").value = name;
+    if ($("spouseNameInput")) $("spouseNameInput").value = sp.name;
     confirmNick(name, f.id, sp.id);
   }
   function updateNickChip() {
@@ -11189,7 +11300,8 @@ window.PRESIDENT_DATA = (function () {
       '<text class="pr-wall-no" x="69" y="227" text-anchor="middle" fill="#ffe6ad" font-size="12.5" font-weight="800">' + no + '</text>';
   }
   function prisonCellSvg(step, face, inmateNo) {
-    var dy = (Number(step) === 3) ? -58 : 0;
+    /* v36 — step3 5지선다 패널 제목과 가슴 수용번호 명찰이 겹치지 않도록 인물을 20칸 더 위로 올린다(-58 → -78) */
+    var dy = (Number(step) === 3) ? -78 : 0;
     var seams = "", i;
     for (i = 1; i < 10; i++) seams += '<path d="M0 ' + (70 + i * 50) + 'h204"/>';
     for (i = 0; i < 6; i++) seams += '<path d="M' + (34 + (i % 2) * 96) + ' ' + (70 + i * 100) + 'v50"/>';
@@ -12838,7 +12950,7 @@ window.PRESIDENT_DATA = (function () {
     stopTyping(); vn.typing = false; vn.phase = "";
     $("sceneBox").hidden = true;
     $("chapterCard").hidden = false;
-    $("chKicker").textContent = "제" + ch.no + "장 / " + D.CHAPTERS.length + "장";
+    $("chKicker").textContent = "제" + ch.no + "장 / " + D.CHAPTERS.length + "장 · " + list.length + "편";
     $("chTitle").textContent = ch.title;
     $("chSub").textContent = ch.sub;
     var li = "";
@@ -15001,9 +15113,10 @@ window.PRESIDENT_DATA = (function () {
     if (!silent && !state.restoring) saveRun();
   }
 
-  /* v31 — 75편(15장 × 5편) 밸런스: 209편 스토리 선택의 지표 변화 기댓값을 40%로 완만하게 압축한다.
-     (정수 지표 유지용 확률 반올림: +1 → 40% 확률로 +1, +2 → 80% 확률로 +1, +3 → 1 또는 2) */
-  var V31_STORY_EFF_SCALE = 0.4;
+  /* v36 — 40편(15장: 핵심 3편 · 브리지 2편) 밸런스: 스토리 선택의 지표 변화 기댓값을 60%로 완만하게 압축한다.
+     (75편 × 0.4 = 30 → 40편 × 0.6 = 24 로 비슷한 총 변동 폭 유지 · 정수 지표 확률 반올림:
+      +1 → 60% 확률로 +1, +2 → 1 또는 2(20% 2), +3 → 1 또는 2(80% 2)) */
+  var V31_STORY_EFF_SCALE = 0.6;
   function v31ScaleDelta(d) {
     d = Number(d) || 0;
     if (!d) return 0;
@@ -15022,7 +15135,7 @@ window.PRESIDENT_DATA = (function () {
   function v34ChooseDeltas(eff, stats) {
     var deltas = {};
     D.STATS.forEach(function (st) {
-      /* v31 — 75편 균형 스케일(기댓값 40%) 적용 */
+      /* v36 — 40편 균형 스케일(기댓값 60%) 적용 */
       deltas[st.key] = v31ScaleDelta(eff ? eff[st.key] : 0);
     });
     var any = false;
@@ -15303,13 +15416,15 @@ window.PRESIDENT_DATA = (function () {
     if (s.sec >= 78 && s.sec >= mx) return "security";
     if (s.par >= 76 && s.par >= mx) return "coop";
     if ((state.hadLow && avg >= 57) || (state.martial && state.constitution >= 45)) return "crisis";
-    /* v31 — 한 판 75편(30편의 2.5배)에 맞춰 태그 엔딩 문턱도 2.5배로 완만하게 조정 (v16 문턱 × 2.5) */
-    if ((t.deal || 0) >= 15 && s.par >= 62) return "kingmaker";
-    if ((t.honest || 0) >= 22 && s.app >= 68) return "clean";
-    if ((t.leak || 0) >= 15 && s.app >= 62) return "spin";
-    if (t.welfare >= 18 && s.app >= 70 && t.welfare > t.growth) return "welfare";
-    if (t.growth >= 15 && s.eco >= 70 && t.growth >= t.welfare) return "growth";
-    if (t.reform >= 15 && avg >= 55) return "pioneer";
+    /* v36 — 한 판 40편: 태그 엔딩 문턱을 40편에서 실제로 닿는 횟수로 맞춘다
+       (de·honest·reform 은 v16 문턱 × 1.33 = 8·12·8. 40편 한 판에 leak 은 최대 6장면·growth 5장면·welfare 1~3장면에만
+        나와서 8·8·10 은 도달 불가 → leak 5 · growth 4 · welfare 2 로 낮춰 엔딩 다양성을 살린다) */
+    if ((t.deal || 0) >= 8 && s.par >= 62) return "kingmaker";
+    if ((t.honest || 0) >= 12 && s.app >= 68) return "clean";
+    if ((t.leak || 0) >= 5 && s.app >= 62) return "spin";
+    if (t.welfare >= 2 && s.app >= 70 && t.welfare > t.growth) return "welfare";
+    if (t.growth >= 4 && s.eco >= 70 && t.growth >= t.welfare) return "growth";
+    if (t.reform >= 8 && avg >= 55) return "pioneer";
     return "lesson";
   }
   function computeResult() {
@@ -15434,7 +15549,7 @@ window.PRESIDENT_DATA = (function () {
     var rb = retireLadyBeats();
     var retireHtml = "";
     rb.forEach(function (b) {
-      retireHtml += '<div class="rs-line-row" data-mood="' + (b.mood || "neutral") + '"><b>' + fl.name + '</b><span>' + loc(b.text) + '</span></div>';
+      retireHtml += '<div class="rs-line-row" data-mood="' + (b.mood || "neutral") + '"><b>' + escHtml(fl.name) + '</b><span>' + loc(b.text) + '</span></div>';
     });
     var endCoupleBadge = '<div class="rs-couple-badge" id="endCoupleBadge"><span class="rs-cb-ic" aria-hidden="true">♥</span>제21대 대통령 부부 · ' + escHtml(state.nick || "") + ' ♥ ' + escHtml(fl.name || "") + '</div>';
     /* v35 — 선관위 구속 엔딩 배지: 부정선거 은폐 루트(수뇌부 3인 동시 구속) · 본편 특별감사(수뇌부 구속) */
@@ -15464,10 +15579,10 @@ window.PRESIDENT_DATA = (function () {
           '<div class="rs-row">' +
             '<div class="rs-plate"><span class="rs-plate-top">한빛 헌법재판소 선고</span><b>' + state.nick + ' 대통령 파면</b></div>' +
             '<div class="rs-pres"><div class="rs-fl-pic">' + sprSvg(av.img, "photo-avatar", "대통령 " + state.nick) + '</div><span>대통령 ' + state.nick + '</span></div>' +
-            '<div class="rs-fl"><div class="rs-fl-pic">' + sprSvg(fl.img, "photo-avatar", fl.roleShort + " " + fl.name) + '</div><span>' + fl.roleShort + " " + fl.name + '</span></div>' +
+            '<div class="rs-fl"><div class="rs-fl-pic">' + sprSvg(fl.img, "photo-avatar", fl.roleShort + " " + fl.name) + '</div><span>' + escHtml(fl.roleShort + " " + fl.name) + '</span></div>' +
           '</div>' +
           endCoupleBadge + '<div class="rs-dialog" id="flRetireDialog">' +
-            '<div class="rs-line-row" data-mood="worried"><b>' + fl.name + '</b><span>여보… 오늘이 끝이 아니라, 다시 서는 자리라고 생각해요. 우리 둘이서 걸어가요.</span></div>' +
+            '<div class="rs-line-row" data-mood="worried"><b>' + escHtml(fl.name) + '</b><span>여보… 오늘이 끝이 아니라, 다시 서는 자리라고 생각해요. 우리 둘이서 걸어가요.</span></div>' +
             '<div class="rs-line-row" data-mood="serious"><b>한빛 헌법재판소</b><span>주문 — 피청구인 대통령을 파면한다. 이 선고는 즉시 효력이 발생한다.</span></div>' +
             trEndLine +
           '</div>' +
@@ -15478,10 +15593,10 @@ window.PRESIDENT_DATA = (function () {
           '<div class="rs-row">' +
             '<div class="rs-plate"><span class="rs-plate-top">한빛 대법원 선고</span><b>' + state.nick + ' 대통령 당선무효</b></div>' +
             '<div class="rs-pres"><div class="rs-fl-pic">' + sprSvg(av.img, "photo-avatar", "대통령 " + state.nick) + '</div><span>대통령 ' + state.nick + '</span></div>' +
-            '<div class="rs-fl"><div class="rs-fl-pic">' + sprSvg(fl.img, "photo-avatar", fl.roleShort + " " + fl.name) + '</div><span>' + fl.roleShort + " " + fl.name + '</span></div>' +
+            '<div class="rs-fl"><div class="rs-fl-pic">' + sprSvg(fl.img, "photo-avatar", fl.roleShort + " " + fl.name) + '</div><span>' + escHtml(fl.roleShort + " " + fl.name) + '</span></div>' +
           '</div>' +
           endCoupleBadge + '<div class="rs-dialog" id="flRetireDialog">' +
-            '<div class="rs-line-row" data-mood="worried"><b>' + fl.name + '</b><span>여보… 무효가 된 건 당선일 뿐이에요. 우리가 국민께 보여준 시간은 남아 있어요. 60일 뒤 다시 시작해요.</span></div>' +
+            '<div class="rs-line-row" data-mood="worried"><b>' + escHtml(fl.name) + '</b><span>여보… 무효가 된 건 당선일 뿐이에요. 우리가 국민께 보여준 시간은 남아 있어요. 60일 뒤 다시 시작해요.</span></div>' +
             '<div class="rs-line-row" data-mood="serious"><b>한빛 대법원</b><span>주문 — 공직선거법 위반으로 ' + escHtml(voidFineTxt) + '을 확정한다. 피고인의 당선은 무효로 한다.</span></div>' +
             '<div class="rs-line-row" data-mood="serious"><b>한빛 선거관리위원회</b><span>' + escHtml(voidText) + '. 국민은 다시 처음부터 선택하게 됩니다.</span></div>' +
             trEndLine +
@@ -15493,10 +15608,10 @@ window.PRESIDENT_DATA = (function () {
           '<div class="rs-row">' +
             '<div class="rs-plate"><span class="rs-plate-top">한빛 중앙지방법원 영장</span><b>' + state.nick + ' 대통령 구속</b></div>' +
             '<div class="rs-pres"><div class="rs-fl-pic">' + sprSvg(av.img, "photo-avatar", "대통령 " + state.nick) + '</div><span>대통령 ' + state.nick + '</span></div>' +
-            '<div class="rs-fl"><div class="rs-fl-pic">' + sprSvg(fl.img, "photo-avatar", fl.roleShort + " " + fl.name) + '</div><span>' + fl.roleShort + " " + fl.name + '</span></div>' +
+            '<div class="rs-fl"><div class="rs-fl-pic">' + sprSvg(fl.img, "photo-avatar", fl.roleShort + " " + fl.name) + '</div><span>' + escHtml(fl.roleShort + " " + fl.name) + '</span></div>' +
           '</div>' +
           endCoupleBadge + '<div class="rs-dialog" id="flRetireDialog">' +
-            '<div class="rs-line-row" data-mood="worried"><b>' + fl.name + '</b><span>여보… 법정에서도 당신 편은 제가 서 있을게요. 꼭 돌아와요.</span></div>' +
+            '<div class="rs-line-row" data-mood="worried"><b>' + escHtml(fl.name) + '</b><span>여보… 법정에서도 당신 편은 제가 서 있을게요. 꼭 돌아와요.</span></div>' +
             '<div class="rs-line-row" data-mood="serious"><b>한빛 특별검사팀</b><span>피의자 ' + state.nick + ' 대통령을 공직선거법 위반(집계 조작)·직권남용 혐의로 체포·구속합니다.</span></div>' +
           '</div>' +
         '</div>'
@@ -15505,7 +15620,7 @@ window.PRESIDENT_DATA = (function () {
           '<div class="rs-row">' +
             '<div class="rs-plate"><span class="rs-plate-top">한빛 공화국 대통령 집무실</span><b>' + state.nick + ' 대통령</b></div>' +
             '<div class="rs-pres"><div class="rs-fl-pic">' + sprSvg(av.img, "photo-avatar", "대통령 " + state.nick) + '</div><span>대통령 ' + state.nick + '</span></div>' +
-            '<div class="rs-fl"><div class="rs-fl-pic">' + sprSvg(fl.img, "photo-avatar", fl.roleShort + " " + fl.name) + '</div><span>' + fl.roleShort + " " + fl.name + '</span></div>' +
+            '<div class="rs-fl"><div class="rs-fl-pic">' + sprSvg(fl.img, "photo-avatar", fl.roleShort + " " + fl.name) + '</div><span>' + escHtml(fl.roleShort + " " + fl.name) + '</span></div>' +
           '</div>' +
           endCoupleBadge + '<div class="rs-dialog" id="flRetireDialog">' + retireHtml + '</div>' +
         '</div>';
@@ -15702,6 +15817,7 @@ window.PRESIDENT_DATA = (function () {
     state.econQueue = []; state.econLog = [];
     state.history = []; state.highlights = [];
     state.runPhase = null; state.pendingRun = null; state.runPlan = null;
+    state.spouseCustomName = ""; /* v36 — 새 임기는 배우자 이름도 기본값부터 */
     stopTyping(); vn.typing = false; vn.phase = ""; vn.scene = null; vn.sceneId = null;
     vn.intro = []; vn.react = []; vn.idx = 0; vn.ridx = 0; vn.chosenIdx = null;
     cancelAnimationFrame(voteAnim.raf);
@@ -15779,7 +15895,7 @@ window.PRESIDENT_DATA = (function () {
       $("nickError").textContent = "";
       var faces = D.PRES_FACES || [];
       var f = faces[Math.floor(Math.random() * faces.length)];
-      pick.face = f.id; pick.spouse = defaultSpouseIdFor(f.id); pick.filter = "all";
+      pick.face = f.id; pick.spouse = defaultSpouseIdFor(f.id); pick.filter = "all"; pick.spouseNameTouched = false;
       sfxClick();
       renderFaceGrid();
     });
@@ -15790,9 +15906,42 @@ window.PRESIDENT_DATA = (function () {
       var want = isFemalePres(pick.face) ? "m" : "f";
       var pool = (D.SPOUSES || []).filter(function (s) { return s.gender === want; });
       var s = pool[Math.floor(Math.random() * pool.length)];
-      pick.spouse = s.id; sfxClick(); renderSpouseGrid();
+      pick.spouse = s.id;
+      if (!pick.spouseNameTouched) syncSpouseNameInput(true);
+      refreshSpousePickedName();
+      sfxClick(); renderSpouseGrid();
     });
     $("spouseConfirm").addEventListener("click", function () { confirmNick($("nickInput").value, pick.face, pick.spouse); });
+    /* v36 — 배우자 이름 직접 입력: 입력 중에는 값 유지 · 공백 정리는 blur 에서 · '기본 이름' 버튼으로 초기화 */
+    var sni = $("spouseNameInput");
+    if (sni) {
+      sni.addEventListener("input", function () {
+        pick.spouseNameTouched = true;
+        /* HTML 특수문자는 입력 즉시 제거(한글 조합 중에는 바뀔 값이 없어 입력을 건드리지 않는다) */
+        var cleaned = String(sni.value == null ? "" : sni.value).replace(/[<>&"'`\\\/]/g, "").replace(/[\u0000-\u001f\u007f]/g, "");
+        if (cleaned !== sni.value) sni.value = cleaned;
+        if (sni.value.length > 8) sni.value = sni.value.slice(0, 8);
+        var base = spouseNameBase(pick.spouse);
+        var cur = sanitizeSpouseName(sni.value);
+        if ($("spouseNameReset")) $("spouseNameReset").hidden = !(cur && cur !== base);
+        refreshSpousePickedName();
+      });
+      sni.addEventListener("blur", function () {
+        sni.value = sanitizeSpouseName(sni.value);
+        refreshSpousePickedName();
+      });
+      sni.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); sfxClick(); confirmNick($("nickInput").value, pick.face, pick.spouse); }
+      });
+    }
+    var snr = $("spouseNameReset");
+    if (snr) snr.addEventListener("click", function () {
+      pick.spouseNameTouched = false;
+      if ($("spouseNameInput")) $("spouseNameInput").value = spouseNameBase(pick.spouse);
+      snr.hidden = true;
+      refreshSpousePickedName();
+      sfxClick();
+    });
     var faceTabs = document.querySelectorAll("#faceTabs .face-tab");
     for (var ti = 0; ti < faceTabs.length; ti++) faceTabs[ti].addEventListener("click", function () {
       pick.filter = this.getAttribute("data-g") || "all";
@@ -16071,6 +16220,7 @@ window.PRESIDENT_DATA = (function () {
     var confirmed = storeGet(K_NICKC) === "1";
     state.avatar = validFaceId(storeGet(K_AVATAR)) || D.DEFAULT_FACE || "pres_2";
     state.spouseId = validSpouseFor(state.avatar, storeGet(K_SPOUSE)) || defaultSpouseIdFor(state.avatar);
+    state.spouseCustomName = "";
     if (nick && confirmed && !nickProblem(nick)) {
       state.nick = nick;
       updateNickChip();
@@ -17051,7 +17201,10 @@ window.PRESIDENT_DATA = (function () {
 
   /* 테스트·웹 패치용 최소 노출 (읽기 전용 정보) */
   window.PRESIDENT_APP = {
-    /* v31 — 가이드 시트 · 1챕터 5편 · 의회 35 탄핵 검증용 */
+    /* v31 — 가이드 시트 · 장 편성 · 의회 35 탄핵 검증용 (v36: 15장 40편) */
+    v36ChapterSizes: V36_CHAPTER_SIZE.slice(),
+    sanitizeSpouseName: sanitizeSpouseName,
+    getSpouseCustomName: function () { return customSpouseName(); },
     getHowTab: function () { return getHowTab(); },
     setHowTab: setHowTab,
     openStatsGuide: openStatsGuide,
@@ -17067,7 +17220,7 @@ window.PRESIDENT_DATA = (function () {
     getParty: function () { return state.party; },
     getAvatar: function () { return state.avatar; },
     getFace: function () { var f = currentFace(); return { id: f.id, label: f.label, img: f.img, gender: f.gender }; },
-    getSpouse: function () { var s = currentSpouse(); return { id: s.id, name: s.name, roleShort: s.roleShort, role: s.role, img: s.img, gender: s.gender }; },
+    getSpouse: function () { var s = currentSpouse(); return { id: s.id, name: s.name, baseName: s.baseName || s.name, roleShort: s.roleShort, role: s.role, img: s.img, gender: s.gender }; },
     getRunRaw: function () { return readRun(); },
     getPlanKey: function () { return state.planKey; },
     getArrestBeat: function () { return state.arrestBeat; },
