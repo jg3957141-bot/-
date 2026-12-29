@@ -22,6 +22,7 @@
     { id: "all", label: "전체", icon: "🎮" },
     { id: "board", label: "보드/두뇌", icon: "🧠" },
     { id: "sports", label: "스포츠/시뮬", icon: "⚽" },
+    { id: "shooting", label: "슈팅/아케이드", icon: "🚀" },
   ];
 
   /* ------------------------------------------------------------------------
@@ -41,7 +42,7 @@
        players     : 인원/모드 표시
        tags        : 검색에 쓰이는 태그
        url         : 사이트 루트 기준 게임 파일 경로
-       cover       : 커버 그림 종류 ("omok" | "yutnori" | "fcpacks" | "generic")
+       cover       : 커버 그림 종류 ("omok" | "yutnori" | "fcpacks" | "barrel" | "generic")
        accent      : 카드 대표 색상
        accent2     : 카드 보조 색상
      ------------------------------------------------------------------------ */
@@ -93,6 +94,22 @@
       cover: "fcpacks",
       accent: "#ffc44d",
       accent2: "#3ee6ff",
+    },
+    {
+      id: "barrel-buster",
+      title: "배럴 버스터",
+      category: "shooting",
+      badge: "🚀 슈팅",
+      desc: "8단계 200L 드럼통 보스전! 4종 기체로 드래그 슈팅, 하늘 낙하 핵폭탄 NUKE ×5, 4컷 만화 오프닝까지.",
+      details:
+        "몰려오는 드럼통 보스 8종을 격파하는 드래그 슈팅 보스전입니다. 고철 항구의 깡통 대장 배럴킹부터 다이너마이트 쌍둥이통, 맹독·빙결·번개·용암·네온 코어를 거쳐 최종 '오메가 배럴'까지 — 8단계를 완파하면 무한 챌린지가 열립니다. 시작하면 4컷 만화 오프닝이 재생되고, 스피어 F-7 · 노바 R-9 · 제트 X-3 · 팬텀 S-5 4종 기체 중 하나를 골라 출격합니다. 드래그로 조종하면 자동 연사로 드럼통과 친칠라 군단을 요격하고, 하늘에서 떨어지는 전술 핵폭탄 NUKE ×5로 화면을 쓸어버릴 수 있어요. 최고 점수·최고 스테이지·총 격파 기록은 이 브라우저에 저장되며, 단독 PWA(홈 화면 설치)로도 열 수 있습니다.",
+      howto: "화면을 드래그해 기체를 움직이세요. 사격은 자동입니다. 드럼통과 친칠라를 격파해 아이템을 먹고, 오른쪽 아래 NUKE 버튼을 누르면 하늘에서 전술 핵폭탄이 떨어집니다. 만화 오프닝은 화면 탭 또는 Space/Enter로 넘길 수 있어요.",
+      players: "1인 · 슈팅",
+      tags: ["배럴 버스터", "슈팅", "아케이드", "보스 8종", "핵폭탄", "만화 오프닝", "PWA", "오락실"],
+      url: "games/barrel-buster/index.html",
+      cover: "barrel",
+      accent: "#ffb020",
+      accent2: "#36d6ff",
     },
 
   ];
@@ -315,6 +332,52 @@
           '<text x="196" y="187" font-family="Liberation Sans, Arial, sans-serif" font-weight="900" font-size="21" fill="#3c1c00" text-anchor="middle">PACK</text>' +
         '</g>' +
         '<text x="340" y="226" font-family="Liberation Sans, Arial, sans-serif" font-size="12" font-weight="800" fill="#3ee6ff" opacity=".9" text-anchor="middle">NEW 12.23</text>';
+    } else if (kind === "barrel") {
+      inner =
+        '<defs>' +
+          '<radialGradient id="bbGlow" cx="50%" cy="48%" r="62%">' +
+            '<stop offset="0" stop-color="#ffb020" stop-opacity=".38"/><stop offset="1" stop-color="#ffb020" stop-opacity="0"/>' +
+          '</radialGradient>' +
+          '<linearGradient id="bbDrum" x1="0" y1="0" x2="1" y2="0">' +
+            '<stop offset="0" stop-color="#0b2540"/><stop offset=".24" stop-color="#2b78bd"/><stop offset=".4" stop-color="#a8dcff"/><stop offset=".62" stop-color="#2b78bd"/><stop offset="1" stop-color="#0b2540"/>' +
+          '</linearGradient>' +
+        '</defs>' +
+        '<rect width="400" height="250" fill="#081120"/>' +
+        '<rect width="400" height="250" fill="url(#bbGlow)"/>' +
+        '<circle cx="200" cy="124" r="112" fill="none" stroke="#ffb020" stroke-opacity=".26" stroke-width="5"/>' +
+        '<circle cx="200" cy="124" r="98" fill="none" stroke="#36d6ff" stroke-opacity=".34" stroke-width="2" stroke-dasharray="8 7"/>' +
+        '<rect x="141" y="50" width="118" height="152" rx="12" fill="url(#bbDrum)" stroke="#0a1622" stroke-width="3"/>' +
+        '<ellipse cx="200" cy="52" rx="59" ry="11" fill="#0e2944" stroke="#a8dcff" stroke-width="2.4"/>' +
+        '<ellipse cx="200" cy="53" rx="40" ry="6.5" fill="#06121f"/>' +
+        '<rect x="143" y="112" width="114" height="44" fill="#eef6fc"/>' +
+        '<rect x="143" y="112" width="114" height="5" fill="#ffc020"/>' +
+        '<rect x="143" y="151" width="114" height="5" fill="#ffc020"/>' +
+        '<rect x="139" y="90" width="122" height="8" rx="3" fill="#0c2845" stroke="#9cc9ea" stroke-width="1.2"/>' +
+        '<rect x="139" y="170" width="122" height="8" rx="3" fill="#0c2845" stroke="#9cc9ea" stroke-width="1.2"/>' +
+        '<ellipse cx="176" cy="76" rx="12" ry="13" fill="#fff" stroke="#0a1622" stroke-width="2.4"/>' +
+        '<circle cx="177" cy="77" r="8" fill="#ffb020"/><ellipse cx="178" cy="78" rx="2.6" ry="6" fill="#140904"/>' +
+        '<ellipse cx="224" cy="76" rx="12" ry="13" fill="#fff" stroke="#0a1622" stroke-width="2.4"/>' +
+        '<circle cx="223" cy="77" r="8" fill="#ffb020"/><ellipse cx="222" cy="78" rx="2.6" ry="6" fill="#140904"/>' +
+        '<path d="M158 62 Q176 54 190 67 M242 62 Q224 54 210 67" fill="none" stroke="#0c1824" stroke-width="5" stroke-linecap="round"/>' +
+        '<rect x="174" y="94" width="52" height="15" rx="4" fill="#3a1210" stroke="#0a1622" stroke-width="2"/>' +
+        '<g fill="#e8f1f8" stroke="#0a1622" stroke-width=".8"><rect x="178" y="95" width="8" height="6" rx="1.4"/><rect x="188" y="95" width="8" height="6" rx="1.4"/><rect x="198" y="95" width="8" height="6" rx="1.4"/><rect x="208" y="95" width="8" height="6" rx="1.4"/><rect x="218" y="95" width="8" height="6" rx="1.4"/></g>' +
+        '<circle cx="200" cy="134" r="21" fill="#fff" stroke="#10202e" stroke-opacity=".6" stroke-width="1.8"/>' +
+        '<circle cx="200" cy="134" r="17.5" fill="#aedff8"/>' +
+        '<circle cx="190" cy="127" r="5" fill="#b7c0cb"/><circle cx="210" cy="127" r="5" fill="#b7c0cb"/>' +
+        '<circle cx="200" cy="135" r="12" fill="#d7dfe8"/>' +
+        '<circle cx="196" cy="133" r="2.1" fill="#15191e"/><circle cx="204" cy="133" r="2.1" fill="#15191e"/>' +
+        '<ellipse cx="200" cy="138" rx="2" ry="1.5" fill="#ff9fae"/>' +
+        '<path d="M197 141 Q200 143.4 203 141" fill="none" stroke="#4a3540" stroke-width="1.2" stroke-linecap="round"/>' +
+        '<g stroke="#0a1622" stroke-width="3" fill="#3d5876"><rect x="112" y="108" width="28" height="60" rx="8"/><rect x="260" y="108" width="28" height="60" rx="8"/></g>' +
+        '<circle cx="126" cy="104" r="13" fill="#b7cbd9" stroke="#0a1622" stroke-width="2.6"/>' +
+        '<circle cx="274" cy="104" r="13" fill="#b7cbd9" stroke="#0a1622" stroke-width="2.6"/>' +
+        '<rect x="112" y="150" width="28" height="9" fill="#ffc020"/><rect x="260" y="150" width="28" height="9" fill="#ffc020"/>' +
+        '<path d="M112 159 L126 146 M126 159 L140 146 M260 159 L274 146 M274 159 L288 146" stroke="#17110c" stroke-width="3.4"/>' +
+        '<text x="166" y="139" font-family="Liberation Sans, Arial, sans-serif" font-weight="900" font-size="10" fill="#123456" text-anchor="middle">OIL</text>' +
+        '<text x="234" y="139" font-family="Liberation Sans, Arial, sans-serif" font-weight="900" font-size="10" fill="#123456" text-anchor="middle">200L</text>' +
+        '<rect x="0" y="238" width="400" height="12" fill="#ffb020"/>' +
+        '<path d="M0 250 L12 238 M28 250 L40 238 M56 250 L68 238 M84 250 L96 238 M112 250 L124 238 M140 250 L152 238 M168 250 L180 238 M196 250 L208 238 M224 250 L236 238 M252 250 L264 238 M280 250 L292 238 M308 250 L320 238 M336 250 L348 238 M364 250 L376 238 M392 250 L400 242" stroke="#10161f" stroke-width="7"/>' +
+        '<text x="344" y="30" font-family="Liberation Sans, Arial, sans-serif" font-size="12" font-weight="900" fill="#ffb020" opacity=".9" text-anchor="middle">V4</text>';
     } else {
       inner =
         '<rect x="112" y="76" width="176" height="96" rx="44" fill="#22304f" stroke="#5ee7ff" stroke-opacity=".55" stroke-width="3"/>' +

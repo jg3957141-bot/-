@@ -1,0 +1,35 @@
+{
+  "id": "/-/games/barrel-buster/",
+  "name": "배럴 버스터",
+  "short_name": "배럴버스터",
+  "description": "몰려오는 드럼통 보스 8종을 격파하라! 4종 기체, 4컷 만화 오프닝, 하늘 낙하 전술 핵폭탄 NUKE ×5, 8단계 200L 드럼통 보스전과 무한 챌린지.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1220",
+  "theme_color": "#f59e0b",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
