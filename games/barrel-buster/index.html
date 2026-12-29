@@ -6700,10 +6700,76 @@ function distToSeg(px, py, x1, y1, x2, y2) {
 function addZap(x1, y1, x2, y2, warn, colKey) {
   G.zaps.push({ x1, y1, x2, y2, t: 0, warn: warn != null ? warn : 0.55, active: 0.18, hit: false, col: colKey || 'volt' });
 }
+// v4.1 · STAGE 5 번개 레일(안전 레인) 상수
+//  - 논리 폭 LW=400 · 기체 이동 범위 x=24..376 · 빔 판정 반경 11 + 기체 r(9) = 20px
+//  - 레인 간 최소 92px / 어떤 레인과도 38px(=11+9+18 여유) 이상인 연속 안전 구간 ≥ 60px 보장
+const RAIL5 = { minGap: 92, safeDist: 38, playL: 24, playR: LW - 24, minSpan: 60, warn: 0.85, delay: 0.42 };
+// 하단 플레이 폭 [24, 376]에서 모든 수직 레인과의 거리가 safeDist 이상인 연속 구간의 최대 폭
+function railSafeSpan(xs) {
+  const segs = xs.map(x => [x - RAIL5.safeDist, x + RAIL5.safeDist]).sort((a, b) => a[0] - b[0]);
+  let cur = RAIL5.playL, best = 0;
+  for (const s of segs) {
+    if (s[0] > cur) best = Math.max(best, Math.min(s[0], RAIL5.playR) - cur);
+    cur = Math.max(cur, s[1]);
+    if (cur >= RAIL5.playR) break;
+  }
+  if (cur < RAIL5.playR) best = Math.max(best, RAIL5.playR - cur);
+  return best;
+}
+// 한 번의 rail 시퀀스 레인 배치: [0]=실시간 조준 레인(최대 1줄), 나머지=기존 레일까지 피해 고른 고정 수직 레인
+function pickStage5RailLanes(aimX, lines, existing) {
+  const aim = clamp(aimX, RAIL5.playL, RAIL5.playR);
+  if (lines <= 1) return [aim];
+  const base = (existing || []).slice();
+  const grid = [];
+  for (let x = RAIL5.playL; x <= RAIL5.playR; x += 4) grid.push(x);
+  const far = (a, b, gap) => Math.abs(a - b) >= gap;
+  const spansOk = (arr, gap, span) => {
+    for (let i = 0; i < arr.length; i++) {
+      for (let j = i + 1; j < arr.length; j++) if (!far(arr[i], arr[j], gap)) return false;
+      for (let k = 0; k < base.length; k++) if (!far(arr[i], base[k], gap)) return false;
+    }
+    return railSafeSpan(base.concat(arr)) >= span;
+  };
+  // 1순위: 간격 92px · 안전 구간 60px / 2순위(비상): 간격 84px · 안전 구간 44px
+  for (const pass of [{ gap: RAIL5.minGap, span: RAIL5.minSpan }, { gap: 84, span: 44 }]) {
+    const valid = [];
+    if (lines === 2) {
+      for (const b of grid) if (spansOk([aim, b], pass.gap, pass.span)) valid.push([aim, b]);
+    } else {
+      for (let i = 0; i < grid.length; i++) {
+        const b = grid[i];
+        if (!far(aim, b, pass.gap)) continue;
+        for (let j = i + 1; j < grid.length; j++) {
+          const c = grid[j];
+          if (!far(b, c, pass.gap)) continue;
+          if (spansOk([aim, b, c], pass.gap, pass.span)) valid.push([aim, b, c]);
+        }
+      }
+    }
+    if (valid.length) return pick(valid);
+  }
+  // 3순위(최후 안전망): 조준 레인 + 가장 넓은 안전 구간을 남기는 레인부터
+  const out = [aim];
+  while (out.length < lines) {
+    let bestX = null, bestS = -1;
+    for (const x of grid) {
+      let bad = false;
+      for (const v of out) if (Math.abs(v - x) < RAIL5.minGap) { bad = true; break; }
+      if (bad) continue;
+      const s = railSafeSpan(base.concat(out, [x]));
+      if (s > bestS) { bestS = s; bestX = x; }
+    }
+    if (bestX == null) break;
+    out.push(bestX);
+  }
+  return out;
+}
 function updateZaps(dt) {
   const p = G.player;
   for (const z of G.zaps) {
-    if (z.hit && z.t > z.warn + z.active) continue;
+    // v4.1: 기존에는 활성 시간이 끝난 빔의 시간을 멈춰(z.t 고정) G.zaps에서 영구히 빠지지 않았다.
+    //       항상 시간을 흘려 보내 페이드(active + 0.14s)가 끝나면 배열에서 정리되게 한다.
     z.t += dt;
     if (!z.hit && z.t >= z.warn) {
       z.hit = true;
@@ -6717,7 +6783,8 @@ function updateZaps(dt) {
       }
       G.shake = Math.max(G.shake, 7);
       SFX.boom(false);
-      if (!p.dead && p.invuln <= 0 && distToSeg(p.x, p.y, z.x1, z.y1, z.x2, z.y2) < 15 + p.r) damagePlayer();
+      // v4.1: 시각 번개 코어 두께에 맞춘 판정 (기존 15 → 11 · 헛맞음 방지)
+      if (!p.dead && p.invuln <= 0 && distToSeg(p.x, p.y, z.x1, z.y1, z.x2, z.y2) < 11 + p.r) damagePlayer();
     }
   }
   G.zaps = G.zaps.filter(z => z.t < z.warn + z.active + 0.14);
@@ -6772,29 +6839,24 @@ function updateBossKit4(b, dt, ph, ku) {
   if (ph >= 2 && bossCd(b, 'summon', dt, [7.6, 6.0][ph - 2] * ku)) bossSummonMinions(ph, 2, 4);
 }
 
-// STAGE 5 · 번개 코어 볼트배럴: 수직/대각선 번개 레일 예고선 → 고속 낙뢰 빔 · 3연발 전기구슬
+// STAGE 5 · 번개 코어 볼트배럴: 수직 안전 레인 번개 레일 예고선 → 고속 낙뢰 빔 · 3연발 전기구슬
+// v4.1: 한 번의 rail 시퀀스당 실시간 조준은 최대 1줄, 나머지는 최소 92px 간격의 고정 수직 레인에 배치해
+//       하단 어디서나 폭 60px+ 안전 구간이 항상 남는다 (예고 0.85s · 순차 0.42s 간격 · 조준 사격은 rail 중 보류)
 function updateBossKit5(b, dt, ph, ku) {
-  if (bossCd(b, 'rail', dt, [3.2, 2.7, 2.2][ph - 1] * ku * rand(0.92, 1.08))) {
+  if (b.railHoldT > 0) b.railHoldT = Math.max(0, b.railHoldT - dt);
+  if (bossCd(b, 'rail', dt, [3.9, 3.4, 2.9][ph - 1] * ku * rand(0.92, 1.08))) {
     const lines = ph === 1 ? 1 : (ph === 2 ? 2 : 3);
-    for (let i = 0; i < lines; i++) b.burst.push({ delay: i * 0.22, done: false, fn: () => {
+    const existing = G.zaps.filter(z => Math.abs(z.x1 - z.x2) < 1).map(z => z.x1);
+    const lanes = pickStage5RailLanes(G.player.x, lines, existing);
+    b.railHoldT = (lines - 1) * RAIL5.delay + RAIL5.warn + 0.32 + 0.45;
+    for (let i = 0; i < lanes.length; i++) b.burst.push({ delay: i * RAIL5.delay, done: false, fn: () => {
       b.mouth = 1;
-      const diag = (i % 2 === 1) || Math.random() < 0.35;
-      let x1, y1, x2, y2;
-      if (diag) {
-        const sx = b.x + rand(-30, 30), sy = b.y + 30;
-        const ang = Math.atan2(G.player.y - sy, G.player.x - sx) + rand(-0.12, 0.12);
-        x1 = sx; y1 = sy;
-        x2 = clamp(sx + Math.cos(ang) * 900, -20, LW + 20);
-        y2 = clamp(sy + Math.sin(ang) * 900, 0, LH + 20);
-      } else {
-        const xx = clamp(G.player.x + rand(-26, 26), 20, LW - 20);
-        x1 = xx; y1 = 0; x2 = xx; y2 = LH;
-      }
-      addZap(x1, y1, x2, y2, 0.56, 'volt');
+      const xx = lanes[i];
+      addZap(xx, 0, xx, LH, RAIL5.warn, 'volt');
       tone('square', 660, 1100, 0.1, 0.045);
     } });
   }
-  if (bossCd(b, 'orbs', dt, [3.0, 2.5, 2.0][ph - 1] * ku * rand(0.9, 1.1))) {
+  if (bossCd(b, 'orbs', dt, [3.6, 3.0, 2.5][ph - 1] * ku * rand(0.9, 1.1))) {
     const volleys = ph >= 2 ? 2 : 1;
     for (let v = 0; v < volleys; v++) b.burst.push({ delay: v * 0.36, done: false, fn: () => {
       b.mouth = 1;
@@ -6802,7 +6864,7 @@ function updateBossKit5(b, dt, ph, ku) {
       tone('triangle', 900, 1400, 0.07, 0.035);
     } });
   }
-  if (bossCd(b, 'cross', dt, [4.2, 3.4, 2.7][ph - 1] * ku * rand(0.92, 1.08))) {
+  if (bossCd(b, 'cross', dt, [4.6, 3.8, 3.0][ph - 1] * ku * rand(0.92, 1.08))) {
     b.crossAng = (b.crossAng || 0.4) + 0.42;
     const count = ph === 1 ? 4 : 8;
     const sp = 162 + ph * 8;
@@ -6814,12 +6876,15 @@ function updateBossKit5(b, dt, ph, ku) {
     }
     b.mouth = 1; tone('sawtooth', 520, 180, 0.2, 0.045);
   }
-  if (bossCd(b, 'aim', dt, [2.7, 2.2, 1.8][ph - 1] * ku * rand(0.9, 1.1))) {
+  // 조준 전기구슬: rail 시퀀스가 끝날 때까지 타이머만 흘려보내고 발사는 보류
+  b.t.aim = (b.t.aim || 0) - dt;
+  if (b.t.aim <= 0 && b.railHoldT <= 0) {
+    b.t.aim = [3.4, 2.9, 2.4][ph - 1] * ku * rand(0.9, 1.1);
     b.mouth = 1;
     const n = ph === 1 ? 1 : (ph === 2 ? 2 : 3);
     bossAimedShard(b.x, b.y + 34, n, 188 + ph * 6, 0.26, 'volt', { r: 5.4 });
   }
-  if (ph >= 2 && bossCd(b, 'summon', dt, [7.4, 5.8][ph - 2] * ku)) bossSummonMinions(ph, 3, 4);
+  if (ph >= 2 && bossCd(b, 'summon', dt, [8.2, 6.4][ph - 2] * ku)) bossSummonMinions(ph, 3, 4);
 }
 
 // STAGE 6 · 용암 코어 마그마배럴: 화산탄 부채꼴 + 바운스 불꽃통 · 예고 열기 폭발 3줄
@@ -8703,16 +8768,22 @@ function drawZaps(ctx, t) {
     if (z.t < z.warn) {
       const p = z.t / z.warn;
       const pulse = 0.5 + 0.5 * Math.sin(t * 30);
-      ctx.strokeStyle = 'rgba(255,232,80,' + (0.45 + 0.4 * pulse) + ')';
-      ctx.lineWidth = 2.4; ctx.setLineDash([10, 8]); ctx.lineDashOffset = -t * 120;
+      // v4.1: 마지막 0.25초는 더 선명하게 · 판정 폭(±20px)을 미리 보여 주는 옅은 위험 띠
+      const urgent = z.t > z.warn - 0.25 ? clamp((z.t - (z.warn - 0.25)) / 0.25, 0, 1) : 0;
+      ctx.strokeStyle = 'rgba(255,224,74,' + (0.07 + 0.06 * p + 0.10 * urgent) + ')';
+      ctx.lineWidth = 40; ctx.lineCap = 'butt';
+      ctx.beginPath(); ctx.moveTo(z.x1, z.y1); ctx.lineTo(z.x2, z.y2); ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,232,80,' + Math.min(1, 0.45 + 0.4 * pulse + 0.3 * urgent) + ')';
+      ctx.lineWidth = 2.4 + 1.6 * urgent; ctx.setLineDash([10, 8]); ctx.lineDashOffset = -t * 120;
       ctx.beginPath(); ctx.moveTo(z.x1, z.y1); ctx.lineTo(z.x2, z.y2); ctx.stroke();
       ctx.setLineDash([]);
-      ctx.strokeStyle = 'rgba(255,246,170,' + (0.2 + 0.3 * p) + ')';
-      ctx.lineWidth = 8 * p + 2;
+      ctx.strokeStyle = 'rgba(255,246,170,' + Math.min(1, 0.2 + 0.3 * p + 0.25 * urgent) + ')';
+      ctx.lineWidth = 8 * p + 2 + 4 * urgent;
       ctx.beginPath(); ctx.moveTo(z.x1, z.y1); ctx.lineTo(z.x2, z.y2); ctx.stroke();
-      // 위험 표식 삼각형
-      ctx.fillStyle = 'rgba(255,235,110,' + (0.6 + 0.35 * pulse) + ')';
-      ctx.beginPath(); ctx.moveTo(z.x1, z.y1 - 8); ctx.lineTo(z.x1 + 8, z.y1 + 6); ctx.lineTo(z.x1 - 8, z.y1 + 6); ctx.closePath(); ctx.fill();
+      // 위험 표식 삼각형 (수직 레일은 화면 밖에 걸리지 않도록 상단 20px 아래에 표시)
+      const ty = z.y1 < 14 ? 20 : z.y1;
+      ctx.fillStyle = 'rgba(255,235,110,' + Math.min(1, 0.6 + 0.35 * pulse + 0.2 * urgent) + ')';
+      ctx.beginPath(); ctx.moveTo(z.x1, ty - 8); ctx.lineTo(z.x1 + 8, ty + 6); ctx.lineTo(z.x1 - 8, ty + 6); ctx.closePath(); ctx.fill();
     } else {
       const k = 1 - (z.t - z.warn) / (z.active + 0.14);
       if (k <= 0) { ctx.restore(); continue; }
@@ -9883,7 +9954,7 @@ boot();
 </script>
 
 <script>
-/* 배럴 버스터 단독 PWA — 전용 서비스 워커(barrel-buster-v4) 등록 */
+/* 배럴 버스터 단독 PWA — 전용 서비스 워커(barrel-buster-v41) 등록 */
 (function () {
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", function () {

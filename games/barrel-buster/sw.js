@@ -1,7 +1,7 @@
 /* ==========================================================================
-   배럴 버스터 — 단독 서비스 워커 (barrel-buster-v4 · 네트워크 우선)
+   배럴 버스터 — 단독 서비스 워커 (barrel-buster-v41 · 네트워크 우선)
    - scope: ./games/barrel-buster/ 안에서만 동작 (피키 오락실 SW와 캐시·범위 분리)
-   - 모든 캐시 조회는 barrel-buster-v4 캐시 안에서만 한다.
+   - 모든 캐시 조회는 barrel-buster-v41 캐시 안에서만 한다.
      (상위 오락실 SW가 같은 출처의 /games/barrel-buster/ 파일을 자기 캐시에 넣어 둬도
       그 오래된 사본을 읽지 않도록)
    - 활성화 시 같은 앱의 구버전 캐시(barrel-buster-*)는 통째로 삭제하고,
@@ -11,7 +11,7 @@
      — 온라인이면 항상 최신본을 받아 쓰고 성공 시 캐시 갱신, 실패 시에만 캐시 폴백
    - 이미지(icons/*, banner.jpg): 캐시 우선
    ========================================================================== */
-const CACHE_NAME = "barrel-buster-v4";
+const CACHE_NAME = "barrel-buster-v41";
 const SCOPE = self.registration.scope;
 const SCOPE_PATH = new URL(SCOPE).pathname;
 
@@ -34,7 +34,7 @@ function isImage(url) {
     url.pathname === SCOPE_PATH + "banner.jpg";
 }
 
-// ?v=4 같은 버전 쿼리스트링은 떼고 경로만으로 캐시에 저장한다.
+// ?v=41 같은 버전 쿼리스트링은 떼고 경로만으로 캐시에 저장한다.
 function cacheKeyFor(url) {
   const u = new URL(url, self.location.href);
   return u.origin + u.pathname;
