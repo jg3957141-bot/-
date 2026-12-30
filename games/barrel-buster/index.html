@@ -4516,13 +4516,13 @@ function drawBossChinchilla(ctx, boss, t) {
     const wag = Math.sin(t * 2.6 + sg) * 0.08 * sg;
     ctx.save();
     ctx.rotate(wag * 0.5);
-    const tailBlobs = [[sg * 44, 42, 16], [sg * 62, 44, 17], [sg * 80, 36, 17], [sg * 94, 20, 15], [sg * 99, 0, 13], [sg * 91, -15, 11]];
+    const tailBlobs = [[sg * 44, 46, 15], [sg * 64, 52, 16], [sg * 84, 50, 16], [sg * 100, 38, 14], [sg * 108, 20, 12], [sg * 106, 4, 10]];
     drawFluffBlobs(ctx, tailBlobs, '#9aa4b1', '#c6cdd7', line, 2.4);
     // 크림색 꼬리 끝 털
     ctx.fillStyle = CH_FUR.cream;
-    for (const q of [[sg * 95, 6, 8], [sg * 86, -12, 7], [sg * 78, 30, 7]]) { ctx.beginPath(); ctx.arc(q[0], q[1], q[2], 0, TAU); ctx.fill(); }
+    for (const q of [[sg * 105, 12, 7], [sg * 100, 34, 6.5], [sg * 84, 48, 7]]) { ctx.beginPath(); ctx.arc(q[0], q[1], q[2], 0, TAU); ctx.fill(); }
     ctx.fillStyle = 'rgba(255,255,255,0.55)';
-    for (const q of [[sg * 86, 24, 5], [sg * 96, 4, 4.5], [sg * 70, 42, 4.5]]) { ctx.beginPath(); ctx.arc(q[0], q[1], q[2], 0, TAU); ctx.fill(); }
+    for (const q of [[sg * 104, 8, 4.5], [sg * 96, 30, 4.5], [sg * 80, 44, 4.5], [sg * 60, 50, 4]]) { ctx.beginPath(); ctx.arc(q[0], q[1], q[2], 0, TAU); ctx.fill(); }
     ctx.restore();
   }
 
@@ -6175,7 +6175,7 @@ function drawBossOmega(ctx, boss, t) {
 
   // ---- 하단 추진 엔진 불꽃 ----
   for (const sg of [-1, 1]) {
-    if (!dying) drawFlame(ctx, sg * 30, 88, 24, 36 + pulse * 8, t + sg * 0.5, ['rgba(255,252,230,0.98)', 'rgba(210,140,255,0.9)', 'rgba(110,50,230,0)']);
+    if (!dying) drawFlame(ctx, sg * 30, 90, 26, 30 + pulse * 6, t + sg * 0.5, ['rgba(255,252,230,0.98)', 'rgba(214,146,255,0.95)', 'rgba(146,76,246,0.6)']);
   }
 
   ctx.save();
