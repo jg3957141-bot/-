@@ -150,7 +150,7 @@
     var n = f.spIdx % 25;
     var row = Math.floor(n / 5), col = n % 5;
     var s = (sheet < 10 ? "0" : "") + sheet;
-    return '<span class="food-photo' + (extraClass ? " " + extraClass : "") + '" aria-hidden="true" style="background-image:url(\'sprites/sheet_' + s + '.jpg\');background-position:' + (col * 25) + '% ' + (row * 25) + '%"></span>';
+    return '<span class="food-photo' + (extraClass ? " " + extraClass : "") + '" aria-hidden="true" style="background-image:url(\'sprites/sheet_' + s + '.jpg?v=18\');background-position:' + (col * 25) + '% ' + (row * 25) + '%"></span>';
   }
 
   function loadFavorites() {
