@@ -4,22 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#060a16">
-  <meta name="description" content="FC 온라인 2026-12-23 판매 중인 신규 패키지(DR·26KB·26UP·UC Top 210, SPT·26FSL·PTG·TK Top 140, WG·25UCL·26HEROES Top 135, 행운의 반반 BP 카드)와 웹상점 기존 패키지 6종(확정 에디션·3스타 선수팩 맛집·더블 선수팩 상자·흥부네 DR 하우스·SPT 포함 Top Price 1400)을 가상으로 개봉해 보는 비공식 팬 카드팩 시뮬레이터. 실제 결제·재화 없음.">
+  <meta name="description" content="FC 온라인 2027-01-01 판매 중인 2027 신년 패키지 9종(운세 패키지·2027 신년 금고·운수대통 상자·흥부네 하우스·복주머니·UC 포함 Top Price 1000·ICON TM 포함 11강 138+ 선수팩·FCO 전용 운세+금고)과 2027 신년 복주머니 모아 교환·흥부 박씨 교환을 가상으로 개봉해 보는 비공식 팬 카드팩 시뮬레이터. 실제 결제·재화 없음.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="FC 카드팩 시뮬레이터">
-  <meta property="og:title" content="FC 카드팩 시뮬 — 12/23 신규 패키지 개봉 시뮬레이터">
-  <meta property="og:description" content="DR·26KB·26UP·UC Top 210, SPT·26FSL·PTG·TK Top 140, WG·25UCL·26HEROES Top 135, 행운의 반반 BP 카드까지! 1회·5연·10연 가상 개봉과 본전 계산기.">
+  <meta property="og:title" content="FC 카드팩 시뮬 — 2027 신년 패키지 개봉 시뮬레이터">
+  <meta property="og:description" content="2027 신년 운세 패키지·신년 금고·운수대통 상자·흥부네 하우스·복주머니·ICON TM 11강 138+까지! 1회·5연·10연 가상 개봉과 본전 계산기.">
   <meta property="og:url" content="https://jg3957141-bot.github.io/-/games/fc-pack-sim/">
   <meta property="og:image" content="https://jg3957141-bot.github.io/-/games/fc-pack-sim/icons/icon-512.png">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="FC 카드팩 시뮬 — 12/23 신규 패키지 개봉 시뮬레이터">
-  <meta name="twitter:description" content="12/23 신규 패키지 4종 + 웹상점 기존 패키지 6종 가상 개봉 · 본전 계산기 · 인생 카드 TOP 10">
+  <meta name="twitter:title" content="FC 카드팩 시뮬 — 2027 신년 패키지 개봉 시뮬레이터">
+  <meta name="twitter:description" content="2027 신년 패키지 9종 + 복주머니 모아 교환·흥부 박씨 가상 개봉 · 본전 계산기 · 인생 카드 TOP 10">
   <meta name="twitter:image" content="https://jg3957141-bot.github.io/-/games/fc-pack-sim/icons/icon-512.png">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="FC 카드팩">
-  <title>FC 카드팩 시뮬 — 12/23 신규 패키지 개봉</title>
+  <title>FC 카드팩 시뮬 — 2027 신년 패키지 개봉</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23081024'/%3E%3Ccircle cx='32' cy='32' r='19' fill='%23f7f9ff' stroke='%233ee6ff' stroke-width='3'/%3E%3Cpath d='M32 20l7 5-3 8h-8l-3-8z' fill='%23081024'/%3E%3C/svg%3E">
@@ -132,6 +132,12 @@
       padding: 2px 7px; border-radius: 6px; color: #2a0a00;
       background: linear-gradient(90deg, #ffd166, #ff7a59);
       box-shadow: 0 0 12px rgba(255, 160, 80, 0.55);
+    }
+    .ingame-badge {
+      font-size: 10px; font-weight: 900; letter-spacing: -0.1px;
+      padding: 2px 7px; border-radius: 6px; color: #1b1030;
+      background: linear-gradient(90deg, #b98cff, #6fd3ff);
+      box-shadow: 0 0 12px rgba(150, 130, 255, 0.55);
     }
     .pack-short { font-size: 13px; font-weight: 800; letter-spacing: -0.2px; }
     .pack-name { margin: 4px 0 2px; font-size: 11.5px; line-height: 1.4; color: #b7c8ee; font-weight: 500; }
@@ -692,6 +698,7 @@
     .rv-quick[data-kind="bp"] { --qk1: #ffd166; --qk2: #3dffa8; }
     .rv-quick[data-kind="sugar"] { --qk1: #9fe6ff; --qk2: #7dffcf; }
     .rv-quick[data-kind="seed"] { --qk1: #7dffb0; --qk2: #ffe08a; }
+    .rv-quick[data-kind="luckbag"] { --qk1: #ff6b6b; --qk2: #ffd166; }
     .rv-quick[data-kind="box11"] { --qk1: #ffcf5c; --qk2: #3dffa8; }
     .rv-quick-aura { position: absolute; left: 50%; top: 40%; width: min(94vw, 440px); height: min(94vw, 440px); margin: calc(min(94vw, 440px) / -2) 0 0 calc(min(94vw, 440px) / -2); border-radius: 50%; pointer-events: none; z-index: 0;
       background: radial-gradient(circle, color-mix(in srgb, var(--qk1) 46%, transparent) 0%, color-mix(in srgb, var(--qk2) 26%, transparent) 44%, transparent 72%);
@@ -928,6 +935,7 @@
     .card.k-bp { background: linear-gradient(165deg, #0e3a34 0%, #072420 60%, #06121a 100%); border-color: rgba(61, 255, 168, 0.65); --tier: var(--green); --tier-glow: rgba(61, 255, 168, 0.5); }
     .card.k-bp.t-ultra { border-color: #7dffcf; }
     .card.k-sugar { background: linear-gradient(165deg, #1b3a6e 0%, #0d2148 55%, #0a1430 100%); border-color: rgba(160, 220, 255, 0.75); --tier: #bfe9ff; --tier-glow: rgba(150, 215, 255, 0.55); }
+    .card.k-luckbag { background: linear-gradient(165deg, #6b1622 0%, #3a0d1c 55%, #160812 100%); border-color: rgba(255, 150, 140, 0.78); --tier: #ffd6cf; --tier-glow: rgba(255, 130, 120, 0.55); }
     .c-ico { font-size: 26px; line-height: 1; filter: drop-shadow(0 0 8px var(--tier-glow)); }
     .c-amount { font-size: 11.5px; font-weight: 900; color: var(--tier); letter-spacing: -0.2px; line-height: 1.2; }
     .c-sub { font-size: 8px; color: #9fb2d9; line-height: 1.25; }
@@ -1051,6 +1059,9 @@
     .prob-more[hidden] { display: none; }
     .prob-status { text-align: center; font-size: 9.5px; color: #7d8fb8; margin-top: 6px; }
     .prow-extra { margin-bottom: 5px; }
+    .prow.phead { background: rgba(62, 230, 255, 0.10); border-color: rgba(62, 230, 255, 0.35); }
+    .prow.phead .pchance { font-size: 9px; }
+    .prow.phead .pbody b { color: #d6f6ff; }
     .info-list { margin: 0; padding: 0 0 0 16px; font-size: 11.5px; line-height: 1.65; color: #c6d6f5; }
     .info-list li { margin-bottom: 5px; }
     .info-list code { font-size: 10px; background: rgba(62, 230, 255, 0.1); padding: 1px 4px; border-radius: 4px; color: #bfeaff; }
@@ -1142,7 +1153,7 @@
         <div class="ball" aria-hidden="true">⚽</div>
         <div>
           <h1><span>FC</span> 카드팩 시뮬</h1>
-          <p class="sub">12/23 신규 패키지 개봉 · 비공식 팬 시뮬레이터</p>
+          <p class="sub">2027 신년 패키지 9종 개봉 · 비공식 팬 시뮬레이터</p>
         </div>
       </div>
       <div class="top-actions">
@@ -1152,19 +1163,18 @@
     </header>
 
     <div class="notice">
-      <b>비공식 팬 시뮬레이터</b> · 2026-12-23 공개 시세/확률 참고 · 실제 결제·재화 없음 · Data based on NEXON Open API
+      <b>비공식 팬 시뮬레이터</b> · 2027-01-01 05:53 시세 / 00:05 확률 공시 참고 · 실제 결제·재화 없음 · Data based on NEXON Open API
       <br><span style="color:#7d8fb8">선수 사진·시즌 배지는 넥슨 공식 CDN 이미지를 직접 불러옵니다 (레포에 저장 안 함)</span>
     </div>
 
-    <div class="sale-stamp" id="sale-stamp">📅 <b>기준일: 2026-12-23</b> · 기한 지난 패키지는 자동 제외</div>
+    <div class="sale-stamp" id="sale-stamp">📅 <b>기준일: 2027-01-01</b> · 기한 지난 패키지는 자동 제외</div>
     <div class="sale-banner" id="sale-banner" role="status">⚠️ 판매 기한이 지난 패키지는 목록에서 자동 제외됩니다 · 새 패키지 확인 필요 (갱신 요청 가능)</div>
 
-    <!-- v8 스페셜 모드 탭 (열쇠 상점 · 49칸 루돌프 · 15칸 뽑기) -->
+    <!-- v12 스페셜 모드 탭 (2027 신년 복주머니 모아 교환 · 2027 흥부 박씨) -->
     <nav class="special-tabs" id="special-tabs" role="tablist" aria-label="시뮬레이터 모드">
       <button type="button" role="tab" data-tab="pack" class="on" aria-selected="true"><span class="st-ico">📦</span><span class="st-txt">카드팩</span></button>
-      <button type="button" role="tab" data-tab="keyshop" aria-selected="false" data-special="keyshop"><span class="st-ico">🔑</span><span class="st-txt">열쇠 상점</span></button>
-      <button type="button" role="tab" data-tab="rudolph" aria-selected="false" data-special="rudolph"><span class="st-ico">🎰</span><span class="st-txt">49칸 루돌프</span></button>
-      <button type="button" role="tab" data-tab="lucky15" aria-selected="false" data-special="lucky15"><span class="st-ico">🎯</span><span class="st-txt">15칸 뽑기</span></button>
+      <button type="button" role="tab" data-tab="luckbag" aria-selected="false" data-special="luckbag"><span class="st-ico">🧧</span><span class="st-txt">복주머니 교환</span></button>
+      <button type="button" role="tab" data-tab="heung" aria-selected="false" data-special="heung"><span class="st-ico">🌰</span><span class="st-txt">흥부 박씨</span></button>
     </nav>
 
     <main>
@@ -1241,15 +1251,14 @@
       </section>
 
       <p class="footer">
-        <b>출처</b> · 넥슨 공지 「[12/23(수) 갱신] 12월 유료화 상품 판매 안내」 · 넥슨 확률형 아이템 공시 · 피온랩(fconlab.com) 비공식 시세 집계(2026-12-23 12:07 시세 / 12:04 확률 공시) · NEXON Open API 메타데이터(시즌 배지·선수 메타).<br>
+        <b>출처</b> · 넥슨 확률형 아이템 공시 iteminfo.nexon.com/probability/fco · 피온랩(fconlab.com) 비공식 시세 집계(2027-01-01 05:53 시세 / 00:05 확률 공시 · 아이템 69개) · NEXON Open API 메타데이터(시즌 배지·선수 메타).<br>
         <b>안내</b> · Data based on NEXON Open API. Top Price 선수팩은 개봉 시점 기준가 순위로 선수가 정해지며, 개별 확률은 공시 반올림값을 정규화해 반영했습니다. 일부 수치는 참고가이며 실제 결과·시세와 다를 수 있습니다. 선수 사진·시즌 배지는 넥슨 공식 CDN URL을 그대로 참조하고(이미지 복사·재호스팅 없음), 카드 프레임은 오리지널로 제작한 비공식 팬 시뮬레이터입니다. 실제 결제나 게임 재화와는 무관합니다.
       </p>
      </div><!-- /tab-pack -->
 
-     <!-- v8 스페셜 모드 패널 (special.js가 렌더) -->
-     <section id="tab-keyshop" class="tab-panel" data-tab-panel="keyshop" aria-label="DERBY 프리미엄 열쇠 상점" hidden></section>
-     <section id="tab-rudolph" class="tab-panel" data-tab-panel="rudolph" aria-label="루돌프의 비밀 상점 49칸" hidden></section>
-     <section id="tab-lucky15" class="tab-panel" data-tab-panel="lucky15" aria-label="행운의 15칸 뽑기" hidden></section>
+     <!-- v12 스페셜 모드 패널 (special.js가 렌더) -->
+     <section id="tab-luckbag" class="tab-panel" data-tab-panel="luckbag" aria-label="2027 신년 복주머니 모아 교환" hidden></section>
+     <section id="tab-heung" class="tab-panel" data-tab-panel="heung" aria-label="2027 흥부 박씨 교환" hidden></section>
     </main>
   </div>
 
@@ -1263,7 +1272,7 @@
       <div class="rv-phase-pack" id="rv-pack">
         <div class="rv-charge" aria-hidden="true"></div>
         <div class="pack3d">
-          <img class="pack3d-art" id="rv-pack-art" src="packs/p210.png?v=11" alt="" decoding="async">
+          <img class="pack3d-art" id="rv-pack-art" src="packs/fco2701.png?v=12" alt="" decoding="async">
         </div>
         <div class="pack-title" id="rv-pack-name">OPENING</div>
         <p class="rv-tip">패키지를 여는 중…<br><span>화면을 탭하거나 우측 상단 ⏭ 스킵으로 바로 결과 보기 ▶</span></p>
@@ -1334,7 +1343,7 @@
             <div class="tn-arch">
               <div class="tn-card" id="tn-card"></div>
             </div>
-            <video class="tn-pitch-video" id="tn-pitch-video" src="media/sprint.mp4?v=11" poster="media/sprint-poster.jpg?v=11" muted playsinline webkit-playsinline preload="auto"></video>
+            <video class="tn-pitch-video" id="tn-pitch-video" src="media/sprint.mp4?v=12" poster="media/sprint-poster.jpg?v=12" muted playsinline webkit-playsinline preload="auto"></video>
             <div class="tn-pitch-shade" aria-hidden="true"></div>
             <div class="tn-speed" aria-hidden="true"></div>
             <div class="tn-runner" id="tn-runner" hidden>
@@ -1390,18 +1399,18 @@
       <div class="modal-inner">
         <button class="modal-x" id="info-close" type="button" aria-label="닫기">✕</button>
         <h3 id="info-title">ℹ️ FC 카드팩 시뮬레이터 정보</h3>
-        <p class="modal-sub">비공식 팬 시뮬레이터 · 2026-12-23 12:07 KST 시세 기준</p>
+        <p class="modal-sub">비공식 팬 시뮬레이터 · 2027-01-01 05:53 KST 시세 / 00:05 확률 공시 기준</p>
         <ul class="info-list">
-          <li><b>무엇인가요?</b> FC 온라인 2026-12-23 판매 중인 신규 패키지 4종(반반 BP 3개 묶음 포함 5종 카드)과 인기 기존 패키지 9종(11강팩 or BP 상자·눈꽃 설탕 단지 2종 + v9 추가: 확정 에디션 DR·26KB·26UP 10~11강, 3스타 선수팩 맛집 찾기, 더블 선수팩 상자, 흥부네 DR 하우스·X3, SPT 포함 Top Price 1400)을 <b>가상 FC</b>로 개봉해 보는 팬 시뮬레이터입니다. 실제 결제·게임 재화·계정 연결은 없습니다.</li>
-          <li><b>확률·시세</b> 넥슨 공지 「[12/23(수) 갱신] 12월 유료화 상품 판매 안내」의 판매 목록, 넥슨 확률형 아이템 공시(iteminfo.nexon.com), 피온랩(fconlab.com)의 12.23 12:07/13:28 시세·12:04/13:28 확률 공시 집계를 사용했습니다. 구성 박스 확률은 넥슨 공시 원문 수치(0.745%·13.4054% 등)를 그대로 썼고, 선수팩의 반올림(<code>&lt;0.01%</code> 등) 구간은 합이 100%가 되도록 정규화했습니다.</li>
-          <li><b>Top Price 선수팩</b> 개봉 순간의 기준가 순위로 선수가 정해지는 방식이라, 각 순위의 선수·기준가는 12.23 시세 스냅샷입니다. 실제 개봉 시점에 따라 달라질 수 있습니다.</li>
-          <li><b>수수료</b> 기본 40%, 쿠폰 -30%면 28%, -50%면 20%, -100%면 0%. BP 카드와 눈꽃 설탕 환산은 수수료를 떼지 않습니다.</li>
+          <li><b>무엇인가요?</b> FC 온라인 2027-01-01 판매 중인 <b>2027 신년 패키지 9종</b> — [FCO 전용] 2027 신년 운세 패키지 + 2027 신년 금고(게임 안 상점 전용 · 99,000 캐시), 2027 신년 운세 패키지, [11강 20%] 2027 신년 금고, [1/N] 2027 운수대통 상자, 2027 새해맞이 흥부네 하우스 / X 3, UC 포함 Top Price 1000, 2027 신년 복주머니, [26/12/31 기준] ICON TM 포함 11강 선수팩 (최종 OVR 138+) — 을 <b>가상 재화</b>로 개봉해 보는 팬 시뮬레이터입니다. 만료된 2026-12 패키지 14종은 목록에서 삭제했습니다. 상단 스페셜 탭에서 <b>2027 신년 복주머니 모아 교환(1/5/10/20/30개)</b>과 <b>2027 흥부 박씨 교환</b>도 시뮬레이션할 수 있습니다. 실제 결제·게임 재화·계정 연결은 없습니다.</li>
+          <li><b>확률·시세</b> 넥슨 확률형 아이템 공시(iteminfo.nexon.com/probability/fco)와 피온랩(fconlab.com) 아이템 확률표(2027-01-01 00:05 확률 공시 · 05:53 시세)를 사용했습니다. 판매 기간·구매 제한·구성은 2027-01-01 웹상점(shop.fconline.nexon.com) 실측으로 확인했습니다. 확률 공시값은 합이 100%가 되도록 정규화해 반영했습니다.</li>
+          <li><b>Top Price 선수팩</b> 개봉 순간의 기준가 순위로 선수가 정해지는 방식이라, 각 순위의 선수·기준가는 2027-01-01 05:53 시세 스냅샷입니다. 실제 개봉 시점에 따라 달라질 수 있습니다.</li>
+          <li><b>수수료</b> 기본 40%, 쿠폰 -30%면 28%, -50%면 20%, -100%면 0%. BP 카드·복주머니 환산은 수수료를 떼지 않습니다. 스페셜 탭의 교환 기대값은 피온랩 기준(수수료 30% 차감)으로 표시합니다.</li>
           <li><b>회수율</b> 내 획득 BP ÷ 같은 금액으로 샀을 때의 기대 평균 BP(동일 수수료 기준) × 100%. 100%면 평균, 200%면 기대의 두 배!</li>
           <li><b>저장</b> 기록은 이 브라우저(localStorage)에만 저장됩니다. 초기화 버튼으로 언제든 지울 수 있습니다.</li>
           <li><b>선수 정보</b> 포지션·OVR·급여·국적은 피온랩 공개 데이터와 넥슨 메타데이터를 사용했습니다. OVR은 실제 강화 등급을 반영합니다(11강 = 1강 기준 OVR + 21, 10강 +20, 26KB 1~7강 팩은 7강 기준 OVR + 11). 5~10강·8~9강·1~7강 혼합 선수팩은 행마다 실제 강화 등급이 다르며 그 등급 기준으로 OVR을 표시합니다. 같은 선수·시즌이라도 강화 등급에 따라 OVR이 달라질 수 있습니다.</li>
-          <li><b>이미지</b> 선수 사진(액션샷 → 미니페이스온 순서로 자동 폴백)과 시즌 배지는 넥슨 공식 CDN(<code>fco.dn.nexoncdn.co.kr</code> · <code>ssl.nexon.com</code>) URL을 직접 참조합니다. 이미지가 없거나 불러오지 못하면 오리지널 이니셜 엠블럼으로 자동 대체됩니다. 패키지 팩 그림 14종은 이 시뮬레이터를 위해 직접 그린 오리지널 팬 아트입니다. 개봉 질주 영상 1종(media/sprint.mp4)은 이 시뮬레이터를 위해 새로 만든 오리지널 영상입니다.</li>
+          <li><b>이미지</b> 선수 사진(액션샷 → 미니페이스온 순서로 자동 폴백)과 시즌 배지는 넥슨 공식 CDN(<code>fco.dn.nexoncdn.co.kr</code> · <code>ssl.nexon.com</code>) URL을 직접 참조합니다. 이미지가 없거나 불러오지 못하면 오리지널 이니셜 엠블럼으로 자동 대체됩니다. 패키지 팩 그림 9종은 이 시뮬레이터를 위해 직접 그린 오리지널 팬 아트입니다. 개봉 질주 영상 1종(media/sprint.mp4)은 이 시뮬레이터를 위해 새로 만든 오리지널 영상입니다.</li>
           <li><b>3D 터널 워크아웃</b> 개봉 연출은 실제 게임 화면을 참고해 직접 만든 오리지널 연출입니다. <b>실제 선수 카드가 나온 경우에만</b> 약 10초 동안 팩 흔들림 → 터널 열림 → 6초 질주 → 착지 순으로 진행되며, 질주 구간(2.0~8.0초)은 <b>AI 생성 오리지널 야간 잔디 경기장 질주 영상(특정 실제 선수 모델·원본 모션 아님)</b>이 풀블리드로 재생되고, 영상 위에 클래스 컬러 은은한 비네팅/라이트 오버레이가 덮입니다. 착지 순간(8.0초) 영상이 멈추며 페이드아웃되고 충격파·플래시와 함께 넥슨 공식 CDN의 <b>선수 상반신 컷아웃(playersAction)</b>이 카드 상단 밖으로 선명하게 팝아웃하며 OVR·선수가치·6대 스탯·티커가 완성됩니다. 게임 원본 모션이나 3D 모델이 아닙니다. 좌·우 전광판의 6대 스탯(스피드·슛·패스·드리블·수비·피지컬)은 공개 메타데이터에 없는 항목이라 
-            포지션·OVR을 바탕으로 생성한 <b>시뮬 참고 스탯</b>이며(화면에도 표기), OVR·선수가치·클래스명·카드는 실제 공시·시세 데이터를 그대로 사용합니다. <b>BP 카드·BP 상자·눈꽃 설탕·박씨 등 선수가 아닌 보상은 질주 영상(media/sprint.mp4) 없이 약 1.0~1.5초의 짧은 황금/민트 팩 폭발 → 금액 카운트업으로 바로 공개</b>됩니다. <b>행운의 반반 BP 3개 묶음처럼 BP 카드가 2장 이상 나오면 합계 하나로 뭉치지 않고 카드별 금액(1억/3억)을 #1·#2·#3처럼 하나하나 따로 표시</b>하며, 개봉 기록과 결과 카드에서도 각 BP 카드의 금액을 따로 확인할 수 있습니다.</li>
+            포지션·OVR을 바탕으로 생성한 <b>시뮬 참고 스탯</b>이며(화면에도 표기), OVR·선수가치·클래스명·카드는 실제 공시·시세 데이터를 그대로 사용합니다. <b>BP 카드·BP 상자·박씨·복주머니 등 선수가 아닌 보상은 질주 영상(media/sprint.mp4) 없이 약 1.0~1.5초의 짧은 팩 폭발 → 금액 카운트업으로 바로 공개</b>됩니다. <b>BP 카드가 2장 이상 나오면 합계 하나로 뭉치지 않고 카드별 금액을 #1·#2·#3처럼 하나하나 따로 표시</b>하며, 개봉 기록과 결과 카드에서도 각 BP 카드의 금액을 따로 확인할 수 있습니다.</li>
           <li><b>저작권 · 출처</b> Data based on NEXON Open API. 선수 사진·시즌 배지의 권리는 넥슨 및 각 권리자에게 있으며, 복사·재배포하지 않고 공식 CDN URL을 그대로 참조합니다. 카드 프레임은 오리지널로 제작한 비공식 팬 시뮬레이터입니다.</li>
         </ul>
         <p class="fine" id="info-sources"></p>
@@ -1411,9 +1420,9 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js?v=11"></script>
-  <script src="engine.js?v=11"></script>
-  <script src="special.js?v=11"></script>
+  <script src="data.js?v=12"></script>
+  <script src="engine.js?v=12"></script>
+  <script src="special.js?v=12"></script>
   <script>
   (function () {
     "use strict";
@@ -1578,7 +1587,7 @@
       }
       var stamp = document.getElementById("sale-stamp");
       if (stamp) {
-        var asOf = (DATA.packSale && DATA.packSale.asOf) || "2026-12-23";
+        var asOf = (DATA.packSale && DATA.packSale.asOf) || "2027-01-01";
         var nowK = kstParts(new Date());
         stamp.innerHTML = "📅 <b>기준일: " + esc(asOf) + "</b> · 오늘 " + nowK.y + "-" + pad2(nowK.m) + "-" + pad2(nowK.d) +
           " · 기한 지난 패키지는 자동 제외" +
@@ -1594,8 +1603,8 @@
 
     /* ---------- 상태 ---------- */
     var defaultState = {
-      selected: "p210",
-      fc: 0, gross: 0, playerFace: 0,
+      selected: "fco2701",
+      fc: 0, cash: 0, won: 0, gross: 0, playerFace: 0,
       expGross: 0, expPlayer: 0,
       pulls: 0,
       packCounts: {},
@@ -1609,9 +1618,11 @@
         if (!raw) return JSON.parse(JSON.stringify(defaultState));
         var s = JSON.parse(raw);
         var out = JSON.parse(JSON.stringify(defaultState));
-        ["selected", "fc", "gross", "playerFace", "expGross", "expPlayer", "pulls"].forEach(function (k) {
+        ["selected", "fc", "cash", "won", "gross", "playerFace", "expGross", "expPlayer", "pulls"].forEach(function (k) {
           if (typeof s[k] === "number" && isFinite(s[k])) out[k] = s[k];
         });
+        /* v11 이전 저장분에는 won/cash 가 없다 — 기존 FC 누적에서 원화 누적을 복원 (기존 기록·통계 보존) */
+        if (typeof s.won !== "number") out.won = (out.fc || 0) * 10;
         if (typeof s.selected === "string" && packById[s.selected]) out.selected = s.selected;
         if (s.packCounts && typeof s.packCounts === "object") out.packCounts = s.packCounts;
         if (Array.isArray(s.top)) out.top = s.top.slice(0, 10);
@@ -1731,17 +1742,17 @@
     /* ---------- 패키지 렌더 ---------- */
     /* 패키지별 포함 클래스(공식 배지 미니 칩) · 팩 그림 경로 */
     var PACK_SEASONS = {
-      p210: ["dr", "26kb", "26up", "uc"],
-      p140: ["spt", "26fsl", "ptg", "tk"],
-      p135: ["wg", "25ucl", "26hr"],
-      edition: ["dr", "26kb", "26up"],
-      star3: ["dr", "26kb", "26up", "uc"],
-      dblbox: ["uc", "dr", "26kb"],
-      heung1: ["dr", "26kb", "26up"],
-      heung3: ["dr", "26kb", "26up"],
-      spt1400: ["spt", "wg", "26fsl", "tk"]
+      fco2701: ["icontm", "dr", "26kb", "26up"],
+      fortune2701: ["icontm", "26kb", "dr"],
+      vault2701: ["dr", "26kb", "26up"],
+      luckbox2701: ["spt", "dr", "icontm"],
+      heung2701_3: ["dr", "26kb", "26up"],
+      heung2701_1: ["dr", "26kb", "26up"],
+      uc1000_2701: ["uc", "spt", "wg"],
+      luckbag2701: [],
+      icon138: ["icontm", "dr", "uc"]
     };
-    function packArtSrc(p) { return "packs/" + encodeURIComponent(p.id) + ".png?v=11"; }
+    function packArtSrc(p) { return "packs/" + encodeURIComponent(p.id) + ".png?v=12"; }
     function packSeasonHTML(p) {
       var codes = PACK_SEASONS[p.id] || [];
       if (!codes.length) return "";
@@ -1766,8 +1777,9 @@
       var html = "";
       list.forEach(function (p) {
         var e = eng.packExpectation(p);
-        var krw = p.fc * 10;
-        var per100 = (e.gross / (p.fc * 10 / 100000));
+        var isCash = p.cur === "cash";
+        var krw = isCash ? p.fc : p.fc * 10;
+        var per100 = (e.gross / (krw / 100000));
         var sInfo = packSaleInfo(p);
         var sEnded = !!(sInfo && sInfo.ended);
         var limitTxt = String(p.limit || "").replace(/ · \d+\.\d+ [0-9:]+ ~ \d+\.\d+ [0-9:]+/, "");
@@ -1778,11 +1790,11 @@
               packSeasonHTML(p) +
             '</div>' +
             '<div class="pack-main">' +
-              '<div class="pack-top">' + (p.isNew ? '<span class="new-badge">NEW</span>' : "") + '<span class="pack-short">' + esc(p.short) + '</span></div>' +
+              '<div class="pack-top">' + (p.isNew ? '<span class="new-badge">NEW</span>' : "") + (p.ingame ? '<span class="ingame-badge">🎮 FCO 전용 · 인게임</span>' : "") + '<span class="pack-short">' + esc(p.short) + '</span></div>' +
               '<h3 class="pack-name">' + esc(p.name) + '</h3>' +
               packSaleHTML(p) +
               '<div class="pack-meta">' +
-                '<div class="pm"><b class="fc">' + fmtFC(p.fc) + ' FC</b><span>' + fmtWon(krw) + '</span></div>' +
+                '<div class="pm"><b class="fc">' + fmtFC(p.fc) + (isCash ? ' 캐시' : ' FC') + '</b><span>' + fmtWon(krw) + '</span></div>' +
                 '<div class="pm"><b class="avg">평균 ' + fmtBP(e.gross) + '</b><span>기대 BP (시세)</span></div>' +
                 '<div class="pm"><b class="eff">' + (Math.round(per100 * 10) / 10) + '억</b><span>10만원당 BP</span></div>' +
               '</div>' +
@@ -1832,10 +1844,12 @@
       drawBtns.forEach(function (b) { b.disabled = false; });
       var p = packById[state.selected];
       if (!p || !list.some(function (x) { return x.id === p.id; })) p = list[0];
-      el.selName.textContent = p.short + " · 1회 " + fmtFC(p.fc) + " FC (" + fmtWon(p.fc * 10) + ")";
-      el.cost1.textContent = fmtFC(p.fc) + " FC";
-      el.cost5.textContent = fmtFC(p.fc * 5) + " FC";
-      el.cost10.textContent = fmtFC(p.fc * 10) + " FC";
+      var unit = p.cur === "cash" ? "캐시" : "FC";
+      var unitWon = p.cur === "cash" ? 1 : 10;
+      el.selName.textContent = p.short + " · 1회 " + fmtFC(p.fc) + " " + unit + " (" + fmtWon(p.fc * unitWon) + ")";
+      el.cost1.textContent = fmtFC(p.fc) + " " + unit;
+      el.cost5.textContent = fmtFC(p.fc * 5) + " " + unit;
+      el.cost10.textContent = fmtFC(p.fc * 10) + " " + unit;
     }
 
     /* ---------- 계산기 ---------- */
@@ -1843,8 +1857,8 @@
       var fee = feeRate();
       var net = (state.gross - state.playerFace) + state.playerFace * (1 - fee);
       var netExp = (state.expGross - state.expPlayer) + state.expPlayer * (1 - fee);
-      var krw = state.fc * 10;
-      el.stFc.textContent = fmtFC(state.fc) + " FC";
+      var krw = state.won > 0 ? state.won : state.fc * 10;
+      el.stFc.textContent = fmtFC(state.fc) + " FC" + (state.cash ? " + " + fmtFC(state.cash) + " 캐시" : "");
       el.stKrw.textContent = fmtWon(krw) + " · 1FC = 10원";
       el.stBp.textContent = state.pulls ? fmtBP(net) : "0억";
       el.stRaw.textContent = "시세 그대로 " + fmtBP(state.gross) + (fee > 0 ? " · 수수료 " + Math.round(fee * 100) + "%" : " · 수수료 없음");
@@ -1897,6 +1911,7 @@
         } else if (c.kind === "bp") sub = "BP 카드 · " + packShort;
         else if (c.kind === "sugar") sub = "눈꽃 설탕 환산 · " + packShort;
         else if (c.kind === "seed") sub = "박씨(교환 재화) · " + packShort;
+        else if (c.kind === "luckbag") sub = "2027 신년 복주머니(교환 재화) · " + packShort;
         var tierKey = eng.tierOf(c.value).key;
         var ovrTxt = (c.kind === "player" && c.ovr) ? ' <span class="top-ovr">OVR ' + esc(c.ovr) + (c.pos ? " " + esc(c.pos) : "") + '</span>' : "";
         var rowSeason = (c.kind === "player" && c.seasonCode) ? ' data-season="' + esc(c.seasonCode) + '"' : "";
@@ -1941,7 +1956,7 @@
             '<div class="hist-line2">최고 카드 ' + miniFaceHTML(best, "hist-face") + badge + '<span class="tier-dot t-' + eng.tierOf(best.value).key + '"></span><span>' + esc(bestTxt) + (best.kind === "player" && best.ovr ? " · OVR " + best.ovr + (best.pos ? " " + best.pos : "") : "") + '</span></div>' +
             bpsHTML +
           '</div>' +
-          '<div class="hist-val">' + fmtBP(h.gross) + '<small>' + fmtFC((p ? p.fc : 0) * h.n) + ' FC</small></div>' +
+          '<div class="hist-val">' + fmtBP(h.gross) + '<small>' + fmtFC((p ? p.fc : 0) * h.n) + ((p && p.cur === "cash") ? ' 캐시' : ' FC') + '</small></div>' +
         '</div>';
       }).join("");
     }
@@ -1993,6 +2008,14 @@
           '<div class="c-amount">×1개</div>' +
           '<div class="c-sub">박씨 2개 = 흥부의 대박 교환<br>가치 미산정</div>' +
           '<div class="c-tier">' + esc(c.tierLabel || "") + '</div>';
+      } else if (c.kind === "luckbag") {
+        inner =
+          '<div class="c-top"><span class="season" style="background:#ff5a5a;color:#fff">복주머니</span><span class="lv">교환 재화</span></div>' +
+          '<div class="c-ico">🧧</div>' +
+          '<div class="c-name">2027 신년 복주머니</div>' +
+          '<div class="c-amount">×1개</div>' +
+          '<div class="c-sub">1개 → 행운의 BP 카드 2.5억~5억<br>5/10/20/30개 모아 교환</div>' +
+          '<div class="c-tier">' + esc(c.tierLabel || "") + '</div>';
       } else {
         var partsTxt = c.parts && c.parts.length > 1 ? c.parts.map(function (u) { return u + "개"; }).join(" + ") : "";
         inner =
@@ -2040,7 +2063,8 @@
       bp: { c1: "#ffd166", c2: "#3dffa8", label: "💵 BP!" },
       sugar: { c1: "#9fe6ff", c2: "#7dffcf", label: "❄️ 눈꽃 설탕!" },
       seed: { c1: "#7dffb0", c2: "#ffe08a", label: "🌰 박씨!" },
-      box11: { c1: "#ffcf5c", c2: "#3dffa8", label: "🎁 보상!" }
+      luckbag: { c1: "#ff6b6b", c2: "#ffd166", label: "🧧 복주머니!" },
+      box11: { c1: "#ffcf5c", c2: "#ff8a5c", label: "🎁 보상!" }
     };
     /* 기기의 모션 줄이기 설정과 관계없이 10초 워크아웃(팩 흔들림 → 터널 → 전신 질주 → 착지 팝아웃)을 항상 재생한다.
        (안드로이드 '애니메이션 삭제' 등이 켜진 폰에서도 질주 모션이 보이도록 — 건너뛰기는 우측 상단 ⏭ 스킵 버튼으로만) */
@@ -2176,7 +2200,10 @@
       sfx.burst(rv.tier);
     }
     function spawnQuickFx(kind) {
-      var pal = (kind === "bp" || kind === "box11") ? ["#ffd166", "#3dffa8", "#fff3c4", "#7dffcf"] : (kind === "sugar" ? ["#9fe6ff", "#7dffcf", "#ffffff"] : ["#7dffb0", "#ffe08a", "#ffffff"]);
+      var pal = (kind === "bp" || kind === "box11") ? ["#ffd166", "#3dffa8", "#fff3c4", "#7dffcf"]
+        : kind === "sugar" ? ["#9fe6ff", "#7dffcf", "#ffffff"]
+        : kind === "luckbag" ? ["#ff6b6b", "#ffd166", "#fff3c4", "#ff9a8a"]
+        : ["#7dffb0", "#ffe08a", "#ffffff"];
       var html = "";
       for (var i = 0; i < 22; i++) {
         var x = Math.round(Math.random() * 100);
@@ -2248,6 +2275,9 @@
       } else if (best.kind === "seed") {
         el.rvQuickAmount.textContent = "×1개";
         el.rvQuickSub.textContent = "제비가 물어다준 박씨 · 교환 재화";
+      } else if (best.kind === "luckbag") {
+        el.rvQuickAmount.textContent = "×1개";
+        el.rvQuickSub.textContent = "2027 신년 복주머니 · 1개 교환 " + fmtBP(best.value) + " BP 상당 (모아 교환 5/10/20/30개)";
       } else {
         el.rvQuickAmount.textContent = fmtBP(best.value) + " BP";
         el.rvQuickSub.textContent = "즉시 지급 보상";
@@ -2475,7 +2505,10 @@
     function finishSummary() {
       var gross = 0;
       rv.cards.forEach(function (c) { gross += c.value; });
-      el.rvSummary.innerHTML = "이번 개봉 <b>" + rv.cards.length + "장</b> · 시세 합계 <b>" + fmtBP(gross) + " BP</b><br>사용 <b>" + fmtFC(rv.pack.fc * rv.count) + " FC</b> (" + fmtWon(rv.pack.fc * rv.count * 10) + ") · 최고 <b>" + esc(rv.best.name) + " " + fmtBP(rv.best.value) + "</b>";
+      var isCashP = rv.pack.cur === "cash";
+      var costTxt = fmtFC(rv.pack.fc * rv.count) + (isCashP ? " 캐시" : " FC");
+      var costWon = fmtWon(rv.pack.fc * rv.count * (isCashP ? 1 : 10));
+      el.rvSummary.innerHTML = "이번 개봉 <b>" + rv.cards.length + "장</b> · 시세 합계 <b>" + fmtBP(gross) + " BP</b><br>사용 <b>" + costTxt + "</b> (" + costWon + ") · 최고 <b>" + esc(rv.best.name) + " " + fmtBP(rv.best.value) + "</b>";
       el.rvActions.hidden = false;
       el.rvSkip.hidden = true;
       el.rvAgain.textContent = "🔄 " + (rv.count === 1 ? "한 번 더" : rv.count + "연 한 번 더");
@@ -2611,7 +2644,8 @@
     function recordPull(pack, count, cards) {
       var gross = 0, player = 0, bps = [];
       var exp = eng.packExpectation(pack);
-      state.fc += pack.fc * count;
+      if (pack.cur === "cash") { state.cash = (state.cash || 0) + pack.fc * count; state.won = (state.won || 0) + pack.fc * count; }
+      else { state.fc += pack.fc * count; state.won = (state.won || 0) + pack.fc * count * 10; }
       state.pulls += count;
       state.expGross += exp.gross * count;
       state.expPlayer += exp.player * count;
@@ -2685,12 +2719,18 @@
     }
 
     var POOL_LABELS = {
-      dr30: "DR Top 30 (11강)", kb40: "26KB Top 40 (11강)", up100: "26UP Top 100 (11강)",
-      drkbup60: "DR·26KB·26UP Top 60 (10강)", top180: "★3 Top 180 (11강)", top120dr: "★2 DR Top 120 (10강)",
-      top100dr: "★2 DR Top 100 (8~9강)", uc1000: "UC 포함 Top 1000", drkb165: "DR·26KB Top 165 (8~9강)",
-      drkb80: "DR·26KB Top 80 (11강)", upuc290: "26UP·UC Top 290 (11강)", spt1200: "SPT 포함 Top 1200 (11강)",
-      up810: "26UP 포함 Top 810 (10강)", up540: "26UP 포함 Top 540 (8~9강)", up150: "26UP 포함 Top 150 (1~7강)",
-      drall: "DR Top Price ALL (1~7강)", all26kb: "26KB Top Price ALL (1~7강)"
+      i26009: "ICON TM 포함 11강 (OVR 138+)", i26010: "SPT 포함 Top 400", i26011: "천운 ICON TM·DR·26KB Top 160",
+      i26012: "대길 26KB 포함 Top 290", i26013: "길 ICON TM 포함 Top 610", i26014: "UC 포함 Top 1000",
+      i26015: "DR·26KB Top 80", i26016: "26UP·UC 포함 Top 190", i26017: "SPT 포함 Top 240",
+      i26018: "ICON TM 포함 Top 360", i26019: "DR 포함 Top 210", i26020: "DR·26KB Top 40",
+      i26021: "26UP Top 35", i26022: "UC 포함 Top 210", i26023: "ICON TM 포함 Top 120 (10강)",
+      i26024: "UC 포함 Top 40 (10강)", i26025: "DR 포함 Top 100 (1~7강)", i26026: "DR 포함 Top 290",
+      i26027: "DR 포함 Top 630 (10강)", i26028: "SPT 포함 Top 900", i26029: "26UP·UC Top 260",
+      i26030: "DR·26KB Top 85", i26031: "ICON TM Top 90", i26032: "DR Top 11",
+      i26033: "26KB·UC·26UP Top 30", i26034: "DR·26KB·26UP·UC Top 90", i26035: "SPT 포함 Top 120 (8~11강)",
+      i26036: "ICON TM 포함 Top 220", i26037: "ICON TM 포함 Top 130 (8~10강)", i26038: "ICON TM·DR 포함 Top 285",
+      i26039: "DR·26KB 포함 Top 45 (8~10강)", i26040: "ICON TM Top 290 (8~11강)", i26041: "DR·26KB·UC Top 70",
+      i26042: "26UP 포함 Top 220", i26043: "DR·26KB 포함 Top 100 (8~10강)", i26044: "ICON TM 포함 Top 160"
     };
     function poolTabLabel(key) {
       var n = eng.getPool(key).items.length;
@@ -2701,47 +2741,15 @@
         var n = eng.getPool(pack.pool).items.length;
         return [{ id: pack.pool, label: "선수팩 전체 (" + n + "명)", type: "pool", pool: pack.pool }];
       }
-      if (pack.kind === "banban") {
-        var miniN = eng.getPool("mini").items.length;
-        return [
-          { id: "mini", label: "미니 보너스팩 (" + miniN + "명)", type: "pool", pool: "mini" },
-          { id: "bp", label: "반반 BP 카드 확률", type: "split" }
-        ];
+      /* 복주머니 패키지는 교환 재화 1개 100% — 구성 확률 탭 하나만 */
+      if (pack.kind === "luckbag") {
+        return [{ id: "main", label: "복주머니 · 모아 교환", type: "mrows" }];
       }
-      if (pack.kind === "box11") {
-        return [
-          { id: "box", label: "상자 구성 확률", type: "box" },
-          { id: "drkb50", label: "DR·26KB Top 50 (" + eng.getPool("drkb50").items.length + "명)", type: "pool", pool: "drkb50" },
-          { id: "up120", label: "26UP Top 120 (" + eng.getPool("up120").items.length + "명)", type: "pool", pool: "up120" },
-          { id: "uc105", label: "UC Top 105 (" + eng.getPool("uc105").items.length + "명)", type: "pool", pool: "uc105" },
-          { id: "spt600", label: "SPT Top 600 (" + eng.getPool("spt600").items.length + "명)", type: "pool", pool: "spt600" },
-          { id: "all26kb", label: "26KB Top Price ALL (" + eng.getPool("all26kb").items.length + "명)", type: "pool", pool: "all26kb" }
-        ];
-      }
-      if (pack.kind === "sugar") {
-        return [{ id: "sugar", label: "눈꽃 설탕 개수 확률", type: "sugar" }];
-      }
-      /* v9: 확정 에디션 · 3스타 · 더블 선수팩 상자 · 흥부네 DR 하우스 — 구성 확률 + 관련 풀 전체 확률 탭 */
-      var extraPools = [];
-      if (pack.kind === "edition" || pack.kind === "star3") {
-        DATA.misc[pack.kind].rows.forEach(function (r) { if (r.kind === "pool" || r.kind === "kb11bp") extraPools.push(r.pool); });
-        (DATA.misc[pack.kind].bonus || []).forEach(function (b) { extraPools.push(b.pool); });
-      } else if (pack.kind === "dblbox") {
-        extraPools = DATA.misc.dblbox.pools.slice();
-      } else if (pack.kind === "heung") {
-        DATA.misc.heung.rows.forEach(function (r) { if (r.kind === "pool") extraPools.push(r.pool); });
-      }
-      if (extraPools.length) {
-        var comps = [{ id: "main", label: "구성 확률", type: "mrows" }];
-        var seen = {};
-        extraPools.forEach(function (k) {
-          if (seen[k]) return;
-          seen[k] = 1;
-          comps.push({ id: k, label: poolTabLabel(k), type: "pool", pool: k });
-        });
-        return comps;
-      }
-      return [];
+      var comps = [{ id: "main", label: "구성 확률", type: "mrows" }];
+      eng.poolKeysOfPack(pack).forEach(function (k) {
+        comps.push({ id: k, label: poolTabLabel(k), type: "pool", pool: k });
+      });
+      return comps;
     }
 
     function filterPoolRows(rows) {
@@ -2816,7 +2824,7 @@
         var topPrice = rows.length ? rows[0].price : 0;
         var minPrice = rows.length ? rows[rows.length - 1].price : 0;
         el.probSummary.innerHTML =
-          "전체 <b>" + rows.length + "명</b> · 공시 기준일 <b>2026-12-23</b> (iteminfo.nexon.com/probability/fco)<br>" +
+          "전체 <b>" + rows.length + "명</b> · 확률 공시 <b>" + esc(DATA.probUpdated) + "</b> · 시세 <b>" + esc(DATA.updated) + "</b> (fconlab.com · iteminfo.nexon.com)<br>" +
           "확률 합 <b>" + (Math.round(sumNorm * 100) / 100) + "%</b>(정규화 후) · 공시 표기값 합 " + (Math.round(sumLabel * 100) / 100) + "%" + (nlt ? " + 〈0.01% " + nlt + "명" : "") +
           (nlt ? " — 〈0.01% 구간은 공시 표기 그대로, 정규화 값(각 " + fmtProbNorm(ltProb) + "%) 병기" : "") +
           "<br>기준가 범위 " + fmtBP(topPrice) + " ~ " + fmtBP(minPrice) + " · 검색 결과 <b>" + filtered.length + "명</b>";
@@ -2830,39 +2838,14 @@
         el.probMore.hidden = true;
         el.probStatus.textContent = "";
         var html = "";
-        if (comp.type === "sugar") {
-          var sr = DATA.misc.sugar.rows.slice().sort(function (a, b) { return b.units - a.units; });
-          el.probSummary.innerHTML = "단지 1개 기준 · 눈꽃 설탕 개수 확률 · 확률 합 <b>100%</b><br>" +
-            (pack.count > 1 ? pack.count + "개 묶음 = 각 단지 독립 시행 · " : "") +
-            "1개당 환산 참고가 <b>" + fmtBP(pack.unitValue) + " BP</b> (피온랩 12.23 집계)";
-          html = sr.map(function (r) {
-            return '<div class="prow"><span class="pchance">' + esc(r.label || (r.p + "%")) + '</span><div class="pbody"><b>눈꽃 설탕 ×' + esc(r.units) + '개</b><small>단지 1개 기준 · 환산 약 ' + fmtBP(r.units * pack.unitValue) + ' BP</small></div></div>';
-          }).join("");
-        } else if (comp.type === "split") {
-          el.probSummary.innerHTML = "행운의 반반 BP 카드 — <b>3억 BP 50% / 1억 BP 50%</b> · 확률 합 100% · 수수료 없음" +
-            (pack.count > 1 ? "<br>" + pack.count + "개 묶음 = 각 " + pack.count + "회 독립 지급" : "") +
-            "<br>미니 보너스팩(" + eng.getPool("mini").items.length + "명) 전체 확률은 옆 탭에서 확인하세요.";
-          html =
-            '<div class="prow"><span class="pchance">50%</span><div class="pbody"><b>3억 BP</b><small>행운의 반반 BP 카드 — 수수료 없음</small></div></div>' +
-            '<div class="prow"><span class="pchance">50%</span><div class="pbody"><b>1억 BP</b><small>행운의 반반 BP 카드 — 수수료 없음</small></div></div>';
-        } else if (comp.type === "mrows") {
-          var mrs = eng.probRows(pack);
-          el.probSummary.innerHTML = esc(pack.name) + " — 넥슨 공시 확률 원문 기준 · 구성 확률 합 <b>100%</b>" +
-            (pack.count > 1 ? "<br>" + pack.count + "개 묶음 = " + pack.count + "회 독립 추첨" : "") +
-            "<br>확정 동봉 선수팩·쓸돌 코인은 각 줄에 표기 · 선수팩별 전체 확률은 아래 탭에서 확인하세요.";
-          html = mrs.map(function (r) {
-            return '<div class="prow"><span class="pchance">' + esc(r.chance) + '</span><div class="pbody"><b>' + esc(r.name) + '</b><small>' + esc(r.desc) + '</small></div></div>';
-          }).join("");
-        } else if (comp.type === "box") {
-          el.probSummary.innerHTML = "상자 1개: 11강 선수팩 <b>20%</b> + 행운의 BP 카드 ×55 <b>80%</b> · 보너스 [동일확률] 26KB 선수팩 3장은 확정 지급<br>구성품별 전체 확률은 아래 탭에서 확인하세요.";
-          html = DATA.misc.box11.rows.map(function (r) {
-            var desc = r.kind === "bp55" ? "행운의 BP 카드 900만(55%) · 1200만(30%) · 1500만(15%) ×55장"
-              : r.kind === "drkbBox" ? "DR·26KB Top Price 50에서 1명 + 3억 BP (아래 탭)"
-              : "해당 Top Price 선수팩 전체 확률은 아래 탭에서 확인";
-            return '<div class="prow"><span class="pchance">' + esc(r.label) + '</span><div class="pbody"><b>' + esc(r.desc) + '</b><small>' + esc(desc) + '</small></div></div>';
-          }).join("") +
-          '<div class="prow"><span class="pchance">확정</span><div class="pbody"><b>[동일확률] 26KB Top Price ALL (1~7강) ×3</b><small>보너스 선수팩 3개 · 350명 균등확률 (각 0.29%) · 아래 26KB 탭</small></div></div>';
-        }
+        var mrs = eng.probRows(pack);
+        el.probSummary.innerHTML = esc(pack.name) + " — 넥슨 공시 확률 원문 기준 · 구성 확률 합 <b>100%</b>" +
+          (pack.count > 1 ? "<br>" + pack.count + "개 묶음 = " + pack.count + "회 독립 추첨" : "") +
+          "<br>선수팩별 전체 확률은 아래 탭에서 확인하세요.";
+        html = mrs.map(function (r) {
+          if (r.head) return '<div class="prow phead"><span class="pchance">◆</span><div class="pbody"><b>' + esc(r.head) + '</b></div></div>';
+          return '<div class="prow"><span class="pchance">' + esc(r.chance) + '</span><div class="pbody"><b>' + esc(r.name) + '</b><small>' + esc(r.desc || "") + '</small></div></div>';
+        }).join("");
         el.probRows.innerHTML = html;
       }
     }
@@ -2873,11 +2856,12 @@
       var e = eng.packExpectation(p);
       probState = { packId: id, comp: 0, q: "", sort: "rank", shown: PROB_PAGE };
       el.probTitle.textContent = p.name;
-      el.probSub.innerHTML = fmtFC(p.fc) + " FC · " + fmtWon(p.fc * 10) + " · 시세 기준 기대 <b style='color:#ffc44d'>약 " + fmtBP(e.gross) + " BP</b> (수수료 전) · " + esc(p.line);
+      var pCash = p.cur === "cash";
+      el.probSub.innerHTML = fmtFC(p.fc) + (pCash ? " 캐시 · " : " FC · ") + fmtWon(p.fc * (pCash ? 1 : 10)) + " · 시세 기준 기대 <b style='color:#ffc44d'>약 " + fmtBP(e.gross) + " BP</b> (수수료 전) · " + esc(p.line);
       el.probSearch.value = "";
       syncProbSortUI();
       renderProb();
-      el.probFoot.innerHTML = "공시 출처: 넥슨 확률형 아이템 공시 <b>iteminfo.nexon.com/probability/fco</b> (기준일 2026-12-23 · 12:04 집계 · 신규 6종 원문 수치 반영) · 시세: 피온랩 fconlab.com 12.23 12:07/13:28.<br>공시 반올림 구간(&lt;0.01% 등)은 표기 그대로 두고, 확률 합이 100%가 되도록 정규화한 값을 함께 병기했습니다. 개별 선수·기준가는 개봉 시점에 따라 달라질 수 있습니다." + (p.note ? "<br>" + esc(p.note) : "");
+      el.probFoot.innerHTML = "공시 출처: 넥슨 확률형 아이템 공시 <b>iteminfo.nexon.com/probability/fco</b> · 피온랩 fconlab.com 아이템 확률표 (확률 공시 " + esc(DATA.probUpdated) + " · 시세 " + esc(DATA.updated) + ").<br>개별 확률은 공시 표기를 정규화해 합이 100%가 되도록 반영했습니다. 개별 선수·기준가는 개봉 시점에 따라 달라질 수 있습니다." + (p.note ? "<br>" + esc(p.note) : "");
       el.probModal.hidden = false;
       var card = el.probModal.querySelector(".modal-card");
       if (card) card.scrollTop = 0;
@@ -3008,7 +2992,7 @@
     renderAll();
     setInterval(function () { refreshSaleUI(); }, 60000);
 
-    /* ---------- v8 스페셜 모드 (열쇠 상점 · 49칸 루돌프 · 15칸 뽑기) ---------- */
+    /* ---------- v12 스페셜 모드 (2027 복주머니 모아 교환 · 2027 흥부 박씨) ---------- */
     if (window.FCPSSpecial && window.FCPSSpecial.createUI) {
       var spUI = window.FCPSSpecial.createUI();
       spUI.init({ toast: toast, sfx: sfx, fmtBP: fmtBP, fmtFC: fmtFC });

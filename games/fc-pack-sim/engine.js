@@ -1,6 +1,6 @@
 /* ==========================================================================
-   FC 카드팩 시뮬레이터 — 개봉 엔진 (브라우저 + Node 테스트 공용)
-   - data.js(window.FCPS_DATA)의 선수단·확률·BP 카드 분포로 가상 개봉을 수행
+   FC 카드팩 시뮬레이터 — 개봉 엔진 (브라우저 + Node 테스트 공용) · v12 (2027 신년)
+   - data.js(window.FCPS_DATA)의 선수단·확률·BP 분포로 가상 개봉을 수행
    - 실제 결제·재화 없음, 비공식 팬 시뮬레이터
    ========================================================================== */
 (function (root) {
@@ -24,202 +24,130 @@
     return TIER_DEFS.find(function (t) { return t.key === key; }) || TIER_DEFS[TIER_DEFS.length - 1];
   }
 
-  /* 패키지 정의 — 2026-12-23 넥슨 공지(12/23 갱신) 판매 중 상품 기준 */
+  /* 패키지 정의 — 2027-01-01(금) 00:05 확률 공시 · 05:53 시세 기준 (fconlab.com 공개 데이터) */
   const PACK_DEFS = [
     {
-      id: "p210",
-      kind: "pool",
-      pool: "p210",
+      id: "fco2701",
+      kind: "fcofortune",
       isNew: true,
-      name: "[9~11월] DR, 26KB, 26UP, UC Top Price 210 (11강, 117+)",
-      short: "DR·26KB·26UP·UC Top 210",
-      line: "11강 · TOP 210 · 1강 OVR 117+ · 4클래스",
-      fc: 14900,
-      tags: ["11강", "TOP 210", "117+", "신규"],
-      limit: "신규 · 계정당 3회 · 12.23 08:00 ~ 12.31 00:00",
-      refAvg: 20.3,
-      note: "DR, 26KB, 26UP, UC 4개 클래스 11강 선수 중 기준가 상위 210위",
+      ingame: true,
+      cur: "cash",
+      name: "[FCO 전용] 2027 신년 운세 패키지 + 2027 신년 금고",
+      short: "FCO 전용 운세 패키지 + 금고",
+      line: "게임 안 상점(FCO) 전용 · [선수운]+[재물운]+[11강 20%] 금고 3상자 모두 지급",
+      fc: 99000,
+      tags: ["FCO 전용", "인게임", "캐시", "신년"],
+      limit: "PC 게임 안 상점 전용 · 계정당 1회 · 27.01.01 00:00 ~ 01.15 08:00",
+      refAvg: 27.8,
+      note: "FC 온라인 PC 게임 안 상점 전용(99,000 CASH · 캐시 결제·선물 불가) · 계정당 1회 · 2027.01.15(금) 08:00 종료 (웹상점 실측 2027-01-01 08:39~08:49). [선수운] 2027 신년 운세 상자 + [재물운] 2027 신년 운세 상자 + [11강 20%] 2027 신년 금고 3종 모두 지급. fconlab 기준 평균 27.8억 BP(수수료 전) · 수수료 30% 차감 시 24.1억 BP. 게임 안 상점에만 판매 시작 시각이 표기되어 미확인 → 01.01 00:00으로 가정.",
     },
     {
-      id: "p140",
-      kind: "pool",
-      pool: "p140",
+      id: "fortune2701",
+      kind: "fortune",
       isNew: true,
-      name: "[5~7월] SPT, 26FSL, PTG, TK Top Price 140 (11강, 112+)",
-      short: "SPT·26FSL·PTG·TK Top 140",
-      line: "11강 · TOP 140 · 1강 OVR 112+ · 4클래스",
-      fc: 12900,
-      tags: ["11강", "TOP 140", "112+", "신규"],
-      limit: "신규 · 계정당 3회 · 12.23 08:00 ~ 12.31 00:00",
-      refAvg: 17.1,
-      note: "SPT, 26FSL, PTG, TK 4개 클래스 11강 선수 중 기준가 상위 140위",
-    },
-    {
-      id: "p135",
-      kind: "pool",
-      pool: "p135",
-      isNew: true,
-      name: "[2~4월] WG, 25UCL, 26HEROES Top Price 135 (11강, 109+)",
-      short: "WG·25UCL·26HEROES Top 135",
-      line: "11강 · TOP 135 · 1강 OVR 109+ · 3클래스",
+      name: "2027 신년 운세 패키지",
+      short: "2027 신년 운세 패키지",
+      line: "[선수운] 상자 + [재물운] 상자 2종 모두 지급 · FCO·FCOM·WEB 각 1회",
       fc: 9900,
-      tags: ["11강", "TOP 135", "109+", "신규"],
-      limit: "신규 · 계정당 3회 · 12.23 08:00 ~ 12.31 00:00",
-      refAvg: 13.2,
-      note: "WG, 25UCL, 26HEROES 3개 클래스 11강 선수 중 기준가 상위 135위",
+      tags: ["운세 상자", "선수운+재물운", "신년"],
+      limit: "FCO·FCOM·WEB 각 1회 · 27.01.01 00:00 ~ 01.28 08:00",
+      refAvg: 15.4,
+      note: "[선수운] 2027 신년 운세 상자: 89.9% [길] ICON TM 포함 Top Price 610 (9~10강, 112+) · 10% [대길] 26KB 포함 Top Price 290 (11강, 117+) · 0.1% [천운] ICON TM, DR, 26KB Top Price 160 (11강, 119+). [재물운] 2027 신년 운세 상자: 89.9% [길] BP 카드 5억 · 10% [대길] BP 카드 20억 · 0.1% [천운] BP 카드 50억. 두 상자 모두 지급.",
     },
     {
-      id: "banban1",
-      kind: "banban",
-      count: 1,
+      id: "vault2701",
+      kind: "vault",
       isNew: true,
-      name: "행운의 반반 BP 카드 (1억 or 3억 각 50%) + 미니 보너스팩",
-      short: "행운의 반반 BP + 미니 보너스팩",
-      line: "BP 1억/3억 각 50% + [미니 보너스] Top Price 1406 (11강)",
-      fc: 1900,
-      tags: ["1억/3억 50%", "미니 보너스팩", "신규"],
-      limit: "신규 · 계정당 5회 · 12.23 08:00 ~ 12.31 00:00",
-      refAvg: 2.07,
-      note: "메인 BP 카드 100% + 미니 보너스 선수팩 100%",
+      name: "[11강 20%] 2027 신년 금고",
+      short: "2027 신년 금고 (11강 20%)",
+      line: "11강 선수팩 20% + 행운의 BP 카드 ×30 80%",
+      fc: 9900,
+      tags: ["11강 20%", "금고", "신년"],
+      limit: "구매 제한 없음 · 27.01.01 00:00 ~ 01.28 08:00",
+      refAvg: 12.4,
+      note: "80% 행운의 BP 카드 (3000만~5000만) ×30 (5000만 15% · 4000만 45% · 3000만 40%) · 11.44% SPT 포함 Top Price 240 (11강, 118+) · 6.7% 26UP, UC 포함 Top Price 190 (11강, 118+) · 1.86% DR, 26KB Top Price 80 (11강, 118+).",
     },
     {
-      id: "banban3",
-      kind: "banban",
-      count: 3,
+      id: "luckbox2701",
+      kind: "luckbox",
       isNew: true,
-      name: "[3개 묶음] 행운의 반반 BP 카드 (1억 or 3억 각 50%) + 미니 보너스팩",
-      short: "행운의 반반 BP 3개 묶음",
-      line: "1개입 ×3 · BP 1억/3억 각 50% + 미니 보너스팩 ×3",
-      fc: 5500,
-      tags: ["3개 묶음", "1억/3억 50%", "신규"],
-      limit: "신규 · 계정당 5회 · 12.23 08:00 ~ 12.31 00:00",
-      refAvg: 6.15,
-      note: "1개입 3묶음 — 1개입보다 10만원당 BP 효율이 더 좋은 구성",
-    },
-    {
-      id: "box11",
-      kind: "box11",
-      isNew: false,
-      name: "[11강 20%] 11강팩 or BP 상자 패키지",
-      short: "11강팩 or BP 상자 패키지",
-      line: "상자 1개 + [동일확률] 26KB Top Price ALL (1~7강) ×3",
-      fc: 9900,
-      tags: ["11강 20%", "BP 80%", "기존"],
-      limit: "기존 · 11.26 08:00 ~ 12.30 23:59",
-      refAvg: 7.75,
-      note: "80% 확률로 행운의 BP 카드 55장, 20% 확률로 11강 선수팩",
-    },
-    {
-      id: "sugar1",
-      kind: "sugar",
-      count: 1,
-      isNew: false,
-      name: "눈꽃 설탕 단지",
-      short: "눈꽃 설탕 단지 (1개)",
-      line: "단지 1개 · 눈꽃 설탕 최대 200개",
-      fc: 2000,
-      tags: ["설탕 1~200개", "기존 인기"],
-      limit: "기존 · 12.10 08:00 ~ 12.31 00:00",
-      refAvg: 1.16,
-      unitValue: 0.4885,
-      note: "눈꽃 설탕 1개당 환산 참고가 약 4,885만 BP (피온랩 집계)",
-    },
-    {
-      id: "sugar5",
-      kind: "sugar",
-      count: 5,
-      isNew: false,
-      name: "[5개 묶음] 눈꽃 설탕 단지",
-      short: "눈꽃 설탕 단지 5개 묶음",
-      line: "단지 5개 · 눈꽃 설탕 최대 1,000개",
-      fc: 9900,
-      tags: ["5개 묶음", "기존 인기"],
-      limit: "기존 · 12.10 08:00 ~ 12.31 00:00",
-      refAvg: 8.01,
-      unitValue: 0.6722,
-      note: "5개 묶음은 단지당 환산 가치가 더 높게 계산됨 (1개당 약 6,722만 BP, 피온랩 집계)",
-    },
-    /* ---------- v9: 웹상점 기존 패키지 6종 (2026-12-23 넥슨 공지 12/23 갱신 · 판매 11.26 08:00 ~ 12.30 23:59) ---------- */
-    {
-      id: "edition",
-      kind: "edition",
-      isNew: false,
-      name: "[확정 에디션] DR, 26KB, 26UP 10~11강 확정 패키지",
-      short: "확정 에디션 DR·26KB·26UP 10~11강",
-      line: "확정 상자 1개 + DR Top ALL ×3 + 26KB Top ALL ×3 + 쓸돌 코인 ×30",
-      fc: 14900,
-      tags: ["10~11강 확정", "DR·26KB·26UP", "기존"],
-      limit: "기존 · 계정당 3회 · 11.26 08:00 ~ 12.30 23:59",
-      refAvg: 16.5,
-      note: "[DR, 26KB, 26UP 100%] 10~11강 확정 상자 구성: 0.745% DR Top 30(11강, 121+) · 13.4054% 26KB 11강 + 10억 BP · 20.432% 26UP Top 100(11강, 116+) · 65.4176% DR·26KB·26UP Top 60(10강, 116+). 확정 동봉: DR Top Price ALL (1~7강) ×3 + [동일확률] 26KB Top Price ALL (1~7강) ×3 + 쓸돌 코인 ×30(가치 미산정).",
-    },
-    {
-      id: "star3",
-      kind: "star3",
-      isNew: false,
-      name: "[DR, 26KB 11강 기회] 3스타 선수팩 맛집 찾기 패키지",
-      short: "3스타 선수팩 맛집 찾기 패키지",
-      line: "3스타 상자 1개 + DR Top ALL ×3 + 26KB Top ALL ×3 + 쓸돌 코인 ×30",
-      fc: 14900,
-      tags: ["3스타", "DR·26KB 11강", "기존"],
-      limit: "기존 · 11.26 08:00 ~ 12.30 23:59",
-      refAvg: 13.5,
-      note: "[DR, 26KB 11강 기회] 3스타 선수팩 맛집 찾기 구성: 2.72% [★★★] DR, 26KB, 26UP, UC Top 180(11강, 118+) · 16.5% [★★] DR 포함 Top 120(10강, 118+) · 30.78% [★★] DR 포함 Top 100(8~9강, 118+) · 50% [★] BP 카드 6억. 확정 동봉: DR Top Price ALL (1~7강) ×3 + [동일확률] 26KB Top Price ALL (1~7강) ×3 + 쓸돌 코인 ×30(가치 미산정).",
-    },
-    {
-      id: "dblbox",
-      kind: "dblbox",
-      isNew: false,
-      name: "[DR, 26KB 8~9강팩 확정] 더블 선수팩 상자",
-      short: "더블 선수팩 상자 (8~9강 확정)",
-      line: "UC 포함 Top 1000 (10~11강, 115+) + DR, 26KB Top 165 (8~9강) 확정 2종",
+      name: "[1/N] 2027 운수대통 상자",
+      short: "2027 운수대통 상자 [1/N]",
+      line: "10%씩 10종: [운수대통] 당첨 상자 · Top Price 3종 · BP 카드 4.5~5억 6종",
       fc: 7900,
-      tags: ["2종 확정", "8~9강팩", "기존"],
-      limit: "기존 · 계정당 1회 · 11.26 08:00 ~ 12.30 23:59",
-      refAvg: 7.83,
-      note: "UC 포함 Top Price 1000 (10~11강, 115+) 100% + DR, 26KB Top Price 165 (8~9강) 100% 2종 확정 지급 + 쓸돌 코인 ×16(가치 미산정).",
+      tags: ["1/N", "운수대통", "신년"],
+      limit: "구매 제한 없음 · 27.01.01 00:00 ~ 01.28 08:00",
+      refAvg: 11.6,
+      note: "10% [운수대통] 당첨 상자(6% DR·26KB Top 40 11강 · 10% 26UP Top 35 11강 · 20% UC 포함 Top 210 11강 · 44% ICON TM 포함 Top 120 10강 · 20% UC 포함 Top 40 10강) · 10% SPT 포함 Top Price 400 (10~11강, 115+) · 10% DR 포함 Top Price 210 (9~10강, 115+) · 10% ICON TM 포함 Top Price 360 (8~9강, 115+) · 각 10% BP 카드 5억 / 4.9억 / 4.8억 / 4.7억 / 4.6억 / 4.5억.",
     },
     {
-      id: "heung1",
-      kind: "heung",
-      count: 1,
-      isNew: false,
-      name: "[박씨 2개 = 대박] 흥부네 DR 하우스",
-      short: "흥부네 DR 하우스 (단품)",
-      line: "단품 1개 · 선수팩 40% + 박씨 60% (2개 모아 흥부의 대박 교환)",
-      fc: 1900,
-      tags: ["박씨 2개 교환", "단품", "기존"],
-      limit: "기존 · 11.26 08:00 ~ 12.30 23:59",
-      refAvg: 0.8343,
-      note: "0.25% DR, 26KB Top 80(11강) · 0.428% 26UP·UC Top 290(11강, 118+) · 1.9191% SPT 포함 Top 1200(11강, 109+) · 2.4101% 26UP 포함 Top 810(10강, 109+) · 3.65% 26UP 포함 Top 540(8~9강, 109+) · 31.3428% 26UP 포함 Top 150(1~7강, 109+) ×3 · 60% [26.11] 제비가 물어다준 박씨(값 미산정 · 2개 모아 [박씨 2개] 흥부의 대박 교환) + 쓸돌 코인 ×4.",
-    },
-    {
-      id: "heung3",
-      kind: "heung",
+      id: "heung2701_3",
+      kind: "heung2701",
       count: 3,
-      isNew: false,
-      name: "[박씨 2개 = 대박] 흥부네 DR 하우스 X3",
-      short: "흥부네 DR 하우스 X3 (3개 묶음)",
-      line: "흥부네 DR 하우스 ×3 · 선수팩 40% + 박씨 60% ×3회 독립 추첨",
+      isNew: true,
+      name: "[박씨 2개 = 대박] 2027 새해맞이 흥부네 하우스 X 3",
+      short: "2027 흥부네 하우스 X 3",
+      line: "3회 독립 추첨 · 선수팩 50% + 박씨 50% · 정가 5,700 → 5,500 할인",
       fc: 5500,
-      tags: ["×3 묶음", "박씨 2개 교환", "기존"],
-      limit: "기존 · 11.26 08:00 ~ 12.30 23:59",
-      refAvg: 2.5,
-      note: "흥부네 DR 하우스 1개입 ×3 독립 추첨 · 쓸돌 코인 ×11(가치 미산정). 3개에서 평균 박씨 1.8개(교환 시 값 +54%).",
+      tags: ["×3 묶음", "박씨 2개 교환", "신년"],
+      limit: "정가 5,700 FC → 5,500 FC 할인 · 구매 제한 없음 · 27.01.01 00:00 ~ 01.28 08:00",
+      refAvg: 6.8,
+      note: "정가 5,700 FC → 5,500 FC 할인 구성 · 2027 새해맞이 흥부네 하우스 1개입 ×3 독립 추첨. 한 번에 0.41% DR, 26KB Top 85(11강) · 0.82% 26UP, UC Top 260(11강, 118+) · 1.7191% SPT 포함 Top 900(11강, 110+) · 5.3301% DR 포함 Top 630(10강, 110+) · 20.48% DR 포함 Top 290(8~9강, 110+) · 21.2408% DR 포함 Top 100(1~7강, 110+) ×4 · 50% [27.1] 제비가 물어다준 박씨(2개 모아 [박씨 2개] 흥부의 대박 교환 · ~27.02.04 점검 전).",
     },
     {
-      id: "spt1400",
+      id: "heung2701_1",
+      kind: "heung2701",
+      count: 1,
+      isNew: true,
+      name: "[박씨 2개 = 대박] 2027 새해맞이 흥부네 하우스",
+      short: "2027 흥부네 하우스 (단품)",
+      line: "1개입 · 선수팩 50% + 박씨 50% (2개 모아 흥부의 대박 교환)",
+      fc: 1900,
+      tags: ["박씨 2개 교환", "단품", "신년"],
+      limit: "구매 제한 없음 · 27.01.01 00:00 ~ 01.28 08:00",
+      refAvg: 2.27,
+      note: "한 번에 0.41% DR, 26KB Top 85(11강) · 0.82% 26UP, UC Top 260(11강, 118+) · 1.7191% SPT 포함 Top 900(11강, 110+) · 5.3301% DR 포함 Top 630(10강, 110+) · 20.48% DR 포함 Top 290(8~9강, 110+) · 21.2408% DR 포함 Top 100(1~7강, 110+) ×4 · 50% [27.1] 제비가 물어다준 박씨(2개 모아 [박씨 2개] 흥부의 대박 교환 · ~27.02.04 점검 전). X 3 묶음은 10만원당 BP 효율이 더 높음.",
+    },
+    {
+      id: "uc1000_2701",
       kind: "pool",
-      pool: "spt1400",
-      isNew: false,
-      name: "SPT 포함 Top Price 1400 (5~10강, 106+)",
-      short: "SPT 포함 Top Price 1400",
-      line: "5~10강 · TOP 1400 · 1강 OVR 106+ · 13클래스",
-      fc: 990,
-      tags: ["5~10강", "TOP 1400", "106+", "기존"],
-      limit: "기존 · 계정당 1회 · 11.26 08:00 ~ 12.30 23:59",
-      refAvg: 0.3833,
-      note: "SPT, WG, 26FSL, TK, 26HEROES, FAC, WS, CH, PTG, 25UCL, NO.7, 25DP, DCB 13개 클래스 · 1강 OVR 106+ · 5~10강 기준가 순위 상위 1400명(피온랩 집계 1,450행 · 행마다 강화 등급) + 쓸돌 코인 ×2(가치 미산정).",
+      pool: "i26014",
+      isNew: true,
+      name: "UC 포함 Top Price 1000 (5~10강, 106+)",
+      short: "UC 포함 Top Price 1000",
+      line: "5~10강 · TOP 1,000 · 1강 OVR 106+ · 14클래스",
+      fc: 1250,
+      tags: ["5~10강", "TOP 1000", "106+"],
+      limit: "구매 제한 없음 · 27.01.01 00:00 ~ 01.28 08:00",
+      refAvg: 1.46,
+      note: "UC, WS, WG, PTG, 25UCL, 26FSL, CH, NO.7, TK, SPT, DCB, FAC, 26HEROES, 25DP 14개 클래스 · 1강 OVR 106+ · 5~10강 기준가 순위 상위 1,000명(피온랩 집계 1,000행 · 행마다 강화 등급).",
+    },
+    {
+      id: "luckbag2701",
+      kind: "luckbag",
+      isNew: true,
+      name: "2027 신년 복주머니",
+      short: "2027 신년 복주머니",
+      line: "복주머니 1개 (1개=행운의 BP 카드 2.5억~5억 · 모아서 5/10/20/30개 교환)",
+      fc: 4900,
+      tags: ["복주머니", "모아 교환", "신년"],
+      limit: "구매 제한 없음 · 27.01.01 00:00 ~ 01.28 08:00 · 교환 ~27.02.04 점검 전",
+      refAvg: 2.7,
+      note: "2027 신년 복주머니 1개 100%. 2월 4일 점검 전까지 PC·모바일 게임 상점의 상품 잠금상자에서 교환: 1개→행운의 BP 카드(2.5억~5억), 5개→볼록한 복주머니, 10개→두둑한 복주머니, 20개→빵빵한 복주머니, 30개→[동일확률] 초대왕 복주머니. 모아 교환 시뮬은 상단 '🧧 복주머니 교환' 탭에서.",
+    },
+    {
+      id: "icon138",
+      kind: "pool",
+      pool: "i26009",
+      isNew: true,
+      name: "[26/12/31 기준] ICON TM 포함 11강 선수팩 (최종 OVR 138+)",
+      short: "ICON TM 포함 11강 138+ 선수팩",
+      line: "11강 확정 · 최종 OVR 138+ · 665명 · ICON TM 포함 24클래스",
+      fc: 14900,
+      tags: ["11강 확정", "OVR 138+", "665명", "D-7"],
+      limit: "FCO·FCOM·WEB 각 2회 (총 6회) · 27.01.01 00:00 ~ 01.07 08:00",
+      refAvg: 21.1,
+      note: "[26/12/31 기준] 최종 OVR 138+ 선수 665명 11강 확정 확률표(ICON TM 129명 포함 24클래스 · 확률은 순위 구간별 공시값). 판매 2027.01.01(금) 00:00 ~ 01.07(목) 08:00 (D-7) · 총 6회(FCO·FCOM·WEB 각 2회).",
     },
   ];
 
@@ -228,6 +156,16 @@
   function ovrAt(ovr1, lv) {
     if (!ovr1 || !OVR_TABLE[lv]) return ovr1 || 0;
     return ovr1 + OVR_TABLE[lv] - OVR_TABLE[1];
+  }
+
+  /* BP 금액(억 단위) → 표시 문자열 ("11.3억 BP" / "3,750만 BP") */
+  function fmtBpAmount(eok) {
+    if (eok >= 1) {
+      const v = Math.round(eok * 100) / 100;
+      return v.toLocaleString("ko-KR") + "억 BP";
+    }
+    const man = Math.round(eok * 10000);
+    return man.toLocaleString("ko-KR") + "만 BP";
   }
 
   function createEngine(DATA) {
@@ -293,8 +231,8 @@
         rankMax: pool.items.length,
         value: it.price,
         feeable: true,
-        pool: key,
         bonus: false,
+        pool: key,
       };
     }
 
@@ -308,10 +246,68 @@
       return rows[rows.length - 1];
     }
 
-    function drawBpCard900(rnd) {
-      const rows = DATA.misc.bpCard900.values; // [[1500(만),0.15],[1200,0.30],[900,0.55]]
-      const hit = drawWeighted(rows.map(function (v) { return { p: v[1], man: v[0] }; }), rnd);
-      return hit.man; // 만 BP
+    /* 행운의 BP 카드 금액 분포(공시 원문) — ①3000만~5000만 ②2.5억~5억 ③15억~30억 ④35억~70억 */
+    function drawBpRange(rangeKey, rnd) {
+      const spec = DATA.misc.bpRanges && DATA.misc.bpRanges[rangeKey];
+      if (!spec) throw new Error("unknown bpRange: " + rangeKey);
+      const total = spec.rows.reduce(function (s, r) { return s + r[1]; }, 0);
+      let r = (rnd || Math.random)() * total;
+      for (let i = 0; i < spec.rows.length; i++) {
+        r -= spec.rows[i][1];
+        if (r <= 0) return spec.rows[i][0]; // 억 단위
+      }
+      return spec.rows[spec.rows.length - 1][0];
+    }
+
+    function makeBpCard(name, amountEok) {
+      return {
+        kind: "bp",
+        name: name,
+        amountText: fmtBpAmount(amountEok),
+        value: amountEok,
+        feeable: false,
+        bonus: false,
+      };
+    }
+
+    function makeSeedCard() {
+      return { kind: "seed", name: "제비가 물어다준 박씨", amountText: "×1", value: 0, feeable: false, bonus: false, seedCount: 1 };
+    }
+
+    /* 상자 구성 행 하나를 결과 카드로 푼다 */
+    function resolveRow(hit, rnd, out) {
+      const k = hit.kind;
+      if (k === "pool") {
+        const cnt = hit.count || 1;
+        for (let i = 0; i < cnt; i++) out.push(drawFromPool(hit.pool, rnd));
+      } else if (k === "bp") {
+        out.push(makeBpCard("BP 카드", hit.amount));
+      } else if (k === "bpRange") {
+        const v = drawBpRange(hit.range, rnd);
+        const label = (DATA.misc.bpRanges[hit.range] || {}).label || "행운의 BP 카드";
+        out.push(makeBpCard(label, v));
+      } else if (k === "bpRange30") {
+        let sum = 0;
+        for (let i = 0; i < 30; i++) sum += drawBpRange(hit.range, rnd);
+        sum = Math.round(sum * 100) / 100;
+        out.push(makeBpCard("행운의 BP 카드 (3000만~5000만) ×30", sum));
+      } else if (k === "jackpot") {
+        const jp = DATA.misc.luckbox.jackpot;
+        const h2 = drawWeighted(jp.rows, rnd);
+        resolveRow(h2, rnd, out);
+      } else if (k === "multi") {
+        (hit.parts || []).forEach(function (part) {
+          const cnt = part.count || 1;
+          for (let i = 0; i < cnt; i++) out.push(drawFromPool(part.pool, rnd));
+        });
+      } else if (k === "seed") {
+        out.push(makeSeedCard());
+      }
+    }
+
+    function drawSpecRows(rows, rnd, out) {
+      const hit = drawWeighted(rows, rnd);
+      resolveRow(hit, rnd, out);
     }
 
     /* 한 번의 '까기' 결과(카드 배열)를 만든다 */
@@ -324,106 +320,28 @@
 
       if (pack.kind === "pool") {
         out.push(drawFromPool(pack.pool, rnd));
-      } else if (pack.kind === "banban") {
+      } else if (pack.kind === "fortune" || pack.kind === "fcofortune") {
+        /* 2027 신년 운세 패키지: [선수운] + [재물운] 두 상자 모두 지급 (+ FCO 전용은 [11강 20%] 금고 추가) */
+        DATA.misc.fortune.boxes.forEach(function (box) {
+          drawSpecRows(box.rows, rnd, out);
+        });
+        if (pack.kind === "fcofortune") drawSpecRows(DATA.misc.vault.rows, rnd, out);
+      } else if (pack.kind === "vault") {
+        drawSpecRows(DATA.misc.vault.rows, rnd, out);
+      } else if (pack.kind === "luckbox") {
+        drawSpecRows(DATA.misc.luckbox.rows, rnd, out);
+      } else if (pack.kind === "heung2701") {
         const n = pack.count || 1;
-        for (let i = 0; i < n; i++) {
-          const hit = drawWeighted(DATA.misc.banban.values.map(function (v) { return { p: v[1], bp: v[0] }; }), rnd);
-          out.push({
-            kind: "bp",
-            name: "행운의 반반 BP 카드",
-            amountText: hit.bp >= 1 ? hit.bp + "억 BP" : Math.round(hit.bp * 10000).toLocaleString() + "만 BP",
-            value: hit.bp,
-            feeable: false,
-            bonus: false,
-          });
-          const mini = drawFromPool("mini", rnd);
-          mini.bonus = true;
-          mini.fromLabel = "[미니 보너스] PTG, 25UCL, 26PL Top Price 1406 (11강)";
-          out.push(mini);
-        }
-      } else if (pack.kind === "sugar") {
-        const n = pack.count || 1;
-        const rows = DATA.misc.sugar.rows;
-        let units = 0;
-        const parts = [];
-        for (let i = 0; i < n; i++) {
-          const hit = drawWeighted(rows, rnd);
-          units += hit.units;
-          parts.push(hit.units);
-        }
-        units = Math.round(units * 10) / 10;
-        const value = units * pack.unitValue;
+        for (let d = 0; d < n; d++) drawSpecRows(DATA.misc.heung2701.rows, rnd, out);
+      } else if (pack.kind === "luckbag") {
         out.push({
-          kind: "sugar",
-          name: "눈꽃 설탕",
-          units: units,
-          parts: parts,
-          value: value,
+          kind: "luckbag",
+          name: "2027 신년 복주머니",
+          amountText: "×1개",
+          value: DATA.misc.luckbag.unitValue,
           feeable: false,
           bonus: false,
         });
-      } else if (pack.kind === "box11") {
-        const row = drawWeighted(DATA.misc.box11.rows, rnd);
-        if (row.kind === "drkbBox") {
-          const pl = drawFromPool("drkb50", rnd);
-          out.push(pl);
-          out.push({ kind: "bp", name: "BP 카드", amountText: "3억 BP", value: 3, feeable: false, bonus: false });
-        } else if (row.kind === "pool") {
-          out.push(drawFromPool(row.pool, rnd));
-        } else if (row.kind === "bp55") {
-          let man = 0;
-          for (let i = 0; i < 55; i++) man += drawBpCard900(rnd);
-          out.push({
-            kind: "bp",
-            name: "행운의 BP 카드 ×55",
-            amountText: Math.round(man / 100) / 100 >= 1 ? (Math.round(man / 100) / 100) + "억 BP" : man.toLocaleString() + "만 BP",
-            value: man / 10000, // 만 → 억
-            feeable: false,
-            bonus: false,
-          });
-        }
-        for (let i = 0; i < 3; i++) {
-          const b = drawFromPool("all26kb", rnd);
-          b.bonus = true;
-          b.fromLabel = "[동일확률] 26KB Top Price ALL (1~7강)";
-          out.push(b);
-        }
-      } else if (pack.kind === "edition" || pack.kind === "star3") {
-        /* v9: 확정 에디션 · 3스타 선수팩 맛집 찾기 — 메인 상자 1회 + 확정 보너스(DR Top ALL ×3 · 26KB Top ALL ×3) */
-        const spec = DATA.misc[pack.kind];
-        const hit = drawWeighted(spec.rows, rnd);
-        if (hit.kind === "pool") {
-          out.push(drawFromPool(hit.pool, rnd));
-        } else if (hit.kind === "kb11bp") {
-          out.push(drawFromPool(hit.pool, rnd));
-          out.push({ kind: "bp", name: "BP 카드", amountText: "10억 BP", value: 10, feeable: false, bonus: false });
-        } else if (hit.kind === "bp") {
-          out.push({ kind: "bp", name: "BP 카드", amountText: hit.amount + "억 BP", value: hit.amount, feeable: false, bonus: false });
-        }
-        (spec.bonus || []).forEach(function (b) {
-          for (let i = 0; i < b.count; i++) {
-            const bc = drawFromPool(b.pool, rnd);
-            bc.bonus = true;
-            bc.fromLabel = String(b.label).replace(/\s*×\d+$/, "");
-            out.push(bc);
-          }
-        });
-      } else if (pack.kind === "dblbox") {
-        /* v9: 더블 선수팩 상자 — 확정 2종 (UC 포함 Top 1000 + DR·26KB Top 165) */
-        DATA.misc.dblbox.pools.forEach(function (k) { out.push(drawFromPool(k, rnd)); });
-      } else if (pack.kind === "heung") {
-        /* v9: 흥부네 DR 하우스 — 선수팩 40% + 박씨 60% (count 1 / 3회 독립 추첨) */
-        const spec = DATA.misc.heung;
-        const n = pack.count || 1;
-        for (let d = 0; d < n; d++) {
-          const hit = drawWeighted(spec.rows, rnd);
-          if (hit.kind === "pool") {
-            const cnt = hit.count || 1;
-            for (let i = 0; i < cnt; i++) out.push(drawFromPool(hit.pool, rnd));
-          } else if (hit.kind === "seed") {
-            out.push({ kind: "seed", name: "제비가 물어다준 박씨", amountText: "×1", value: 0, feeable: false, bonus: false, seedCount: 1 });
-          }
-        }
       }
 
       for (let i = 0; i < out.length; i++) {
@@ -435,82 +353,95 @@
       return out;
     }
 
+    /* 구성 행 기대값(수수료 전 / 수수료 대상 선수 비중) */
+    function rowsEV(rows) {
+      let gross = 0, player = 0;
+      (rows || []).forEach(function (r) {
+        const w = r.p / 100;
+        if (r.kind === "pool") {
+          const e = getPool(r.pool).ev * (r.count || 1);
+          gross += w * e; player += w * e;
+        } else if (r.kind === "bp") {
+          gross += w * r.amount;
+        } else if (r.kind === "bpRange") {
+          gross += w * DATA.misc.bpRanges[r.range].ev;
+        } else if (r.kind === "bpRange30") {
+          gross += w * 30 * DATA.misc.bpRanges[r.range].ev;
+        } else if (r.kind === "jackpot") {
+          const e = rowsEV(DATA.misc.luckbox.jackpot.rows);
+          gross += w * e.gross; player += w * e.player;
+        } else if (r.kind === "multi") {
+          (r.parts || []).forEach(function (part) {
+            const e = getPool(part.pool).ev * (part.count || 1);
+            gross += w * e; player += w * e;
+          });
+        }
+        /* seed: 교환 재화 — 가치 미산정(0) */
+      });
+      return { gross: gross, player: player };
+    }
+
     /* 패키지 기대값 (수수료 전 / 수수료 대상 선수 비중) */
     function packExpectation(packOrId) {
       const pack = typeof packOrId === "string"
         ? PACK_DEFS.find(function (p) { return p.id === packOrId; })
         : packOrId;
-      const poolEv = function (k) { return getPool(k).ev; };
-      const ev = DATA.misc.expected || {};
       if (pack.kind === "pool") {
-        return { gross: poolEv(pack.pool), player: poolEv(pack.pool) };
+        const e = getPool(pack.pool).ev;
+        return { gross: e, player: e };
       }
-      if (pack.kind === "banban") {
-        const n = pack.count || 1;
-        const mini = poolEv("mini");
-        return { gross: n * (2.0 + mini), player: n * mini };
-      }
-      if (pack.kind === "sugar") {
-        // 기대 설탕 개수: 0.02%*200 + 0.30%*36 + 1.5%*12 + 38.9%*3 + 59.28%*1.5 = 2.3842개/단지
-        let units = 0;
-        DATA.misc.sugar.rows.forEach(function (r) { units += r.p / 100 * r.units; });
-        const n = pack.count || 1;
-        return { gross: units * n * pack.unitValue, player: 0 };
-      }
-      if (pack.kind === "box11") {
+      if (pack.kind === "fortune" || pack.kind === "fcofortune") {
         let gross = 0, player = 0;
-        DATA.misc.box11.rows.forEach(function (r) {
-          const w = r.p / 100;
-          if (r.kind === "drkbBox") {
-            const e = poolEv("drkb50");
-            gross += w * (e + 3); player += w * e;
-          } else if (r.kind === "pool") {
-            const e = poolEv(r.pool);
-            gross += w * e; player += w * e;
-          } else if (r.kind === "bp55") {
-            const cardEv = DATA.misc.bpCard900.ev; // 억
-            gross += w * 55 * cardEv;
-          }
+        DATA.misc.fortune.boxes.forEach(function (box) {
+          const e = rowsEV(box.rows); gross += e.gross; player += e.player;
         });
-        const sub = poolEv("all26kb");
-        gross += 3 * sub; player += 3 * sub;
+        if (pack.kind === "fcofortune") {
+          const e = rowsEV(DATA.misc.vault.rows); gross += e.gross; player += e.player;
+        }
         return { gross: gross, player: player };
       }
-      if (pack.kind === "edition" || pack.kind === "star3") {
-        const spec = DATA.misc[pack.kind];
-        let gross = 0, player = 0;
-        spec.rows.forEach(function (r) {
-          const w = r.p / 100;
-          if (r.kind === "pool") { const e = poolEv(r.pool); gross += w * e; player += w * e; }
-          else if (r.kind === "kb11bp") { const e = poolEv(r.pool); gross += w * (e + 10); player += w * e; }
-          else if (r.kind === "bp") { gross += w * r.amount; }
-        });
-        (spec.bonus || []).forEach(function (b) {
-          const e = poolEv(b.pool) * b.count;
-          gross += e; player += e;
-        });
-        return { gross: gross, player: player };
-      }
-      if (pack.kind === "dblbox") {
-        let gross = 0, player = 0;
-        DATA.misc.dblbox.pools.forEach(function (k) { const e = poolEv(k); gross += e; player += e; });
-        return { gross: gross, player: player };
-      }
-      if (pack.kind === "heung") {
-        let gross = 0, player = 0;
-        DATA.misc.heung.rows.forEach(function (r) {
-          if (r.kind !== "pool") return;
-          const w = r.p / 100 * (r.count || 1);
-          const e = poolEv(r.pool);
-          gross += w * e; player += w * e;
-        });
+      if (pack.kind === "vault") return rowsEV(DATA.misc.vault.rows);
+      if (pack.kind === "luckbox") return rowsEV(DATA.misc.luckbox.rows);
+      if (pack.kind === "heung2701") {
         const n = pack.count || 1;
-        return { gross: gross * n, player: player * n };
+        const e = rowsEV(DATA.misc.heung2701.rows);
+        return { gross: e.gross * n, player: e.player * n };
+      }
+      if (pack.kind === "luckbag") {
+        return { gross: DATA.misc.luckbag.unitValue, player: 0 };
       }
       return { gross: 0, player: 0 };
     }
 
-    /* 확률표 팝업용 행 만들기 */
+    /* 패키지가 참조하는 선수 풀 키 목록 (확률표 탭 구성용) */
+    function poolKeysOfPack(packOrId) {
+      const pack = typeof packOrId === "string"
+        ? PACK_DEFS.find(function (p) { return p.id === packOrId; })
+        : packOrId;
+      const keys = [];
+      function add(k) { if (k && keys.indexOf(k) < 0) keys.push(k); }
+      function scan(rows) {
+        (rows || []).forEach(function (r) {
+          if (r.pool) add(r.pool);
+          if (r.parts) r.parts.forEach(function (p) { add(p.pool); });
+        });
+      }
+      if (pack.kind === "pool") add(pack.pool);
+      else if (pack.kind === "fortune" || pack.kind === "fcofortune") {
+        DATA.misc.fortune.boxes.forEach(function (b) { scan(b.rows); });
+        if (pack.kind === "fcofortune") scan(DATA.misc.vault.rows);
+      } else if (pack.kind === "vault") scan(DATA.misc.vault.rows);
+      else if (pack.kind === "luckbox") { scan(DATA.misc.luckbox.rows); scan(DATA.misc.luckbox.jackpot.rows); }
+      else if (pack.kind === "heung2701") scan(DATA.misc.heung2701.rows);
+      else if (pack.kind === "luckbag") (DATA.misc.luckbag.tiers || []).forEach(function (t) { scan(t.rows); });
+      return keys;
+    }
+
+    function rowToProbLine(r, extraDesc) {
+      return { chance: r.label || (r.p + "%"), name: r.desc || r.pool || "", desc: extraDesc || "넥슨 공시 확률 원문 기준" };
+    }
+
+    /* 확률표 팝업용 행 만들기 — 모든 패키지 공통 형식 [{chance, name, desc} | {head}] */
     function probRows(packOrId) {
       const pack = typeof packOrId === "string"
         ? PACK_DEFS.find(function (p) { return p.id === packOrId; })
@@ -523,47 +454,36 @@
           rows.push({
             chance: b.cnt === 1 ? b.label : "각 " + b.label,
             name: b.from === b.to ? b.from + "위" : b.from + "~" + b.to + "위",
-            desc: (b.from === b.to ? "" : "") + "상위 예: " + b.top + " " + fmtPrice(b.topPrice) + (b.cnt > 1 ? " · " + b.cnt + "명" : ""),
+            desc: "상위 예: " + b.top + " " + fmtPrice(b.topPrice) + (b.cnt > 1 ? " · " + b.cnt + "명" : ""),
           });
         });
-      } else if (pack.kind === "banban") {
-        rows.push({ chance: "50%", name: "3억 BP", desc: "행운의 반반 BP 카드 — 수수료 없음" });
-        rows.push({ chance: "50%", name: "1억 BP", desc: "행운의 반반 BP 카드 — 수수료 없음" });
-        const mini = getPool("mini");
-        mini.bands.forEach(function (b) {
-          rows.push({
-            chance: "각 " + b.label,
-            name: "미니 보너스 " + b.from + "~" + b.to + "위",
-            desc: "PTG, 25UCL, 26PL Top Price 1406 (11강) · 상위 예: " + b.top + " " + fmtPrice(b.topPrice),
-          });
+      } else if (pack.kind === "fortune" || pack.kind === "fcofortune") {
+        DATA.misc.fortune.boxes.forEach(function (box) {
+          rows.push({ head: box.name });
+          box.rows.forEach(function (r) { rows.push(rowToProbLine(r)); });
         });
-      } else if (pack.kind === "sugar") {
-        DATA.misc.sugar.rows.slice().reverse().forEach(function (r) {
-          rows.push({
-            chance: r.label,
-            name: "눈꽃 설탕 ×" + r.units,
-            desc: "단지 1개 기준 · 1개당 환산 참고가 " + Math.round(pack.unitValue * 10000).toLocaleString("ko-KR") + "만 BP",
-          });
+        if (pack.kind === "fcofortune") {
+          rows.push({ head: "[11강 20%] 2027 신년 금고" });
+          DATA.misc.vault.rows.forEach(function (r) { rows.push(rowToProbLine(r)); });
+        }
+      } else if (pack.kind === "vault") {
+        DATA.misc.vault.rows.forEach(function (r) { rows.push(rowToProbLine(r)); });
+        rows.push({ chance: "확률 상세", name: "행운의 BP 카드 (3000만~5000만) ×30", desc: "5000만 BP 15% · 4000만 BP 45% · 3000만 BP 40% (1장당 평균 3,750만 BP) ×30장" });
+      } else if (pack.kind === "luckbox") {
+        DATA.misc.luckbox.rows.forEach(function (r) { rows.push(rowToProbLine(r)); });
+        rows.push({ head: "[운수대통] 당첨 상자 안 구성 (10%로 당첨)" });
+        DATA.misc.luckbox.jackpot.rows.forEach(function (r) { rows.push(rowToProbLine(r)); });
+      } else if (pack.kind === "heung2701") {
+        DATA.misc.heung2701.rows.forEach(function (r) {
+          rows.push({ chance: r.label, name: r.desc, desc: r.kind === "seed" ? "박씨 1개 → BP 카드 8300만 · 2개 → [박씨 2개] 흥부의 대박 교환 (가치 미산정)" : "넥슨 공시 확률 원문 기준" });
         });
-      } else if (pack.kind === "box11") {
-        DATA.misc.box11.rows.forEach(function (r) {
-          rows.push({ chance: r.label, name: r.desc, desc: r.kind === "bp55" ? "행운의 BP 카드 900만(55%)·1200만(30%)·1500만(15%) ×55장" : "수수료 30% 차감 기준 기대값 참고" });
+        rows.push({ head: "[박씨 2개] 흥부의 대박 교환 구성" });
+        (DATA.misc.heung2701.exchange[1].rows || []).forEach(function (r) { rows.push({ chance: r.label, name: r.desc, desc: "박씨 2개 소모 · 넥슨 공시 확률 원문 기준" }); });
+      } else if (pack.kind === "luckbag") {
+        rows.push({ chance: "100%", name: "2027 신년 복주머니 ×1", desc: "교환 재화 — 2월 4일 점검 전까지 게임 상점 상품 잠금상자에서 교환" });
+        (DATA.misc.luckbag.tiers || []).forEach(function (t) {
+          rows.push({ chance: t.need + "개", name: t.name, desc: "모아 교환 보상 · 평균 " + t.avgNet + "억 BP (수수료 30% 차감 기준) · 🧧 복주머니 교환 탭에서 시뮬" });
         });
-        rows.push({ chance: "확정", name: "[동일확률] 26KB Top Price ALL (1~7강) ×3", desc: "보너스 선수팩 3개 · 350명 균등확률(각 0.29%)" });
-      } else if (pack.kind === "edition" || pack.kind === "star3") {
-        const spec = DATA.misc[pack.kind];
-        spec.rows.forEach(function (r) { rows.push({ chance: r.label, name: r.desc, desc: "넥슨 공시 확률 원문 기준" }); });
-        (spec.bonus || []).forEach(function (b) { rows.push({ chance: "확정", name: b.label, desc: "보너스 선수팩 " + b.count + "개" }); });
-        rows.push({ chance: "확정", name: "쓸돌 코인 ×" + spec.coins, desc: "가치 미산정 (블랙페스타 이벤트 코인)" });
-      } else if (pack.kind === "dblbox") {
-        rows.push({ chance: "확정 100%", name: "UC 포함 Top Price 1000 (10~11강, 115+)", desc: "1,000명 중 1명 · 공시 확률 원문 기준" });
-        rows.push({ chance: "확정 100%", name: "DR, 26KB Top Price 165 (8~9강)", desc: "165명 중 1명 · 공시 확률 원문 기준" });
-        rows.push({ chance: "확정", name: "쓸돌 코인 ×16", desc: "가치 미산정" });
-      } else if (pack.kind === "heung") {
-        DATA.misc.heung.rows.forEach(function (r) {
-          rows.push({ chance: r.label, name: r.desc, desc: r.kind === "seed" ? "가치 미산정 · 2개 모아 [박씨 2개] 흥부의 대박 교환" : "넥슨 공시 확률 원문 기준" });
-        });
-        rows.push({ chance: "확정", name: "쓸돌 코인 ×" + (pack.count > 1 ? DATA.misc.heung.coinsTriple : DATA.misc.heung.coinsSingle), desc: "가치 미산정" });
       }
       return rows;
     }
@@ -576,15 +496,18 @@
       drawPack: drawPack,
       packExpectation: packExpectation,
       probRows: probRows,
+      poolKeysOfPack: poolKeysOfPack,
+      rowsEV: rowsEV,
       tierOf: tierOf,
       tierByKey: tierByKey,
       ovrAt: ovrAt,
+      fmtBpAmount: fmtBpAmount,
       OVR_TABLE: OVR_TABLE,
       TIER_DEFS: TIER_DEFS,
     };
   }
 
-  const api = { createEngine: createEngine, tierOf: tierOf, ovrAt: ovrAt, OVR_TABLE: OVR_TABLE, TIER_DEFS: TIER_DEFS, PACK_DEFS: PACK_DEFS };
+  const api = { createEngine: createEngine, tierOf: tierOf, ovrAt: ovrAt, fmtBpAmount: fmtBpAmount, OVR_TABLE: OVR_TABLE, TIER_DEFS: TIER_DEFS, PACK_DEFS: PACK_DEFS };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.FCPSEngine = api;
 })(typeof window !== "undefined" ? window : globalThis);
