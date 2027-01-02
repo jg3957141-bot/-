@@ -240,40 +240,46 @@ button:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
 .icon-btn .mute-x { display: none; }
 .icon-btn.muted .mute-x { display: block; }
 
+/* v4.5.1: 360px에서도 7자리 점수(9,999,999) + COMBO ×154가 한 줄에 여유 있게 들어가게 폭 배분 */
 .hud-sub {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   margin-top: 5px;
   height: 24px;
+  min-width: 0;
+  white-space: nowrap;
 }
-.hearts { display: flex; gap: 3px; align-items: center; }
-.heart { width: 21px; height: 20px; display: block; }
+.hearts { display: flex; gap: 3px; align-items: center; flex: none; }
+.heart { width: 19px; height: 18px; display: block; flex: none; }
 .heart path { stroke: #3a1016; stroke-width: 1.6; }
 .heart.on path { fill: #ff4b6e; }
 .heart.off path { fill: #2a3442; }
 .heart.on { filter: drop-shadow(0 0 4px rgba(255, 75, 110, 0.55)); }
-.score-box { margin-left: auto; display: flex; align-items: baseline; gap: 6px; font-variant-numeric: tabular-nums; }
-.score-box .lbl { font-family: var(--font-cond); font-size: 12px; letter-spacing: 0.08em; color: var(--ink-faint); font-weight: 700; }
+.score-box { margin-left: auto; display: flex; align-items: baseline; gap: 4px; flex: none; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.score-box .lbl { font-family: var(--font-cond); font-size: 10.5px; letter-spacing: 0.08em; color: var(--ink-faint); font-weight: 700; }
 .score-box b {
   font-family: var(--font-cond);
   font-weight: 800;
-  font-size: 23px;
+  font-size: 20px;
   line-height: 1;
   color: #fff;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
   text-shadow: 0 2px 0 #000, 0 0 12px rgba(54, 214, 255, 0.35);
 }
 .combo-tag {
   font-family: var(--font-cond);
   font-weight: 800;
-  font-size: 17px;
+  font-size: 14.5px;
   line-height: 1;
   color: var(--amber);
   text-shadow: 0 2px 0 #000;
   opacity: 0;
   transform: scale(0.8);
   transition: opacity 0.15s, transform 0.15s;
-  margin-right: 6px;
+  margin-right: 0;
+  flex: none;
   white-space: nowrap;
 }
 .combo-tag.show { opacity: 1; transform: scale(1); }
@@ -665,6 +671,8 @@ button:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
 .btn-stack { display: flex; flex-direction: column; gap: 9px; }
 
 /* --- 결과 --- */
+/* v4.5.1: 결과 카드 한글은 어절 단위로만 줄바꿈(한 글자 고아 줄바꿈 0) */
+#screenResult .panel { word-break: keep-all; overflow-wrap: normal; }
 .result-head { text-align: center; margin-bottom: 8px; }
 .result-kicker {
   display: inline-block;
@@ -677,6 +685,8 @@ button:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
   background: var(--red);
   color: #fff;
   margin-bottom: 4px;
+  max-width: 100%;
+  white-space: nowrap;
 }
 .result-kicker.win { background: var(--amber); color: #171005; }
 .result-kicker.endless { background: #6e4bd6; color: #fff; }
@@ -693,8 +703,10 @@ button:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
   margin: 5px 0 0;
   font-size: 13.5px;
   font-weight: 700;
+  line-height: 1.32;
   color: var(--ink-dim);
 }
+.result-stage .rs-line { display: block; }
 .result-score-wrap { text-align: center; margin: 10px 0 8px; }
 .result-score-label { font-family: var(--font-cond); font-weight: 700; font-size: 13px; letter-spacing: 0.14em; color: var(--ink-faint); }
 .result-score {
@@ -723,7 +735,8 @@ button:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
   animation: pop 0.5s ease-out both;
 }
 @keyframes pop { 0% { transform: scale(0.4); opacity: 0; } 70% { transform: scale(1.15); } 100% { transform: scale(1); opacity: 1; } }
-.best-line { margin-top: 3px; font-size: 11.5px; color: var(--ink-faint); font-weight: 600; }
+.best-line { margin-top: 3px; font-size: 11.5px; line-height: 1.4; color: var(--ink-faint); font-weight: 600; }
+.best-line .bl-row { display: block; }
 .stat-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -741,6 +754,8 @@ button:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
 .stat .v { display: block; font-family: var(--font-cond); font-weight: 800; font-size: 19px; line-height: 1.15; color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .stat .v small { font-family: var(--font-body); font-weight: 600; font-size: 11px; color: var(--ink-dim); }
 .stat.wide { grid-column: 1 / -1; }
+/* v4.5.1: 전체 폭 통계 줄은 말줄임(...) 대신 어절 단위 줄바꿈으로 전부 보이게 */
+.stat.wide .v { white-space: normal; overflow: visible; text-overflow: clip; word-break: keep-all; line-height: 1.22; }
 .hp-mini { margin-top: 3px; height: 6px; border-radius: 3px; background: #1a2533; overflow: hidden; }
 .hp-mini i { display: block; height: 100%; background: linear-gradient(90deg, #ff4b3e, #ffb020); border-radius: 3px; }
 .screen::-webkit-scrollbar { width: 0; height: 0; }
@@ -952,6 +967,18 @@ button:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
 #screenResult.event .result-stage { color: #ffe0a6; }
 #screenResult.event .result-score-wrap { text-shadow: 0 0 22px rgba(255, 190, 60, 0.4); }
 
+/* v4.5.1: 좁은 폭(≤379px, 360px 포함) HUD — 7자리 점수 + COMBO ×154까지 우측 잘림 0 */
+@media (max-width: 379px) {
+  .hud-sub { gap: 6px; }
+  .hearts { gap: 2px; }
+  .heart { width: 18px; height: 17px; }
+  .combo-tag { font-size: 13.5px; }
+  .score-box { gap: 3px; }
+  .score-box .lbl { font-size: 10px; letter-spacing: 0.05em; }
+  .score-box b { font-size: 19px; }
+  .result-kicker { font-size: 12px; letter-spacing: 0.08em; padding: 3px 8px 2px; }
+}
+
 /* 짧은 화면(360×680) 대비 압축 */
 @media (max-height: 700px) {
   .title-main { font-size: 42px; }
@@ -1076,7 +1103,7 @@ button:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
       <span class="ev-ico" aria-hidden="true">🧧</span>
       <span class="ev-body">
         <span class="ev-title">새해 이벤트 · 복주머니 황금 드럼통</span>
-        <span class="ev-sub">정미년 복배럴 대감 · 점수·아이템 잔치</span>
+        <span class="ev-sub">정미년 복배럴 대감 · ~2/15까지</span>
       </span>
       <span class="ev-go" aria-hidden="true">입장 ▶</span>
     </button>
@@ -9357,13 +9384,23 @@ function drawStageMob(ctx, m, t) {
  *     ( +500 ~ +3,000 × 배수 ) · W/L/S/M/B/H 아이템 잔치 · 새해 복 피버 게이지
  *   · 실제 경품·기프티콘 문구 없음 (게임 내 점수·연출만)
  *   · 기록은 별도 개별 키(bb_event2027_best_score / _best_pouches / _clears)로 분리
+ *   · v4.5.1 운영 기간: 2027-02-15 23:59:59 KST까지 (이후 입장 버튼 숨김·진입 차단, 저장 기록은 보존)
  * ===================================================================== */
+const EVENT_END_AT = Date.parse('2027-02-15T23:59:59+09:00');
+const EVENT_PERIOD = '~2/15';
+function evIsActive(now) {
+  const t = now == null ? Date.now() : now;
+  return t <= EVENT_END_AT;
+}
 const EVENT = {
   id: 'event2027',
   name: '복주머니 황금 드럼통',
   bossName: '정미년 복배럴 대감',
   stageTitle: '정미년 복주머니 축제',
   greeting: '2027 정미년 복 많이 받으세요!',
+  period: EVENT_PERIOD,
+  periodFull: EVENT_PERIOD + '까지',
+  endAt: EVENT_END_AT,
   hp: 22000,
   waveTime: 11,
   clearBonus: 8000,
@@ -9430,7 +9467,19 @@ function clearEventEntities() {
   G.evFwT = 0;
 }
 
+// v4.5.1: 운영 기간이 끝나면 타이틀 이벤트 입장 버튼을 숨긴다(기록 bb_event2027_* 는 그대로 둔다)
+function evSyncEntryUI() {
+  if (!ui || !ui.btnEvent) return false;
+  const on = evIsActive();
+  if (ui.btnEvent.hidden === on) ui.btnEvent.hidden = !on;
+  ui.btnEvent.setAttribute('aria-hidden', on ? 'false' : 'true');
+  const sub = ui.btnEvent.querySelector('.ev-sub');
+  if (sub) sub.textContent = EVENT.bossName + ' · ' + EVENT.periodFull;
+  return on;
+}
+
 function startEventRun(craftId) {
+  if (!evIsActive()) { showTitle(); return false; }
   G.craftId = CRAFT_IDS.indexOf(craftId) >= 0 ? craftId : rec.craft;
   syncBombUI();
   G.player = makePlayer(G.craftId);
@@ -9449,6 +9498,7 @@ function startEventRun(craftId) {
   clearEventEntities();
   G.state = 'play';
   loadEventStage();
+  return true;
 }
 
 function loadEventStage() {
@@ -9877,16 +9927,16 @@ function evOnResult(reason) {
   ui.screenPause.hidden = true;
   if (ui.feverBox) ui.feverBox.hidden = true;
   const win = reason === 'eventclear';
-  ui.resKicker.textContent = win ? '2027 새해 이벤트' : '새해 이벤트';
+  ui.resKicker.textContent = (win ? '2027 새해 이벤트' : '새해 이벤트') + ' · ' + EVENT.period;
   ui.resKicker.className = 'result-kicker' + (win ? ' win' : '');
   ui.resTitle.textContent = win ? '복 많이 받으세요!' : '복 드럼통에 밀렸다!';
-  ui.resStage.textContent = win
-    ? ('정미년 복배럴 대감 격파 · ' + EVENT.greeting)
-    : ('도달 · ' + (G.boss ? G.boss.name : EVENT.stageTitle));
+  ui.resStage.innerHTML = win
+    ? '<span class="rs-line">정미년 복배럴 대감 격파</span> <span class="rs-line">' + EVENT.greeting + '</span>'
+    : '<span class="rs-line">도달 · ' + (G.boss ? G.boss.name : EVENT.stageTitle) + '</span>';
   ui.resScore.textContent = fmt(G.score);
   let bestHtml = '';
   if (G.isNewBest) bestHtml += '<span class="best-badge">★ NEW BEST!</span>';
-  bestHtml += '<div class="best-line">이벤트 최고 점수 ' + fmt(evRec.bestScore) + ' · 최다 복주머니 ' + fmt(evRec.bestPouches) + '개 · 클리어 ' + fmt(evRec.clears) + '회</div>';
+  bestHtml += '<div class="best-line"><span class="bl-row">이벤트 최고 점수 ' + fmt(evRec.bestScore) + '</span> <span class="bl-row">최다 복주머니 ' + fmt(evRec.bestPouches) + '개 · 클리어 ' + fmt(evRec.clears) + '회</span></div>';
   ui.resBestWrap.innerHTML = bestHtml;
 
   const hr = Math.floor(G.runTime / 60), hs = Math.floor(G.runTime % 60);
@@ -9895,7 +9945,7 @@ function evOnResult(reason) {
   ui.resStats.innerHTML =
     '<div class="stat wide"><span class="k">터뜨린 복주머니</span><span class="v">🧧 ' + fmt(G.pouchesPopped) + '개 <small>최다 ' + fmt(evRec.bestPouches) + '개</small></span></div>' +
     (win
-      ? '<div class="stat wide"><span class="k">결과</span><span class="v">황금 드럼통 격파! <small>' + EVENT.greeting + '</small></span></div>'
+      ? '<div class="stat wide"><span class="k">결과</span><span class="v">황금 드럼통 격파!</span></div>'
       : '<div class="stat wide"><span class="k">보스 잔여 HP · ' + EVENT.bossName + '</span><span class="v">' + (bossRemain == null ? '—' : bossRemain + '%') + '</span><div class="hp-mini"><i style="width:' + (bossRemain == null ? 0 : bossRemain) + '%"></i></div></div>') +
     '<div class="stat"><span class="k">최대 콤보</span><span class="v">×' + G.maxCombo + '</span></div>' +
     '<div class="stat"><span class="k">플레이 시간</span><span class="v">' + timeStr + '</span></div>' +
@@ -13969,6 +14019,7 @@ function showTitle() {
   updateTitleRecords();
   syncCraftCards();
   syncSoundUI();
+  evSyncEntryUI();
   titleScene.barrels = [];
   titleScene.bullets = [];
   bgInit('title');
@@ -13981,7 +14032,9 @@ function startFromTitle() {
 }
 
 // v4.5 새해 이벤트 — 타이틀에서 고른 기체 그대로 이벤트 스테이지 출격 (인트로 없음)
+// v4.5.1: 운영 기간(~2/15 23:59:59 KST)이 지나면 입장 차단
 function startEventFromTitle() {
+  if (!evIsActive()) { evSyncEntryUI(); return; }
   audioUnlock();
   SFX.click();
   setPlayUI();
@@ -15861,6 +15914,7 @@ function setupInput() {
   ui.btnRestartPause.addEventListener('click', () => {
     ui.screenPause.hidden = true;
     audioUnlock(); SFX.click();
+    if (G.event && !evIsActive()) { showTitle(); return; }
     setPlayUI();
     if (G.event) startEventRun(G.craftId); else startRun(G.craftId);
   });
@@ -15895,6 +15949,7 @@ function setupInput() {
       setPlayUI();
       startRun(G.craftId);
     } else if (act === 'eventrestart') {
+      if (!evIsActive()) { showTitle(); return; }
       setPlayUI();
       startEventRun(G.craftId);
     } else if (act === 'title') {
@@ -15970,6 +16025,7 @@ function snapshot() {
     evFireworks: G.fireworks.length, evBestScore: evRec.bestScore, evBestPouches: evRec.bestPouches, evClears: evRec.clears,
     evMarks: Object.keys(G.evMarks || {}), evFeverHot: !!(ui.feverBox && !ui.feverBox.hidden && ui.feverBox.classList.contains('hot')),
     evFeverVisible: !!(ui.feverBox && !ui.feverBox.hidden), evFeverTxt: ui.feverTxt ? ui.feverTxt.textContent : '',
+    evActive: evIsActive(), evEndAt: EVENT_END_AT, evEntryHidden: !!(ui.btnEvent && ui.btnEvent.hidden),
     resultReason: G.resultReason, endedStage: G.endedStage, isNewBest: G.isNewBest,
     runTime: +G.runTime.toFixed(2), god: !!G.god,
     nuke: G.nuke ? { t: +G.nuke.t.toFixed(2), x: Math.round(G.nuke.x), y: Math.round(G.nuke.y), phase: G.nuke.t < NUKE.dropT ? 'drop' : (G.nuke.hit ? 'cloud' : 'drop'), hit: G.nuke.hit, dmg: G.nuke.dmg, cleared: G.nuke.cleared || null } : null,
@@ -16032,7 +16088,7 @@ window.__BB__ = {
     useBomb,
     nuke() { return useBomb(); },
     // v4.5 새해 이벤트 테스트 후크
-    startEvent(craft) { setPlayUI(); startEventRun(craft || rec.craft); },
+    startEvent(craft) { if (!evIsActive()) { evSyncEntryUI(); return false; } setPlayUI(); startEventRun(craft || rec.craft); return true; },
     evBurst(n, x, y, sp) { evPouchBurst(n || 6, x != null ? x : LW / 2, y != null ? y : 180, sp != null ? sp : 120); },
     evSetFever(v) { G.fever = Math.max(0, Math.min(EVENT.fever.max, v == null ? EVENT.fever.max : v)); if (G.fever >= EVENT.fever.max) evFeverStart(); },
     evFeverStart() { evFeverStart(); },
@@ -16086,6 +16142,7 @@ window.__BB__ = {
         nuke: NUKE, intro: INTRO, maxStage: MAX_STAGE, bombs: BOMBS, mobThemes,
         event: {
           id: EVENT.id, name: EVENT.name, boss: EVENT.bossName, stageTitle: EVENT.stageTitle, greeting: EVENT.greeting,
+          period: EVENT.period, periodFull: EVENT.periodFull, endAt: EVENT.endAt, active: evIsActive(),
           hp: EVENT.hp, waveTime: EVENT.waveTime, clearBonus: EVENT.clearBonus, clearT: EVENT.clearT, marks: EVENT.marks,
           pouchPts: EVENT.pouchPts, fever: EVENT.fever, itemWeights: EVENT_ITEM_WEIGHTS, keys: EVENT.keys,
           mobs: { nut: mobName(13, 'nut'), can: mobName(13, 'can'), prop: mobName(13, 'prop'), jetpack: mobName(13, 'jetpack'), rivet: mobName(13, 'rivet') },
@@ -16106,6 +16163,7 @@ function boot() {
   syncCraftCards();
   updateTitleRecords();
   resize();
+  evSyncEntryUI();
   window.addEventListener('resize', resize);
   window.addEventListener('orientationchange', () => setTimeout(resize, 120));
   if (window.ResizeObserver) {
@@ -16124,7 +16182,7 @@ boot();
 </script>
 
 <script>
-/* 배럴 버스터 단독 PWA — 전용 서비스 워커(barrel-buster-v45) 등록 */
+/* 배럴 버스터 단독 PWA — 전용 서비스 워커(barrel-buster-v451) 등록 */
 (function () {
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", function () {
