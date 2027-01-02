@@ -807,6 +807,151 @@ button:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
   .intro-hint { font-size: 10.5px; }
 }
 
+/* ============ v4.5 새해 이벤트 — 🧧 복주머니 황금 드럼통 ============ */
+/* HUD: 새해 복 피버 게이지 */
+.fever {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  height: 15px;
+}
+.fever-lbl {
+  flex: none;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 11px;
+  line-height: 1;
+  color: #ffe14a;
+  text-shadow: 0 1px 0 #000, 0 0 8px rgba(255, 170, 40, 0.5);
+  white-space: nowrap;
+}
+.fever-bar {
+  flex: 1;
+  min-width: 0;
+  height: 8px;
+  border-radius: 4px;
+  background: #2a1c10;
+  border: 1px solid #5a3a12;
+  overflow: hidden;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+.fever-bar i {
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #ff7a18, #ffd24a 60%, #fff6c0);
+  box-shadow: 0 0 8px rgba(255, 190, 60, 0.7);
+  transition: width 0.12s linear;
+}
+.fever-txt {
+  flex: none;
+  min-width: 36px;
+  text-align: right;
+  font-family: var(--font-cond);
+  font-weight: 800;
+  font-size: 12px;
+  line-height: 1;
+  color: #ffe9a8;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.fever.hot { animation: feverGlow 0.45s infinite alternate; }
+.fever.hot .fever-lbl { color: #fff6c0; }
+.fever.hot .fever-bar {
+  border-color: #ffd24a;
+  box-shadow: 0 0 10px rgba(255, 200, 60, 0.75);
+}
+.fever.hot .fever-bar i { background: linear-gradient(90deg, #ffd24a, #fff6c0 50%, #ffb020); }
+.fever.hot .fever-txt { color: #fff6c0; }
+@keyframes feverGlow { from { filter: brightness(0.92); } to { filter: brightness(1.22); } }
+
+/* 타이틀: 새해 이벤트 입장 버튼 */
+.event-entry {
+  width: 100%;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  margin: 0 0 8px;
+  padding: 5px 9px 5px 7px;
+  text-align: left;
+  color: #fff6dc;
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse at 88% 0%, rgba(255, 210, 74, 0.28), transparent 55%),
+    linear-gradient(180deg, rgba(122, 18, 24, 0.94), rgba(66, 9, 15, 0.95));
+  border: 1.5px solid #ffb83c;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.5), 0 0 18px rgba(255, 150, 40, 0.22), inset 0 1px 0 rgba(255, 220, 130, 0.28);
+  transition: transform 0.07s, filter 0.12s;
+}
+.event-entry:active { transform: translateY(2px); filter: brightness(1.08); }
+.ev-ico {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+  line-height: 1;
+  border-radius: 10px;
+  background: radial-gradient(circle at 40% 32%, #ffe98a, #ffb020 58%, #b8620e);
+  border: 1.5px solid #fff0b0;
+  box-shadow: 0 2px 0 #6b3a00;
+}
+.ev-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ev-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.15;
+  color: #fff3cf;
+  text-shadow: 0 1px 0 #3a0608;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ev-sub {
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #ffd9a0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ev-go {
+  flex: none;
+  font-family: var(--font-cond);
+  font-weight: 800;
+  font-size: 13px;
+  line-height: 1;
+  padding: 5px 7px 4px;
+  border-radius: 8px;
+  color: #38160a;
+  background: linear-gradient(180deg, #ffe066, #ffb020);
+  border: 1px solid #fff0b0;
+  box-shadow: 0 2px 0 #7a4600;
+  white-space: nowrap;
+}
+
+/* 이벤트 결과 카드 — 붉은 비단·금빛 장식 */
+#screenResult.event .panel {
+  border-color: #b8761e;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65), 0 0 30px rgba(255, 170, 40, 0.22), inset 0 1px 0 rgba(255, 220, 130, 0.12);
+}
+#screenResult.event .panel::before {
+  background: repeating-linear-gradient(-45deg, #ffd24a 0 8px, #8a1018 8px 16px);
+}
+#screenResult.event .result-title {
+  color: #fff6d8;
+  text-shadow: 0 3px 0 #7a1018, 0 0 26px rgba(255, 190, 60, 0.55);
+}
+#screenResult.event .result-stage { color: #ffe0a6; }
+#screenResult.event .result-score-wrap { text-shadow: 0 0 22px rgba(255, 190, 60, 0.4); }
+
 /* 짧은 화면(360×680) 대비 압축 */
 @media (max-height: 700px) {
   .title-main { font-size: 42px; }
@@ -827,7 +972,16 @@ button:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
   .result-title { font-size: 30px; }
   .stat-grid { margin: 8px 0 10px; }
   .panel { padding: 15px 14px 13px; }
+  .event-entry { min-height: 44px; margin-bottom: 6px; padding: 4px 8px 4px 6px; gap: 7px; }
+  .ev-ico { width: 30px; height: 30px; font-size: 18px; border-radius: 9px; }
+  .ev-title { font-size: 13px; }
+  .ev-sub { font-size: 9.5px; }
+  .ev-go { font-size: 12px; padding: 4px 6px 3px; }
+  .fever { margin-top: 3px; height: 14px; }
+  .fever-lbl { font-size: 10.5px; }
+  .fever-txt { font-size: 11px; }
 }
+
 
 </style>
 </head>
@@ -869,6 +1023,11 @@ button:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
       <div class="hearts" id="hudHearts" aria-label="남은 목숨"></div>
       <div class="combo-tag" id="hudCombo">COMBO ×0</div>
       <div class="score-box"><span class="lbl">SCORE</span><b id="hudScore">0</b></div>
+    </div>
+    <div class="fever" id="feverBox" hidden>
+      <span class="fever-lbl">🧧 새해 복 피버</span>
+      <div class="fever-bar"><i id="feverFill"></i></div>
+      <b class="fever-txt" id="feverTxt">0%</b>
     </div>
   </div>
 
@@ -912,6 +1071,15 @@ button:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
       <div class="rec"><span class="k">최고 스테이지</span><span class="v" id="recBestStage">-</span></div>
       <div class="rec"><span class="k">총 격파</span><span class="v" id="recTotalKills">0</span></div>
     </div>
+
+    <button id="btnEvent" class="event-entry" type="button" aria-label="새해 이벤트 복주머니 황금 드럼통 입장">
+      <span class="ev-ico" aria-hidden="true">🧧</span>
+      <span class="ev-body">
+        <span class="ev-title">새해 이벤트 · 복주머니 황금 드럼통</span>
+        <span class="ev-sub">정미년 복배럴 대감 · 점수·아이템 잔치</span>
+      </span>
+      <span class="ev-go" aria-hidden="true">입장 ▶</span>
+    </button>
 
     <div class="sec-label">기체 선택</div>
     <div class="craft-list" id="craftList">
@@ -1565,6 +1733,9 @@ function bgInit(palette) {
     for (let i = 0; i < 36; i++) b.motes.push({ x: rand(0, LW), y: rand(0, LH), ph: rand(0, TAU), r: rand(1.0, 2.4), sp: rand(8, 24) });
     b.sonar = 0;
     b.reactor = 0;
+  } else if (palette === 'lunar') {
+    // v4.5 새해 이벤트: 밤하늘 붉은 등불·보름달·불꽃놀이 (c4-event.js evBgInit)
+    evBgInit(b);
   } else {
     b.stars = [];
     for (let i = 0; i < 110; i++) {
@@ -2827,6 +2998,7 @@ function drawBg(ctx, dt) {
   else if (bg.kind === 'canyon') drawCanyon(ctx, dt);
   else if (bg.kind === 'jungle') drawJungle(ctx, dt);
   else if (bg.kind === 'abyss') drawAbyss(ctx, dt);
+  else if (bg.kind === 'lunar') drawLunar(ctx, dt);
   else drawOrbit(ctx, dt);
 }
 
@@ -3253,7 +3425,7 @@ function drawValkyrie(ctx, t, flameOn) {
 //   4: 오메가 배럴          (황금/옵시디언 삼단 합체 기갑 드럼통 요새 + 공전 위성 3기)
 // =====================================================================
 // v4.4: 12보스 전원 200L 드럼통 합체 — 1 배럴킹 · 2 배럴 거대 친칠라 · 3 맹독 배럴친칠라 · 4 빙결 예티 배럴 · 5 번개 코어 볼트배럴 · 6 용암 배럴 친칠라 · 7 사이버 배럴 친칠라봇 · 8 빙결 배럴 맘모스 · 9 용암 배럴 멧돼지 · 10 사이버 배럴 고릴라 · 11 심해 크라켄 배럴 · 12 오메가 배럴 황제
-const BOSS_ART_SCALE = { 1: 0.94, 2: 0.92, 3: 0.94, 4: 0.94, 5: 0.94, 6: 0.95, 7: 0.94, 8: 0.94, 9: 0.95, 10: 0.94, 11: 0.94, 12: 0.94 };
+const BOSS_ART_SCALE = { 1: 0.94, 2: 0.92, 3: 0.94, 4: 0.94, 5: 0.94, 6: 0.95, 7: 0.94, 8: 0.94, 9: 0.95, 10: 0.94, 11: 0.94, 12: 0.94, 13: 0.95 };
 const BOSS_HIT = {
   1: { hw: 84, hh: 78, oy: 6, patLim: 100 },
   2: { hw: 80, hh: 74, oy: 4, patLim: 128, pods: [[-108, -8, 24], [108, -8, 24]] },
@@ -3267,6 +3439,8 @@ const BOSS_HIT = {
   10: { hw: 74, hh: 84, oy: 0, patLim: 104, pods: [[-92, 26, 20], [92, 26, 20]] },
   11: { hw: 78, hh: 78, oy: 4, patLim: 110, pods: [[-98, 40, 18], [98, 40, 18]] },
   12: { hw: 90, hh: 84, oy: 6, patLim: 122, sat: { rx: 106, ry: 70, r: 18 }, pods: [[-98, 10, 22], [98, 10, 22]] },
+  // v4.5 새해 이벤트 보스 '정미년 복배럴 대감' (황금 200L 드럼통 + 금빛 친칠라)
+  13: { hw: 74, hh: 84, oy: 2, patLim: 112, pods: [[-72, 8, 22], [72, 8, 22]] },
 };
 
 function bossEyeMark(ctx, ex, ey, r, t, line, isSpin) {
@@ -3336,6 +3510,7 @@ function drawBoss(ctx, boss, t) {
   else if (boss.kind === 9) drawBossBoar(ctx, boss, t);
   else if (boss.kind === 10) drawBossGorilla(ctx, boss, t);
   else if (boss.kind === 11) drawBossKraken(ctx, boss, t);
+  else if (boss.kind === 13) drawEventBoss(ctx, boss, t);
   else drawBossOmega(ctx, boss, t);
   ctx.restore();
 }
@@ -8174,7 +8349,8 @@ const STAGE_MOBS = {
   }
 };
 
-function mobStage(stage) { return Math.min(Math.max(stage || 1, 1), 12); }
+// v4.5: 13 = 새해 이벤트 테마(c4-event.js에서 STAGE_MOBS[13] 정의)
+function mobStage(stage) { return Math.min(Math.max(stage || 1, 1), 13); }
 function mobInfo(stage, type) {
   const th = STAGE_MOBS[mobStage(stage)] || STAGE_MOBS[1];
   return th[type] || th.nut;
@@ -9172,6 +9348,1124 @@ function drawStageMob(ctx, m, t) {
 }
 
 /* =====================================================================
+ * C4. v4.5 새해 이벤트 — 🧧 복주머니 황금 드럼통 (2027 정미년)
+ *   · 일반 12단계 모드와 완전히 분리된 단일 이벤트 스테이지
+ *   · 보스 '정미년 복배럴 대감' : 200L 황금 드럼통 + 붉은 비단 띠 + 금빛 복주머니 장식
+ *     + 복건/금관 모티브 + 앞면 동그란 콩알 눈(• •) 황금 친칠라 + 미니 붉은 양 장식
+ *   · 밤하늘 붉은 등불·불꽃놀이 테마 배경(lunar) + 신규 테마 잡몹 4종 + 황금 복 드럼통봇
+ *   · 점수·아이템 잔치 : 황금 복주머니 다량 드롭(쏘거나 직접 수집) → 점수 콤보 폭발
+ *     ( +500 ~ +3,000 × 배수 ) · W/L/S/M/B/H 아이템 잔치 · 새해 복 피버 게이지
+ *   · 실제 경품·기프티콘 문구 없음 (게임 내 점수·연출만)
+ *   · 기록은 별도 개별 키(bb_event2027_best_score / _best_pouches / _clears)로 분리
+ * ===================================================================== */
+const EVENT = {
+  id: 'event2027',
+  name: '복주머니 황금 드럼통',
+  bossName: '정미년 복배럴 대감',
+  stageTitle: '정미년 복주머니 축제',
+  greeting: '2027 정미년 복 많이 받으세요!',
+  hp: 22000,
+  waveTime: 11,
+  clearBonus: 8000,
+  clearT: 3.2,
+  marks: [0.75, 0.5, 0.25],
+  pouchPts: [500, 3000],
+  fever: { max: 100, gain: 8, dur: 6.5, scoreMul: 2, rateMul: 0.5 },
+  itemChancePop: 0.62,
+  itemChanceTouch: 0.3,
+  keys: {
+    best: 'bb_event2027_best_score',
+    pouches: 'bb_event2027_best_pouches',
+    clears: 'bb_event2027_clears'
+  }
+};
+
+// 이벤트 전용 기록 (읽기만 — 실제 저장은 결과 화면에서만 일어난다)
+const evRec = {
+  bestScore: Math.max(0, toInt(lsGet(EVENT.keys.best, '0'), 0)),
+  bestPouches: Math.max(0, toInt(lsGet(EVENT.keys.pouches, '0'), 0)),
+  clears: Math.max(0, toInt(lsGet(EVENT.keys.clears, '0'), 0))
+};
+
+// 복주머니 전용 아이템 잔치 가중치 — W·L·S·M·B·H 전부 나온다
+const EVENT_ITEM_WEIGHTS = [['W', 22], ['L', 20], ['S', 16], ['M', 14], ['B', 12], ['H', 16]];
+
+// 이벤트 웨이브 편성 (11초) — [시각, 슬롯, 수]
+const EVENT_WAVE = [[0.4, 'nut', 5], [1.6, 'prop', 3], [2.8, 'can', 2], [4.0, 'jetpack', 2],
+  [5.2, 'nut', 5], [6.4, 'prop', 3], [7.6, 'can', 2], [8.8, 'jetpack', 1], [10.0, 'rivet', 1]];
+
+/* ---------- 이벤트 전용 효과음 (기존 SFX 위에 추가) ---------- */
+SFX.pouch = function () {
+  tone('sine', 1046, 1568, 0.09, 0.075);
+  tone('triangle', 1568, 2093, 0.1, 0.045, 0.05);
+};
+SFX.fever = function () {
+  const notes = [784, 988, 1175, 1568, 1976];
+  notes.forEach((f, i) => { tone('triangle', f, f, 0.13, 0.085, i * 0.07); tone('sine', f * 2, f * 2, 0.1, 0.03, i * 0.07); });
+};
+SFX.firework = function () {
+  if (!gate('fw', 0.09)) return;
+  noise(0.28, 0.1, 3200, 700, 0, 1.4, 'bandpass');
+  tone('sine', 880, 320, 0.22, 0.05);
+};
+
+/* =====================================================================
+ * 이벤트 스테이지 정의 · 시작
+ * ===================================================================== */
+function evStageDef() {
+  return {
+    n: 1, title: EVENT.stageTitle, boss: EVENT.bossName, hp: EVENT.hp,
+    waveTime: EVENT.waveTime, palette: 'lunar', kind: 13, endless: false,
+    emp: Math.round(EVENT.hp * 0.05), event: true
+  };
+}
+
+function clearEventEntities() {
+  G.pouches = [];
+  G.fireworks = [];
+  G.pouchesPopped = 0;
+  G.fever = 0;
+  G.feverT = 0;
+  G.evMarks = {};
+  G.evFwT = 0;
+}
+
+function startEventRun(craftId) {
+  G.craftId = CRAFT_IDS.indexOf(craftId) >= 0 ? craftId : rec.craft;
+  syncBombUI();
+  G.player = makePlayer(G.craftId);
+  G.score = 0; G.combo = 0; G.comboTimer = 0; G.maxCombo = 0;
+  G.drumsDestroyed = 0; G.minionsKilled = 0;
+  G.runTime = 0; G.deadPending = 0; G.killsSaved = 0;
+  G.runStartBest = evRec.bestScore;
+  G.isNewBest = false;
+  G.lastEmpDmg = 0;
+  G.lastNukeDmg = 0;
+  G.nuke = null; G.zaps = []; G.cfx = []; G.skCounts = {};
+  G.railPierceHits = 0;
+  G.god = false;
+  G.event = true;
+  clearEntities();
+  clearEventEntities();
+  G.state = 'play';
+  loadEventStage();
+}
+
+function loadEventStage() {
+  G.stage = 1;
+  G.sdef = evStageDef();
+  G.phaseName = 'wave';
+  G.waveT = 0;
+  G.wavePlan = buildEventWavePlan();
+  G.waveIdx = 0;
+  G.warnTimer = 0;
+  G.clearTimer = 0;
+  clearEntities();
+  bgInit('lunar');
+  const p = G.player;
+  p.x = LW / 2; p.prevX = LW / 2; p.y = LH - 120; p.tilt = 0;
+  p.invuln = 1.8; p.fireT = 0.2; p.missileT = 0.5; p.plasmaT = 0.4; p.railT = 0.5; p.dead = false;
+  drag.reset();
+  showBanner('🧧 새해 이벤트', EVENT.name + ' · ' + EVENT.stageTitle, 1.9, '#ffd24a');
+  SFX.fanfare();
+  evFireworkShow(3);
+}
+
+function buildEventWavePlan() {
+  const plan = [];
+  let sideFlip = 0;
+  for (const r of EVENT_WAVE) {
+    const t = r[0], op = r[1], cnt = r[2];
+    const side = sideFlip++ % 2 ? 1 : -1;
+    if (op === 'nut') plan.push({ t, fn: () => formationNut(cnt) });
+    else if (op === 'prop') plan.push({ t, fn: () => formationProp(cnt, side) });
+    else if (op === 'can') plan.push({ t, fn: () => spawnCans(cnt) });
+    else if (op === 'jetpack') plan.push({ t, fn: () => spawnJetpacks(cnt) });
+    else plan.push({ t, fn: () => spawnRivet(cnt) });
+  }
+  return plan;
+}
+
+/* =====================================================================
+ * 황금 복주머니 (쏘아 터뜨리기 / 직접 수집)
+ * ===================================================================== */
+function evSpawnPouch(x, y, o) {
+  o = o || {};
+  G.pouches.push({
+    x: clamp(x, 26, LW - 26), y,
+    vx: o.vx != null ? o.vx : rand(-30, 30),
+    vy: o.vy != null ? o.vy : rand(28, 58),
+    r: o.r || 15,
+    rot: rand(-0.22, 0.22), rotSp: rand(-1.3, 1.3),
+    ph: rand(0, TAU), age: 0,
+    pts: o.pts || randInt(EVENT.pouchPts[0] / 100, EVENT.pouchPts[1] / 100) * 100,
+    dead: false
+  });
+  if (G.pouches.length > 42) G.pouches.splice(0, G.pouches.length - 42);
+}
+
+function evPouchBurst(n, cx, cy, spread) {
+  const c = cx != null ? cx : LW / 2;
+  const y = cy != null ? cy : 170;
+  const sp = spread || 130;
+  for (let i = 0; i < n; i++) {
+    evSpawnPouch(clamp(c + rand(-sp, sp), 26, LW - 26), y + rand(-16, 16), { vy: rand(26, 60) });
+  }
+  addRing(clamp(c, 30, LW - 30), y, 46, '#ffd24a');
+}
+
+function evCollectPouch(q, how) {
+  if (q.dead) return;
+  q.dead = true;
+  G.pouchesPopped++;
+  addCombo();
+  const pts = Math.round(q.pts * comboMult());
+  G.score += pts;
+  addPopup(q.x, q.y - 14, '+' + fmt(pts) + ' 🧧', '#ffe14a', 0.9);
+  for (let i = 0; i < 9; i++) {
+    const a = rand(0, TAU), sp = rand(50, 190);
+    addParticle({ type: 'spark', x: q.x, y: q.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 30, life: rand(0.3, 0.6), max: 0.6, size: rand(1.6, 3), col: pick(['#fff6c0', '#ffd24a', '#ff8a2a', '#fff']), drag: 1.8, grav: 90 });
+  }
+  addRing(q.x, q.y, 40, '#ffd24a');
+  SFX.pouch();
+  // 새해 복 피버 게이지
+  if (G.feverT <= 0) {
+    G.fever = Math.min(EVENT.fever.max, G.fever + EVENT.fever.gain);
+    if (G.fever >= EVENT.fever.max) evFeverStart();
+  }
+  // 아이템 잔치
+  const ch = how === 'pop' ? EVENT.itemChancePop : EVENT.itemChanceTouch;
+  if (Math.random() < ch) dropItem(weightedKey(EVENT_ITEM_WEIGHTS), q.x, clamp(q.y, 40, LH - 90));
+  if (how === 'pop') spawnBolts(q.x, q.y, 2);
+}
+
+function updatePouches(dt) {
+  const p = G.player;
+  for (const q of G.pouches) {
+    if (q.dead) continue;
+    q.age += dt;
+    q.rot += q.rotSp * dt;
+    // 총알로 터뜨리기
+    for (const bl of G.bullets) {
+      if (bl.dead) continue;
+      if (dist(bl.x, bl.y, q.x, q.y) < bl.r + q.r) {
+        if (!bl.pierce) bl.dead = true;
+        else { bl.pierce--; if (bl.pierce <= 0) bl.dead = true; }
+        evCollectPouch(q, 'pop');
+        break;
+      }
+    }
+    if (q.dead) continue;
+    if (p && !p.dead) {
+      const d = dist(q.x, q.y, p.x, p.y) || 1;
+      if (p.magnet > 0 && d < 210) {
+        q.x += (p.x - q.x) / d * 330 * dt;
+        q.y += (p.y - q.y) / d * 330 * dt;
+      } else {
+        q.x += Math.sin(q.age * 2.2 + q.ph) * 22 * dt + q.vx * dt;
+        q.y += q.vy * dt;
+        q.vx *= Math.max(0, 1 - 0.9 * dt);
+      }
+      if (dist(q.x, q.y, p.x, p.y) < p.r + q.r + 6) { evCollectPouch(q, 'touch'); continue; }
+    }
+    if (q.y > LH + 30) q.dead = true;
+  }
+  G.pouches = G.pouches.filter(q => !q.dead);
+}
+
+function drawPouch(ctx, q, t) {
+  const sc = q.r / 15;
+  const pop = Math.min(1, q.age * 5);
+  ctx.save();
+  ctx.translate(q.x, q.y);
+  ctx.scale(sc * (0.7 + 0.3 * pop), sc * (0.7 + 0.3 * pop));
+  ctx.rotate(q.rot * 0.22);
+  // 금빛 발광
+  const gl = ctx.createRadialGradient(0, 0, 2, 0, 0, 28);
+  gl.addColorStop(0, 'rgba(255,220,110,0.5)');
+  gl.addColorStop(1, 'rgba(255,170,30,0)');
+  ctx.fillStyle = gl;
+  ctx.beginPath(); ctx.arc(0, 0, 28, 0, TAU); ctx.fill();
+  // 주머니 몸통
+  const line = '#5a3606';
+  ctx.beginPath();
+  ctx.moveTo(-8.6, -6);
+  ctx.bezierCurveTo(-16.4, 1.6, -14.2, 14.4, 0, 15.2);
+  ctx.bezierCurveTo(14.2, 14.4, 16.4, 1.6, 8.6, -6);
+  ctx.closePath();
+  const bg2 = ctx.createLinearGradient(-12, -6, 12, 16);
+  bg2.addColorStop(0, '#fff1ac');
+  bg2.addColorStop(0.42, '#ffd042');
+  bg2.addColorStop(0.78, '#e79a10');
+  bg2.addColorStop(1, '#a86404');
+  ctx.fillStyle = bg2;
+  ctx.fill();
+  ctx.strokeStyle = line; ctx.lineWidth = 1.8; ctx.lineJoin = 'round';
+  ctx.stroke();
+  // 몸통 하이라이트
+  ctx.fillStyle = 'rgba(255,255,255,0.42)';
+  ctx.beginPath(); ctx.ellipse(-4.6, 2.6, 3.4, 5.4, -0.3, 0, TAU); ctx.fill();
+  // 붉은 매듭 끈 (목)
+  ctx.fillStyle = '#c6202a'; ctx.strokeStyle = '#6a0c12'; ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.roundRect(-9.4, -9.4, 18.8, 4.6, 2.0); ctx.fill(); ctx.stroke();
+  // 끈 고리
+  ctx.strokeStyle = '#ffd24a'; ctx.lineWidth = 1.6; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.arc(0, -13, 3.6, Math.PI * 1.08, Math.PI * 1.92); ctx.stroke();
+  // 복(福) 자
+  ctx.fillStyle = '#8a1018';
+  ctx.font = '900 9.4px Pretendard, sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('복', 0, 5.2);
+  // 반짝임
+  const tw = 0.5 + 0.5 * Math.sin(t * 6 + q.ph);
+  ctx.fillStyle = 'rgba(255,255,255,' + (0.35 + 0.5 * tw) + ')';
+  for (const s of [[-11, -3.4, 1.7], [10.4, 8.2, 1.4], [5.4, -6.4, 1.1]]) {
+    ctx.beginPath(); ctx.arc(s[0], s[1], s[2] * (0.7 + 0.5 * tw), 0, TAU); ctx.fill();
+  }
+  ctx.restore();
+}
+
+/* =====================================================================
+ * 새해 복 피버
+ * ===================================================================== */
+function evFeverStart() {
+  G.fever = EVENT.fever.max;
+  G.feverT = EVENT.fever.dur;
+  showBanner('새해 복 피버!', '금빛 오라 · 연사 2배 · 점수 2배', 1.6, '#ffd24a');
+  addPopup(G.player ? clamp(G.player.x, 70, LW - 70) : LW / 2, (G.player ? G.player.y : LH / 2) - 54, '복 피버!', '#ffe14a', 1.5);
+  evPouchBurst(7, LW / 2, LH * 0.34, 190);
+  if (G.player) {
+    addRing(G.player.x, G.player.y, 90, '#ffd24a');
+    for (let i = 0; i < 26; i++) {
+      const a = rand(0, TAU), sp = rand(70, 260);
+      addParticle({ type: 'spark', x: G.player.x, y: G.player.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: rand(0.4, 0.9), max: 0.9, size: rand(1.8, 3.4), col: pick(['#fff6c0', '#ffd24a', '#ff9a2a']), drag: 1.6, grav: 40 });
+    }
+  }
+  G.shake = Math.max(G.shake, 8);
+  SFX.fever();
+}
+
+function updateFever(dt) {
+  if (G.feverT > 0) {
+    G.feverT = Math.max(0, G.feverT - dt);
+    G.fever = EVENT.fever.max * (G.feverT / EVENT.fever.dur);
+    if (G.feverT <= 0) { G.fever = 0; addPopup(LW / 2, LH * 0.46, '피버 종료', '#ffd24a', 0.9); }
+  }
+}
+
+function drawFeverAura(ctx, p, t) {
+  const k = Math.min(1, G.feverT / EVENT.fever.dur);
+  ctx.save();
+  const r = 34 + Math.sin(t * 8) * 4;
+  const g = ctx.createRadialGradient(p.x, p.y, 4, p.x, p.y, r * 2.1);
+  g.addColorStop(0, 'rgba(255,214,90,' + (0.34 * (0.5 + k * 0.5)) + ')');
+  g.addColorStop(0.5, 'rgba(255,170,40,' + (0.2 * k) + ')');
+  g.addColorStop(1, 'rgba(255,140,20,0)');
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.arc(p.x, p.y, r * 2.1, 0, TAU); ctx.fill();
+  // 회전하는 금빛 고리 + 반짝이
+  ctx.strokeStyle = 'rgba(255,226,120,' + (0.5 + 0.3 * Math.sin(t * 9)) + ')';
+  ctx.lineWidth = 2.2;
+  for (let i = 0; i < 2; i++) {
+    ctx.beginPath();
+    ctx.ellipse(p.x, p.y, 26 + i * 9, 14 + i * 6, t * (i ? -1.6 : 1.9), 0, TAU);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+/* =====================================================================
+ * 불꽃놀이 연출
+ * ===================================================================== */
+function evFireworkShot(x, y, col) {
+  const c = col || pick(['#ffd24a', '#ff6a4a', '#ff9ae0', '#8fe0ff', '#fff2c0']);
+  for (let i = 0; i < 24; i++) {
+    const a = rand(0, TAU), sp = rand(60, 210);
+    addParticle({ type: 'spark', x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: rand(0.5, 1.05), max: 1.05, size: rand(1.6, 3.2), col: pick([c, '#fff6c0', '#ffd24a']), drag: 1.15, grav: 44 });
+  }
+  addRing(x, y, 30, c);
+  SFX.firework();
+}
+
+function evFireworkShow(n) {
+  for (let i = 0; i < n; i++) {
+    G.fireworks.push({ x: rand(30, LW - 30), y: rand(70, LH * 0.46), t: rand(0.05, 0.85), col: pick(['#ffd24a', '#ff6a4a', '#ff9ae0', '#8fe0ff', '#fff2c0']) });
+  }
+}
+
+function updateFireworks(dt) {
+  for (const f of G.fireworks) {
+    f.t -= dt;
+    if (f.t <= 0 && !f.done) { f.done = true; evFireworkShot(f.x, f.y, f.col); }
+  }
+  G.fireworks = G.fireworks.filter(f => !f.done);
+}
+
+/* =====================================================================
+ * 이벤트 보스 — 소환 훅 · 패턴 · 격파
+ * ===================================================================== */
+function evOnBossSpawn(b) {
+  G.evMarks = {};
+  evPouchBurst(8, LW / 2, b.y + 80, 150);
+  evFireworkShow(4);
+  showBanner(EVENT.bossName, '황금 200L 복 드럼통 · 복주머니 잔치 시작!', 1.9, '#ffd24a');
+}
+
+function evPhaseBurst(b, ph) {
+  evPouchBurst(ph === 2 ? 6 : 8, b.x, b.y + 60, 150);
+  evFireworkShow(ph === 2 ? 2 : 4);
+  if (ph === 3) showBanner('복 잔치 절정!', '복주머니가 쏟아진다!', 1.4, '#ffe14a');
+}
+
+function evBossDown() {
+  G.defeatedBosses++;
+  const bonus = EVENT.clearBonus;
+  G.score += bonus;
+  G.pendingNext = 'eventclear';
+  G.phaseName = 'clear';
+  G.clearTimer = EVENT.clearT;
+  showBanner('복 드럼통 격파!', '+' + fmt(bonus) + ' 보너스 · 복주머니 잔치!', 2.2, '#ffe14a');
+  evPouchBurst(12, LW / 2, LH * 0.42, 200);
+  evFireworkShow(8);
+  SFX.fanfare();
+}
+
+// 이벤트 보스 패턴 — 3페이즈 축제, 피할 틈을 넉넉히 남긴다
+function updateEventBossAttacks(b, dt) {
+  const ph = b.phase;
+  const ku = rand(0.94, 1.06);
+
+  // 1) 황금 복주머니 다량 투하 (점수·아이템 잔치의 핵심)
+  if (bossCd(b, 'pouch', dt, [3.2, 2.6, 2.1][ph - 1] * ku)) {
+    patTick(b, 'pouch');
+    const n = [3, 4, 5][ph - 1];
+    const sd = b.nextArm; b.nextArm = -b.nextArm; bossRecoil(sd);
+    const ap = bossArmPos(sd);
+    evPouchBurst(n, clamp(ap.x, 44, LW - 44), ap.y + 16, 120);
+    addPopup(clamp(ap.x, 70, LW - 70), clamp(ap.y + 60, 100, LH - 160), '황금 복주머니!', '#ffd24a', 1.1);
+    tone('sine', 900, 1300, 0.12, 0.05);
+  }
+  // 2) 복 드럼통 부채꼴 (천천히, 넓은 간격)
+  if (bossCd(b, 'fan', dt, [4.6, 4.0, 3.4][ph - 1] * ku)) {
+    patTick(b, 'fan');
+    bossFan([3, 5, 7][ph - 1], { speed: 168, spread: 0.92 });
+    if (Math.random() < 0.7) evPouchBurst(1, b.x + rand(-60, 60), b.y + 70, 60);
+  }
+  // 3) 붉은 등불 조준 낙하 (예고선 · 레인 간격 ≥ 118px)
+  if (bossCd(b, 'lantern', dt, [5.2, 4.4, 3.8][ph - 1] * ku)) {
+    patTick(b, 'lantern');
+    const n = ph === 1 ? 1 : 2;
+    const xs = [clamp(G.player.x, 40, LW - 40)];
+    let guard = 0;
+    while (xs.length < n && guard++ < 30) {
+      const cx = rand(44, LW - 44);
+      if (xs.every(v => Math.abs(v - cx) > 118)) xs.push(cx);
+    }
+    for (let i = 0; i < xs.length; i++) {
+      b.burst.push({ delay: i * 0.3, done: false, fn: () => {
+        bossRecoil(i % 2 ? 1 : -1);
+        bossAimedDrop(xs[i], b.y - 8, { warn: 0.68 });
+        tone('square', 560, 860, 0.08, 0.045);
+      } });
+    }
+  }
+  // 4) 불꽃놀이 화염탄 — 위에서 터져 천천히 흩어진다
+  if (bossCd(b, 'firework', dt, [6.2, 5.4, 4.6][ph - 1] * ku)) {
+    patTick(b, 'firework');
+    const n = [7, 9, 11][ph - 1];
+    const cy = clamp(b.y + 118, 190, LH * 0.5);
+    const cx = clamp(b.x + rand(-70, 70), 60, LW - 60);
+    addRing(cx, cy, 44, '#ffd24a');
+    tone('sine', 1200, 300, 0.3, 0.05);
+    for (let i = 0; i < n; i++) {
+      const a = Math.PI * 0.12 + (i / Math.max(1, n - 1)) * Math.PI * 0.76;
+      const sp = rand(104, 138);
+      shard(cx, cy, Math.cos(a) * sp, Math.sin(a) * sp, i % 2 ? 'gold' : 'fire');
+    }
+    if (Math.random() < 0.6) evPouchBurst(1, cx, cy - 40, 40);
+  }
+  // 5) 이벤트 잡몹 소환 (P2+)
+  if (ph >= 2 && bossCd(b, 'summon', dt, [8.4, 7.0][ph - 2] * ku)) { patTick(b, 'summon'); evSummonMinions(ph, 2, 3); }
+}
+
+function evSummonMinions(ph, minN, maxN) {
+  const b = G.boss;
+  const n = randInt(minN || 2, maxN || 3);
+  const pool = ['nut', 'can', 'prop', 'jetpack'];
+  for (let i = 0; i < n; i++) {
+    if (G.minions.length >= 8) break;
+    spawnMinion(pick(pool), { x: clamp(b.x + rand(-140, 140), 40, LW - 40), y: b.y + rand(6, 54), fireT: rand(1.0, 1.7) });
+  }
+  addPopup(b.x, clamp(b.y + 150, 120, LH - 150), '복 친구들 소환!', '#ff9a3c', 1.0);
+  SFX.summon();
+}
+
+/* =====================================================================
+ * 이벤트 진행 업데이트 (매 프레임)
+ * ===================================================================== */
+function updateEvent(dt) {
+  if (!G.event) return;
+  updateFever(dt);
+  updatePouches(dt);
+  updateFireworks(dt);
+
+  const b = G.boss;
+  // HP 75 / 50 / 25% 마다 복주머니 다량 드롭
+  if (b && G.phaseName === 'boss' && b.enterT >= 1 && b.dying <= 0) {
+    const frac = b.hp / b.maxHp;
+    for (const m of EVENT.marks) {
+      const k = 'm' + Math.round(m * 100);
+      if (!G.evMarks[k] && frac <= m) {
+        G.evMarks[k] = true;
+        evPouchBurst(7, b.x, b.y + 70, 160);
+        addPopup(clamp(b.x, 80, LW - 80), clamp(b.y + 130, 110, LH - 170), '복주머니 폭발!', '#ffe14a', 1.3);
+        tone('sine', 784, 1568, 0.18, 0.07);
+      }
+    }
+  }
+  // 클리어 연출 동안 폭죽 잔치
+  if (G.phaseName === 'clear' && G.pendingNext === 'eventclear') {
+    G.evFwT -= dt;
+    if (G.evFwT <= 0) {
+      G.evFwT = 0.22;
+      evFireworkShow(1);
+      if (Math.random() < 0.5) evFireworkShot(rand(40, LW - 40), rand(80, LH * 0.44));
+    }
+  }
+  // 보스전 중 은은한 금빛 잔치 연출
+  if (b && G.phaseName === 'boss' && b.dying <= 0 && Math.random() < dt * 0.7) {
+    evFireworkShow(1);
+  }
+}
+
+/* =====================================================================
+ * 이벤트 기록 · HUD · 결과 카드
+ * ===================================================================== */
+function evSaveRecords(final) {
+  if (G.score > evRec.bestScore) { evRec.bestScore = G.score; lsSet(EVENT.keys.best, evRec.bestScore); }
+  G.isNewBest = G.score > G.runStartBest && G.score > 0;
+  if (final) {
+    if (G.pouchesPopped > evRec.bestPouches) { evRec.bestPouches = G.pouchesPopped; lsSet(EVENT.keys.pouches, evRec.bestPouches); }
+    if (G.resultReason === 'eventclear' && G.killsSaved >= 0) {
+      evRec.clears += 1;
+      G.killsSaved = -1; // 한 판에 한 번만
+      lsSet(EVENT.keys.clears, evRec.clears);
+    }
+  }
+}
+
+function evSyncFeverUI() {
+  if (!ui.feverBox) return;
+  const on = !!G.event;
+  if (ui.feverBox.hidden === on) ui.feverBox.hidden = !on;
+  if (!on) return;
+  const pct = Math.round(G.fever);
+  const hot = G.feverT > 0;
+  if (uiCache.fever !== pct || uiCache.feverHot !== hot) {
+    ui.feverFill.style.width = pct + '%';
+    ui.feverTxt.textContent = hot ? ('피버 ' + G.feverT.toFixed(1) + 's') : (pct + '%');
+    ui.feverBox.classList.toggle('hot', hot || pct >= 100);
+    uiCache.fever = pct;
+    uiCache.feverHot = hot;
+  }
+}
+
+function evOnResult(reason) {
+  ui.hud.hidden = true;
+  ui.btnBomb.hidden = true;
+  ui.buffs.hidden = true;
+  ui.screenPause.hidden = true;
+  if (ui.feverBox) ui.feverBox.hidden = true;
+  const win = reason === 'eventclear';
+  ui.resKicker.textContent = win ? '2027 새해 이벤트' : '새해 이벤트';
+  ui.resKicker.className = 'result-kicker' + (win ? ' win' : '');
+  ui.resTitle.textContent = win ? '복 많이 받으세요!' : '복 드럼통에 밀렸다!';
+  ui.resStage.textContent = win
+    ? ('정미년 복배럴 대감 격파 · ' + EVENT.greeting)
+    : ('도달 · ' + (G.boss ? G.boss.name : EVENT.stageTitle));
+  ui.resScore.textContent = fmt(G.score);
+  let bestHtml = '';
+  if (G.isNewBest) bestHtml += '<span class="best-badge">★ NEW BEST!</span>';
+  bestHtml += '<div class="best-line">이벤트 최고 점수 ' + fmt(evRec.bestScore) + ' · 최다 복주머니 ' + fmt(evRec.bestPouches) + '개 · 클리어 ' + fmt(evRec.clears) + '회</div>';
+  ui.resBestWrap.innerHTML = bestHtml;
+
+  const hr = Math.floor(G.runTime / 60), hs = Math.floor(G.runTime % 60);
+  const timeStr = hr + ':' + String(hs).padStart(2, '0');
+  const bossRemain = (G.boss && G.boss.dying <= 0) ? Math.max(0, Math.round(G.boss.hp / G.boss.maxHp * 100)) : null;
+  ui.resStats.innerHTML =
+    '<div class="stat wide"><span class="k">터뜨린 복주머니</span><span class="v">🧧 ' + fmt(G.pouchesPopped) + '개 <small>최다 ' + fmt(evRec.bestPouches) + '개</small></span></div>' +
+    (win
+      ? '<div class="stat wide"><span class="k">결과</span><span class="v">황금 드럼통 격파! <small>' + EVENT.greeting + '</small></span></div>'
+      : '<div class="stat wide"><span class="k">보스 잔여 HP · ' + EVENT.bossName + '</span><span class="v">' + (bossRemain == null ? '—' : bossRemain + '%') + '</span><div class="hp-mini"><i style="width:' + (bossRemain == null ? 0 : bossRemain) + '%"></i></div></div>') +
+    '<div class="stat"><span class="k">최대 콤보</span><span class="v">×' + G.maxCombo + '</span></div>' +
+    '<div class="stat"><span class="k">플레이 시간</span><span class="v">' + timeStr + '</span></div>' +
+    '<div class="stat"><span class="k">파괴한 드럼통</span><span class="v">' + G.drumsDestroyed + '</span></div>' +
+    '<div class="stat"><span class="k">격파한 잡몹</span><span class="v">' + G.minionsKilled + '</span></div>';
+
+  ui.resButtons.innerHTML =
+    '<button class="btn primary" type="button" data-act="eventrestart">다시 도전</button>' +
+    '<button class="btn ghost" type="button" data-act="title">타이틀</button>';
+  ui.screenResult.classList.add('event');
+  ui.screenResult.hidden = false;
+  ui.screenResult.scrollTop = 0;
+}
+
+/* =====================================================================
+ * lunar 배경 — 밤하늘 붉은 등불 · 불꽃놀이 (2027 정미년)
+ * ===================================================================== */
+function evBgInit(b) {
+  b.kind = 'lunar';
+  b.stars = [];
+  for (let i = 0; i < 96; i++) {
+    b.stars.push({ x: rand(0, LW), y: rand(0, LH * 0.62), r: rand(0.7, 1.9), a: rand(0.3, 0.95), tw: rand(0.7, 2.8), ph: rand(0, TAU) });
+  }
+  b.lanterns = [];
+  for (let i = 0; i < 12; i++) {
+    b.lanterns.push({ x: rand(10, LW - 10), y: rand(LH * 0.1, LH * 0.95), r: rand(7, 13), sp: rand(8, 22), ph: rand(0, TAU), a: rand(0.55, 0.95) });
+  }
+  b.hanok = [];
+  for (let i = 0; i < 6; i++) {
+    b.hanok.push({ x: rand(-20, LW), w: rand(58, 120), h: rand(34, 62), sp: rand(3, 7), lit: Math.random() < 0.65 });
+  }
+  b.goldDust = [];
+  for (let i = 0; i < 40; i++) {
+    b.goldDust.push({ x: rand(0, LW), y: rand(0, LH), r: rand(0.9, 2.4), vy: rand(-24, -6), vx: rand(-10, 10), a: rand(0.2, 0.7), ph: rand(0, TAU) });
+  }
+  b.shells = [];
+  b.shellT = rand(0.8, 2.0);
+  return b;
+}
+
+function drawLunar(ctx, dt) {
+  const b = bg;
+  const horizon = LH * 0.74;
+  let g = ctx.createLinearGradient(0, 0, 0, horizon);
+  g.addColorStop(0, '#080a20');
+  g.addColorStop(0.42, '#1a1038');
+  g.addColorStop(0.74, '#47163a');
+  g.addColorStop(1, '#7a2036');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, LW, horizon);
+
+  // 별
+  for (const s of b.stars) {
+    const a = s.a * (0.55 + 0.45 * Math.sin(b.t * s.tw + s.ph));
+    ctx.fillStyle = 'rgba(255,248,220,' + Math.max(0.05, a).toFixed(3) + ')';
+    ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, TAU); ctx.fill();
+  }
+
+  // 보름달 (금빛)
+  const mx = LW * 0.76, my = LH * 0.18, mr = 40;
+  const mg = ctx.createRadialGradient(mx, my, 6, mx, my, mr * 2.6);
+  mg.addColorStop(0, 'rgba(255,240,190,0.55)');
+  mg.addColorStop(0.3, 'rgba(255,210,120,0.22)');
+  mg.addColorStop(1, 'rgba(255,180,80,0)');
+  ctx.fillStyle = mg;
+  ctx.beginPath(); ctx.arc(mx, my, mr * 2.6, 0, TAU); ctx.fill();
+  const mg2 = ctx.createRadialGradient(mx - 10, my - 12, 4, mx, my, mr);
+  mg2.addColorStop(0, '#fffbe4');
+  mg2.addColorStop(0.6, '#ffe9a8');
+  mg2.addColorStop(1, '#f0c25a');
+  ctx.fillStyle = mg2;
+  ctx.beginPath(); ctx.arc(mx, my, mr, 0, TAU); ctx.fill();
+  ctx.fillStyle = 'rgba(226,178,90,0.35)';
+  ctx.beginPath(); ctx.arc(mx + 12, my + 8, 7, 0, TAU); ctx.fill();
+  ctx.beginPath(); ctx.arc(mx - 14, my + 14, 5, 0, TAU); ctx.fill();
+
+  // 지붕선(한옥 기와) 실루엣
+  for (const h of b.hanok) {
+    h.x -= h.sp * dt;
+    if (h.x < -h.w - 20) { h.x = LW + rand(10, 90); h.w = rand(58, 120); h.h = rand(34, 62); h.lit = Math.random() < 0.65; }
+    const x0 = h.x, y0 = horizon - h.h;
+    ctx.fillStyle = '#150d1c';
+    ctx.beginPath();
+    ctx.moveTo(x0 - 8, y0 + h.h);
+    ctx.lineTo(x0 - 8, y0 + 6);
+    ctx.quadraticCurveTo(x0 + h.w * 0.1, y0 - 12, x0 + h.w * 0.5, y0 - 14);
+    ctx.quadraticCurveTo(x0 + h.w * 0.9, y0 - 12, x0 + h.w + 8, y0 + 6);
+    ctx.lineTo(x0 + h.w + 8, y0 + h.h);
+    ctx.closePath();
+    ctx.fill();
+    // 기와 물결
+    ctx.strokeStyle = 'rgba(255,180,120,0.12)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(x0 - 4, y0 + 4);
+    ctx.quadraticCurveTo(x0 + h.w * 0.5, y0 - 18, x0 + h.w + 4, y0 + 4);
+    ctx.stroke();
+    if (h.lit) {
+      const wg = ctx.createRadialGradient(x0 + h.w * 0.5, y0 + h.h * 0.55, 2, x0 + h.w * 0.5, y0 + h.h * 0.55, 26);
+      wg.addColorStop(0, 'rgba(255,190,110,0.35)');
+      wg.addColorStop(1, 'rgba(255,150,60,0)');
+      ctx.fillStyle = wg;
+      ctx.beginPath(); ctx.arc(x0 + h.w * 0.5, y0 + h.h * 0.55, 26, 0, TAU); ctx.fill();
+    }
+  }
+  // 지면
+  let gg = ctx.createLinearGradient(0, horizon, 0, LH);
+  gg.addColorStop(0, '#2a1020');
+  gg.addColorStop(1, '#12060f');
+  ctx.fillStyle = gg;
+  ctx.fillRect(0, horizon, LW, LH - horizon);
+
+  // 떠오르는 붉은 등불
+  for (const l of b.lanterns) {
+    l.y -= l.sp * dt;
+    l.x += Math.sin(b.t * 0.8 + l.ph) * 8 * dt;
+    if (l.y < -30) { l.y = LH + rand(10, 90); l.x = rand(10, LW - 10); }
+    const pulse = 0.82 + 0.18 * Math.sin(b.t * 2.4 + l.ph);
+    const lg = ctx.createRadialGradient(l.x, l.y, 1, l.x, l.y, l.r * 3.4);
+    lg.addColorStop(0, 'rgba(255,120,80,' + (0.34 * l.a * pulse) + ')');
+    lg.addColorStop(1, 'rgba(255,80,50,0)');
+    ctx.fillStyle = lg;
+    ctx.beginPath(); ctx.arc(l.x, l.y, l.r * 3.4, 0, TAU); ctx.fill();
+    ctx.fillStyle = 'rgba(226,52,46,' + (0.9 * l.a) + ')';
+    ctx.beginPath();
+    ctx.ellipse(l.x, l.y, l.r * 0.86, l.r, 0, 0, TAU);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,214,120,0.55)';
+    ctx.lineWidth = 1.1;
+    ctx.beginPath(); ctx.moveTo(l.x - l.r * 0.8, l.y); ctx.lineTo(l.x + l.r * 0.8, l.y); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(l.x, l.y - l.r); ctx.lineTo(l.x, l.y + l.r); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,226,150,0.75)';
+    ctx.fillRect(l.x - 1, l.y + l.r, 2, 5);
+  }
+
+  // 금빛 먼지
+  for (const d of b.goldDust) {
+    d.y += d.vy * dt;
+    d.x += (d.vx + Math.sin(b.t * 1.4 + d.ph) * 12) * dt;
+    if (d.y < -12) { d.y = LH + rand(4, 40); d.x = rand(0, LW); }
+    ctx.fillStyle = 'rgba(255,222,140,' + (d.a * (0.5 + 0.5 * Math.sin(b.t * 3 + d.ph))).toFixed(3) + ')';
+    ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, TAU); ctx.fill();
+  }
+
+  // 배경 불꽃놀이 (은은하게)
+  b.shellT -= dt;
+  if (b.shellT <= 0) {
+    b.shellT = rand(1.4, 3.2);
+    b.shells.push({ x: rand(30, LW - 30), y: rand(LH * 0.08, LH * 0.4), t: 0, dur: 1.0, col: pick(['#ffd24a', '#ff7a5a', '#ff9ae0', '#8fe0ff']) });
+  }
+  for (const sh of b.shells) {
+    sh.t += dt;
+    const k = sh.t / sh.dur;
+    if (k >= 1) continue;
+    const rad = 10 + 42 * k;
+    const alpha = (1 - k) * 0.7;
+    ctx.strokeStyle = sh.col;
+    ctx.globalAlpha = alpha;
+    ctx.lineWidth = 1.4;
+    for (let i = 0; i < 12; i++) {
+      const a = i * TAU / 12 + sh.t * 0.6;
+      ctx.beginPath();
+      ctx.moveTo(sh.x + Math.cos(a) * rad * 0.55, sh.y + Math.sin(a) * rad * 0.55);
+      ctx.lineTo(sh.x + Math.cos(a) * rad, sh.y + Math.sin(a) * rad);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+  b.shells = b.shells.filter(sh => sh.t < sh.dur);
+}
+
+/* =====================================================================
+ * 이벤트 테마 잡몹 4종 + 황금 복 드럼통봇 (13번 테마)
+ * ===================================================================== */
+STAGE_MOBS[13] = {
+  nut: ['복주머니 봇', 'pouchbot'],
+  can: ['붉은 등불 드론', 'lanterndrone'],
+  prop: ['금화 엽전 룰러', 'coinruler'],
+  jetpack: ['정미년 꼬마 양 드론', 'babysheep'],
+  rivet: ['황금 복 드럼통봇', 'golddrum']
+};
+
+Object.assign(MOB_PAINT, {
+  // 복주머니 봇 — 금빛 주머니 몸통 + 매듭 끈 + 프로펠러 안테나
+  pouchbot(ctx, m, t) {
+    const bob = Math.sin(t * 3.2 + m.ph) * 2.2, spin = t * 26 + m.ph;
+    ctx.save();
+    for (const sg of [-1, 1]) {
+      ctx.save(); ctx.translate(sg * 9.6, -13 + bob * 0.4);
+      ctx.fillStyle = '#8a5a10'; ctx.strokeStyle = '#2a1804'; ctx.lineWidth = 1.3;
+      ctx.fillRect(-1.4, -4, 2.8, 6); mobRotor(ctx, 0, -5, 10, spin + sg * 1.2, 'rgba(255,232,160,0.6)'); ctx.restore();
+    }
+    ctx.translate(0, bob);
+    // 몸통
+    const g = ctx.createLinearGradient(-12, -12, 12, 14);
+    g.addColorStop(0, '#fff0b0'); g.addColorStop(0.45, '#ffcf3e'); g.addColorStop(1, '#b9790a');
+    ctx.fillStyle = g; ctx.strokeStyle = '#3a2404'; ctx.lineWidth = 2.1; ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(-7.6, -6);
+    ctx.bezierCurveTo(-14.6, 1.4, -12.6, 13.4, 0, 14);
+    ctx.bezierCurveTo(12.6, 13.4, 14.6, 1.4, 7.6, -6);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    // 매듭
+    ctx.fillStyle = '#c6202a'; ctx.strokeStyle = '#5c0a10'; ctx.lineWidth = 1.3;
+    ctx.beginPath(); ctx.roundRect(-8.4, -9, 16.8, 4.2, 1.8); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#ffd24a';
+    ctx.beginPath(); ctx.arc(0, -11.4, 2.6, 0, TAU); ctx.fill();
+    mobEyes(ctx, 4.6, -0.6, 2.1, m.hitFlash > 0, '#1a1208');
+    // 반짝
+    ctx.fillStyle = 'rgba(255,255,255,0.6)';
+    ctx.beginPath(); ctx.arc(-4.6, 3.4, 1.5, 0, TAU); ctx.fill();
+    ctx.restore();
+  },
+  // 붉은 등불 드론 — 금색 리브 등롱 + 술 + 좌우 등불 손잡이
+  lanterndrone(ctx, m, t) {
+    const sway = Math.sin(t * 2.2 + m.ph) * 0.1;
+    ctx.save();
+    ctx.rotate(sway);
+    // 위 손잡이 줄
+    ctx.strokeStyle = '#3a2410'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(0, -20); ctx.lineTo(0, -14); ctx.stroke();
+    ctx.fillStyle = '#ffd24a'; ctx.strokeStyle = '#4a3004'; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.roundRect(-4, -17, 8, 3.4, 1.2); ctx.fill(); ctx.stroke();
+    // 등롱 몸통
+    const g = ctx.createRadialGradient(-3, -3, 2, 0, 0, 16);
+    g.addColorStop(0, '#ff9a72'); g.addColorStop(0.55, '#e02a2c'); g.addColorStop(1, '#8a1012');
+    ctx.fillStyle = g; ctx.strokeStyle = '#3a0808'; ctx.lineWidth = 2.1;
+    ctx.beginPath(); ctx.ellipse(0, 0, 12.4, 14, 0, 0, TAU); ctx.fill(); ctx.stroke();
+    // 금색 리브
+    ctx.strokeStyle = 'rgba(255,216,120,0.85)'; ctx.lineWidth = 1.3;
+    for (const dy of [-7, -0.5, 6]) {
+      const w = 12.4 * Math.sqrt(Math.max(0.05, 1 - (dy / 14) * (dy / 14)));
+      ctx.beginPath(); ctx.moveTo(-w, dy); ctx.lineTo(w, dy); ctx.stroke();
+    }
+    ctx.beginPath(); ctx.moveTo(0, -14); ctx.lineTo(0, 14); ctx.stroke();
+    // 술
+    ctx.strokeStyle = '#ffd24a'; ctx.lineWidth = 1.8; ctx.lineCap = 'round';
+    for (const dx of [-2.4, 0, 2.4]) {
+      ctx.beginPath(); ctx.moveTo(dx, 14); ctx.lineTo(dx + Math.sin(t * 6 + m.ph + dx) * 1.6, 21); ctx.stroke();
+    }
+    mobEyes(ctx, 4.6, -1.4, 2.2, m.hitFlash > 0, '#2a0a04', 'rgba(255,220,120,0.9)');
+    ctx.restore();
+  },
+  // 금화 엽전 룰러 — 네모 구멍 금화 + 좌우 날개 + 금빛 잔상
+  coinruler(ctx, m, t) {
+    const spin = Math.sin(t * 1.5 + m.ph);
+    ctx.save();
+    ctx.rotate((m.vx > 0 ? 0.16 : -0.16));
+    // 좌우 날개
+    for (const sg of [-1, 1]) {
+      ctx.save(); ctx.translate(sg * 13.6, -2);
+      ctx.fillStyle = 'rgba(255,214,90,0.85)'; ctx.strokeStyle = '#4a3004'; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.ellipse(0, 0, 6.6 * Math.abs(spin) + 2.4, 4.4, sg * 0.5, 0, TAU); ctx.fill(); ctx.stroke();
+      ctx.restore();
+    }
+    // 엽전
+    const g = ctx.createRadialGradient(-4, -4, 2, 0, 0, 15);
+    g.addColorStop(0, '#fff4bc'); g.addColorStop(0.5, '#ffcf3e'); g.addColorStop(1, '#b9790a');
+    ctx.fillStyle = g; ctx.strokeStyle = '#3a2404'; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.arc(0, 0, 13.4, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,246,200,0.7)'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.arc(0, 0, 10.4, 0, TAU); ctx.stroke();
+    // 네모 구멍
+    ctx.fillStyle = '#2a1c06';
+    ctx.beginPath(); ctx.roundRect(-3.6, -3.6, 7.2, 7.2, 1.2); ctx.fill();
+    ctx.strokeStyle = '#8a6208'; ctx.lineWidth = 1.2; ctx.stroke();
+    mobEyes(ctx, 7.2, -0.4, 1.9, m.hitFlash > 0, '#1a1208');
+    ctx.fillStyle = 'rgba(255,255,255,0.6)';
+    ctx.beginPath(); ctx.arc(-6, -7, 2.2, 0, TAU); ctx.fill();
+    ctx.restore();
+  },
+  // 정미년 꼬마 양 드론 — 복슬복슬 양 + 금빛 뿔 고리 + 붉은 리본 + 제트 불꽃
+  babysheep(ctx, m, t) {
+    const bob = Math.sin(t * 3 + m.ph) * 2;
+    ctx.save();
+    ctx.translate(0, bob);
+    for (const sg of [-1, 1]) drawFlame(ctx, sg * 11.6, 12.4, 5.6, 10, t + m.ph + sg * 0.4, ['rgba(255,246,205,0.95)', 'rgba(255,150,50,0.8)', 'rgba(255,70,20,0)']);
+    // 복슬복슬 몸
+    drawFluffBlobs(ctx, [[-7, 0, 6.4], [0, -2.6, 7.4], [7, 0, 6.2], [0, 4, 7.2], [-4, 5, 5], [4, 5.2, 5]], '#fffaf2', '#ffffff', '#8a7a64', 1.1);
+    // 금빛 뿔 고리
+    for (const sg of [-1, 1]) {
+      ctx.strokeStyle = '#ffd24a'; ctx.lineWidth = 2.4; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.arc(sg * 8.4, -7, 3.6, Math.PI * 0.1, Math.PI * 1.5); ctx.stroke();
+    }
+    // 붉은 리본
+    ctx.fillStyle = '#d92a34'; ctx.strokeStyle = '#6a0c12'; ctx.lineWidth = 1.1;
+    ctx.beginPath(); ctx.roundRect(-6.4, 6.6, 12.8, 3.4, 1.4); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#ffd24a';
+    ctx.beginPath(); ctx.arc(0, 8.3, 1.6, 0, TAU); ctx.fill();
+    mobEyes(ctx, 4.4, -2.2, 2.1, m.hitFlash > 0, '#1a1e24');
+    // 코
+    ctx.fillStyle = '#ffb0b8';
+    ctx.beginPath(); ctx.ellipse(0, 0.6, 1.5, 1.1, 0, 0, TAU); ctx.fill();
+    ctx.restore();
+  },
+  // 황금 복 드럼통봇 — 미니 황금 200L 드럼통 + 복주머니 + 리벳
+  golddrum(ctx, m, t) {
+    const bob = Math.sin(t * 2.4 + m.ph) * 1.6;
+    ctx.save();
+    ctx.translate(0, bob);
+    const W = 15, TOP = -12, BOT = 16, BR = 3.4;
+    const pal = makeDrumPal('#4a2f04', '#9a6a08', '#e3b32a', '#fff4b8', '#3a2404');
+    drumBodyPath(ctx, W, TOP, BOT, BR);
+    ctx.fillStyle = drumMetalGrad(ctx, W, pal, '#fff4b8'); ctx.fill();
+    ctx.strokeStyle = '#3a2404'; ctx.lineWidth = 2; ctx.stroke();
+    drawDrumHoop(ctx, W, -4, 3.2, pal, 4.2, { bright: '#fff6c8' });
+    drawDrumHoop(ctx, W, 8, 3.2, pal, 4.2, { bright: '#fff6c8' });
+    drawDrumTopRim(ctx, W, TOP, 3.4, pal, { rimBright: '#fff8d8', sideCol: '#6a4404', lidDark: '#3a2404', lid: '#7a5208', lidHi: '#c89a1c' });
+    drawDrumBottomRim(ctx, W, BOT, BR, pal);
+    drumStencil(ctx, '복', 0, 2.6, 9, '#8a1018', null, null);
+    // 매다는 복주머니
+    ctx.fillStyle = '#d92a34'; ctx.strokeStyle = '#6a0c12'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.ellipse(11.6, 6, 4.4, 5.0, 0.2, 0, TAU); ctx.fill(); ctx.stroke();
+    mobEyes(ctx, 4.4, -7, 2.0, m.hitFlash > 0, '#1a1208');
+    ctx.restore();
+  }
+});
+
+/* =====================================================================
+ * 이벤트 보스 아트 — 정미년 복배럴 대감 (kind 13)
+ *   200L 황금 드럼통 + 붉은 비단 띠 + 금빛 복주머니 + 복건·금관 + 금빛 친칠라(• •) + 미니 붉은 양
+ * ===================================================================== */
+function drawEventBoss(ctx, boss, t) {
+  const dying = boss.dying > 0;
+  const hurt = !dying && boss.hp / boss.maxHp < 0.5;
+  const hit = boss.hitFlash > 0.055;
+  const open = boss.mouth || 0;
+  const recL = boss.recoilL || 0, recR = boss.recoilR || 0;
+  const deathT = boss.deathT || 0;
+  const line = '#2a1804';
+  const W = 58, TOP = -62, TR = 8.8, BOT = 78, BR = 8.8, RY = 9.4;
+  const H1 = -12, H2 = 40;
+  const pal = makeDrumPal('#4a2f04', '#9a6a08', '#e3b32a', '#fff4b8', line);
+  const rimPal = makeDrumPal('#53330a', '#a8740a', '#f0c02c', '#fff8cf', line);
+  const hoopPal = makeDrumPal('#40280a', '#8a5c06', '#d9a51e', '#ffe98a', line);
+
+  // 금빛 오라
+  bossAura(ctx, 'rgba(255,214,90,0.30)', 'rgba(255,140,40,0.16)', 150 + Math.sin(t * 2) * 8, 1);
+
+  // ---- 뒤로 흐르는 붉은 비단 띠 (좌우) ----
+  for (const sg of [-1, 1]) {
+    ctx.save();
+    ctx.translate(sg * (W - 2), -18);
+    ctx.strokeStyle = '#b81822'; ctx.lineWidth = 11; ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.bezierCurveTo(sg * 34, 16 + Math.sin(t * 1.7) * 10, sg * 52, 44 - Math.sin(t * 1.3) * 12, sg * 46, 78);
+    ctx.stroke();
+    ctx.strokeStyle = '#e8303a'; ctx.lineWidth = 6.4;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.bezierCurveTo(sg * 34, 16 + Math.sin(t * 1.7) * 10, sg * 52, 44 - Math.sin(t * 1.3) * 12, sg * 46, 78);
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,214,120,0.5)'; ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.bezierCurveTo(sg * 34, 16 + Math.sin(t * 1.7) * 10, sg * 52, 44 - Math.sin(t * 1.3) * 12, sg * 46, 78);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // 바닥 그림자
+  ctx.fillStyle = 'rgba(0,0,0,0.26)';
+  ctx.beginPath(); ctx.ellipse(0, 88, W * 0.98, 9.5, 0, 0, TAU); ctx.fill();
+
+  // ---- 양옆 복주머니 장식 (금빛 · 끈으로 매달림) ----
+  for (const sg of [-1, 1]) {
+    const rec = sg < 0 ? recL : recR;
+    const hx = sg * (W + 14), hy = 8 + Math.sin(t * 2.2 + (sg > 0 ? 1 : 0)) * 3 + rec * 8;
+    ctx.save();
+    ctx.strokeStyle = '#ffd24a'; ctx.lineWidth = 2.0; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(sg * W, -24); ctx.quadraticCurveTo(sg * (W + 8), -12, hx, hy - 12); ctx.stroke();
+    const pg = ctx.createLinearGradient(hx - 10, hy - 10, hx + 10, hy + 14);
+    pg.addColorStop(0, '#fff2b8'); pg.addColorStop(0.45, '#ffd24a'); pg.addColorStop(1, '#b9790a');
+    ctx.fillStyle = pg; ctx.strokeStyle = '#3a2404'; ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(hx - 7.4, hy - 5);
+    ctx.bezierCurveTo(hx - 14.4, hy + 2, hx - 12, hy + 13, hx, hy + 13.6);
+    ctx.bezierCurveTo(hx + 12, hy + 13, hx + 14.4, hy + 2, hx + 7.4, hy - 5);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#c6202a'; ctx.strokeStyle = '#5c0a10'; ctx.lineWidth = 1.3;
+    ctx.beginPath(); ctx.roundRect(hx - 8.2, hy - 8, 16.4, 4.0, 1.8); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#8a1018';
+    ctx.font = '900 8.4px Pretendard, sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('복', hx, hy + 4.4);
+    ctx.restore();
+  }
+
+  // ---- 200L 황금 드럼통 몸통 ----
+  drumBodyPath(ctx, W, TOP, BOT, BR);
+  ctx.fillStyle = drumMetalGrad(ctx, W, pal, '#fff6cc');
+  ctx.fill();
+  ctx.strokeStyle = line; ctx.lineWidth = 2.8; ctx.stroke();
+
+  ctx.save();
+  drumBodyPath(ctx, W, TOP, BOT, BR); ctx.clip();
+  // 가운데 붉은 비단 띠 (대각선으로 감싼 비단)
+  ctx.save();
+  ctx.rotate(-0.16);
+  let rg = ctx.createLinearGradient(0, -14, 0, 22);
+  rg.addColorStop(0, '#e8303a'); rg.addColorStop(0.5, '#c2141e'); rg.addColorStop(1, '#8a0a12');
+  ctx.fillStyle = rg;
+  ctx.fillRect(-W * 2, 6, W * 4, 26);
+  ctx.strokeStyle = 'rgba(255,214,120,0.75)'; ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.moveTo(-W * 2, 9); ctx.lineTo(W * 2, 9); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-W * 2, 29); ctx.lineTo(W * 2, 29); ctx.stroke();
+  ctx.restore();
+  // 금빛 스텐실
+  drumStencil(ctx, '200L', 0, -34, 12, '#7a1018', '#ffe98a', null);
+  drumStencil(ctx, '복', 0, 58, 11, '#7a1018', '#ffe98a', null);
+  // 균열 (체력 50% 이하)
+  if (hurt) {
+    ctx.strokeStyle = 'rgba(70,40,4,0.85)'; ctx.lineWidth = 2.0; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-46, 46); ctx.lineTo(-34, 53); ctx.lineTo(-40, 62); ctx.lineTo(-28, 69); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(44, -46); ctx.lineTo(35, -38); ctx.lineTo(41, -31); ctx.stroke();
+  }
+  ctx.restore();
+
+  drawDrumBottomRim(ctx, W, BOT, BR, pal);
+  drumFineRibs(ctx, W, [52, 58, 64, 70], RY, 0.8);
+  drawDrumHoop(ctx, W, H1, RY, pal, 6.8, { hoopPal: hoopPal, bright: '#fff6c8' });
+  drawDrumHoop(ctx, W, H2, RY, pal, 6.8, { hoopPal: hoopPal, bright: '#fff6c8' });
+  drumRivets(ctx, W + 1.6, H1, RY + 0.5, 8, '#fff6c8', '#ffffff', 1.9);
+  drumRivets(ctx, W + 1.6, H2, RY + 0.5, 8, '#fff6c8', '#ffffff', 1.9);
+
+  // 상단 말린 림
+  drawDrumTopRim(ctx, W, TOP, TR, rimPal, {
+    rimBright: '#fff8d8', sideCol: '#6a4404',
+    lidDark: '#3a2002', lid: '#6b4404', lidHi: '#b98a1c', innerHi: 'rgba(255,246,200,0.55)'
+  });
+
+  // ---- 복건 + 금관 모티브 ----
+  if (!dying) {
+    ctx.save();
+    ctx.translate(0, TOP - 6 + Math.sin(t * 1.8) * 1.1);
+    // 금관 (뒤편 뾰족 3봉)
+    ctx.beginPath();
+    ctx.moveTo(-40, 4); ctx.lineTo(-30, -26); ctx.lineTo(-14, -12);
+    ctx.lineTo(0, -32); ctx.lineTo(14, -12); ctx.lineTo(30, -26); ctx.lineTo(40, 4);
+    ctx.closePath();
+    let cg = ctx.createLinearGradient(0, -32, 0, 6);
+    cg.addColorStop(0, '#fff8c8'); cg.addColorStop(0.45, '#ffd04a'); cg.addColorStop(1, '#a8720a');
+    ctx.fillStyle = cg; ctx.strokeStyle = '#3a2404'; ctx.lineWidth = 2.4; ctx.lineJoin = 'round';
+    ctx.fill(); ctx.stroke();
+    for (const q of [[-30, -26, '#ff4b3e'], [0, -32, '#4ff0ff'], [30, -26, '#ff4b3e']]) {
+      ctx.fillStyle = q[2]; ctx.strokeStyle = '#3a2404'; ctx.lineWidth = 1.3;
+      ctx.beginPath(); ctx.arc(q[0], q[1] - 2, 3.2, 0, TAU); ctx.fill(); ctx.stroke();
+    }
+    // 복건 (검정· 남색 관모)
+    let hg = ctx.createLinearGradient(-42, -4, 42, 10);
+    hg.addColorStop(0, '#101822'); hg.addColorStop(0.4, '#22303f'); hg.addColorStop(1, '#0a121a');
+    ctx.fillStyle = hg; ctx.strokeStyle = '#05090e'; ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.moveTo(-42, 8);
+    ctx.quadraticCurveTo(-38, -18, 0, -20);
+    ctx.quadraticCurveTo(38, -18, 42, 8);
+    ctx.quadraticCurveTo(0, 20, -42, 8);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    // 금색 머리띠
+    ctx.strokeStyle = '#ffd24a'; ctx.lineWidth = 4.2;
+    ctx.beginPath(); ctx.moveTo(-38, 5); ctx.quadraticCurveTo(0, 16, 38, 5); ctx.stroke();
+    ctx.strokeStyle = '#7a5008'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(-38, 8); ctx.quadraticCurveTo(0, 19, 38, 8); ctx.stroke();
+    // 매듭 장식
+    ctx.fillStyle = '#c6202a'; ctx.strokeStyle = '#5c0a10'; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.ellipse(0, -14, 6.4, 4.4, 0, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.restore();
+  }
+
+  // ---- 금빛 친칠라 얼굴 (콩알 눈 • •) ----
+  const headY = -26;
+  // 복슬복슬 금빛 털 테두리
+  drawFluffBlobs(ctx, [
+    [-30, headY + 6, 15], [-22, headY - 8, 13], [-8, headY - 14, 13],
+    [8, headY - 14, 13], [22, headY - 8, 13], [30, headY + 6, 15],
+    [0, headY + 12, 17], [-16, headY + 12, 12], [16, headY + 12, 12]
+  ], '#f7cf52', '#ffeaa2', '#8a6208', 1.6);
+  // 귀
+  for (const sg of [-1, 1]) {
+    bossChinEar(ctx, sg * 27, headY - 16, 9.4, sg, boss, t, { outer: '#f2c33e', inner: '#ffd9c8', line: '#6a4604' });
+  }
+  // 밝은 얼굴 판
+  let fg2 = ctx.createRadialGradient(-6, headY - 6, 3, 0, headY, 30);
+  fg2.addColorStop(0, '#fff6cf'); fg2.addColorStop(0.55, '#ffdf86'); fg2.addColorStop(1, '#e2a92a');
+  ctx.fillStyle = fg2;
+  ctx.beginPath(); ctx.ellipse(0, headY + 4, 25, 21, 0, 0, TAU); ctx.fill();
+  ctx.strokeStyle = 'rgba(120,80,8,0.55)'; ctx.lineWidth = 1.6; ctx.stroke();
+  // 볼터치
+  for (const sg of [-1, 1]) {
+    ctx.fillStyle = 'rgba(255,120,110,0.28)';
+    ctx.beginPath(); ctx.ellipse(sg * 15, headY + 11, 6.4, 4.4, 0, 0, TAU); ctx.fill();
+  }
+  // 눈 (동그란 콩알 눈)
+  if (hit) {
+    bossEyeSquint(ctx, -9.4, headY + 1, 4.2, 5.2, '#241604');
+    bossEyeSquint(ctx, 9.4, headY + 1, 4.2, 5.2, '#241604');
+  } else {
+    bossChinEye(ctx, -9.4, headY + 1, 5.0, boss, t, { line: '#241604' });
+    bossChinEye(ctx, 9.4, headY + 1, 5.0, boss, t, { line: '#241604' });
+  }
+  // 코·입
+  bossChinNoseMouth(ctx, 0, headY + 12, 0.92, boss, t, { nose: '#ff9fae', line: '#7a3f4c', whiskerCol: 'rgba(150,110,40,0.7)' });
+
+  // ---- 미니 붉은 양 장식 (2027 정미년) : 왼쪽 어깨 ----
+  if (!dying) {
+    ctx.save();
+    ctx.translate(-W - 8, -34 + Math.sin(t * 2.6) * 2.2);
+    // 받침 금판
+    ctx.fillStyle = '#ffe08a'; ctx.strokeStyle = '#6a4604'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.roundRect(-14, 12, 28, 3.6, 1.6); ctx.fill(); ctx.stroke();
+    // 붉은 양 털
+    drawFluffBlobs(ctx, [[-6, 0, 5.6], [0, -3.4, 6.2], [6, 0, 5.4], [0, 3.6, 6.0]], '#e83a44', '#ff7a80', '#6a0c12', 1.1);
+    // 금빛 뿔 고리
+    for (const sg of [-1, 1]) {
+      ctx.strokeStyle = '#ffd24a'; ctx.lineWidth = 2.0; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.arc(sg * 7.2, -5.4, 3.0, Math.PI * 0.1, Math.PI * 1.5); ctx.stroke();
+    }
+    // 얼굴
+    ctx.fillStyle = 'rgba(255,240,200,0.9)';
+    ctx.beginPath(); ctx.ellipse(0, 1.4, 4.2, 4.8, 0, 0, TAU); ctx.fill();
+    ctx.fillStyle = '#2a0a04';
+    ctx.beginPath(); ctx.arc(-1.7, -0.4, 0.9, 0, TAU); ctx.fill();
+    ctx.beginPath(); ctx.arc(1.7, -0.4, 0.9, 0, TAU); ctx.fill();
+    ctx.fillStyle = '#ffb0b8';
+    ctx.beginPath(); ctx.ellipse(0, 2.4, 1.0, 0.8, 0, 0, TAU); ctx.fill();
+    // 금 방울
+    ctx.fillStyle = '#ffd24a'; ctx.strokeStyle = '#6a4604'; ctx.lineWidth = 1.0;
+    ctx.beginPath(); ctx.arc(0, 7.4, 1.9, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.restore();
+  }
+
+  // 유광
+  drawDrumGloss(ctx, W, TOP, BOT, BR, 0.26);
+
+  // 불꽃 장식 (어깨 위 불꽃 3개)
+  if (!dying) {
+    for (const sg of [-1, 1]) {
+      bossSpark(ctx, sg * (W + 26), -20 + Math.sin(t * 3 + sg) * 3, 5.0, t + sg, '#ffd24a');
+    }
+    bossSpark(ctx, 0, -52 + Math.sin(t * 2.4) * 2, 4.2, t * 1.4, '#ffe14a');
+  }
+
+  // 피격 흰 플래시
+  if (boss.hitFlash > 0) {
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    ctx.globalAlpha = Math.min(0.7, boss.hitFlash * 7);
+    ctx.fillStyle = '#ffffff';
+    drumBodyPath(ctx, W, TOP, BOT, BR); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(0, headY + 4, 25, 21, 0, 0, TAU); ctx.fill();
+    ctx.restore();
+  }
+
+  // 격파: 복건·금관이 날아가며 빙글빙글
+  if (dying) {
+    ctx.save();
+    ctx.translate(deathT * 40 * (boss.dir || 1), TOP - 14 - deathT * 100);
+    ctx.rotate(deathT * 6.8);
+    ctx.fillStyle = '#22303f'; ctx.strokeStyle = '#05090e'; ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.ellipse(0, 0, 36, 12, 0, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#ffd04a'; ctx.strokeStyle = '#3a2404'; ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.moveTo(-26, -4); ctx.lineTo(-18, -20); ctx.lineTo(-6, -10);
+    ctx.lineTo(0, -24); ctx.lineTo(6, -10); ctx.lineTo(18, -20); ctx.lineTo(26, -4);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.restore();
+  }
+}
+
+/* =====================================================================
  * C3b. v4.3 전투기 6종 고유 아이템 스킬 (L · S · M · W) — 발사·판정 로직
  *   아이템 획득 시 collectItem() → craftSkillW / craftLStart / craftSStart / craftMStart
  *   지속형(L·S·M)은 updateCraftSkills(dt) 에서 틱 판정, 비주얼은 e-ui 의 drawCraftLaser / drawSkillFx.
@@ -9789,7 +11083,16 @@ const G = {
   intro: null,
   zaps: [],
   cfx: [],
-  skCounts: {}
+  skCounts: {},
+  // v4.5 새해 이벤트 상태 (일반 12단계 모드에서는 항상 비어 있음)
+  event: false,
+  pouches: [],
+  pouchesPopped: 0,
+  fever: 0,
+  feverT: 0,
+  fireworks: [],
+  evMarks: {},
+  evFwT: 0
 };
 
 let drag = {
@@ -9799,7 +11102,7 @@ let drag = {
 const keys = new Set();
 
 // ---------- 유틸 ----------
-function comboMult() { return 1 + Math.min(G.combo, 25) * 0.04; }
+function comboMult() { const fv = (G.feverT > 0) ? 2 : 1; return (1 + Math.min(G.combo, 25) * 0.04) * fv; }
 
 function addCombo() {
   G.combo++;
@@ -9943,6 +11246,8 @@ function makePlayer(craftId) {
 
 function startRun(craftId) {
   G.craftId = CRAFT_IDS.indexOf(craftId) >= 0 ? craftId : rec.craft;
+  G.event = false;
+  clearEventEntities();
   syncBombUI();
   G.player = makePlayer(G.craftId);
   G.score = 0; G.combo = 0; G.comboTimer = 0; G.maxCombo = 0;
@@ -9993,6 +11298,7 @@ function spawnMinion(type, cfg) {
     : (type === 'prop' ? 10 + st * 2.6
     : (type === 'jetpack' ? 26 + st * 4.6 : 58 + st * 9)));
   hp *= tune.minionHpMul;  // STAGE 1은 잡몹 HP 소폭 완화 (×0.86)
+  if (G.event) hp *= 1.9;  // v4.5 새해 이벤트: 이벤트 전용 잡몹 체력 보정
   const m = {
     type, hp, maxHp: hp, r: def.r, score: def.score,
     x: cfg.x != null ? cfg.x : LW / 2, y: cfg.y != null ? cfg.y : -30,
@@ -10001,7 +11307,7 @@ function spawnMinion(type, cfg) {
     ph: rand(0, TAU), age: 0, hitFlash: 0, dead: false,
     fireT: (cfg.fireT != null ? cfg.fireT : rand(0.7, 1.4)) * tune.minionFireMul,
     fid: cfg.fid != null ? cfg.fid : null, tilt: 0,
-    stage: mobStage(G.stage), name: mobName(G.stage, type)
+    stage: G.event ? 13 : mobStage(G.stage), name: mobName(G.event ? 13 : G.stage, type)
   };
   if (type === 'nut') { m.vy = cfg.vy || rand(94, 122); m.amp = cfg.amp || rand(26, 46); m.sway = cfg.sway || rand(1.4, 2.1); }
   else if (type === 'prop') { m.baseY = m.y; m.vx = cfg.vx || (Math.random() < 0.5 ? 200 : -200); m.vy = 0; }
@@ -10114,7 +11420,8 @@ function startWarning() {
   G.phaseName = 'warning';
   G.warnTimer = 2.2;
   SFX.warn();
-  showBanner('WARNING!', '거대 드럼통 보스 접근 중...', 2.1, '#ff4b3e');
+  if (G.event) showBanner('복배럴 대감 등장!', '황금 200L 복 드럼통 접근 중...', 2.1, '#ffd24a');
+  else showBanner('WARNING!', '거대 드럼통 보스 접근 중...', 2.1, '#ff4b3e');
 }
 
 // =====================================================================
@@ -10134,6 +11441,7 @@ function initBossTimers(kind) {
   else if (kind === 9) { t.fan = 1.6; t.bounce = 2.4; t.heat = 2.6; t.aim = 2.1; t.charge = 3.4; t.blue = 8.4; t.summon = 4.6; }
   else if (kind === 10) { t.shock = 1.7; t.clone = 2.2; t.grid = 2.5; t.pulse = 1.9; t.cross = 3.1; t.blue = 8.6; t.summon = 4.4; }
   else if (kind === 11) { t.tentacle = 1.8; t.ink = 2.4; t.mine = 2.6; t.aim = 2.0; t.sweep = 3.2; t.blue = 8.4; t.summon = 4.6; }
+  else if (kind === 13) { t.pouch = 1.7; t.fan = 2.6; t.lantern = 3.8; t.firework = 5.2; t.summon = 5.0; }
   else { t.sat = 1.4; t.cross = 2.4; t.red = 2.6; t.volley = 2.0; t.blue = 8.8; t.summon = 4.6; }
   return t;
 }
@@ -10156,6 +11464,7 @@ function spawnBoss() {
   G.phaseName = 'boss';
   showBanner(sd.boss, 'STAGE ' + sd.n + ' · ' + sd.title, 1.5, '#ff5a4a');
   SFX.summon();
+  if (G.event) evOnBossSpawn(G.boss);
 }
 
 function bossArmPos(side) {
@@ -10325,7 +11634,7 @@ function updateBoss(dt) {
       if (b.x >= LW - lim) { b.x = LW - lim; b.dir = -1; b.dash.t = 0; }
       else if (b.x <= lim) { b.x = lim; b.dir = 1; b.dash.t = 0; }
     } else {
-      const spd = 46 + b.phase * 14 + (b.kind === 2 ? -8 : 0) + (b.kind === 12 ? 12 : 0) + (b.kind >= 4 ? (b.kind - 3) * 3 : 0);
+      const spd = 46 + b.phase * 14 + (b.kind === 2 ? -8 : 0) + (b.kind === 12 ? 12 : 0) + (b.kind === 13 ? -12 : 0) + (b.kind >= 4 ? (b.kind - 4) * 3 : 0);
       b.x += b.dir * spd * dt;
       if (b.x > LW - lim) { b.x = LW - lim; b.dir = -1; }
       if (b.x < lim) { b.x = lim; b.dir = 1; }
@@ -10377,6 +11686,13 @@ function updateBoss(dt) {
   }
   if (b.kind === 11 && b.enterT >= 1 && Math.random() < dt * 10) {
     addParticle({ type: 'dot', x: b.x + rand(-70, 70), y: b.y + rand(-50, 40), vx: rand(-10, 10), vy: rand(16, 46), life: rand(0.6, 1.1), max: 1.1, size: rand(1.6, 3.2), col: pick(['#9ff4ff', '#7dd8ff', '#ffffff']), drag: 0.6, grav: -26, grow: 1.1 });
+  }
+  // v4.5 새해 이벤트 보스: 금빛 복 잔치 파티클
+  if (b.kind === 13 && b.enterT >= 1 && Math.random() < dt * 14) {
+    addParticle({ type: 'spark', x: b.x + rand(-84, 84), y: b.y + rand(-70, 60), vx: rand(-40, 40), vy: rand(-90, -10), life: rand(0.3, 0.6), max: 0.6, size: rand(1.6, 3.0), col: pick(['#ffd24a', '#fff2c0', '#ff7a4a', '#ff9ae0']), drag: 1.4, grav: -20 });
+  }
+  if (b.kind === 13 && b.enterT >= 1 && Math.random() < dt * 5) {
+    addParticle({ type: 'ring', x: b.x + rand(-60, 60), y: b.y + rand(-40, 50), vx: 0, vy: -20, life: 0.5, max: 0.5, size: rand(12, 22), col: 'rgba(255,214,90,0.7)' });
   }
 }
 
@@ -11183,6 +12499,8 @@ function updateBossAttacks(dt) {
   b.burst = b.burst.filter(q => !q.done);
 
   const ph = b.phase;
+  // v4.5 새해 이벤트: 축제 패턴 전용 키트 (일반 12단계 패턴은 그대로)
+  if (G.event) { updateEventBossAttacks(b, dt); return; }
   const tune = stageTune(G.stage);
   const speedUp = G.sdef.endless ? Math.max(0.66, Math.pow(0.92, G.stage - MAX_STAGE)) : 1;
   // v4 계단식 난이도: S1 ×1.25 · S2 ×1.14 · S3 ×1.06 · S4 ×1.00 · S5 ×0.96 · S6 ×0.93 · S7 ×0.90 · S8 ×0.86 + 무한 가속
@@ -11260,7 +12578,9 @@ function enterPhase(ph) {
   else if (b.kind === 9) { b.t.fan = 0.8; b.t.heat = 1.7; b.t.bounce = 2.0; b.t.charge = 2.4; b.t.summon = ph === 2 ? 4.2 : 3.0; }
   else if (b.kind === 10) { b.t.shock = 0.8; b.t.clone = 1.8; b.t.grid = 1.8; b.t.pulse = 1.4; b.t.summon = ph === 2 ? 4.2 : 3.0; }
   else if (b.kind === 11) { b.t.tentacle = 0.9; b.t.ink = 1.8; b.t.mine = 2.0; b.t.sweep = 2.4; b.t.summon = ph === 2 ? 4.2 : 3.0; }
+  else if (b.kind === 13) { b.t.pouch = 0.9; b.t.fan = 1.9; b.t.lantern = 2.8; b.t.firework = 3.6; b.t.summon = ph === 2 ? 2.4 : 1.6; }
   else { b.t.sat = 0.8; b.t.cross = 1.8; b.t.red = 2.2; b.t.volley = 1.6; b.t.summon = ph === 2 ? 4.2 : 3.0; }
+  if (G.event) evPhaseBurst(b, ph);
 }
 
 function bossDefeated() {
@@ -11286,6 +12606,8 @@ function bossDefeated() {
 function afterBossDown() {
   const sd = G.sdef;
   G.boss = null;
+  // v4.5 새해 이벤트: 폭죽 잔치 + 결과 카드 (일반 모드 보너스·다음 스테이지 로직은 그대로)
+  if (G.event) { evBossDown(); return; }
   G.defeatedBosses++;
   const bonus = sd.endless ? (1500 + 800 * (G.stage - MAX_STAGE)) : 3000 * G.stage;
   G.score += bonus;
@@ -11969,6 +13291,7 @@ function updatePlayer(dt) {
   p.fireT -= dt;
   if (p.fireT <= 0) {
     p.fireT = Math.max(0.05, c.fireBase * rateMul * od);
+    if (G.feverT > 0) p.fireT *= EVENT.fever.rateMul;  // v4.5 새해 복 피버: 연사 2배
     fireCraft(p, lv);
   }
   // 스피어: Lv3+ 양날개 유도 미사일
@@ -12191,8 +13514,7 @@ function nukeTarget() {
 }
 function useBomb() {
   const p = G.player;
-  if (G.state !== 'play' || !p || p.dead) return false;
-  // 연타 방지: 하강/구름 시퀀스가 진행 중이면 무시
+  if (G.state !== 'play' || !p || p.dead) return false;  // 연타 방지: 하강/구름 시퀀스가 진행 중이면 무시
   if (G.nuke) { SFX.deny(); return false; }
   if (p.bombs <= 0) {
     SFX.deny();
@@ -12292,6 +13614,7 @@ function updateNuke(dt) {
 // 기록 · 결과
 // =====================================================================
 function saveRecords(final) {
+  if (G.event) { evSaveRecords(final); return; }
   if (G.score > rec.bestScore) { rec.bestScore = G.score; lsSet(KEY.bestScore, rec.bestScore); }
   G.isNewBest = G.score > G.runStartBest && G.score > 0;
   const stageReached = G.resultReason === 'victory' ? MAX_STAGE : G.stage;
@@ -12338,7 +13661,7 @@ function updatePlay(dt) {
 
   updatePlayer(dt);
   updateCraftSkills(dt);
-  updateBullets(dt);
+  if (G.event) updateEvent(dt);  updateBullets(dt);
   updateLaser(dt);
   updateCfx(dt);
   updateBarrels(dt);
@@ -12371,6 +13694,10 @@ function updatePlay(dt) {
     if (G.clearTimer <= 0) {
       if (G.pendingNext === 'victory') {
         endRun('victory');
+        return;
+      }
+      if (G.pendingNext === 'eventclear') {
+        endRun('eventclear');
         return;
       }
       loadStage(G.stage + 1);
@@ -12424,6 +13751,10 @@ const ui = {
   btnRestartPause: document.getElementById('btnRestartPause'),
   pauseSub: document.getElementById('pauseSub'),
   craftList: document.getElementById('craftList'),
+  btnEvent: document.getElementById('btnEvent'),
+  feverBox: document.getElementById('feverBox'),
+  feverFill: document.getElementById('feverFill'),
+  feverTxt: document.getElementById('feverTxt'),
   recBestScore: document.getElementById('recBestScore'),
   recBestStage: document.getElementById('recBestStage'),
   recTotalKills: document.getElementById('recTotalKills'),
@@ -12563,7 +13894,7 @@ function updateHud() {
   }
   ui.hudCombo.classList.toggle('hot', G.combo >= 10);
 
-  const stageStr = 'STAGE ' + G.stage;
+  const stageStr = G.event ? '🧧 이벤트' : ('STAGE ' + G.stage);
   if (uiCache.stage !== stageStr) { ui.hudStage.textContent = stageStr; uiCache.stage = stageStr; }
   const bname = b ? b.name : (G.phaseName === 'wave' ? '잡몹 웨이브' : (G.phaseName === 'warning' ? 'WARNING!' : G.sdef.boss));
   if (uiCache.bname !== bname) {
@@ -12588,6 +13919,7 @@ function updateHud() {
     uiCache.hasBoss = !!b;
   }
   updateBuffs(p);
+  evSyncFeverUI();
 }
 
 // ---------- 화면 전환 ----------
@@ -12612,6 +13944,7 @@ function setPlayUI() {
   ui.hud.hidden = false;
   ui.btnBomb.hidden = false;
   ui.buffs.hidden = false;
+  if (ui.feverBox) ui.feverBox.hidden = true;
   uiCache = {};
 }
 
@@ -12619,7 +13952,11 @@ function showTitle() {
   G.state = 'title';
   G.boss = null; G.player = null;
   G.intro = null;
+  G.event = false;
   clearEntities();
+  clearEventEntities();
+  if (ui.feverBox) ui.feverBox.hidden = true;
+  ui.screenResult.classList.remove('event');
   G.banner = null;
   ui.screenPause.hidden = true;
   ui.screenResult.hidden = true;
@@ -12643,15 +13980,29 @@ function startFromTitle() {
   startIntro();
 }
 
+// v4.5 새해 이벤트 — 타이틀에서 고른 기체 그대로 이벤트 스테이지 출격 (인트로 없음)
+function startEventFromTitle() {
+  audioUnlock();
+  SFX.click();
+  setPlayUI();
+  startEventRun(rec.craft);
+}
+
 function togglePause(on) {
   if (on) {
     if (G.state !== 'play') return;
     G.state = 'pause';
     drag.reset(); keys.clear();
     const b = G.boss;
-    ui.pauseSub.textContent = (G.phaseName === 'boss' && b)
-      ? ('STAGE ' + G.stage + ' · ' + b.name + ' · PHASE ' + b.phase)
-      : ('STAGE ' + G.stage + ' · ' + (G.phaseName === 'wave' ? '잡몹 웨이브' : '보스 접근 중'));
+    if (G.event) {
+      ui.pauseSub.textContent = (G.phaseName === 'boss' && b)
+        ? ('🧧 새해 이벤트 · ' + b.name + ' · PHASE ' + b.phase)
+        : ('🧧 새해 이벤트 · ' + (G.phaseName === 'wave' ? '복주머니 잡몹 웨이브' : '복배럴 대감 접근 중'));
+    } else {
+      ui.pauseSub.textContent = (G.phaseName === 'boss' && b)
+        ? ('STAGE ' + G.stage + ' · ' + b.name + ' · PHASE ' + b.phase)
+        : ('STAGE ' + G.stage + ' · ' + (G.phaseName === 'wave' ? '잡몹 웨이브' : '보스 접근 중'));
+    }
     ui.screenPause.hidden = false;
     SFX.click();
   } else {
@@ -12664,10 +14015,12 @@ function togglePause(on) {
 }
 
 function onResult(reason) {
+  if (G.event) { evOnResult(reason); return; }
   ui.hud.hidden = true;
   ui.btnBomb.hidden = true;
   ui.buffs.hidden = true;
   ui.screenPause.hidden = true;
+  ui.screenResult.classList.remove('event');
   const win = reason === 'victory';
   ui.resKicker.textContent = win ? 'ALL CLEAR' : '임무 실패';
   ui.resKicker.className = 'result-kicker' + (win ? ' win' : '');
@@ -14385,12 +15738,16 @@ function render(dt) {
     else if (b.type === 'ice' && b.warn > 0) drawIceWarning(ctx, b, t);
   }
   for (const it of G.items) drawItem(ctx, it, t);
+  if (G.event) for (const q of G.pouches) drawPouch(ctx, q, t);
   for (const b of G.bolts) drawBolt(ctx, b, t);
   for (const b of G.barrels) drawBarrel(ctx, b, t);
   for (const m of G.minions) drawMinion(ctx, m, t);
   drawBlastWarns(ctx, t);
   if (G.boss) drawBoss(ctx, G.boss, t);
-  if (p && !p.dead) drawPlayer(ctx, p, t);
+  if (p && !p.dead) {
+    if (G.feverT > 0) drawFeverAura(ctx, p, t);
+    drawPlayer(ctx, p, t);
+  }
   for (const b of G.bullets) drawPlayerBullet(ctx, b, t);
   if (p && p.laser > 0 && !p.dead) drawCraftLaser(ctx, p, t);
   for (const s of G.ebullets) drawShard(ctx, s, t);
@@ -14494,6 +15851,7 @@ function setupInput() {
 
   // 타이틀
   ui.btnStart.addEventListener('click', startFromTitle);
+  if (ui.btnEvent) ui.btnEvent.addEventListener('click', startEventFromTitle);
   ui.btnSkipIntro.addEventListener('click', introFinish);
   ui.btnStartBattle.addEventListener('click', introFinish);
   ui.btnSoundTitle.addEventListener('click', toggleSound);
@@ -14504,7 +15862,7 @@ function setupInput() {
     ui.screenPause.hidden = true;
     audioUnlock(); SFX.click();
     setPlayUI();
-    startRun(G.craftId);
+    if (G.event) startEventRun(G.craftId); else startRun(G.craftId);
   });
   ui.craftList.addEventListener('click', (e) => {
     const card = e.target.closest ? e.target.closest('.craft-card') : null;
@@ -14536,6 +15894,9 @@ function setupInput() {
     if (act === 'restart') {
       setPlayUI();
       startRun(G.craftId);
+    } else if (act === 'eventrestart') {
+      setPlayUI();
+      startEventRun(G.craftId);
     } else if (act === 'title') {
       showTitle();
     } else if (act === 'endless') {
@@ -14602,6 +15963,13 @@ function snapshot() {
     particles: G.particles.length, banner: G.banner ? G.banner.title : null, warnTimer: +G.warnTimer.toFixed(2),
     popups: G.popups.map(p => ({ t: +p.t.toFixed(2), x: Math.round(p.x), y: Math.round(p.y), text: p.text })),
     bestScore: rec.bestScore, bestStage: rec.bestStage, totalKills: rec.totalKills, sound: rec.sound, selectedCraft: rec.craft,
+    // v4.5 새해 이벤트 상태
+    event: !!G.event, eventBoss: G.event && G.boss ? G.boss.name : null, evPouches: G.pouches.length,
+    evPouchList: G.pouches.slice(0, 8).map(q => ({ x: Math.round(q.x), y: Math.round(q.y), pts: q.pts })),
+    evPouchesPopped: G.pouchesPopped, fever: +(G.fever || 0).toFixed(1), feverT: +(G.feverT || 0).toFixed(2),
+    evFireworks: G.fireworks.length, evBestScore: evRec.bestScore, evBestPouches: evRec.bestPouches, evClears: evRec.clears,
+    evMarks: Object.keys(G.evMarks || {}), evFeverHot: !!(ui.feverBox && !ui.feverBox.hidden && ui.feverBox.classList.contains('hot')),
+    evFeverVisible: !!(ui.feverBox && !ui.feverBox.hidden), evFeverTxt: ui.feverTxt ? ui.feverTxt.textContent : '',
     resultReason: G.resultReason, endedStage: G.endedStage, isNewBest: G.isNewBest,
     runTime: +G.runTime.toFixed(2), god: !!G.god,
     nuke: G.nuke ? { t: +G.nuke.t.toFixed(2), x: Math.round(G.nuke.x), y: Math.round(G.nuke.y), phase: G.nuke.t < NUKE.dropT ? 'drop' : (G.nuke.hit ? 'cloud' : 'drop'), hit: G.nuke.hit, dmg: G.nuke.dmg, cleared: G.nuke.cleared || null } : null,
@@ -14663,6 +16031,14 @@ window.__BB__ = {
     giveItem(key) { const p = G.player; if (p) collectItem({ key, x: p.x, y: p.y - 20, dead: false }); },
     useBomb,
     nuke() { return useBomb(); },
+    // v4.5 새해 이벤트 테스트 후크
+    startEvent(craft) { setPlayUI(); startEventRun(craft || rec.craft); },
+    evBurst(n, x, y, sp) { evPouchBurst(n || 6, x != null ? x : LW / 2, y != null ? y : 180, sp != null ? sp : 120); },
+    evSetFever(v) { G.fever = Math.max(0, Math.min(EVENT.fever.max, v == null ? EVENT.fever.max : v)); if (G.fever >= EVENT.fever.max) evFeverStart(); },
+    evFeverStart() { evFeverStart(); },
+    evFireworks(n) { evFireworkShow(n || 6); },
+    evResetMarks() { G.evMarks = {}; },
+    evClearPouches() { for (const q of G.pouches) q.dead = true; G.pouches = []; },
     advanceIntro() { introTap(); },
     finishIntro() { introFinish(); },
     spawnShard(colKey, x, y) { shard(x != null ? x : LW / 2, y != null ? y : 260, 30, 100, colKey || 'gold'); return G.ebullets.length; },
@@ -14707,7 +16083,14 @@ window.__BB__ = {
         phase2: BOSS_PHASE2, phase3: BOSS_PHASE3, stages, stageHp, barrelDef, minions, crafts,
         stageTune: STAGE_TUNE, supply: { base: 8.6, phaseStep: 0.55, init: { 1: 7.4, 2: 8.2, 3: 8.2, 4: 8.0, 5: 8.2, 6: 8.0, 7: 8.4, 8: 8.8 }, v2Base: 11.5 },
         itemWeights: ITEM_WEIGHTS, powerWeights: POWER_WEIGHTS, bossHit: BOSS_HIT, bossScale: BOSS_ART_SCALE,
-        nuke: NUKE, intro: INTRO, maxStage: MAX_STAGE, bombs: BOMBS, mobThemes
+        nuke: NUKE, intro: INTRO, maxStage: MAX_STAGE, bombs: BOMBS, mobThemes,
+        event: {
+          id: EVENT.id, name: EVENT.name, boss: EVENT.bossName, stageTitle: EVENT.stageTitle, greeting: EVENT.greeting,
+          hp: EVENT.hp, waveTime: EVENT.waveTime, clearBonus: EVENT.clearBonus, clearT: EVENT.clearT, marks: EVENT.marks,
+          pouchPts: EVENT.pouchPts, fever: EVENT.fever, itemWeights: EVENT_ITEM_WEIGHTS, keys: EVENT.keys,
+          mobs: { nut: mobName(13, 'nut'), can: mobName(13, 'can'), prop: mobName(13, 'prop'), jetpack: mobName(13, 'jetpack'), rivet: mobName(13, 'rivet') },
+          arts: { nut: mobArt(13, 'nut'), can: mobArt(13, 'can'), prop: mobArt(13, 'prop'), jetpack: mobArt(13, 'jetpack'), rivet: mobArt(13, 'rivet') }
+        }
       };
     }
   }
@@ -14741,7 +16124,7 @@ boot();
 </script>
 
 <script>
-/* 배럴 버스터 단독 PWA — 전용 서비스 워커(barrel-buster-v44) 등록 */
+/* 배럴 버스터 단독 PWA — 전용 서비스 워커(barrel-buster-v45) 등록 */
 (function () {
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", function () {
